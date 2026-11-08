@@ -1,0 +1,78 @@
+Pocket Casts Android adaptations
+
+Portions adapted from Automattic/pocket-casts-android, by the Pocket Casts contributors.
+Revision: 154161cf16c31208406043d6fcf6c0188cb13bc8
+https://github.com/Automattic/pocket-casts-android/tree/154161cf16c31208406043d6fcf6c0188cb13bc8
+
+Brink's PocketCastsUi.kt adapts PodcastItem, EpisodeRow, PodcastSelectGrid,
+PlayerControls, MiniPlayer and PodcastHeader. It replaces upstream model/service/resource
+integration with slot-based Compose APIs, Material 3 and Android system icons.
+Modifications copyright (c) 2026 Gowtham Oleti.
+
+This file and its modifications are provided under the Mozilla Public License 2.0.
+The complete license is included in MPL-2.0.txt. The exact adapted Kotlin source
+compiled into this application is included as sources/PocketCastsUi.kt.txt.
+Open Settings > Open source licenses > Adapted source to read or save it.
+Recipients may use, modify and redistribute that source under MPL 2.0.
+
+Other independently written Brink files retain their identified licenses.
+
+Audio adaptations
+
+PocketCastsAudioEffects.kt adapts ShiftyCustomAudio.kt's native 10dB
+LoudnessEnhancer and Equalizer fallback, adding bounded device band gain and
+session resource disposal. This is not the iOS Audio Unit voice-boost graph.
+PocketCastsAudioChain.kt adapts ShiftyAudioProcessorChain.kt and
+ShiftyRenderersFactory.kt for one conservative Low trim mode and Sonic clocks.
+PocketCastsSilenceProcessor.kt adapts ShiftyTrimSilenceProcessor.kt with
+quiet-master protection derived from Brink iOS's MPL-covered
+BrinkSilenceTrimmer.swift and SilenceTrimLevel.swift, source-frame conservation
+for overlapping edge padding, and explicit EOF tail accounting.
+
+These complete modified source files are provided under MPL 2.0 and bundled
+byte-for-byte with the app, alongside all other .kt adaptations in
+licenses/pocketcasts/sources. Settings > Open source licenses discovers and
+exports the entire packaged source inventory.
+
+Download and bookmark adaptations
+
+PocketCastsDownloads.kt adapts EpisodeDownloadStatus.kt / DownloadButtonState.kt
+to Android DownloadManager statuses, waiting/error reasons and local filters.
+PocketCastsBookmarks.kt adapts BookmarkPlaybackTimeResolver.kt's saved-timestamp
+fallback and BookmarkManagerImpl.kt's bookmark sort/search behaviours. Brink
+keeps exact millisecond timestamps and append order, not Pocket Casts database,
+fingerprint timing, account sync or analytics services. Both modified files are
+MPL 2.0 and included in the packaged source inventory.
+
+Queue and show-note adaptations:
+- modules/features/player/src/main/java/au/com/shiftyjelly/pocketcasts/player/view/UpNextTouchCallback.kt
+- modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/helper/ShowNotesHelper.kt
+Modified source: PocketCastsQueue.kt and PocketCastsShowNotes.kt, bundled alongside the other adapted sources.
+Queue drag previews commit on drop; native Compose renders rich notes with local timestamp links.
+
+Playback cache, retries and automatic downloads
+
+PocketCastsCachedLengthValidatingDataSource.kt adapts CachedLengthValidatingDataSource.kt
+at the pinned revision above. Brink removes feature-flag/logging dependencies and
+keeps canonical URI reporting so signed redirect URLs are not persisted in metadata.
+PocketCastsLoadErrorHandlingPolicy.kt adapts bounded HTTP/network retry classification,
+backoff and adaptive-track exclusion from the same upstream-named file.
+PocketCastsAutoDownloadPolicy.kt adapts AutoDownloadEpisodeProvider.kt's lazy selection,
+new-release intersection, completed/disabled exclusions and per-show bounded take.
+Brink retains Android DownloadManager ownership and implements its own conservative
+opt-in cleanup, storage budgets and restore guards. It does not incorporate Pocket
+Casts accounts, server APIs, analytics or the full application download manager.
+All three MPL-covered modified sources are bundled exactly with the app and accessible
+in Settings > Open source licenses. Source paths/hashes are in the source manifest.
+
+Folders, smart playlists and bulk selection
+
+PocketCastsFolderPolicy.kt adapts FolderManagerImpl.kt's exclusive show assignment,
+difference-based membership updates, stable ordering and deletion without deleting shows.
+PocketCastsSmartRules.kt adapts SmartRules.kt's conjunction of podcast/status/download/
+starred/date/duration predicates. Brink evaluates lightweight previews using bounded
+on-device top-K queries instead of copying upstream Room/SQL or analytics services.
+PocketCastsSelectionPolicy.kt adapts MultiSelectHelper.kt's ordered-set selection,
+toggle/clear semantics and deduplication, with Brink's explicit 100-episode cap.
+All use the pinned revision above, retain MPL 2.0 and are bundled byte-for-byte with
+the app. Original source paths and hashes are recorded in the Android source manifest.

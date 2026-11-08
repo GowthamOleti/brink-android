@@ -1,0 +1,23 @@
+# Agent instructions
+
+## Simulator and UI verification
+
+- Do not launch, install, or run ProjectBrink in an iOS simulator.
+- Do not run XCUITest or other UI test suites, and do not spend tokens on simulator-based UI verification, screenshots, or interaction checks.
+- The user will perform simulator and UI testing manually. Leave those checks to the user unless they explicitly ask for them in a later request.
+- Keep implementation work focused; report that simulator/UI verification was not run when summarizing relevant changes.
+
+## Android performance baseline
+
+- Treat entry-level, low-memory Android phones as a release requirement. Do not assume Pixel-class hardware.
+- Keep library persistence, migrations, feed parsing and backups incremental; avoid whole-library JSON copies or retaining rich episode bodies in list state.
+- Load details on demand, bound rendered list windows and image caches, and reduce decorative rendering on low-RAM devices. Preserve user data and feature access.
+- Do not use `largeHeap` to hide memory regressions. Report physical low-end-device validation separately from host tests and Pixel checks.
+
+## Android visual baseline
+
+- Keep app-wide chrome and the canvas monochrome: black, white and neutral greys. Do not introduce a fixed mint/green tint or a coloured loading fallback.
+- Artwork supplies colour: softer saturated player surfaces, lighter pastel carousel cards with subtle strokes and full dominant-colour show pages. Secondary controls stay light and soft; reserve the saturated accent for play/pause and progress. Added decorative strokes belong only on the top carousel card. Icons use contrasting black/white ink.
+- Keep floating bottom controls over the content; use their live measured height only as trailing scroll padding, including Library grid and list layouts.
+- Group adjacent actions with native Material 3 Expressive connected buttons. Up Next reordering starts with a long press rather than a prominent drag handle.
+

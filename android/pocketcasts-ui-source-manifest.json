@@ -1,0 +1,119 @@
+{
+  "repository": "https://github.com/Automattic/pocket-casts-android",
+  "revision": "154161cf16c31208406043d6fcf6c0188cb13bc8",
+  "license": "MPL-2.0",
+  "covered_file": "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsUi.kt",
+  "upstream_files": [
+    {
+      "path": "modules/services/compose/src/main/java/au/com/shiftyjelly/pocketcasts/compose/components/PodcastItem.kt",
+      "sha256": "3a1151a31e662b10e889e0bdc4568347a26ebb9aac6946469bf66c9d7217caca"
+    },
+    {
+      "path": "modules/services/compose/src/main/java/au/com/shiftyjelly/pocketcasts/compose/episode/EpisodeRow.kt",
+      "sha256": "8ac504b8841622132bf0829f2b9748af3a44f2124e0c041e46e7e16eed2ecf67"
+    },
+    {
+      "path": "modules/services/compose/src/main/java/au/com/shiftyjelly/pocketcasts/compose/podcast/PodcastSelectGrid.kt",
+      "sha256": "0143f6bb9838ec619af0ca5f5a62fc9d93dea0f7f582bd397d3d645a9f5feefe"
+    },
+    {
+      "path": "modules/features/player/src/main/java/au/com/shiftyjelly/pocketcasts/player/view/nowplaying/PlayerControls.kt",
+      "sha256": "047e66f5168d7b98dcc6a269d18dd82ee79baec726779894310c84498593e7aa"
+    },
+    {
+      "path": "modules/features/player/src/main/java/au/com/shiftyjelly/pocketcasts/player/view/MiniPlayer.kt",
+      "sha256": "aeb0567ae5028285fc34043a7fc1a4a6668f7ea645e0d0e32b75b031783819f4"
+    },
+    {
+      "path": "modules/features/podcasts/src/main/java/au/com/shiftyjelly/pocketcasts/podcasts/view/podcast/PodcastHeader.kt",
+      "sha256": "91234810df9195a2584ccffec255e54803ce1832eb693288a2eef7e4afbd6851"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/ShiftyCustomAudio.kt",
+      "sha256": "1695e437e363155a59ec2ab05b990e1fbd058dc38f7c4ff91ab158068ccb579d"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/ShiftyAudioProcessorChain.kt",
+      "sha256": "98a725c9180bfa9fcbba4c2a8dda213ee4bc5d167aa5fe020cbc9d64b557e1bf"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/ShiftyTrimSilenceProcessor.kt",
+      "sha256": "3bcce7eec4966e601c766389524cebfbdb60692be67f1d26cf67f67a1b5ce329"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/ShiftyRenderersFactory.kt",
+      "sha256": "65911f359df3af3e0bc3d1dce2855e6b6573be866fab9dc1a2acab1488b03f53"
+    },
+    {
+      "path": "modules/features/podcasts/src/main/java/au/com/shiftyjelly/pocketcasts/podcasts/view/episode/DownloadButtonState.kt",
+      "sha256": "0e43e7e0ca0cd3a8e04d9828db36b543ca3b48a671b68922210a9f7c8edc35f9"
+    },
+    {
+      "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/type/EpisodeDownloadStatus.kt",
+      "sha256": "43f74aad1d0f53aea68037d87f278e0ccdcf8bc1e93cc74a86f4fae973a8233f"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/bookmark/BookmarkPlaybackTimeResolver.kt",
+      "sha256": "40fff4a96be0a90cc86ecd362e0449df54c771883a9f197da250afda5dbaf792"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/bookmark/BookmarkManagerImpl.kt",
+      "sha256": "f65e34a326ff6c9e915f9efca2bdb803c6f29f3c314f2eecebc71dac65216929"
+    },
+    {
+      "path": "modules/features/player/src/main/java/au/com/shiftyjelly/pocketcasts/player/view/UpNextTouchCallback.kt",
+      "sha256": "095ef4ed815ee87305f1bd73ed2eee1f84481c93667aa114c35bdb1aa9776885"
+    },
+    {
+      "path": "modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/helper/ShowNotesHelper.kt",
+      "sha256": "28d010dbf3621b8b359bd650c3eb4dcf2b4f8004ec3406791c2894c003e239e0"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/CachedLengthValidatingDataSource.kt",
+      "sha256": "4d68598eb66fafce89629152cc58831784eeace6d3e06319f46aa2d01a6c227a"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/PocketCastsLoadErrorHandlingPolicy.kt",
+      "sha256": "8f3a25420bbbf2642a00bd026691b263bee4f720a1106d8d5dfcbfe1c14f1333"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/download/AutoDownloadEpisodeProvider.kt",
+      "sha256": "48b574488fa15cb2cc294fe80210f8ee01ce9c05f4646369962f95cd05447788"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/podcast/FolderManagerImpl.kt",
+      "sha256": "469c3b25ca08858a46b43e4aa04080bf0aaa63f694fc38bd0d57f47943dee1fa"
+    },
+    {
+      "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/type/SmartRules.kt",
+      "sha256": "b8a599ceeedbcfcfde226a6ccf588990b8833c80241e6e8a614f7f1c658fd7e1"
+    },
+    {
+      "path": "modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/multiselect/MultiSelectHelper.kt",
+      "sha256": "419a7c22e74aff46d02e0ad33815ecdfbd3e1fdb40c27440d0bc8eedbb08349f"
+    }
+  ],
+  "covered_files": [
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsUi.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsAudioEffects.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsAudioChain.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSilenceProcessor.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsDownloads.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsBookmarks.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsQueue.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsShowNotes.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsCachedLengthValidatingDataSource.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsLoadErrorHandlingPolicy.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsAutoDownloadPolicy.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsFolderPolicy.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSmartRules.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSelectionPolicy.kt"
+  ],
+  "ios_behavior_reference": {
+    "paths": [
+      "ProjectBrink/Helpers/BrinkSilenceTrimmer.swift",
+      "ProjectBrink/Helpers/SilenceTrimLevel.swift"
+    ],
+    "adaptations": "Conservative 30-second bounded RMS histogram; voice 95th percentile minus32dB, never above upstream fixed threshold. Noise-floor gate omitted to favour retaining soft speech. Padding and EOF source-frame conservation fixes."
+  }
+}

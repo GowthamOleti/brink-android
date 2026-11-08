@@ -1,0 +1,90 @@
+package club.cred.brink
+
+import android.app.Application
+import android.app.DownloadManager
+import android.content.Context
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows
+import org.robolectric.shadow.api.Shadow
+import org.robolectric.shadows.ShadowDownloadManager
+import org.robolectric.annotation.Config
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], application = Application::class, manifest = Config.NONE)
+class BrinkAutomaticDownloadsTest {
+    private lateinit var context: Context
+    private fun episode(id: String = "episode") = Episode(id, "show", "Episode", "Show", "", "https://example.invalid/$id.mp3", 60, "", 0)
+    @Before fun setup() {
+        context = RuntimeEnvironment.getApplication()
+        BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
+        listOf("brink-native", "brink-progress", "brink-extras", "brink-downloads").forEach {
+            context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit()
+        }
+    }
+    @After fun teardown() { BrinkStorage.closeForTests() }
+    @Test fun manualRequestPromotesAutomaticFileWithoutDuplicatingAndProtectsItFromCleanup() {
+        val downloads = BrinkDownloads(context)
+        downloads.request(episode(), automatic = true, unmeteredOnly = true, expectedBytes = 10_000)
+        val first = downloads.lookup("episode")!!.downloadId
+        val request = Shadows.shadowOf(context.getSystemService(DownloadManager::class.java)).getRequest(first)
+        Shadow.extract<ShadowDownloadManager.ShadowRequest>(request).setStatus(DownloadManager.STATUS_PENDING)
+        assertEquals(setOf("episode"), downloads.automaticIds())
+        assertEquals(10_000L, downloads.automaticReservedBytes(downloads.snapshot()))
+        assertEquals(1, downloads.automaticCount("show"))
+        downloads.request(episode())
+        assertEquals(first, downloads.lookup("episode")!!.downloadId)
+        assertTrue(downloads.automaticIds().isEmpty())
+        assertFalse(downloads.removeAutomatic("episode") { false })
+    }
+    @Test fun failedAndMissingTransfersDoNotConsumeFutureAutomaticCapacity() {
+        val downloads = BrinkDownloads(context)
+        downloads.request(episode(), automatic = true, expectedBytes = 100_000)
+        val original = downloads.lookup("episode")!!
+        val failed = mapOf("episode" to original.copy(status = DownloadManager.STATUS_FAILED))
+        assertEquals(0, downloads.automaticCount("show", failed))
+        assertEquals(0L, downloads.automaticReservedBytes(failed))
+        assertEquals(0, downloads.automaticCount("show", emptyMap()))
+        assertEquals(0L, downloads.automaticReservedBytes(emptyMap()))
+        assertEquals(1, downloads.automaticCount("show", mapOf("episode" to original.copy(status = DownloadManager.STATUS_SUCCESSFUL))))
+    }
+    @Test fun explicitRemovalSuppressesAutomaticRequeueButManualDownloadRemainsAvailable() {
+        val downloads = BrinkDownloads(context)
+        downloads.request(episode(), automatic = true)
+        downloads.remove("episode")
+        downloads.request(episode(), automatic = true)
+        assertNull(downloads.lookup("episode"))
+        downloads.request(episode())
+        assertNotNull(downloads.lookup("episode"))
+        assertTrue(downloads.automaticIds().isEmpty())
+    }
+    @Test fun cleanupChecksLiveProtectionAndRestoreResetsOwnershipConservatively() {
+        val downloads = BrinkDownloads(context)
+        downloads.request(episode(), automatic = true)
+        assertFalse(downloads.removeAutomatic("episode") { true })
+        assertNotNull(downloads.lookup("episode"))
+        downloads.resetAutomaticOwnership()
+        assertFalse(downloads.removeAutomatic("episode") { false })
+        assertNotNull(downloads.lookup("episode"))
+    }
+    @Test fun automaticRemovalAndManualRequestsUseOneLockOrderAcrossInstances() {
+        val first = BrinkDownloads(context)
+        val second = BrinkDownloads(context)
+        val executor = Executors.newFixedThreadPool(2)
+        try {
+            val jobs = (0 until 10).map { index -> CompletableFuture.runAsync({
+                if (index % 2 == 0) first.request(episode("episode-$index"), automatic = true)
+                else BrinkStorage.transaction(context) { second.removeAutomatic("episode-${index - 1}") { true } }
+            }, executor) }
+            CompletableFuture.allOf(*jobs.toTypedArray()).get(5, TimeUnit.SECONDS)
+        } finally { executor.shutdownNow() }
+    }
+}

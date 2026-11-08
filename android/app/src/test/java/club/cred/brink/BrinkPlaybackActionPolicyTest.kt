@@ -1,0 +1,27 @@
+package club.cred.brink
+
+import androidx.media3.common.PlaybackException
+import org.junit.Assert.*
+import org.junit.Test
+
+class BrinkPlaybackActionPolicyTest {
+    @Test fun explicitBookmarkOrTimestampWinsEvenForCompletedOrEndedEpisode() {
+        assertEquals(295_000L, BrinkPlaybackActionPolicy.requestedPosition(295_000L, replaying = true))
+        assertEquals(0L, BrinkPlaybackActionPolicy.requestedPosition(0L, replaying = true))
+    }
+    @Test fun ordinaryCompletedEpisodeRestartsWhileUnfinishedEpisodeKeepsItsResumePolicy() {
+        assertEquals(0L, BrinkPlaybackActionPolicy.requestedPosition(null, replaying = true))
+        assertNull(BrinkPlaybackActionPolicy.requestedPosition(null, replaying = false))
+    }
+    @Test fun retryKeepsNativePositionIncludingAnIntentionalSeekToZero() {
+        assertEquals(295_000L, BrinkPlaybackActionPolicy.retryPosition(295_000L, 280_000L))
+        assertEquals(0L, BrinkPlaybackActionPolicy.retryPosition(0L, 280_000L))
+        assertEquals(280_000L, BrinkPlaybackActionPolicy.retryPosition(-1L, 280_000L))
+    }
+    @Test fun playbackErrorsDescribeRecoverableSourceFailuresWithoutExposingRawProviderErrors() {
+        val network = BrinkPlaybackActionPolicy.errorMessage(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
+        val missing = BrinkPlaybackActionPolicy.errorMessage(PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND)
+        assertTrue(network.contains("connection")); assertTrue(missing.contains("download or stream"))
+        assertNotEquals(network, missing)
+    }
+}

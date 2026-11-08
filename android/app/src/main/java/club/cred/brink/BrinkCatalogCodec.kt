@@ -1,0 +1,77 @@
+package club.cred.brink
+
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** One metadata header or one episode at a time. Legacy reads preserve their raw text verbatim. */
+internal object BrinkCatalogCodec {
+    private fun safeArtwork(value: Int): Int = value.takeIf {
+        it == R.drawable.masters || it == R.drawable.dailybreak || it == R.drawable.vergecast
+    } ?: R.drawable.vergecast
+
+    fun header(show: Show): JSONObject = JSONObject().put("id", show.id).put("title", show.title)
+        .put("publisher", show.publisher).put("category", show.category).put("description", show.description)
+        .put("artwork", show.artwork).put("feedUrl", show.feedUrl).put("artworkUrl", show.artworkUrl)
+
+    fun episode(episode: Episode): JSONObject = JSONObject().put("id", episode.id).put("showId", episode.showId)
+        .put("title", episode.title).put("showTitle", episode.showTitle).put("description", episode.description)
+        .put("audio", episode.audio).put("duration", episode.durationSeconds).put("date", episode.date)
+        .put("notesHtml", episode.notesHtml).put("artwork", episode.artwork).put("artworkUrl", episode.artworkUrl)
+        .put("feedUrl", episode.feedUrl).put("guid", episode.guid).put("publishedAt", episode.publishedAt)
+        .put("link", episode.link).put("chaptersUrl", episode.chaptersUrl).put("transcripts", JSONArray(episode.transcriptUrls))
+        .put("chapters", JSONArray().apply {
+            episode.chapters.forEach { chapter ->
+                put(JSONObject().put("start", chapter.startMs).put("title", chapter.title).put("url", chapter.url)
+                    .put("artworkUrl", chapter.artworkUrl))
+            }
+        })
+
+    fun show(header: JSONObject, episodes: List<Episode>): Show = Show(
+        header.getString("id"), header.getString("title"), header.optString("publisher"), header.optString("category"),
+        header.optString("description"), safeArtwork(header.optInt("artwork", R.drawable.vergecast)), episodes,
+        header.optString("feedUrl"), header.optString("artworkUrl"))
+
+    @Suppress("UNUSED_PARAMETER") // Legacy episodes carry their own required showId/showTitle; never synthesize or rewrite IDs.
+    fun episode(json: JSONObject, header: JSONObject, detailsLoaded: Boolean = true): Episode {
+        val row = if (detailsLoaded) json else preview(json)
+        val transcripts = row.optJSONArray("transcripts") ?: JSONArray()
+        val chapters = row.optJSONArray("chapters") ?: JSONArray()
+        return Episode(row.getString("id"), row.getString("showId"), row.getString("title"), row.optString("showTitle"),
+            row.optString("description"), row.getString("audio"), row.optLong("duration"), row.optString("date"),
+            safeArtwork(row.optInt("artwork", R.drawable.vergecast)), row.optString("artworkUrl"), row.optString("feedUrl"),
+            row.optString("guid"), row.optLong("publishedAt"), List(transcripts.length()) { transcripts.getString(it) },
+            List(chapters.length()) { index -> chapters.getJSONObject(index).let {
+                Chapter(it.optLong("start"), it.optString("title"), it.optString("url"), it.optString("artworkUrl"))
+            } }, row.optString("link"), row.optString("chaptersUrl"), notesHtml = row.optString("notesHtml"), detailsLoaded = detailsLoaded)
+    }
+
+    /** Small browse row: no rich notes or chapter payload. IDs and media URLs stay exact. */
+    fun preview(raw: JSONObject): JSONObject = JSONObject().apply {
+        // Whitelist browse fields: an unknown legacy rich-body field must not leak into previews.
+        for (key in listOf("id", "showId", "title", "showTitle", "audio", "duration", "date", "artwork", "artworkUrl",
+            "feedUrl", "guid", "publishedAt", "link", "chaptersUrl", "transcripts")) {
+            if (raw.has(key)) put(key, raw.get(key))
+        }
+        put("description", previewText(raw.optString("description")))
+        put("notesHtml", "")
+        put("chapters", JSONArray())
+    }
+    private fun previewText(value: String): String {
+        if (value.length <= 500) return value
+        val end = if (Character.isHighSurrogate(value[499]) && Character.isLowSurrogate(value[500])) 499 else 500
+        return value.substring(0, end)
+    }
+    fun uiEpisode(episode: Episode): Episode = if (!episode.detailsLoaded) episode else
+        episode.copy(description = previewText(episode.description), notesHtml = "", chapters = emptyList(), detailsLoaded = false)
+    fun uiShow(show: Show): Show = if (show.episodes.none { it.detailsLoaded }) show else
+        show.copy(episodes = show.episodes.map(::uiEpisode))
+
+    /** Explicit compatibility/export shape. Normal repository loading/saving must use structured rows. */
+    fun legacyShow(show: Show): JSONObject = header(show).put("episodes", JSONArray().apply {
+        show.episodes.forEach { put(episode(it)) }
+    })
+    fun legacyShow(json: JSONObject): Show {
+        val entries = json.optJSONArray("episodes") ?: JSONArray()
+        return show(json, List(entries.length()) { episode(entries.getJSONObject(it), json) })
+    }
+}

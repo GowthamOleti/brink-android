@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark"><meta name="description" content="Brink's private, local Material 3 component reference library.">
+  <title>Brink Material Library</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to components</a>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">b</span><span>brink<span class="brand-sub">MATERIAL LIBRARY</span></span></a>
+    <div class="sidebar-label">BROWSE BY FAMILY</div><nav id="categories" aria-label="Component families"></nav>
+    <div class="sidebar-foot"><span class="local-dot"></span> Local workspace<br><span>Web studies · Android references</span></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="breadcrumb">Design system <span>/</span> <strong>Components</strong></span><div class="appearance"><button id="pin-filter" class="text-control" aria-pressed="false">Pinned <span id="pin-count">0</span></button><button id="theme" class="icon-control" aria-label="Switch to dark theme" title="Switch theme">◐</button><select id="palette" aria-label="Preview palette"><option value="neutral">Black & white</option><option value="artwork">Artwork accent</option></select></div></header>
+    <main>
+      <div class="intro"><div><div class="eyebrow">BRINK / ANDROID / MATERIAL 3</div><h1>A shared language<br>for every interaction.</h1><p>Explore a component, try its states, then send its reference ID.<br>One precise reference is all we need.</p></div><div class="intro-meta"><span id="total-count">—</span><span>component studies<br>with Android API references</span></div></div>
+      <div class="notice"><span>ⓘ</span><p>These are interactive <strong>web studies</strong>, not native Compose renders. Native Compose remains authoritative for shapes, physics and haptics; these web previews do not reproduce them. Kotlin snippets are integration sketches.</p></div>
+      <div class="search-toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search component, API, or ID…" autocomplete="off"><kbd>/</kbd></label><span id="result-count" aria-live="polite"></span><select id="status" aria-label="Component type"><option value="all">All components</option><option value="expressive">Expressive studies</option><option value="app">Used in Brink</option></select></div>
+      <div class="section-heading"><h2 id="family-heading">All components</h2><button id="reset" class="text-control">Reset filters ↗</button></div>
+      <section id="catalog" class="catalog" aria-label="Material component previews"></section>
+      <div id="empty" class="empty" hidden><h2>No matching studies</h2><p>Try a component name such as “chip”, an API name, or an ID.</p><button class="button filled" id="empty-reset">Clear filters</button></div>
+      <footer>Brink internal design reference · No account, analytics, or network data required.<br><a href="https://developer.android.com/develop/ui/compose/components" target="_blank" rel="noreferrer">Android Material component guide ↗</a> <span>·</span> <a href="https://developer.android.com/jetpack/androidx/releases/compose-material3" target="_blank" rel="noreferrer">Material 3 release notes ↗</a></footer>
+    </main>
+  </div>
+  <dialog id="inspector"><div class="inspector-top"><span class="eyebrow" id="inspect-id"></span><button id="close-inspector" class="icon-control" aria-label="Close component details">×</button></div><h2 id="inspect-name"></h2><p id="inspect-usage"></p><div id="inspect-preview" class="preview inspector-preview"></div><div class="detail-grid"><div><span class="detail-label">ANDROID API</span><code id="inspect-api"></code></div><div><span class="detail-label">BRINK SOURCE</span><code id="inspect-source"></code></div></div><div class="snippet-heading"><h3>Kotlin integration sketch</h3><button id="copy-kotlin" class="text-control">Copy Kotlin</button></div><pre><code id="inspect-code"></code></pre><div class="inspector-actions"><button id="copy-reference" class="button filled">Copy reference</button><button id="copy-link" class="button outlined">Copy link</button><a id="inspect-docs" class="button text" href="https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary" target="_blank" rel="noreferrer">Official Android docs ↗</a></div></dialog>
+  <dialog id="demo-dialog"><div class="dialog-icon">◷</div><h2>Set a sleep timer?</h2><p>Playback will pause after 30 minutes. This is a local demonstration.</p><div class="dialog-actions"><button class="button text" data-close-demo>Cancel</button><button class="button filled" data-close-demo>Set timer</button></div></dialog>
+  <dialog id="demo-sheet" class="bottom-sheet"><div class="drag-handle"></div><h2>Episode actions</h2><p>Choose what happens next.</p><button class="menu-item" data-close-demo>▷ Play next</button><button class="menu-item" data-close-demo>＋ Add to playlist</button><button class="menu-item" data-close-demo>⇩ Download episode</button></dialog>
+  <div id="toast" role="status" aria-live="polite"></div><script type="module" src="app.js"></script>
+</body></html>

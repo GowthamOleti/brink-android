@@ -1,0 +1,244 @@
+package club.cred.brink
+
+import org.xml.sax.Attributes
+import org.xml.sax.InputSource
+import org.xml.sax.SAXException
+import org.xml.sax.helpers.DefaultHandler
+import java.io.FilterReader
+import java.io.Reader
+import java.io.StringReader
+import java.security.MessageDigest
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import javax.xml.parsers.SAXParserFactory
+
+/** Streaming RSS/Atom/OPML parser. Keeps one item's bounded text, never a feed DOM. */
+object BrinkFeedParser {
+    fun stableId(value: String): String {
+        val bytes = MessageDigest.getInstance("SHA-256").digest(value.toByteArray())
+        val hex = "0123456789abcdef"
+        return buildString(32) { for (index in 0 until 16) { val byte = bytes[index].toInt() and 255; append(hex[byte ushr 4]); append(hex[byte and 15]) } }
+    }
+    private val markup = Regex("<[^>]+>")
+    private val whitespace = Regex("\\s+")
+    fun clean(raw: String): String = raw.replace(markup, " ").replace("&amp;", "&")
+        .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'")
+        .replace(whitespace, " ").trim()
+    fun timeMs(raw: String): Long {
+        val parts = raw.trim().replace(',', '.').split(':')
+        return (parts.fold(0.0) { total, part -> total * 60 + (part.toDoubleOrNull() ?: 0.0) } * 1000).toLong().coerceAtLeast(0)
+    }
+    private fun date(raw: String): Long = runCatching { Instant.parse(raw).toEpochMilli() }
+        .recoverCatching { ZonedDateTime.parse(raw, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() }.getOrDefault(0)
+    private fun name(local: String?, qualified: String?): String = local.orEmpty().ifBlank { qualified.orEmpty().substringAfter(':') }.lowercase(Locale.ROOT)
+    private fun Attributes.attr(name: String): String = getValue(name).orEmpty()
+    private fun Attributes.audio(): String = attr("url").takeIf { attr("type").startsWith("audio/") || attr("medium") == "audio" }.orEmpty()
+
+    /** Reject declarations before the XML implementation can resolve any external entity. */
+    private class GuardedReader(reader: Reader) : FilterReader(reader) {
+        private val patterns = arrayOf("<!DOCTYPE", "<!ENTITY")
+        private val matched = IntArray(patterns.size)
+        private fun inspect(value: Char) {
+            val c = if (value in 'a'..'z') value.uppercaseChar() else value
+            patterns.forEachIndexed { index, pattern ->
+                matched[index] = if (c == pattern[matched[index]]) matched[index] + 1 else if (c == '<') 1 else 0
+                require(matched[index] != pattern.length) { "Unsupported feed document" }
+            }
+        }
+        override fun read(): Int = super.read().also { if (it >= 0) inspect(it.toChar()) }
+        override fun read(buffer: CharArray, offset: Int, length: Int): Int = super.read(buffer, offset, length).also { count ->
+            for (i in 0 until count.coerceAtLeast(0)) inspect(buffer[offset + i])
+        }
+    }
+    private fun read(reader: Reader, handler: DefaultHandler) {
+        val factory = SAXParserFactory.newInstance().apply { isNamespaceAware = true }
+        for (feature in listOf("http://xml.org/sax/features/external-general-entities", "http://xml.org/sax/features/external-parameter-entities",
+            "http://apache.org/xml/features/nonvalidating/load-external-dtd")) runCatching { factory.setFeature(feature, false) }
+        runCatching { factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
+        val parser = factory.newSAXParser().xmlReader
+        parser.contentHandler = handler
+        parser.errorHandler = handler
+        parser.entityResolver = org.xml.sax.EntityResolver { _, _ -> throw SAXException("External entities are disabled") }
+        try { parser.parse(InputSource(GuardedReader(reader))) }
+        catch (failure: SAXException) { throw IllegalArgumentException("This document is not supported podcast XML", failure) }
+    }
+    fun parse(xml: String, original: Show): Show = parse(StringReader(xml), original)
+    fun parse(reader: Reader, original: Show): Show {
+        val handler = FeedHandler(original)
+        read(reader, handler)
+        return handler.result()
+    }
+
+    private class Capture(val name: String, val depth: Int, val limit: Int, val rich: Boolean) {
+        private val exactIdentity = name == "guid" || name == "id"
+        private val buffer = StringBuilder()
+        fun append(value: String) {
+            val remaining = limit - buffer.length
+            require(!exactIdentity || value.length <= remaining) { "Publisher episode identifier is too long" }
+            if (remaining > 0) buffer.append(value, 0, minOf(value.length, remaining))
+        }
+        fun append(chars: CharArray, start: Int, length: Int, nested: Boolean) {
+            require(!exactIdentity || length <= limit - buffer.length) { "Publisher episode identifier is too long" }
+            if (buffer.length >= limit) return
+            if (rich && nested) append(String(chars, start, length).replace("&", "&amp;").replace("<", "&lt;"))
+            else buffer.append(chars, start, minOf(length, limit - buffer.length))
+        }
+        fun text(): String {
+            if (buffer.isNotEmpty() && Character.isHighSurrogate(buffer.last())) buffer.setLength(buffer.length - 1)
+            return buffer.toString().trim()
+        }
+    }
+    private class Item(val depth: Int) {
+        val values = linkedMapOf<String, String>()
+        var directEnclosure = ""
+        var linkedEnclosure = ""
+        var contentEnclosure = ""
+        var link = ""
+        var image = ""
+        var chaptersUrl = ""
+        val transcripts = arrayListOf<String>()
+        val chapters = arrayListOf<Chapter>()
+    }
+    private data class Existing(val index: Int, val episode: Episode)
+    private data class Parsed(val episode: Episode, val usesShowArtwork: Boolean)
+    private class FeedHandler(private val original: Show) : DefaultHandler() {
+        private var depth = 0
+        private var root = ""
+        private var channelDepth = -1
+        private var item: Item? = null
+        private var capture: Capture? = null
+        private val values = linkedMapOf<String, String>()
+        private var showImage = ""
+        private val episodes = arrayListOf<Parsed>()
+        private val audioIndex = HashMap<String, Existing>()
+        private val guidIndex = HashMap<String, Existing>()
+        private val dateLabel = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH).withZone(ZoneId.systemDefault())
+        init {
+            original.episodes.forEachIndexed { index, episode ->
+                audioIndex.putIfAbsent(episode.audio, Existing(index, episode))
+                if (episode.guid.isNotBlank()) guidIndex.putIfAbsent(episode.guid, Existing(index, episode))
+            }
+        }
+        override fun startElement(uri: String?, localName: String?, qName: String?, attrs: Attributes) {
+            depth++
+            val tag = name(localName, qName)
+            if (depth == 1) {
+                root = tag
+                require(root == "rss" || root == "feed") { "This URL does not contain a supported RSS or Atom podcast feed" }
+                if (root == "feed") channelDepth = 1
+            }
+            if (root == "rss" && depth == 2 && tag == "channel") channelDepth = 2
+            if (channelDepth > 0 && depth == channelDepth + 1 && (tag == "item" || tag == "entry")) item = Item(depth)
+            val current = item
+            val active = capture
+            if (active != null && depth > active.depth) {
+                if (active.rich) {
+                    active.append("<$tag")
+                    for (i in 0 until attrs.length) {
+                        val key = attrs.getLocalName(i).ifBlank { attrs.getQName(i).substringAfter(':') }
+                        val value = attrs.getValue(i).replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;")
+                        active.append(" $key=\"$value\"")
+                    }
+                    active.append(">")
+                }
+                return
+            }
+            val base = current?.depth ?: channelDepth
+            if (base < 0) return
+            if (depth == base + 1) {
+                when (tag) {
+                    "enclosure" -> if (current != null && current.directEnclosure.isBlank()) current.directEnclosure = attrs.attr("url")
+                    "link" -> if (current != null) {
+                        if (attrs.attr("rel") == "enclosure") {
+                            if (current.linkedEnclosure.isBlank()) current.linkedEnclosure = attrs.attr("href")
+                        } else if (current.link.isBlank()) current.link = attrs.attr("href")
+                    }
+                    "content" -> if (current != null && current.contentEnclosure.isBlank()) current.contentEnclosure = attrs.audio()
+                    "image" -> {
+                        val image = attrs.attr("href").ifBlank { attrs.attr("url") }
+                        if (current != null) { if (current.image.isBlank()) current.image = image }
+                        else if (showImage.isBlank()) showImage = image
+                    }
+                    "transcript" -> if (current != null && attrs.attr("url").isNotBlank()) current.transcripts += attrs.attr("url")
+                    "chapters" -> if (current != null && current.chaptersUrl.isBlank()) current.chaptersUrl = attrs.attr("url")
+                }
+                if (tag in setOf("title", "author", "managingeditor", "guid", "id", "pubdate", "published", "updated", "duration", "description", "encoded", "summary", "content", "subtitle", "link", "logo", "icon")) {
+                    val rich = tag in setOf("description", "encoded", "summary", "content")
+                    capture = Capture(tag, depth, if (rich) 500_000 else 20_000, rich)
+                }
+            } else if (tag == "url" && depth == base + 2) {
+                capture = Capture("image-url", depth, 20_000, false)
+            } else if (tag == "chapter" && current != null && depth == current.depth + 2) {
+                current.chapters += Chapter(timeMs(attrs.attr("start")), attrs.attr("title"), attrs.attr("href"),
+                    BrinkChapterArtworkPolicy.resolveUrl(attrs.attr("image"), original.feedUrl).orEmpty())
+            }
+        }
+        override fun characters(chars: CharArray, start: Int, length: Int) { capture?.append(chars, start, length, depth > (capture?.depth ?: depth)) }
+        override fun endElement(uri: String?, localName: String?, qName: String?) {
+            val tag = name(localName, qName)
+            val active = capture
+            if (active != null) {
+                if (depth == active.depth) {
+                    val text = active.text()
+                    if (active.name == "image-url") {
+                        if (item != null) { if (item!!.image.isBlank()) item!!.image = text }
+                        else if (showImage.isBlank()) showImage = text
+                    } else (item?.values ?: values).putIfAbsent(active.name, text)
+                    capture = null
+                } else if (depth > active.depth && active.rich) active.append("</$tag>")
+            }
+            if (item?.depth == depth && (tag == "item" || tag == "entry")) {
+                finish(requireNotNull(item)); item = null
+            }
+            depth--
+        }
+        private fun finish(item: Item) {
+            val rawAudio = item.directEnclosure.ifBlank { item.linkedEnclosure.ifBlank { item.contentEnclosure } }
+            require(rawAudio.length <= 20_000) { "Publisher audio URL is too long" }
+            require(item.transcripts.size <= 100 && item.chapters.size <= 10_000) { "Publisher metadata has too many entries" }
+            if (!rawAudio.startsWith("https://") && !rawAudio.startsWith("http://")) return
+            val audio = if (rawAudio.startsWith("http://")) "https://" + rawAudio.removePrefix("http://") else rawAudio
+            val guid = item.values["guid"].orEmpty().ifBlank { item.values["id"].orEmpty() }
+            val existing = listOfNotNull(audioIndex[rawAudio], audioIndex[audio], guidIndex[guid]).minByOrNull { it.index }?.episode
+            val rawDate = item.values["pubdate"].orEmpty().ifBlank { item.values["published"].orEmpty().ifBlank { item.values["updated"].orEmpty() } }
+            val published = date(rawDate)
+            val body = item.values["encoded"].orEmpty().ifBlank { item.values["description"].orEmpty().ifBlank { item.values["summary"].orEmpty().ifBlank { item.values["content"].orEmpty() } } }
+            val ownArtwork = item.image.ifBlank { item.values["logo"].orEmpty().ifBlank { item.values["icon"].orEmpty() } }
+            val episode = Episode(existing?.id ?: stableId(original.feedUrl + "|" + guid.ifBlank { rawAudio }), original.id,
+                clean(item.values["title"].orEmpty()).ifBlank { "Untitled episode" }, original.title, clean(body).take(500_000), audio,
+                timeMs(item.values["duration"].orEmpty()) / 1000,
+                if (published > 0) dateLabel.format(Instant.ofEpochMilli(published)) else rawDate, original.artwork,
+                artworkUrl = ownArtwork, feedUrl = original.feedUrl, guid = guid, publishedAt = published,
+                transcriptUrls = item.transcripts, chapters = item.chapters,
+                link = item.values["link"].orEmpty().ifBlank { item.link }, chaptersUrl = item.chaptersUrl, notesHtml = body.take(200_000))
+            episodes += Parsed(episode, ownArtwork.isBlank())
+        }
+        fun result(): Show {
+            require(channelDepth > 0) { "This RSS document has no podcast channel" }
+            val title = clean(values["title"].orEmpty()).ifBlank { original.title }
+            val image = showImage.ifBlank { values["logo"].orEmpty().ifBlank { values["icon"].orEmpty().ifBlank { original.artworkUrl } } }
+            return original.copy(title = title, publisher = values["author"].orEmpty().ifBlank { values["managingeditor"].orEmpty().ifBlank { original.publisher } },
+                description = clean(values["description"].orEmpty().ifBlank { values["subtitle"].orEmpty() }).ifBlank { original.description },
+                artworkUrl = image, episodes = episodes.map { parsed -> parsed.episode.copy(showTitle = title,
+                    artworkUrl = if (parsed.usesShowArtwork) image else parsed.episode.artworkUrl) }.distinctBy { it.id }.sortedByDescending { it.publishedAt })
+        }
+    }
+    fun parseOpml(xml: String): List<String> = parseOpml(StringReader(xml))
+    fun parseOpml(reader: Reader): List<String> {
+        val urls = linkedSetOf<String>()
+        var depth = 0
+        read(reader, object : DefaultHandler() {
+            override fun startElement(uri: String?, localName: String?, qName: String?, attributes: Attributes) {
+                depth++
+                val tag = name(localName, qName)
+                if (depth == 1) require(tag == "opml") { "Choose a valid OPML subscriptions file" }
+                if (tag == "outline") attributes.attr("xmlUrl").takeIf { it.startsWith("https://") || it.startsWith("http://") }?.let(urls::add)
+            }
+            override fun endElement(uri: String?, localName: String?, qName: String?) { depth-- }
+        })
+        return urls.toList()
+    }
+}

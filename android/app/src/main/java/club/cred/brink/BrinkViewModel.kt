@@ -1,0 +1,1172 @@
+package club.cred.brink
+
+import android.app.Application
+import android.app.DownloadManager
+import android.content.ComponentName
+import android.net.Uri
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.media3.common.*
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.util.concurrent.CompletableFuture
+import kotlin.coroutines.resume
+import kotlin.coroutines.resumeWithException
+
+data class RestorePreview(val shows: Int, val episodes: Int, val bookmarks: Int, val playlists: Int,
+    val createdAt: Long, val recovery: Boolean = false)
+
+/** Durable app state; publisher and directory responses enrich the same catalog as saved items. */
+data class BrinkState(
+    val shows: List<Show> = emptyList(), val current: Episode? = null,
+    val liked: Set<String> = emptySet(), val followed: Set<String> = emptySet(),
+    val showPreferences: Map<String, BrinkShowPreferences> = emptyMap(),
+    val downloadAutomation: BrinkDownloadAutomationSettings = BrinkDownloadAutomationSettings(),
+    val skipBackSeconds: Int = 30, val skipForwardSeconds: Int = 30,
+    val playlists: List<Playlist> = emptyList(), val playlistEpisodeId: String? = null,
+    val folders: List<BrinkFolder> = emptyList(), val smartPlaylists: List<BrinkSmartPlaylist> = emptyList(),
+    val bulkWorking: Boolean = false,
+    val bookmarks: List<Bookmark> = emptyList(), val queue: List<String> = emptyList(),
+    val playing: Boolean = false, val buffering: Boolean = false, val connected: Boolean = false,
+    val playbackError: String? = null,
+    val positionMs: Long = 0, val durationMs: Long = 0, val speed: Float = 1f,
+    val haptics: Boolean = true, val dynamicColor: Boolean = false,
+    val sleepUntil: Long? = null, val error: String? = null,
+    val pendingRestore: RestorePreview? = null, val restoring: Boolean = false,
+    val hasRecovery: Boolean = false, val loadFailed: Boolean = false,
+    val loaded: Boolean = false, val refreshing: Boolean = false, val loadingShows: Set<String> = emptySet(),
+    val showLoadErrors: Map<String, String> = emptyMap(),
+    val searching: Boolean = false, val searchResults: List<String> = emptyList(),
+    val searchShows: List<Show> = emptyList(), val searchQuery: String = "", val searchError: String? = null,
+    val discovering: Boolean = false, val discoveries: List<String> = emptyList(),
+    val discoveryShows: List<Show> = emptyList(), val discoveryError: String? = null,
+    val downloads: Map<String, OfflineDownload> = emptyMap(), val meteredDownloads: Boolean = true,
+    val history: List<ListeningEntry> = emptyList(), val resumes: Map<String, ListeningEntry> = emptyMap(), val completed: Set<String> = emptySet(), val totalListeningMs: Long = 0,
+    val skipSilence: Boolean = false, val volumeBoost: Boolean = false,
+    val transcript: List<TranscriptCue> = emptyList(), val transcriptLoading: Boolean = false,
+    val transcriptEpisodeId: String? = null, val transcriptError: String? = null,
+    val chapters: List<Chapter> = emptyList(), val chaptersEpisodeId: String? = null, val chaptersLoading: Boolean = false, val chaptersError: String? = null,
+)
+
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+class BrinkViewModel(application: Application) : AndroidViewModel(application) {
+    private val collectionsStore by lazy { BrinkCollectionsStore(application) }
+    private var collectionEditGeneration = 0L
+    private var libraryEditGeneration = 0L
+    private var bulkJob: Job? = null
+    private val preferences by lazy { BrinkStorage.preferences(application, "brink-native") }
+    private val repository = BrinkRepository(application)
+    private val showPreferencesStore by lazy { BrinkShowPreferencesStore(application) }
+    private val downloadStore by lazy { BrinkDownloads(application) }
+    private val progressStore by lazy { BrinkProgress(application) }
+    private val playbackStore by lazy { BrinkPlaybackStore(application) }
+    private var pendingBackup: BrinkPreparedBackup? = null
+    private var backupPreviewGeneration = 0L
+    private val libraryJobs = mutableSetOf<Job>()
+    private val catalogMutex = Mutex()
+    private val mutableState = MutableStateFlow(BrinkState())
+    val state = mutableState.asStateFlow()
+    private var controller: MediaController? = null
+    private var searchJob: Job? = null
+    private val searchGate = BrinkSearchRequestGate()
+    private var activeSearchKey: String? = null
+    private var discoveryJob: Job? = null
+    private val discoveryGate = BrinkSearchRequestGate()
+    private var transcriptJob: Job? = null
+    private val transcriptGate = BrinkSearchRequestGate()
+    private val chapterGate = BrinkSearchRequestGate()
+    private var chapterJob: Job? = null
+    private var lastProgressRevision = -1L
+    private var lastCatalogRevision = -1L
+    private var savedPlaybackForRestore: PlaybackSnapshot? = null
+    private var savedPlaybackRevision: PlaybackStorageRevision? = null
+    private var savedPlaybackEpoch = -1L
+    private var savedPlaybackTimeline = -1L
+    private var timelineRevision = 0L
+    @Volatile private var episodeIndex: Map<String, Episode> = emptyMap()
+    private fun indexEpisodes(shows: List<Show>) = shows.asSequence().flatMap { it.episodes.asSequence() }.associateBy { it.id }
+    private var progressIntentGeneration = 0L
+    private val pendingProgressWrites = mutableSetOf<Long>()
+    private var playIntentGeneration = 0L
+    private var pendingPlayJob: Job? = null
+    private var playerRestored = false
+    private val controllerFuture = MediaController.Builder(application,
+        SessionToken(application, ComponentName(application, BrinkPlaybackService::class.java))).buildAsync()
+    private val listener = object : Player.Listener {
+        override fun onEvents(player: Player, events: Player.Events) {
+            if (events.contains(Player.EVENT_TIMELINE_CHANGED) || events.contains(Player.EVENT_MEDIA_ITEM_TRANSITION)) timelineRevision++
+            syncPlayer()
+        }
+        override fun onPlayerError(error: PlaybackException) {
+            mutableState.update { it.copy(playbackError = BrinkPlaybackActionPolicy.errorMessage(error.errorCode)) }
+        }
+        override fun onPlayerErrorChanged(error: PlaybackException?) {
+            mutableState.update { it.copy(playbackError = error?.let { failure -> BrinkPlaybackActionPolicy.errorMessage(failure.errorCode) }) }
+        }
+    }
+    init {
+        viewModelScope.launch {
+            try {
+                val shows = withContext(Dispatchers.IO) {
+                    // Download ownership validation can wait for a catalog migration. Never
+                    // acquire these stores from the Activity/ViewModel constructor on main.
+                    preferences; downloadStore; progressStore; playbackStore
+                    repository.cachedShows().also { episodeIndex = indexEpisodes(it) }
+                }
+                mutableState.update { it.copy(shows = shows) }
+                readPreferences(); readProgress(); pollDownloads()
+                val recovery = withContext(Dispatchers.IO) { BrinkStorage.hasRecoveryPoint(getApplication()) }
+                mutableState.update { it.copy(loaded = true, hasRecovery = recovery) }
+                // The service owns guarded startup restoration; never race it with a second UI plan.
+                syncPlayer()
+            } catch (error: CancellationException) { throw error }
+            catch (_: Exception) {
+                val recovery = withContext(Dispatchers.IO) { runCatching { BrinkStorage.hasRecoveryPoint(getApplication()) }.getOrDefault(false) }
+                mutableState.update { it.copy(loaded = true, loadFailed = true, hasRecovery = recovery,
+                    error = "Your saved library could not load. Restore a backup to recover it; the saved data has been kept.") }
+            }
+        }
+        controllerFuture.addListener({
+            runCatching { controllerFuture.get() }.onSuccess {
+                controller = it; it.addListener(listener); syncPlayer()
+            }.onFailure { message("Playback could not connect. Reopen Brink to retry.") }
+        }, ContextCompat.getMainExecutor(application))
+        viewModelScope.launch {
+            var tick = 0
+            while (isActive) {
+                if (mutableState.value.loaded && !mutableState.value.restoring && !mutableState.value.loadFailed) { syncPlayer(); readProgress() }
+                if (mutableState.value.loaded && !mutableState.value.loadFailed) {
+                    mutableState.update { it.copy(sleepUntil = preferences.getLong("sleepUntil", 0).takeIf { d -> d > 0 }) }
+                }
+                if (++tick % 4 == 0 && mutableState.value.loaded) {
+                    readBackgroundCatalogUpdates()
+                    pollDownloads()
+                }
+                delay(500)
+            }
+        }
+    }
+    private suspend fun readPreferences(force: Boolean = false) {
+        val epoch = BrinkStorage.restoreEpoch()
+        val timeline = timelineRevision
+        val (read, saved, revision) = withContext(Dispatchers.IO) {
+            BrinkStorage.transaction(getApplication()) {
+                val values = preferences.all
+                val bookmarkJson = JSONArray(values["bookmarks"]?.let { it as String } ?: "[]")
+                val bookmarks = List(bookmarkJson.length()) { i -> bookmarkJson.getJSONObject(i).let {
+                    Bookmark(it.getString("episode"), it.getLong("position"), it.optString("note"))
+                } }
+                val playlistJson = JSONArray(values["playlists"]?.let { it as String } ?: "[]")
+                val playlists = List(playlistJson.length()) { i -> playlistJson.getJSONObject(i).let { obj ->
+                    val entries = obj.getJSONArray("episodes")
+                    Playlist(obj.getString("id"), obj.getString("name"), List(entries.length()) { entries.getString(it) })
+                } }
+                @Suppress("UNCHECKED_CAST")
+                val liked = (values["liked"] as Set<String>?).orEmpty().toSet()
+                @Suppress("UNCHECKED_CAST")
+                val followed = (values["followed"] as Set<String>?).orEmpty().toSet()
+                val playback = playbackStore.snapshot()
+                val collections = collectionsStore.snapshot()
+                Triple(BrinkState(folders = collections.folders, smartPlaylists = collections.smartPlaylists, liked = liked, followed = followed, showPreferences = showPreferencesStore.snapshot(), downloadAutomation = BrinkDownloadAutomation.settings(getApplication()), bookmarks = bookmarks, playlists = playlists,
+                    queue = playback.queue, haptics = values["haptics"]?.let { it as Boolean } ?: true,
+                    dynamicColor = values["dynamicColor"]?.let { it as Boolean } ?: false,
+                    skipSilence = values["skipSilence"]?.let { it as Boolean } ?: false,
+                    volumeBoost = values["volumeBoost"]?.let { it as Boolean } ?: false,
+                    meteredDownloads = downloadStore.metered()), playback, BrinkStorage.playbackRevision())
+            }
+        }
+        if (epoch != BrinkStorage.restoreEpoch() || (!force && mutableState.value.restoring)) return
+        savedPlaybackForRestore = saved
+        savedPlaybackRevision = revision
+        savedPlaybackEpoch = epoch
+        savedPlaybackTimeline = timeline
+        mutableState.update { it.copy(liked = read.liked, followed = read.followed, bookmarks = read.bookmarks,
+            playlists = read.playlists, folders = read.folders, smartPlaylists = read.smartPlaylists, showPreferences = read.showPreferences, downloadAutomation = read.downloadAutomation, queue = read.queue, haptics = read.haptics, dynamicColor = read.dynamicColor,
+            skipSilence = read.skipSilence, volumeBoost = read.volumeBoost, meteredDownloads = read.meteredDownloads) }
+    }
+    private suspend fun readProgress(force: Boolean = false) {
+        if (!force && pendingProgressWrites.isNotEmpty()) return
+        val intent = progressIntentGeneration
+        val epoch = BrinkStorage.restoreEpoch()
+        val previousRevision = lastProgressRevision
+        val result = withContext(Dispatchers.IO) {
+            BrinkStorage.transaction(getApplication()) {
+                val revision = progressStore.revision()
+                if (!force && revision == previousRevision) null else revision to progressStore.snapshot()
+            }
+        } ?: return
+        if (epoch != BrinkStorage.restoreEpoch() || intent != progressIntentGeneration || (!force && mutableState.value.restoring)) return
+        lastProgressRevision = result.first
+        val snapshot = result.second
+        mutableState.update { it.copy(history = snapshot.history, resumes = snapshot.resumes, completed = snapshot.completed, totalListeningMs = snapshot.totalMs) }
+    }
+    /** Cancellation of an observer must not cancel an already accepted durable write. */
+    private suspend fun <T> CompletableFuture<T>.awaitDurably(): T = suspendCancellableCoroutine { continuation ->
+        whenComplete { value, failure ->
+            if (failure == null) continuation.resume(value)
+            else continuation.resumeWithException(failure.cause ?: failure)
+        }
+    }
+    private fun enqueueMutation(action: () -> Unit): CompletableFuture<Unit?> {
+        val epoch = BrinkStorage.restoreEpoch()
+        val result = BrinkPersistenceExecutor.mutate(getApplication(), epoch, action)
+        viewModelScope.launch {
+            try { result.awaitDurably() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) message("Your change could not be saved. Please try again.") }
+        }
+        return result
+    }
+    private fun enqueueProgress(action: () -> Unit): CompletableFuture<Unit?> {
+        val ticket = ++progressIntentGeneration
+        val epoch = BrinkStorage.restoreEpoch()
+        pendingProgressWrites += ticket
+        val result = BrinkPersistenceExecutor.mutate(getApplication(), epoch, action)
+        viewModelScope.launch {
+            try { result.awaitDurably() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) message("Listening progress could not be saved. Please try again.") }
+            finally {
+                pendingProgressWrites -= ticket
+                if (isActive && pendingProgressWrites.isEmpty() && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                    try { readProgress() }
+                    catch (cancelled: CancellationException) { throw cancelled }
+                    catch (_: Exception) { message("Your saved listening progress could not be read. It has been kept for recovery.") }
+                }
+            }
+        }
+        return result
+    }
+    /** Background feed/download jobs publish a catalog revision; never reload on playback ticks. */
+    private suspend fun readBackgroundCatalogUpdates() {
+        val before = BrinkStorage.playbackRevision().library
+        val epoch = BrinkStorage.restoreEpoch()
+        if (before == lastCatalogRevision || mutableState.value.restoring || mutableState.value.loadFailed) return
+        try {
+            val (shows, version) = withContext(Dispatchers.IO) {
+                BrinkStorage.transaction(getApplication()) {
+                    repository.cachedShows() to BrinkStorage.playbackRevision().library
+                }
+            }
+            if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring || version != BrinkStorage.playbackRevision().library) return
+            if (shows !== mutableState.value.shows) {
+                val updatedIndex = withContext(Dispatchers.Default) { indexEpisodes(shows) }
+                if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring || version != BrinkStorage.playbackRevision().library) return
+                episodeIndex = updatedIndex
+                mutableState.update { it.copy(shows = shows) }
+            }
+            lastCatalogRevision = version
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { lastCatalogRevision = before /* Retain the last readable UI until the next committed revision. */ }
+    }
+
+    private suspend fun pollDownloads() {
+        val downloads = withContext(Dispatchers.IO) { downloadStore.snapshot() }
+        mutableState.update { it.copy(downloads = downloads) }
+    }
+    private fun restorePlayer() {
+        val player = controller ?: return
+        val s = mutableState.value
+        if (!s.loaded || playerRestored) return
+        val saved = savedPlaybackForRestore ?: return
+        val currentRevision = BrinkStorage.playbackRevision()
+        if (savedPlaybackEpoch != BrinkStorage.restoreEpoch() || savedPlaybackTimeline != timelineRevision ||
+            savedPlaybackRevision != currentRevision) return
+        playerRestored = true
+        if (player.currentMediaItem != null) return
+        val current = s.shows.flatMap { it.episodes }.find { it.id == saved.currentId } ?: return
+        val all = s.shows.flatMap { it.episodes }.associateBy { it.id }
+        check(saved.queue.all { it in all }) { "Saved queue contains unavailable episodes" }
+        player.setMediaItems((listOf(current) + saved.queue.map { all.getValue(it) }).map(::mediaItem),
+            0, if (current.id in s.completed) 0 else saved.positionMs)
+        // Restoring a session never starts playback or streams until Play is pressed.
+    }
+    private fun syncPlayer() {
+        val player = controller ?: return
+        if (!mutableState.value.loaded || mutableState.value.restoring || mutableState.value.loadFailed) return
+        val current = player.currentMediaItem?.mediaId?.let { episodeIndex[it] }
+        val queue = if (current == null) mutableState.value.queue else
+            (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+        mutableState.update { it.copy(current = current, connected = true, playing = player.isPlaying,
+            buffering = player.playbackState == Player.STATE_BUFFERING, positionMs = player.currentPosition.coerceAtLeast(0),
+            durationMs = player.duration.takeIf { d -> d > 0 } ?: ((current?.durationSeconds ?: 0) * 1000),
+            speed = player.playbackParameters.speed, queue = queue,
+            skipBackSeconds = showPreferences(current?.showId.orEmpty()).skipBackSeconds,
+            skipForwardSeconds = showPreferences(current?.showId.orEmpty()).skipForwardSeconds,
+            playbackError = player.playerError?.let { failure -> BrinkPlaybackActionPolicy.errorMessage(failure.errorCode) }) }
+    }
+    internal fun episodePreview(id: String): Episode? = episodeIndex[id]
+
+    private fun mediaItem(episode: Episode): MediaItem {
+        val offline = mutableState.value.downloads[episode.id]?.localUri
+        return episodeMediaItem(getApplication(), episode, offline)
+    }
+    fun play(episode: Episode, positionMs: Long? = null) {
+        val player = controller ?: return
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        val ticket = ++playIntentGeneration
+        pendingPlayJob?.cancel()
+        pendingPlayJob = null
+        val epoch = BrinkStorage.restoreEpoch()
+        val ended = player.currentMediaItem?.mediaId == episode.id && player.playbackState == Player.STATE_ENDED
+        val replay = ended || episode.id in mutableState.value.completed
+        if (replay) {
+            val mutation = enqueueProgress { progressStore.replay(episode.id) }
+            pendingPlayJob = viewModelScope.launch {
+                try {
+                    if (mutation.awaitDurably() == null || ticket != playIntentGeneration || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return@launch
+                    startPlaying(episode, positionMs, replay = true, ended = ended)
+                } catch (cancelled: CancellationException) { throw cancelled }
+                catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch()) message("This episode could not restart. Please try again.") }
+            }
+        } else startPlaying(episode, positionMs, replay = false, ended = ended)
+    }
+    private fun startPlaying(episode: Episode, positionMs: Long?, replay: Boolean, ended: Boolean) {
+        val player = controller ?: return
+        val requestedPosition = BrinkPlaybackActionPolicy.requestedPosition(positionMs, replay || ended).let { requested ->
+            if (positionMs == null && requested == 0L) BrinkShowPlaybackPolicy.initialPosition(0, showPreferences(episode.showId).skipIntroSeconds) else requested
+        }
+        val resolved = mediaItem(episode)
+        if (player.currentMediaItem?.mediaId == episode.id) {
+            if (player.currentMediaItem?.localConfiguration?.uri != resolved.localConfiguration?.uri) {
+                val s = mutableState.value
+                val remaining = s.queue.mapNotNull { episodeIndex[it] }
+                player.setMediaItems(listOf(resolved) + remaining.map(::mediaItem), 0, requestedPosition ?: if (replay) 0 else player.currentPosition)
+            } else if (requestedPosition != null || replay) player.seekTo((requestedPosition ?: 0).coerceAtLeast(0))
+            if (player.playbackState == Player.STATE_IDLE || ended) player.prepare()
+            player.play()
+        } else {
+            val s = mutableState.value
+            val queue = s.queue.filter { it != episode.id }.mapNotNull { episodeIndex[it] }
+            val savedResume = requestedPosition ?: mutableState.value.resumes[episode.id]?.positionMs ?: 0L
+            val resume = if (requestedPosition == null) BrinkShowPlaybackPolicy.initialPosition(savedResume, showPreferences(episode.showId).skipIntroSeconds) else savedResume
+            player.setMediaItems((listOf(episode) + queue).map(::mediaItem), 0, resume)
+            player.prepare(); player.play()
+        }
+        mutableState.update { it.copy(error = null) }; syncPlayer()
+    }
+    /** Retry the current source without rebuilding its queue or applying replay-from-zero semantics. */
+    fun retryPlayback() {
+        val player = controller ?: return
+        if (mutableState.value.restoring || mutableState.value.loadFailed || player.currentMediaItem == null) return
+        ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
+        val position = BrinkPlaybackActionPolicy.retryPosition(player.currentPosition, mutableState.value.positionMs)
+        player.prepare()
+        if (player.currentPosition != position) player.seekTo(position)
+        player.play()
+        syncPlayer()
+    }
+    fun togglePlayback() {
+        if (pendingPlayJob?.isActive == true) {
+            ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
+            return
+        }
+        val player = controller ?: return
+        if (player.isPlaying) player.pause() else mutableState.value.current?.let { play(it) }
+    }
+    fun playPlaylist(id: String) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
+        val player = controller ?: return
+        val s = mutableState.value
+        val playlist = s.playlists.find { it.id == id } ?: return
+        val episodes = playlist.episodeIds.mapNotNull { episodeIndex[it] }
+        if (episodes.isEmpty()) return
+        player.setMediaItems(episodes.map(::mediaItem), 0,
+            BrinkShowPlaybackPolicy.initialPosition(0, showPreferences(episodes.first().showId).skipIntroSeconds))
+        player.prepare(); player.play(); syncPlayer(); persist()
+    }
+    fun seek(position: Long) { controller?.seekTo(position.coerceIn(0, mutableState.value.durationMs.coerceAtLeast(0))) }
+    fun skip(seconds: Int) { seek(mutableState.value.positionMs + seconds * 1000L) }
+    fun setSpeed(speed: Float) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        val current = mutableState.value.current
+        if (current != null && showPreferences(current.showId).customPlayback) {
+            updateShowPreferences(current.showId) { it.copy(speed = speed) }; return
+        }
+        controller?.setPlaybackSpeed(speed)
+        enqueueMutation { preferences.edit().putFloat("speed", speed).commit() }
+    }
+    fun sleep(minutes: Int?) {
+        val deadline = minutes?.let { System.currentTimeMillis() + it * 60_000L }
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        enqueueMutation { preferences.edit().apply { if (deadline == null) remove("sleepUntil") else putLong("sleepUntil", deadline) }.commit() }
+        mutableState.update { it.copy(sleepUntil = deadline) }
+    }
+    fun enqueue(episode: Episode, next: Boolean = false) {
+        val player = controller ?: return
+        val s = mutableState.value
+        if (episode.id == s.current?.id) return
+        if (episode.id in s.queue) removeQueued(episode.id)
+        mutableState.update { it.copy(queue = if (next) listOf(episode.id) + it.queue else it.queue + episode.id) }
+        if (player.currentMediaItem != null) {
+            if (next) player.addMediaItem(player.currentMediaItemIndex + 1, mediaItem(episode)) else player.addMediaItem(mediaItem(episode))
+        }
+        if (player.currentMediaItem == null) saveDetachedQueue(mutableState.value.queue)
+    }
+    fun removeQueued(id: String) {
+        val player = controller ?: return
+        val index = (player.currentMediaItemIndex + 1 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).mediaId == id }
+        mutableState.update { it.copy(queue = it.queue - id) }; if (index != null) player.removeMediaItem(index)
+        if (player.currentMediaItem == null) saveDetachedQueue(mutableState.value.queue)
+    }
+    fun moveQueue(id: String, direction: Int) {
+        val from = mutableState.value.queue.indexOf(id)
+        val to = from + direction
+        if (from < 0 || to !in mutableState.value.queue.indices) return
+        moveQueuedTo(id, to)
+    }
+    /** Commit one timeline move on drop, never a sequence of writes during pointer movement. */
+    fun moveQueuedTo(id: String, targetIndex: Int) {
+        val player = controller ?: return
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        val active = player.currentMediaItem != null
+        val pending = if (active) (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+            else mutableState.value.queue
+        val reordered = BrinkQueueOrder.move(pending, id, targetIndex)
+        if (reordered == pending) return
+        val from = pending.indexOf(id)
+        val to = reordered.indexOf(id)
+        mutableState.update { it.copy(queue = reordered) }
+        if (active) player.moveMediaItem(player.currentMediaItemIndex + 1 + from, player.currentMediaItemIndex + 1 + to)
+        else saveDetachedQueue(reordered)
+    }
+    private fun saveDetachedQueue(queue: List<String>) {
+        val snapshot = queue.toList()
+        enqueueMutation {
+            // Playback may start while this pending-queue write waits; its service snapshot then owns the timeline.
+            if (playbackStore.snapshot().currentId == null) playbackStore.detachedQueue(snapshot)
+        }
+    }
+    fun like(id: String) { mutableState.update { it.copy(liked = toggle(it.liked, id)) }; persist() }
+    fun showPreferences(id: String): BrinkShowPreferences = mutableState.value.showPreferences[id] ?: BrinkShowPreferences()
+    fun updateShowPreferences(id: String, transform: (BrinkShowPreferences) -> BrinkShowPreferences) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        val value = transform(showPreferences(id)).validated()
+        mutableState.update { it.copy(showPreferences = if (value == BrinkShowPreferences()) it.showPreferences - id else it.showPreferences + (id to value)) }
+        enqueueMutation { showPreferencesStore.save(id, value) }
+        syncPlayer()
+    }
+    fun updateDownloadAutomation(transform: (BrinkDownloadAutomationSettings) -> BrinkDownloadAutomationSettings) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        val value = transform(mutableState.value.downloadAutomation).validated()
+        mutableState.update { it.copy(downloadAutomation = value) }
+        enqueueMutation { BrinkDownloadAutomation.saveSettings(getApplication(), value) }
+    }
+    fun toggleShowPriority(id: String) = updateShowPreferences(id) { it.copy(priority = !it.priority) }
+    fun follow(id: String) { mutableState.update { it.copy(followed = toggle(it.followed, id)) }; persist() }
+    fun bookmark() {
+        val s = mutableState.value; val id = s.current?.id ?: return
+        if (s.bookmarks.any { it.episodeId == id && kotlin.math.abs(it.positionMs - s.positionMs) < 1000 }) return
+        mutableState.update { it.copy(bookmarks = it.bookmarks + Bookmark(id, s.positionMs)) }; persist(); message("Moment bookmarked")
+    }
+    fun editBookmark(bookmark: Bookmark, note: String) { mutableState.update { it.copy(bookmarks = it.bookmarks.map { b -> if (b == bookmark) b.copy(note = note.trim()) else b }) }; persist() }
+    fun removeBookmark(bookmark: Bookmark) { mutableState.update { it.copy(bookmarks = it.bookmarks - bookmark) }; persist() }
+    fun haptics(enabled: Boolean) { mutableState.update { it.copy(haptics = enabled) }; persist() }
+    fun dynamicColor(enabled: Boolean) { mutableState.update { it.copy(dynamicColor = enabled) }; persist() }
+    fun skipSilence(enabled: Boolean) { mutableState.update { it.copy(skipSilence = enabled) }; persist() }
+    fun volumeBoost(enabled: Boolean) { mutableState.update { it.copy(volumeBoost = enabled) }; persist() }
+    fun meteredDownloads(enabled: Boolean) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        mutableState.update { it.copy(meteredDownloads = enabled) }; enqueueMutation { downloadStore.setMetered(enabled) }
+    }
+    fun markCompleted(id: String) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        val completed = id !in mutableState.value.completed
+        mutableState.update { it.copy(completed = if (completed) it.completed + id else it.completed - id,
+            resumes = if (completed) it.resumes else it.resumes - id) }
+        enqueueProgress { progressStore.markCompleted(id, completed) }
+    }
+    fun clearHistory() {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        mutableState.update { it.copy(history = emptyList(), totalListeningMs = 0) }
+        enqueueProgress { progressStore.clearHistory() }
+    }
+    fun dismissError() { mutableState.update { it.copy(error = null) } }
+    fun message(text: String) { mutableState.update { it.copy(error = text) } }
+    fun download(episode: Episode) { work { withContext(Dispatchers.IO) { downloadStore.request(episode) }; pollDownloads(); message("Download added") } }
+    fun removeDownload(id: String) { work { withContext(Dispatchers.IO) { downloadStore.remove(id) }; pollDownloads() } }
+
+    private fun work(action: suspend () -> Unit): Job {
+        val job = viewModelScope.launch(start = CoroutineStart.LAZY) {
+            try { action() } catch (cancel: CancellationException) { throw cancel }
+            catch (error: Exception) { message(error.message?.take(180) ?: "Something went wrong. Please try again.") }
+        }
+        libraryJobs += job
+        job.invokeOnCompletion { libraryJobs.remove(job) }
+        job.start()
+        return job
+    }
+    private suspend fun mergeShows(incoming: List<Show>) {
+        catalogMutex.withLock {
+            currentCoroutineContext().ensureActive()
+            // Once publication begins, keep the committed catalog and visible state consistent
+            // even if navigation cancels the publisher request that produced these rows.
+            withContext(Dispatchers.IO + NonCancellable) {
+                check(!mutableState.value.loadFailed) { "Recover your saved library before changing the catalog" }
+                val old = mutableState.value.shows.associateBy { it.id }.toMutableMap()
+                incoming.forEach { show ->
+                    val existing = old[show.id]
+                    old[show.id] = if (show.episodes.isEmpty() && existing != null) show.copy(episodes = existing.episodes, description = existing.description) else show
+                }
+                val shows = old.values.toList()
+                if (shows == mutableState.value.shows) return@withContext
+                repository.saveShows(shows)
+                val summaries = shows.map(BrinkCatalogCodec::uiShow)
+                episodeIndex = indexEpisodes(summaries)
+                mutableState.update { it.copy(shows = BrinkShowLoadingPolicy.preserveNewSelections(summaries, it.shows)) }
+            }
+        }
+    }
+    private val refreshedShows = mutableMapOf<String, Long>()
+    private var visibleShowId: String? = null
+    private var visibleShowJob: Job? = null
+    private var visibleLoadingId: String? = null
+    private var visibleLoadToken: Any? = null
+    fun closeShowExcept(id: String? = null) {
+        if (visibleShowId != id) {
+            visibleShowJob?.cancel()
+            visibleShowJob = null
+            visibleLoadingId?.let { old -> mutableState.update { it.copy(loadingShows = it.loadingShows - old) } }
+            visibleLoadingId = null
+            visibleLoadToken = null
+            visibleShowId = null
+        }
+    }
+    /** Resolve one directory row on selection; prefix search results stay session-only. */
+    fun openShow(id: String): String? {
+        val state = mutableState.value
+        if (state.restoring || state.loadFailed) return null
+        val show = BrinkShowLoadingPolicy.resolveSelection(id, state.shows, state.searchShows, state.discoveryShows) ?: return null
+        val saved = state.shows.find { it.id == show.id }
+        val resolvedId = show.id
+        if (saved == null) {
+            // Publish the selected metadata immediately so routing never waits for disk or RSS.
+            mutableState.update { it.copy(shows = it.shows + show) }
+            work {
+                catalogMutex.withLock {
+                    withContext(Dispatchers.IO + NonCancellable) {
+                        val shows = mutableState.value.shows
+                        repository.saveShows(shows)
+                        episodeIndex = indexEpisodes(shows)
+                    }
+                }
+            }
+        }
+        if (visibleShowId == resolvedId) return resolvedId
+        closeShowExcept()
+        visibleShowId = resolvedId
+        // A successful empty feed is still fresh; revisiting it must not refetch in a loop.
+        val shouldFetch = BrinkShowLoadingPolicy.shouldFetch(show.feedUrl, refreshedShows[resolvedId], android.os.SystemClock.elapsedRealtime())
+        if (!shouldFetch || resolvedId in mutableState.value.loadingShows) return resolvedId
+        mutableState.update { it.copy(loadingShows = it.loadingShows + resolvedId, showLoadErrors = it.showLoadErrors - resolvedId) }
+        val token = Any()
+        visibleLoadToken = token
+        visibleLoadingId = resolvedId
+        visibleShowJob = work {
+            try {
+                delay(250)
+                val refreshed = repository.refresh(show)
+                currentCoroutineContext().ensureActive()
+                mergeShows(listOf(refreshed))
+                refreshedShows[resolvedId] = android.os.SystemClock.elapsedRealtime()
+                if (visibleLoadToken === token) mutableState.update { it.copy(showLoadErrors = it.showLoadErrors - resolvedId) }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (visibleLoadToken === token) BrinkShowLoadingPolicy.failureMessage(failure)?.let { error ->
+                    mutableState.update { it.copy(showLoadErrors = it.showLoadErrors + (resolvedId to error)) }
+                }
+            } finally {
+                if (visibleLoadToken === token) {
+                    mutableState.update { it.copy(loadingShows = it.loadingShows - resolvedId) }
+                    visibleLoadingId = null
+                    visibleLoadToken = null
+                }
+            }
+        }
+        return resolvedId
+    }
+    fun refreshShow(id: String) {
+        val show = mutableState.value.shows.find { it.id == id } ?: return
+        if (mutableState.value.restoring || mutableState.value.loadFailed || id in mutableState.value.loadingShows) return
+        mutableState.update { it.copy(loadingShows = it.loadingShows + id, showLoadErrors = it.showLoadErrors - id) }
+        work {
+            try {
+                mergeShows(listOf(repository.refresh(show)))
+                refreshedShows[id] = android.os.SystemClock.elapsedRealtime()
+                mutableState.update { it.copy(showLoadErrors = it.showLoadErrors - id) }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                BrinkShowLoadingPolicy.failureMessage(failure)?.let { error ->
+                    mutableState.update { it.copy(showLoadErrors = it.showLoadErrors + (id to error)) }
+                }
+            } finally { mutableState.update { it.copy(loadingShows = it.loadingShows - id) } }
+        }
+    }
+    fun refreshLibrary() {
+        if (mutableState.value.refreshing || mutableState.value.restoring || mutableState.value.loadFailed) return
+        mutableState.update { it.copy(refreshing = true) }
+        work {
+            try {
+                val shows = mutableState.value.shows.filter { it.id in mutableState.value.followed }
+                var successes = 0
+                var alreadyLoading = 0
+                var withoutFeed = 0
+                for (saved in shows) {
+                    currentCoroutineContext().ensureActive()
+                    val show = mutableState.value.shows.find { it.id == saved.id } ?: saved
+                    if (show.id in mutableState.value.loadingShows) { alreadyLoading++; continue }
+                    if (show.feedUrl.isBlank()) { withoutFeed++; continue }
+                    mutableState.update { it.copy(loadingShows = it.loadingShows + show.id, showLoadErrors = it.showLoadErrors - show.id) }
+                    try {
+                        mergeShows(listOf(repository.refresh(show)))
+                        currentCoroutineContext().ensureActive()
+                        refreshedShows[show.id] = android.os.SystemClock.elapsedRealtime()
+                        mutableState.update { it.copy(showLoadErrors = it.showLoadErrors - show.id) }
+                        successes++
+                    } catch (cancelled: CancellationException) { throw cancelled }
+                    catch (failure: Exception) {
+                        currentCoroutineContext().ensureActive()
+                        BrinkShowLoadingPolicy.failureMessage(failure)?.let { error ->
+                            mutableState.update { it.copy(showLoadErrors = it.showLoadErrors + (show.id to error)) }
+                        }
+                    } finally { mutableState.update { it.copy(loadingShows = it.loadingShows - show.id) } }
+                }
+                message(BrinkShowLoadingPolicy.refreshSummary(shows.size, successes, alreadyLoading, withoutFeed))
+            } finally { mutableState.update { it.copy(refreshing = false) } }
+        }
+    }
+    fun stopSearch() {
+        searchGate.advance()
+        searchJob?.cancel()
+        searchJob = null
+        activeSearchKey = null
+        discoveryGate.advance()
+        discoveryJob?.cancel()
+        discoveryJob = null
+        mutableState.update { it.copy(searching = false, discovering = false) }
+    }
+    fun searchRemote(query: String, immediate: Boolean = false) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        val key = BrinkSearchPolicy.requestKey(query)
+        if (!immediate && key == activeSearchKey && (searchJob?.isActive == true || mutableState.value.searchQuery == key)) return
+        val ticket = searchGate.advance()
+        searchJob?.cancel()
+        activeSearchKey = key
+        if (key.length < 2) {
+            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = emptyList(), searchResults = emptyList(), searchError = null) }
+            if (key.isBlank()) loadDiscover()
+            return
+        }
+        discoveryGate.advance()
+        discoveryJob?.cancel()
+        discoveryJob = null
+        mutableState.update { it.copy(discovering = false) }
+        repository.cachedSearch(query)?.let { cached ->
+            mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = cached, searchResults = cached.map(Show::id), searchError = null) }
+            return
+        }
+        mutableState.update { it.copy(searching = true, searchQuery = key, searchError = null,
+            searchShows = if (it.searchQuery == key) it.searchShows else emptyList(),
+            searchResults = if (it.searchQuery == key) it.searchResults else emptyList()) }
+        searchJob = viewModelScope.launch {
+            try {
+                if (!immediate) delay(250)
+                val shows = repository.search(query, mutableState.value.shows)
+                ensureActive()
+                if (searchGate.accepts(ticket)) mutableState.update {
+                    it.copy(searchQuery = key, searchShows = shows, searchResults = shows.map(Show::id), searchError = null)
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (searchGate.acceptsFailure(ticket, failure)) mutableState.update {
+                    it.copy(searchError = "Online search could not load. Your saved catalog is still searchable.")
+                }
+            } finally {
+                if (searchGate.accepts(ticket)) mutableState.update { it.copy(searching = false) }
+            }
+        }
+    }
+    fun loadDiscover(force: Boolean = false) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed || mutableState.value.discovering || (!force && mutableState.value.discoveryShows.isNotEmpty())) return
+        val ticket = discoveryGate.advance()
+        mutableState.update { it.copy(discovering = true, discoveryError = null) }
+        discoveryJob = work {
+            try {
+                val shows = repository.discover(knownShows = mutableState.value.shows, force = force)
+                currentCoroutineContext().ensureActive()
+                if (discoveryGate.accepts(ticket)) mutableState.update { it.copy(discoveryShows = shows, discoveries = shows.map(Show::id), discoveryError = null) }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (discoveryGate.acceptsFailure(ticket, failure)) mutableState.update {
+                    it.copy(discoveryError = "Podcast discovery could not load. Retry, or search your saved library.")
+                }
+            } finally { if (discoveryGate.accepts(ticket)) mutableState.update { it.copy(discovering = false) } }
+        }
+    }
+    fun addFeed(url: String) { work { val show = repository.addFeed(url); mergeShows(listOf(show)); mutableState.update { it.copy(followed = it.followed + show.id) }; persist(); message("Following ${show.title}") } }
+    fun loadTranscript(episode: Episode) {
+        val ticket = transcriptGate.advance()
+        transcriptJob?.cancel()
+        mutableState.update { it.copy(transcriptEpisodeId = episode.id, transcript = emptyList(), transcriptLoading = true, transcriptError = null) }
+        transcriptJob = viewModelScope.launch {
+            try {
+                val cues = repository.transcript(episode)
+                ensureActive()
+                if (transcriptGate.accepts(ticket) && mutableState.value.transcriptEpisodeId == episode.id) mutableState.update { it.copy(transcript = cues) }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (transcriptGate.acceptsFailure(ticket, failure) && mutableState.value.transcriptEpisodeId == episode.id) mutableState.update {
+                    it.copy(transcriptError = "The publisher transcript could not load. Check your connection and retry.")
+                }
+            } finally {
+                if (transcriptGate.accepts(ticket) && mutableState.value.transcriptEpisodeId == episode.id) mutableState.update { it.copy(transcriptLoading = false) }
+            }
+        }
+    }
+    fun loadChapters(episode: Episode) {
+        if (chapterJob?.isActive == true && mutableState.value.chaptersEpisodeId == episode.id) return
+        val ticket = chapterGate.advance()
+        chapterJob?.cancel()
+        mutableState.update { it.copy(chaptersEpisodeId = episode.id, chapters = episode.chapters, chaptersLoading = true, chaptersError = null) }
+        chapterJob = viewModelScope.launch {
+            try {
+                val chapters = repository.chapters(episode)
+                ensureActive()
+                if (chapterGate.accepts(ticket) && mutableState.value.chaptersEpisodeId == episode.id) mutableState.update { it.copy(chapters = chapters) }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (chapterGate.acceptsFailure(ticket, failure) && mutableState.value.chaptersEpisodeId == episode.id) mutableState.update {
+                    it.copy(chaptersError = "Chapters could not load. Check your connection and retry.")
+                }
+            } finally {
+                if (chapterGate.accepts(ticket) && mutableState.value.chaptersEpisodeId == episode.id) mutableState.update { it.copy(chaptersLoading = false) }
+            }
+        }
+    }
+    private fun saveCollections(value: BrinkCollections) {
+        val state = mutableState.value
+        if (state.restoring || state.loadFailed || !state.loaded) return
+        val known = state.shows.mapTo(HashSet()) { it.id }
+        try { BrinkCollectionsStore.validate(value) { it in known } }
+        catch (_: IllegalArgumentException) { message("Choose a valid name and shows for this collection."); return }
+        val previous = BrinkCollections(state.folders, state.smartPlaylists)
+        val ticket = ++collectionEditGeneration
+        val epoch = BrinkStorage.restoreEpoch()
+        mutableState.update { it.copy(folders = value.folders, smartPlaylists = value.smartPlaylists) }
+        val write = enqueueMutation { collectionsStore.save(value) }
+        viewModelScope.launch {
+            try { write.awaitDurably() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                val durable = withContext(Dispatchers.IO) { runCatching { collectionsStore.snapshot() }.getOrDefault(previous) }
+                if (ticket == collectionEditGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring)
+                    mutableState.update { it.copy(folders = durable.folders, smartPlaylists = durable.smartPlaylists) }
+            }
+        }
+    }
+    fun saveFolder(id: String?, name: String, showIds: List<String>) {
+        val state = mutableState.value
+        val folder = BrinkFolder(id ?: java.util.UUID.randomUUID().toString(), name.trim(), showIds.distinct())
+        val folders = club.cred.brink.thirdparty.PocketCastsFolderPolicy.upsert(state.folders, folder)
+        saveCollections(BrinkCollections(folders, state.smartPlaylists))
+    }
+    fun deleteFolder(id: String) {
+        val state = mutableState.value
+        if (state.smartPlaylists.any { it.rules.folderId == id }) {
+            message("Edit the smart playlists using this folder before deleting it."); return
+        }
+        saveCollections(BrinkCollections(state.folders.filterNot { it.id == id }, state.smartPlaylists))
+    }
+    fun moveFolder(id: String, direction: Int) {
+        val state = mutableState.value
+        saveCollections(BrinkCollections(club.cred.brink.thirdparty.PocketCastsFolderPolicy.move(state.folders, id, direction), state.smartPlaylists))
+    }
+    fun saveSmartPlaylist(id: String?, name: String, rules: BrinkSmartRules) {
+        val state = mutableState.value
+        val playlist = BrinkSmartPlaylist(id ?: java.util.UUID.randomUUID().toString(), name.trim(), rules)
+        val existing = state.smartPlaylists.indexOfFirst { it.id == playlist.id }
+        val values = state.smartPlaylists.toMutableList().apply { if (existing < 0) add(playlist) else set(existing, playlist) }
+        saveCollections(BrinkCollections(state.folders, values))
+    }
+    fun deleteSmartPlaylist(id: String) {
+        val state = mutableState.value
+        saveCollections(BrinkCollections(state.folders, state.smartPlaylists.filterNot { it.id == id }))
+    }
+
+    /** Caller presents queue replacement confirmation; keep the amount of native timeline work bounded. */
+    fun playEpisodeBatch(ids: List<String>) {
+        val state = mutableState.value
+        if (state.restoring || state.loadFailed || !state.loaded) return
+        val player = controller ?: return
+        val episodes = ids.asSequence().distinct().take(100).mapNotNull { episodeIndex[it] }.toList()
+        if (episodes.isEmpty()) return
+        ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
+        player.setMediaItems(episodes.map(::mediaItem), 0,
+            BrinkShowPlaybackPolicy.initialPosition(0, showPreferences(episodes.first().showId).skipIntroSeconds))
+        player.prepare(); player.play(); syncPlayer()
+    }
+
+    fun bulkEpisodes(ids: List<String>, action: BrinkBulkAction) {
+        launchBulk(ids) { selected, epoch ->
+            when (action) {
+                BrinkBulkAction.PlayNext, BrinkBulkAction.PlayLast -> {
+                    val player = controller ?: error("Wait for playback to connect before changing Up Next.")
+                    val currentId = player.currentMediaItem?.mediaId
+                    val accepted = selected.filter { it != currentId }
+                    val pending = if (currentId == null) mutableState.value.queue else
+                        (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+                    val next = action == BrinkBulkAction.PlayNext
+                    val merged = BrinkBulkQueuePolicy.merge(pending, accepted, currentId, next)
+                    if (currentId == null) {
+                        mutableState.update { it.copy(queue = merged) }
+                        saveDetachedQueue(merged)
+                    } else {
+                        val chosen = accepted.toSet()
+                        val indexes = (player.currentMediaItemIndex + 1 until player.mediaItemCount)
+                            .filter { player.getMediaItemAt(it).mediaId in chosen }.sortedDescending()
+                        // Remove contiguous ranges from the end, retaining the active item and its position.
+                        var end = -1; var start = -1
+                        for (index in indexes) {
+                            if (end < 0) { end = index + 1; start = index }
+                            else if (index == start - 1) start = index
+                            else { player.removeMediaItems(start, end); end = index + 1; start = index }
+                        }
+                        if (end >= 0) player.removeMediaItems(start, end)
+                        val items = accepted.mapNotNull { episodeIndex[it] }.map(::mediaItem)
+                        if (items.isNotEmpty()) player.addMediaItems(if (next) player.currentMediaItemIndex + 1 else player.mediaItemCount, items)
+                        syncPlayer()
+                    }
+                    accepted.size to (selected.size - accepted.size)
+                }
+                BrinkBulkAction.RemoveFromQueue -> {
+                    val player = controller ?: error("Wait for playback to connect before changing Up Next.")
+                    val chosen = selected.toSet()
+                    val pending = if (player.currentMediaItem == null) mutableState.value.queue else
+                        (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+                    val removed = pending.count { it in chosen }
+                    if (player.currentMediaItem == null) {
+                        val remaining = pending.filterNot { it in chosen }
+                        mutableState.update { it.copy(queue = remaining) }; saveDetachedQueue(remaining)
+                    } else {
+                        val indexes = (player.currentMediaItemIndex + 1 until player.mediaItemCount)
+                            .filter { player.getMediaItemAt(it).mediaId in chosen }.sortedDescending()
+                        var end = -1; var start = -1
+                        for (index in indexes) {
+                            if (end < 0) { end = index + 1; start = index }
+                            else if (index == start - 1) start = index
+                            else { player.removeMediaItems(start, end); end = index + 1; start = index }
+                        }
+                        if (end >= 0) player.removeMediaItems(start, end)
+                        syncPlayer()
+                    }
+                    removed to (selected.size - removed)
+                }
+                BrinkBulkAction.MarkPlayed, BrinkBulkAction.MarkUnplayed -> {
+                    enqueueProgress { progressStore.markManyCompleted(selected, action == BrinkBulkAction.MarkPlayed) }.awaitDurably()
+                    if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) readProgress()
+                    selected.size to 0
+                }
+                BrinkBulkAction.Like, BrinkBulkAction.Unlike -> {
+                    val previous = mutableState.value.liked
+                    val liked = if (action == BrinkBulkAction.Like) previous + selected else previous - selected.toSet()
+                    val ticket = ++libraryEditGeneration
+                    mutableState.update { it.copy(liked = liked) }
+                    try { enqueueMutation { check(preferences.edit().putStringSet("liked", liked).commit()) }.awaitDurably() }
+                    catch (cancelled: CancellationException) { throw cancelled }
+                    catch (failure: Exception) {
+                        if (ticket == libraryEditGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring)
+                            mutableState.update { it.copy(liked = preferences.getStringSet("liked", emptySet()).orEmpty().toSet()) }
+                        throw failure
+                    }
+                    selected.size to 0
+                }
+                BrinkBulkAction.Download, BrinkBulkAction.RemoveDownloads -> {
+                    var processed = 0; var skipped = 0
+                    for ((index, id) in selected.withIndex()) {
+                        currentCoroutineContext().ensureActive()
+                        if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) break
+                        val episode = episodeIndex[id]
+                        if (episode == null || (action == BrinkBulkAction.Download && !episode.audio.startsWith("https://", true))) { skipped++; continue }
+                        try {
+                            val applied = BrinkPersistenceExecutor.mutate(getApplication(), epoch) {
+                                if (action == BrinkBulkAction.RemoveDownloads) {
+                                    val saved = playbackStore.snapshot()
+                                    if (id == saved.currentId || id in saved.queue || id in BrinkDownloadPlaybackProtection.snapshot()) false
+                                    else { downloadStore.remove(id); true }
+                                } else { downloadStore.request(episode); true }
+                            }.awaitDurably()
+                            if (applied == true) processed++ else skipped++
+                        } catch (cancelled: CancellationException) { throw cancelled }
+                        catch (_: Exception) { skipped++ }
+                        if (index % 10 == 9) yield()
+                    }
+                    pollDownloads()
+                    processed to skipped
+                }
+            }
+        }
+    }
+    fun bulkAddToPlaylist(ids: List<String>, playlistId: String) {
+        launchBulk(ids) { selected, epoch ->
+            val state = mutableState.value
+            val playlist = state.playlists.firstOrNull { it.id == playlistId } ?: error("This playlist is no longer available.")
+            val merged = (playlist.episodeIds + selected).distinct()
+            val updated = state.playlists.map { p -> if (p.id == playlistId) p.copy(episodeIds = merged) else p }
+            val ticket = ++libraryEditGeneration
+            mutableState.update { it.copy(playlists = updated) }
+            try {
+                enqueueMutation {
+                    val rows = JSONArray().apply { updated.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("episodes", JSONArray(it.episodeIds))) } }
+                    check(preferences.edit().putString("playlists", rows.toString()).commit())
+                }.awaitDurably()
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (ticket == libraryEditGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring)
+                    mutableState.update { it.copy(playlists = state.playlists) }
+                throw failure
+            }
+            (merged.size - playlist.episodeIds.size) to (selected.size - (merged.size - playlist.episodeIds.size))
+        }
+    }
+    private fun launchBulk(ids: List<String>, action: suspend (List<String>, Long) -> Pair<Int, Int>) {
+        val state = mutableState.value
+        if (state.bulkWorking || state.restoring || state.loadFailed || !state.loaded) return
+        val requested = ids.asSequence().filter { it.isNotBlank() }.distinct().take(100).toList()
+        val selected = requested.filter { it in episodeIndex }
+        if (selected.isEmpty()) { message("Choose episodes available in this library."); return }
+        val epoch = BrinkStorage.restoreEpoch()
+        mutableState.update { it.copy(bulkWorking = true) }
+        bulkJob = viewModelScope.launch {
+            try {
+                val (processed, skipped) = action(selected, epoch)
+                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring)
+                    message("$processed episodes updated" + (if (skipped + requested.size - selected.size > 0) "; ${skipped + requested.size - selected.size} skipped or unavailable" else ""))
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) message("The bulk action could not finish. Your completed changes were kept.") }
+            finally { mutableState.update { it.copy(bulkWorking = false) } }
+        }
+    }
+
+    fun requestPlaylist(id: String?) { mutableState.update { it.copy(playlistEpisodeId = id) } }
+    fun createPlaylist(name: String) {
+        if (name.isBlank()) return
+        val playlist = Playlist(java.util.UUID.randomUUID().toString(), name.trim(), listOfNotNull(mutableState.value.playlistEpisodeId))
+        mutableState.update { it.copy(playlists = it.playlists + playlist, playlistEpisodeId = null) }; persist()
+    }
+    fun renamePlaylist(id: String, name: String) { if (name.isNotBlank()) { mutableState.update { it.copy(playlists = it.playlists.map { p -> if (p.id == id) p.copy(name = name.trim()) else p }) }; persist() } }
+    fun deletePlaylist(id: String) { mutableState.update { it.copy(playlists = it.playlists.filter { p -> p.id != id }) }; persist() }
+    fun addToPlaylist(id: String) {
+        val episode = mutableState.value.playlistEpisodeId ?: return
+        mutableState.update { it.copy(playlists = it.playlists.map { p -> if (p.id == id) p.copy(episodeIds = (p.episodeIds + episode).distinct()) else p }, playlistEpisodeId = null) }; persist()
+    }
+    fun movePlaylistEpisode(playlistId: String, episodeId: String, direction: Int) {
+        mutableState.update { s -> s.copy(playlists = s.playlists.map { p ->
+            if (p.id != playlistId) p else {
+                val ids = p.episodeIds.toMutableList(); val from = ids.indexOf(episodeId); val to = from + direction
+                if (from >= 0 && to in ids.indices) { ids.add(to, ids.removeAt(from)); p.copy(episodeIds = ids) } else p
+            }
+        }) }; persist()
+    }
+    fun removeFromPlaylist(playlistId: String, episodeId: String) {
+        mutableState.update { it.copy(playlists = it.playlists.map { p -> if (p.id == playlistId) p.copy(episodeIds = p.episodeIds - episodeId) else p }) }; persist()
+    }
+    private fun persist() {
+        ++libraryEditGeneration
+        val s = mutableState.value
+        check(!s.restoring && !s.loadFailed) { "Recover your saved library before changing it" }
+        enqueueMutation {
+            val bookmarks = JSONArray().apply { s.bookmarks.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)) } }
+            val playlists = JSONArray().apply { s.playlists.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("episodes", JSONArray(it.episodeIds))) } }
+            preferences.edit().putString("playlists", playlists.toString()).putStringSet("liked", s.liked).putStringSet("followed", s.followed)
+                .putString("bookmarks", bookmarks.toString()).putBoolean("haptics", s.haptics)
+                .putBoolean("dynamicColor", s.dynamicColor).putBoolean("skipSilence", s.skipSilence).putBoolean("volumeBoost", s.volumeBoost).commit()
+        }
+    }
+    internal fun backupDocument(): BrinkPreparedBackup {
+        check(!mutableState.value.loadFailed && !mutableState.value.restoring) { "Recover your library before exporting a backup" }
+        return BrinkBackupSnapshot.persisted(getApplication())
+    }
+    fun exportBackup(uri: Uri) { work {
+        check(!mutableState.value.loadFailed && !mutableState.value.restoring) { "Recover your library before exporting a backup" }
+        val prepared = BrinkBackupSnapshot.afterPendingWrites(getApplication())
+        try {
+            withContext(Dispatchers.IO) {
+                getApplication<Application>().contentResolver.openOutputStream(uri, "wt")?.use(prepared::copyTo)
+                    ?: error("The backup file could not be opened")
+            }
+            message("Library backup exported. Imported audio files stay on this device.")
+        } finally { withContext(Dispatchers.IO + NonCancellable) { prepared.close() } }
+    } }
+    internal fun previewBackup(prepared: BrinkPreparedBackup) {
+        check(!mutableState.value.restoring) { "Wait for the current restore to finish" }
+        ++backupPreviewGeneration
+        val previous = pendingBackup
+        pendingBackup = prepared
+        if (previous !== prepared) previous?.let { BrinkPersistenceExecutor.submit { it.close() } }
+        mutableState.update { it.copy(pendingRestore = prepared.preview) }
+    }
+    fun cancelRestore() {
+        ++backupPreviewGeneration
+        val previous = pendingBackup; pendingBackup = null
+        previous?.let { BrinkPersistenceExecutor.submit { it.close() } }
+        mutableState.update { it.copy(pendingRestore = null) }
+    }
+    fun requestPreviousLibrary() {
+        cancelRestore()
+        mutableState.update { it.copy(pendingRestore = RestorePreview(0, 0, 0, 0, 0, recovery = true)) }
+    }
+    fun confirmRestore() {
+        val preview = mutableState.value.pendingRestore ?: return
+        val document = pendingBackup
+        pendingBackup = null; ++backupPreviewGeneration
+        mutableState.update { it.copy(pendingRestore = null) }
+        work {
+            try { restoreBackup(document, recovery = preview.recovery) }
+            finally { withContext(Dispatchers.IO + NonCancellable) { document?.close() } }
+        }
+    }
+    private suspend fun restoreBackup(prepared: BrinkPreparedBackup?, recovery: Boolean) = BrinkDriveBackup.mutex.withLock {
+        bulkJob?.cancel()
+        ++collectionEditGeneration
+        mutableState.update { it.copy(restoring = true) }
+        try {
+            ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
+            val currentJob = currentCoroutineContext()[Job]
+            libraryJobs.toList().filter { it != currentJob }.forEach { it.cancelAndJoin() }
+            transcriptGate.advance(); chapterGate.advance()
+            stopSearch(); searchJob?.cancelAndJoin(); transcriptJob?.cancelAndJoin(); chapterJob?.cancelAndJoin(); repository.clearDirectoryCache(); refreshedShows.clear(); closeShowExcept()
+            BrinkPersistenceExecutor.submit { Unit }.awaitDurably()
+            catalogMutex.withLock {
+                if (!recovery) withContext(Dispatchers.IO) {
+                    requireNotNull(prepared).verify()
+                }
+                mutableState.update { it.copy(restoring = true) }
+                BrinkStorage.restoring = true
+                try {
+                    val player = controller ?: error("Wait for playback to connect before restoring")
+                    player.pause(); player.clearMediaItems()
+                    withTimeout(3000) { while (player.currentMediaItem != null) delay(25) }
+                    withContext(Dispatchers.IO + NonCancellable) {
+                        if (recovery) {
+                            // recoverPreviousLibrary owns its transaction; the outer gate remains active.
+                            BrinkStorage.recoverPreviousLibrary(getApplication()) {
+                                repository.cachedShows(); progressStore.snapshot(); playbackStore.snapshot()
+                            }
+                        } else BrinkStorage.transaction(getApplication()) {
+                            val backup = requireNotNull(prepared)
+                            val document = backup.metadata
+                            BrinkStorage.saveRecoveryPoint(getApplication())
+                            backup.replaceCatalog(getApplication())
+                            progressStore.restore(document.getJSONObject("progress"))
+                            fun ids(key: String): Set<String> = document.getJSONArray(key).let { rows -> List(rows.length()) { rows.getString(it) }.toSet() }
+                            check(preferences.edit().putStringSet("liked", ids("liked")).putStringSet("followed", ids("followed"))
+                                .putString("bookmarks", document.getJSONArray("bookmarks").toString()).putString("playlists", document.getJSONArray("playlists").toString())
+                                .putBoolean("haptics", document.optBoolean("haptics", true)).putBoolean("dynamicColor", document.optBoolean("dynamicColor", false))
+                                .putBoolean("skipSilence", document.optBoolean("skipSilence", false)).putBoolean("volumeBoost", document.optBoolean("volumeBoost", false))
+                                .putFloat("speed", document.optDouble("speed", 1.0).toFloat()).remove("sleepUntil").commit())
+                            showPreferencesStore.restore(document.optJSONObject("showPreferences") ?: JSONObject())
+                            collectionsStore.save(BrinkCollectionsStore.decode(document))
+                            downloadStore.setMetered(document.optBoolean("meteredDownloads", true))
+                            BrinkExtrasBackup.restore(getApplication(), document.optJSONObject("extras") ?: JSONObject())
+                            val queue = document.getJSONArray("queue").let { rows -> List(rows.length()) { rows.getString(it) } }
+                            val playback = document.optJSONObject("playback")?.let(PlaybackSnapshot::decode) ?: run {
+                                val progress = progressStore.snapshot()
+                                val current = progress.history.firstOrNull { it.episodeId !in progress.completed && BrinkCatalogStore.containsEpisode(getApplication(), it.episodeId, excludeLocalFiles = false) }
+                                PlaybackSnapshot(current?.episodeId, queue.filter { it != current?.episodeId }, current?.positionMs ?: 0)
+                            }
+                            playbackStore.save(playback)
+                        }
+                    }
+                    message(if (recovery) "Previous library recovered" else "Backup restored. Your previous library can be recovered from Library Backup.")
+                } finally {
+                    // Both commit and rollback rebuild a paused timeline from the committed generation.
+                    // This also runs if the screen disappears while a restore is in progress.
+                    withContext(NonCancellable) {
+                        try {
+                            val shows = withContext(Dispatchers.IO) { repository.cachedShows().also { episodeIndex = indexEpisodes(it) } }
+                            val hasRecovery = withContext(Dispatchers.IO) { BrinkStorage.hasRecoveryPoint(getApplication()) }
+                            mutableState.update { it.copy(shows = shows, loaded = true, loadFailed = false, current = null,
+                                transcript = emptyList(), transcriptEpisodeId = null, chapters = emptyList(), chaptersEpisodeId = null,
+                                transcriptLoading = false, chaptersLoading = false, refreshing = false, loadingShows = emptySet(), showLoadErrors = emptyMap(), playbackError = null,
+                                searchResults = emptyList(), searchShows = emptyList(), searchQuery = "", searchError = null, discoveries = emptyList(), discoveryShows = emptyList(), discoveryError = null, searching = false, discovering = false,
+                                hasRecovery = hasRecovery) }
+                            readPreferences(force = true); lastProgressRevision = -1; pendingProgressWrites.clear(); ++progressIntentGeneration; readProgress(force = true); pollDownloads()
+                            controller?.setPlaybackSpeed(preferences.getFloat("speed", 1f))
+                            playerRestored = false; restorePlayer()
+                        } catch (_: Exception) {
+                            mutableState.update { it.copy(loadFailed = true, error = "Your saved library has been kept. Restore a backup to recover it.") }
+                        } finally {
+                            BrinkStorage.restoring = false
+                            BrinkShowPreferencesEvents.restoreCompleted()
+                            mutableState.update { it.copy(restoring = false) }
+                        }
+                        syncPlayer()
+                    }
+                }
+            }
+        } finally {
+            if (!BrinkStorage.restoring) mutableState.update { it.copy(restoring = false) }
+        }
+    }
+    fun importDocument(uri: Uri) {
+        val ticket = ++backupPreviewGeneration
+        work {
+            val coroutine = currentCoroutineContext()
+            var incomingFile: File? = null
+            try {
+            val incoming = withContext(Dispatchers.IO) {
+                getApplication<Application>().contentResolver.openInputStream(uri)?.use {
+                    BrinkImportFiles.copy(getApplication(), it) { coroutine.ensureActive() }
+                } ?: error("The selected file could not be opened")
+            }.also { incomingFile = it }
+                if (withContext(Dispatchers.IO) { BrinkImportFiles.isJson(incoming) }) {
+                    var prepared: BrinkPreparedBackup? = null
+                    try {
+                        val ready = withContext(Dispatchers.IO) {
+                            incoming.inputStream().use { BrinkPreparedBackup.fromInput(getApplication(), it) { coroutine.ensureActive() } }.also { prepared = it }
+                        }
+                        if (ticket != backupPreviewGeneration) { withContext(Dispatchers.IO) { ready.close() }; return@work }
+                        previewBackup(ready)
+                        prepared = null // ownership moved to the confirmation preview
+                    } finally { withContext(Dispatchers.IO + NonCancellable) { prepared?.close() } }
+                } else {
+                    val urls = withContext(Dispatchers.IO) { BrinkImportFiles.opml(incoming) }
+                    require(urls.isNotEmpty()) { "This OPML file contains no podcast feeds" }
+                    var imported = 0
+                    for (url in urls.take(100)) {
+                        try { val show = repository.addFeed(url); mergeShows(listOf(show)); mutableState.update { it.copy(followed = it.followed + show.id) }; imported++ }
+                        catch (cancel: CancellationException) { throw cancel } catch (_: Exception) { }
+                    }
+                    persist(); message("Imported $imported of ${urls.size} podcast feeds")
+                }
+            } finally { withContext(Dispatchers.IO + NonCancellable) { incomingFile?.delete() } }
+        }
+    }
+    fun importAudio(uri: Uri) { work {
+        val context = getApplication<Application>()
+        val id = java.util.UUID.randomUUID().toString()
+        val title = context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+            if (it.moveToFirst()) it.getString(0) else null
+        } ?: "Imported audio"
+        val target = File(context.filesDir, "audio/$id.audio").apply { parentFile?.mkdirs() }
+        try {
+            withContext(Dispatchers.IO) { context.contentResolver.openInputStream(uri)?.use { input -> target.outputStream().use { out -> input.copyTo(out) } } ?: error("Audio file could not be opened") }
+            val old = mutableState.value.shows.find { it.id == "local-files" }
+            val episode = Episode("file-$id", "local-files", title, "Your files", "Imported audio stored on this device.", Uri.fromFile(target).toString(), 0, "Imported", R.drawable.vergecast)
+            val show = old?.copy(episodes = old.episodes + episode) ?: Show("local-files", "Your files", "On this device", "Files", "Your imported audio", R.drawable.vergecast, listOf(episode))
+            mergeShows(listOf(show)); message("Audio imported")
+        } catch (error: Exception) { target.delete(); throw error }
+    } }
+    override fun onCleared() { pendingBackup?.let { backup -> BrinkPersistenceExecutor.submit { backup.close() } }; pendingBackup = null; controller?.removeListener(listener); MediaController.releaseFuture(controllerFuture); super.onCleared() }
+}

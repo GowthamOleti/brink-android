@@ -1,0 +1,61 @@
+package club.cred.brink
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+
+internal data class BrinkArtworkSwatch(val background: Color, val accent: Color, val stroke: Color, val source: Color? = null)
+
+/** Resolve one artwork family once at image sampling time, not on animation frames. */
+internal object BrinkArtworkTones {
+    val neutral = BrinkArtworkSwatch(Color(0xFFF1F1F1), Color(0xFF7B7B7B), Color(0xFF4A4A4A))
+    fun contrast(a: Color, b: Color): Float {
+        val high = maxOf(a.luminance(), b.luminance())
+        val low = minOf(a.luminance(), b.luminance())
+        return (high + .05f) / (low + .05f)
+    }
+    fun ink(surface: Color): Color = if (surface.luminance() > .179f) Color.Black else Color.White
+
+    private fun hue(color: Color): Float {
+        val high = maxOf(color.red, color.green, color.blue)
+        val delta = high - minOf(color.red, color.green, color.blue)
+        if (delta < .04f) return 0f
+        val sector = when (high) {
+            color.red -> ((color.green - color.blue) / delta) % 6f
+            color.green -> (color.blue - color.red) / delta + 2f
+            else -> (color.red - color.green) / delta + 4f
+        }
+        return ((sector * 60f) + 360f) % 360f
+    }
+
+    fun swatch(background: Color, secondary: List<Color>): BrinkArtworkSwatch {
+        fun chroma(color: Color) = maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue)
+        // Preserve a real dominant hue, but don't let neutral typography suppress a coloured cover.
+        val familyColor = if (chroma(background) >= .04f) background
+            else secondary.firstOrNull { chroma(it) >= .08f } ?: return neutral.copy(source = background)
+        val family = hue(familyColor)
+        val pastel = Color.hsv(family, .32f, .98f)
+        var value = maxOf(familyColor.red, familyColor.green, familyColor.blue).coerceIn(.55f, .95f)
+        val saturation = .70f
+        var accent = Color.hsv(family, saturation, value)
+        while (contrast(pastel, accent) < 3f && value > .2f) {
+            value -= .02f
+            accent = Color.hsv(family, saturation, value)
+        }
+        val stroke = Color.hsv(family, .45f, .30f)
+        return BrinkArtworkSwatch(pastel, accent, stroke, background)
+    }
+    // Secondary actions stay soft; only the primary transport uses the deeper accent.
+    fun controlContainer(background: Color, accent: Color): Color = lerp(background, Color.White, .65f)
+    fun showBackground(swatch: BrinkArtworkSwatch): Color = swatch.source ?: swatch.background
+    fun carouselBackground(swatch: BrinkArtworkSwatch): Color = lerp(swatch.background, Color.Black, .04f)
+    fun actionFill(surface: Color, candidate: Color): Color {
+        if (contrast(surface, candidate) >= 3f) return candidate
+        val target = ink(surface)
+        for (step in 1..20) {
+            val fill = lerp(candidate, target, step / 20f)
+            if (contrast(surface, fill) >= 3f) return fill
+        }
+        return target
+    }
+}

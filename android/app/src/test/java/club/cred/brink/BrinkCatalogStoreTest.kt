@@ -1,0 +1,236 @@
+package club.cred.brink
+
+import android.app.Application
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.io.File
+
+/** Real SQLite and streaming JSON fixtures; never creates an activity, player or UI. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], application = Application::class, manifest = Config.NONE)
+class BrinkCatalogStoreTest {
+    private lateinit var context: Context
+    @Before fun setUp() {
+        context = RuntimeEnvironment.getApplication()
+        BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
+        listOf("brink-native", "brink-progress", "brink-extras", "brink-downloads").forEach {
+            context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit()
+        }
+        File(context.filesDir, "catalog-v2.json").delete()
+    }
+    @After fun tearDown() { BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db"); File(context.filesDir, "catalog-v2.json").delete() }
+    private fun episode(id: String, notes: String = "Full <b>notes</b>") = Episode(id, "show", "Episode $id", "Show", "description-".repeat(100),
+        "https://example.com/$id.mp3", 60, "Today", R.drawable.vergecast, notesHtml = notes)
+    private fun show(episodes: List<Episode>) = Show("show", "Show", "Publisher", "Technology", "About", R.drawable.vergecast, episodes, "https://example.com/feed")
+
+    @Test fun startupUsesSharedPreviewsAndSelectedEpisodeKeepsItsFullBody() {
+        val full = episode("stable-😀", "<p>" + "original notes 😀\\\"\n".repeat(1000) + "</p>")
+        BrinkCatalogStore.save(context, listOf(show(listOf(full))))
+        val first = requireNotNull(BrinkCatalogStore.load(context))
+        val again = requireNotNull(BrinkCatalogStore.load(context))
+        assertSame(first, again)
+        val preview = first.single().episodes.single()
+        assertFalse(preview.detailsLoaded); assertTrue(preview.description.length <= 500); assertEquals("", preview.notesHtml)
+        val selected = requireNotNull(BrinkCatalogStore.episode(context, full.id))
+        assertTrue(selected.detailsLoaded); assertEquals(full.id, selected.id)
+        assertEquals(full.description, selected.description); assertEquals(full.notesHtml, selected.notesHtml)
+    }
+
+    @Test fun targetedReleaseMergePreservesCurrentHeadersOtherShowsAndEveryOldEpisodeBody() {
+        val old = episode("old", "<p>Full original notes</p>")
+        val other = show(listOf(episode("other-episode").copy(showId = "other"))).copy(id = "other", title = "Other show")
+        BrinkCatalogStore.save(context, listOf(show(listOf(old)), other))
+        val before = requireNotNull(BrinkCatalogStore.show(context, "show"))
+        assertFalse(before.episodes.single().detailsLoaded)
+        assertEquals("", before.episodes.single().notesHtml)
+        val current = requireNotNull(BrinkCatalogStore.load(context)).map { if (it.id == "show") it.copy(title = "Latest local metadata") else it }
+        BrinkCatalogStore.save(context, current)
+        BrinkCatalogStore.addReleases(context, before.copy(title = "Stale fetch metadata", episodes = listOf(episode("new"))))
+        val target = requireNotNull(BrinkCatalogStore.show(context, "show"))
+        assertEquals("Latest local metadata", target.title)
+        assertEquals(setOf("new", "old"), target.episodes.map { it.id }.toSet())
+        assertEquals(old.notesHtml, BrinkCatalogStore.episode(context, "old")!!.notesHtml)
+        assertEquals(other.title, BrinkCatalogStore.show(context, "other")!!.title)
+        assertEquals(other.episodes.single().notesHtml, BrinkCatalogStore.episode(context, "other-episode")!!.notesHtml)
+        val revision = BrinkStorage.playbackRevision().library
+        BrinkCatalogStore.addReleases(context, before)
+        assertEquals(revision, BrinkStorage.playbackRevision().library)
+        assertEquals(setOf("new", "old"), BrinkCatalogStore.show(context, "show")!!.episodes.map { it.id }.toSet())
+    }
+
+    @Test fun savingPreviewModelsNeverOverwritesFullNotesAndUnchangedWritesAreSkipped() {
+        val full = episode("episode", "<p>Preserve all original notes</p>")
+        BrinkCatalogStore.save(context, listOf(show(listOf(full))))
+        val summaries = requireNotNull(BrinkCatalogStore.load(context))
+        val before = BrinkStorage.playbackRevision().library
+        BrinkCatalogStore.save(context, summaries)
+        assertEquals(0, BrinkCatalogStore.lastSaveWrittenRows)
+        assertEquals(before, BrinkStorage.playbackRevision().library)
+        BrinkCatalogStore.save(context, listOf(summaries.single().copy(title = "New show title")))
+        assertTrue("A header edit must not rewrite every episode", BrinkCatalogStore.lastSaveWrittenRows <= 3)
+        BrinkCatalogStore.clearMemory()
+        assertEquals(full.notesHtml, BrinkCatalogStore.episode(context, full.id)!!.notesHtml)
+        assertEquals("New show title", BrinkCatalogStore.load(context)!!.single().title)
+    }
+
+    @Test fun aLargeLegacyDatabaseRowIsStreamedIntoIndividualRowsAndRetainedAsMigrationInput() {
+        val file = File(context.filesDir, "catalog-v2.json")
+        // More than a CursorWindow and a normal show-sized blob; emitted one frame at a time.
+        val body = "saved notes 😀 ".repeat(600)
+        file.bufferedWriter().use { output ->
+            output.write("[{\"episodes\":[") // Header deliberately follows episodes.
+            repeat(350) { index ->
+                if (index > 0) output.write(",")
+                output.write(BrinkCatalogCodec.episode(episode("legacy-$index", body)).toString())
+            }
+            output.write("],\"id\":\"show\",\"title\":\"Legacy show\"}]")
+        }
+        val bytes = file.length()
+        assertTrue(bytes > 2_000_000)
+        // Construct the old database format as a fixture. Production migration never readText's it.
+        val expectedChars = file.bufferedReader().use { reader ->
+            val oldRecord = reader.readText()
+            BrinkStorage.write(context, "catalog", oldRecord)
+            oldRecord.length
+        }
+        val loaded = requireNotNull(BrinkCatalogStore.load(context)).single()
+        assertEquals(350, loaded.episodes.size)
+        assertEquals("legacy-0", loaded.episodes.first().id); assertEquals("legacy-349", loaded.episodes.last().id)
+        assertTrue(loaded.episodes.all { !it.detailsLoaded && it.notesHtml.isEmpty() })
+        assertEquals(body, BrinkCatalogStore.episode(context, "legacy-349")!!.notesHtml)
+        assertTrue(file.exists()); assertEquals(bytes, file.length())
+        BrinkStorage.recordReader(context, "catalog")!!.use { reader ->
+            val buffer = CharArray(4096)
+            var chars = 0
+            while (true) { val read = reader.read(buffer); if (read < 0) break; chars += read }
+            assertEquals(expectedChars, chars)
+        }
+    }
+
+    @Test fun corruptMigrationCannotPublishHalfALibraryOrOverwriteItsInput() {
+        val raw = "[" + BrinkCatalogCodec.legacyShow(show(listOf(episode("good")))).toString() + ",{\"id\":\"broken\",\"episodes\":[{}]}]"
+        BrinkStorage.write(context, "catalog", raw)
+        assertTrue(runCatching { BrinkCatalogStore.load(context) }.isFailure)
+        assertFalse(BrinkStorage.hasRecord(context, "catalog-v3/root"))
+        assertEquals(raw, BrinkStorage.read(context, "catalog"))
+        assertTrue(runCatching { BrinkCatalogStore.save(context, emptyList()) }.isFailure)
+    }
+
+    @Test fun aFailedReplacementRollsBackHeadersBodiesAndMembershipIndexesTogether() {
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("before")))))
+        assertTrue(runCatching {
+            BrinkStorage.transaction(context) {
+                BrinkCatalogStore.save(context, listOf(show(listOf(episode("after")))))
+                error("Interrupted replacement")
+            }
+        }.isFailure)
+        BrinkCatalogStore.clearMemory()
+        assertEquals(listOf("before"), BrinkCatalogStore.load(context)!!.single().episodes.map { it.id })
+        assertTrue(BrinkCatalogStore.containsEpisode(context, "before"))
+        assertFalse(BrinkCatalogStore.containsEpisode(context, "after"))
+    }
+
+    @Test fun aMissingStructuredManifestNeverSilentlyReloadsTheOlderLegacyInput() {
+        BrinkStorage.write(context, "catalog", JSONArray().put(BrinkCatalogCodec.legacyShow(show(listOf(episode("old"))))).toString())
+        BrinkCatalogStore.load(context)
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("new")))))
+        context.openOrCreateDatabase("brink-library.db", Context.MODE_PRIVATE, null).use { db ->
+            db.delete("records", "name = ?", arrayOf("catalog-v3/root"))
+        }
+        BrinkCatalogStore.clearMemory()
+        assertTrue(runCatching { BrinkCatalogStore.load(context) }.isFailure)
+        assertTrue(BrinkStorage.hasCatalogRecords(context))
+        assertTrue(runCatching { BrinkCatalogStore.save(context, emptyList()) }.isFailure)
+    }
+
+    @Test fun sqlRecoverySnapshotsSwapIncrementalCatalogsWithoutEmbeddingTheirBodiesInTheMarker() {
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("before", "Old notes")))))
+        BrinkStorage.transaction(context) {
+            BrinkStorage.saveRecoveryPoint(context)
+            BrinkCatalogStore.save(context, listOf(show(listOf(episode("after", "New notes")))))
+        }
+        val marker = BrinkStorage.read(context, "pre-restore")!!
+        assertTrue(marker.length < 100); assertEquals("recovery_records", JSONObject(marker).getString("storage"))
+        BrinkStorage.recoverPreviousLibrary(context) { BrinkCatalogStore.load(context) }
+        assertEquals("Old notes", BrinkCatalogStore.episode(context, "before")!!.notesHtml)
+        assertFalse(BrinkCatalogStore.containsEpisode(context, "after"))
+        BrinkStorage.recoverPreviousLibrary(context) { BrinkCatalogStore.load(context) }
+        assertEquals("New notes", BrinkCatalogStore.episode(context, "after")!!.notesHtml)
+    }
+
+    @Test fun oldEscapedRecoveryStringsRemainCompatibleAcrossUnicodeChunkBoundaries() {
+        val expected = "x".repeat(99_999) + "😀\nquoted\"backslash\\tail"
+        val legacy = JSONObject().put("text", expected).put("catalog", JSONArray().put(BrinkCatalogCodec.legacyShow(show(listOf(episode("legacy"))))).toString())
+        BrinkStorage.write(context, "pre-restore", legacy.toString())
+        BrinkStorage.write(context, "text", "Current")
+        BrinkStorage.recoverPreviousLibrary(context) { BrinkCatalogStore.load(context) }
+        assertEquals(expected, BrinkStorage.read(context, "text"))
+        assertEquals("legacy", BrinkCatalogStore.load(context)!!.single().episodes.single().id)
+    }
+
+    @Test fun recordReaderPreservesSupplementaryUnicodeWithoutBuildingTheWholeRecord() {
+        val expected = "a".repeat(99_999) + "😀" + "b".repeat(100_001) + "🧭"
+        BrinkStorage.write(context, "stream-fixture", expected)
+        BrinkStorage.recordReader(context, "stream-fixture")!!.use { reader ->
+            val buffer = CharArray(777)
+            val result = StringBuilder()
+            while (true) { val count = reader.read(buffer); if (count < 0) break; result.append(buffer, 0, count) }
+            assertEquals(expected, result.toString())
+        }
+    }
+    @Test fun repeatedReplacementsAndRemovalsCollectOnlyUnreachableActiveRows() {
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("original", "Keep recovery notes")))))
+        BrinkStorage.write(context, "catalog", "Retained legacy migration input")
+        BrinkStorage.saveRecoveryPoint(context)
+        val boundedCount = BrinkStorage.catalogRecordCount(context)
+        repeat(6) { number ->
+            BrinkCatalogStore.replace(context) { writer ->
+                val target = writer.beginShow()
+                target.episode(BrinkCatalogCodec.episode(episode("replacement-$number")))
+                target.finish(BrinkCatalogCodec.header(show(emptyList())))
+            }
+            assertEquals(boundedCount, BrinkStorage.catalogRecordCount(context))
+            assertFalse(BrinkCatalogStore.containsEpisode(context, "original"))
+        }
+        BrinkCatalogStore.save(context, emptyList())
+        assertEquals(1L, BrinkStorage.catalogRecordCount(context)) // Empty root, no old slots/pages/indexes.
+        assertEquals("Retained legacy migration input", BrinkStorage.read(context, "catalog"))
+        BrinkStorage.recoverPreviousLibrary(context) { BrinkCatalogStore.load(context) }
+        assertEquals("Keep recovery notes", BrinkCatalogStore.episode(context, "original")!!.notesHtml)
+        val restored = BrinkCatalogStore.load(context)!!
+        BrinkCatalogStore.save(context, listOf(restored.single().copy(title = "Recovered header edit")))
+        assertEquals(boundedCount, BrinkStorage.catalogRecordCount(context))
+        assertTrue(BrinkCatalogStore.lastSaveWrittenRows <= 3)
+    }
+
+    @Test fun oversizedLegacyEntityFailsClosedBeforeBuildingAnUnboundedJsonToken() {
+        val input = File(context.filesDir, "catalog-v2.json")
+        input.bufferedWriter().use { output ->
+            output.write("[{\"id\":\"show\",\"title\":\"Show\",\"episodes\":[{\"id\":\"huge\",\"showId\":\"show\",\"title\":\"Huge\",\"audio\":\"https://example.com/audio.mp3\",\"notesHtml\":\"")
+            repeat(600) { output.write("x".repeat(1024)) }
+            output.write("\"}]}]")
+        }
+        val bytes = input.length()
+        assertTrue(runCatching { BrinkCatalogStore.load(context) }.isFailure)
+        assertFalse(BrinkStorage.hasRecord(context, "catalog-v3/root"))
+        assertTrue(input.exists()); assertEquals(bytes, input.length())
+    }
+
+    @Test fun deeplyNestedLegacyMetadataFailsClosedWithoutAStackOverflow() {
+        val original = "[{\"id\":\"show\",\"title\":\"Show\",\"unknown\":" + "[".repeat(40) + "0" + "]".repeat(40) + ",\"episodes\":[]}]"
+        BrinkStorage.write(context, "catalog", original)
+        assertTrue(runCatching { BrinkCatalogStore.load(context) }.exceptionOrNull() is IllegalStateException)
+        assertFalse(BrinkStorage.hasRecord(context, "catalog-v3/root"))
+        assertEquals(original, BrinkStorage.read(context, "catalog"))
+    }
+
+}

@@ -1,0 +1,28 @@
+package club.cred.brink
+
+import android.app.Application
+import android.content.Context
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.disk.DiskCache
+import coil3.memory.MemoryCache
+import okio.Path.Companion.toOkioPath
+
+class BrinkApplication : Application(), SingletonImageLoader.Factory {
+    override fun newImageLoader(context: Context): ImageLoader {
+        val profile = BrinkDeviceProfile.from(context)
+        return ImageLoader.Builder(context)
+            .memoryCache { MemoryCache.Builder().maxSizeBytes(profile.imageCacheBytes).build() }
+            .diskCache { DiskCache.Builder().directory(context.cacheDir.resolve("artwork").toOkioPath())
+                .maxSizeBytes(if (profile.constrained) 32L * 1024 * 1024 else 64L * 1024 * 1024).build() }
+            .build()
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        BrinkMainThreadMonitor.start(this)
+        // SQLite rolls back any interrupted restore before readers can observe it.
+        BrinkStorage.initialize(this)
+        BrinkPersistenceExecutor.submit { BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this) }
+    }
+}

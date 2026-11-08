@@ -1,0 +1,179 @@
+package club.cred.brink
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import java.net.URI
+
+/** Validates the complete restore document before any preference or catalog write. */
+class BrinkBackup(context: Context, private val repository: BrinkRepository) {
+    private val audioDirectory = File(context.filesDir, "audio")
+    fun validate(json: JSONObject) {
+        validateDocument(json, audioDirectory)
+        repository.decodeShows(json.getJSONArray("catalog"))
+    }
+
+    companion object {
+        internal fun validateCatalogRow(header: JSONObject, episode: JSONObject?, audioDirectory: File) {
+            val show = JSONObject()
+            header.keys().forEach { key -> if (key != "episodes") show.put(key, header.get(key)) }
+            show.put("episodes", JSONArray().apply { if (episode != null) put(episode) })
+            val skeleton = JSONObject().put("format", "brink-android").put("version", 1).put("catalog", JSONArray().put(show))
+            for (key in listOf("liked", "followed", "queue", "bookmarks", "playlists")) skeleton.put(key, JSONArray())
+            skeleton.put("progress", JSONObject().put("history", JSONArray()).put("completed", JSONArray()).put("total", 0))
+            validateDocument(skeleton, audioDirectory)
+        }
+        internal fun validateDocument(json: JSONObject, audioDirectory: File,
+            externalShow: ((String) -> Boolean)? = null, externalEpisode: ((String) -> Boolean)? = null) {
+            fun fail(path: String, reason: String): Nothing = throw IllegalArgumentException("Invalid backup: $path $reason")
+            fun text(obj: JSONObject, key: String, path: String, max: Int = 4096, required: Boolean = true): String {
+                val value = obj.opt(key)
+                if (value == null && !required) return ""
+                if (value !is String || value.length > max || (required && value.isBlank())) fail(path, "must be text within $max characters")
+                return value
+            }
+            fun number(obj: JSONObject, key: String, path: String, max: Long = Long.MAX_VALUE, required: Boolean = true): Long {
+                val value = obj.opt(key)
+                if (value == null && !required) return 0
+                if (value !is Number || !value.toDouble().isFinite() || value.toDouble() < 0 || value.toDouble() > max.toDouble() || value.toDouble() != value.toLong().toDouble()) fail(path, "must be a nonnegative whole number")
+                return value.toLong()
+            }
+            fun array(obj: JSONObject, key: String, path: String, max: Int = 100_000, required: Boolean = true): JSONArray {
+                val value = obj.opt(key)
+                if (value == null && !required) return JSONArray()
+                if (value !is JSONArray || value.length() > max) fail(path, "must be a list with at most $max items")
+                return value
+            }
+            fun obj(rows: JSONArray, index: Int, path: String): JSONObject = rows.opt(index) as? JSONObject ?: fail(path, "must be an object")
+            fun flag(root: JSONObject, key: String) { if (root.has(key) && root.opt(key) !is Boolean) fail(key, "must be true or false") }
+            fun remote(value: String, path: String, optional: Boolean = false) {
+                if (value.isBlank() && optional) return
+                val uri = try { URI(value) } catch (_: Exception) { fail(path, "contains an invalid URL") }
+                if (uri.scheme?.lowercase() !in setOf("http", "https") || uri.host.isNullOrBlank() || uri.userInfo != null) fail(path, "must contain an HTTP or HTTPS URL")
+            }
+            fun strings(rows: JSONArray, path: String, maxLength: Int = 4096): List<String> = (0 until rows.length()).map { index ->
+                val value = rows.opt(index)
+                if (value !is String || value.isBlank() || value.length > maxLength) fail("$path[$index]", "must be nonempty text")
+                value
+            }
+            fun unique(values: List<String>, path: String) { if (values.distinct().size != values.size) fail(path, "contains duplicate IDs") }
+            if (json.opt("format") != "brink-android" || number(json, "version", "version", 1) != 1L) fail("format/version", "is not a supported Brink backup")
+            val catalog = array(json, "catalog", "catalog", 10_000)
+            val showIds = mutableSetOf<String>()
+            val episodeIds = mutableSetOf<String>()
+            for (i in 0 until catalog.length()) {
+                val show = obj(catalog, i, "catalog[$i]")
+                val id = text(show, "id", "show ID")
+                if (!showIds.add(id)) fail("catalog", "contains duplicate show IDs")
+                text(show, "title", "show title", 20_000)
+                for (key in listOf("publisher", "category", "description", "feedUrl", "artworkUrl")) text(show, key, key, if (key == "description") 500_000 else 20_000, false)
+                remote(show.optString("feedUrl"), "feed URL", true)
+                remote(show.optString("artworkUrl"), "show artwork", true)
+                if (show.has("artwork")) number(show, "artwork", "show artwork", Int.MAX_VALUE.toLong())
+                val episodes = array(show, "episodes", "show episodes", 100_000)
+                for (j in 0 until episodes.length()) {
+                    val episode = obj(episodes, j, "episode[$j]")
+                    val episodeId = text(episode, "id", "episode ID")
+                    if (!episodeIds.add(episodeId)) fail("catalog", "contains duplicate episode IDs")
+                    if (text(episode, "showId", "episode show ID") != id) fail("episode show ID", "does not match its show")
+                    text(episode, "title", "episode title", 20_000)
+                    for (key in listOf("showTitle", "description", "date", "guid")) text(episode, key, key, if (key == "description") 500_000 else 20_000, false)
+                    text(episode, "notesHtml", "episode show notes", 200_000, false)
+                    val audio = text(episode, "audio", "episode audio", 20_000)
+                    val uri = try { URI(audio) } catch (_: Exception) { fail("episode audio", "contains an invalid URL") }
+                    if (uri.scheme == "file") {
+                        val root = audioDirectory.canonicalFile
+                        val target = try { File(uri).canonicalFile } catch (_: Exception) { fail("episode audio", "contains an invalid local file") }
+                        if (!target.path.startsWith(root.path + File.separator) || !target.isFile) fail("episode audio", "is unavailable; re-import local audio on this device")
+                    } else {
+                        remote(audio, "episode audio")
+                        if (!uri.scheme.equals("https", true)) fail("episode audio", "must use HTTPS for Android playback")
+                    }
+                    number(episode, "duration", "duration", 31_536_000, false)
+                    number(episode, "publishedAt", "publication date", required = false)
+                    if (episode.has("artwork")) number(episode, "artwork", "episode artwork", Int.MAX_VALUE.toLong())
+                    for (key in listOf("artworkUrl", "feedUrl", "link", "chaptersUrl")) remote(text(episode, key, key, 20_000, false), key, true)
+                    strings(array(episode, "transcripts", "transcripts", 100, false), "transcripts", 20_000).forEach { remote(it, "transcript URL") }
+                    val chapters = array(episode, "chapters", "chapters", 10_000, false)
+                    for (c in 0 until chapters.length()) {
+                        val chapter = obj(chapters, c, "chapter")
+                        number(chapter, "start", "chapter start")
+                        text(chapter, "title", "chapter title", 20_000, false)
+                        remote(text(chapter, "url", "chapter URL", 20_000, false), "chapter URL", true)
+                        remote(text(chapter, "artworkUrl", "chapter artwork URL", 20_000, false), "chapter artwork URL", true)
+                    }
+                }
+            }
+            fun refs(root: JSONObject, key: String, known: Set<String>, required: Boolean = true, external: ((String) -> Boolean)? = null): List<String> {
+                val ids = strings(array(root, key, key, required = required), key)
+                unique(ids, key)
+                if (ids.any { if (external != null) !external(it) else it !in known }) fail(key, "references an item missing from the backup catalog")
+                return ids
+            }
+            refs(json, "liked", episodeIds, external = externalEpisode); refs(json, "followed", showIds, external = externalShow); refs(json, "queue", episodeIds, external = externalEpisode)
+            val bookmarks = array(json, "bookmarks", "bookmarks")
+            for (i in 0 until bookmarks.length()) {
+                val bookmark = obj(bookmarks, i, "bookmark")
+                if (text(bookmark, "episode", "bookmark episode").let { if (externalEpisode != null) !externalEpisode(it) else it !in episodeIds }) fail("bookmark", "references a missing episode")
+                number(bookmark, "position", "bookmark position")
+                text(bookmark, "note", "bookmark note", 20_000, false)
+            }
+            val playlists = array(json, "playlists", "playlists", 10_000)
+            val playlistIds = mutableSetOf<String>()
+            for (i in 0 until playlists.length()) {
+                val playlist = obj(playlists, i, "playlist")
+                if (!playlistIds.add(text(playlist, "id", "playlist ID"))) fail("playlists", "contains duplicate IDs")
+                text(playlist, "name", "playlist name", 4096)
+                refs(playlist, "episodes", episodeIds, external = externalEpisode)
+            }
+            // Collections are optional for v1 compatibility; decode validates structure and
+            // cross-folder exclusivity before any restore write can run.
+            BrinkCollectionsStore.validate(BrinkCollectionsStore.decode(json)) { id ->
+                externalShow?.invoke(id) ?: (id in showIds)
+            }
+            val progress = json.opt("progress") as? JSONObject ?: fail("progress", "must be an object")
+            number(progress, "total", "total listening time")
+            strings(array(progress, "completed", "completed"), "completed")
+            val history = array(progress, "history", "history", 100_000)
+            val historyIds = mutableSetOf<String>()
+            for (i in 0 until history.length()) {
+                val entry = obj(history, i, "history entry")
+                if (!historyIds.add(text(entry, "id", "history ID"))) fail("history", "contains duplicate IDs")
+                for (key in listOf("position", "listened", "at")) number(entry, key, "history $key")
+            }
+            if (progress.has("resumes")) array(progress, "resumes", "resumes", 100_000)
+            BrinkProgressPolicy.decode(progress)
+            if (json.has("playback")) {
+                val playback = PlaybackSnapshot.decode(json.getJSONObject("playback"))
+                if (playback.currentId != null && (if (externalEpisode != null) !externalEpisode(playback.currentId) else playback.currentId !in episodeIds)) fail("playback", "references a missing current episode")
+                if (playback.queue != strings(json.getJSONArray("queue"), "queue")) fail("playback", "does not match the pending queue")
+            }
+            if (json.has("showPreferences")) {
+                val settings = json.opt("showPreferences") as? JSONObject ?: fail("showPreferences", "must be an object")
+                BrinkShowPreferencesStore.decodeMap(settings).keys.forEach { id ->
+                    if (!(externalShow?.invoke(id) ?: (id in showIds))) fail("showPreferences", "references an unknown show")
+                }
+            }
+            for (key in listOf("haptics", "dynamicColor", "skipSilence", "volumeBoost", "meteredDownloads")) flag(json, key)
+            if (json.has("speed")) {
+                val speed = json.opt("speed")
+                if (speed !is Number || !speed.toDouble().isFinite() || speed.toDouble() !in 0.5..3.0) fail("speed", "must be between 0.5 and 3")
+            }
+            if (json.has("extras")) {
+                val extras = json.opt("extras") as? JSONObject ?: fail("extras", "must be an object")
+                text(extras, "displayName", "profile name", 60, false)
+                for (key in listOf("topics", "publishers")) strings(array(extras, key, key, 1000, false), key, 100)
+                flag(extras, "onboardingComplete")
+                val articles = array(extras, "savedArticles", "saved articles", 10_000, false)
+                for (i in 0 until articles.length()) {
+                    val article = obj(articles, i, "saved article")
+                    for (key in listOf("id", "title", "source", "category")) text(article, key, "article $key", 20_000)
+                    text(article, "summary", "article summary", 500_000, false)
+                    remote(text(article, "url", "article URL", 20_000), "article URL")
+                    number(article, "publishedAt", "article date", required = false)
+                }
+            }
+        }
+    }
+}

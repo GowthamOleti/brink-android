@@ -1,0 +1,4 @@
+<!-- Orange gradient from the iOS AppIcon.icon fill. Android applies the launcher mask. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#FF864D" android:endColor="#EE4A26" />
+</shape>

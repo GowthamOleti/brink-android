@@ -1,0 +1,55 @@
+package club.cred.brink
+
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+internal data class InboxDayGroup(val id: String, val label: String, val episodes: List<Episode>)
+
+/** Home owns a followed-show inbox, independent of Up Next or catalog discovery. */
+internal object BrinkInboxPolicy {
+    fun followedEpisodes(shows: List<Show>, followed: Set<String>): List<Episode> = shows
+        .filter { it.id in followed }.flatMap { it.episodes }.distinctBy { it.id }
+        .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id })
+
+    fun carousel(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>, priorityShows: Set<String> = emptySet()): List<Episode> {
+        val eligible = episodes.asSequence().filter { it.id !in completed && (resumes[it.id]?.positionMs ?: 0) == 0L }
+        if (priorityShows.isEmpty()) return eligible.distinctBy { it.showId }.take(8).toList()
+        return (eligible.filter { it.showId in priorityShows }.distinctBy { it.showId }.take(8) +
+            eligible.filter { it.showId !in priorityShows }.distinctBy { it.showId }.take(8))
+            .distinctBy { it.showId }.take(8).toList()
+    }
+
+    fun continueListening(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
+        currentId: String?, currentPositionMs: Long): List<Episode> {
+        return continueListening(episodes.associateBy { it.id }, resumes, completed, currentId, currentPositionMs)
+    }
+
+    fun continueListening(byId: Map<String, Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
+        currentId: String?, currentPositionMs: Long): List<Episode> {
+        val current = currentId?.takeIf { currentPositionMs > 0 && it !in completed && it in byId }
+        val ids = listOfNotNull(current) + resumes.values.filter { it.positionMs > 0 && it.episodeId !in completed }
+            .sortedByDescending { it.lastPlayedAt }.map { it.episodeId }
+        return ids.distinct().mapNotNull(byId::get).take(8)
+    }
+
+    fun groups(episodes: List<Episode>, today: LocalDate, zone: ZoneId, locale: Locale = Locale.getDefault()): List<InboxDayGroup> {
+        val dated = linkedMapOf<LocalDate, MutableList<Episode>>()
+        val earlier = mutableListOf<Episode>()
+        episodes.sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }).forEach { episode ->
+            val date = episode.publishedAt.takeIf { it > 0 }?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
+            if (date == null) earlier += episode else dated.getOrPut(date) { mutableListOf() } += episode
+        }
+        val groups = dated.entries.sortedByDescending { it.key }.map { (date, rows) ->
+            val label = when (date) {
+                today -> "Today"
+                today.minusDays(1) -> "Yesterday"
+                else -> date.format(DateTimeFormatter.ofPattern(if (date.year == today.year) "EEE, d MMM" else "d MMM yyyy", locale))
+            }
+            InboxDayGroup(date.toString(), label, rows)
+        }
+        return groups + if (earlier.isNotEmpty()) listOf(InboxDayGroup("earlier", "Earlier releases", earlier)) else emptyList()
+    }
+}

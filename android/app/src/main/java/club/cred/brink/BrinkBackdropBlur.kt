@@ -1,0 +1,155 @@
+package club.cred.brink
+
+import android.app.ActivityManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import android.content.BroadcastReceiver
+import android.content.ComponentCallbacks2
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.res.Configuration
+import android.os.Build
+import android.os.PowerManager
+import android.view.View
+import android.view.WindowManager
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.foundation.background
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazePerformanceMode
+import dev.chrisbanes.haze.HazeSourceRetention
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.hazeBlur
+import java.util.function.Consumer
+
+/** Pure admission policy: effects never compete with a constrained device or memory pressure. */
+internal object BrinkBackdropBlurPolicy {
+    fun enabled(sdk: Int, constrained: Boolean, memoryPressure: Boolean, powerSave: Boolean,
+                systemBlurEnabled: Boolean): Boolean =
+        sdk >= 31 && !constrained && !memoryPressure && !powerSave && systemBlurEnabled
+
+    fun canSample(enabled: Boolean, ownerWindow: Any?, currentWindow: Any?): Boolean =
+        enabled && ownerWindow != null && ownerWindow === currentWindow
+}
+
+@Stable
+internal class BrinkBackdropBlurState internal constructor(
+    internal val ownerRoot: View? = null,
+    private val sdk: Int = 0,
+    private val constrained: Boolean = true,
+) {
+    internal val haze = HazeState()
+    internal var powerSave by mutableStateOf(true)
+    internal var systemBlurEnabled by mutableStateOf(false)
+    // Release effects under pressure; reconsider once when returning to the foreground.
+    internal var memoryPressure by mutableStateOf(false)
+    val enabled: Boolean get() = BrinkBackdropBlurPolicy.enabled(
+        sdk, constrained, memoryPressure, powerSave, systemBlurEnabled,
+    )
+}
+
+internal val LocalBrinkBackdropBlur = staticCompositionLocalOf { BrinkBackdropBlurState() }
+
+@Composable
+internal fun rememberBrinkBackdropBlurState(): BrinkBackdropBlurState {
+    val context = LocalContext.current.applicationContext
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val root = LocalView.current.rootView
+    val profile = rememberBrinkDeviceProfile()
+    val state = remember(root, profile) { BrinkBackdropBlurState(root, Build.VERSION.SDK_INT, profile.constrained) }
+    DisposableEffect(context, state, lifecycle) {
+        val recovery = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME && state.memoryPressure) {
+                val info = ActivityManager.MemoryInfo()
+                context.getSystemService(ActivityManager::class.java)?.let { manager ->
+                    manager.getMemoryInfo(info)
+                    if (!info.lowMemory) state.memoryPressure = false
+                }
+            }
+        }
+        lifecycle.addObserver(recovery)
+        val power = context.getSystemService(PowerManager::class.java)
+        val windows = context.getSystemService(WindowManager::class.java)
+        state.powerSave = power?.isPowerSaveMode != false
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                state.powerSave = power?.isPowerSaveMode != false
+            }
+        }
+        ContextCompat.registerReceiver(context, receiver, IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED)
+        val memory = object : ComponentCallbacks2 {
+            override fun onConfigurationChanged(newConfig: Configuration) = Unit
+            override fun onLowMemory() { state.memoryPressure = true }
+            override fun onTrimMemory(level: Int) {
+                if (level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN && level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW) {
+                    state.memoryPressure = true
+                }
+            }
+        }
+        context.registerComponentCallbacks(memory)
+        val listener = Consumer<Boolean> { state.systemBlurEnabled = it }
+        var observingBlur = false
+        if (Build.VERSION.SDK_INT >= 31 && !profile.constrained) {
+            try {
+                state.systemBlurEnabled = windows?.isCrossWindowBlurEnabled == true
+                windows?.addCrossWindowBlurEnabledListener(ContextCompat.getMainExecutor(context), listener)
+                observingBlur = windows != null
+            } catch (_: RuntimeException) {
+                state.systemBlurEnabled = false
+            }
+        }
+        onDispose {
+            lifecycle.removeObserver(recovery)
+            context.unregisterReceiver(receiver)
+            context.unregisterComponentCallbacks(memory)
+            if (Build.VERSION.SDK_INT >= 31 && observingBlur) {
+                try { windows?.removeCrossWindowBlurEnabledListener(listener) } catch (_: RuntimeException) { }
+            }
+        }
+    }
+    return state
+}
+
+/** Apply only to page content beneath floating surfaces, never their controls. No shared full-screen buffer. */
+internal fun Modifier.brinkBackdropSource(state: BrinkBackdropBlurState): Modifier =
+    if (state.enabled) hazeSource(state.haze) else this
+
+@Composable
+private fun backdropAvailable(state: BrinkBackdropBlurState): Boolean =
+    BrinkBackdropBlurPolicy.canSample(state.enabled, state.ownerRoot, LocalView.current.rootView)
+
+/** Source-backed blur processes the capsule background; descendants remain sharp. */
+@Composable
+internal fun Modifier.brinkFrostedSurface(shape: Shape, tint: Color): Modifier {
+    val state = LocalBrinkBackdropBlur.current
+    val clipped = clip(shape)
+    if (!backdropAvailable(state)) return clipped.background(tint.copy(alpha = 1f))
+    val input = remember(state) { HazeInput.Sources(state.haze, retention = HazeSourceRetention.ClearWhenUnavailable) }
+    val style = remember { HazeBlurStyle { blurRadius(12.dp); noiseFactor(0f) } }
+    return clipped.hazeBlur(input, style, HazePerformanceMode.Performance)
+        .background(tint.copy(alpha = .64f))
+}
+
+/** Dialogs and popup windows require their own host/source; otherwise retain an opaque container. */
+@Composable
+internal fun brinkFloatingContainerColor(fallback: Color): Color =
+    if (backdropAvailable(LocalBrinkBackdropBlur.current)) Color.Transparent else fallback.copy(alpha = 1f)

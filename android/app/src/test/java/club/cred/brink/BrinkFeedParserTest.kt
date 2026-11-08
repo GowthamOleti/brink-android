@@ -1,0 +1,67 @@
+package club.cred.brink
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class BrinkFeedParserTest {
+    @Test fun relativeInlineChapterImageUsesTheFeedAsItsBase() {
+        val xml = """<rss xmlns:psc="http://podlove.org/simple-chapters"><channel><title>Show</title><item><title>Episode</title><enclosure url="https://example.com/audio.mp3"/><psc:chapters><psc:chapter start="00:00:00" title="Opening" image="../images/opening.jpg"/></psc:chapters></item></channel></rss>"""
+        val original = Show("show", "Show", "", "", "", R.drawable.vergecast, emptyList(), "https://example.com/feeds/show.xml")
+        assertEquals("https://example.com/images/opening.jpg", BrinkFeedParser.parse(xml, original).episodes.single().chapters.single().artworkUrl)
+    }
+    private fun show(episodes: List<Episode> = emptyList()) = Show("fixture", "Old title", "", "", "", 0, episodes, "https://example.com/feed")
+    private val rss = """<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters"><channel><title>Live &amp; well</title><itunes:author>Publisher</itunes:author><itunes:image href="https://example.com/art.jpg"/><item><title><![CDATA[<b>Episode</b>]]></title><guid>stable-guid</guid><pubDate>Wed, 21 Oct 2026 10:00:00 +0000</pubDate><enclosure url="https://example.com/audio.mp3"/><itunes:duration>1:02:03</itunes:duration><podcast:transcript url="https://example.com/transcript.vtt" type="text/vtt"/><psc:chapters><psc:chapter start="00:01:20" title="Intro"/></psc:chapters></item></channel></rss>"""
+    @Test fun rssPreservesPublisherMetadataAndStableIdentity() {
+        val result = BrinkFeedParser.parse(rss, show())
+        assertEquals("Live & well", result.title)
+        assertEquals("Publisher", result.publisher)
+        val episode = result.episodes.single()
+        assertEquals("Episode", episode.title)
+        assertEquals(3723L, episode.durationSeconds)
+        assertEquals(80_000L, episode.chapters.single().startMs)
+        assertEquals(listOf("https://example.com/transcript.vtt"), episode.transcriptUrls)
+        assertTrue(episode.publishedAt > 0)
+        assertEquals(episode.id, BrinkFeedParser.parse(rss.replace("<title>Live", "<title>Renamed Live"), show()).episodes.single().id)
+    }
+    @Test fun showNotesRetainRichMarkupWhileFeedSummariesStayPlain() {
+        val rich = rss.replace("<guid>stable-guid</guid>", "<guid>stable-guid</guid><description><![CDATA[<h2>Notes</h2><p>12:34 <b>Chapter</b></p><ul><li>First</li></ul>]]></description>")
+        val episode = BrinkFeedParser.parse(rich, show()).episodes.single()
+        assertTrue(episode.notesHtml.contains("<b>Chapter</b>"))
+        assertTrue(episode.notesHtml.contains("<li>First</li>"))
+        assertFalse(episode.description.contains("<b>"))
+        assertTrue(episode.description.contains("12:34"))
+    }
+    @Test fun refreshKeepsExistingLibraryIdWhenAudioMatches() {
+        val original = BrinkFeedParser.parse(rss, show()).episodes.single().copy(id = "starter-episode")
+        assertEquals("starter-episode", BrinkFeedParser.parse(rss, show(listOf(original))).episodes.single().id)
+    }
+    @Test fun atomEnclosureAndNestedOpmlAreRecognized() {
+        val atom = """<feed xmlns="http://www.w3.org/2005/Atom"><title>Atom</title><entry><id>episode-1</id><title>Episode</title><published>2026-10-01T10:00:00Z</published><link rel="enclosure" href="https://example.com/one.mp3"/><summary>Hello</summary></entry></feed>"""
+        assertEquals("https://example.com/one.mp3", BrinkFeedParser.parse(atom, show()).episodes.single().audio)
+        assertEquals(listOf("https://example.com/feed"), BrinkFeedParser.parseOpml("""<opml><body><outline text="Folder"><outline xmlUrl="https://example.com/feed"/><outline xmlUrl="https://example.com/feed"/><outline xmlUrl="file:///private"/></outline></body></opml>"""))
+    }
+    @Test(expected = IllegalArgumentException::class) fun rejectsExternalEntityDocuments() {
+        BrinkFeedParser.parse("""<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///etc/passwd">]><rss><channel><title>&x;</title></channel></rss>""", show())
+    }
+    @Test fun websitesAndNonFeedXmlAreRejected() {
+        for (xml in listOf("<html><title>A website</title></html>", "<opml><body/></opml>", "<rss><title>No channel</title></rss>", "<RDF><channel/></RDF>")) {
+            assertTrue(xml, runCatching { BrinkFeedParser.parse(xml, show()) }.exceptionOrNull() is IllegalArgumentException)
+        }
+    }
+    @Test fun nonOpmlDocumentsCannotImportSubscriptions() {
+        for (xml in listOf("<html><outline xmlUrl=\"https://example.com/feed\"/></html>", "<rss><channel/></rss>")) {
+            assertTrue(xml, runCatching { BrinkFeedParser.parseOpml(xml) }.exceptionOrNull() is IllegalArgumentException)
+        }
+    }
+    @Test fun emptyChannelIsEmptyRatherThanInventedEpisodes() {
+        assertTrue(BrinkFeedParser.parse("<rss><channel><title>Empty</title></channel></rss>", show()).episodes.isEmpty())
+    }
+    @Test fun podloveInlineChapterImageIsSeparateFromItsWebPage() {
+        val xml = rss.replace("title=\"Intro\"", "title=\"Intro\" href=\"https://example.com/article\" image=\"https://example.com/chapter.jpg\"")
+        val show = Show("show", "Show", "", "", "", R.drawable.vergecast, emptyList(), "https://example.com/feed")
+        val chapter = BrinkFeedParser.parse(xml, show).episodes.single().chapters.single()
+        assertEquals("https://example.com/article", chapter.url)
+        assertEquals("https://example.com/chapter.jpg", chapter.artworkUrl)
+    }
+
+}

@@ -1,0 +1,433 @@
+[
+  {
+    "title": "The Vergecast",
+    "artwork": "https://megaphone.imgix.net/podcasts/e4c412e6-e1f0-11e8-9bde-83f9d376f059/image/fa367fa8b1b6ca01fc4b8c34d83ba4d8.jpg?ixlib=rails-4.3.1&max-w=3000&max-h=3000&fit=crop&auto=format,compress",
+    "source": "https://feeds.megaphone.fm/vergecast",
+    "fetchedAt": "2026-10-10T13:48:30.245258+00:00",
+    "episodes": [
+      {
+        "title": "The AI is in the computer",
+        "date": "Fri, 09 Oct 2026 13:38:00 -0000",
+        "duration": "6326",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP8833126862.mp3",
+        "description": "It's gadget season. More specifically, it's apparently \"new computer for your new AI\" season. David and Nilay talk through a slew of announcements \u2014 Amazon's Alexa Tablets, Microsoft's Surface Laptop Ultra, the new Googlebooks, and Apple's upcoming smart home launch \u2014 to figure out if anyone has the right idea about the future of computing, and where the AI is supposed to live. After that, it's time for Brendan Carr is a Dummy, our thoughts on the Paramount / Warner / Skydance merger, and much more.\n\n\n\nPlease vote for The Verge's podcasts in the Signal listener's choice awards!\n\n\n  Vote Vergecast: Best Technology Podcast\n\n  Vote Version Histo",
+        "link": null,
+        "id": "vergecast-0"
+      },
+      {
+        "title": "The many pluses and minuses of Alexa Plus",
+        "date": "Thu, 08 Oct 2026 19:22:00 -0000",
+        "duration": "2091",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP8056613997.mp3",
+        "description": "Amazon is determined to turn Alexa Plus into a do-everything AI assistant that can compete with Gemini, ChatGPT, Claude, and the rest. But after a year of testing, The Verge's Jen Tuohy has mixed feelings on how it's all going. And on whether a new tablet is the right way to fix it.\n\n\n\nFurther reading:\n\n\n  It appears .agent and .agi are about to be the hot new domains\n\n  GTA VI leaks continue with a lengthy (and very nude) gameplay video\n\n  GTA VI will have in-game podcasts and at least six radio stations\n\n  Joe Rogan and Spotify renew massive podcast deal\n\n  Alexa Plus is better at running my home, but it\u2019s not ready to run my life\n\n  Hands-",
+        "link": null,
+        "id": "vergecast-1"
+      },
+      {
+        "title": "The hot new thing in headphones",
+        "date": "Wed, 07 Oct 2026 19:12:00 -0000",
+        "duration": "2450",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP2488237973.mp3",
+        "description": "Bose, Sony, Beats, and seemingly every other headphone maker has recently released a new and excellent set of cans. Or buds. Or both. The Verge's John Higgins explains why the headphone market is suddenly so great, how the companies are competing now, and which new pair is the right one for you.\n\n\n\nVote for us in the Signal Awards!\n\n\n  Vote Vergecast: Best Technology Podcast\n\n\n\n  Vote Version History: Best History Podcast\n\n\n\n  Vote Decoder: Best Business Podcast\n\n\n\n\nFurther reading:\n\n\n  The Sonos Ace Ultra are the headphones Sonos should have made the first time\n\n\n\n  Nothing\u2019s new flagship Headphone 1 Pro put you in the studio\n\n\n\n  The Beats ",
+        "link": null,
+        "id": "vergecast-2"
+      },
+      {
+        "title": "How much should you tell your AI agent?",
+        "date": "Tue, 06 Oct 2026 19:27:00 -0000",
+        "duration": "2480",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP4220452170.mp3",
+        "description": "The next big thing in AI, at least if you ask the tech companies, is assistant agents. David and The Verge's Allison Johnson have both been testing products like Meta's Muse, OpenAI's Dots, and startups like Instinct, in an effort to find out how much you can really get done by messaging with an AI tool \u2013 and whether the productivity is worth the tradeoffs.\n\n\n\nFurther reading:\n\n\n  Paramount and Warner Bros. Discovery complete $110 billion media megamerger\n\n  Amazon reportedly pays $120 million to stream the Emmys for free\n\n  New leaks reveal more details about the Fitbit Edge including its price\n\n  A Trump Mobile breach may have exposed data ",
+        "link": null,
+        "id": "vergecast-3"
+      },
+      {
+        "title": "We hear pitches on the best vibe-coded apps",
+        "date": "Mon, 05 Oct 2026 20:26:00 -0000",
+        "duration": "3344",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP3909671690.mp3",
+        "description": "Welcome to the Bear Lair!* (No, it\u2019s nothing like that other show.) As we continue to explore the world of AI tools and vibe coding, we invited a few enterprising Vergecast fans to share their projects \u2014 and we invited The Verge\u2019s Hayden Field to judge them with us. We\u2019ll see what people are working on, and whether any of them will make us fabulously wealthy.*We came up with this name before we became aware that someone else thought of it first... no relation to the APTNtv show Bears' Lair!\n\n\n\nFurther reading:\n\n\n  \u2060Google admits not every Android app runs great on Intel Googlebooks\u2060\n\n\n\n  \u2060The Pixel 10A now costs $100 more.\u2060\n\n\n\n  \u2060Samsung rais",
+        "link": null,
+        "id": "vergecast-4"
+      },
+      {
+        "title": "Dots get up in Muse's business",
+        "date": "Fri, 02 Oct 2026 18:35:00 -0000",
+        "duration": "5310",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP7792375063.mp3",
+        "description": "Is the key to turning around public opinion on AI just to make it cuter? Nilay Patel, Jake Kastrenakes and David Imel talk about the latest adorable agents that want access to all your data, then discuss whether this week's White House AI accord is worth the paper it's written on.\n\nPlus: Gadgets, gadgets, gadgets! We speculate on Apple's rumored October 13 announcement, drool over Huawei's camera for your cameraphone, and herald the return of physical buttons in the new Kindle cases.\n\nWe wrap things up with the usual Brendan Carr is a Dummy and a lightning round full of Cybercabs, data centers, 'Old Reddit' and government chatbots.\n\nVote for ",
+        "link": null,
+        "id": "vergecast-5"
+      },
+      {
+        "title": "We answer your questions about an iPod comeback, an E Ink iPhone Duo, and more",
+        "date": "Thu, 01 Oct 2026 19:42:00 -0000",
+        "duration": "1660",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP6838018065.mp3",
+        "description": "In this hotline episode, guest host David Imel answers your questions about digital cameras, iPods, E Ink phones, and the TI-84 graphing calculator being iced out of the Version History Hall of Fame.\n\n\n\nFurther reading:\n\n\n  Amazon is launching colorful new Kindles \u2014 and a case with physical page-turn buttons\n\n  NYC is now the first city in America that bans sketchy subscriptions\n\n  HP\u2019s answer to the MacBook Neo is thinner, lighter, and comes with OLED\n\n\n\n\nSubscribe to The Verge for unlimited access to theverge.com, subscriber-exclusive newsletters, and our ad-free podcast feed.\n\n\n\nWe love hearing from you! Email your questions and thoughts t",
+        "link": null,
+        "id": "vergecast-6"
+      },
+      {
+        "title": "Dots are OpenAI's cute lil guys",
+        "date": "Wed, 30 Sep 2026 19:37:00 -0000",
+        "duration": "1273",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP9912350672.mp3",
+        "description": "Jolly's got new competition: OpenAI just launched its competitor to Muse and Grok Bot. It's called Dots, and the headline feature is that it's also cute, with fuzzy lil triangles and clouds and hearts that you can give access to your personal accounts to do things for you. The Verge's senior AI reporter Hayden Field joins guest host David Imel from San Francisco right after OpenAI's DevDay presentation.\n\n\n\nFurther reading:\n\n\n  OpenAI DevDay 2026: The biggest news and announcements\n\n\n\n\nThe Vergecast has been nominated for a Signal Award! You can vote to help us win here.\n\n\n\nSubscribe to The Verge&nbsp;for unlimited access to&nbsp;theverge.com,",
+        "link": null,
+        "id": "vergecast-7"
+      },
+      {
+        "title": "Pok\u00e9mon trading cards are their own economy",
+        "date": "Tue, 29 Sep 2026 19:20:00 -0000",
+        "duration": "2087",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP2110866063.mp3",
+        "description": "The Pok\u00e9mon Trading Card Game isn't just a game, it's an economy. Livestreamers provide vicarious dopamine hits to viewers who tune in to watch them open booster packs, and the rarest cards can resell for hundreds or even thousands of dollars. The game's 30th anniversary collection just launched, putting more copies of the game's rarest cards back into circulation. Guest host David Imel talks about the state of the Pok\u00e9mon TCG market with The Verge's film, TV and pop culture reporter Charles Pulliam-Moore.\n\n\n\nFurther reading:\n\n\n  OpenAI launches Dots\n\n\n\n  Nothing Headphone 1 Pro\n\n\n\n  Your new Chromebook won\u2019t get 10 years of ChromeOS support ",
+        "link": null,
+        "id": "vergecast-8"
+      },
+      {
+        "title": "Shuhei Yoshida on the future of gaming",
+        "date": "Mon, 28 Sep 2026 19:36:00 -0000",
+        "duration": "2594",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP2750609830.mp3",
+        "description": "It's a confusing time right now for gaming. Video games are becoming an increasingly expensive hobby. Games are expensive to make, too, and companies want to sell the most lucrative ones they can: Sony and Microsoft are cutting jobs to refocus on blockbusters. At the same time, we\u2019ve got more ways to play than ever: handhelds, phones, even cloud gaming is getting better. So where are we headed? Today on The Vergecast, Sean Hollister asks that question of Shuhei Yoshida, who spent 31 years at Sony playing games and figuring out what gamers will pay for.\n\n\n\nFurther reading:\n\n\n  The smart home graveyard is getting crowded\n\n  There may be a way t",
+        "link": null,
+        "id": "vergecast-9"
+      },
+      {
+        "title": "Phones don't have lights",
+        "date": "Fri, 25 Sep 2026 17:24:00 -0000",
+        "duration": "5505",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP8397561892.mp3",
+        "description": "Meta's Muse AI agent is cute (sometimes caked-up) and it performs well as a productivity tool. And, if you give it access to your social media and e-mail, it can know basically everything about you. This week on The Vergecast, Nilay Patel, Jake Kastrenakes and David Imel give their reactions to Mark Zuckerberg's demos at Wednesday's Meta Connect keynote. They also talk about the new glasses hardware, including the new VR glasses and audio-only, camera-free Ray-Bans.Then, we take a look at the newly-announced, chimeric Chrome/Android hybrid Googlebooks, find out why Brendan Carr is a dummy this week, analyze the Paramount merger, discuss what ",
+        "link": null,
+        "id": "vergecast-10"
+      },
+      {
+        "title": "Meta and Snap battle for your face",
+        "date": "Thu, 24 Sep 2026 20:15:00 -0000",
+        "duration": "1881",
+        "audio": "https://www.podtrac.com/pts/redirect.mp3/pdst.fm/e/pscrb.fm/rss/p/mgln.ai/e/257/traffic.megaphone.fm/VMP9534165252.mp3",
+        "description": "Meta and Snap both want to get on your face. The Verge's Victoria Song and Jay Peters tried out all the new hardware: Specs, audio-only Ray Bans, and Meta VR. Today, they join guest host David Imel to talk about how these new smart glasses feel, both physically and emotionally.\n\n\n\nFurther reading:\n\n\n  Meta\u2019s next VR device isn\u2019t a headset \u2014 it\u2019s glasses\n\n\n\n  Meta ditches the camera on its newest smart glasses\n\n\n\n  I wore Snap\u2019s $2,200 smart glasses\n\n\nSubscribe to The Verge&nbsp;for unlimited access to&nbsp;theverge.com, subscriber-exclusive newsletters, and our&nbsp;ad-free podcast feed.We love hearing from you! Email your questions and thoug",
+        "link": null,
+        "id": "vergecast-11"
+      }
+    ],
+    "id": "vergecast",
+    "publisher": "The Verge",
+    "category": "Technology"
+  },
+  {
+    "title": "Masters of Scale",
+    "publisher": "Masters of Scale",
+    "description": "On Masters of Scale, iconic business leaders share lessons and strategies that have helped them grow the world's most fascinating companies. Founders, CEOs, and dynamic innovators join candid conversations about their triumphs and challenges with a set of luminary hosts, including founding host Reid Hoffman (LinkedIn c",
+    "artwork": "assets/masters.jpg",
+    "source": "https://rss.art19.com/masters-of-scale",
+    "website": "http://www.mastersofscale.com",
+    "episodes": [
+      {
+        "title": "Pioneers of AI: OpenAI\u2019s Tibo Sottiaux doesn\u2019t want humans to be an \u2018afterthought\u2019",
+        "date": "Sat, 10 Oct 2026 09:00:00 -0000",
+        "duration": "00:37:10",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/95bdfe36-32a9-4647-9f47-c876918ba798.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Thibault \u201cTibo\u201d Sottiaux is OpenAI\u2019s head of Product & Platform, making him responsible for the AI tools used by more than a billion users worldwide. Rana el Kaliouby spoke with Tibo on Pioneers of AI about why he\u2019s \u201cproud\u201d OpenAI delayed its latest Astra model over safety concerns, the new suite of agentic products released at DevDay, and what it\u2019s like to lead inside a frontier AI company in this extraordinary moment in history.\u00a0  Learn more about Pioneers of AI:  http://pioneersof.ai/   Follow Pioneers of AI on all channels:  https://linktr.ee/pioneersofai   See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-0"
+      },
+      {
+        "title": "Building a marketplace from scratch, with Hipcamp founder Alyssa Ravasio",
+        "date": "Thu, 08 Oct 2026 09:00:00 -0000",
+        "duration": "00:32:02",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/3f2d7571-63f4-4a6d-8875-b6aef691819d.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Alyssa Ravasio loves using \u2018coyote trickster energy\u2019 to get more people to put down their technology. Her camping marketplace, Hipcamp, has grown into the largest source for booking campsites on public and private land. She talks with host Jeff Berman about scaling the company, learning to prioritize your health as a founder, and more.\u00a0  Subscribe to the Masters of Scale weekly newsletter:  https://mastersofscale.com/subscribe   See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-1"
+      },
+      {
+        "title": "Kalshi vs. Everyone: Co-Founder Luana Lopes Lara on the lawsuits and the long game",
+        "date": "Tue, 06 Oct 2026 09:00:00 -0000",
+        "duration": "00:34:23",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/1c7a43f1-7d57-4f36-87b4-3c39cbde083f.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Prediction markets incentivize truth. Everything else incentivizes clickbait. That's the core argument Luana Lopes Lara makes for Kalshi \u2014 the prediction market platform she co-founded that has gone from $5 billion to $22 billion in valuation in under a year, and is now being sued by New York's attorney general for $36 billion. Luana joins Rapid Response to make the case that Kalshi is fundamentally different from DraftKings \u2014 even though 75% of its volume is sports \u2014 explain why George Santos got banned for trying to trade on his own congressional attendance, and share what Kalshi's data actually says about the midterms. Plus the Timoth\u00e9e Ch",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-2"
+      },
+      {
+        "title": "Don't be boring: KCRW's Jennifer Ferro on building a brand people love",
+        "date": "Thu, 01 Oct 2026 09:00:00 -0000",
+        "duration": "00:33:44",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/82151a30-234f-411f-a42e-46a62c6d8db3.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Jennifer Ferro is the former board chair of NPR and president of Southern California\u2019s iconic public radio organization: KCRW. Ferro talks with host Jeff Berman about how nearly two decades as the founder\u2019s deputy taught her to lead, why she thinks we deserve a better internet, and how the best defense of getting ignored is simple: Don\u2019t be boring.  Subscribe to the Masters of Scale weekly newsletter:  https://mastersofscale.com/subscribe   See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-3"
+      },
+      {
+        "title": "Halloween meets GLP-1s: Hershey\u2019s candy Super Bowl, with CEO Kirk Tanner",
+        "date": "Tue, 29 Sep 2026 09:00:00 -0000",
+        "duration": "00:27:11",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/58510754-ec92-4968-ab1f-cac87c999468.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "The second a brand like Hershey stops being culturally relevant, says its CEO Kirk Tanner, you should be worried. He joins Rapid Response to explain exactly what he's doing to make sure that never happens. Tanner also reveals why GLP-1 users are actually good for the candy business, how AI is now routing Hershey's sales force in real time through Target and Walmart, and why the Reese's Oreo collaboration (which generated $100 million in its first five months) is the model for how iconic brands find new energy. And with a major Hollywood film about Milton Hershey coming this fall, he talks about whether this is Hershey's Barbie moment.   Visit",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-4"
+      },
+      {
+        "title": "Rapid Response: Stop creating businesses. Buy one instead, with Codie Sanchez",
+        "date": "Sat, 26 Sep 2026 09:00:00 -0000",
+        "duration": "00:33:23",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/d4bc7717-6cdd-4105-9887-ada6e0da3f25.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Own or be owned. That's Codie Sanchez's ultimatum for anyone serious about their financial future. The founder of Contrarian Thinking and author of the new book Own or Be Owned returns to Rapid Response to make her most impassioned case yet for why buying a small business is the most reliable path to wealth that most people are too scared to take. She breaks down what \"cowboying\" your business is costing you, and why AI isn\u2019t a shortcut for everyone, but instead an accelerator for what's already inside you. Plus, the industries she'd invest in right now, and why most small business owners are solving the wrong problems.  Visit the Rapid Respo",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-5"
+      },
+      {
+        "title": "How to build a billion-dollar sports team from scratch, with Golden State Valkyries\u2019 Jess Smith",
+        "date": "Thu, 24 Sep 2026 09:00:00 -0000",
+        "duration": "00:37:02",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/5f1f3e20-68a1-486f-9790-c141a2c598bf.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "When Jess Smith became employee number one for the Bay Area\u2019s WNBA expansion team, the future was a blank slate. Now, the Golden State Valkyries brand is boasting a unicorn valuation in just its second season. Smith talks with host Jeff Berman about building the brand from scratch, the rise of women\u2019s professional sports, and why so many women in the C-Suite are former athletes.\u00a0  Subscribe to the Masters of Scale weekly newsletter:  https://mastersofscale.com/subscribe   See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-6"
+      },
+      {
+        "title": "Rebranding in a war zone, with Prosper Global (formerly Mercy Corps)",
+        "date": "Tue, 22 Sep 2026 09:00:00 -0000",
+        "duration": "00:26:45",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/11af64d9-e118-46a6-8af0-fe1ae36ee680.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "The world has never faced so many humanitarian crises at once, and the systems built to respond to them are fraying. Tjada McKenna, CEO of Prosper Global \u2014 the organization long known as Mercy Corps \u2014 joins Rapid Response during UN General Assembly week to share what she's seeing firsthand from Syria to Sudan to Ukraine to Gaza, and why she rebranded a 40-year-old institution in the middle of a funding crisis rather than in spite of one. She explains how the Strait of Hormuz conflict is quietly writing next year's food shortages into fragile countries right now, why Russia's playbook of attacking civilian infrastructure has spread to conflict",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-7"
+      },
+      {
+        "title": "Bren\u00e9 Brown & Reid Hoffman on the skills every leader needs now",
+        "date": "Thu, 17 Sep 2026 09:00:00 -0000",
+        "duration": "00:22:59",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/b8d4f063-4fe1-4554-ad11-506a7230ed38.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Author and researcher Bren\u00e9 Brown joined host Reid Hoffman on stage last year in San Francisco for the 2025 Masters of Scale Summit. She reveals insights about how to lead courageously, the underrated skills leaders need to thrive, and why compassion is essential for success \u2013 even if it\u2019s currently being crowded out of the zeitgeist.\u00a0  For more conversations like this, join us at this year\u2019s Masters of Scale Summit, coming up October 20-22 in San Francisco.  Go to masters of  mastersofscale.com/summit  to learn more.  Subscribe to the Masters of Scale weekly newsletter:  https://mastersofscale.com/subscribe   \"Strong Ground\":  https://breneb",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-8"
+      },
+      {
+        "title": "Let\u2019s Kill Sh*t: Axios CEO on simplifying your work-life in the AI era",
+        "date": "Tue, 15 Sep 2026 09:00:00 -0000",
+        "duration": "00:32:51",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/04043542-87f4-4c3b-a749-ac3da29f0010.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "AI isn't simplifying your life\u2026 Yet. It's mass-producing more options, more decisions, and more noise. Axios CEO Jim VandeHei returns to Rapid Response to make the case that the antidote isn't a better productivity app, it's a ruthless, three-part system he calls Confront, Delete, Amplify. VandeHei shares what he's learned from running Axios by these principles, including calling a leadership meeting with the subject heading \"Let's Kill S***,\" and why he shuttered the Axios app despite years of internal resistance. He also reveals his candid read on the midterms and what they mean for business, the data center backlash he thinks could reshape",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-9"
+      },
+      {
+        "title": "Rapid Response: On's 16-year overnight success: Zendaya, Federer, and outrunning competition",
+        "date": "Sat, 12 Sep 2026 09:00:00 -0000",
+        "duration": "00:27:07",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/490f67dc-42b6-4f3e-8122-f04dbc4b130a.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "On built a $4 billion sports brand in 16 years with a garden hose, a Roger Federer dinner in Zurich, and a young designer who watched a Halloween YouTube video. Co-founder and co-CEO David Allemann joins Rapid Response to explain why the defining decade for On is still ahead, and why being the most premium brand matters more than being the biggest. He breaks down the leadership shake-up that brought him back into a CEO role, and what the first-of-its-kind LightSpray robotic process says about On\u2019s innovation philosophy. Allemann also makes the case for why the \"movement class\" is replacing the leisure class as the defining consumer of our tim",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-10"
+      },
+      {
+        "title": "From high school dropout to CEO, with Autodesk\u2019s Andrew Anagnost",
+        "date": "Thu, 10 Sep 2026 09:00:00 -0000",
+        "duration": "00:30:38",
+        "audio": "https://dts.podtrac.com/redirect.mp3/prfx.byspotify.com/e/pscrb.fm/rss/p/tracking.swap.fm/track/7G0M4p2bOLP0mP50O3CD/rss.art19.com/episodes/7c740fb4-afa6-4788-b52c-c87d281bb2c2.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Autodesk is the massive public software company at the heart of designing almost everything around you, from cars to buildings to video games. CEO Andrew Anagnost talks with host Jeff Berman about why he first joined a \u201crebel\u201d group at the company, how he battled for the top job, and why he thinks leading with empathy is smart business.  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "Masters of Scale",
+        "artwork": "assets/masters.jpg",
+        "source": "https://rss.art19.com/masters-of-scale",
+        "id": "masters-11"
+      }
+    ],
+    "id": "masters",
+    "category": "Business"
+  },
+  {
+    "title": "The Daily Break",
+    "publisher": "Newsweek",
+    "description": "The Daily Break  features not-so-serious side of the headlines from Newsweek.com with your host, Andrew Tallman.",
+    "artwork": "assets/dailybreak.jpg",
+    "source": "https://rss.art19.com/the-daily-break",
+    "website": "https://art19.com/shows/the-daily-break",
+    "episodes": [
+      {
+        "title": "Frozen Zombie Viruses",
+        "date": "Thu, 01 Dec 2022 18:27:14 -0000",
+        "duration": "00:05:28",
+        "audio": "https://rss.art19.com/episodes/24e65603-1b1c-4b8e-998e-e2f2378d2054.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-0"
+      },
+      {
+        "title": "The Dangers of Freedom",
+        "date": "Thu, 01 Dec 2022 01:45:15 -0000",
+        "duration": "00:09:58",
+        "audio": "https://rss.art19.com/episodes/687d1b00-ca96-41ec-82c0-f8e666545adb.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek.com  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-1"
+      },
+      {
+        "title": "The Cohabitation Penalty",
+        "date": "Tue, 29 Nov 2022 19:26:29 -0000",
+        "duration": "00:06:35",
+        "audio": "https://rss.art19.com/episodes/cc69b341-2cc8-4d99-9303-ce48e119ef8a.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek.com  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-2"
+      },
+      {
+        "title": "A Child\u2019s Right Not To Be on Social Media",
+        "date": "Fri, 25 Nov 2022 20:04:00 -0000",
+        "duration": "00:08:05",
+        "audio": "https://rss.art19.com/episodes/137f3889-707c-410a-b2f1-40ea22b434d8.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-3"
+      },
+      {
+        "title": "If Only Family Were Easier",
+        "date": "Thu, 24 Nov 2022 17:42:30 -0000",
+        "duration": "00:06:08",
+        "audio": "https://rss.art19.com/episodes/ce31b149-c9c2-499e-8d05-27be9558f5e2.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-4"
+      },
+      {
+        "title": "There's a Bear in My Chocolate",
+        "date": "Tue, 22 Nov 2022 22:19:37 -0000",
+        "duration": "00:08:39",
+        "audio": "https://rss.art19.com/episodes/64149f94-38d5-4f98-8388-4dd4d656901d.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-5"
+      },
+      {
+        "title": "Vox Populi Vox Doh",
+        "date": "Mon, 21 Nov 2022 20:54:02 -0000",
+        "duration": "00:08:18",
+        "audio": "https://rss.art19.com/episodes/88c9a1bf-ef81-4747-b912-63cb8a9082f9.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-6"
+      },
+      {
+        "title": "Catsronauts",
+        "date": "Fri, 18 Nov 2022 20:56:39 -0000",
+        "duration": "00:06:46",
+        "audio": "https://rss.art19.com/episodes/2dad3359-60ef-4b1f-bf0e-e395499d3eb2.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-7"
+      },
+      {
+        "title": "Living Underground",
+        "date": "Thu, 17 Nov 2022 18:39:42 -0000",
+        "duration": "00:06:37",
+        "audio": "https://rss.art19.com/episodes/d71d316b-6ce8-4487-9c79-529c66a7dc6b.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek.com  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-8"
+      },
+      {
+        "title": "Michelle Obamas Surprising Marriage Admission",
+        "date": "Wed, 16 Nov 2022 14:39:59 -0000",
+        "duration": "00:06:16",
+        "audio": "https://rss.art19.com/episodes/919ce1a7-40db-4b58-bbd2-6d735ebb698d.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-9"
+      },
+      {
+        "title": "Unpleasant Speech and the First Amendment",
+        "date": "Mon, 14 Nov 2022 20:34:37 -0000",
+        "duration": "00:06:02",
+        "audio": "https://rss.art19.com/episodes/cd0670cb-f379-4df7-afe3-2bd9085131fc.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-10"
+      },
+      {
+        "title": "Toy Hall of Fame Inductees",
+        "date": "Fri, 11 Nov 2022 16:57:24 -0000",
+        "duration": "00:07:56",
+        "audio": "https://rss.art19.com/episodes/fcc958c2-2b6f-4030-acf9-c47c910b883a.mp3?rss_browser=BAhJIgljdXJsBjoGRVQ%3D--435795d5c850773aaa4739d968bd77a1dfd6f301",
+        "description": "Andrew Tallman with the latest from Newsweek.com  See Privacy Policy at  https://art19.com/privacy  and California Privacy Notice at  https://art19.com/privacy#do-not-sell-my-info .",
+        "link": null,
+        "show": "The Daily Break",
+        "artwork": "assets/dailybreak.jpg",
+        "source": "https://rss.art19.com/the-daily-break",
+        "id": "dailybreak-11"
+      }
+    ],
+    "id": "dailybreak",
+    "category": "News"
+  }
+]

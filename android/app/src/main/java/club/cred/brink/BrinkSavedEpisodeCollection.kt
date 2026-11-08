@@ -1,0 +1,74 @@
+package club.cred.brink
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AudioFile
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+
+private data class SavedCollectionPage(val title: String, val episodes: List<Episode>, val total: Int)
+
+@Composable
+internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model: BrinkViewModel,
+    play: (Episode) -> Unit, show: (String) -> Unit) {
+    if (title !in setOf("History", "Liked", "Files")) { EmptyCollection("Nothing here yet", "Choose a collection from Library."); return }
+    var limit by rememberSaveable(title) { mutableIntStateOf(50) }
+    val historyIds = remember(state.history) { state.history.map { it.episodeId } }
+    val relevantHistory = if (title == "History") historyIds else emptyList()
+    val relevantLiked = if (title == "Liked") state.liked else emptySet()
+    val page by produceState<SavedCollectionPage?>(null, title, state.shows, relevantHistory, relevantLiked, limit) {
+        value = withContext(Dispatchers.Default) {
+            if (title == "History") {
+                val episodes = relevantHistory.mapNotNull(model::episodePreview)
+                SavedCollectionPage(title, episodes.take(limit), episodes.size)
+            } else {
+                val scope = coroutineContext
+                val context = BrinkSmartPlaylistContext(state.shows.mapTo(HashSet()) { it.id }, emptyList(), emptySet(), emptySet(), emptySet(), relevantLiked, System.currentTimeMillis())
+                val rules = BrinkSmartRules(showIds = if (title == "Files") setOf("local-files") else emptySet(), likedOnly = title == "Liked")
+                val result = BrinkSmartPlaylistEngine.evaluate(state.shows.asSequence().flatMap { it.episodes.asSequence() }, rules, context, limit) { scope.ensureActive() }
+                SavedCollectionPage(title, result.episodes, result.totalCount)
+            }
+        }
+    }
+    val ready = page?.takeIf { it.title == title }
+    val episodes = ready?.episodes.orEmpty()
+    val shownIds = remember(episodes) { episodes.map { it.id } }
+    val selection = rememberBrinkEpisodeSelection("saved:$title")
+    LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
+    Column(Modifier.fillMaxSize()) {
+        if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
+            BrinkBulkSelectionBar(selection, state, model, shownIds)
+        }
+        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(top = if (selection.active) 0.dp else LocalBrinkPageTopInset.current,
+            bottom = LocalBrinkPageBottomInset.current + 24.dp)) {
+            item {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+                    if (!selection.active) TextButton(onClick = { selection.start() }, enabled = episodes.isNotEmpty() && !state.bulkWorking) { Text("Select") }
+                }
+            }
+            if (title == "Files") item { PrimaryAction("Import audio", Icons.Default.AudioFile, Modifier.padding(horizontal = 24.dp)) { show("__import_audio__") } }
+            if (ready == null) item { Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
+            else if (episodes.isEmpty()) item { EmptyCollection("Nothing here yet", "Your saved episodes will appear here.") }
+            items(episodes, key = { it.id }) { episode ->
+                EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
+                    { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
+            }
+            if ((ready?.total ?: 0) > episodes.size) item {
+                TextButton(onClick = { limit = (limit + 50).coerceAtMost(1000) }, enabled = limit < 1000,
+                    modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                    Text(if (limit < 1000) "Load more · ${episodes.size} of ${ready?.total}" else "Showing the first 1000 episodes")
+                }
+            }
+        }
+    }
+}

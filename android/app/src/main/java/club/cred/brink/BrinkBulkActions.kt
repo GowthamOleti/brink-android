@@ -1,0 +1,124 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+package club.cred.brink
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import club.cred.brink.thirdparty.PocketCastsSelectionPolicy
+
+/** Explicit operations are idempotent; a mixed selection never accidentally toggles half a batch. */
+enum class BrinkBulkAction { PlayNext, PlayLast, RemoveFromQueue, Download, RemoveDownloads, MarkPlayed, MarkUnplayed, Like, Unlike }
+
+/** Preserve native pending order and the currently playing item while moving a chosen batch. */
+internal object BrinkBulkQueuePolicy {
+    fun merge(pending: List<String>, selected: List<String>, currentId: String?, next: Boolean): List<String> {
+        val batch = PocketCastsSelectionPolicy.add(emptyList(), selected.asSequence()).filterNot { it == currentId }
+        val members = batch.toHashSet()
+        val rest = pending.asSequence().filter { it.isNotBlank() && it != currentId && it !in members }.distinct().toList()
+        return if (next) batch + rest else rest + batch
+    }
+}
+
+@Stable
+internal class BrinkEpisodeSelection {
+    var active by mutableStateOf(false)
+        private set
+    var ids by mutableStateOf<List<String>>(emptyList())
+        private set
+    fun start(id: String? = null) { active = true; if (id != null) ids = PocketCastsSelectionPolicy.add(ids, sequenceOf(id)) }
+    fun toggle(id: String) { if (!active) start(id) else ids = PocketCastsSelectionPolicy.toggle(ids, id) }
+    fun selectShown(shown: List<String>) { active = true; ids = PocketCastsSelectionPolicy.add(ids, shown.asSequence()) }
+    fun prune(validIds: Set<String>) { ids = PocketCastsSelectionPolicy.retain(ids, validIds) }
+    fun clear() { active = false; ids = emptyList() }
+
+    companion object {
+        val Saver = listSaver<BrinkEpisodeSelection, String>(
+            save = { listOf(if (it.active) "1" else "0") + it.ids },
+            restore = { saved -> BrinkEpisodeSelection().apply {
+                if (saved.firstOrNull() == "1") { start(); selectShown(saved.drop(1)) }
+            } },
+        )
+    }
+}
+
+/** Scope changes/restore replacements cannot carry selected IDs into another library or screen. */
+@Composable
+internal fun rememberBrinkEpisodeSelection(scope: String): BrinkEpisodeSelection {
+    val epoch = BrinkStorage.restoreEpoch()
+    val selection = rememberSaveable(scope, epoch, saver = BrinkEpisodeSelection.Saver) { BrinkEpisodeSelection() }
+    BackHandler(selection.active) { selection.clear() }
+    return selection
+}
+
+@Composable
+internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: BrinkState,
+    model: BrinkViewModel, shownIds: List<String>) {
+    if (!selection.active) return
+    val feedback = LocalBrinkFeedback.current
+    val enabled = !state.bulkWorking && !state.restoring && !state.loadFailed
+    val hasSelection = enabled && selection.ids.isNotEmpty()
+    var menu by remember { mutableStateOf(false) }
+    var playlistPicker by remember { mutableStateOf(false) }
+    var removeConfirmation by remember { mutableStateOf(false) }
+    fun act(action: BrinkBulkAction) {
+        feedback(BrinkHaptic.Confirm)
+        menu = false
+        model.bulkEpisodes(selection.ids.toList(), action)
+    }
+    Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                ActionIcon(Icons.Default.Close, "Close selection", enabled = enabled) { selection.clear() }
+                Text("${selection.ids.size} selected", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                if (state.bulkWorking) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.selectShown(shownIds) }, enabled = enabled && shownIds.isNotEmpty(),
+                    modifier = Modifier.weight(1f)) { Text("Select shown (up to 100)") }
+                BrinkIconActionGroup(listOf(
+                    BrinkIconAction(Icons.Default.PlaylistPlay, "Play selected next", hasSelection && state.connected) { act(BrinkBulkAction.PlayNext) },
+                    BrinkIconAction(Icons.Default.Download, "Download selected", hasSelection) { act(BrinkBulkAction.Download) },
+                    BrinkIconAction(Icons.Default.MoreVert, "More selection actions", hasSelection) { feedback(BrinkHaptic.Press); menu = true },
+                )) {
+                    DropdownMenu(menu, onDismissRequest = { menu = false }) {
+                        DropdownMenuItem(text = { Text("Add to end of Up Next") }, enabled = state.connected, onClick = { act(BrinkBulkAction.PlayLast) })
+                        DropdownMenuItem(text = { Text("Remove from Up Next") }, enabled = state.connected, onClick = { act(BrinkBulkAction.RemoveFromQueue) })
+                        DropdownMenuItem(text = { Text("Mark played") }, onClick = { act(BrinkBulkAction.MarkPlayed) })
+                        DropdownMenuItem(text = { Text("Mark unplayed") }, onClick = { act(BrinkBulkAction.MarkUnplayed) })
+                        DropdownMenuItem(text = { Text("Like selected") }, onClick = { act(BrinkBulkAction.Like) })
+                        DropdownMenuItem(text = { Text("Unlike selected") }, onClick = { act(BrinkBulkAction.Unlike) })
+                        DropdownMenuItem(text = { Text("Add to playlist") }, onClick = { menu = false; playlistPicker = true })
+                        DropdownMenuItem(text = { Text("Remove downloads…") }, onClick = { menu = false; removeConfirmation = true })
+                    }
+                }
+            }
+        }
+    }
+    if (playlistPicker) BrinkBottomSheet("Add ${selection.ids.size} episodes to playlist", { playlistPicker = false }) { dismiss ->
+        if (state.playlists.isEmpty()) Text("Create a manual playlist in Library first.")
+        else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
+            items(state.playlists, key = { it.id }) { playlist ->
+                ListItem(content = { Text(playlist.name) }, supportingContent = { Text("${playlist.episodeIds.size} episodes") },
+                    onClick = { feedback(BrinkHaptic.Confirm); model.bulkAddToPlaylist(selection.ids.toList(), playlist.id); dismiss() },
+                    enabled = hasSelection,
+                    leadingContent = { Icon(Icons.Default.QueueMusic, null) },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
+            }
+        }
+    }
+    if (removeConfirmation) AlertDialog(onDismissRequest = { removeConfirmation = false },
+        title = { Text("Remove selected downloads?") },
+        text = { Text("Remove offline copies for up to ${selection.ids.size} selected episodes. Copies currently playing or in Up Next are kept. Episodes and saved moments stay in your library.") },
+        confirmButton = { TextButton(enabled = hasSelection, onClick = { removeConfirmation = false; act(BrinkBulkAction.RemoveDownloads) }) { Text("Remove downloads") } },
+        dismissButton = { TextButton(onClick = { removeConfirmation = false }) { Text("Cancel") } })
+}

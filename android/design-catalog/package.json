@@ -1,0 +1,1 @@
+{"name":"brink-material-catalog","private":true,"type":"module","scripts":{"check":"node verify.mjs","serve":"python3 -m http.server 8765 --bind 127.0.0.1 --directory dist"}}

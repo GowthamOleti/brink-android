@@ -1,0 +1,11 @@
+Haze 2.1.0
+Copyright 2026 Christopher Banes and the Haze project contributors.
+
+Project: https://github.com/chrisbanes/haze
+Version: https://github.com/chrisbanes/haze/tree/2.1.0
+Artifacts: dev.chrisbanes.haze:haze-blur:2.1.0 and its Haze core/utilities dependencies.
+
+Licensed under the Apache License, Version 2.0. See LICENSE.txt.
+The license was obtained from the upstream 2.1.0 tag. That tag does not
+contain a separate NOTICE file; this attribution was prepared for Brink.
+Brink consumes the published library without modifying its source.
