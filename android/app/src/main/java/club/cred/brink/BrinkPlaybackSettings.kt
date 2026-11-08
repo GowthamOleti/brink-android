@@ -1,0 +1,142 @@
+package club.cred.brink
+
+import android.content.Context
+import android.media.AudioManager
+import android.media.ToneGenerator
+import androidx.media3.common.Player
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** Off and three strengths match the PCM presets exposed by Pocket Casts Android. */
+enum class BrinkTrimMode { Off, Mild, Medium, Maximum }
+enum class BrinkHeadphoneAction { SkipBack, SkipForward, AddBookmark }
+
+data class BrinkPlaybackSettings(
+    val speed: Float = 1f,
+    val trimMode: BrinkTrimMode = BrinkTrimMode.Off,
+    val volumeBoost: Boolean = false,
+    val headphonePrevious: BrinkHeadphoneAction = BrinkHeadphoneAction.SkipBack,
+    val headphoneNext: BrinkHeadphoneAction = BrinkHeadphoneAction.SkipForward,
+    val bookmarkConfirmationSound: Boolean = true,
+    val skipBackSeconds: Int = 30,
+    val skipForwardSeconds: Int = 30,
+) {
+    val skipSilence: Boolean get() = trimMode != BrinkTrimMode.Off
+    fun validated(): BrinkPlaybackSettings = apply {
+        require(speed.isFinite() && speed in .5f..5f) { "Playback speed must be between 0.5× and 5×" }
+        require(skipBackSeconds in 5..120 && skipForwardSeconds in 5..120) { "Skip interval must be between 5 and 120 seconds" }
+    }
+}
+
+/** Reads an already committed small preference snapshot; save on the ordered persistence writer. */
+class BrinkPlaybackSettingsStore(context: Context) {
+    private val preferences = BrinkStorage.preferences(context.applicationContext, "brink-native")
+    fun snapshot(): BrinkPlaybackSettings {
+        val speed = preferences.getFloat("speed", 1f).takeIf { it.isFinite() && it in .5f..5f } ?: 1f
+        // Preserve legacy switches and backups. A missing level with trim enabled means Mild.
+        val trim = if (!preferences.getBoolean("skipSilence", false)) BrinkTrimMode.Off else
+            BrinkTrimMode.entries.firstOrNull { it.name == preferences.getString("trimMode", null) }
+                ?.takeUnless { it == BrinkTrimMode.Off } ?: BrinkTrimMode.Mild
+        fun action(key: String, fallback: BrinkHeadphoneAction) = BrinkHeadphoneAction.entries
+            .firstOrNull { it.name == preferences.getString(key, null) } ?: fallback
+        return BrinkPlaybackSettings(speed, trim, preferences.getBoolean("volumeBoost", false),
+            action("headphonePrevious", BrinkHeadphoneAction.SkipBack),
+            action("headphoneNext", BrinkHeadphoneAction.SkipForward),
+            preferences.getBoolean("bookmarkConfirmationSound", true),
+            preferences.getInt("skipBackSeconds", 30).takeIf { it in 5..120 } ?: 30,
+            preferences.getInt("skipForwardSeconds", 30).takeIf { it in 5..120 } ?: 30)
+    }
+    fun save(value: BrinkPlaybackSettings) {
+        value.validated()
+        check(preferences.edit().putFloat("speed", value.speed).putBoolean("skipSilence", value.skipSilence)
+            .putString("trimMode", value.trimMode.name).putBoolean("volumeBoost", value.volumeBoost)
+            .putString("headphonePrevious", value.headphonePrevious.name).putString("headphoneNext", value.headphoneNext.name)
+            .putBoolean("bookmarkConfirmationSound", value.bookmarkConfirmationSound)
+            .putInt("skipBackSeconds", value.skipBackSeconds).putInt("skipForwardSeconds", value.skipForwardSeconds).commit()) { "Playback settings could not be saved" }
+    }
+}
+
+object BrinkPlaybackSettingsPolicy {
+    /** Headphone choices stay global even when this show has custom audio effects. */
+    fun effective(show: BrinkShowPreferences, global: BrinkPlaybackSettings): BrinkPlaybackSettings =
+        global.copy(
+            speed = if (show.customPlayback) show.speed else global.speed,
+            trimMode = if (show.customPlayback) show.effectiveTrimMode else global.trimMode,
+            volumeBoost = if (show.customPlayback) show.volumeBoost else global.volumeBoost,
+            skipBackSeconds = if (show.hasCustomSkipIntervals) show.skipBackSeconds else global.skipBackSeconds,
+            skipForwardSeconds = if (show.hasCustomSkipIntervals) show.skipForwardSeconds else global.skipForwardSeconds,
+        )
+}
+
+internal object BrinkHeadphoneControlPolicy {
+    fun seekTarget(action: BrinkHeadphoneAction, positionMs: Long, durationMs: Long,
+        backSeconds: Int, forwardSeconds: Int): Long? {
+        if (action == BrinkHeadphoneAction.AddBookmark) return null
+        val position = positionMs.coerceAtLeast(0)
+        val target = if (action == BrinkHeadphoneAction.SkipBack)
+            (position - backSeconds.coerceIn(0, 600) * 1000L).coerceAtLeast(0)
+        else position.let { start ->
+            val amount = forwardSeconds.coerceIn(0, 600) * 1000L
+            if (start > Long.MAX_VALUE - amount) Long.MAX_VALUE else start + amount
+        }
+        return if (durationMs > 0) target.coerceAtMost(durationMs) else target
+    }
+}
+
+/** Call on the service/player thread. This handler never blocks for persistence or asks the UI to save. */
+internal class BrinkHeadphoneControls(
+    context: Context,
+    private val player: Player,
+    private val global: () -> BrinkPlaybackSettings,
+    private val intervals: () -> Pair<Int, Int>,
+    private val scope: CoroutineScope,
+) {
+    private val app = context.applicationContext
+    private val bookmarks by lazy { BrinkBookmarksStore(app) }
+    private var closed = false
+    private var tone: ToneGenerator? = null
+    private var releaseTone: Job? = null
+
+    fun handle(action: BrinkHeadphoneAction) {
+        if (closed || BrinkStorage.restoring) return
+        val id = player.currentMediaItem?.mediaId?.takeIf { it.isNotBlank() } ?: return
+        val position = player.currentPosition.coerceAtLeast(0)
+        if (action != BrinkHeadphoneAction.AddBookmark) {
+            val (back, forward) = intervals()
+            BrinkHeadphoneControlPolicy.seekTarget(action, position, player.duration, back, forward)?.let(player::seekTo)
+            return
+        }
+        val epoch = BrinkStorage.restoreEpoch()
+        val confirmation = global().bookmarkConfirmationSound
+        BrinkPersistenceExecutor.mutate(app, epoch) { bookmarks.add(Bookmark(id, position)) }.whenComplete { added, failure ->
+            scope.launch(Dispatchers.Main.immediate) {
+                if (closed || epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring) return@launch
+                if (failure != null) android.util.Log.w("BrinkPlayback", "A headphone bookmark could not be saved")
+                else if (added == true && confirmation) playConfirmation()
+            }
+        }
+    }
+
+    private fun playConfirmation() {
+        releaseTone?.cancel()
+        runCatching { tone?.release() }
+        var created: ToneGenerator? = null
+        tone = try {
+            created = ToneGenerator(AudioManager.STREAM_MUSIC, 55)
+            created.startTone(ToneGenerator.TONE_PROP_ACK, 90)
+            created
+        } catch (_: RuntimeException) { runCatching { created?.release() }; null }
+        releaseTone = scope.launch {
+            delay(250)
+            runCatching { tone?.release() }; tone = null
+        }
+    }
+    fun release() {
+        closed = true
+        releaseTone?.cancel(); releaseTone = null
+        runCatching { tone?.release() }; tone = null
+    }
+}

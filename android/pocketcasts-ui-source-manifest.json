@@ -91,6 +91,26 @@
     {
       "path": "modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/multiselect/MultiSelectHelper.kt",
       "sha256": "419a7c22e74aff46d02e0ad33815ecdfbd3e1fdb40c27440d0bc8eedbb08349f"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/SleepTimer.kt",
+      "sha256": "8b7d84dff666d901f46cb62e0fa17b776fa340ef9dac64071e49cf27e1998e55"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/SleepTimerState.kt",
+      "sha256": "d7cc84d394b3fb8294dda1ba3a5e3a7fdc412a4c93156ad999cb37b9c273190b"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/SleepTimerHandler.kt",
+      "sha256": "e6aca2874a4c213e6e972327443a333a8347ca5db411e458a5227131b09efd06"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/playback/SleepTimerRestartWhenShakingDevice.kt",
+      "sha256": "cc3e79bad7bc68c0612a321fe580fe7923a126d094e828f594cc267cb1ddf737"
+    },
+    {
+      "path": "modules/services/preferences/src/main/java/au/com/shiftyjelly/pocketcasts/preferences/model/HeadphoneAction.kt",
+      "sha256": "f39db28e4468cb94cf3ed2c00a9f9d539476df0cea1fb1f5b6c57c8d398df5ed"
     }
   ],
   "covered_files": [
@@ -107,7 +127,8 @@
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsAutoDownloadPolicy.kt",
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsFolderPolicy.kt",
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSmartRules.kt",
-    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSelectionPolicy.kt"
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSelectionPolicy.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSleepTimerPolicy.kt"
   ],
   "ios_behavior_reference": {
     "paths": [

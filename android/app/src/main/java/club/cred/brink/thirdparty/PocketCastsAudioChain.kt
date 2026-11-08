@@ -22,14 +22,22 @@ import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import kotlin.time.Duration.Companion.microseconds
+import club.cred.brink.BrinkTrimMode
 
 @OptIn(UnstableApi::class)
 internal class PocketCastsAudioChain : AudioProcessorChain {
-    @Volatile var trimRequested = false
-    private val trim = PocketCastsSilenceProcessor(416000.microseconds, 291000.microseconds,
+    @Volatile var trimMode = BrinkTrimMode.Off
+    // Presets follow upstream ShiftyAudioProcessorChain. Only one PCM trim processor is
+    // active at a time; changes are applied by Media3 after draining the current chain.
+    private val low = PocketCastsSilenceProcessor(416000.microseconds, 291000.microseconds,
         PocketCastsSilenceProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL) { }
+    private val medium = PocketCastsSilenceProcessor(300000.microseconds, 225000.microseconds,
+        PocketCastsSilenceProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL) { }
+    private val high = PocketCastsSilenceProcessor(83000.microseconds, 0.microseconds,
+        PocketCastsSilenceProcessor.DEFAULT_SILENCE_THRESHOLD_LEVEL) { }
+    private val trims = arrayOf(low, medium, high)
     private val sonic = SonicAudioProcessor()
-    private val processors = arrayOf<AudioProcessor>(trim, sonic)
+    private val processors = arrayOf<AudioProcessor>(low, medium, high, sonic)
     override fun getAudioProcessors(): Array<AudioProcessor> = processors
     override fun applyPlaybackParameters(parameters: PlaybackParameters): PlaybackParameters {
         sonic.setSpeed(parameters.speed)
@@ -37,11 +45,18 @@ internal class PocketCastsAudioChain : AudioProcessorChain {
         return parameters
     }
     override fun applySkipSilenceEnabled(enabled: Boolean): Boolean {
-        trim.enabled = trimRequested && enabled
-        return trim.enabled
+        trims.forEach { it.enabled = false }
+        val mode = if (enabled) trimMode else BrinkTrimMode.Off
+        when (mode) {
+            BrinkTrimMode.Off -> Unit
+            BrinkTrimMode.Mild -> low.enabled = true
+            BrinkTrimMode.Medium -> medium.enabled = true
+            BrinkTrimMode.Maximum -> high.enabled = true
+        }
+        return mode != BrinkTrimMode.Off
     }
     override fun getMediaDuration(playoutDuration: Long): Long = sonic.getMediaDuration(playoutDuration)
-    override fun getSkippedOutputFrameCount(): Long = trim.skippedFrames
+    override fun getSkippedOutputFrameCount(): Long = low.skippedFrames + medium.skippedFrames + high.skippedFrames
 }
 
 /** Service calls configuration on its main thread and also sets player.skipSilenceEnabled.
@@ -50,7 +65,8 @@ internal class PocketCastsAudioChain : AudioProcessorChain {
 class BrinkAudioRenderersFactory(context: Context) : DefaultRenderersFactory(context) {
     private val chain = PocketCastsAudioChain()
     private val effects = PocketCastsAudioEffects()
-    fun setTrimEnabled(enabled: Boolean) { chain.trimRequested = enabled }
+    fun setTrimMode(mode: BrinkTrimMode) { chain.trimMode = mode }
+    fun setTrimEnabled(enabled: Boolean) { chain.trimMode = if (enabled) BrinkTrimMode.Mild else BrinkTrimMode.Off }
     fun setBoostEnabled(enabled: Boolean) { effects.setEnabled(enabled) }
     fun onAudioSessionIdChanged(audioSessionId: Int) { effects.attach(audioSessionId) }
     fun release() { effects.release() }

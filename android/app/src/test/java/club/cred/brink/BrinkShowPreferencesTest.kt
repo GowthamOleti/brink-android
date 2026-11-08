@@ -48,7 +48,7 @@ class BrinkShowPreferencesTest {
         assertEquals(1, observed)
     }
     @Test fun invalidBackupTypesAndRangesAreRejected() {
-        for (json in listOf(JSONObject().put("speed", 4), JSONObject().put("speed", "1.5"),
+        for (json in listOf(JSONObject().put("speed", 5.1), JSONObject().put("speed", "1.5"),
             JSONObject().put("skipIntroSeconds", 601), JSONObject().put("skipBackSeconds", 2),
             JSONObject().put("skipForwardSeconds", 5.5), JSONObject().put("notifications", "true"),
             JSONObject().put("sortOrder", "random"))) {

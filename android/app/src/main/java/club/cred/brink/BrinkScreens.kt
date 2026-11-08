@@ -151,6 +151,8 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
     var filter by rememberSaveable(show.id) { mutableStateOf("Episodes") }
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
+    var showActions by remember(show.id) { mutableStateOf(false) }
+    var markAllConfirmation by rememberSaveable(show.id) { mutableStateOf(false) }
     var requested by remember(show.id) { mutableStateOf(false) }
     LaunchedEffect(show.id) { model.openShow(show.id); requested = true }
     val loading = !requested || show.id in state.loadingShows
@@ -204,7 +206,20 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
         item {
             Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(if (loading && show.episodes.isEmpty()) "Loading episodes…" else "${episodes.size} episodes", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() }, enabled = !state.bulkWorking && episodes.isNotEmpty()) { Text("Select") }
+                if (!selection.active) BrinkIconActionGroup(listOf(
+                    BrinkIconAction(Icons.Default.Checklist, "Select episodes", !state.bulkWorking && !state.restoring && episodes.isNotEmpty()) {
+                        feedback(BrinkHaptic.Selection); selection.start()
+                    },
+                    BrinkIconAction(Icons.Default.MoreVert, "Show actions", !state.bulkWorking && !state.restoring && !state.loadFailed) {
+                        feedback(BrinkHaptic.Press); showActions = true
+                    },
+                )) {
+                    DropdownMenu(expanded = showActions, onDismissRequest = { showActions = false }) {
+                        DropdownMenuItem(text = { Text("Mark all as listened") }, enabled = show.episodes.isNotEmpty(),
+                            leadingIcon = { Icon(Icons.Default.DoneAll, null) },
+                            onClick = { showActions = false; markAllConfirmation = true })
+                    }
+                }
                 if (loading) BrinkLoadingIndicator(Modifier.size(32.dp))
             }
         }
@@ -240,6 +255,13 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
         }
     }
     }
+    if (markAllConfirmation) AlertDialog(onDismissRequest = { markAllConfirmation = false },
+        title = { Text("Mark all episodes as listened?") },
+        text = { Text("This marks every episode in ${show.title}’s saved catalogue, including episodes hidden by filters or not yet shown. Downloads, bookmarks and listening history are kept.") },
+        confirmButton = { TextButton(enabled = !state.bulkWorking && !state.restoring && !state.loadFailed, onClick = {
+            feedback(BrinkHaptic.Confirm); markAllConfirmation = false; selection.clear(); model.markAllListened(show.id)
+        }) { Text("Mark all as listened") } },
+        dismissButton = { TextButton(onClick = { markAllConfirmation = false }) { Text("Cancel") } })
 }
 
 @Composable

@@ -109,9 +109,9 @@ class PocketCastsSilenceProcessorTest {
     }
     @Test fun oneCustomTrimProcessorSharesTheSonicClockAndHonoursOff() {
         val chain = PocketCastsAudioChain()
-        assertEquals(2, chain.audioProcessors.size)
+        assertEquals(4, chain.audioProcessors.size)
         assertFalse(chain.applySkipSilenceEnabled(true))
-        chain.trimRequested = true
+        chain.trimMode = BrinkTrimMode.Mild
         assertTrue(chain.applySkipSilenceEnabled(true))
         assertFalse(chain.applySkipSilenceEnabled(false))
         chain.applyPlaybackParameters(PlaybackParameters(1.5f))

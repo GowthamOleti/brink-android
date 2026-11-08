@@ -23,6 +23,11 @@ class BrinkPlaybackService : MediaSessionService() {
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var session: MediaSession? = null
     private var engine: ExoPlayer? = null
+    private var sleepTimer: BrinkSleepTimerController? = null
+    private var headphoneControls: BrinkHeadphoneControls? = null
+    private val playbackSettings by lazy { BrinkPlaybackSettingsStore(this) }
+    private var appliedTrimMode: BrinkTrimMode? = null
+    private var sleepStopSerial = 0L
     private val handler = Handler(Looper.getMainLooper())
     private val preferences by lazy { BrinkStorage.preferences(this, "brink-native") }
     private val progressPreferences by lazy { BrinkStorage.preferences(this, "brink-progress") }
@@ -68,7 +73,7 @@ class BrinkPlaybackService : MediaSessionService() {
         handler.removeCallbacks(showReload)
         handler.post(showReload)
     }
-    private val showRestoreListener: () -> Unit = { scheduleShowReload() }
+    private val showRestoreListener: () -> Unit = { sleepTimer?.onLibraryRestored(); scheduleShowReload() }
     private val showPreferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> scheduleShowReload() }
     private fun reloadShowPreferences() {
         val token = ++showLoadSerial
@@ -99,26 +104,17 @@ class BrinkPlaybackService : MediaSessionService() {
             player.seekTo(player.duration)
         }
     }
-    private val stopPlayback = Runnable {
-        session?.player?.pause()
-        observe(persistence.clearSleepTimer(BrinkStorage.restoreEpoch()))
-    }
     private val ticker = object : Runnable {
         override fun run() { checkOutro(); checkpoint(); handler.postDelayed(this, 2_000) }
     }
     private val preferenceListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         when (key) {
-            "sleepUntil" -> scheduleSleep()
-            "skipSilence", "volumeBoost", "speed" -> applyEffects()
+            "sleepTimer", "sleepSettings", "sleepUntil" -> sleepTimer?.reload()
+            "skipSilence", "trimMode", "volumeBoost", "speed" -> applyEffects()
         }
     }
     private val progressListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == "revision" && !closing) observe(persistence.refreshProgress())
-    }
-    private fun scheduleSleep() {
-        handler.removeCallbacks(stopPlayback)
-        val deadline = preferences.getLong("sleepUntil", 0)
-        if (deadline > 0) handler.postDelayed(stopPlayback, (deadline - System.currentTimeMillis()).coerceAtLeast(0))
     }
     private fun checkpoint() {
         val player = engine ?: return
@@ -154,15 +150,20 @@ class BrinkPlaybackService : MediaSessionService() {
             player.setMediaItems(restored.items, 0, restored.positionMs)
         }
     }
+    private fun effectivePlaybackSettings(): BrinkPlaybackSettings = BrinkPlaybackSettingsPolicy.effective(currentShowSettings(), playbackSettings.snapshot())
     private fun applyEffects() {
         val player = engine ?: return
-        val effective = BrinkShowPlaybackPolicy.effective(currentShowSettings(), preferences.getFloat("speed", 1f),
-            preferences.getBoolean("skipSilence", false), preferences.getBoolean("volumeBoost", false))
-        val trim = effective.skipSilence
+        val effective = effectivePlaybackSettings()
+        if (appliedTrimMode != effective.trimMode && player.skipSilenceEnabled) player.skipSilenceEnabled = false
+        renderers.setTrimMode(effective.trimMode)
+        player.skipSilenceEnabled = effective.skipSilence
+        appliedTrimMode = effective.trimMode
         player.setPlaybackSpeed(effective.speed)
-        renderers.setTrimEnabled(trim)
-        player.skipSilenceEnabled = trim
         renderers.setBoostEnabled(effective.volumeBoost)
+    }
+    private fun headphone(action: BrinkHeadphoneAction) {
+        if (action != BrinkHeadphoneAction.AddBookmark) seekIntentSerial++
+        headphoneControls?.handle(action)
     }
     override fun onCreate() {
         super.onCreate()
@@ -181,6 +182,7 @@ class BrinkPlaybackService : MediaSessionService() {
             override fun play() {
                 if (!player.isPlaying) playRequestedAt = SystemClock.elapsedRealtime()
                 playIntentSerial++
+                sleepTimer?.onPlay()
                 player.currentMediaItem?.mediaId?.let { id ->
                     if (player.playbackState == Player.STATE_ENDED || persistence.isCompleted(id)) {
                         observe(persistence.replay(BrinkStorage.restoreEpoch(), id))
@@ -202,13 +204,22 @@ class BrinkPlaybackService : MediaSessionService() {
                 if (player.playWhenReady) { pauseAt = SystemClock.elapsedRealtime(); pausedId = player.currentMediaItem?.mediaId; pauseSeekSerial = seekIntentSerial }
                 super.pause()
             }
-            override fun getSeekBackIncrement(): Long = currentShowSettings().skipBackSeconds * 1000L
-            override fun getSeekForwardIncrement(): Long = currentShowSettings().skipForwardSeconds * 1000L
+            override fun getSeekBackIncrement(): Long = effectivePlaybackSettings().skipBackSeconds * 1000L
+            override fun getSeekForwardIncrement(): Long = effectivePlaybackSettings().skipForwardSeconds * 1000L
             override fun seekBack() { seekTo((player.currentPosition - seekBackIncrement).coerceAtLeast(0)) }
             override fun seekForward() {
                 val target = player.currentPosition.coerceAtLeast(0) + seekForwardIncrement
                 seekTo(if (player.duration >= 0) target.coerceAtMost(player.duration) else target)
             }
+            override fun getAvailableCommands(): Player.Commands = super.getAvailableCommands().buildUpon().apply {
+                if (player.currentMediaItem != null) addAll(Player.COMMAND_SEEK_TO_NEXT, Player.COMMAND_SEEK_TO_NEXT_MEDIA_ITEM,
+                    Player.COMMAND_SEEK_TO_PREVIOUS, Player.COMMAND_SEEK_TO_PREVIOUS_MEDIA_ITEM)
+            }.build()
+            override fun isCommandAvailable(command: Int): Boolean = command in availableCommands
+            override fun seekToNext() { headphone(playbackSettings.snapshot().headphoneNext) }
+            override fun seekToNextMediaItem() { headphone(playbackSettings.snapshot().headphoneNext) }
+            override fun seekToPrevious() { headphone(playbackSettings.snapshot().headphonePrevious) }
+            override fun seekToPreviousMediaItem() { headphone(playbackSettings.snapshot().headphonePrevious) }
             override fun seekTo(positionMs: Long) { seekIntentSerial++; super.seekTo(positionMs) }
             override fun seekTo(mediaItemIndex: Int, positionMs: Long) { seekIntentSerial++; super.seekTo(mediaItemIndex, positionMs) }
             override fun clearMediaItems() {
@@ -218,7 +229,13 @@ class BrinkPlaybackService : MediaSessionService() {
                 checkpoint()
             }
         }
+        headphoneControls = BrinkHeadphoneControls(this, player, { playbackSettings.snapshot() },
+            { effectivePlaybackSettings().let { it.skipBackSeconds to it.skipForwardSeconds } }, serviceScope)
         session = MediaSession.Builder(this, sessionPlayer).build()
+        sleepTimer = BrinkSleepTimerController(this, player, serviceScope, pauseForSleep = {
+            sleepStopSerial++
+            sessionPlayer.pause()
+        }).also { it.reload() }
         player.addListener(object : Player.Listener {
             override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) { timelineSerial++; publishDownloadProtection() }
             override fun onEvents(player: Player, events: Player.Events) {
@@ -227,6 +244,7 @@ class BrinkPlaybackService : MediaSessionService() {
             }
             override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
                 publishDownloadProtection()
+                sleepTimer?.onTransition(mediaItem?.mediaId, reason)
                 val token = ++transitionSerial
                 outroAppliedId = null; pauseAt = 0; pausedId = null
                 applyEffects()
@@ -244,6 +262,7 @@ class BrinkPlaybackService : MediaSessionService() {
                 val library = BrinkStorage.restoreEpoch()
                 val playIntent = playIntentSerial
                 val seekIntent = seekIntentSerial
+                val sleepSerial = sleepStopSerial
                 val resume = player.playWhenReady
                 // Resolve a saved resume before emitting audio from the next item. The database
                 // may be busy, but the UI and all transport controls remain responsive.
@@ -258,13 +277,14 @@ class BrinkPlaybackService : MediaSessionService() {
                         if (position != null && player.currentMediaItem?.mediaId == id &&
                             library == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring) {
                             if (seekIntent == seekIntentSerial) player.seekTo(BrinkShowPlaybackPolicy.initialPosition(position, currentShowSettings().skipIntroSeconds))
-                            if (resume && playIntent == playIntentSerial) player.play()
+                            if (resume && playIntent == playIntentSerial && sleepSerial == sleepStopSerial) player.play()
                             checkpoint()
                         }
                     }
                 }
             }
             override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) sleepTimer?.onEnded()
                 if (!closing && !BrinkStorage.restoring && persistenceReady && playbackState == Player.STATE_ENDED) {
                     player.currentMediaItem?.mediaId?.let { id ->
                         observe(persistence.complete(BrinkStorage.restoreEpoch(), id, player.currentPosition.coerceAtLeast(0)))
@@ -294,7 +314,7 @@ class BrinkPlaybackService : MediaSessionService() {
         progressPreferences.registerOnSharedPreferenceChangeListener(progressListener)
         BrinkShowPreferencesEvents.addRestoreListener(showRestoreListener)
         reloadShowPreferences()
-        applyEffects(); scheduleSleep(); handler.post(ticker)
+        applyEffects(); handler.post(ticker)
     }
     private fun observe(future: CompletableFuture<*>) {
         future.whenComplete { _, failure -> if (failure != null) logFailure(failure) }
@@ -307,6 +327,8 @@ class BrinkPlaybackService : MediaSessionService() {
     override fun onDestroy() {
         checkpoint()
         closing = true
+        sleepTimer?.close(); sleepTimer = null
+        headphoneControls?.release(); headphoneControls = null
         BrinkShowPreferencesEvents.removeRestoreListener(showRestoreListener)
         serviceScope.cancel()
         handler.removeCallbacksAndMessages(null)

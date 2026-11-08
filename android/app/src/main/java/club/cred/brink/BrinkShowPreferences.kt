@@ -15,9 +15,15 @@ data class BrinkShowPreferences(
     val sortOrder: BrinkShowSortOrder = BrinkShowSortOrder.Newest,
     val includeCompleted: Boolean = true,
     val autoDownload: Boolean = false,
+    val trimMode: BrinkTrimMode = BrinkTrimMode.Off,
+    val customSkipIntervals: Boolean = false,
 ) {
+    /** Boolean compatibility keeps older show overrides/backups at the existing Mild strength. */
+    val effectiveTrimMode: BrinkTrimMode get() = if (!skipSilence) BrinkTrimMode.Off
+        else trimMode.takeUnless { it == BrinkTrimMode.Off } ?: BrinkTrimMode.Mild
+    val hasCustomSkipIntervals: Boolean get() = customSkipIntervals || skipBackSeconds != 30 || skipForwardSeconds != 30
     fun validated(): BrinkShowPreferences = apply {
-        require(speed.isFinite() && speed in .5f..3f) { "Playback speed must be between 0.5× and 3×" }
+        require(speed.isFinite() && speed in .5f..5f) { "Playback speed must be between 0.5× and 5×" }
         require(skipBackSeconds in 5..120 && skipForwardSeconds in 5..120) { "Skip interval must be between 5 and 120 seconds" }
         require(skipIntroSeconds in 0..600 && skipOutroSeconds in 0..600) { "Intro/outro skip must be at most 600 seconds" }
     }
@@ -25,22 +31,26 @@ data class BrinkShowPreferences(
         .put("customPlayback", customPlayback).put("speed", speed).put("skipSilence", skipSilence).put("volumeBoost", volumeBoost)
         .put("skipBackSeconds", skipBackSeconds).put("skipForwardSeconds", skipForwardSeconds)
         .put("skipIntroSeconds", skipIntroSeconds).put("skipOutroSeconds", skipOutroSeconds).put("resumeRewind", resumeRewind)
-        .put("sortOrder", sortOrder.name).put("includeCompleted", includeCompleted).put("autoDownload", autoDownload)
+        .put("sortOrder", sortOrder.name).put("includeCompleted", includeCompleted).put("autoDownload", autoDownload).put("trimMode", trimMode.name).put("customSkipIntervals", customSkipIntervals)
     companion object {
         internal fun decode(json: JSONObject): BrinkShowPreferences {
-            val booleans = listOf("priority", "notifications", "customPlayback", "skipSilence", "volumeBoost", "resumeRewind", "includeCompleted", "autoDownload")
+            val booleans = listOf("priority", "notifications", "customPlayback", "skipSilence", "volumeBoost", "resumeRewind", "includeCompleted", "autoDownload", "customSkipIntervals")
             booleans.forEach { require(!json.has(it) || json.get(it) is Boolean) { "Invalid show preference $it" } }
             listOf("skipBackSeconds", "skipForwardSeconds", "skipIntroSeconds", "skipOutroSeconds").forEach {
                 if (json.has(it)) { val n = json.get(it); require(n is Number && n.toDouble() == n.toInt().toDouble()) { "Invalid show preference $it" } }
             }
             require(!json.has("speed") || json.get("speed") is Number)
+            require(!json.has("trimMode") || json.get("trimMode") is String) { "Invalid trim mode" }
             return BrinkShowPreferences(json.optBoolean("priority", false), json.optBoolean("notifications", false),
                 json.optBoolean("customPlayback", false), json.optDouble("speed", 1.0).toFloat(),
                 json.optBoolean("skipSilence", false), json.optBoolean("volumeBoost", false),
                 json.optInt("skipBackSeconds", 30), json.optInt("skipForwardSeconds", 30),
                 json.optInt("skipIntroSeconds", 0), json.optInt("skipOutroSeconds", 0), json.optBoolean("resumeRewind", false),
                 if (json.has("sortOrder")) BrinkShowSortOrder.valueOf(json.getString("sortOrder")) else BrinkShowSortOrder.Newest,
-                json.optBoolean("includeCompleted", true), json.optBoolean("autoDownload", false)).validated()
+                json.optBoolean("includeCompleted", true), json.optBoolean("autoDownload", false),
+                if (json.has("trimMode")) BrinkTrimMode.valueOf(json.getString("trimMode"))
+                    else if (json.optBoolean("skipSilence", false)) BrinkTrimMode.Mild else BrinkTrimMode.Off,
+                json.optBoolean("customSkipIntervals", false)).validated()
         }
     }
 }
@@ -53,6 +63,9 @@ internal class BrinkShowPreferencesStore(context: Context) {
         require(text.length <= 4096)
         BrinkShowPreferences.decode(JSONObject(text))
     }
+    fun get(id: String): BrinkShowPreferences = preferences.getString(id, null)?.let {
+        require(it.length <= 4096); BrinkShowPreferences.decode(JSONObject(it))
+    } ?: BrinkShowPreferences()
     fun save(id: String, value: BrinkShowPreferences) {
         require(id.isNotBlank() && id.length <= 4096)
         val editor = preferences.edit()
@@ -82,7 +95,7 @@ internal class BrinkShowPreferencesStore(context: Context) {
 
 internal object BrinkShowPlaybackPolicy {
     fun effective(show: BrinkShowPreferences, speed: Float, trim: Boolean, boost: Boolean): BrinkShowPreferences =
-        if (show.customPlayback) show else show.copy(speed = speed, skipSilence = trim, volumeBoost = boost)
+        if (show.customPlayback) show else show.copy(speed = speed, skipSilence = trim, volumeBoost = boost, trimMode = if (trim) BrinkTrimMode.Mild else BrinkTrimMode.Off)
     fun initialPosition(position: Long, introSeconds: Int): Long = if (position == 0L) introSeconds * 1000L else position
     fun resumePosition(position: Long, pausedForMs: Long, enabled: Boolean): Long =
         if (enabled && pausedForMs >= 30_000 && position > 0) (position - 5_000).coerceAtLeast(0) else position

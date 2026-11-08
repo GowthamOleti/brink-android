@@ -53,11 +53,12 @@ internal object BrinkBackupSnapshot {
         val collections = BrinkCollectionsStore.encode(BrinkCollectionsStore.portable(BrinkCollectionsStore(context).snapshot()) {
             it != "local-files" && BrinkCatalogStore.containsShow(context, it)
         })
+        val playbackSettings = BrinkPlaybackSettingsBackupCodec.encode(BrinkPlaybackSettingsStore(context).snapshot())
         val progressSize = BrinkStorage.preferences(context, "brink-progress")
         val extrasSize = BrinkStorage.preferences(context, "brink-extras")
         val rawSize = listOf(prefs.getString("bookmarks", "[]"), prefs.getString("playlists", "[]"),
             progressSize.getString("history", "[]"), progressSize.getString("resumes", "[]"), extrasSize.getString("savedArticles", "[]"))
-            .sumOf { it.orEmpty().length.toLong() } + collections.toString().length
+            .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length
         require(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS) { "Backup preference metadata exceeds the safe restoration budget" }
         fun array(key: String): JSONArray = boundedArray(prefs.getString(key, "[]"))
         fun portable(id: String) = BrinkCatalogStore.containsEpisode(context, id)
@@ -90,6 +91,7 @@ internal object BrinkBackupSnapshot {
             .put("haptics", prefs.getBoolean("haptics", true)).put("dynamicColor", prefs.getBoolean("dynamicColor", false))
             .put("skipSilence", prefs.getBoolean("skipSilence", false)).put("volumeBoost", prefs.getBoolean("volumeBoost", false))
             .put("speed", prefs.getFloat("speed", 1f)).put("meteredDownloads", BrinkDownloads(context).metered())
+            .put("playbackSettings", playbackSettings)
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(BrinkShowPreferencesStore(context).snapshot().filterKeys { BrinkCatalogStore.containsShow(context, it) }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
             .put("extras", BrinkExtrasBackup.export(context))
@@ -103,6 +105,10 @@ internal object BrinkBackupSnapshot {
     /** In-memory compatibility helper for small host fixtures; production exports use persisted(). */
     fun create(s: BrinkState, progress: JSONObject, extras: JSONObject, playback: PlaybackSnapshot? = null): JSONObject {
         val shows = s.shows.filter { it.id != "local-files" }
+        // Older host fixtures populate only the legacy fields; explicit new settings win when supplied.
+        val globalPlayback = if (s.playbackSettings == BrinkPlaybackSettings()) BrinkPlaybackSettings(
+            speed = s.speed, trimMode = if (s.skipSilence) BrinkTrimMode.Mild else BrinkTrimMode.Off, volumeBoost = s.volumeBoost)
+            else s.playbackSettings
         val episodeIds = shows.flatMap { it.episodes }.map { it.id }.toSet()
         val showIds = shows.map { it.id }.toSet()
         val collections = BrinkCollectionsStore.encode(BrinkCollectionsStore.portable(BrinkCollections(s.folders, s.smartPlaylists), showIds::contains))
@@ -121,6 +127,7 @@ internal object BrinkBackupSnapshot {
             }
             .put("haptics", s.haptics).put("dynamicColor", s.dynamicColor).put("skipSilence", s.skipSilence).put("volumeBoost", s.volumeBoost)
             .put("speed", s.speed).put("meteredDownloads", s.meteredDownloads)
+            .put("playbackSettings", BrinkPlaybackSettingsBackupCodec.encode(globalPlayback))
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(s.showPreferences.filterKeys { it in showIds }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
             .put("extras", extras)

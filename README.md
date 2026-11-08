@@ -30,4 +30,6 @@ Selected Pocket Casts Android files are adapted under MPL 2.0. Exact adapted sou
 
 UI, audio quality, extended background listening and physical low-end-device acceptance are manual checks. This repository contains the Android app and its supporting documentation.
 
-Latest local verification: 322 host tests passed; lint zero errors (81 warnings); debug APK and unsigned release AAB built. All 14 Pocket Casts adapted-source files and notices match both packages.
+Latest local verification: 355 host tests passed; lint zero errors (82 warnings); debug APK and unsigned release AAB built. All 15 Pocket Casts adapted-source files and notices match both packages.
+
+Playback and bedtime implementation notes: [details](docs/ANDROID_POCKET_CASTS_PLAYBACK_2026_11_09.md). Remaining feature coverage: [Pocket Casts parity tracker](docs/ANDROID_POCKET_CASTS_PARITY.md).

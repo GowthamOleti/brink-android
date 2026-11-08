@@ -76,3 +76,14 @@ PocketCastsSelectionPolicy.kt adapts MultiSelectHelper.kt's ordered-set selectio
 toggle/clear semantics and deduplication, with Brink's explicit 100-episode cap.
 All use the pinned revision above, retain MPL 2.0 and are bundled byte-for-byte with
 the app. Original source paths and hashes are recorded in the Android source manifest.
+
+Playback settings and bedtime
+
+PocketCastsSleepTimerPolicy.kt adapts SleepTimer.kt, SleepTimerState.kt,
+SleepTimerHandler.kt and SleepTimerRestartWhenShakingDevice.kt at the pinned
+revision. It retains the sixty-second restart window, five-second fade and
+shake threshold; Brink supplies immutable state, monotonic deadlines and bounded
+sensor lifetime. Exact modified MPL 2.0 source is bundled with the app.
+Headphone action mappings follow the same revision's HeadphoneAction.kt and
+Android settings behavior; Brink implements persistence and native media-session
+commands independently. No Pocket Casts accounts or proprietary services are used.

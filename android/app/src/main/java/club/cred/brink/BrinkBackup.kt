@@ -156,9 +156,10 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 }
             }
             for (key in listOf("haptics", "dynamicColor", "skipSilence", "volumeBoost", "meteredDownloads")) flag(json, key)
+            if (json.has("playbackSettings")) BrinkPlaybackSettingsBackupCodec.fromDocument(json)
             if (json.has("speed")) {
                 val speed = json.opt("speed")
-                if (speed !is Number || !speed.toDouble().isFinite() || speed.toDouble() !in 0.5..3.0) fail("speed", "must be between 0.5 and 3")
+                if (speed !is Number || !speed.toDouble().isFinite() || speed.toDouble() !in 0.5..5.0) fail("speed", "must be between 0.5 and 5")
             }
             if (json.has("extras")) {
                 val extras = json.opt("extras") as? JSONObject ?: fail("extras", "must be an object")
@@ -175,5 +176,49 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 }
             }
         }
+    }
+}
+
+/** Optional v1 extension. Old files retain legacy audio choices and default new device controls. */
+internal object BrinkPlaybackSettingsBackupCodec {
+    fun encode(value: BrinkPlaybackSettings): JSONObject {
+        value.validated()
+        return JSONObject().put("speed", value.speed).put("trimMode", value.trimMode.name).put("volumeBoost", value.volumeBoost)
+            .put("headphonePrevious", value.headphonePrevious.name).put("headphoneNext", value.headphoneNext.name)
+            .put("bookmarkConfirmationSound", value.bookmarkConfirmationSound)
+            .put("skipBackSeconds", value.skipBackSeconds).put("skipForwardSeconds", value.skipForwardSeconds)
+    }
+    fun decode(value: JSONObject): BrinkPlaybackSettings {
+        fun number(key: String, default: Number): Number {
+            if (!value.has(key)) return default
+            return (value.opt(key) as? Number)?.also { require(it.toDouble().isFinite()) { "Invalid playback setting $key" } }
+                ?: throw IllegalArgumentException("Playback setting $key must be a number")
+        }
+        fun count(key: String): Int = number(key, 30).let {
+            require(it.toDouble() == it.toInt().toDouble()) { "Playback setting $key must be a whole number" }; it.toInt()
+        }
+        fun flag(key: String, fallback: Boolean): Boolean = if (!value.has(key)) fallback else value.opt(key) as? Boolean
+            ?: throw IllegalArgumentException("Playback setting $key must be true or false")
+        fun text(key: String, fallback: String): String = if (!value.has(key)) fallback else value.opt(key) as? String
+            ?: throw IllegalArgumentException("Playback setting $key must be text")
+        val speed = number("speed", 1f).toDouble()
+        require(speed in .5..5.0) { "Playback speed must be between 0.5 and 5" }
+        return BrinkPlaybackSettings(speed = speed.toFloat(),
+            trimMode = BrinkTrimMode.valueOf(text("trimMode", BrinkTrimMode.Off.name)),
+            volumeBoost = flag("volumeBoost", false),
+            headphonePrevious = BrinkHeadphoneAction.valueOf(text("headphonePrevious", BrinkHeadphoneAction.SkipBack.name)),
+            headphoneNext = BrinkHeadphoneAction.valueOf(text("headphoneNext", BrinkHeadphoneAction.SkipForward.name)),
+            bookmarkConfirmationSound = flag("bookmarkConfirmationSound", true), skipBackSeconds = count("skipBackSeconds"),
+            skipForwardSeconds = count("skipForwardSeconds")).validated()
+    }
+    fun fromDocument(document: JSONObject): BrinkPlaybackSettings {
+        if (document.has("playbackSettings")) return decode(document.opt("playbackSettings") as? JSONObject
+            ?: throw IllegalArgumentException("Playback settings must be an object"))
+        val legacy = JSONObject()
+        for (key in listOf("speed", "volumeBoost")) if (document.has(key)) legacy.put(key, document.get(key))
+        val skip = document.opt("skipSilence")
+        require(skip == null || skip is Boolean) { "Skip silence must be true or false" }
+        legacy.put("trimMode", if (skip == true) BrinkTrimMode.Mild.name else BrinkTrimMode.Off.name)
+        return decode(legacy)
     }
 }

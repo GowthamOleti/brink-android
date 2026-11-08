@@ -86,11 +86,11 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
             }
         }
     }
-    if (settings) BrinkShowSettingsSheet(show, preferences, model, notifications) { settings = false }
+    if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, model, notifications) { settings = false }
 }
 
 @Composable
-private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences, model: BrinkViewModel,
+private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences, global: BrinkPlaybackSettings, model: BrinkViewModel,
     notifications: (Boolean) -> Unit, onDismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     fun update(transform: (BrinkShowPreferences) -> BrinkShowPreferences) { model.updateShowPreferences(show.id, transform) }
@@ -109,13 +109,23 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
         Text("Playback", style = MaterialTheme.typography.titleLarge)
         ShowPreferenceSwitch("Custom playback settings", "Override app speed and audio effects for this show", preferences.customPlayback) { value -> update { it.copy(customPlayback = value) } }
         if (preferences.customPlayback) {
-            ShowPreferenceChoice("Playback speed", preferences.speed, (2..12).map { it / 4f }, { "$it×" }) { value -> update { it.copy(speed = value) } }
-            ShowPreferenceSwitch("Trim silence", "Skip quiet gaps while preserving speech", preferences.skipSilence) { value -> update { it.copy(skipSilence = value) } }
+            ShowPreferenceChoice("Playback speed", preferences.speed, (5..50).map { it / 10f }, ::brinkPlaybackSpeedLabel) { value -> update { it.copy(speed = value) } }
+            ShowPreferenceChoice("Trim silence", preferences.effectiveTrimMode, BrinkTrimMode.entries, ::brinkTrimModeLabel) { value ->
+                update { it.copy(trimMode = value, skipSilence = value != BrinkTrimMode.Off) }
+            }
             ShowPreferenceSwitch("Voice boost", "Make quiet voices easier to hear", preferences.volumeBoost) { value -> update { it.copy(volumeBoost = value) } }
         }
-        val intervals = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120)
-        ShowPreferenceChoice("Skip back", preferences.skipBackSeconds, intervals, { "$it seconds" }) { value -> update { it.copy(skipBackSeconds = value) } }
-        ShowPreferenceChoice("Skip forward", preferences.skipForwardSeconds, intervals, { "$it seconds" }) { value -> update { it.copy(skipForwardSeconds = value) } }
+        ShowPreferenceSwitch("Custom skip intervals", "Override the app's skip controls for this show", preferences.hasCustomSkipIntervals) { value ->
+            update { it.copy(customSkipIntervals = value,
+                skipBackSeconds = if (value) global.skipBackSeconds else 30,
+                skipForwardSeconds = if (value) global.skipForwardSeconds else 30) }
+        }
+        if (preferences.hasCustomSkipIntervals) {
+            val intervals = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120)
+            ShowPreferenceChoice("Skip back", preferences.skipBackSeconds, intervals, { "$it seconds" }) { value -> update { it.copy(skipBackSeconds = value, customSkipIntervals = true) } }
+            ShowPreferenceChoice("Skip forward", preferences.skipForwardSeconds, intervals, { "$it seconds" }) { value -> update { it.copy(skipForwardSeconds = value, customSkipIntervals = true) } }
+        } else Text("App defaults · back ${global.skipBackSeconds}s, forward ${global.skipForwardSeconds}s", style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
         val endings = listOf(0, 15, 30, 45, 60, 90, 120, 180, 300, 600)
         ShowPreferenceChoice("Skip intro", preferences.skipIntroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }) { value -> update { it.copy(skipIntroSeconds = value) } }
         ShowPreferenceChoice("Skip outro", preferences.skipOutroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }) { value -> update { it.copy(skipOutroSeconds = value) } }

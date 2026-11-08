@@ -39,6 +39,17 @@ class BrinkProgress(context: Context) {
         update { BrinkProgressPolicy.markManyCompleted(it, selected, completed) }
     }
 
+    /** Whole-show status action. The catalogue streams IDs; only the final completed set grows.
+     * One snapshot and one durable revision, with no write when every ID was already completed. */
+    fun markAllCompleted(ids: Sequence<String>): Int = BrinkStorage.transaction(app) {
+        val previous = snapshot()
+        val completed = previous.completed.toMutableSet()
+        var added = 0
+        for (id in ids) if (id.isNotBlank() && completed.add(id)) added++
+        if (added > 0) write(previous.copy(completed = completed))
+        added
+    }
+
     /** A new play of a finished item starts from zero and becomes eligible for future resume. */
     fun replay(id: String) {
         if (id.isBlank()) return

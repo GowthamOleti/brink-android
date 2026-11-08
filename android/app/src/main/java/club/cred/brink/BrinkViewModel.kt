@@ -41,6 +41,9 @@ data class BrinkState(
     val playbackError: String? = null,
     val positionMs: Long = 0, val durationMs: Long = 0, val speed: Float = 1f,
     val haptics: Boolean = true, val dynamicColor: Boolean = false,
+    val playbackSettings: BrinkPlaybackSettings = BrinkPlaybackSettings(),
+    val sleepTimer: BrinkSleepTimerState = BrinkSleepTimerState(),
+    val sleepSettings: BrinkSleepSettings = BrinkSleepSettings(),
     val sleepUntil: Long? = null, val error: String? = null,
     val pendingRestore: RestorePreview? = null, val restoring: Boolean = false,
     val hasRecovery: Boolean = false, val loadFailed: Boolean = false,
@@ -68,6 +71,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = BrinkRepository(application)
     private val showPreferencesStore by lazy { BrinkShowPreferencesStore(application) }
     private val downloadStore by lazy { BrinkDownloads(application) }
+    private val playbackSettingsStore by lazy { BrinkPlaybackSettingsStore(application) }
     private val progressStore by lazy { BrinkProgress(application) }
     private val playbackStore by lazy { BrinkPlaybackStore(application) }
     private var pendingBackup: BrinkPreparedBackup? = null
@@ -88,6 +92,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private var chapterJob: Job? = null
     private var lastProgressRevision = -1L
     private var lastCatalogRevision = -1L
+    private var lastBookmarksRevision = -1L
+    private val bookmarksStore by lazy { BrinkBookmarksStore(application) }
     private var savedPlaybackForRestore: PlaybackSnapshot? = null
     private var savedPlaybackRevision: PlaybackStorageRevision? = null
     private var savedPlaybackEpoch = -1L
@@ -144,9 +150,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             var tick = 0
             while (isActive) {
-                if (mutableState.value.loaded && !mutableState.value.restoring && !mutableState.value.loadFailed) { syncPlayer(); readProgress() }
+                if (mutableState.value.loaded && !mutableState.value.restoring && !mutableState.value.loadFailed) { syncPlayer(); readProgress(); readBookmarks() }
                 if (mutableState.value.loaded && !mutableState.value.loadFailed) {
-                    mutableState.update { it.copy(sleepUntil = preferences.getLong("sleepUntil", 0).takeIf { d -> d > 0 }) }
+                    readRuntimeSettings()
                 }
                 if (++tick % 4 == 0 && mutableState.value.loaded) {
                     readBackgroundCatalogUpdates()
@@ -177,7 +183,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 val followed = (values["followed"] as Set<String>?).orEmpty().toSet()
                 val playback = playbackStore.snapshot()
                 val collections = collectionsStore.snapshot()
-                Triple(BrinkState(folders = collections.folders, smartPlaylists = collections.smartPlaylists, liked = liked, followed = followed, showPreferences = showPreferencesStore.snapshot(), downloadAutomation = BrinkDownloadAutomation.settings(getApplication()), bookmarks = bookmarks, playlists = playlists,
+                Triple(BrinkState(playbackSettings = playbackSettingsStore.snapshot(), sleepTimer = BrinkSleepStore.snapshot(getApplication()), sleepSettings = BrinkSleepStore.settings(getApplication()), folders = collections.folders, smartPlaylists = collections.smartPlaylists, liked = liked, followed = followed, showPreferences = showPreferencesStore.snapshot(), downloadAutomation = BrinkDownloadAutomation.settings(getApplication()), bookmarks = bookmarks, playlists = playlists,
                     queue = playback.queue, haptics = values["haptics"]?.let { it as Boolean } ?: true,
                     dynamicColor = values["dynamicColor"]?.let { it as Boolean } ?: false,
                     skipSilence = values["skipSilence"]?.let { it as Boolean } ?: false,
@@ -192,10 +198,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         savedPlaybackTimeline = timeline
         mutableState.update { it.copy(liked = read.liked, followed = read.followed, bookmarks = read.bookmarks,
             playlists = read.playlists, folders = read.folders, smartPlaylists = read.smartPlaylists, showPreferences = read.showPreferences, downloadAutomation = read.downloadAutomation, queue = read.queue, haptics = read.haptics, dynamicColor = read.dynamicColor,
+            playbackSettings = read.playbackSettings, sleepTimer = read.sleepTimer, sleepSettings = read.sleepSettings,
             skipSilence = read.skipSilence, volumeBoost = read.volumeBoost, meteredDownloads = read.meteredDownloads) }
     }
     private suspend fun readProgress(force: Boolean = false) {
         if (!force && pendingProgressWrites.isNotEmpty()) return
+        if (!force && progressStore.revision() == lastProgressRevision) return
         val intent = progressIntentGeneration
         val epoch = BrinkStorage.restoreEpoch()
         val previousRevision = lastProgressRevision
@@ -297,12 +305,13 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val current = player.currentMediaItem?.mediaId?.let { episodeIndex[it] }
         val queue = if (current == null) mutableState.value.queue else
             (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+        val effective = BrinkPlaybackSettingsPolicy.effective(showPreferences(current?.showId.orEmpty()), mutableState.value.playbackSettings)
         mutableState.update { it.copy(current = current, connected = true, playing = player.isPlaying,
             buffering = player.playbackState == Player.STATE_BUFFERING, positionMs = player.currentPosition.coerceAtLeast(0),
             durationMs = player.duration.takeIf { d -> d > 0 } ?: ((current?.durationSeconds ?: 0) * 1000),
             speed = player.playbackParameters.speed, queue = queue,
-            skipBackSeconds = showPreferences(current?.showId.orEmpty()).skipBackSeconds,
-            skipForwardSeconds = showPreferences(current?.showId.orEmpty()).skipForwardSeconds,
+            skipBackSeconds = effective.skipBackSeconds,
+            skipForwardSeconds = effective.skipForwardSeconds,
             playbackError = player.playerError?.let { failure -> BrinkPlaybackActionPolicy.errorMessage(failure.errorCode) }) }
     }
     internal fun episodePreview(id: String): Episode? = episodeIndex[id]
@@ -394,15 +403,78 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (current != null && showPreferences(current.showId).customPlayback) {
             updateShowPreferences(current.showId) { it.copy(speed = speed) }; return
         }
-        controller?.setPlaybackSpeed(speed)
-        enqueueMutation { preferences.edit().putFloat("speed", speed).commit() }
+        updatePlaybackSettings { it.copy(speed = speed) }
     }
-    fun sleep(minutes: Int?) {
-        val deadline = minutes?.let { System.currentTimeMillis() + it * 60_000L }
+    private fun readRuntimeSettings() {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
-        enqueueMutation { preferences.edit().apply { if (deadline == null) remove("sleepUntil") else putLong("sleepUntil", deadline) }.commit() }
-        mutableState.update { it.copy(sleepUntil = deadline) }
+        val playback = playbackSettingsStore.snapshot()
+        val timer = BrinkSleepStore.snapshot(getApplication())
+        val settings = BrinkSleepStore.settings(getApplication())
+        mutableState.update { it.copy(playbackSettings = playback, skipSilence = playback.skipSilence,
+            volumeBoost = playback.volumeBoost, sleepTimer = timer, sleepSettings = settings,
+            sleepUntil = timer.deadlineMs.takeIf { timer.mode == BrinkSleepMode.Time }) }
     }
+    fun updatePlaybackSettings(transform: (BrinkPlaybackSettings) -> BrinkPlaybackSettings) {
+        if (!mutableState.value.loaded || mutableState.value.restoring || mutableState.value.loadFailed) return
+        val epoch = BrinkStorage.restoreEpoch()
+        val write = enqueueMutation { playbackSettingsStore.save(transform(playbackSettingsStore.snapshot()).validated()) }
+        viewModelScope.launch {
+            try { write.awaitDurably(); if (epoch == BrinkStorage.restoreEpoch()) { readRuntimeSettings(); syncPlayer() } }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* Ordered writer reports failure. */ }
+        }
+    }
+    fun applyPlaybackSettings(global: BrinkPlaybackSettings, showId: String?, showPreferences: BrinkShowPreferences?) {
+        if (!mutableState.value.loaded || mutableState.value.restoring || mutableState.value.loadFailed) return
+        val value = global.validated()
+        val show = showPreferences?.validated()
+        val epoch = BrinkStorage.restoreEpoch()
+        var savedShow: BrinkShowPreferences? = null
+        val write = enqueueMutation {
+            playbackSettingsStore.save(value)
+            if (showId != null && show != null) {
+                // The sheet edits playback only. Keep newer follow/download/priority choices.
+                val latest = showPreferencesStore.get(showId)
+                savedShow = latest.copy(customPlayback = show.customPlayback, speed = show.speed,
+                    skipSilence = show.skipSilence, trimMode = show.trimMode, volumeBoost = show.volumeBoost,
+                    skipBackSeconds = show.skipBackSeconds, skipForwardSeconds = show.skipForwardSeconds,
+                    customSkipIntervals = show.customSkipIntervals, skipIntroSeconds = show.skipIntroSeconds,
+                    skipOutroSeconds = show.skipOutroSeconds, resumeRewind = show.resumeRewind)
+                showPreferencesStore.save(showId, requireNotNull(savedShow))
+            }
+        }
+        viewModelScope.launch {
+            try {
+                write.awaitDurably()
+                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                    val committed = savedShow
+                    if (showId != null && committed != null) mutableState.update { it.copy(showPreferences = it.showPreferences + (showId to committed)) }
+                    readRuntimeSettings(); syncPlayer()
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* Ordered writer reports failure. */ }
+        }
+    }
+    private fun sleepCommand(action: () -> Unit) {
+        if (!mutableState.value.loaded || mutableState.value.restoring || mutableState.value.loadFailed) return
+        val epoch = BrinkStorage.restoreEpoch()
+        val write = enqueueMutation(action)
+        viewModelScope.launch {
+            try { write.awaitDurably(); if (epoch == BrinkStorage.restoreEpoch()) readRuntimeSettings() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* Ordered writer reports failure. */ }
+        }
+    }
+    fun startSleepMinutes(value: Int) = sleepCommand { BrinkSleepStore.startMinutes(getApplication(), value) }
+    fun startSleepEpisodes(value: Int) = sleepCommand { BrinkSleepStore.startEpisodes(getApplication(), value) }
+    fun startSleepChapters(value: Int) = sleepCommand { BrinkSleepStore.startChapters(getApplication(), value) }
+    fun addSleepMinutes(value: Int) = sleepCommand { BrinkSleepStore.addMinutes(getApplication(), value) }
+    fun restartSleepTimer() = sleepCommand { BrinkSleepStore.restart(getApplication()) }
+    fun cancelSleepTimer() = sleepCommand { BrinkSleepStore.cancel(getApplication()) }
+    fun updateSleepSettings(transform: (BrinkSleepSettings) -> BrinkSleepSettings) = sleepCommand {
+        BrinkSleepStore.saveSettings(getApplication(), transform(BrinkSleepStore.settings(getApplication())).validated())
+    }
+    fun sleep(minutes: Int?) { if (minutes == null) cancelSleepTimer() else startSleepMinutes(minutes) }
     fun enqueue(episode: Episode, next: Boolean = false) {
         val player = controller ?: return
         val s = mutableState.value
@@ -465,17 +537,60 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun toggleShowPriority(id: String) = updateShowPreferences(id) { it.copy(priority = !it.priority) }
     fun follow(id: String) { mutableState.update { it.copy(followed = toggle(it.followed, id)) }; persist() }
-    fun bookmark() {
-        val s = mutableState.value; val id = s.current?.id ?: return
-        if (s.bookmarks.any { it.episodeId == id && kotlin.math.abs(it.positionMs - s.positionMs) < 1000 }) return
-        mutableState.update { it.copy(bookmarks = it.bookmarks + Bookmark(id, s.positionMs)) }; persist(); message("Moment bookmarked")
+    private suspend fun readBookmarks() {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        if (bookmarksStore.revision() == lastBookmarksRevision) return
+        val epoch = BrinkStorage.restoreEpoch()
+        val result = withContext(Dispatchers.IO) {
+            BrinkStorage.transaction(getApplication()) {
+                val revision = bookmarksStore.revision()
+                if (revision == lastBookmarksRevision) null else revision to bookmarksStore.snapshot()
+            }
+        } ?: return
+        if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return
+        lastBookmarksRevision = result.first
+        mutableState.update { it.copy(bookmarks = result.second) }
     }
-    fun editBookmark(bookmark: Bookmark, note: String) { mutableState.update { it.copy(bookmarks = it.bookmarks.map { b -> if (b == bookmark) b.copy(note = note.trim()) else b }) }; persist() }
-    fun removeBookmark(bookmark: Bookmark) { mutableState.update { it.copy(bookmarks = it.bookmarks - bookmark) }; persist() }
+    fun bookmark() {
+        val state = mutableState.value
+        if (!state.loaded || state.restoring || state.loadFailed) return
+        val player = controller
+        val id = player?.currentMediaItem?.mediaId ?: state.current?.id ?: return
+        val position = player?.currentPosition?.coerceAtLeast(0) ?: state.positionMs
+        val epoch = BrinkStorage.restoreEpoch()
+        var added = false
+        val write = enqueueMutation { added = bookmarksStore.add(Bookmark(id, position)) }
+        viewModelScope.launch {
+            try {
+                write.awaitDurably()
+                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                    readBookmarks(); message(if (added) "Moment bookmarked" else "This moment is already bookmarked")
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* The ordered writer reports the save failure. */ }
+        }
+    }
+    fun editBookmark(bookmark: Bookmark, note: String) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        bookmarkChange { bookmarksStore.edit(bookmark, note) }
+    }
+    fun removeBookmark(bookmark: Bookmark) {
+        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        bookmarkChange { bookmarksStore.remove(bookmark) }
+    }
+    private fun bookmarkChange(action: () -> Unit) {
+        val epoch = BrinkStorage.restoreEpoch()
+        val write = enqueueMutation(action)
+        viewModelScope.launch {
+            try { write.awaitDurably(); if (epoch == BrinkStorage.restoreEpoch()) readBookmarks() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* Ordered writer reports failure. */ }
+        }
+    }
     fun haptics(enabled: Boolean) { mutableState.update { it.copy(haptics = enabled) }; persist() }
     fun dynamicColor(enabled: Boolean) { mutableState.update { it.copy(dynamicColor = enabled) }; persist() }
-    fun skipSilence(enabled: Boolean) { mutableState.update { it.copy(skipSilence = enabled) }; persist() }
-    fun volumeBoost(enabled: Boolean) { mutableState.update { it.copy(volumeBoost = enabled) }; persist() }
+    fun skipSilence(enabled: Boolean) = updatePlaybackSettings { it.copy(trimMode = if (enabled) it.trimMode.takeUnless { mode -> mode == BrinkTrimMode.Off } ?: BrinkTrimMode.Mild else BrinkTrimMode.Off) }
+    fun volumeBoost(enabled: Boolean) = updatePlaybackSettings { it.copy(volumeBoost = enabled) }
     fun meteredDownloads(enabled: Boolean) {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
         mutableState.update { it.copy(meteredDownloads = enabled) }; enqueueMutation { downloadStore.setMetered(enabled) }
@@ -486,6 +601,21 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         mutableState.update { it.copy(completed = if (completed) it.completed + id else it.completed - id,
             resumes = if (completed) it.resumes else it.resumes - id) }
         enqueueProgress { progressStore.markCompleted(id, completed) }
+    }
+    fun markAllListened(showId: String) {
+        val state = mutableState.value
+        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking) return
+        val epoch = BrinkStorage.restoreEpoch()
+        mutableState.update { it.copy(bulkWorking = true) }
+        bulkJob = viewModelScope.launch {
+            try {
+                var count = 0
+                enqueueProgress { count = progressStore.markAllCompleted(BrinkCatalogStore.episodeIds(getApplication(), showId)) }.awaitDurably()
+                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) message("$count episodes marked as listened")
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* Ordered progress writer reports failure. */ }
+            finally { if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(bulkWorking = false) } }
+        }
     }
     fun clearHistory() {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
@@ -986,11 +1116,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val s = mutableState.value
         check(!s.restoring && !s.loadFailed) { "Recover your saved library before changing it" }
         enqueueMutation {
-            val bookmarks = JSONArray().apply { s.bookmarks.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)) } }
             val playlists = JSONArray().apply { s.playlists.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("episodes", JSONArray(it.episodeIds))) } }
             preferences.edit().putString("playlists", playlists.toString()).putStringSet("liked", s.liked).putStringSet("followed", s.followed)
-                .putString("bookmarks", bookmarks.toString()).putBoolean("haptics", s.haptics)
-                .putBoolean("dynamicColor", s.dynamicColor).putBoolean("skipSilence", s.skipSilence).putBoolean("volumeBoost", s.volumeBoost).commit()
+                .putBoolean("haptics", s.haptics)
+                .putBoolean("dynamicColor", s.dynamicColor).commit()
         }
     }
     internal fun backupDocument(): BrinkPreparedBackup {
@@ -1074,7 +1203,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                                 .putString("bookmarks", document.getJSONArray("bookmarks").toString()).putString("playlists", document.getJSONArray("playlists").toString())
                                 .putBoolean("haptics", document.optBoolean("haptics", true)).putBoolean("dynamicColor", document.optBoolean("dynamicColor", false))
                                 .putBoolean("skipSilence", document.optBoolean("skipSilence", false)).putBoolean("volumeBoost", document.optBoolean("volumeBoost", false))
-                                .putFloat("speed", document.optDouble("speed", 1.0).toFloat()).remove("sleepUntil").commit())
+                                .putFloat("speed", document.optDouble("speed", 1.0).toFloat()).remove("sleepUntil").remove("sleepTimer").commit())
+                            playbackSettingsStore.save(BrinkPlaybackSettingsBackupCodec.fromDocument(document))
                             showPreferencesStore.restore(document.optJSONObject("showPreferences") ?: JSONObject())
                             collectionsStore.save(BrinkCollectionsStore.decode(document))
                             downloadStore.setMetered(document.optBoolean("meteredDownloads", true))

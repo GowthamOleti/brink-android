@@ -1,0 +1,40 @@
+package club.cred.brink
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** Shared by UI and headphone commands: every edit merges against the latest durable bank. */
+internal class BrinkBookmarksStore(context: Context) {
+    private val app = context.applicationContext
+    private val prefs by lazy { BrinkStorage.preferences(app, "brink-native") }
+    fun revision(): Long = prefs.getLong("bookmarksRevision", 0)
+    fun snapshot(): List<Bookmark> {
+        val rows = JSONArray(prefs.getString("bookmarks", "[]"))
+        return List(rows.length()) { index -> rows.getJSONObject(index).let {
+            Bookmark(it.getString("episode"), it.getLong("position"), it.optString("note"))
+        } }
+    }
+    fun add(bookmark: Bookmark): Boolean = BrinkStorage.transaction(app) {
+        require(bookmark.episodeId.isNotBlank() && bookmark.positionMs >= 0 && bookmark.note.length <= 20_000)
+        val rows = snapshot()
+        if (rows.any { it.episodeId == bookmark.episodeId && kotlin.math.abs(it.positionMs - bookmark.positionMs) < 1000 }) return@transaction false
+        save(rows + bookmark)
+        true
+    }
+    fun edit(original: Bookmark, note: String) = BrinkStorage.transaction(app) {
+        require(note.length <= 20_000)
+        val rows = snapshot()
+        val at = rows.indexOf(original)
+        if (at >= 0) save(rows.toMutableList().apply { set(at, original.copy(note = note.trim())) })
+    }
+    fun remove(original: Bookmark) = BrinkStorage.transaction(app) {
+        val rows = snapshot()
+        val at = rows.indexOf(original)
+        if (at >= 0) save(rows.toMutableList().apply { removeAt(at) })
+    }
+    private fun save(rows: List<Bookmark>) {
+        val json = JSONArray().apply { rows.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)) } }
+        check(prefs.edit().putString("bookmarks", json.toString()).putLong("bookmarksRevision", revision() + 1).commit())
+    }
+}

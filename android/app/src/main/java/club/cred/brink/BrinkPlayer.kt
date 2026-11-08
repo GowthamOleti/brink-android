@@ -54,6 +54,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     var panel by rememberSaveable(episode.id) { mutableStateOf<String?>(null) }
     var transcriptVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
     var chaptersVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
+    var bookmarksVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
     var seekPosition by remember(episode.id) { mutableStateOf<Float?>(null) }
     var lastSeekStep by remember(episode.id) { mutableStateOf<Long?>(null) }
     val chapterSource = if (state.chaptersEpisodeId == episode.id) state.chapters else episode.chapters
@@ -74,7 +75,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     item(key = "like") { BrinkSelectionChip(selected = episode.id in state.liked, onClick = { model.like(episode.id) },
                         label = { Text(if (episode.id in state.liked) "Liked" else "Like") }, modifier = Modifier.widthIn(min = 104.dp),
                         leadingIcon = { Icon(if (episode.id in state.liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder, null, Modifier.size(18.dp)) }) }
-                    item { BrinkActionPill(onClick = { model.bookmark() }, label = { Text("Bookmark") }, leadingIcon = { Icon(Icons.Default.BookmarkAdd, null, Modifier.size(18.dp)) }) }
+                    item { BrinkActionPill(onClick = { bookmarksVisible = true }, label = { Text("Bookmark") }, leadingIcon = { Icon(Icons.Default.BookmarkAdd, null, Modifier.size(18.dp)) }) }
                     item { BrinkSelectionChip(selected = transcriptVisible, onClick = { transcriptVisible = !transcriptVisible },
                         label = { Text("Transcript") }, leadingIcon = { Icon(Icons.Default.Subtitles, null, Modifier.size(18.dp)) }) }
                     item { BrinkActionPill(onClick = { chaptersVisible = true }, label = { Text("Chapters") }, leadingIcon = { Icon(Icons.Default.Segment, null, Modifier.size(18.dp)) }) }
@@ -186,6 +187,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             } else details(viewport)
         }
     }
+    if (bookmarksVisible) BrinkPlayerBookmarkSheet(episode, state, model, onDismiss = { bookmarksVisible = false })
     if (chaptersVisible) BrinkPlayerChapterSheet(episode, state, model, onDismiss = { chaptersVisible = false })
     if (panel != null) BrinkFullScreen(onDismiss = { panel = null }) { dismiss ->
         Column(Modifier.fillMaxSize()) {
