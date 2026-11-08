@@ -20,6 +20,7 @@ data class Episode(
     val publishedAt: Long = 0, val transcriptUrls: List<String> = emptyList(),
     val chapters: List<Chapter> = emptyList(), val link: String = "",
     val chaptersUrl: String = "", val notesHtml: String = "", val detailsLoaded: Boolean = true,
+    val seasonNumber: Int? = null,
 )
 
 data class TranscriptCue(val startMs: Long, val endMs: Long, val text: String)

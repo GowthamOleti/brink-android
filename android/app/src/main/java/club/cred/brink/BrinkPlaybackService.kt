@@ -53,7 +53,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             BrinkPersistenceExecutor.submit { BrinkDownloadAutomation.requestRun(this) }
         }
     }
-    private var timelineSerial = 0L
+    @Volatile private var timelineSerial = 0L
     private var transitionSerial = 0L
     @Volatile private var playIntentSerial = 0L
     private var playRequestedAt = 0L
@@ -112,10 +112,11 @@ class BrinkPlaybackService : MediaLibraryService() {
         when (key) {
             "sleepTimer", "sleepSettings", "sleepUntil" -> sleepTimer?.reload()
             "skipSilence", "trimMode", "volumeBoost", "speed" -> applyEffects()
+            "followed" -> scheduleAutoQueueDrain()
         }
     }
     private val progressListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        if (key == "revision" && !closing) observe(persistence.refreshProgress())
+        if (key == "revision" && !closing) { observe(persistence.refreshProgress()); scheduleAutoQueueDrain() }
     }
     /** Resolve history on IO, then atomically edit only the pending timeline on the service looper. */
     private fun restoreQueueHistory(args: android.os.Bundle): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
@@ -196,34 +197,168 @@ class BrinkPlaybackService : MediaLibraryService() {
         return result
     }
 
-    private fun checkpoint() {
-        val player = engine ?: return
-        if (closing || advancing) return
+    private val autoQueueReceipts = BrinkAppliedAutoQueueReceipts()
+    private var autoQueueApplying = false
+    private var autoQueueJob: Job? = null
+    private var autoQueueRequested = false
+    private data class AutoQueueSources(val events: SharedPreferences, val rules: SharedPreferences, val archive: SharedPreferences)
+    @Volatile private var autoQueueSources: AutoQueueSources? = null
+    private var lastEmptyQueueRevision = -1L
+    private var lastEmptyQueueGeneration: String? = null
+    private val autoQueueListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> scheduleAutoQueueDrain() }
+    private val autoQueueDrain = Runnable {
+        if (closing || !persistenceReady || advancing || autoQueueJob?.isActive == true) return@Runnable
+        val sources = autoQueueSources ?: return@Runnable
+        if (sources.events.getLong("revision", 0) == lastEmptyQueueRevision &&
+            sources.events.getString("generation", null) == lastEmptyQueueGeneration &&
+            autoQueueReceipts.capture(BrinkStorage.restoreEpoch()) == null) { autoQueueRequested = false; return@Runnable }
+        autoQueueRequested = false
+        autoQueueJob = serviceScope.launch {
+            try { drainAutomaticQueue(sources) }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) { android.util.Log.w("BrinkAutoQueue", "Automatic queue drain deferred; durable commands retained", failure) }
+            finally { autoQueueJob = null; if (autoQueueRequested && !closing) scheduleAutoQueueDrain() }
+        }
+    }
+    private fun scheduleAutoQueueDrain() {
+        if (closing) return
+        autoQueueRequested = true
+        handler.removeCallbacks(autoQueueDrain); handler.post(autoQueueDrain)
+    }
+    private fun installAutoQueueSources() {
+        BrinkPersistenceExecutor.submit {
+            AutoQueueSources(BrinkAutoQueueStore.events(this), BrinkStorage.preferences(this, BrinkAutoQueueStore.RULES_FAMILY),
+                BrinkStorage.preferences(this, BrinkArchiveStore.FAMILY)).also { sources ->
+                autoQueueSources = sources
+                sources.events.registerOnSharedPreferenceChangeListener(autoQueueListener)
+                sources.rules.registerOnSharedPreferenceChangeListener(autoQueueListener)
+                sources.archive.registerOnSharedPreferenceChangeListener(autoQueueListener)
+                if (closing) unregisterAutoQueueSources(sources)
+            }
+        }.whenComplete { sources, failure -> handler.post {
+            if (failure != null) logFailure(failure)
+            else if (closing) unregisterAutoQueueSources(sources)
+            else { autoQueueSources = sources; scheduleAutoQueueDrain() }
+        } }
+    }
+    private fun unregisterAutoQueueSources(sources: AutoQueueSources?) {
+        sources?.events?.unregisterOnSharedPreferenceChangeListener(autoQueueListener)
+        sources?.rules?.unregisterOnSharedPreferenceChangeListener(autoQueueListener)
+        sources?.archive?.unregisterOnSharedPreferenceChangeListener(autoQueueListener)
+    }
+    private data class AutoQueueLoad(val state: BrinkAutoQueueStore.State, val batch: BrinkAutoQueueBatch,
+        val eligibility: BrinkAutoQueueEligibility, val items: Map<String, androidx.media3.common.MediaItem>,
+        val rulesDocument: String?, val eventRevision: Long, val eventGeneration: String?,
+        val archiveRevision: Long, val progressRevision: Long, val playbackRevision: Long, val libraryRevision: Long)
+    private suspend fun drainAutomaticQueue(sources: AutoQueueSources) {
+        var nextAnchor: String? = null
+        repeat(BrinkAutoQueuePolicy.MAX_MAILBOX_COMMANDS / BrinkAutoQueuePolicy.MAX_BATCH + 1) {
+            val player = engine ?: return
+            if (closing || !persistenceReady || advancing || BrinkStorage.restoring || player.playbackState == Player.STATE_ENDED) return
+            val epoch = BrinkStorage.restoreEpoch(); val owner = timelineSerial; val intent = playIntentSerial
+            val request = libraryCallback?.generation; val current = player.currentMediaItem?.mediaId
+            val pending = if (current == null) emptyList() else (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+            val receipt = autoQueueReceipts.capture(epoch)
+            val loaded = BrinkPersistenceExecutor.submit {
+                BrinkStorage.transaction(this) {
+                    val state = BrinkAutoQueueStore.state(this)
+                    val batch = BrinkAutoQueueStore.readBatch(this)
+                    val applied = receipt?.takeIf { it.generation == state.generation }?.tokens.orEmpty().toHashSet()
+                    val fresh = batch.copy(commands = batch.commands.filterNot { it.token in applied })
+                    val followed = preferences.getStringSet("followed", emptySet()).orEmpty()
+                    val completed = if (fresh.commands.isEmpty()) emptySet() else progressPreferences.getStringSet("completed", emptySet()).orEmpty()
+                    val items = fresh.commands.mapNotNull { command -> BrinkCatalogStore.preview(this, command.episodeId)?.let { episode ->
+                        episode.id to episodeMediaItem(this, episode)
+                    } }.toMap()
+                    val archives = BrinkArchiveStore(this)
+                    val archived = fresh.commands.map { it.episodeId }.filterTo(HashSet()) { archives.isArchived(it) }
+                    AutoQueueLoad(state, fresh, BrinkAutoQueueEligibility(followed, completed, archived, items.keys, current,
+                        pending.toSet(), state.modes, nextAnchor), items, sources.rules.getString("rules", null),
+                        sources.events.getLong("revision", 0), sources.events.getString("generation", null),
+                        sources.archive.getLong("revision", 0), BrinkStorage.playbackRevision().progress, BrinkStorage.playbackRevision().playback,
+                        BrinkStorage.playbackRevision().library)
+                }
+            }.awaitResult()
+            fun currentOwner() = !closing && !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() &&
+                owner == timelineSerial && intent == playIntentSerial && request == libraryCallback?.generation
+            if (!currentOwner() || advancing || player.currentMediaItem?.mediaId != current ||
+                loaded.eventRevision != sources.events.getLong("revision", 0) || loaded.eventGeneration != sources.events.getString("generation", null) ||
+                loaded.rulesDocument != sources.rules.getString("rules", null) || loaded.eligibility.followed != preferences.getStringSet("followed", emptySet()).orEmpty() ||
+                loaded.progressRevision != BrinkStorage.playbackRevision().progress || loaded.archiveRevision != sources.archive.getLong("revision", 0) ||
+                loaded.libraryRevision != BrinkStorage.playbackRevision().library) {
+                if (!closing && !BrinkStorage.restoring && !advancing) scheduleAutoQueueDrain()
+                return
+            }
+            autoQueueReceipts.align(loaded.state.generation, epoch)
+            if (current == null) {
+                val cold = persistence.drainAutoQueueCold(epoch, loaded.playbackRevision, ::currentOwner).awaitResult() ?: return
+                if (cold.handledTokens.isEmpty()) {
+                    lastEmptyQueueRevision = loaded.eventRevision; lastEmptyQueueGeneration = loaded.eventGeneration
+                }
+                return
+            }
+            if (loaded.batch.commands.isEmpty()) {
+                val pendingReceipt = autoQueueReceipts.capture(epoch)
+                if (pendingReceipt == null) {
+                    lastEmptyQueueRevision = loaded.eventRevision; lastEmptyQueueGeneration = loaded.eventGeneration
+                    return
+                }
+                if (checkpoint()?.awaitResult() != true) return
+                return@repeat
+            }
+            val merged = BrinkAutoQueuePolicy.merge(loaded.batch, pending, loaded.state.settings, loaded.eligibility)
+            val next = merged.addedIds.filter { id -> loaded.batch.commands.any { it.episodeId == id && it.mode == BrinkAutoQueueMode.Next } }
+            val last = merged.addedIds.filter { id -> id !in next }
+            val anchorAt = nextAnchor?.let(pending::indexOf)?.takeIf { index -> index >= 0 }?.plus(1) ?: 0
+            autoQueueApplying = true
+            try {
+                if (next.isNotEmpty()) player.addMediaItems(player.currentMediaItemIndex + 1 + anchorAt, next.map { id -> loaded.items.getValue(id) })
+                if (last.isNotEmpty()) player.addMediaItems(last.map { id -> loaded.items.getValue(id) })
+                autoQueueReceipts.applied(loaded.batch.generation, epoch, merged.handledTokens)
+            } finally { autoQueueApplying = false }
+            nextAnchor = merged.nextAnchorId
+            if (checkpoint()?.awaitResult() != true) return
+        }
+    }
+
+    private fun checkpoint(): CompletableFuture<Boolean>? {
+        val player = engine ?: return null
+        if (closing || advancing || autoQueueApplying) return null
         val now = SystemClock.elapsedRealtime()
         if (BrinkStorage.restoring || !persistenceReady) {
             lastId = ""; wasPlaying = false; lastTick = now; explicitlyCleared = false
-            return
+            return null
         }
+        val epoch = BrinkStorage.restoreEpoch()
+        val receipt = autoQueueReceipts.capture(epoch)
         val id = player.currentMediaItem?.mediaId.orEmpty()
-        if (id.isEmpty() && lastId.isEmpty() && !explicitlyCleared) return
+        if (id.isEmpty() && lastId.isEmpty() && !explicitlyCleared && receipt == null) return null
         val position = player.currentPosition.coerceAtLeast(0)
         val queue = (player.currentMediaItemIndex + 1 until player.mediaItemCount)
             .map { player.getMediaItemAt(it).mediaId }.distinct().filter { it != id }
-        if (!wasPlaying && !player.isPlaying && id == lastId && position == lastPosition && queue == lastQueue && !explicitlyCleared) return
+        if (!wasPlaying && !player.isPlaying && id == lastId && position == lastPosition && queue == lastQueue && !explicitlyCleared && receipt == null) return null
         val update = if (lastId.isNotEmpty() && (wasPlaying || player.isPlaying || lastPosition != position)) {
             PlaybackProgressUpdate(lastId, if (id == lastId) position else lastPosition,
                 if (wasPlaying) (now - lastTick).coerceIn(0, 15_000) else 0)
         } else null
-        observe(persistence.checkpoint(BrinkStorage.restoreEpoch(), update,
-            PlaybackSnapshot(id.takeIf { it.isNotEmpty() }, queue, position)))
+        val future = persistence.checkpoint(epoch, update, PlaybackSnapshot(id.takeIf { it.isNotEmpty() }, queue, position), receipt)
+        future.whenComplete { applied, failure -> handler.post {
+            if (failure != null) logFailure(failure)
+            if (applied == true && receipt != null) { autoQueueReceipts.acknowledge(receipt); scheduleAutoQueueDrain() }
+        } }
         explicitlyCleared = false
         lastId = id; lastQueue = queue; lastPosition = position
         lastDuration = player.duration.coerceAtLeast(0); lastTick = now; wasPlaying = player.isPlaying
+        return future
     }
+
     private suspend fun restoreSession(player: ExoPlayer) {
         val owner = timelineSerial
         val request = libraryCallback?.generation
-        val restored = persistence.restorePlan().awaitResult()
+        val intent = playIntentSerial
+        val restored = persistence.restorePlan(drainAutoQueue = true) {
+            !closing && owner == timelineSerial && intent == playIntentSerial && request == libraryCallback?.generation
+        }.awaitResult()
         val currentArchived = restored?.items?.firstOrNull()?.mediaId?.let { id ->
             BrinkPersistenceExecutor.submit { BrinkArchiveStore(this).isArchived(id) }.awaitResult()
         } == true
@@ -346,7 +481,13 @@ class BrinkPlaybackService : MediaLibraryService() {
         }
         headphoneControls = BrinkHeadphoneControls(this, player, { playbackSettings.snapshot() },
             { effectivePlaybackSettings().let { it.skipBackSeconds to it.skipForwardSeconds } }, serviceScope)
-        libraryCallback = BrinkAutoLibraryCallback(this, serviceScope, { persistence.restorePlan(includeDetachedQueue = true) },
+        libraryCallback = BrinkAutoLibraryCallback(this, serviceScope, {
+            val empty = engine?.currentMediaItem == null
+            val owner = timelineSerial; val intent = playIntentSerial; val request = libraryCallback?.generation
+            persistence.restorePlan(includeDetachedQueue = true, drainAutoQueue = empty) {
+                !closing && owner == timelineSerial && intent == playIntentSerial && request == libraryCallback?.generation
+            }
+        },
             { playIntentSerial }, { closing }, ::restoreQueueHistory)
         session = MediaLibrarySession.Builder(this, sessionPlayer, requireNotNull(libraryCallback))
             .setSessionActivity(android.app.PendingIntent.getActivity(this, 0x4252,
@@ -357,13 +498,14 @@ class BrinkPlaybackService : MediaLibraryService() {
             sessionPlayer.pause()
         }).also { it.reload() }
         player.addListener(object : Player.Listener {
-            override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) { timelineSerial++; publishDownloadProtection() }
+            override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) { timelineSerial++; publishDownloadProtection(); scheduleAutoQueueDrain() }
             override fun onEvents(player: Player, events: Player.Events) {
                 if (events.containsAny(Player.EVENT_TIMELINE_CHANGED, Player.EVENT_MEDIA_ITEM_TRANSITION,
                         Player.EVENT_PLAYBACK_STATE_CHANGED, Player.EVENT_PLAY_WHEN_READY_CHANGED,
                         Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_PLAYER_ERROR, Player.EVENT_PLAYBACK_PARAMETERS_CHANGED)) {
                     publishWidgets()
                     session?.let { libraryCallback?.notifyChanged(it) }
+                    scheduleAutoQueueDrain()
                 }
                 if (!persistenceReady && !BrinkStorage.restoring && player.currentMediaItem != null) persistenceReady = true
                 checkpoint()
@@ -395,10 +537,13 @@ class BrinkPlaybackService : MediaLibraryService() {
                 advancing = true
                 player.pause()
                 lastId = ""; wasPlaying = false; lastTick = now
-                persistence.advance(library, previous, previousDuration, elapsed, id, queue).whenComplete { position, failure ->
+                val receipt = autoQueueReceipts.capture(library)
+                persistence.advance(library, previous, previousDuration, elapsed, id, queue, receipt).whenComplete { position, failure ->
                     handler.post {
                         if (closing || token != transitionSerial) return@post
                         advancing = false
+                        if (failure == null && position != null && receipt != null) autoQueueReceipts.acknowledge(receipt)
+                        scheduleAutoQueueDrain()
                         if (failure != null) logFailure(failure)
                         if (position != null && player.currentMediaItem?.mediaId == id &&
                             library == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring) {
@@ -432,7 +577,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             }
         })
         serviceScope.launch {
-            try { restoreSession(player); persistenceReady = true }
+            try { restoreSession(player); persistenceReady = true; scheduleAutoQueueDrain() }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (failure: Exception) { logFailure(failure) }
         }
@@ -440,6 +585,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         progressPreferences.registerOnSharedPreferenceChangeListener(progressListener)
         BrinkShowPreferencesEvents.addRestoreListener(showRestoreListener)
         reloadShowPreferences()
+        installAutoQueueSources()
         applyEffects(); handler.post(ticker)
     }
     private fun observe(future: CompletableFuture<*>) {
@@ -473,6 +619,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener)
         progressPreferences.unregisterOnSharedPreferenceChangeListener(progressListener)
         showStore?.preferences?.unregisterOnSharedPreferenceChangeListener(showPreferenceListener)
+        unregisterAutoQueueSources(autoQueueSources); autoQueueSources = null
         session?.run { player.release(); release() }
         session = null; engine = null; libraryCallback = null
         BrinkDownloadPlaybackProtection.update(emptySet())

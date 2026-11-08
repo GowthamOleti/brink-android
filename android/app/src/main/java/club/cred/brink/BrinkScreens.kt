@@ -158,31 +158,22 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
     LaunchedEffect(show.id) { model.openShow(show.id); requested = true }
     val loading = !requested || show.id in state.loadingShows
     val loadError = state.showLoadErrors[show.id]
-    val showPreferences = state.showPreferences[show.id] ?: BrinkShowPreferences()
-    val relevantResumes = if (filter == "In progress") state.resumes else emptyMap()
-    val episodes = remember(show.episodes, filter, state.archived, state.liked, state.completed, relevantResumes, showPreferences.sortOrder) {
-        show.episodes.filter { episode -> BrinkShowEpisodeFilter.includes(filter, episode.id, state.completed, state.archived,
-            state.liked, relevantResumes[episode.id]?.positionMs ?: 0) }
-            .let { if (showPreferences.sortOrder == BrinkShowSortOrder.Oldest) it.sortedBy { episode -> episode.publishedAt } else it.sortedByDescending { episode -> episode.publishedAt } }
-    }
-    var visibleCount by rememberSaveable(show.id, filter, showPreferences.sortOrder) { mutableIntStateOf(BrinkEpisodePaging.PAGE_SIZE) }
+    val episodePage = rememberBrinkShowEpisodes(show, filter, state, model)
+    val page = episodePage.episodes
     val listState = rememberLazyListState()
     var previousFilter by rememberSaveable(show.id) { mutableStateOf(filter) }
-    val page = remember(episodes, visibleCount) { episodes.take(visibleCount) }
-    val selection = rememberBrinkEpisodeSelection("show:${show.id}:$filter:${showPreferences.sortOrder}")
+    val selection = rememberBrinkEpisodeSelection("show:${show.id}:$filter:${episodePage.display}")
     val shownIds = remember(page) { page.map { it.id } }
     LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
     LaunchedEffect(filter) {
         if (previousFilter != filter) { listState.scrollToItem(0); previousFilter = filter }
     }
-    LaunchedEffect(show.id, filter, episodes.size, listState) {
+    LaunchedEffect(show.id, filter, page.size, episodePage.hasMore, episodePage.loading, listState) {
         snapshotFlow {
             val layout = listState.layoutInfo
             (layout.visibleItemsInfo.lastOrNull()?.index ?: -1) to layout.totalItemsCount
         }.collect { (lastVisible, renderedCount) ->
-            if (visibleCount < episodes.size && BrinkEpisodePaging.nearEnd(lastVisible, renderedCount)) {
-                visibleCount = BrinkEpisodePaging.next(visibleCount, episodes.size)
-            }
+            if (!episodePage.loading && episodePage.hasMore && BrinkEpisodePaging.nearEnd(lastVisible, renderedCount)) episodePage.more()
         }
     }
     Column(Modifier.fillMaxSize()) {
@@ -198,16 +189,16 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
         item {
             LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(listOf("Episodes", "In progress", "Liked", "Completed", "Archived")) { option ->
-                    FilledTonalToggleButton(checked = filter == option, onCheckedChange = { feedback(BrinkHaptic.Selection); filter = option }) { Text(option) }
+                    BrinkSelectionChip(selected = filter == option, onClick = { filter = option }, label = { Text(option) })
                 }
             }
         }
         item {
             Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (loading && show.episodes.isEmpty()) "Loading episodes…" else "${episodes.size} episodes", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+                Text(if (episodePage.loading && page.isEmpty()) "Loading episodes…" else "${episodePage.total} episodes", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() },
-                    enabled = !state.bulkWorking && !state.restoring && episodes.isNotEmpty()) { Text("Select") }
-                if (loading) BrinkLoadingIndicator(Modifier.size(32.dp))
+                    enabled = !state.bulkWorking && !state.restoring && page.isNotEmpty()) { Text("Select") }
+                if (loading || episodePage.loading) BrinkLoadingIndicator(Modifier.size(32.dp))
             }
         }
         if (loadError != null) item(key = "refresh-error") {
@@ -219,17 +210,30 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
                     colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent))
             }
         }
-        items(page, key = { it.id }, contentType = { "episode" }) { episode ->
-            Column {
-                EpisodeRow(episode, state, { play(episode) }, {}, { model.enqueue(episode) }, { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
+        if (episodePage.error != null) item(key = "episode-query-error") {
+            Column(Modifier.padding(24.dp)) {
+                Text(episodePage.error, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                TextButton(onClick = episodePage.retry) { Text("Retry loading episodes") }
             }
         }
-        if (visibleCount < episodes.size) item(key = "load-more") {
-            TextButton(onClick = { haptic(false); visibleCount = BrinkEpisodePaging.next(visibleCount, episodes.size) },
-                modifier = Modifier.fillMaxWidth().padding(16.dp)) { Text("Load more episodes · ${page.size} of ${episodes.size}") }
+        var previousGroup: String? = null
+        episodePage.pages.forEachIndexed { pageIndex, result ->
+            result.groups.forEach { group ->
+                if (group.label != null && group.key != previousGroup) item(key = "group:$pageIndex:${group.key}") {
+                    Text(group.label, Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 8.dp), style = MaterialTheme.typography.titleMedium)
+                }
+                previousGroup = group.key
+                items(group.episodes, key = { it.id }, contentType = { "episode" }) { episode ->
+                    EpisodeRow(episode, state, { play(episode) }, {}, { model.enqueue(episode) }, { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
+                }
+            }
         }
-        if (episodes.isEmpty()) item {
-            if (loading) Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+        if (episodePage.hasMore) item(key = "load-more") {
+            TextButton(onClick = { haptic(false); episodePage.more() }, enabled = !episodePage.loading,
+                modifier = Modifier.fillMaxWidth().padding(16.dp)) { Text("Load more episodes · ${page.size} of ${episodePage.total}") }
+        }
+        if (page.isEmpty() && episodePage.error == null) item {
+            if (loading || episodePage.loading) Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             } else if (loadError == null || show.episodes.isNotEmpty()) Column {
                 EmptyCollection("Nothing here yet", when (filter) {
@@ -292,6 +296,8 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBackup: 
             BrinkSettingsSwitch("Open player when playback starts", "Expand the player when you choose an episode", state.playbackSettings.autoOpenPlayer, enabled) { value -> model.updatePlaybackSettings { it.copy(autoOpenPlayer = value) } }
             BrinkSettingsSwitch("Adjust remaining time", "Account for playback speed in the player’s time remaining", state.playbackSettings.adjustRemainingTime, enabled) { value -> model.updatePlaybackSettings { it.copy(adjustRemainingTime = value) } }
         } }
+        item { BrinkShowDisplaySettingsSection(model, state.showDisplayVersion, enabled) }
+        item { BrinkAutoQueueSettingsSection(model, state, enabled) }
         item { BrinkSettingsSection("Offline listening", "Saved downloads stay on this device. Streaming cache is temporary.") {
             BrinkSettingsSwitch("Downloads on mobile data", "Applies to new manual downloads", state.meteredDownloads, enabled, model::meteredDownloads)
             BrinkSettingsSwitch("Automatic downloads", "Allow background download rules", automation.enabled, enabled) { value -> model.updateDownloadAutomation { it.copy(enabled = value) } }

@@ -91,6 +91,8 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                         if (!uri.scheme.equals("https", true)) fail("episode audio", "must use HTTPS for Android playback")
                     }
                     number(episode, "duration", "duration", 31_536_000, false)
+                    if (!episode.isNull("seasonNumber") && number(episode, "seasonNumber", "season number", Int.MAX_VALUE.toLong()) <= 0)
+                        fail("season number", "must be a positive integer")
                     number(episode, "publishedAt", "publication date", required = false)
                     if (episode.has("artwork")) number(episode, "artwork", "episode artwork", Int.MAX_VALUE.toLong())
                     for (key in listOf("artworkUrl", "feedUrl", "link", "chaptersUrl")) remote(text(episode, key, key, 20_000, false), key, true)
@@ -167,6 +169,16 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 }
             }
             for (key in listOf("haptics", "dynamicColor", "skipSilence", "volumeBoost", "meteredDownloads")) flag(json, key)
+            if (json.has("showDisplay")) {
+                val settings = json.opt("showDisplay") as? JSONObject ?: fail("showDisplay", "must be an object")
+                BrinkShowDisplayStore.decode(settings) { id -> externalShow?.invoke(id) ?: (id in showIds) }
+            }
+            if (json.has("autoQueue")) {
+                val settings = json.opt("autoQueue") as? JSONObject ?: fail("autoQueue", "must be an object")
+                BrinkAutoQueueStore.decodeRules(settings).modes.keys.forEach { id ->
+                    if (id == "local-files" || !(externalShow?.invoke(id) ?: (id in showIds))) fail("autoQueue", "references an unknown podcast")
+                }
+            }
             if (json.has("playbackSettings")) BrinkPlaybackSettingsBackupCodec.fromDocument(json)
             if (json.has("speed")) {
                 val speed = json.opt("speed")

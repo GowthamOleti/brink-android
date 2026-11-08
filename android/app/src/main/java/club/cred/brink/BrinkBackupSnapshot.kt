@@ -54,6 +54,11 @@ internal object BrinkBackupSnapshot {
             it != "local-files" && BrinkCatalogStore.containsShow(context, it)
         })
         val playbackSettings = BrinkPlaybackSettingsBackupCodec.encode(BrinkPlaybackSettingsStore(context).snapshot())
+        val showDisplay = BrinkShowDisplayStore.export(context)
+        val autoQueue = BrinkAutoQueueStore.portableRules(context).let { rules ->
+            val decoded = BrinkAutoQueueStore.decodeRules(rules)
+            BrinkAutoQueueStore.encodeRules(decoded.copy(modes = decoded.modes.filterKeys { it != "local-files" && BrinkCatalogStore.containsShow(context, it) }))
+        }
         val archive = BrinkArchiveStore(context).export(
             { BrinkCatalogStore.containsEpisode(context, it) },
             { it != "local-files" && BrinkCatalogStore.containsShow(context, it) })
@@ -65,7 +70,7 @@ internal object BrinkBackupSnapshot {
         val extrasSize = BrinkStorage.preferences(context, "brink-extras")
         val rawSize = listOf(prefs.getString("bookmarks", "[]"), prefs.getString("playlists", "[]"),
             progressSize.getString("history", "[]"), progressSize.getString("resumes", "[]"), extrasSize.getString("savedArticles", "[]"))
-            .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length + archive.toString().length + automation.toString().length
+            .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length + archive.toString().length + automation.toString().length + showDisplay.toString().length + autoQueue.toString().length
         require(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS) { "Backup preference metadata exceeds the safe restoration budget" }
         fun array(key: String): JSONArray = boundedArray(prefs.getString(key, "[]"))
         fun portable(id: String) = BrinkCatalogStore.containsEpisode(context, id)
@@ -99,7 +104,7 @@ internal object BrinkBackupSnapshot {
             .put("skipSilence", prefs.getBoolean("skipSilence", false)).put("volumeBoost", prefs.getBoolean("volumeBoost", false))
             .put("speed", prefs.getFloat("speed", 1f)).put("meteredDownloads", BrinkDownloads(context).metered())
             .put("archive", archive).put("downloadAutomation", automation)
-            .put("playbackSettings", playbackSettings)
+            .put("playbackSettings", playbackSettings).put("showDisplay", showDisplay).put("autoQueue", autoQueue)
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(BrinkShowPreferencesStore(context).snapshot().filterKeys { BrinkCatalogStore.containsShow(context, it) }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
             .put("extras", BrinkExtrasBackup.export(context))
@@ -111,7 +116,8 @@ internal object BrinkBackupSnapshot {
     }
 
     /** In-memory compatibility helper for small host fixtures; production exports use persisted(). */
-    fun create(s: BrinkState, progress: JSONObject, extras: JSONObject, playback: PlaybackSnapshot? = null): JSONObject {
+    fun create(s: BrinkState, progress: JSONObject, extras: JSONObject, playback: PlaybackSnapshot? = null,
+        showDisplay: JSONObject = BrinkShowDisplayStore.emptyPortable()): JSONObject {
         val shows = s.shows.filter { it.id != "local-files" }
         // Older host fixtures populate only the legacy fields; explicit new settings win when supplied.
         val globalPlayback = if (s.playbackSettings == BrinkPlaybackSettings()) BrinkPlaybackSettings(
@@ -143,7 +149,7 @@ internal object BrinkBackupSnapshot {
             .put("archive", archive).put("downloadAutomation", BrinkDownloadAutomationCodec.encode(s.downloadAutomation.copy(
                 playlistIds = s.downloadAutomation.playlistIds.intersect(s.playlists.map { "manual:${it.id}" }.toSet() +
                     (0 until collections.getJSONArray("smartPlaylists").length()).map { "smart:${collections.getJSONArray("smartPlaylists").getJSONObject(it).getString("id")}" }))))
-            .put("playbackSettings", BrinkPlaybackSettingsBackupCodec.encode(globalPlayback))
+            .put("playbackSettings", BrinkPlaybackSettingsBackupCodec.encode(globalPlayback)).put("showDisplay", showDisplay)
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(s.showPreferences.filterKeys { it in showIds }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
             .put("extras", extras)

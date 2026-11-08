@@ -49,7 +49,11 @@ class BrinkRepository(context: Context) {
         }
         error("Too many podcast redirects")
     }
-    private fun fetchFeed(raw: String, original: Show, register: (HttpURLConnection) -> Unit): Show {
+    private fun fetchFeed(raw: String, original: Show, register: (HttpURLConnection) -> Unit,
+        catalogFingerprint: String? = null, existingIdLookup: ((String, String, String) -> String?)? = null,
+        updatedFingerprint: ((Sequence<String>) -> String)? = null, checkCurrent: () -> Unit = {},
+        openConnection: (String) -> HttpURLConnection = { URI(it).toURL().openConnection() as HttpURLConnection },
+    ): Show {
         var target = https(raw)
         val validators = app.getSharedPreferences("brink-feed-validators", Context.MODE_PRIVATE)
         val cacheKey = BrinkFeedParser.stableId(target)
@@ -58,10 +62,13 @@ class BrinkRepository(context: Context) {
             ids.distinct().sorted().forEach { digest.update(it.toByteArray(Charsets.UTF_8)); digest.update(0) }
             return digest.digest().joinToString("") { "%02x".format(it) }
         }
+        val beforeFingerprint = catalogFingerprint ?: original.episodes.takeIf { it.isNotEmpty() }
+            ?.let { fingerprint(it.asSequence().map { episode -> episode.id }) }
         val prior = runCatching { JSONObject(validators.getString(cacheKey, "")!!) }.getOrNull()
-            ?.takeIf { original.episodes.isNotEmpty() && it.optString("catalog") == fingerprint(original.episodes.asSequence().map { ep -> ep.id }) }
+            ?.takeIf { beforeFingerprint != null && it.optString("catalog") == beforeFingerprint }
         repeat(6) {
-            val connection = URI(target).toURL().openConnection() as HttpURLConnection
+            checkCurrent()
+            val connection = openConnection(target)
             connection.connectTimeout = 12_000
             connection.readTimeout = 18_000
             connection.instanceFollowRedirects = false
@@ -83,11 +90,15 @@ class BrinkRepository(context: Context) {
                         .find(connection.contentType.orEmpty())?.groupValues?.get(1)
                     val charset = charsetName?.let { runCatching { java.nio.charset.Charset.forName(it) }.getOrNull() } ?: Charsets.UTF_8
                     val parsed = connection.inputStream.use { input ->
-                        BrinkBoundedFeedInputStream(input).reader(charset).use { BrinkFeedParser.parse(it, original) }
+                        BrinkBoundedFeedInputStream(input).reader(charset).use { BrinkFeedParser.parse(it, original, existingIdLookup) }
                     }
+                    checkCurrent()
+                    val afterFingerprint = updatedFingerprint?.invoke(parsed.episodes.asSequence().map { it.id })
+                        ?: fingerprint((parsed.episodes.asSequence() + original.episodes.asSequence()).map { ep -> ep.id })
+                    checkCurrent()
                     val entry = JSONObject().put("etag", connection.getHeaderField("ETag").orEmpty().take(2048))
                         .put("modified", connection.getHeaderField("Last-Modified").orEmpty().take(256))
-                        .put("catalog", fingerprint((parsed.episodes.asSequence() + original.episodes.asSequence()).map { ep -> ep.id }))
+                        .put("catalog", afterFingerprint)
                         .put("at", System.currentTimeMillis())
                     synchronized(feedValidatorLock) {
                         val editor = validators.edit().putString(cacheKey, entry.toString())
@@ -124,6 +135,31 @@ class BrinkRepository(context: Context) {
         // Retain older pages so user library IDs remain resolvable after a feed trims its history.
         updated.copy(episodes = (updated.episodes + show.episodes).distinctBy { it.id }.sortedByDescending { it.publishedAt })
     }
+    /** Metadata-only automation refresh with all saved IDs indexed on bounded temporary disk. */
+    internal suspend fun refreshSavedShow(showId: String,
+        openConnection: (String) -> HttpURLConnection = { URI(it).toURL().openConnection() as HttpURLConnection },
+    ): Show {
+        val task = kotlinx.coroutines.currentCoroutineContext()
+        return cancellablePublisherRequest { register ->
+            BrinkEpisodeIdentityIndex.buildSaved(app, showId) { task.ensureActive() }.use { index ->
+                val original = index.original
+                require(original.feedUrl.isNotBlank()) { "This show has no publisher feed" }
+                val fetched = fetchFeed(original.feedUrl, original, register,
+                    catalogFingerprint = index.fingerprint(), existingIdLookup = index::existingId,
+                    updatedFingerprint = index::fingerprintIncluding, checkCurrent = index::ensureCurrent,
+                    openConnection = openConnection)
+                index.ensureCurrent()
+                if (fetched === original) original else fetched.copy(
+                    title = boundedPublisherText(fetched.title, 20_000), publisher = boundedPublisherText(fetched.publisher, 20_000),
+                    category = boundedPublisherText(fetched.category, 20_000), description = boundedPublisherText(fetched.description, 500_000),
+                    episodes = (fetched.episodes.map { episode -> episode.copy(
+                        title = boundedPublisherText(episode.title, 20_000), showTitle = boundedPublisherText(episode.showTitle, 20_000),
+                        description = boundedPublisherText(episode.description, 500_000), notesHtml = boundedPublisherText(episode.notesHtml, 200_000))
+                    } + original.episodes).distinctBy { it.id }.sortedByDescending { it.publishedAt })
+            }
+        }
+    }
+
     suspend fun addFeed(url: String): Show = withContext(Dispatchers.IO) {
         val normalized = https(url)
         val existing = cachedShows().firstOrNull { it.feedUrl == normalized }

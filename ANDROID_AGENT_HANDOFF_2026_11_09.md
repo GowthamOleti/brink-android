@@ -203,3 +203,35 @@ Transcript reading has returned to its bounded player area. Publisher nested JSO
 - No visual, tactile, real-car, simulator or low-end hardware acceptance performed.
 - Next concrete work packets, contracts and race tests: `docs/ANDROID_PARITY_IMPLEMENTATION_PLAN.md`.
 - Autonomous parity goal active at user’s explicit instruction to continue without routine involvement. Do not mark complete until the audited applicable backlog and validation are actually complete. External Android Apple web-auth setup remains unavailable; endpoint itself is healthy and known.
+
+### Autonomous continuation checkpoint
+
+Validated source pushed to `codex/android-foundation`: `52fd9f8` (feature commit `383f1da`). Pixel install-r and launch succeeded. GitHub CI passed: https://github.com/GowthamOleti/brink-android/actions/runs/42533315803 .
+
+Next source wave is in integration and differs from the validated APK:
+- AQ1 pure queue policy, AQ2 portable rules + device ledger/mailbox, AQ3 bounded opt-in WorkManager discovery, AQ5 native settings presentation are frozen.
+- ID1 identity-safe refresh covers every saved 128-preview page with a temporary disk index, preserving canonical older GUID/audio IDs and full validators; process orphan cleanup and strict budgets included.
+- G1 six sorts/five grouping modes query all lightweight previews off-main, retain 40 results per page, bind keyset cursors to catalogue/membership. G2 additive iTunes seasons preserved in full/preview records and streaming backups.
+- Root display defaults use generation-based O(1) Apply to existing, per-show overrides/inherit, portable backup validation/restore. UI handles reload/retry and resets paging on query membership changes.
+- Root AQ settings/backup/Application wiring complete. VM listens read-only to committed events, reloads detached snapshots with epoch/timeline/intent/revision guards; never drains the live service mailbox.
+- Manual detached queue edits are operations rebased onto the latest durable snapshot, retaining newly acknowledged automatic additions rather than overwriting an older rendered queue. Detached playback startup resolves canonical saved IDs strictly with intent/timeline/queue-intent/restore/revision gates; active replacement preserves engine items directly. Missing queued records fail visibly instead of silently dropping them.
+- All agents/root source frozen for final lint/build. AQ4 service/persistence complete with immutable exact receipt acknowledgements in checkpoint AND advance; cold post-write ownership revocation rolls back the entire snapshot+ack transaction. Live metadata resolution checks library revision. Ended engine defers additions; empty sessions stay detached/paused.
+- Current wave-two host suite: 608 tests, 0 failures/errors/skips. Production service/persistence receipt tests included. Lint/package/final source-freeze validation still pending; this is not an installed-build receipt.
+- Freeze all source edits before lint. No UI tests.
+
+Next packet N1: actionable new-release notifications need a strict shared episode destination before routing. Existing notification PendingIntent requestCode0/generic intent reuses identity across shows; extras alone cannot fix it. Use explicit action + ID-only target + deterministic data identity, unique notification tag, one off-main preview lookup after loaded/restore gates, no autoplay. Save pending target across Activity recreation; extract Home-owned episode page into a shared destination first.
+
+The active autonomous goal is to continue remaining parity without routine user involvement. Android Apple web-auth configuration is unavailable; user does not know it. Public sync endpoint is already known/healthy. Continue independent local features rather than blocking the whole goal.
+
+## Latest validated checkpoint — wave two
+
+- Automatic Up Next settings: per-show Off/Play next/Play last, global cap, first successful refresh baseline without historical backlog, periodic connected/battery-aware discovery of up to four opted-in followed shows. Mailbox ≤128 commands/256KiB; live batches ≤32. Worker never starts playback.
+- Service owns live/cold merge. Snapshot and exact token acknowledgements share a transaction; failures retain applied-token ownership, and revocation after a cold write rolls back both snapshot and acknowledgement. Current item, position and manual ordering are preserved. Ended sessions defer additions; no-current queues remain detached/paused.
+- Six exact show episode sorts, five groups (None/Downloaded/Unplayed/Season/Liked), default/inherited/custom settings and O(1) Apply to existing. Lightweight keyset pages retain 40 results per scan over 128-preview inputs; no rich-body loader. iTunes seasons persist in full/preview records.
+- Full saved-show identity index prevents reminting older imported episode IDs outside the initial preview window. Temporary disk/metadata budgets, cancellation/source fences and orphan cleanup preserve low-memory behavior.
+- Detached manual edits rebase operations on the latest saved queue. Playback replacement retains active engine items or strictly resolves the saved queue off-main, with queue-intent/play-intent/timeline/epoch/revision checks; no silent missing-ID drops.
+- Portable queue rules and display settings participate in strict streaming backup validation/restore. Device ledgers/mailbox are rebaselined on normal replacement and recovery; old backups reset absent settings.
+- Validation: 608 host tests, 0 failures/errors/skips. Lint 0 errors/135 warnings/1 hint (five new KTX style suggestions, explicit durable commit and transaction handling retained). Debug APK + unsigned release AAB built successfully. All18 adapted-source files and notices match both packages byte-for-byte. Final log `/tmp/brink-parity-wave-two-final.log`.
+- No automated UI/simulator, tactile, real-car or physical low-end acceptance run. Keep source frozen until this checkpoint is committed. Goal remains ACTIVE; N1 actionable notifications is the next packet, and the large parity backlog remains in this file/plan.
+
+Wave-two Pixel receipt: install-r succeeded on `2A231FDH2004TJ` (Pixel7), explicit MainActivity launch returned Status ok, process29365 present, filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue startup logs empty. App data retained. This is startup validation, not UI/device-stress acceptance. Handoff copied to Download after checkpoint.

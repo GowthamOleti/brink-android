@@ -23,6 +23,6 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         BrinkMainThreadMonitor.start(this)
         // SQLite rolls back any interrupted restore before readers can observe it.
         BrinkStorage.initialize(this)
-        BrinkPersistenceExecutor.submit { BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this); BrinkRetentionMaintenance.install(this); BrinkLauncherShortcuts.install(this); BrinkPlayerWidgets.refresh(this) }
+        BrinkPersistenceExecutor.submit { BrinkAutoQueueAutomation.install(this); BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this); BrinkRetentionMaintenance.install(this); BrinkLauncherShortcuts.install(this); BrinkPlayerWidgets.refresh(this) }
     }
 }

@@ -87,12 +87,13 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
         }
     }
     if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, notifications,
-        enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed) { settings = false }
+        enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed,
+        displayVersion = state.showDisplayVersion, autoQueueVersion = state.autoQueueVersion, followed = show.id in state.followed) { settings = false }
 }
 
 @Composable
 private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences, global: BrinkPlaybackSettings, retention: BrinkRetentionOverrides, model: BrinkViewModel,
-    notifications: (Boolean) -> Unit, enabled: Boolean, onDismiss: () -> Unit) {
+    notifications: (Boolean) -> Unit, enabled: Boolean, displayVersion: Long, autoQueueVersion: Long, followed: Boolean, onDismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
     fun update(transform: (BrinkShowPreferences) -> BrinkShowPreferences) { model.updateShowPreferences(show.id, transform) }
@@ -147,10 +148,10 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
             BrinkSettingsChoice("Skip outro", preferences.skipOutroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }, enabled) { value -> update { it.copy(skipOutroSeconds = value) } }
             BrinkSettingsSwitch("Resume rewind", "Rewind 5 seconds after a pause longer than 30 seconds", preferences.resumeRewind, enabled) { value -> update { it.copy(resumeRewind = value) } }
         } }
+        item { BrinkShowDisplaySettingsSection(model, displayVersion, enabled, show.id, preferences.sortOrder) }
+        item { BrinkShowAutoQueueSettingsSection(show.id, model, autoQueueVersion, enabled && followed) }
         item { BrinkSettingsSection("Display") {
             BrinkSettingsSwitch("Priority show", "Prefer this podcast in the Home carousel", preferences.priority, enabled) { value -> update { it.copy(priority = value) } }
-            BrinkSettingsChoice("Episode order", preferences.sortOrder, BrinkShowSortOrder.entries,
-                { if (it == BrinkShowSortOrder.Newest) "Newest first" else "Oldest first" }, enabled) { value -> update { it.copy(sortOrder = value) } }
         } }
         item {
             FilledTonalButton(onClick = {

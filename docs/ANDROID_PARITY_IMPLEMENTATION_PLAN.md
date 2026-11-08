@@ -77,3 +77,14 @@ Tests: six comparator/tie modes, unknown metadata, every group, >128 exact order
 - Sharing cards/clips, listening stats, customization, integrations and companion clients follow the expanded root handoff inventory.
 
 Pocket Casts source-only feature flags do not establish production availability. AI/generated transcript/chapters/chat and hosted catalogue/sync need Brink-owned service equivalents. Do not reuse Pocket Casts private credentials, accounts or hosted service access.
+
+## Wave-two integration notes
+
+AQ1–AQ5 and G1/G2 are implemented; final package/lint receipt belongs in the root handoff. The next source packet is actionable notification episode destinations (N1), whose contract is documented there. Preserve the ongoing parity goal.
+
+Additional follow-ups found during integration:
+- Upstream automatic queue overflow has both STOP_ADDING and ONLY_ADD_TO_TOP. The current implementation deliberately supports non-destructive Stop adding only. Do not call overflow-setting parity complete.
+- Consolidate opt-in queue discovery, notification discovery and download refresh behind a coordinated per-feed request pipeline. Current independent workers have bounded schedules, but can still duplicate publisher requests.
+- RSS input is SAX/response-bounded, but retains parsed episode bodies until fetch completion. A later staged-record pipeline should commit validated publisher batches without retaining the whole returned rich feed. Do not replace this with a silent episode-count cutoff or increase heap size. Entry-level hardware profiling is still required.
+- Show queries use bounded input/selection heaps and lightweight result pages. Measure very long scrolling sessions; native paged result eviction is a follow-up if retained preview windows grow materially.
+- Explicit cold playback resolves saved queue IDs strictly and off-main. Keep its queue-intent fence alongside play-intent/timeline/epoch/revision fences when changing it; a concurrent detached edit must not be lost at the ownership switch.

@@ -33,9 +33,18 @@ internal class BrinkPlaybackPersistence(context: Context,
         }
     }
 
-    fun restorePlan(includeDetachedQueue: Boolean = false): CompletableFuture<PlaybackRestorePlan?> = enqueue {
+    fun restorePlan(includeDetachedQueue: Boolean = false, drainAutoQueue: Boolean = false, canDrain: () -> Boolean = { true }): CompletableFuture<PlaybackRestorePlan?> = enqueue {
         // Legacy initialization can itself create a playback record. Retry until the returned
         // plan is tied to one committed library/session generation.
+        if (drainAutoQueue) {
+            val cold = try { BrinkStorage.transaction(app) {
+                if (!canDrain() || BrinkStorage.restoring) return@transaction null
+                val result = BrinkAutoQueueStore.drainCold(app, BrinkStorage.restoreEpoch())
+                if (!canDrain()) throw ColdAutoQueueOwnershipLost()
+                result
+            } } catch (_: ColdAutoQueueOwnershipLost) { null }
+            if (cold?.handledTokens?.isNotEmpty() == true) BrinkLauncherShortcuts.refresh(app)
+        }
         while (true) {
             val before = BrinkStorage.playbackRevision()
             val plan = BrinkStorage.transaction(app) {
@@ -57,26 +66,60 @@ internal class BrinkPlaybackPersistence(context: Context,
     }
 
     private var lastShortcutCurrent: String? = null
-    fun checkpoint(epoch: Long, update: PlaybackProgressUpdate?, snapshot: PlaybackSnapshot?): CompletableFuture<Boolean> = enqueue {
-        val result = mutate(epoch) {
+    fun checkpoint(epoch: Long, update: PlaybackProgressUpdate?, snapshot: PlaybackSnapshot?,
+        autoQueue: PlaybackAutoQueueReceipt? = null): CompletableFuture<Boolean> {
+        // Copy caller-owned collections now, never read a mutable service token set on the writer.
+        val captured = snapshot?.copy(queue = snapshot.queue.toList())
+        val receipt = autoQueue?.copy(tokens = autoQueue.tokens.toList())
+        require(receipt == null || captured != null) { "Queue acknowledgement requires its matching snapshot" }
+        return enqueue {
+        val result = mutate(epoch, receipt) {
             update?.let { progress.record(it.episodeId, it.positionMs, it.elapsedMs) }
-            snapshot?.let(playback::save)
+            captured?.let { saveSnapshot(it, receipt, epoch) }
         }
         if (result && snapshot != null && snapshot.currentId != lastShortcutCurrent) {
             lastShortcutCurrent = snapshot.currentId
             BrinkLauncherShortcuts.refresh(app)
         }
         result
+        }
     }
 
     fun advance(epoch: Long, previousId: String, previousDurationMs: Long, elapsedMs: Long,
-        nextId: String?, queue: List<String>): CompletableFuture<Long?> = enqueue {
-        var position: Long? = null
-        mutate(epoch) {
-            position = nextId?.let(progress::position) ?: 0L
-            playback.advance(previousId, previousDurationMs, elapsedMs, PlaybackSnapshot(nextId, queue, requireNotNull(position)))
+        nextId: String?, queue: List<String>, autoQueue: PlaybackAutoQueueReceipt? = null): CompletableFuture<Long?> {
+        val pending = queue.toList()
+        val receipt = autoQueue?.copy(tokens = autoQueue.tokens.toList())
+        return enqueue {
+            var position: Long? = null
+            mutate(epoch, receipt) {
+                position = nextId?.let(progress::position) ?: 0L
+                val next = PlaybackSnapshot(nextId, pending, requireNotNull(position))
+                playback.advance(previousId, previousDurationMs, elapsedMs, next)
+                // Same outer transaction as completion/replay, position and queue advancement.
+                if (receipt != null) saveSnapshot(next, receipt, epoch)
+            }
+            position
         }
-        position
+    }
+
+    fun drainAutoQueueCold(epoch: Long, expectedPlaybackRevision: Long, isCurrent: () -> Boolean): CompletableFuture<BrinkAutoQueueStore.ColdResult?> = enqueue {
+        val result = try { BrinkStorage.transaction(app) {
+            if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() || !isCurrent() ||
+                expectedPlaybackRevision != BrinkStorage.playbackRevision().playback) return@transaction null
+            if (playback.snapshot().currentId != null) return@transaction null
+            val cold = BrinkAutoQueueStore.drainCold(app, epoch)
+            if (!isCurrent()) throw ColdAutoQueueOwnershipLost()
+            cold
+        } } catch (_: ColdAutoQueueOwnershipLost) { null }
+        if (result?.handledTokens?.isNotEmpty() == true) BrinkLauncherShortcuts.refresh(app)
+        result
+    }
+
+    private class ColdAutoQueueOwnershipLost : RuntimeException()
+
+    private fun saveSnapshot(snapshot: PlaybackSnapshot, receipt: PlaybackAutoQueueReceipt?, epoch: Long) {
+        if (receipt == null) playback.save(snapshot)
+        else check(BrinkAutoQueueStore.commitSnapshotAndAck(app, snapshot, receipt.generation, receipt.tokens, epoch))
     }
 
     fun replay(epoch: Long, id: String): CompletableFuture<Boolean> = enqueue { mutate(epoch) { progress.replay(id) } }
@@ -87,11 +130,13 @@ internal class BrinkPlaybackPersistence(context: Context,
         mutate(epoch) { BrinkStorage.preferences(app, "brink-native").edit().remove("sleepUntil").commit() }
     }
 
-    private fun mutate(epoch: Long, action: () -> Unit): Boolean {
+    private fun mutate(epoch: Long, receipt: PlaybackAutoQueueReceipt? = null, action: () -> Unit): Boolean {
         val applied = BrinkStorage.transaction(app) {
             // Check inside the transaction: a replacement library may have committed while this
             // command waited behind another writer. Older checkpoints must never overwrite it.
             if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@transaction false
+            if (receipt != null && (receipt.restoreEpoch != epoch || BrinkAutoQueueStore.state(app).generation != receipt.generation))
+                return@transaction false
             action()
             true
         }

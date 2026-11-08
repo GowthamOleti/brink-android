@@ -14,6 +14,7 @@ internal object BrinkCatalogCodec {
         .put("audio", episode.audio).put("duration", episode.durationSeconds).put("date", episode.date)
         .put("notesHtml", episode.notesHtml).put("artwork", episode.artwork).put("artworkUrl", episode.artworkUrl)
         .put("feedUrl", episode.feedUrl).put("guid", episode.guid).put("publishedAt", episode.publishedAt)
+        .apply { episode.seasonNumber?.takeIf { it > 0 }?.let { put("seasonNumber", it) } }
         .put("link", episode.link).put("chaptersUrl", episode.chaptersUrl).put("transcripts", JSONArray(episode.transcriptUrls))
         .put("chapters", JSONArray().apply {
             episode.chapters.forEach { chapter ->
@@ -38,14 +39,17 @@ internal object BrinkCatalogCodec {
             row.optString("guid"), row.optLong("publishedAt"), List(transcripts.length()) { transcripts.getString(it) },
             List(chapters.length()) { index -> chapters.getJSONObject(index).let {
                 Chapter(it.optLong("start"), it.optString("title"), it.optString("url"), it.optString("artworkUrl"))
-            } }, row.optString("link"), row.optString("chaptersUrl"), notesHtml = row.optString("notesHtml"), detailsLoaded = detailsLoaded)
+            } }, row.optString("link"), row.optString("chaptersUrl"), notesHtml = row.optString("notesHtml"), detailsLoaded = detailsLoaded,
+                seasonNumber = (row.opt("seasonNumber") as? Number)?.let { value ->
+                    value.toInt().takeIf { it > 0 && value.toDouble() == it.toDouble() }
+                })
     }
 
     /** Small browse row: no rich notes or chapter payload. IDs and media URLs stay exact. */
     fun preview(raw: JSONObject): JSONObject = JSONObject().apply {
         // Whitelist browse fields: an unknown legacy rich-body field must not leak into previews.
         for (key in listOf("id", "showId", "title", "showTitle", "audio", "duration", "date", "artwork", "artworkUrl",
-            "feedUrl", "guid", "publishedAt", "link", "chaptersUrl", "transcripts")) {
+            "feedUrl", "guid", "publishedAt", "link", "chaptersUrl", "transcripts", "seasonNumber")) {
             if (raw.has(key)) put(key, raw.get(key))
         }
         put("description", previewText(raw.optString("description")))

@@ -66,8 +66,11 @@ object BrinkFeedParser {
         catch (failure: SAXException) { throw IllegalArgumentException("This document is not supported podcast XML", failure) }
     }
     fun parse(xml: String, original: Show): Show = parse(StringReader(xml), original)
-    fun parse(reader: Reader, original: Show): Show {
-        val handler = FeedHandler(original)
+    fun parse(reader: Reader, original: Show): Show = parse(reader, original, null)
+    fun parse(xml: String, original: Show, existingIdLookup: ((String, String, String) -> String?)?): Show =
+        parse(StringReader(xml), original, existingIdLookup)
+    fun parse(reader: Reader, original: Show, existingIdLookup: ((String, String, String) -> String?)?): Show {
+        val handler = FeedHandler(original, existingIdLookup)
         read(reader, handler)
         return handler.result()
     }
@@ -75,18 +78,23 @@ object BrinkFeedParser {
     private class Capture(val name: String, val depth: Int, val limit: Int, val rich: Boolean) {
         private val exactIdentity = name == "guid" || name == "id"
         private val buffer = StringBuilder()
+        private var truncated = false
         fun append(value: String) {
             val remaining = limit - buffer.length
+            if (value.length > remaining) truncated = true
             require(!exactIdentity || value.length <= remaining) { "Publisher episode identifier is too long" }
             if (remaining > 0) buffer.append(value, 0, minOf(value.length, remaining))
         }
         fun append(chars: CharArray, start: Int, length: Int, nested: Boolean) {
+            if (length > limit - buffer.length) truncated = true
             require(!exactIdentity || length <= limit - buffer.length) { "Publisher episode identifier is too long" }
             if (buffer.length >= limit) return
             if (rich && nested) append(String(chars, start, length).replace("&", "&amp;").replace("<", "&lt;"))
             else buffer.append(chars, start, minOf(length, limit - buffer.length))
         }
         fun text(): String {
+            // An over-budget season is unknown, rather than a truncated numeric prefix.
+            if (name == "season" && truncated) return ""
             if (buffer.isNotEmpty() && Character.isHighSurrogate(buffer.last())) buffer.setLength(buffer.length - 1)
             return buffer.toString().trim()
         }
@@ -104,7 +112,8 @@ object BrinkFeedParser {
     }
     private data class Existing(val index: Int, val episode: Episode)
     private data class Parsed(val episode: Episode, val usesShowArtwork: Boolean)
-    private class FeedHandler(private val original: Show) : DefaultHandler() {
+    private class FeedHandler(private val original: Show,
+        private val existingIdLookup: ((String, String, String) -> String?)?) : DefaultHandler() {
         private var depth = 0
         private var root = ""
         private var channelDepth = -1
@@ -165,6 +174,10 @@ object BrinkFeedParser {
                     "transcript" -> if (current != null && attrs.attr("url").isNotBlank()) current.transcripts += attrs.attr("url")
                     "chapters" -> if (current != null && current.chaptersUrl.isBlank()) current.chaptersUrl = attrs.attr("url")
                 }
+                if (current != null && tag == "season" && uri in setOf(
+                        "http://www.itunes.com/dtds/podcast-1.0.dtd", "https://www.itunes.com/dtds/podcast-1.0.dtd")) {
+                    capture = Capture("season", depth, 64, false)
+                }
                 if (tag in setOf("title", "author", "managingeditor", "guid", "id", "pubdate", "published", "updated", "duration", "description", "encoded", "summary", "content", "subtitle", "link", "logo", "icon")) {
                     val rich = tag in setOf("description", "encoded", "summary", "content")
                     capture = Capture(tag, depth, if (rich) 500_000 else 20_000, rich)
@@ -207,13 +220,16 @@ object BrinkFeedParser {
             val published = date(rawDate)
             val body = item.values["encoded"].orEmpty().ifBlank { item.values["description"].orEmpty().ifBlank { item.values["summary"].orEmpty().ifBlank { item.values["content"].orEmpty() } } }
             val ownArtwork = BrinkChapterArtworkPolicy.resolveUrl(item.image.ifBlank { item.values["logo"].orEmpty().ifBlank { item.values["icon"].orEmpty() } }, original.feedUrl).orEmpty()
-            val episode = Episode(existing?.id ?: stableId(original.feedUrl + "|" + guid.ifBlank { rawAudio }), original.id,
+            val existingId = existingIdLookup?.invoke(rawAudio, audio, guid) ?: existing?.id
+            val episode = Episode(existingId ?: stableId(original.feedUrl + "|" + guid.ifBlank { rawAudio }), original.id,
                 clean(item.values["title"].orEmpty()).ifBlank { "Untitled episode" }, original.title, clean(body).take(500_000), audio,
                 timeMs(item.values["duration"].orEmpty()) / 1000,
                 if (published > 0) dateLabel.format(Instant.ofEpochMilli(published)) else rawDate, BrinkArtworkFallback.forShow(original.id),
                 artworkUrl = ownArtwork, feedUrl = original.feedUrl, guid = guid, publishedAt = published,
                 transcriptUrls = item.transcripts, chapters = item.chapters,
-                link = item.values["link"].orEmpty().ifBlank { item.link }, chaptersUrl = item.chaptersUrl, notesHtml = body.take(200_000))
+                link = item.values["link"].orEmpty().ifBlank { item.link }, chaptersUrl = item.chaptersUrl, notesHtml = body.take(200_000),
+                seasonNumber = item.values["season"]?.takeIf { it.isNotEmpty() && it.all { char -> char in '0'..'9' } }
+                    ?.toIntOrNull()?.takeIf { it > 0 })
             episodes += Parsed(episode, ownArtwork.isBlank())
         }
         fun result(): Show {
