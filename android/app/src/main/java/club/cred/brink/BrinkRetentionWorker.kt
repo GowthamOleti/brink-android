@@ -1,0 +1,205 @@
+package club.cred.brink
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.os.SystemClock
+import androidx.work.*
+import club.cred.brink.thirdparty.PocketCastsArchivePolicy
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
+
+/** Offline maintenance: at most 128 preview rows and 32 new archives per pass. */
+internal object BrinkRetentionMaintenance {
+    private val running = AtomicBoolean(false)
+    private const val PERIODIC = "brink-retention-periodic"
+    private const val IMMEDIATE = "brink-retention-now"
+    private val dirty = AtomicBoolean(false)
+    private val installed = AtomicBoolean(false)
+    private val requestQueued = AtomicBoolean(false)
+    private var restoreListener: (() -> Unit)? = null
+    private var lastRequest = Long.MIN_VALUE
+    private var nextWakeAt = Long.MIN_VALUE
+    private val listeners = mutableListOf<SharedPreferences.OnSharedPreferenceChangeListener>()
+    fun install(context: Context) {
+        val app = context.applicationContext
+        if (installed.compareAndSet(false, true)) {
+            listOf("brink-progress", BrinkArchiveStore.FAMILY, "brink-native").forEach { family ->
+                val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                    if ((family == "brink-progress" && key == "revision") ||
+                        (family == BrinkArchiveStore.FAMILY && key in setOf("settings", "shows")) ||
+                        (family == "brink-native" && key in setOf("followed", "liked", "bookmarksRevision"))) requestRun(app)
+                }
+                listeners.add(listener)
+                BrinkStorage.preferences(app, family).registerOnSharedPreferenceChangeListener(listener)
+            }
+            restoreListener = { requestRun(app) }.also { BrinkShowPreferencesEvents.addRestoreListener(it) }
+        }
+        BrinkPersistenceExecutor.submit { reconcile(app) }
+    }
+    private fun enabled(context: Context): Boolean {
+        val store = BrinkArchiveStore(context)
+        val settings = store.settings()
+        return settings.played != BrinkArchivePlayed.Never || settings.inactive != BrinkArchiveInactive.Never ||
+            store.showSettings().values.any { (it.played != null && it.played != BrinkArchivePlayed.Never) ||
+                (it.inactive != null && it.inactive != BrinkArchiveInactive.Never) || it.episodeLimit > 0 }
+    }
+    private fun reconcile(context: Context) {
+        val manager = WorkManager.getInstance(context)
+        if (!enabled(context) && !BrinkArchiveStore(context).hasPending()) {
+            manager.cancelUniqueWork(PERIODIC)
+            check(BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY).edit().putBoolean("scheduled", false).commit()); return
+        }
+        check(BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY).edit().putBoolean("scheduled", true).commit())
+        manager.enqueueUniquePeriodicWork(PERIODIC, ExistingPeriodicWorkPolicy.KEEP,
+            PeriodicWorkRequestBuilder<BrinkRetentionWorker>(1, TimeUnit.HOURS)
+                .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build()).build())
+    }
+    fun requestRun(context: Context) {
+        if (BrinkStorage.restoring || !requestQueued.compareAndSet(false, true)) return
+        val app = context.applicationContext
+        BrinkPersistenceExecutor.submit {
+            try {
+                if (BrinkStorage.restoring) return@submit
+                if (!enabled(app) && !BrinkArchiveStore(app).hasPending()) {
+                    // Cached settings and pending count only: no SQL or WorkManager on every
+                    // progress checkpoint while retention is disabled.
+                    if (BrinkStorage.preferences(app, BrinkArchiveStore.FAMILY).getBoolean("scheduled", false)) reconcile(app)
+                    return@submit
+                }
+                dirty.set(true)
+                val now = SystemClock.elapsedRealtime()
+                val delay = if (lastRequest == Long.MIN_VALUE) 0 else (60_000 - (now - lastRequest)).coerceAtLeast(0)
+                if (delay > 0 && now < nextWakeAt) return@submit
+                if (delay == 0L) lastRequest = now
+                nextWakeAt = now + delay
+                WorkManager.getInstance(app).enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.KEEP,
+                    OneTimeWorkRequestBuilder<BrinkRetentionWorker>().setInitialDelay(delay, TimeUnit.MILLISECONDS).build())
+                reconcile(app)
+            } finally { requestQueued.set(false) }
+        }
+    }
+    suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
+        if (!running.compareAndSet(false, true)) return@withContext ListenableWorker.Result.success()
+        try {
+            val epoch = BrinkStorage.restoreEpoch()
+            dirty.set(false)
+            val more = BrinkPersistenceExecutor.mutate(context, epoch) { runOnce(context) }.get() == true
+            if (more) dirty.set(true)
+            ListenableWorker.Result.success()
+        } catch (cancelled: java.util.concurrent.CancellationException) { throw cancelled }
+        catch (_: Exception) { ListenableWorker.Result.retry() }
+        finally {
+            running.set(false)
+            if (dirty.getAndSet(false) && !BrinkStorage.restoring) {
+                WorkManager.getInstance(context).enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.APPEND_OR_REPLACE,
+                    OneTimeWorkRequestBuilder<BrinkRetentionWorker>().setInitialDelay(1, TimeUnit.MINUTES).build())
+            }
+        }
+    }
+    private fun protectedIds(context: Context): Set<String> {
+        val playback = BrinkPlaybackStore(context).snapshot()
+        return buildSet {
+            playback.currentId?.let(::add); addAll(playback.queue)
+            addAll(BrinkDownloadPlaybackProtection.snapshot())
+            addAll(BrinkBookmarksStore(context).snapshot().map { it.episodeId })
+        }
+    }
+    internal fun runOnce(context: Context): Boolean {
+        val store = BrinkArchiveStore(context)
+        val prefs = BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY)
+        val native = BrinkStorage.preferences(context, "brink-native")
+        val settings = store.settings()
+        val overrides = store.showSettings()
+        val followed = native.getStringSet("followed", emptySet()).orEmpty()
+        val liked = native.getStringSet("liked", emptySet()).orEmpty()
+        val rulesEnabled = enabled(context)
+        val progress = if (rulesEnabled) BrinkProgress(context).snapshot() else ListeningSnapshot(emptyList(), emptySet(), 0)
+        val protected = protectedIds(context)
+        val now = System.currentTimeMillis()
+        var archivedCount = 0
+        fun process(episode: Episode, overLimit: Boolean) {
+            if (episode.showId !in followed) return
+            val show = overrides[episode.showId] ?: BrinkRetentionOverrides()
+            if (!overLimit && (show.played ?: settings.played) == BrinkArchivePlayed.Never &&
+                (show.inactive ?: settings.inactive) == BrinkArchiveInactive.Never) return
+            val entry = store.observe(episode.id, now, episode.id in progress.completed,
+                progress.resumes[episode.id]?.lastPlayedAt ?: 0)
+            if (archivedCount < 32 && PocketCastsArchivePolicy.eligible(now, entry.archived,
+                    episode.id in protected || episode.id in BrinkDownloadPlaybackProtection.snapshot(),
+                    episode.id in liked, settings.includeLiked, episode.id in progress.completed,
+                    maxOf(entry.completed, entry.played), (show.played ?: settings.played).delayMs,
+                    (show.inactive ?: settings.inactive).delayMs,
+                    maxOf(entry.seen, entry.played, entry.downloaded, entry.interaction), entry.excludeLimit, overLimit, entry.interaction)) {
+                archivedCount += store.archiveForMaintenance(listOf(episode.id), now)
+            }
+        }
+        // The global cursor always advances even when the archive budget is exhausted.
+        // Recent playback completions do not wait behind a huge catalogue's fair scan cursor.
+        if (rulesEnabled) progress.history.asSequence().filter { it.episodeId in progress.completed }
+            .take(32).mapNotNull { BrinkCatalogStore.preview(context, it.episodeId) }.forEach { process(it, false) }
+        val page = if (rulesEnabled) BrinkCatalogStore.previewPage(context, prefs.getInt("scanCursor", 0), 48)
+            else BrinkEpisodePreviewPage(emptyList(), 0, 0, 0)
+        page.episodes.forEach { process(it, false) }
+        check(prefs.edit().putInt("scanCursor", if (page.nextOffset >= page.total) 0 else page.nextOffset).commit())
+
+        // Limits require an exact newest-N set. Build it incrementally, then enforce it in a
+        // separate bounded pass. A feed version change invalidates both phases safely.
+        val limited = overrides.filter { it.key in followed && it.value.episodeLimit > 0 }.keys.sorted()
+        var limitMore = false
+        if (limited.isNotEmpty()) {
+            val showCursor = prefs.getInt("limitShow", 0).mod(limited.size)
+            val showId = limited[showCursor]
+            val limit = overrides.getValue(showId).episodeLimit
+            val version = BrinkCatalogStore.showEpisodeVersion(context, showId) + ":" + limit
+            val key = "archive-v1/limit/" + BrinkFeedParser.stableId(showId)
+            var state = JSONObject(BrinkStorage.read(context, key) ?: "{}")
+            if (state.optString("version") != version) state = JSONObject().put("version", version)
+            val enforce = state.optBoolean("enforce")
+            val rows = state.optJSONArray("top") ?: JSONArray()
+            val top = mutableListOf<Pair<String, Long>>()
+            repeat(rows.length()) { top.add(rows.getJSONObject(it).getString("id") to rows.getJSONObject(it).getLong("date")) }
+            val limitPage = BrinkCatalogStore.showPreviewPage(context, showId, state.optInt("offset"), 48)
+            limitPage.episodes.forEach { episode ->
+                if (enforce) process(episode, top.none { it.first == episode.id })
+                else if (store.entry(episode.id)?.excludeLimit != true) {
+                    top.removeAll { it.first == episode.id }; top.add(episode.id to episode.publishedAt)
+                    top.sortWith(compareByDescending<Pair<String, Long>> { it.second }.thenBy { it.first })
+                    while (top.size > limit) top.removeAt(top.lastIndex)
+                }
+            }
+            val done = limitPage.nextOffset >= limitPage.total
+            limitMore = !done || !enforce
+            state.put("offset", if (done) 0 else limitPage.nextOffset).put("enforce", enforce || done)
+                .put("top", JSONArray().apply { top.forEach { put(JSONObject().put("id", it.first).put("date", it.second)) } })
+            if (done && enforce) {
+                // Rebuild next cycle so user unarchive exclusions and settings changes are respected.
+                state.remove("top"); state.put("enforce", false)
+            }
+            check(prefs.edit().putInt("limitShow", (showCursor + 1) % limited.size).commit())
+            BrinkStorage.write(context, key, state.toString())
+        }
+        // Archive membership is durable before external DownloadManager removal. Failed or
+        // protected removals retain a retry record across process death; unarchive clears it.
+        val pending = if (store.hasPending()) store.pendingPage(prefs.getInt("deleteCursor", 0), 16)
+            else emptyList<String>() to 0
+        val downloads = BrinkDownloads(context)
+        pending.first.forEach { id ->
+            if (store.entry(id)?.let { it.archived && it.pendingDelete } == true && id !in protected && id !in BrinkDownloadPlaybackProtection.snapshot()) {
+                try {
+                    downloads.remove(id)
+                    if (downloads.lookup(id) == null) store.clearPending(id)
+                } catch (_: Exception) { /* Keep the durable retry marker. */ }
+            }
+        }
+        check(prefs.edit().putInt("deleteCursor", pending.second).commit())
+        return page.nextOffset < page.total || limitMore || archivedCount > 0
+    }
+}
+
+class BrinkRetentionWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
+    override suspend fun doWork(): Result = BrinkRetentionMaintenance.run(applicationContext)
+}

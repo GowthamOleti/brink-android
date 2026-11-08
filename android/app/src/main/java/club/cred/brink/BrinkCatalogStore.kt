@@ -15,6 +15,8 @@ import java.util.UUID
 /** Incremental catalog: metadata and ordered ID pages are separate from individual episode bodies.
  * All startup consumers share one lightweight immutable preview graph. Full bodies are read only
  * for a selected episode or a streaming backup frame. Legacy input rows/files remain untouched. */
+internal data class BrinkEpisodePreviewPage(val episodes: List<Episode>, val nextOffset: Int, val total: Int, val generation: Long)
+
 internal object BrinkCatalogStore {
     private const val PREFIX = "catalog-v3/"
     private const val ROOT = PREFIX + "root"
@@ -72,6 +74,57 @@ internal object BrinkCatalogStore {
             repeat(ids.length()) { yield(ids.getString(it)) }
         }
     }
+    /** Bounded browse records for maintenance; skip directly to ID pages using stored counts. */
+    fun previewPage(context: Context, offset: Int, limit: Int = 128): BrinkEpisodePreviewPage = BrinkStorage.transaction(context) {
+        require(limit in 1..128)
+        if (!BrinkStorage.hasRecord(context, ROOT)) return@transaction BrinkEpisodePreviewPage(emptyList(), 0, 0, BrinkStorage.playbackRevision().library)
+        val shows = showIds(context)
+        val total = shows.sumOf { document(context, showKey(it)).getInt("episodeCount").toLong().also { count -> require(count >= 0) } }
+            .also { require(it <= Int.MAX_VALUE) }.toInt()
+        val start = offset.coerceIn(0, total)
+        var skip = start
+        val result = ArrayList<Episode>(limit)
+        for (showId in shows) {
+            val stored = document(context, showKey(showId))
+            val count = stored.getInt("episodeCount")
+            if (skip >= count) { skip -= count; continue }
+            appendPreviews(context, stored, skip, limit - result.size, result)
+            skip = 0
+            if (result.size == limit) break
+        }
+        BrinkEpisodePreviewPage(result, start + result.size, total, BrinkStorage.playbackRevision().library)
+    }
+    fun showPreviewPage(context: Context, showId: String, offset: Int, limit: Int = 128): BrinkEpisodePreviewPage = BrinkStorage.transaction(context) {
+        require(limit in 1..128)
+        if (!BrinkStorage.hasRecord(context, showKey(showId))) return@transaction BrinkEpisodePreviewPage(emptyList(), 0, 0, BrinkStorage.playbackRevision().library)
+        val stored = document(context, showKey(showId))
+        val total = stored.getInt("episodeCount").also { require(it >= 0) }
+        val start = offset.coerceIn(0, total)
+        val result = ArrayList<Episode>(limit)
+        appendPreviews(context, stored, start, limit, result)
+        BrinkEpisodePreviewPage(result, start + result.size, total, BrinkStorage.playbackRevision().library)
+    }
+    fun showEpisodeVersion(context: Context, showId: String): String = BrinkStorage.transaction(context) {
+        if (!BrinkStorage.hasRecord(context, showKey(showId))) "" else document(context, showKey(showId)).getString("idVersion")
+    }
+    private fun appendPreviews(context: Context, stored: JSONObject, offset: Int, limit: Int, result: MutableList<Episode>) {
+        if (limit <= 0) return
+        val slot = stored.getString("slot")
+        val header = stored.getJSONObject("header")
+        val end = minOf(stored.getInt("episodeCount").toLong(), offset.toLong() + limit).toInt()
+        var at = offset
+        while (at < end) {
+            val ids = JSONArray(BrinkStorage.read(context, idsKey(slot, at / PAGE_SIZE)) ?: error("A saved episode page is missing"))
+            while (at < end && at % PAGE_SIZE < ids.length()) {
+                val id = ids.getString(at % PAGE_SIZE)
+                result.add(BrinkCatalogCodec.episode(document(context, previewKey(slot, id)), header, detailsLoaded = false))
+                at++
+                if (at % PAGE_SIZE == 0) break
+            }
+            check(at >= end || at % PAGE_SIZE == 0) { "A saved episode page is incomplete" }
+        }
+    }
+
     fun forEachEpisode(context: Context, showId: String, action: (JSONObject) -> Unit) {
         val slot = document(context, showKey(showId)).getString("slot")
         episodeIds(context, showId).forEach { id -> action(document(context, episodeKey(slot, id))) }
@@ -85,6 +138,12 @@ internal object BrinkCatalogStore {
     }
     fun containsEpisode(context: Context, id: String, excludeLocalFiles: Boolean = true): Boolean =
         reference(context, id)?.let { !excludeLocalFiles || it.getString("showId") != "local-files" } ?: false
+    fun preview(context: Context, id: String): Episode? = BrinkStorage.transaction(context) {
+        val index = reference(context, id) ?: return@transaction null
+        BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)),
+            header(context, index.getString("showId")), detailsLoaded = false)
+    }
+
     fun episode(context: Context, id: String): Episode? = BrinkStorage.transaction(context) {
         val index = reference(context, id) ?: return@transaction null
         val body = document(context, episodeKey(index.getString("slot"), id))

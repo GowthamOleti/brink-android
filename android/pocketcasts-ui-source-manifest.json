@@ -111,6 +111,34 @@
     {
       "path": "modules/services/preferences/src/main/java/au/com/shiftyjelly/pocketcasts/preferences/model/HeadphoneAction.kt",
       "sha256": "f39db28e4468cb94cf3ed2c00a9f9d539476df0cea1fb1f5b6c57c8d398df5ed"
+    },
+    {
+      "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/db/dao/EpisodeDao.kt",
+      "sha256": "da08d291ca0135f9f8763f3ab4e030ed1b6596904325cbf352e83d1b854ccb41"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/podcast/EpisodeManagerImpl.kt",
+      "sha256": "c350c63500929ab530d30018b048ff9692209c7ba9b251cfbc5d15982a8159e8"
+    },
+    {
+      "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/to/AutoArchiveAfterPlaying.kt",
+      "sha256": "d83d3c46ea894b204efd344e1f759cd0f1458ce6e211c035e52d7c1123a9dec3"
+    },
+    {
+      "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/to/AutoArchiveInactive.kt",
+      "sha256": "6ffc4d115103c143120ef71b1f5a6f6fef7653d099e15526660c3529a39fd30c"
+    },
+    {
+      "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/to/AutoArchiveLimit.kt",
+      "sha256": "accacda53bc3f447107803b91a3c0fd2e533475bbbeb1cd3d3ca7f229f7758c0"
+    },
+    {
+      "path": "modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/download/DownloadEpisodeWorker.kt",
+      "sha256": "d5b4e5df26342212488402daf352be85d4fa539fe7c0966d8ae60ed5556ed5d1"
+    },
+    {
+      "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/type/AutoDownloadLimitSetting.kt",
+      "sha256": "a8b5d9058a5f69bb3af53b54d5133b312c242ac4c6b103ed22c25dc3155742d0"
     }
   ],
   "covered_files": [
@@ -128,7 +156,9 @@
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsFolderPolicy.kt",
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSmartRules.kt",
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSelectionPolicy.kt",
-    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSleepTimerPolicy.kt"
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsSleepTimerPolicy.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsArchivePolicy.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsDownloadAdmission.kt"
   ],
   "ios_behavior_reference": {
     "paths": [

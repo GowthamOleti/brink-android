@@ -87,3 +87,16 @@ sensor lifetime. Exact modified MPL 2.0 source is bundled with the app.
 Headphone action mappings follow the same revision's HeadphoneAction.kt and
 Android settings behavior; Brink implements persistence and native media-session
 commands independently. No Pocket Casts accounts or proprietary services are used.
+
+Archive, retention and download management
+
+PocketCastsArchivePolicy.kt adapts EpisodeManagerImpl.kt/EpisodeDao.kt eligibility
+and the AutoArchiveAfterPlaying/Inactive/Limit choices at the pinned revision.
+Brink preserves played/archive independence and recent interaction semantics,
+uses conservative Never defaults, and adds queue/bookmark protection, paged
+maintenance and deferred file deletion. PocketCastsDownloadAdmission.kt adapts
+DownloadEpisodeWorker.kt's bounded-admission principle and the download limit
+choices from AutoDownloadLimitSetting.kt. Brink retains Android DownloadManager
+and its own durable lightweight waiting queue, rather than importing upstream's
+WorkManager transfer engine, accounts or analytics. Both modified MPL sources
+are bundled exactly with the app; original source hashes are in the manifest.

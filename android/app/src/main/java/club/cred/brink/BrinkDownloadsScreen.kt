@@ -19,6 +19,8 @@ import club.cred.brink.thirdparty.*
 
 @Composable
 internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
+    var management by remember { mutableStateOf<BrinkDownloadManagementAction?>(null) }
+    var menu by remember { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf(PocketDownloadFilter.All) }
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
@@ -29,8 +31,10 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
         state.downloads.values.filter { filter.includes(presentations.getValue(it.episodeId)) }
             .sortedWith(compareBy<OfflineDownload> { if (presentations.getValue(it.episodeId).phase.cancellable) 0 else 1 }.thenByDescending { it.downloadId })
     }
+    var visibleCount by rememberSaveable(filter) { mutableIntStateOf(50) }
+    val page = remember(entries, visibleCount) { entries.take(visibleCount) }
     val selection = rememberBrinkEpisodeSelection("downloads:$filter")
-    val shownIds = remember(entries) { entries.map { it.episodeId } }
+    val shownIds = remember(page) { page.map { it.episodeId } }
     LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
     val offline = presentations.values.count { it.phase == PocketDownloadPhase.Downloaded }
     val storedBytes = state.downloads.values.filter { presentations[it.episodeId]?.phase == PocketDownloadPhase.Downloaded }.sumOf { it.bytes }
@@ -43,6 +47,15 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
             Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("$offline available offline", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    Box {
+                        ActionIcon(Icons.Default.MoreVert, "Manage downloads", enabled = !state.bulkWorking && !state.restoring) { menu = true }
+                        DropdownMenu(menu, { menu = false }) {
+                            BrinkDownloadManagementAction.entries.forEach { action ->
+                                DropdownMenuItem(text = { Text(brinkDownloadManagementLabel(action)) }, enabled = state.downloads.isNotEmpty(),
+                                    onClick = { feedback(BrinkHaptic.Selection); menu = false; management = action })
+                            }
+                        }
+                    }
                     if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() }, enabled = entries.isNotEmpty() && !state.bulkWorking) { Text("Select") }
                 }
                 Text("${Formatter.formatShortFileSize(context, storedBytes)} on this device · Android keeps downloading when Brink is closed.",
@@ -58,7 +71,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 }
             }
         }
-        items(entries, key = { it.episodeId }) { download ->
+        items(page, key = { it.episodeId }) { download ->
             val episode = episodes[download.episodeId]
             val presentation = presentations.getValue(download.episodeId)
             Column(Modifier.padding(top = 16.dp)) {
@@ -70,6 +83,8 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(presentation.label, style = MaterialTheme.typography.labelLarge)
+                            Text(if (download.automatic) "Automatic download" else "Saved by you", style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (presentation.detail.isNotBlank()) Text(presentation.detail, style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (download.bytes > 0) Text(Formatter.formatShortFileSize(context, download.bytes) +
@@ -82,6 +97,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                         } else ActionIcon(if (presentation.phase.cancellable) Icons.Default.Close else Icons.Default.DeleteOutline,
                             if (presentation.phase.cancellable) "Cancel download" else "Remove offline copy") { model.removeDownload(download.episodeId) }
                     }
+                    if (download.status == android.app.DownloadManager.STATUS_PAUSED && download.reason == android.app.DownloadManager.PAUSED_QUEUED_FOR_WIFI && episode != null) TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.downloadNow(episode) }) { Text("Download now · allow mobile data") }
                     if (presentation.phase == PocketDownloadPhase.Downloading) {
                         presentation.progress?.let { progress -> LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
                             ?: LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -91,6 +107,11 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 }
             }
         }
+        if (visibleCount < entries.size) item {
+            TextButton(onClick = { visibleCount = (visibleCount + 50).coerceAtMost(entries.size); feedback(BrinkHaptic.Selection) }, modifier = Modifier.fillMaxWidth()) {
+                Text("Load more · ${page.size} of ${entries.size}")
+            }
+        }
         if (entries.isEmpty()) item {
             EmptyCollection(if (state.downloads.isEmpty()) "Your offline library" else "No ${filter.label.lowercase()} downloads",
                 if (state.downloads.isEmpty()) "Download an episode from its player or menu to listen without a connection." else "Choose another filter to see your saved downloads.",
@@ -98,4 +119,30 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
         }
     }
     }
+    management?.let { action ->
+        val candidates = state.downloads.values.filter { download ->
+            BrinkDownloadManagementPolicy.matches(action, download.status, download.pendingSlot, download.episodeId in state.completed)
+        }
+        val bytes = candidates.sumOf { it.bytes.coerceAtLeast(0) }
+        AlertDialog(onDismissRequest = { management = null }, title = { Text("${brinkDownloadManagementLabel(action)}?") },
+            text = { Text("${candidates.size} downloads · ${Formatter.formatShortFileSize(context, bytes)} recorded on this device. " +
+                when (action) {
+                    BrinkDownloadManagementAction.RetryFailed -> "Retries use your download network settings."
+                    BrinkDownloadManagementAction.CancelActive -> "Stops queued and in-progress transfers. Saved offline episodes stay available."
+                    BrinkDownloadManagementAction.ClearFailed -> "Removes failed entries without retrying."
+                    else -> "Removes offline copies. Current playback and Up Next are protected. Episodes, bookmarks and listening history stay saved."
+                }) },
+            confirmButton = { TextButton(enabled = candidates.isNotEmpty() && !state.bulkWorking && !state.restoring, onClick = {
+                feedback(BrinkHaptic.Confirm); management = null; model.manageDownloads(action)
+            }) { Text(brinkDownloadManagementLabel(action)) } },
+            dismissButton = { TextButton(onClick = { management = null }) { Text("Cancel") } })
+    }
+}
+
+private fun brinkDownloadManagementLabel(action: BrinkDownloadManagementAction): String = when (action) {
+    BrinkDownloadManagementAction.CancelActive -> "Stop active downloads"
+    BrinkDownloadManagementAction.ClearFailed -> "Clear failed downloads"
+    BrinkDownloadManagementAction.RetryFailed -> "Retry failed downloads"
+    BrinkDownloadManagementAction.DeletePlayed -> "Delete played downloads"
+    BrinkDownloadManagementAction.DeleteAll -> "Delete all downloads"
 }

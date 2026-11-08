@@ -39,8 +39,8 @@ import java.time.ZoneId
 internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit,
     show: (String) -> Unit, queue: () -> Unit, discover: () -> Unit) {
     val device = rememberBrinkDeviceProfile()
-    val byId = remember(state.shows) { state.shows.flatMap { it.episodes }.associateBy { it.id } }
-    val episodes = remember(state.shows, state.followed) { BrinkInboxPolicy.followedEpisodes(state.shows, state.followed) }
+    val byId = remember(state.shows, state.archived) { state.shows.asSequence().flatMap { it.episodes.asSequence() }.filterNot { it.id in state.archived }.associateBy { it.id } }
+    val episodes = remember(state.shows, state.followed, state.archived) { BrinkInboxPolicy.followedEpisodes(state.shows, state.followed).filterNot { it.id in state.archived } }
     val priorities = remember(state.showPreferences) { state.showPreferences.filterValues { it.priority }.keys }
     val hero = remember(episodes, state.resumes, state.completed, priorities) { BrinkInboxPolicy.carousel(episodes, state.resumes, state.completed, priorities) }
     val currentId = state.current?.id
@@ -184,6 +184,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                     } }
                     item { Text(episode.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold) }
                     item { Text(episode.date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    item { BrinkArchiveEpisodeAction(episode, state, model) }
                     item { Text("Episode notes", style = MaterialTheme.typography.titleLarge) }
                     item { BrinkShowNotes(episode) { position -> model.play(episode, position) } }
                 }

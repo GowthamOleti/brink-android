@@ -99,6 +99,7 @@ internal fun SectionHeading(title: String, subtitle: String? = null, action: (()
 
 @Composable
 internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit, onShow: () -> Unit, onQueue: () -> Unit, onLike: () -> Unit, onPlaylist: (() -> Unit)? = null, model: BrinkViewModel? = null, selection: BrinkEpisodeSelection? = null) {
+    var archiveConfirmation by remember(episode.id) { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
     val haptic = LocalBrinkHaptic.current
     val active = state.current?.id == episode.id
@@ -111,10 +112,10 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
     Column {
     PocketEpisodeRow(
         title = episode.title, header = episode.showTitle,
-        status = if (active && state.playing) "Playing · $duration" else duration,
+        status = when { episode.id in state.archived -> "Archived · $duration"; active && state.playing -> "Playing · $duration"; else -> duration },
         active = active, inQueue = episode.id in state.queue,
         downloaded = state.downloads[episode.id]?.status == DownloadManager.STATUS_SUCCESSFUL,
-        completed = episode.id in state.completed, enabled = if (selectionMode) selectionEnabled else state.connected,
+        completed = episode.id in state.completed, enabled = if (selectionMode) selectionEnabled else state.connected && selectionEnabled,
         selected = selected,
         onLongClick = selection?.let { { if (selectionEnabled) { feedback(BrinkHaptic.Selection); it.start(episode.id) } } },
         onClick = { if (selectionMode) selectEpisode() else { haptic(false); onPlay() } },
@@ -125,42 +126,51 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
             if (selectionMode) Checkbox(checked = selected, onCheckedChange = { selectEpisode() }, enabled = selectionEnabled)
             else BrinkIconActionGroup(listOf(
                 BrinkIconAction(if (active && state.playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    if (active && state.playing) "Pause ${episode.title}" else "Play ${episode.title}", state.connected) {
+                    if (active && state.playing) "Pause ${episode.title}" else "Play ${episode.title}", state.connected && selectionEnabled) {
                     haptic(false); if (active && state.playing && model != null) model.togglePlayback() else onPlay()
                 },
-                BrinkIconAction(Icons.Default.MoreVert, "Options for ${episode.title}") { haptic(false); menu = true }
+                BrinkIconAction(Icons.Default.MoreVert, "Options for ${episode.title}", selectionEnabled) { haptic(false); menu = true }
             )) {
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                     if (selection != null) DropdownMenuItem(text = { Text("Select episode") }, enabled = selectionEnabled,
                         onClick = { feedback(BrinkHaptic.Selection); menu = false; selection.start(episode.id) })
-                    DropdownMenuItem(text = { Text("Play episode") }, enabled = state.connected,
+                    DropdownMenuItem(text = { Text("Play episode") }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(false); menu = false; onPlay() })
-                    if (model != null) DropdownMenuItem(text = { Text("Play next") }, enabled = state.connected,
+                    if (model != null) DropdownMenuItem(text = { Text("Play next") }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; model.enqueue(episode, true) })
-                    DropdownMenuItem(text = { Text(if (episode.id in state.queue) "Remove from Up Next" else "Add to Up Next") }, enabled = state.connected,
+                    DropdownMenuItem(text = { Text(if (episode.id in state.queue) "Remove from Up Next" else "Add to Up Next") }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; if (episode.id in state.queue && model != null) model.removeQueued(episode.id) else onQueue() })
-                    DropdownMenuItem(text = { Text(if (episode.id in state.liked) "Unlike episode" else "Like episode") },
+                    DropdownMenuItem(text = { Text(if (episode.id in state.liked) "Unlike episode" else "Like episode") }, enabled = selectionEnabled,
                         onClick = { haptic(true); menu = false; onLike() })
                     if (model != null) {
+                        if (episode.showId != "local-files") DropdownMenuItem(text = { Text(if (episode.id in state.archived) "Unarchive episode" else "Archive episode…") }, enabled = selectionEnabled, onClick = {
+                            menu = false
+                            if (episode.id in state.archived) model.setArchived(listOf(episode.id), false) else archiveConfirmation = true
+                        })
                         val download = state.downloads[episode.id]
                         if (episode.audio.startsWith("https://")) DropdownMenuItem(text = { Text(when (download?.status) {
                             DownloadManager.STATUS_SUCCESSFUL -> "Remove download"
                             DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED -> "Cancel download"
                             DownloadManager.STATUS_FAILED -> "Retry download"
                             else -> "Download episode"
-                        }) }, onClick = {
+                        }) }, enabled = selectionEnabled, onClick = {
                             haptic(true); menu = false
                             if (download == null || download.status == DownloadManager.STATUS_FAILED) model.download(episode) else model.removeDownload(episode.id)
                         })
-                        DropdownMenuItem(text = { Text(if (episode.id in state.completed) "Mark unplayed" else "Mark played") },
+                        DropdownMenuItem(text = { Text(if (episode.id in state.completed) "Mark unplayed" else "Mark played") }, enabled = selectionEnabled,
                             onClick = { haptic(true); menu = false; model.markCompleted(episode.id) })
                     }
-                    if (onPlaylist != null) DropdownMenuItem(text = { Text("Add to playlist") },
+                    if (onPlaylist != null) DropdownMenuItem(text = { Text("Add to playlist") }, enabled = selectionEnabled,
                         onClick = { haptic(false); menu = false; onPlaylist() })
                     DropdownMenuItem(text = { Text("Go to show") }, onClick = { haptic(false); menu = false; onShow() })
                 }
             }
         })
+        if (archiveConfirmation && model != null) AlertDialog(onDismissRequest = { archiveConfirmation = false },
+            title = { Text("Archive episode?") },
+            text = { Text("Hide this episode, remove its offline copy and remove it from Up Next. The current episode is kept. Likes, bookmarks and listening history stay saved.") },
+            confirmButton = { TextButton(enabled = selectionEnabled, onClick = { archiveConfirmation = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text("Archive") } },
+            dismissButton = { TextButton(onClick = { archiveConfirmation = false }) { Text("Cancel") } })
         EpisodeListeningProgress(episode, state, Modifier.padding(start = 88.dp, end = 24.dp, bottom = 8.dp))
     }
 }

@@ -48,6 +48,9 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
         ListItem(content = { Text("Liked episodes only") }, trailingContent = {
             Switch(rules.likedOnly, { value -> feedback(BrinkHaptic.Selection); rules = rules.copy(likedOnly = value) })
         }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
+        ListItem(content = { Text("Include archived episodes") }, trailingContent = {
+            Switch(rules.includeArchived, { value -> feedback(BrinkHaptic.Selection); rules = rules.copy(includeArchived = value) })
+        }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
         SmartEditorChoice("Released", rules.releasedWithinDays, listOf(null, 1, 3, 7, 14, 31),
             { if (it == null) "Any time" else if (it == 1) "Last 24 hours" else "Last $it days" }) { rules = rules.copy(releasedWithinDays = it) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

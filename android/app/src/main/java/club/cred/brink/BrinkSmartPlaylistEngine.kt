@@ -25,6 +25,7 @@ data class BrinkSmartRules(
     val maxDurationSec: Int? = null,
     val releasedWithinDays: Int? = null,
     val sort: BrinkSmartSort = BrinkSmartSort.Newest,
+    val includeArchived: Boolean = false,
 ) {
     fun validated(): BrinkSmartRules = apply {
         require(showIds.size <= 10_000 && showIds.all { it.isNotBlank() && it.length <= 4096 }) { "Invalid smart playlist shows" }
@@ -45,7 +46,7 @@ object BrinkSmartPlaylistCodec {
             .put("status", rules.status.name).put("downloaded", rules.downloaded.name)
             .put("likedOnly", rules.likedOnly).put("minDurationSec", rules.minDurationSec)
             .put("maxDurationSec", rules.maxDurationSec ?: JSONObject.NULL)
-            .put("releasedWithinDays", rules.releasedWithinDays ?: JSONObject.NULL).put("sort", rules.sort.name))
+            .put("releasedWithinDays", rules.releasedWithinDays ?: JSONObject.NULL).put("sort", rules.sort.name).put("includeArchived", rules.includeArchived))
     }
     fun decode(json: JSONObject): BrinkSmartPlaylist {
         fun text(obj: JSONObject, key: String): String {
@@ -63,6 +64,7 @@ object BrinkSmartPlaylistCodec {
         val shows = LinkedHashSet<String>()
         repeat(ids.length()) { val id = ids.get(it); require(id is String && shows.add(id)) { "Invalid or duplicate smart playlist show" } }
         require(!raw.has("likedOnly") || raw.get("likedOnly") is Boolean)
+        require(!raw.has("includeArchived") || raw.get("includeArchived") is Boolean)
         return BrinkSmartPlaylist(text(json, "id"), text(json, "name"), BrinkSmartRules(
             showIds = shows,
             folderId = if (raw.isNull("folderId")) null else text(raw, "folderId"),
@@ -72,6 +74,7 @@ object BrinkSmartPlaylistCodec {
             maxDurationSec = if (raw.isNull("maxDurationSec")) null else number(raw, "maxDurationSec"),
             releasedWithinDays = if (raw.isNull("releasedWithinDays")) null else number(raw, "releasedWithinDays"),
             sort = if (raw.has("sort")) BrinkSmartSort.valueOf(text(raw, "sort")) else BrinkSmartSort.Newest,
+            includeArchived = raw.optBoolean("includeArchived", false),
         )).validated()
     }
     fun validateRefs(value: BrinkSmartPlaylist, knownShow: (String) -> Boolean, folders: Set<String>) {
@@ -84,6 +87,7 @@ object BrinkSmartPlaylistCodec {
 internal data class BrinkSmartPlaylistContext(
     val followed: Set<String>, val folders: List<BrinkFolder>, val completed: Set<String>,
     val inProgress: Set<String>, val downloaded: Set<String>, val liked: Set<String>, val nowMs: Long,
+    val archived: Set<String> = emptySet(),
 )
 internal data class BrinkSmartPlaylistResult(val episodes: List<Episode>, val totalCount: Int) {
     val ids: List<String> = episodes.map { it.id }

@@ -17,12 +17,14 @@ data class BrinkShowPreferences(
     val autoDownload: Boolean = false,
     val trimMode: BrinkTrimMode = BrinkTrimMode.Off,
     val customSkipIntervals: Boolean = false,
+    val autoDownloadLimit: Int? = null,
 ) {
     /** Boolean compatibility keeps older show overrides/backups at the existing Mild strength. */
     val effectiveTrimMode: BrinkTrimMode get() = if (!skipSilence) BrinkTrimMode.Off
         else trimMode.takeUnless { it == BrinkTrimMode.Off } ?: BrinkTrimMode.Mild
     val hasCustomSkipIntervals: Boolean get() = customSkipIntervals || skipBackSeconds != 30 || skipForwardSeconds != 30
     fun validated(): BrinkShowPreferences = apply {
+        require(autoDownloadLimit == null || autoDownloadLimit in club.cred.brink.thirdparty.PocketCastsDownloadAdmission.limits) { "Invalid show download limit" }
         require(speed.isFinite() && speed in .5f..5f) { "Playback speed must be between 0.5× and 5×" }
         require(skipBackSeconds in 5..120 && skipForwardSeconds in 5..120) { "Skip interval must be between 5 and 120 seconds" }
         require(skipIntroSeconds in 0..600 && skipOutroSeconds in 0..600) { "Intro/outro skip must be at most 600 seconds" }
@@ -31,12 +33,12 @@ data class BrinkShowPreferences(
         .put("customPlayback", customPlayback).put("speed", speed).put("skipSilence", skipSilence).put("volumeBoost", volumeBoost)
         .put("skipBackSeconds", skipBackSeconds).put("skipForwardSeconds", skipForwardSeconds)
         .put("skipIntroSeconds", skipIntroSeconds).put("skipOutroSeconds", skipOutroSeconds).put("resumeRewind", resumeRewind)
-        .put("sortOrder", sortOrder.name).put("includeCompleted", includeCompleted).put("autoDownload", autoDownload).put("trimMode", trimMode.name).put("customSkipIntervals", customSkipIntervals)
+        .put("sortOrder", sortOrder.name).put("includeCompleted", includeCompleted).put("autoDownload", autoDownload).put("trimMode", trimMode.name).put("customSkipIntervals", customSkipIntervals).apply { autoDownloadLimit?.let { put("autoDownloadLimit", it) } }
     companion object {
         internal fun decode(json: JSONObject): BrinkShowPreferences {
             val booleans = listOf("priority", "notifications", "customPlayback", "skipSilence", "volumeBoost", "resumeRewind", "includeCompleted", "autoDownload", "customSkipIntervals")
             booleans.forEach { require(!json.has(it) || json.get(it) is Boolean) { "Invalid show preference $it" } }
-            listOf("skipBackSeconds", "skipForwardSeconds", "skipIntroSeconds", "skipOutroSeconds").forEach {
+            listOf("autoDownloadLimit", "skipBackSeconds", "skipForwardSeconds", "skipIntroSeconds", "skipOutroSeconds").forEach {
                 if (json.has(it)) { val n = json.get(it); require(n is Number && n.toDouble() == n.toInt().toDouble()) { "Invalid show preference $it" } }
             }
             require(!json.has("speed") || json.get("speed") is Number)
@@ -50,7 +52,7 @@ data class BrinkShowPreferences(
                 json.optBoolean("includeCompleted", true), json.optBoolean("autoDownload", false),
                 if (json.has("trimMode")) BrinkTrimMode.valueOf(json.getString("trimMode"))
                     else if (json.optBoolean("skipSilence", false)) BrinkTrimMode.Mild else BrinkTrimMode.Off,
-                json.optBoolean("customSkipIntervals", false)).validated()
+                json.optBoolean("customSkipIntervals", false), if (json.has("autoDownloadLimit")) json.getInt("autoDownloadLimit") else null).validated()
         }
     }
 }

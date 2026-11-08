@@ -22,8 +22,12 @@ data class BrinkDownloadAutomationSettings(
     val cleanupPlayed: Boolean = false,
     val wifiOnly: Boolean = true,
     val perShowLimit: Int = 3,
+    val enabled: Boolean = true,
+    val onlyWhenCharging: Boolean = false,
+    val playlistIds: Set<String> = emptySet(),
+    val autoDownloadOnFollow: Boolean = false,
 ) {
-    fun validated(): BrinkDownloadAutomationSettings = apply { require(perShowLimit in setOf(1, 3, 5)) }
+    fun validated(): BrinkDownloadAutomationSettings = apply { require(perShowLimit in club.cred.brink.thirdparty.PocketCastsDownloadAdmission.limits); require(playlistIds.size <= 500 && playlistIds.all { it.isNotBlank() && it.length <= 4096 }) }
 }
 
 /** Additional live protection covers the interval before the next durable player checkpoint. */
@@ -53,19 +57,28 @@ internal object BrinkDownloadAutomation {
     private fun prefs(context: Context) = BrinkStorage.preferences(context, FAMILY)
     fun settings(context: Context): BrinkDownloadAutomationSettings = prefs(context).let {
         BrinkDownloadAutomationSettings(it.getBoolean("queue", false), it.getBoolean("cleanup", false),
-            it.getBoolean("wifiOnly", true), it.getInt("perShowLimit", 3)).validated()
+            it.getBoolean("wifiOnly", true), it.getInt("perShowLimit", 3), it.getBoolean("enabled", true),
+            it.getBoolean("onlyWhenCharging", false), it.getStringSet("playlistIds", emptySet()).orEmpty(), it.getBoolean("autoDownloadOnFollow", false)).validated()
     }
     fun saveSettings(context: Context, value: BrinkDownloadAutomationSettings) {
         value.validated()
         check(prefs(context).edit().putBoolean("queue", value.autoDownloadUpNext).putBoolean("cleanup", value.cleanupPlayed)
-            .putBoolean("wifiOnly", value.wifiOnly).putInt("perShowLimit", value.perShowLimit).commit())
+            .putBoolean("wifiOnly", value.wifiOnly).putInt("perShowLimit", value.perShowLimit).putBoolean("enabled", value.enabled)
+            .putBoolean("onlyWhenCharging", value.onlyWhenCharging).putStringSet("playlistIds", value.playlistIds).putBoolean("autoDownloadOnFollow", value.autoDownloadOnFollow).commit())
+        requestRun(context)
+    }
+    fun queueOnFollow(context: Context, showId: String) {
+        require(showId.isNotBlank() && showId.length <= 4096)
+        if (!settings(context).autoDownloadOnFollow) return
+        val events = prefs(context).getStringSet("followEvents", emptySet()).orEmpty()
+        check(prefs(context).edit().putStringSet("followEvents", (events + showId).take(500).toSet()).commit())
         requestRun(context)
     }
     fun install(context: Context) {
         val app = context.applicationContext
         if (listener != null) return
         listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == null || key in setOf("followed", "queue", "cleanup", "wifiOnly", "perShowLimit", "revision") || key.startsWith("show:")) requestRun(app)
+            if (key == null || key in setOf("followed", "queue", "cleanup", "wifiOnly", "perShowLimit", "enabled", "onlyWhenCharging", "playlistIds", "autoDownloadOnFollow", "playlists", "revision") || key.startsWith("show:")) requestRun(app)
             // Show preference keys are show IDs and have no fixed prefix.
         }
         val showPrefs = BrinkShowPreferencesStore(app).preferences
@@ -79,13 +92,14 @@ internal object BrinkDownloadAutomation {
             BrinkPersistenceExecutor.submit {
                 BrinkDownloads(app).resetAutomaticOwnership()
                 val editor = prefs(app).edit()
-                prefs(app).all.keys.filter { it.startsWith("baseline:") || it.startsWith("completed:") }.forEach(editor::remove)
+                prefs(app).all.keys.filter { it.startsWith("baseline:") || it.startsWith("completed:") || it == "followEvents" }.forEach(editor::remove)
                 check(editor.commit())
                 requestRun(app)
             }
             Unit
         }.also { BrinkShowPreferencesEvents.addRestoreListener(it) }
         reconcile(app, immediate = false)
+        if (BrinkDownloads(app).hasPending()) scheduleQueueDrain(app)
     }
     private var showListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     fun requestRun(context: Context) {
@@ -94,6 +108,12 @@ internal object BrinkDownloadAutomation {
         BrinkPersistenceExecutor.submit {
             try { reconcile(app, immediate = true) } finally { scheduling.set(false) }
         }
+    }
+    /** A tiny queue-only successor closes completion/KEEP races without rerunning feed maintenance. */
+    internal fun scheduleQueueDrain(context: Context, successor: Boolean = false) {
+        WorkManager.getInstance(context).enqueueUniqueWork("brink-download-slot-drain",
+            if (successor) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.KEEP,
+            OneTimeWorkRequestBuilder<BrinkDownloadQueueWorker>().setInitialDelay(30, TimeUnit.SECONDS).build())
     }
     private fun baselineKey(showId: String) = "baseline:" + BrinkFeedParser.stableId(showId)
     private fun completionKey(id: String) = "completed:" + BrinkFeedParser.stableId(id)
@@ -111,7 +131,7 @@ internal object BrinkDownloadAutomation {
         prefs(context).all.keys.filter { it.startsWith("baseline:") && it !in valid }.forEach(editor::remove)
         shows.keys.forEach { id -> if (!prefs(context).contains(baselineKey(id))) editor.putLong(baselineKey(id), System.currentTimeMillis()) }
         check(editor.commit())
-        val enabled = shows.isNotEmpty() || settings.autoDownloadUpNext || settings.cleanupPlayed
+        val enabled = (settings.enabled && (shows.isNotEmpty() || settings.autoDownloadUpNext || settings.playlistIds.isNotEmpty() || settings.autoDownloadOnFollow)) || settings.cleanupPlayed || BrinkDownloads(context).hasPending()
         val manager = WorkManager.getInstance(context)
         if (!enabled) { manager.cancelUniqueWork(PERIODIC); manager.cancelUniqueWork(IMMEDIATE); return }
         // Cleanup also runs offline/under storage pressure. Network admission is rechecked below
@@ -147,7 +167,10 @@ internal object BrinkDownloadAutomation {
 
     suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!running.compareAndSet(false, true)) return@withContext ListenableWorker.Result.success()
-        try { runOnce(context.applicationContext) } finally { running.set(false) }
+        try { runOnce(context.applicationContext) } finally {
+            running.set(false)
+            if (!BrinkStorage.restoring && BrinkDownloads(context).hasPending()) scheduleQueueDrain(context)
+        }
     }
     private suspend fun automaticDownloadSize(raw: String): Long = cancellablePublisherRequest { register ->
         var target = java.net.URI(raw)
@@ -179,7 +202,10 @@ internal object BrinkDownloadAutomation {
             val now = System.currentTimeMillis()
             val editor = prefs(context).edit()
             val validCompletionKeys = automatic.map(::completionKey).toSet()
-            automatic.take(32).forEach { id ->
+            val cursor = prefs(context).getInt("cleanupCursor", 0)
+            val page = BrinkDownloadManagementPolicy.rotating(automatic, cursor, 32)
+            editor.putInt("cleanupCursor", if (automatic.isEmpty()) 0 else (cursor.mod(automatic.size) + page.size) % automatic.size)
+            page.forEach { id ->
                 val key = completionKey(id)
                 if (id !in completed) editor.remove(key)
                 else if (!prefs(context).contains(key)) editor.putLong(key, now)
@@ -195,6 +221,8 @@ internal object BrinkDownloadAutomation {
             prefs(context).all.keys.filter { it.startsWith("completed:") && it !in validCompletionKeys }.forEach(editor::remove)
             check(editor.commit())
         }.get()
+        BrinkPersistenceExecutor.mutate(context, epoch) { downloads.drainPending(epoch) }.get()
+        if (!config.enabled || !BrinkDownloadConstraints.chargingAllowed(context, config.onlyWhenCharging)) return ListenableWorker.Result.success()
         val networkAllowed = try {
             val manager = context.getSystemService(android.net.ConnectivityManager::class.java)
             val network = manager.activeNetwork
@@ -205,17 +233,18 @@ internal object BrinkDownloadAutomation {
         } catch (_: SecurityException) { false }
         if (!networkAllowed) return ListenableWorker.Result.success()
         val constrained = BrinkDeviceProfile.from(context).constrained
-        val maxActive = if (constrained) 1 else 2
+        val maxActive = club.cred.brink.thirdparty.PocketCastsDownloadAdmission.concurrentTransfers(constrained)
         var remaining = BrinkPersistenceExecutor.submit {
-            val automatic = downloads.automaticIds()
-            maxActive - downloads.snapshot().values.count { it.episodeId in automatic &&
-                it.status in setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PAUSED) }
+            maxActive - downloads.activeCount()
         }.get()
         if (remaining <= 0) return ListenableWorker.Result.success()
         var remainingProbes = 10
-        suspend fun enqueue(episode: Episode, fromQueue: Boolean): Boolean {
+        suspend fun enqueue(episode: Episode, fromQueue: Boolean, fromPlaylist: String? = null, fromFollow: Boolean = false): Boolean {
             if (remainingProbes <= 0) return false
             if (!episode.audio.startsWith("https://", ignoreCase = true)) return false
+            val excluded = BrinkPersistenceExecutor.submit { episode.id in downloads.snapshot() || episode.id in completed(context) ||
+                downloads.isAutoSuppressed(episode.id) || BrinkArchiveStore(context).isArchived(episode.id) }.get()
+            if (excluded) return false
             remainingProbes--
             val size = try { automaticDownloadSize(episode.audio) } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                 catch (_: Exception) { return false }
@@ -228,11 +257,15 @@ internal object BrinkDownloadAutomation {
             val reserve = if (constrained) 128L * 1024 * 1024 else 256L * 1024 * 1024
             val path = context.getExternalFilesDir(android.os.Environment.DIRECTORY_PODCASTS) ?: return@mutate false
             if (!path.exists()) path.mkdirs()
-            if (bytes > budget - size || StatFs(path.absolutePath).availableBytes < reserve + size ||
+            if (!currentSettings.enabled || !BrinkDownloadConstraints.chargingAllowed(context, currentSettings.onlyWhenCharging) ||
+                downloads.activeCount() >= maxActive || BrinkArchiveStore(context).isArchived(episode.id) || bytes > budget - size || StatFs(path.absolutePath).availableBytes < reserve + size ||
                 downloads.isAutoSuppressed(episode.id) || episode.id in snapshot || episode.id in completed(context)) return@mutate false
-            if (downloads.automaticCount(episode.showId, snapshot) >= currentSettings.perShowLimit) return@mutate false
+            if (downloads.automaticCount(episode.showId, snapshot) >= (BrinkShowPreferencesStore(context).get(episode.showId).autoDownloadLimit ?: currentSettings.perShowLimit)) return@mutate false
             val allowed = if (fromQueue) currentSettings.autoDownloadUpNext && episode.id in BrinkPlaybackStore(context).snapshot().queue
-                else activeShows(context).containsKey(episode.showId) &&
+                else if (fromPlaylist != null) fromPlaylist in currentSettings.playlistIds && BrinkDownloadPlaylistCandidates.contains(context, fromPlaylist, episode.id)
+                else if (fromFollow) currentSettings.autoDownloadOnFollow && episode.showId in BrinkStorage.preferences(context, "brink-native").getStringSet("followed", emptySet()).orEmpty()
+                else BrinkShowPreferencesStore(context).get(episode.showId).autoDownload &&
+                    episode.showId in BrinkStorage.preferences(context, "brink-native").getStringSet("followed", emptySet()).orEmpty() &&
                     episode.publishedAt >= prefs(context).getLong(baselineKey(episode.showId), Long.MAX_VALUE)
             if (!allowed) return@mutate false
             downloads.request(episode, automatic = true, unmeteredOnly = currentSettings.wifiOnly, expectedBytes = size)
@@ -243,11 +276,57 @@ internal object BrinkDownloadAutomation {
             val candidates = BrinkPersistenceExecutor.submit {
                 val playback = BrinkPlaybackStore(context).snapshot()
                 PocketCastsAutoDownloadPolicy.candidates(playback.queue.asSequence(), null, completed(context), downloads.snapshot().keys,
-                    downloads::isAutoSuppressed, 10).mapNotNull { BrinkCatalogStore.episode(context, it) }
+                    { downloads.isAutoSuppressed(it) || BrinkArchiveStore(context).isArchived(it) }, 10).mapNotNull { BrinkCatalogStore.preview(context, it) }
             }.get()
             for (episode in candidates) { kotlin.coroutines.coroutineContext.ensureActive(); if (enqueue(episode, fromQueue = true)) remaining--; if (remaining <= 0) return ListenableWorker.Result.success() }
         }
         if (remainingProbes <= 0) return ListenableWorker.Result.success()
+        val follow = BrinkPersistenceExecutor.submit {
+            if (!config.autoDownloadOnFollow) null else {
+                val events = prefs(context).getStringSet("followEvents", emptySet()).orEmpty().sorted()
+                val cursor = prefs(context).getInt("followCursor", 0)
+                if (events.isEmpty()) null else events[cursor.mod(events.size)].also {
+                    check(prefs(context).edit().putInt("followCursor", (cursor.mod(events.size) + 1) % events.size).commit())
+                }
+            }
+        }.get()
+        if (follow != null) {
+            val candidate = BrinkPersistenceExecutor.submit { BrinkCatalogStore.showPreviewPage(context, follow, 0, 128).episodes.maxByOrNull { it.publishedAt } }.get()
+            if (candidate != null) {
+                val admitted = enqueue(candidate, false, fromFollow = true)
+                if (admitted) remaining--
+                BrinkPersistenceExecutor.mutate(context, epoch) {
+                    // Keep transient failures for the next fair round; never turn following into backfill.
+                    if (admitted || candidate.id in downloads.snapshot() || candidate.id in completed(context) ||
+                        downloads.isAutoSuppressed(candidate.id) || BrinkArchiveStore(context).isArchived(candidate.id)) {
+                        check(prefs(context).edit().putStringSet("followEvents", prefs(context).getStringSet("followEvents", emptySet()).orEmpty() - follow).commit())
+                    }
+                }.get()
+            }
+        }
+        if (remaining <= 0 || remainingProbes <= 0) return ListenableWorker.Result.success()
+        // One selected playlist page per run, round-robin across sources and stable offsets.
+        val playlist = BrinkPersistenceExecutor.mutate(context, epoch) {
+            val keys = settings(context).playlistIds.sorted()
+            val cursor = prefs(context).getInt("playlistCursor", 0)
+            if (keys.isEmpty()) null else keys[cursor.mod(keys.size)].also {
+                check(prefs(context).edit().putInt("playlistCursor", (cursor.mod(keys.size) + 1) % keys.size).commit())
+            }
+        }.get()
+        if (playlist != null) {
+            val candidates = BrinkPersistenceExecutor.mutate(context, epoch) {
+                val key = "playlistOffset:" + BrinkFeedParser.stableId(playlist)
+                val page = BrinkDownloadPlaylistCandidates.page(context, playlist, prefs(context).getInt(key, 0), downloads.snapshot())
+                check(prefs(context).edit().putInt(key, page.next).commit())
+                page.episodes.take(10)
+            }.get().orEmpty()
+            for (episode in candidates) {
+                kotlin.coroutines.coroutineContext.ensureActive()
+                if (enqueue(episode, false, fromPlaylist = playlist)) remaining--
+                if (remaining <= 0 || remainingProbes <= 0) break
+            }
+        }
+        if (remaining <= 0 || remainingProbes <= 0) return ListenableWorker.Result.success()
         val selected = BrinkPersistenceExecutor.mutate(context, epoch) {
             val active = activeShows(context).keys.sorted()
             val cursor = prefs(context).getInt("cursor", 0)
@@ -272,7 +351,7 @@ internal object BrinkDownloadAutomation {
                     val newIds = fetched.episodes.asSequence().filter { it.publishedAt in since..now }.map { it.id }.toSet()
                     val sorted = fetched.episodes.sortedByDescending { it.publishedAt }
                     val ids = PocketCastsAutoDownloadPolicy.candidates(sorted.asSequence().map { it.id }, newIds, completed(context),
-                        downloads.snapshot().keys, downloads::isAutoSuppressed, remainingProbes)
+                        downloads.snapshot().keys, { downloads.isAutoSuppressed(it) || BrinkArchiveStore(context).isArchived(it) }, remainingProbes)
                     ids.mapNotNull { id -> sorted.firstOrNull { it.id == id } }
                 }.get().orEmpty()
                 for (episode in candidates) { kotlin.coroutines.coroutineContext.ensureActive(); if (enqueue(episode, fromQueue = false)) remaining--; if (remaining <= 0) break }
@@ -288,6 +367,22 @@ class BrinkDownloadAutomationWorker(context: Context, parameters: WorkerParamete
     override suspend fun doWork(): Result = try { BrinkDownloadAutomation.run(applicationContext) }
     catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
     catch (_: Exception) { Result.retry() }
+}
+
+/** No feed/catalog polling: only the bounded lightweight waiting queue and active OS rows. */
+class BrinkDownloadQueueWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
+    override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        val epoch = BrinkStorage.restoreEpoch()
+        try {
+            BrinkPersistenceExecutor.mutate(applicationContext, epoch) { BrinkDownloads(applicationContext).drainPending(epoch) }.get()
+            Result.success()
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { Result.retry() }
+        finally {
+            if (!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() && BrinkDownloads(applicationContext).hasPending())
+                BrinkDownloadAutomation.scheduleQueueDrain(applicationContext, successor = true)
+        }
+    }
 }
 
 /** DownloadManager completion wakes a bounded reconciliation; it never decodes state in a receiver. */

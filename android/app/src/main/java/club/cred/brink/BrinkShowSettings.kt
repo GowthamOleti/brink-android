@@ -86,11 +86,11 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
             }
         }
     }
-    if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, model, notifications) { settings = false }
+    if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, notifications) { settings = false }
 }
 
 @Composable
-private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences, global: BrinkPlaybackSettings, model: BrinkViewModel,
+private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences, global: BrinkPlaybackSettings, retention: BrinkRetentionOverrides, model: BrinkViewModel,
     notifications: (Boolean) -> Unit, onDismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     fun update(transform: (BrinkShowPreferences) -> BrinkShowPreferences) { model.updateShowPreferences(show.id, transform) }
@@ -99,6 +99,16 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
         ShowPreferenceSwitch("Download new episodes", "Automatically save new releases. Older episodes are not downloaded when enabled.", preferences.autoDownload) { value ->
             update { it.copy(autoDownload = value) }
         }
+        BrinkRetentionChoice("Automatic download limit", preferences.autoDownloadLimit, listOf<Int?>(null, 1, 2, 3, 5, 10),
+            { if (it == null) "App default" else "$it episodes" }) { value -> update { it.copy(autoDownloadLimit = value) } }
+        Text("Auto archive", style = MaterialTheme.typography.titleLarge)
+        BrinkRetentionChoice("Played episodes", retention.played, listOf<BrinkArchivePlayed?>(null) + BrinkArchivePlayed.entries,
+            { it?.let(::brinkPlayedRetentionLabel) ?: "App default" }) { value -> model.updateShowRetention(show.id) { it.copy(played = value) } }
+        BrinkRetentionChoice("Inactive episodes", retention.inactive, listOf<BrinkArchiveInactive?>(null) + BrinkArchiveInactive.entries,
+            { it?.let(::brinkInactiveRetentionLabel) ?: "App default" }) { value -> model.updateShowRetention(show.id) { it.copy(inactive = value) } }
+        BrinkRetentionChoice("Keep latest episodes", retention.episodeLimit, listOf(0, 1, 2, 5, 10),
+            { if (it == 0) "No limit" else "$it episodes" }) { value -> model.updateShowRetention(show.id) { it.copy(episodeLimit = value) } }
+        Text("Automatic archive keeps the current episode, Up Next and bookmarks. Restored episodes are protected from the episode limit.", style = MaterialTheme.typography.bodySmall)
         ShowPreferenceSwitch("Priority show", "Prefer this show in the Home carousel", preferences.priority) { value ->
             update { it.copy(priority = value) }
         }

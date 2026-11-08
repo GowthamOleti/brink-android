@@ -27,7 +27,7 @@ internal object BrinkStorage {
     private val originalPreferenceDocuments = mutableMapOf<String, String?>()
     private var transactionActive = false
     private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "download-owner", "catalog-format")
-    private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/")
+    private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/") || name.startsWith("archive-v1/")
     private fun catalogRecord(name: String): Boolean = name == "catalog" || name.startsWith("catalog-v3/")
     @Volatile private var revision = PlaybackStorageRevision()
     fun playbackRevision(): PlaybackStorageRevision = revision
@@ -201,8 +201,11 @@ internal object BrinkStorage {
         if (database(context).delete("records", "name LIKE ?", arrayOf("catalog-v3/%")) > 0) writtenRecords.add("catalog-v3/deleted")
     }
     /** Collections use independent rows; restrict deletion to their disposable metadata namespace. */
+    internal fun removeArchiveRecords(context: Context) = transaction(context) {
+        if (database(context).delete("records", "name LIKE ?", arrayOf("archive-v1/%")) > 0) writtenRecords.add("archive-v1/deleted")
+    }
     internal fun removeCollectionRecord(context: Context, name: String) = transaction(context) {
-        require(name.startsWith("collections-v1/")) { "Only a collection record may be removed here" }
+        require(name.startsWith("collections-v1/") || name.startsWith("archive-v1/")) { "Only a collection record may be removed here" }
         if (database(context).delete("records", "name = ?", arrayOf(name)) > 0) writtenRecords.add(name)
     }
     fun write(context: Context, name: String, value: String) = transaction(context) { put(database(context), name, value) }

@@ -152,6 +152,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
     var showActions by remember(show.id) { mutableStateOf(false) }
+    var archivePlayedConfirmation by rememberSaveable(show.id) { mutableStateOf(false) }
     var markAllConfirmation by rememberSaveable(show.id) { mutableStateOf(false) }
     var requested by remember(show.id) { mutableStateOf(false) }
     LaunchedEffect(show.id) { model.openShow(show.id); requested = true }
@@ -159,8 +160,8 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
     val loadError = state.showLoadErrors[show.id]
     val showPreferences = state.showPreferences[show.id] ?: BrinkShowPreferences()
     val relevantResumes = if (filter == "In progress") state.resumes else emptyMap()
-    val episodes = remember(show.episodes, filter, state.liked, state.completed, relevantResumes, showPreferences.sortOrder, showPreferences.includeCompleted) {
-        show.episodes.filter { episode -> (showPreferences.includeCompleted || episode.id !in state.completed) }.filter { when (filter) {
+    val episodes = remember(show.episodes, filter, state.archived, state.liked, state.completed, relevantResumes, showPreferences.sortOrder, showPreferences.includeCompleted) {
+        show.episodes.filter { episode -> if (filter == "Archived") episode.id in state.archived else episode.id !in state.archived && (showPreferences.includeCompleted || episode.id !in state.completed) }.filter { when (filter) {
             "Liked" -> it.id in state.liked
             "In progress" -> it.id !in state.completed && (state.resumes[it.id]?.positionMs ?: 0) > 0
             else -> true
@@ -198,7 +199,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
         }
         item {
             LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(listOf("Episodes", "In progress", "Liked")) { option ->
+                items(listOf("Episodes", "In progress", "Liked", "Archived")) { option ->
                     FilledTonalToggleButton(checked = filter == option, onCheckedChange = { feedback(BrinkHaptic.Selection); filter = option }) { Text(option) }
                 }
             }
@@ -215,6 +216,12 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
                     },
                 )) {
                     DropdownMenu(expanded = showActions, onDismissRequest = { showActions = false }) {
+                        DropdownMenuItem(text = { Text("Archive all played episodes…") }, enabled = show.episodes.isNotEmpty(),
+                            leadingIcon = { Icon(Icons.Default.Archive, null) },
+                            onClick = { showActions = false; archivePlayedConfirmation = true })
+                        DropdownMenuItem(text = { Text("Unarchive all episodes") }, enabled = show.episodes.isNotEmpty(),
+                            leadingIcon = { Icon(Icons.Default.Unarchive, null) },
+                            onClick = { feedback(BrinkHaptic.Confirm); showActions = false; selection.clear(); model.archiveShow(show.id, false) })
                         DropdownMenuItem(text = { Text("Mark all as listened") }, enabled = show.episodes.isNotEmpty(),
                             leadingIcon = { Icon(Icons.Default.DoneAll, null) },
                             onClick = { showActions = false; markAllConfirmation = true })
@@ -246,6 +253,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
                 CircularProgressIndicator()
             } else if (loadError == null || show.episodes.isNotEmpty()) Column {
                 EmptyCollection("Nothing here yet", when (filter) {
+                    "Archived" -> "Archived episodes appear here. Unarchive an episode to restore it to your feed."
                     "Liked" -> "Like an episode to find it here."
                     "In progress" -> "Start listening to see your current episode here."
                     else -> "No episodes are available. Try refreshing the show."
@@ -255,6 +263,13 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
         }
     }
     }
+    if (archivePlayedConfirmation) AlertDialog(onDismissRequest = { archivePlayedConfirmation = false },
+        title = { Text("Archive all played episodes?") },
+        text = { Text("Archive every played episode in ${show.title}’s saved catalogue, including episodes hidden by filters or not yet shown. Offline copies and pending queue entries are removed. The current episode, likes, bookmarks and listening history are kept.") },
+        confirmButton = { TextButton(enabled = !state.bulkWorking && !state.restoring && !state.loadFailed, onClick = {
+            feedback(BrinkHaptic.Confirm); archivePlayedConfirmation = false; selection.clear(); model.archiveShow(show.id, true, playedOnly = true)
+        }) { Text("Archive played episodes") } },
+        dismissButton = { TextButton(onClick = { archivePlayedConfirmation = false }) { Text("Cancel") } })
     if (markAllConfirmation) AlertDialog(onDismissRequest = { markAllConfirmation = false },
         title = { Text("Mark all episodes as listened?") },
         text = { Text("This marks every episode in ${show.title}’s saved catalogue, including episodes hidden by filters or not yet shown. Downloads, bookmarks and listening history are kept.") },
@@ -305,7 +320,8 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBackup: 
                 Switch(checked = state.meteredDownloads, onCheckedChange = { feedback(if (it) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff); model.meteredDownloads(it) })
             })
         }
-        BrinkDownloadAutomationSettingsCard(state.downloadAutomation, model::updateDownloadAutomation)
+        BrinkDownloadAutomationSettingsCard(state.downloadAutomation, model::updateDownloadAutomation, state.playlists.map { "manual:${it.id}" to it.name } + state.smartPlaylists.map { "smart:${it.id}" to it.name })
+        BrinkArchiveSettingsCard(state, model)
         OutlinedButton(onClick = { feedback(BrinkHaptic.Press); onBackup() }, modifier = Modifier.fillMaxWidth()) { Text("Library Backup · Google Drive") }
         OutlinedButton(onClick = { feedback(BrinkHaptic.Press); legal = true }, modifier = Modifier.fillMaxWidth()) { Text("Open source licenses") }
         Text("Brink for Android", style = MaterialTheme.typography.titleLarge)

@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import club.cred.brink.thirdparty.PocketCastsSelectionPolicy
 
 /** Explicit operations are idempotent; a mixed selection never accidentally toggles half a batch. */
-enum class BrinkBulkAction { PlayNext, PlayLast, RemoveFromQueue, Download, RemoveDownloads, MarkPlayed, MarkUnplayed, Like, Unlike }
+enum class BrinkBulkAction { PlayNext, PlayLast, RemoveFromQueue, Download, RemoveDownloads, MarkPlayed, MarkUnplayed, Like, Unlike, Archive, Unarchive }
 
 /** Preserve native pending order and the currently playing item while moving a chosen batch. */
 internal object BrinkBulkQueuePolicy {
@@ -69,6 +69,7 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
     val hasSelection = enabled && selection.ids.isNotEmpty()
     var menu by remember { mutableStateOf(false) }
     var playlistPicker by remember { mutableStateOf(false) }
+    var archiveConfirmation by remember { mutableStateOf(false) }
     var removeConfirmation by remember { mutableStateOf(false) }
     fun act(action: BrinkBulkAction) {
         feedback(BrinkHaptic.Confirm)
@@ -93,6 +94,8 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text("Add to end of Up Next") }, enabled = state.connected, onClick = { act(BrinkBulkAction.PlayLast) })
                         DropdownMenuItem(text = { Text("Remove from Up Next") }, enabled = state.connected, onClick = { act(BrinkBulkAction.RemoveFromQueue) })
+                        DropdownMenuItem(text = { Text("Archive…") }, onClick = { menu = false; archiveConfirmation = true })
+                        DropdownMenuItem(text = { Text("Unarchive") }, onClick = { act(BrinkBulkAction.Unarchive) })
                         DropdownMenuItem(text = { Text("Mark played") }, onClick = { act(BrinkBulkAction.MarkPlayed) })
                         DropdownMenuItem(text = { Text("Mark unplayed") }, onClick = { act(BrinkBulkAction.MarkUnplayed) })
                         DropdownMenuItem(text = { Text("Like selected") }, onClick = { act(BrinkBulkAction.Like) })
@@ -116,6 +119,11 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
             }
         }
     }
+    if (archiveConfirmation) AlertDialog(onDismissRequest = { archiveConfirmation = false },
+        title = { Text("Archive ${selection.ids.size} episodes?") },
+        text = { Text("Hide selected episodes, remove their offline copies and remove them from Up Next. The current episode is kept. Likes, bookmarks and listening history stay saved. Unarchiving does not download again.") },
+        confirmButton = { TextButton(enabled = hasSelection, onClick = { archiveConfirmation = false; act(BrinkBulkAction.Archive) }) { Text("Archive") } },
+        dismissButton = { TextButton(onClick = { archiveConfirmation = false }) { Text("Cancel") } })
     if (removeConfirmation) AlertDialog(onDismissRequest = { removeConfirmation = false },
         title = { Text("Remove selected downloads?") },
         text = { Text("Remove offline copies for up to ${selection.ids.size} selected episodes. Copies currently playing or in Up Next are kept. Episodes and saved moments stay in your library.") },

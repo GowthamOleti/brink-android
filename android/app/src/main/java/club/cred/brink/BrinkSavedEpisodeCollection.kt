@@ -25,14 +25,14 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
     val historyIds = remember(state.history) { state.history.map { it.episodeId } }
     val relevantHistory = if (title == "History") historyIds else emptyList()
     val relevantLiked = if (title == "Liked") state.liked else emptySet()
-    val page by produceState<SavedCollectionPage?>(null, title, state.shows, relevantHistory, relevantLiked, limit) {
+    val page by produceState<SavedCollectionPage?>(null, title, state.shows, state.archived, relevantHistory, relevantLiked, limit) {
         value = withContext(Dispatchers.Default) {
             if (title == "History") {
                 val episodes = relevantHistory.mapNotNull(model::episodePreview)
                 SavedCollectionPage(title, episodes.take(limit), episodes.size)
             } else {
                 val scope = coroutineContext
-                val context = BrinkSmartPlaylistContext(state.shows.mapTo(HashSet()) { it.id }, emptyList(), emptySet(), emptySet(), emptySet(), relevantLiked, System.currentTimeMillis())
+                val context = BrinkSmartPlaylistContext(state.shows.mapTo(HashSet()) { it.id }, emptyList(), emptySet(), emptySet(), emptySet(), relevantLiked, System.currentTimeMillis(), state.archived)
                 val rules = BrinkSmartRules(showIds = if (title == "Files") setOf("local-files") else emptySet(), likedOnly = title == "Liked")
                 val result = BrinkSmartPlaylistEngine.evaluate(state.shows.asSequence().flatMap { it.episodes.asSequence() }, rules, context, limit) { scope.ensureActive() }
                 SavedCollectionPage(title, result.episodes, result.totalCount)

@@ -87,9 +87,9 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         }
     }
     val relativeMinute = if (smart?.rules?.releasedWithinDays != null) minute else 0L
-    val smartContext = remember(state.followed, state.folders, state.completed, state.liked, membership, relativeMinute) {
+    val smartContext = remember(state.followed, state.folders, state.completed, state.liked, state.archived, membership, relativeMinute) {
         BrinkSmartPlaylistContext(state.followed, state.folders, state.completed, membership?.inProgress.orEmpty(),
-            membership?.downloaded.orEmpty(), state.liked, System.currentTimeMillis())
+            membership?.downloaded.orEmpty(), state.liked, System.currentTimeMillis(), state.archived)
     }
     val smartResult by produceState<BrinkSmartPlaylistResult?>(null, smart?.id, smart?.rules, state.shows, smartContext, visibleCount, membership == null) {
         value = null

@@ -132,6 +132,17 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
             BrinkCollectionsStore.validate(BrinkCollectionsStore.decode(json)) { id ->
                 externalShow?.invoke(id) ?: (id in showIds)
             }
+            if (json.has("archive")) {
+                val archive = json.opt("archive") as? JSONObject ?: fail("archive", "must be an object")
+                BrinkArchiveStore.validate(archive, { externalEpisode?.invoke(it) ?: (it in episodeIds) }, { externalShow?.invoke(it) ?: (it in showIds) })
+            }
+            if (json.has("downloadAutomation")) {
+                val automation = json.opt("downloadAutomation") as? JSONObject ?: fail("downloadAutomation", "must be an object")
+                val decoded = BrinkDownloadAutomationCodec.decode(automation)
+                val collections = BrinkCollectionsStore.decode(json)
+                val validLists = playlistIds.map { "manual:$it" }.toSet() + collections.smartPlaylists.map { "smart:${it.id}" }
+                if (decoded.playlistIds.any { it !in validLists }) fail("downloadAutomation", "references an unknown playlist")
+            }
             val progress = json.opt("progress") as? JSONObject ?: fail("progress", "must be an object")
             number(progress, "total", "total listening time")
             strings(array(progress, "completed", "completed"), "completed")

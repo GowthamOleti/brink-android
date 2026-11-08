@@ -12,16 +12,19 @@ data class OfflineDownload(
     val episodeId: String, val downloadId: Long, val status: Int,
     val progress: Float = 0f, val localUri: String? = null, val bytes: Long = 0,
     val reason: Int = 0, val totalBytes: Long = -1,
+    val automatic: Boolean = false, val pendingSlot: Boolean = false,
 )
 
 class BrinkDownloads(private val context: Context) {
     companion object {
         internal val operationLock = Any()
+        internal val ACTIVE_PHASES = setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PAUSED)
         private val OWNED_PHASES = setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING,
             DownloadManager.STATUS_PAUSED, DownloadManager.STATUS_SUCCESSFUL)
     }
     private val manager = context.getSystemService(DownloadManager::class.java)
     private val prefs = BrinkStorage.preferences(context, "brink-downloads")
+    private var drainingPending = false // Accessed only under the shared operation lock.
 
     init {
         // System backup transfers the library database, but DownloadManager IDs belong to one
@@ -32,7 +35,7 @@ class BrinkDownloads(private val context: Context) {
         }
         BrinkStorage.transaction(context) {
             val previous = BrinkStorage.read(context, "download-owner")
-            if (previous != null && previous != owner) prefs.edit().remove("ids").remove("automatic").commit()
+            if (previous != null && previous != owner) prefs.edit().remove("ids").remove("automatic").remove("pending").remove("sources").commit()
             BrinkStorage.write(context, "download-owner", owner)
         }
     }
@@ -42,11 +45,40 @@ class BrinkDownloads(private val context: Context) {
         json.keys().asSequence().associateWith { json.getLong(it) }
     }.getOrDefault(emptyMap())
 
-    fun snapshot(): Map<String, OfflineDownload> = snapshot(ids())
+    fun snapshot(): Map<String, OfflineDownload> {
+        val automatic = automaticIds()
+        val owned = snapshot(ids()).mapValues { (id, value) -> value.copy(automatic = id in automatic) }
+        val pending = pendingRecords()
+        return owned + pending.keys().asSequence().associateWith { id ->
+            OfflineDownload(id, -1L, DownloadManager.STATUS_PENDING, automatic = pending.getJSONObject(id).optBoolean("automatic"), pendingSlot = true)
+        }
+    }
+    internal fun hasPending(): Boolean = pendingRecords().length() > 0
+    private fun pendingRecords() = JSONObject(prefs.getString("pending", "{}")!!)
+    private fun sources() = JSONObject(prefs.getString("sources", "{}")!!)
+    private fun source(episode: Episode, automatic: Boolean, unmeteredOnly: Boolean, expectedBytes: Long): JSONObject = JSONObject()
+        .put("id", episode.id).put("showId", episode.showId).put("title", episode.title.take(512))
+        .put("showTitle", episode.showTitle.take(512)).put("audio", episode.audio).put("automatic", automatic)
+        .put("unmeteredOnly", unmeteredOnly).put("expectedBytes", expectedBytes).put("requestedAt", System.currentTimeMillis())
+    private fun episode(value: JSONObject) = Episode(value.getString("id"), value.getString("showId"), value.getString("title"),
+        value.getString("showTitle"), "", value.getString("audio"), 0, "", 0)
+    internal fun activeCount(): Int {
+        val owned = ids()
+        if (owned.isEmpty()) return 0
+        return manager.query(DownloadManager.Query().setFilterById(*owned.values.toLongArray())
+            .setFilterByStatus(DownloadManager.STATUS_PENDING or DownloadManager.STATUS_RUNNING or DownloadManager.STATUS_PAUSED))?.use { cursor ->
+                val column = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)
+                var active = 0
+                while (cursor.moveToNext()) if (cursor.getInt(column) in ACTIVE_PHASES) active++
+                active
+            } ?: 0
+    }
+    private fun capacity() = club.cred.brink.thirdparty.PocketCastsDownloadAdmission.concurrentTransfers(BrinkDeviceProfile.from(context).constrained)
+
 
     /** Playback needs one current copy, not a status/file scan of the entire download library. */
     fun lookup(episodeId: String): OfflineDownload? {
-        val id = ids()[episodeId] ?: return null
+        val id = ids()[episodeId] ?: return snapshot()[episodeId]
         return snapshot(mapOf(episodeId to id))[episodeId]
     }
 
@@ -84,21 +116,44 @@ class BrinkDownloads(private val context: Context) {
             ?: OfflineDownload(episode, id, DownloadManager.STATUS_FAILED, reason = DownloadManager.ERROR_UNKNOWN) }
     }
 
-    fun request(episode: Episode, automatic: Boolean = false, unmeteredOnly: Boolean = false, expectedBytes: Long = 0) = BrinkStorage.transaction(context) { synchronized(operationLock) {
-        require(Uri.parse(episode.audio).scheme == "https") { "Only HTTPS publisher audio can be downloaded." }
+    fun request(episode: Episode, automatic: Boolean = false, unmeteredOnly: Boolean = false, expectedBytes: Long = 0, meteredOverride: Boolean = false) = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        require(Uri.parse(episode.audio).let { it.scheme.equals("https", true) && !it.host.isNullOrBlank() && it.userInfo == null }) { "Only HTTPS publisher audio can be downloaded." }
         val ownedId = ids()[episode.id]
         val existing = ownedId?.let { snapshot(mapOf(episode.id to it))[episode.id] }
         if (existing != null && existing.status != DownloadManager.STATUS_FAILED) {
-            if (!automatic) promoteManual(episode.id)
+            if (!automatic) { promoteManual(episode.id); BrinkArchiveStore(context).unarchive(listOf(episode.id)) }
             return@synchronized
         }
-        if (automatic && isAutoSuppressed(episode.id)) return@synchronized
+        if (automatic && (isAutoSuppressed(episode.id) || BrinkArchiveStore(context).isArchived(episode.id))) return@synchronized
+        val pending = pendingRecords()
+        if (pending.has(episode.id)) {
+            if (!automatic) { pending.getJSONObject(episode.id).put("automatic", false); check(prefs.edit().putString("pending", pending.toString()).commit()); BrinkArchiveStore(context).unarchive(listOf(episode.id)) }
+            return@synchronized
+        }
+        // Automatic admission is retried by maintenance; only explicit manual intent waits in our queue.
+        if (automatic && activeCount() >= capacity()) return@synchronized
+        val source = source(episode, automatic, unmeteredOnly, expectedBytes).put("meteredOverride", meteredOverride)
+        val savedSources = sources()
+        // Keep retry metadata tiny: completed rows can always be reconstituted from catalog on demand.
+        if (savedSources.length() >= 1000) snapshot(ids()).filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys.forEach(savedSources::remove)
+        savedSources.put(episode.id, source)
+        require(savedSources.length() <= 1000 && savedSources.toString().toByteArray().size <= 1024 * 1024) { "The download queue is full. Remove finished or failed items before adding more." }
+        check(prefs.edit().putString("sources", savedSources.toString()).commit())
+        if (activeCount() >= capacity() || (!automatic && !drainingPending && !meteredOverride && pending.length() > 0)) {
+            existing?.let { manager.remove(it.downloadId) }
+            pending.put(episode.id, source)
+            check(prefs.edit().putString("pending", pending.toString()).putString("ids", JSONObject(ids() - episode.id).toString()).commit())
+            if (!automatic) BrinkArchiveStore(context).unarchive(listOf(episode.id))
+            BrinkDownloadAutomation.requestRun(context)
+            BrinkPersistenceExecutor.submit { BrinkDownloadAutomation.scheduleQueueDrain(context.applicationContext) }
+            return@synchronized
+        }
         existing?.let { manager.remove(it.downloadId) }
         val filename = MessageDigest.getInstance("SHA-256").digest(episode.id.toByteArray())
             .joinToString("") { "%02x".format(it) } + ".audio"
         val id = manager.enqueue(DownloadManager.Request(Uri.parse(episode.audio))
             .setTitle(episode.title).setDescription(episode.showTitle)
-            .setAllowedOverMetered(if (automatic) !unmeteredOnly else prefs.getBoolean("metered", true)).setAllowedOverRoaming(false)
+            .setAllowedOverMetered(if (automatic) !unmeteredOnly else meteredOverride || prefs.getBoolean("metered", true)).setAllowedOverRoaming(false)
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_PODCASTS, filename))
         val ownership = automaticRecords()
@@ -108,14 +163,21 @@ class BrinkDownloads(private val context: Context) {
             check(prefs.edit().putString("ids", JSONObject(ids() + (episode.id to id)).toString())
                 .putString("automatic", ownership.toString()).commit())
         } catch (failure: Throwable) { manager.remove(id); throw failure }
+        if (!automatic) BrinkArchiveStore(context).unarchive(listOf(episode.id))
+        BrinkArchiveStore(context).touchDownload(episode.id)
+        BrinkDownloadAutomation.requestRun(context)
     } }
 
     fun remove(episodeId: String) = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        if (lookup(episodeId)?.status == DownloadManager.STATUS_SUCCESSFUL && episodeId in protectedDownloads()) return@synchronized
         // A deliberate removal must not be undone by the next automatic queue scan.
         suppressAutomatic(episodeId)
         removeOwned(episodeId)
     } }
     private fun removeOwned(episodeId: String) {
+        val pending = pendingRecords().apply { remove(episodeId) }
+        val sources = sources().apply { remove(episodeId) }
+        check(prefs.edit().putString("pending", pending.toString()).putString("sources", sources.toString()).commit())
         ids()[episodeId]?.let { manager.remove(it) }
         val automatic = automaticRecords().apply { remove(episodeId) }
         check(prefs.edit().putString("ids", JSONObject(ids() - episodeId).toString())
@@ -147,11 +209,12 @@ class BrinkDownloads(private val context: Context) {
         true
     } }
     internal fun resetAutomaticOwnership() = BrinkStorage.transaction(context) { synchronized(operationLock) {
-        check(prefs.edit().remove("automatic").putString("autoGeneration", java.util.UUID.randomUUID().toString()).commit())
+        check(prefs.edit().remove("automatic").remove("pending").remove("sources").putString("autoGeneration", java.util.UUID.randomUUID().toString()).commit())
     } }
     private fun promoteManual(episodeId: String) {
         val records = automaticRecords().apply { remove(episodeId) }
-        check(prefs.edit().putString("automatic", records.toString()).commit())
+        val source = sources(); source.optJSONObject(episodeId)?.put("automatic", false)
+        check(prefs.edit().putString("automatic", records.toString()).putString("sources", source.toString()).commit())
     }
     private fun suppressionKey(episodeId: String): String = "download-auto-suppressed/" +
         context.getSharedPreferences("brink-downloads", Context.MODE_PRIVATE).getString("installation", "") + "/" +
@@ -159,6 +222,87 @@ class BrinkDownloads(private val context: Context) {
         .digest(episodeId.toByteArray()).joinToString("") { "%02x".format(it) }
     internal fun isAutoSuppressed(episodeId: String): Boolean = BrinkStorage.read(context, suppressionKey(episodeId)) != null
     private fun suppressAutomatic(episodeId: String) { BrinkStorage.write(context, suppressionKey(episodeId), "1") }
+    private fun protectedDownloads(): Set<String> {
+        val durable = BrinkStorage.read(context, "playback")?.let { PlaybackSnapshot.decode(JSONObject(it)) }
+        val ids = if (durable != null) durable.queue.toSet() + listOfNotNull(durable.currentId)
+            else org.json.JSONArray(BrinkStorage.preferences(context, "brink-native").getString("queue", "[]")).let { rows ->
+                (0 until rows.length()).mapTo(HashSet()) { rows.getString(it) }
+            }
+        return ids + BrinkDownloadPlaybackProtection.snapshot()
+    }
+    /** Drain only free OS transfer slots. Metadata never retains descriptions, chapters or bodies. */
+    internal fun drainPending(epoch: Long): Int = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@synchronized 0
+        var slots = (capacity() - activeCount()).coerceAtLeast(0)
+        if (slots == 0) return@synchronized 0
+        val queued = pendingRecords()
+        var admitted = 0
+        val config = BrinkDownloadAutomation.settings(context)
+        queued.keys().asSequence().toList().sortedWith(compareBy<String> { queued.getJSONObject(it).optLong("requestedAt") }.thenBy { it }).forEach { id ->
+            if (slots == 0) return@forEach
+            val value = queued.getJSONObject(id)
+            if (value.optBoolean("automatic") && (!config.enabled || !BrinkDownloadConstraints.chargingAllowed(context, config.onlyWhenCharging))) return@forEach
+            if (value.optBoolean("automatic") && (isAutoSuppressed(id) || BrinkArchiveStore(context).isArchived(id))) {
+                queued.remove(id); return@forEach
+            }
+            // Remove the logical queue marker before request; outer SQL transaction rolls back on failure.
+            queued.remove(id); check(prefs.edit().putString("pending", queued.toString()).commit())
+            drainingPending = true
+            try { request(episode(value), value.optBoolean("automatic"), value.optBoolean("unmeteredOnly"), value.optLong("expectedBytes"), value.optBoolean("meteredOverride")) }
+            finally { drainingPending = false }
+            admitted++; slots--
+        }
+        check(prefs.edit().putString("pending", queued.toString()).commit())
+        admitted
+    } }
+
+    /** Explicit Wi-Fi override is a fresh manual request; Android still enforces Data Saver. */
+    fun downloadNow(episode: Episode): Boolean = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        val existing = lookup(episode.id) ?: return@synchronized false
+        if (existing.pendingSlot || existing.status != DownloadManager.STATUS_PAUSED || existing.reason != DownloadManager.PAUSED_QUEUED_FOR_WIFI) return@synchronized false
+        if (BrinkDownloadConstraints.dataSaverBlocks(context)) return@synchronized false
+        removeOwned(episode.id)
+        request(episode, meteredOverride = true)
+        true
+    } }
+
+    /** Each invocation scans a fair bounded page, including protected/nonmatching rows. */
+    fun manage(action: BrinkDownloadManagementAction, limit: Int = 32, epoch: Long = BrinkStorage.restoreEpoch()): BrinkDownloadManagementResult =
+        BrinkStorage.transaction(context) { synchronized(operationLock) {
+            if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@synchronized BrinkDownloadManagementResult(0, 0)
+            val all = snapshot()
+            val ordered = all.keys.sorted()
+            val cursorKey = "management:" + action.name
+            val after = prefs.getString(cursorKey, "").orEmpty()
+
+            val completed = BrinkStorage.preferences(context, "brink-progress").getStringSet("completed", emptySet()).orEmpty()
+            val protected = protectedDownloads()
+            val eligible = ordered.filter { id ->
+                val item = all.getValue(id)
+                BrinkDownloadManagementPolicy.matches(action, item.status, item.pendingSlot, id in completed) &&
+                    !(action in setOf(BrinkDownloadManagementAction.DeletePlayed, BrinkDownloadManagementAction.DeleteAll) && id in protected)
+            }
+            val candidates = BrinkDownloadManagementPolicy.page(eligible, after, limit)
+            var processed = 0; var skipped = 0
+            candidates.forEach { id ->
+                val item = all.getValue(id)
+                if (!BrinkDownloadManagementPolicy.matches(action, item.status, item.pendingSlot, id in completed)) return@forEach
+                if (action in setOf(BrinkDownloadManagementAction.DeletePlayed, BrinkDownloadManagementAction.DeleteAll) &&
+                    (id in protected || id in BrinkDownloadPlaybackProtection.snapshot())) { skipped++; return@forEach }
+                if (action == BrinkDownloadManagementAction.RetryFailed) {
+                    val value = sources().optJSONObject(id)
+                    val retry = value?.let(::episode) ?: BrinkCatalogStore.preview(context, id)
+                    if (retry == null) { skipped++; return@forEach }
+                    request(retry) // An explicit retry promotes ownership; failures never auto-loop.
+                } else { suppressAutomatic(id); removeOwned(id) }
+                processed++
+            }
+            val last = candidates.lastOrNull().orEmpty()
+            val remaining = eligible.count { it > last }
+            check(prefs.edit().putString(cursorKey, if (remaining == 0) "" else last).commit())
+            BrinkDownloadAutomation.requestRun(context)
+            BrinkDownloadManagementResult(processed, skipped, remaining)
+        } }
     fun setMetered(enabled: Boolean) { prefs.edit().putBoolean("metered", enabled).apply() }
     fun metered(): Boolean = prefs.getBoolean("metered", true)
 }

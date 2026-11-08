@@ -54,11 +54,18 @@ internal object BrinkBackupSnapshot {
             it != "local-files" && BrinkCatalogStore.containsShow(context, it)
         })
         val playbackSettings = BrinkPlaybackSettingsBackupCodec.encode(BrinkPlaybackSettingsStore(context).snapshot())
+        val archive = BrinkArchiveStore(context).export(
+            { BrinkCatalogStore.containsEpisode(context, it) },
+            { it != "local-files" && BrinkCatalogStore.containsShow(context, it) })
+        val validLists = boundedArray(prefs.getString("playlists", "[]")).let { rows ->
+            (0 until rows.length()).map { "manual:${rows.getJSONObject(it).getString("id")}" }.toSet()
+        } + (0 until collections.getJSONArray("smartPlaylists").length()).map { "smart:${collections.getJSONArray("smartPlaylists").getJSONObject(it).getString("id")}" }
+        val automation = BrinkDownloadAutomation.settings(context).let { BrinkDownloadAutomationCodec.encode(it.copy(playlistIds = it.playlistIds.intersect(validLists))) }
         val progressSize = BrinkStorage.preferences(context, "brink-progress")
         val extrasSize = BrinkStorage.preferences(context, "brink-extras")
         val rawSize = listOf(prefs.getString("bookmarks", "[]"), prefs.getString("playlists", "[]"),
             progressSize.getString("history", "[]"), progressSize.getString("resumes", "[]"), extrasSize.getString("savedArticles", "[]"))
-            .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length
+            .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length + archive.toString().length + automation.toString().length
         require(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS) { "Backup preference metadata exceeds the safe restoration budget" }
         fun array(key: String): JSONArray = boundedArray(prefs.getString(key, "[]"))
         fun portable(id: String) = BrinkCatalogStore.containsEpisode(context, id)
@@ -91,6 +98,7 @@ internal object BrinkBackupSnapshot {
             .put("haptics", prefs.getBoolean("haptics", true)).put("dynamicColor", prefs.getBoolean("dynamicColor", false))
             .put("skipSilence", prefs.getBoolean("skipSilence", false)).put("volumeBoost", prefs.getBoolean("volumeBoost", false))
             .put("speed", prefs.getFloat("speed", 1f)).put("meteredDownloads", BrinkDownloads(context).metered())
+            .put("archive", archive).put("downloadAutomation", automation)
             .put("playbackSettings", playbackSettings)
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(BrinkShowPreferencesStore(context).snapshot().filterKeys { BrinkCatalogStore.containsShow(context, it) }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
@@ -112,6 +120,11 @@ internal object BrinkBackupSnapshot {
         val episodeIds = shows.flatMap { it.episodes }.map { it.id }.toSet()
         val showIds = shows.map { it.id }.toSet()
         val collections = BrinkCollectionsStore.encode(BrinkCollectionsStore.portable(BrinkCollections(s.folders, s.smartPlaylists), showIds::contains))
+        val archive = JSONObject().put("version", 1).put("settings", JSONObject()
+            .put("played", s.retentionSettings.played.name).put("inactive", s.retentionSettings.inactive.name).put("includeLiked", s.retentionSettings.includeLiked))
+            .put("shows", JSONObject().apply { s.showRetention.filterKeys { it in showIds }.forEach { (id, value) ->
+                put(id, JSONObject().put("played", value.played?.name ?: JSONObject.NULL).put("inactive", value.inactive?.name ?: JSONObject.NULL).put("episodeLimit", value.episodeLimit))
+            } }).put("entries", JSONArray().apply { s.archived.filter { it in episodeIds }.forEach { put(JSONObject().put("id", it).put("archived", true).put("excludeLimit", false)) } })
         val bookmarks = JSONArray().apply { s.bookmarks.filter { it.episodeId in episodeIds }.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)) } }
         val playlists = JSONArray().apply { s.playlists.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("episodes", JSONArray(it.episodeIds.filter { id -> id in episodeIds }))) } }
         return JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", System.currentTimeMillis())
@@ -127,6 +140,9 @@ internal object BrinkBackupSnapshot {
             }
             .put("haptics", s.haptics).put("dynamicColor", s.dynamicColor).put("skipSilence", s.skipSilence).put("volumeBoost", s.volumeBoost)
             .put("speed", s.speed).put("meteredDownloads", s.meteredDownloads)
+            .put("archive", archive).put("downloadAutomation", BrinkDownloadAutomationCodec.encode(s.downloadAutomation.copy(
+                playlistIds = s.downloadAutomation.playlistIds.intersect(s.playlists.map { "manual:${it.id}" }.toSet() +
+                    (0 until collections.getJSONArray("smartPlaylists").length()).map { "smart:${collections.getJSONArray("smartPlaylists").getJSONObject(it).getString("id")}" }))))
             .put("playbackSettings", BrinkPlaybackSettingsBackupCodec.encode(globalPlayback))
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(s.showPreferences.filterKeys { it in showIds }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))

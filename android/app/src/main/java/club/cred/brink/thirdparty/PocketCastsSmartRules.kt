@@ -23,7 +23,7 @@ internal object PocketCastsSmartRules {
             .toSet()
     }
     fun matches(episode: Episode, rules: BrinkSmartRules, context: BrinkSmartPlaylistContext, scope: Set<String>): Boolean {
-        if (episode.showId !in scope) return false
+        if (episode.showId !in scope || (!rules.includeArchived && episode.id in context.archived)) return false
         val completed = episode.id in context.completed
         val inProgress = !completed && episode.id in context.inProgress
         val status = when (rules.status) {
