@@ -73,6 +73,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         var tab by rememberSaveable { mutableIntStateOf(0) }
         var searchReturnTab by rememberSaveable { mutableIntStateOf(0) }
         var showId by rememberSaveable { mutableStateOf<String?>(null) }
+        var episodeId by rememberSaveable { mutableStateOf<String?>(null) }
+        var episodeVisit by rememberSaveable { mutableStateOf("") }
         var collection by rememberSaveable { mutableStateOf<String?>(null) }
         var settings by rememberSaveable { mutableStateOf(false) }
         var profile by rememberSaveable { mutableStateOf(false) }
@@ -105,15 +107,16 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             val request = launchRequest ?: return@LaunchedEffect
             if (!state.loaded || state.restoring) return@LaunchedEffect
             if (request.target == BrinkShortcutTarget.Resume && !state.connected) return@LaunchedEffect
-            backup = false; settings = false; profile = false; showId = null; collection = null; player = false
-            if (state.loadFailed) backup = true
-            else if (request.voiceQuery != null) { tab = 0; player = model.playFromVoiceSearch(request.voiceQuery) && state.playbackSettings.autoOpenPlayer }
+            if (state.loadFailed) { backup = true; return@LaunchedEffect }
+            backup = false; settings = false; profile = false; showId = null; episodeId = null; collection = null; player = false
+            if (request.voiceQuery != null) { tab = 0; player = model.playFromVoiceSearch(request.voiceQuery) && state.playbackSettings.autoOpenPlayer }
             else when (val target = request.target) {
                 BrinkShortcutTarget.UpNext -> tab = 1
                 BrinkShortcutTarget.Search -> { searchReturnTab = 0; tab = 3 }
                 BrinkShortcutTarget.Downloads -> { tab = 2; collection = "Downloads" }
                 BrinkShortcutTarget.Player -> { tab = 0; player = true }
                 BrinkShortcutTarget.Resume -> { tab = 0; player = model.resumeFromShortcut() && state.playbackSettings.autoOpenPlayer }
+                is BrinkShortcutTarget.Episode -> { tab = 2; episodeVisit = request.token; episodeId = target.episodeId }
                 is BrinkShortcutTarget.Show -> {
                     tab = 2
                     if (state.shows.any { it.id == target.showId }) openShow(target.showId)
@@ -146,6 +149,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     actionIconContentColor = if (isHome) homeInk else MaterialTheme.colorScheme.onSurface), title = { Text(when { backup -> "Library Backup"; settings -> "Settings"; profile -> "Profile"; collection != null -> collection!!; tab == 1 -> "Up Next"; tab == 2 -> "Library"; tab == 3 -> "Search"; else -> "Home" }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     navigationIcon = { if (backup || profile || settings || collection != null) ActionIcon(Icons.AutoMirrored.Filled.ArrowBack, "Back") { back() } },
                     actions = {
+                        if (state.loadFailed && launchRequest?.target is BrinkShortcutTarget.Episode) {
+                            TextButton(onClick = { onLaunchConsumed(launchRequest.token) }) { Text("Cancel episode") }
+                        }
                         if (!settings && !backup) {
                             BrinkIconActionGroup(listOf(
                                 BrinkIconAction(Icons.Default.AccountCircle, "Profile") { haptic(false); profile = true; showId = null; collection = null },
@@ -218,13 +224,21 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     destination == "tab:1" -> CollectionScreen("Up Next", state, model, play, ::openShow)
                     destination == "tab:2" -> LibraryScreen(state, model, { collection = it }, ::openShow)
                     destination == "tab:3" -> SearchScreen(state, model, play, ::openShow, onClose = { tab = searchReturnTab })
-                    else -> HomeScreen(state, model, play, ::openShow, { tab = 1 }, { searchReturnTab = 0; tab = 3 })
+                    else -> HomeScreen(state, model, play, ::openShow, { tab = 1 }, { searchReturnTab = 0; tab = 3 }, { episodeVisit = java.util.UUID.randomUUID().toString(); episodeId = it })
                 }
                 }
             }
         }
         }
 
+        val destinationEpisode = episodeId
+        val destinationVisit = episodeVisit
+        if (destinationEpisode != null && !state.restoring && !state.loadFailed) key(destinationEpisode, destinationVisit) {
+            BrinkEpisodeDestination(destinationEpisode, state, model,
+                onClose = { if (episodeVisit == destinationVisit) episodeId = null },
+                onShow = { if (episodeVisit == destinationVisit) openShow(it) },
+                onLibrary = { if (episodeVisit == destinationVisit) { episodeId = null; tab = 2; showId = null; collection = null } }, play = play)
+        }
         if (player && state.current != null) {
             val playerColors = playbackColors ?: MaterialTheme.colorScheme
             MaterialTheme(colorScheme = playerColors) {

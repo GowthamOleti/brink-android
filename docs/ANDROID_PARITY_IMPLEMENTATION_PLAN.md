@@ -88,3 +88,19 @@ Additional follow-ups found during integration:
 - RSS input is SAX/response-bounded, but retains parsed episode bodies until fetch completion. A later staged-record pipeline should commit validated publisher batches without retaining the whole returned rich feed. Do not replace this with a silent episode-count cutoff or increase heap size. Entry-level hardware profiling is still required.
 - Show queries use bounded input/selection heaps and lightweight result pages. Measure very long scrolling sessions; native paged result eviction is a follow-up if retained preview windows grow materially.
 - Explicit cold playback resolves saved queue IDs strictly and off-main. Keep its queue-intent fence alongside play-intent/timeline/epoch/revision fences when changing it; a concurrent detached edit must not be lost at the ownership switch.
+
+## N1 — episode notification destinations
+
+Implemented and under final checks: strict explicit OPEN_EPISODE action with ID-only payload and digest URI identity; per-episode immutable PendingIntents, per-show string notification tags, saved pending request codec, shared Home/notification details destination with saved ID/visit token. A new target invalidates an older dialog dismissal. Load exactly one local preview on IO; defer through loading/restore, retain failed-load requests for recovery or explicit Cancel, show unknown target instead of substituting current playback. No launch-time play/prepare/network calls. Notifications refresh through the existing bounded identity-safe saved-show API. Header-only checks replace full saved-preview graph reads.
+
+Host contracts cover stable/distinct PendingIntent identity, Unicode IDs, malformed/extra payload rejection, saved consumed/newest target semantics, unchanged playback, one-target preview lookup, missing/wrong destination, cancellation/source invalidation. Manual cold/warm notification taps and rotation remain acceptance work; no automated UI tests.
+
+## Next packet R1 — Fix downloads
+
+Source inspected: pinned upstream `modules/services/repositories/.../download/FixDownloadsWorker.kt` and Brink `BrinkDownloads.kt`. Upstream scans expected episode files, repairs stored paths, samples progress instead of notifying per record, and uses unique WorkManager work. Reuse relevant source with MPL obligations where actually adapted.
+
+Brink needs a bounded, explicit reconciliation workflow. DownloadManager IDs are installation-owned; do not relink arbitrary files or foreign OS IDs just because a filename matches. Derive expected owned paths from the existing SHA-256 episode filename, inspect <=32 IDs/files per batch, keep all metadata/OS/file IO off main, support cancellation/resume/restore and report checked/repaired/missing/skipped counts. Recheck current/pending playback protection before mutation. Preserve valid files and active transfers; do not turn repair into Delete all or silently redownload everything.
+
+First establish completion/ownership authority and recovered-file representation. Existing `snapshot()` already marks missing completed files as failed, but offers no path reconciliation. A direct file repair must also be represented in playback lookup/removal/UI without pretending an arbitrary file is a valid DownloadManager row. Keep source audio/cache identity unchanged; retain source until a replacement is durable. Add interrupted-run, missing OS row, missing/read-protected file, active/protected transfer, restore-epoch and stale-ownership tests. Storage destination/move remains a dependent packet.
+
+N1 playback integration: explicit plays prime a bounded preview cache; external/Auto active IDs outside the visible index trigger one targeted worker lookup. Keep cache/source and current-item fences, no rich detail bodies, and derive the engine queue by current media ID while metadata loads.

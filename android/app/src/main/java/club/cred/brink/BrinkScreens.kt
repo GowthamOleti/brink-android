@@ -33,8 +33,8 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun HomeScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, queue: () -> Unit, discover: () -> Unit) {
-    BrinkInboxHome(state, model, play, show, queue, discover)
+internal fun HomeScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, queue: () -> Unit, discover: () -> Unit, openEpisode: (String) -> Unit) {
+    BrinkInboxHome(state, model, play, show, queue, discover, openEpisode)
 }
 
 @Composable

@@ -9,6 +9,7 @@ import java.util.UUID
 /** Android voice search supplies text only. Caller URLs, media IDs and playback extras are ignored. */
 internal object BrinkExternalLaunchIntents {
     fun parse(intent: Intent): BrinkShortcutRequest? {
+        BrinkEpisodeLaunchIntents.parse(intent)?.let { return it }
         BrinkLauncherShortcuts.parse(intent)?.let { return it }
         return runCatching {
             if (intent.action != MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH || intent.data != null) return null

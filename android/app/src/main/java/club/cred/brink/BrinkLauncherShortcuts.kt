@@ -18,6 +18,7 @@ internal sealed interface BrinkShortcutTarget {
     data object Search : BrinkShortcutTarget
     data object Downloads : BrinkShortcutTarget
     data class Show(val showId: String) : BrinkShortcutTarget
+    data class Episode(val episodeId: String) : BrinkShortcutTarget
 }
 internal data class BrinkShortcutRequest(val token: String, val target: BrinkShortcutTarget, val voiceQuery: String? = null)
 
@@ -42,10 +43,12 @@ internal object BrinkLauncherShortcuts {
         val digest = MessageDigest.getInstance("SHA-256").digest(id.toByteArray(Charsets.UTF_8))
         return "brink-show-" + digest.joinToString("") { "%02x".format(it.toInt() and 255) }
     }
-    fun intent(context: Context, target: BrinkShortcutTarget): Intent = Intent(ACTION)
+    fun intent(context: Context, target: BrinkShortcutTarget): Intent =
+        if (target is BrinkShortcutTarget.Episode) BrinkEpisodeLaunchIntents.intent(context, target.episodeId) else Intent(ACTION)
         .setComponent(ComponentName(context, MainActivity::class.java)).setPackage(context.packageName)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         .putExtra(TARGET, when (target) {
+            is BrinkShortcutTarget.Episode -> error("Episode destinations use their own intent contract")
             BrinkShortcutTarget.Resume -> "resume"
             BrinkShortcutTarget.Player -> "player"
             BrinkShortcutTarget.UpNext -> "up-next"
@@ -127,6 +130,7 @@ internal object BrinkLauncherShortcuts {
 
     private fun shortcut(context: Context, target: BrinkShortcutTarget, title: String?): ShortcutInfo {
         val (id, label, icon) = when (target) {
+            is BrinkShortcutTarget.Episode -> error("Episode destinations are not launcher shortcuts")
             BrinkShortcutTarget.Resume -> Triple(RESUME_ID, R.string.brink_shortcut_resume, R.drawable.brink_shortcut_play)
             BrinkShortcutTarget.Player -> Triple("brink-player", R.string.brink_shortcut_player, R.drawable.brink_shortcut_play)
             BrinkShortcutTarget.UpNext -> Triple("brink-up-next", R.string.brink_shortcut_up_next, R.drawable.brink_shortcut_up_next)

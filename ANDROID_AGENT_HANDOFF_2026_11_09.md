@@ -4,6 +4,8 @@ Updated: 9 November 2026, Asia/Kolkata.
 
 ## Start here
 
+Latest validated source: N1 notification destinations + bounded active-player preview fallback (624 host tests); see the final receipt below. Earlier wave sections are historical checkpoints.
+
 - Canonical Android checkout: `/Users/gowthamoleti/Documents/brink-android`.
 - Original iOS checkout: `/Users/gowthamoleti/Documents/ProjectBrink`. Do not overwrite Android from that older checkout.
 - GitHub: https://github.com/GowthamOleti/brink-android
@@ -35,7 +37,7 @@ Keep audio/session ownership in one service. Bound metadata windows, image sizes
 
 ## Already implemented — do not list as missing
 
-Core service playback/recovery; bounded streaming disk cache; speed/trim levels/voice boost; show overrides; skip intervals/intro/outro; headphone skip/bookmark controls; durable Up Next with long-press reorder and bounded bulk actions; folders, manual/smart playlists; bookmarks with notes/search/sort/timestamp seek; publisher chapters/artwork and transcript selection/highlighting/seek; rich show notes/timestamp chapters; follow/priority/show notifications; archive/retention; auto-download from opted-in show/queue/playlist/follow sources, Wi-Fi/charging/storage constraints, retry/cancel/cleanup; local audio import; OPML import; Brink/Drive backup and recovery; MediaLibraryService car browsing/voice groundwork; compact/wide widgets; static/dynamic/pinned shortcuts.
+Core service playback/recovery; bounded streaming disk cache; speed/trim levels/voice boost; show overrides; skip intervals/intro/outro; headphone skip/bookmark controls; durable Up Next with long-press reorder and bounded bulk actions; folders, manual/smart playlists; bookmarks with notes/search/sort/timestamp seek; publisher chapters/artwork and transcript selection/highlighting/seek; rich show notes/timestamp chapters; follow/priority/show notifications; archive/retention; auto-download from opted-in show/queue/playlist/follow sources, Wi-Fi/charging/storage constraints, retry/cancel/cleanup; local audio import; OPML import/export; automatic Next/Last queue rules, queue history/restore; six show sorts/five groups; publisher word clocks and active transcript search; Brink/Drive backup and recovery; MediaLibraryService car browsing/voice groundwork; compact/wide widgets; static/dynamic/pinned shortcuts.
 
 Implemented does not mean full Pocket Casts parity or device acceptance. Android Auto is not a dedicated standalone Automotive app. Drive snapshot backup is not live cross-device sync.
 
@@ -49,15 +51,15 @@ Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists 
 
 | ID | Brink gap | Status | Upstream evidence / scope |
 |---|---|---|---|
-| P01 | Auto-add new episodes to Up Next per show; top/bottom insertion | Missing | settings/AutoAddSettingsPage.kt, AutoAddSettingsViewModel.kt |
-| P02 | Auto-add queue limit and limit-reached behaviour | Missing | Auto Add settings; Brink show prefs have no auto-queue model |
+| P01 | Auto-add new episodes to Up Next per show; top/bottom insertion | Implemented in wave two | settings/AutoAddSettingsPage.kt, AutoAddSettingsViewModel.kt |
+| P02 | Auto-add queue limit and limit-reached behaviour | Partial | Queue cap/Stop adding implemented in wave two; upstream Only add to top overflow setting remains |
 | P03 | Date / remaining-duration Up Next sorting | Missing | player/view/UpNextSortFragment.kt; duration modes may be flagged |
 | P04 | Queue history browser and restoring prior snapshots | Implemented in wave one | settings/history/upnext/UpNextHistoryPage.kt, UpNextHistoryDetailsPage.kt |
 | P05 | Continue selecting episodes once explicit queue empties | Missing | PlaybackSettingsFragment.kt autoPlayNextEpisodeOnEmpty |
 | P06 | Default episode-row Play vs Download action | Missing | PlaybackSettingsFragment.kt174–199 |
 | P07 | Configurable swipe action: Play Next vs Play Last | Missing | Same settings; Brink actions fixed |
-| P08 | Episode grouping: downloaded/unplayed/season/starred, defaults/apply-existing | Missing | models/to/PodcastGrouping.kt; PlaybackSettingsFragment.kt206–232 |
-| P09 | Show sorts by title/duration in either direction | Partial | podcasts/view/podcast/PodcastFragment.kt382–439; Brink only Newest/Oldest |
+| P08 | Episode grouping: downloaded/unplayed/season/starred, defaults/apply-existing | Implemented in wave two | models/to/PodcastGrouping.kt; PlaybackSettingsFragment.kt206–232 |
+| P09 | Show sorts by title/duration in either direction | Implemented in wave two | Six exact sorts over lightweight paged saved previews |
 | P10 | Configurable player shortcut shelf/order | Missing | player/view/shelf/MenuShelfItems.kt |
 | P11 | Play/pause long-press actions | Missing | player/view/LongPressOptionsPage.kt |
 | P12 | Configurable notification/Auto media action order/priority | Missing | settings/notification/MediaActionsPage.kt |
@@ -107,7 +109,7 @@ Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists 
 | D09 | Podcast/episode visual share cards | Missing | reimagine/episode/*, podcast/* |
 | D10 | Clip range editor, preview and audio/video/link export, aspect-ratio formats | Missing | reimagine/clip/ShareClipViewModel.kt; sharing/CardType.kt |
 | D11 | Share/receive curated podcast lists | Missing | podcasts/view/share/ShareListCreateFragment.kt, ShareListIncomingFragment.kt |
-| D12 | Actionable notifications opening specific episode/show | Partial | Brink current release notification opens MainActivity generically |
+| D12 | Actionable notifications opening specific episode/show | Implemented N1 | Strict ID-only episode target, distinct immutable PendingIntents, shared Home/details destination; no implicit playback |
 
 ### Accounts, statistics and other devices
 
@@ -208,18 +210,18 @@ Transcript reading has returned to its bounded player area. Publisher nested JSO
 
 Validated source pushed to `codex/android-foundation`: `52fd9f8` (feature commit `383f1da`). Pixel install-r and launch succeeded. GitHub CI passed: https://github.com/GowthamOleti/brink-android/actions/runs/42533315803 .
 
-Next source wave is in integration and differs from the validated APK:
+Wave-two integration history (completed in `524cae7`):
 - AQ1 pure queue policy, AQ2 portable rules + device ledger/mailbox, AQ3 bounded opt-in WorkManager discovery, AQ5 native settings presentation are frozen.
 - ID1 identity-safe refresh covers every saved 128-preview page with a temporary disk index, preserving canonical older GUID/audio IDs and full validators; process orphan cleanup and strict budgets included.
 - G1 six sorts/five grouping modes query all lightweight previews off-main, retain 40 results per page, bind keyset cursors to catalogue/membership. G2 additive iTunes seasons preserved in full/preview records and streaming backups.
 - Root display defaults use generation-based O(1) Apply to existing, per-show overrides/inherit, portable backup validation/restore. UI handles reload/retry and resets paging on query membership changes.
 - Root AQ settings/backup/Application wiring complete. VM listens read-only to committed events, reloads detached snapshots with epoch/timeline/intent/revision guards; never drains the live service mailbox.
 - Manual detached queue edits are operations rebased onto the latest durable snapshot, retaining newly acknowledged automatic additions rather than overwriting an older rendered queue. Detached playback startup resolves canonical saved IDs strictly with intent/timeline/queue-intent/restore/revision gates; active replacement preserves engine items directly. Missing queued records fail visibly instead of silently dropping them.
-- All agents/root source frozen for final lint/build. AQ4 service/persistence complete with immutable exact receipt acknowledgements in checkpoint AND advance; cold post-write ownership revocation rolls back the entire snapshot+ack transaction. Live metadata resolution checks library revision. Ended engine defers additions; empty sessions stay detached/paused.
-- Current wave-two host suite: 608 tests, 0 failures/errors/skips. Production service/persistence receipt tests included. Lint/package/final source-freeze validation still pending; this is not an installed-build receipt.
+- Wave-two source committed/pushed. AQ4 service/persistence complete with immutable exact receipt acknowledgements in checkpoint AND advance; cold post-write ownership revocation rolls back the entire snapshot+ack transaction. Live metadata resolution checks library revision. Ended engine defers additions; empty sessions stay detached/paused.
+- Wave-two receipt: 608 tests, 0 failures/errors/skips, lint/build and Pixel install succeeded (see detailed receipt below). CI run42536170437 is still confirmed live/in progress; do not restart just because observation time passes.
 - Freeze all source edits before lint. No UI tests.
 
-Next packet N1: actionable new-release notifications need a strict shared episode destination before routing. Existing notification PendingIntent requestCode0/generic intent reuses identity across shows; extras alone cannot fix it. Use explicit action + ID-only target + deterministic data identity, unique notification tag, one off-main preview lookup after loaded/restore gates, no autoplay. Save pending target across Activity recreation; extract Home-owned episode page into a shared destination first.
+N1 packet now implemented (final package/lint validation in progress): actionable new-release notifications use a strict shared episode destination. The former notification PendingIntent requestCode0/generic intent reused identity across shows; extras alone could not fix it. Use explicit action + ID-only target + deterministic data identity, unique notification tag, one off-main preview lookup after loaded/restore gates, no autoplay. Save pending target across Activity recreation; extract Home-owned episode page into a shared destination first.
 
 The active autonomous goal is to continue remaining parity without routine user involvement. Android Apple web-auth configuration is unavailable; user does not know it. Public sync endpoint is already known/healthy. Continue independent local features rather than blocking the whole goal.
 
@@ -235,3 +237,18 @@ The active autonomous goal is to continue remaining parity without routine user 
 - No automated UI/simulator, tactile, real-car or physical low-end acceptance run. Keep source frozen until this checkpoint is committed. Goal remains ACTIVE; N1 actionable notifications is the next packet, and the large parity backlog remains in this file/plan.
 
 Wave-two Pixel receipt: install-r succeeded on `2A231FDH2004TJ` (Pixel7), explicit MainActivity launch returned Status ok, process29365 present, filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue startup logs empty. App data retained. This is startup validation, not UI/device-stress acceptance. Handoff copied to Download after checkpoint.
+
+## Latest validated checkpoint — N1 notification destinations
+
+- Shared saved-ID episode details destination extracted from Home. Uses exactly one targeted local lightweight preview off-main in a consistent transaction; notes remain on-demand. Opening details never prepares/plays/enqueues or fetches a publisher feed.
+- Explicit OPEN_EPISODE action, sole bounded Unicode-valid ID payload, exact digest URI, own component/package; malformed IDs/identity/extra playback/URL payloads rejected. Each episode has its own immutable PendingIntent. Per-show string notification tags eliminate Java hash collisions.
+- Activity pending requests use a tested saved-state codec, preserve their consumption token/voice semantics, and do not replay consumed original intents after recreation. Requests remain pending through loading/restore/recovery; failed-library episode requests offer explicit Cancel. Missing target shows unavailable with Library action; no substitution of current episode.
+- Saved visit tokens key the full-screen destination and its dismissal, so a closing older page cannot dismiss a newer notification (including the same episode tapped again).
+- Notification worker reuses identity-safe saved-show refresh, header-only checks, and ordered cancellation fences. Existing periodic opt-in behaviour unchanged. A durable notification-delivery outbox is not implemented; an interruption between ledger commit and OS notification remains follow-up reliability scope.
+- Validation: 624 host tests, 0 failures/errors/skips. Lint 0 errors/136 warnings/1 hint; new warning is a KTX String.toUri style suggestion. Debug APK + unsigned release AAB built. All18 adapted-source files/notices match both packages byte-for-byte. Log `/tmp/brink-notification-destination-final2.log`.
+- No automated UI/simulator, notification-tap/rotation, tactile, car or physical low-end verification. No claim of completed all-feature parity.
+- Next packet R1 Fix downloads: ownership/completion authority, bounded file/OS inventory, repaired-copy representation, safe explicit reconciliation; detailed contract in implementation plan. Custom storage/moves depend on this authority layer. Preserve valid files and active playback; no silent bulk deletion/redownload.
+
+N1 integration follow-up: playback outside the visible library preview window previously left ViewModel current metadata null. `BrinkPlaybackPreviewCache` now holds at most eight lightweight, epoch/library-revision-scoped previews; rich notes/chapters are not retained. Explicit episode playback primes the cache; external service/Auto transitions resolve exactly one missing current preview off-main with item/source/cancellation fences and no per-tick retry loop. Pending queue IDs derive from the engine even while metadata is loading. Three added host tests cover preserved older-item metadata, stripped bodies, bounded retention and replacement invalidation. Manual media/notification flows remain unverified.
+
+N1 Pixel receipt: final build install-r succeeded, MainActivity launch Status ok, process29860 present, filtered AndroidRuntime/BrinkPersistence/BrinkAutoQueue recent startup logs empty. Existing app data retained. Handoff copied to Download. This is startup evidence, not UI/notification-tap acceptance. Source checkpoint is committed/pushed on codex/android-foundation. Goal remains ACTIVE; continue R1 next without routine user involvement. CI42536170437 was still live at the last check; the new source push may supersede it through configured workflow concurrency. Do not claim a remote pass without inspecting the new run.

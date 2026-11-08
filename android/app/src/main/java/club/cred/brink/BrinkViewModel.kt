@@ -107,6 +107,11 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private var savedPlaybackTimeline = -1L
     private var timelineRevision = 0L
     @Volatile private var episodeIndex: Map<String, Episode> = emptyMap()
+    private val playbackPreviews = BrinkPlaybackPreviewCache()
+    private data class PlaybackPreviewTicket(val id: String, val source: BrinkPlaybackPreviewCache.Source)
+    private var playbackPreviewTicket: PlaybackPreviewTicket? = null
+    private var playbackPreviewJob: Job? = null
+    private fun playbackPreviewSource() = BrinkPlaybackPreviewCache.Source(BrinkStorage.restoreEpoch(), BrinkStorage.playbackRevision().library)
     private fun indexEpisodes(shows: List<Show>) = shows.asSequence().flatMap { it.episodes.asSequence() }.associateBy { it.id }
     private var progressIntentGeneration = 0L
     private val pendingProgressWrites = mutableSetOf<Long>()
@@ -478,8 +483,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private fun syncPlayer() {
         val player = controller ?: return
         if (!mutableState.value.loaded || mutableState.value.restoring || mutableState.value.loadFailed) return
-        val current = player.currentMediaItem?.mediaId?.let { episodeIndex[it] }
-        val queue = if (current == null) mutableState.value.queue else
+        val currentId = player.currentMediaItem?.mediaId
+        val source = playbackPreviewSource()
+        val current = currentId?.let { episodeIndex[it] ?: playbackPreviews.get(it, source) }
+        if (currentId == null || current != null) { playbackPreviewJob?.cancel(); playbackPreviewJob = null; playbackPreviewTicket = null }
+        else resolvePlaybackPreview(currentId, source)
+        val queue = if (currentId == null) mutableState.value.queue else
             (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
         val effective = BrinkPlaybackSettingsPolicy.effective(showPreferences(current?.showId.orEmpty()), mutableState.value.playbackSettings)
         mutableState.update { it.copy(current = current, connected = true, playing = player.isPlaying,
@@ -490,7 +499,32 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             skipForwardSeconds = effective.skipForwardSeconds,
             playbackError = player.playerError?.let { failure -> BrinkPlaybackActionPolicy.errorMessage(failure.errorCode) }) }
     }
-    internal fun episodePreview(id: String): Episode? = episodeIndex[id]
+    private fun resolvePlaybackPreview(id: String, source: BrinkPlaybackPreviewCache.Source) {
+        val ticket = PlaybackPreviewTicket(id, source)
+        if (ticket == playbackPreviewTicket || !BrinkEpisodeLaunchIntents.validId(id)) return
+        playbackPreviewTicket = ticket
+        playbackPreviewJob?.cancel()
+        playbackPreviewJob = viewModelScope.launch {
+            try {
+                val episode = withContext(Dispatchers.IO) {
+                    val task = currentCoroutineContext()
+                    BrinkStorage.transaction(getApplication()) {
+                        BrinkEpisodeDestinationLookup.load(id, checkCurrent = {
+                            task.ensureActive()
+                            check(!BrinkStorage.restoring && source == playbackPreviewSource()) { "Library changed" }
+                        }, readPreview = { BrinkCatalogStore.preview(getApplication(), it) })
+                    }
+                }
+                if (episode != null && ticket == playbackPreviewTicket && source == playbackPreviewSource() &&
+                    controller?.currentMediaItem?.mediaId == id && !mutableState.value.restoring && !mutableState.value.loadFailed) {
+                    playbackPreviews.put(episode, source)
+                    syncPlayer()
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* Retry only when the current item/library source changes. */ }
+        }
+    }
+    internal fun episodePreview(id: String): Episode? = episodeIndex[id] ?: playbackPreviews.get(id, playbackPreviewSource())
 
     private fun mediaItem(episode: Episode): MediaItem {
         val offline = mutableState.value.downloads[episode.id]?.localUri
@@ -499,6 +533,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun play(episode: Episode, positionMs: Long? = null) {
         val player = controller ?: return
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        playbackPreviews.put(episode, playbackPreviewSource())
         val ticket = ++playIntentGeneration
         pendingPlayJob?.cancel()
         pendingPlayJob = null

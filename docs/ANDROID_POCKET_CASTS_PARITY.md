@@ -32,7 +32,7 @@ Archive, retention and download-management implementation details are in `ANDROI
 
 This is a source inspection of the current Android checkout, checked against Pocket Casts' official feature documentation. Implemented means a code path exists, not that every device/publisher case has passed acceptance. Latest full host verification before this audit: 451 tests passed; lint 0 errors / 130 warnings. No UI, real-car or entry-level hardware acceptance was performed.
 
-### Confirmed gaps
+### Confirmed gaps and current follow-ups
 
 - **Live account sync:** Drive uploads/restores backup snapshots; it does not merge playback, subscriptions, queue, folders, playlists or bookmarks between Android and iOS. Requires Brink-owned identity/backend, durable incremental changes, tombstones and conflict rules. Pocket Casts source does not supply access to their hosted service.
 - **Automatic Up Next rules:** Implemented: per-show Off/Play next/Play last, global cap, baseline without backlog, durable bounded mailbox and service-owned merge. Upstream ONLY_ADD_TO_TOP overflow behaviour remains a follow-up; current safe policy stops automatic admission at capacity and preserves the existing queue.
@@ -48,7 +48,7 @@ This is a source inspection of the current Android checkout, checked against Poc
 ### Recommended implementation order
 
 1. **Release confidence:** measure tap-to-audio latency, repeated show open/back behavior, long-library memory, interrupted playback, process death, offline restore and storage-full scenarios on an entry-level device. Validate car browse/resume and widget resizing separately. Keep operations paged and images sampled; do not raise heap limits.
-2. **Finish local daily use:** finish automatic Up Next integration with deterministic insertion/deduplication and safe caps; actionable new-release notifications opening the relevant episode/show. The current notification opens MainActivity generically. Prefer one coordinated bounded feed-refresh pipeline for notifications/downloads/queue automation.
+2. **Finish local daily use:** finish automatic Up Next integration with deterministic insertion/deduplication and safe caps; actionable episode notifications are implemented; next finish storage reconciliation and the remaining media-control settings. Prefer one coordinated bounded feed-refresh pipeline for notifications/downloads/queue automation.
 3. **Storage management:** add reconciliation/repair, storage destination and data-policy controls while retaining concurrency/storage limits and protecting current playback. User pause/resume is a potential Brink enhancement, not a verified upstream parity requirement.
 4. **Largest product expansion:** design incremental Android/iOS sync against Brink's own service, then implement it; add Cast with explicit local/remote player ownership and recovery. These are independent projects, not small UI additions.
 5. **Later expansion:** rich statistics, clips, video/PiP and companion clients after the phone release is stable.
@@ -60,3 +60,7 @@ Expanded source-backed feature inventory and agent handoff: [ANDROID_AGENT_HANDO
 Validated wave-one additions: OPML export, active transcript find/next/previous and publisher word timing, queue history/restore, player awake/auto-open/adjusted-time preferences. Latest host suite508 passed; lint0errors/130warnings; debug+release bundles built. See root handoff for limitations and next packets.
 
 Validated wave-two additions: preview-only exact six-sort/five-group show queries, global/per-show display settings, iTunes season metadata, automatic queue rules/worker/service ownership, identity-safe incremental refresh and portable settings. 608 host tests pass; lint 0 errors/135 warnings; debug APK and release AAB build successfully. No UI, physical low-end or real-car acceptance performed.
+
+Validated N1: new-release notifications open their exact local episode details through distinct immutable PendingIntents; saved ID/visit routing is shared with Home. Typed payloads cannot request autoplay or supply media URLs. Missing/failed/restore/loading cases remain explicit; saved pending requests are consumed once. Notification refresh now uses the bounded saved-identity path rather than materialising all saved show previews. 624 host tests pass; lint 0 errors/136 warnings; debug APK and unsigned release AAB built. Manual notification-tap/rotation and entry-level acceptance remain unverified. Fix downloads/reconciliation is the next local packet; live sync and other larger gaps remain open.
+
+Player integration also resolves active episodes outside the visible catalogue window with an eight-preview, source-scoped metadata cache; this avoids losing mini-player metadata when an older notification/car episode starts.

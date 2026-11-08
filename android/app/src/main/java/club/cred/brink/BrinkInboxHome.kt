@@ -11,7 +11,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -40,7 +39,7 @@ import java.time.ZoneId
 /** Android translation of iOS Home's carousel → unfinished listens → day-grouped Inbox. */
 @Composable
 internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit,
-    show: (String) -> Unit, queue: () -> Unit, discover: () -> Unit) {
+    show: (String) -> Unit, queue: () -> Unit, discover: () -> Unit, openEpisode: (String) -> Unit) {
     val device = rememberBrinkDeviceProfile()
     val byId = remember(state.shows, state.archived) { state.shows.asSequence().flatMap { it.episodes.asSequence() }.filterNot { it.id in state.archived }.associateBy { it.id } }
     val episodes = remember(state.shows, state.followed, state.archived) { BrinkInboxPolicy.followedEpisodes(state.shows, state.followed).filterNot { it.id in state.archived } }
@@ -52,7 +51,6 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         BrinkInboxPolicy.continueListening(byId, state.resumes, state.completed, currentId, if (startedCurrent) 1 else 0)
     }
     var filter by rememberSaveable { mutableStateOf("All") }
-    var selected by remember { mutableStateOf<Episode?>(null) }
     val haptic = LocalBrinkHaptic.current
     val today = LocalDate.now()
     val zone = ZoneId.systemDefault()
@@ -144,7 +142,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                             val compressed = ((drawInfo.maxSize - drawInfo.size) / range).coerceIn(0f, 1f)
                             val radius = compressed * 12.dp.toPx()
                             renderEffect = if (device.decorativeEffects && Build.VERSION.SDK_INT >= 31 && radius > .1f) BlurEffect(radius, radius, TileMode.Clamp) else null
-                        }, openEpisode = { selected = episode }, openShow = { show(episode.showId) }, play = { play(episode) })
+                        }, openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) })
                 }
             }
             }
@@ -154,7 +152,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             item(key = "continue-rail") {
                 LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(unfinished, key = { "resume-${it.id}" }) { episode ->
-                        InboxResume(episode, state, model, { selected = episode }, { show(episode.showId) }, { play(episode) })
+                        InboxResume(episode, state, model, { openEpisode(episode.id) }, { show(episode.showId) }, { play(episode) })
                     }
                 }
             }
@@ -201,7 +199,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                         }
                     }
                     items(group.episodes, key = { "inbox-${it.id}" }) { episode ->
-                        InboxEpisodeCard(episode, state, model, { selected = episode }, { show(episode.showId) }, { play(episode) })
+                        InboxEpisodeCard(episode, state, model, { openEpisode(episode.id) }, { show(episode.showId) }, { play(episode) })
                     }
                 }
                 if (visibleCount < filtered.size) item(key = "inbox-more") {
@@ -214,36 +212,6 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                 }
             }
         }
-    }
-    selected?.let { episode ->
-        val episodeColors = rememberShowColors(episode.artwork, episode.artworkUrl)
-        MaterialTheme(colorScheme = episodeColors) {
-        BrinkFullScreen(onDismiss = { selected = null }) { dismiss ->
-            Scaffold(topBar = {
-                TopAppBar(title = {}, navigationIcon = {
-                    FilledTonalIconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes(),
-                        modifier = Modifier.padding(start = 12.dp).size(48.dp)) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back")
-                    }
-                }, actions = { BrinkEpisodePageActions(episode, state, model) },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background.copy(alpha = .85f)))
-            }, bottomBar = {
-                BrinkEpisodeToolbar(episode, state, model, play = { selected = null; play(episode) })
-            }) { padding ->
-                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = padding.calculateTopPadding() + 24.dp, bottom = padding.calculateBottomPadding() + 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    item { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Cover(episode.artwork, size = 88.dp, artworkUrl = episode.artworkUrl, onClick = { show(episode.showId); dismiss() })
-                        TextButton(onClick = { show(episode.showId); dismiss() }) { Text(episode.showTitle) }
-                    } }
-                    item { Text(episode.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
-                        maxLines = 2, overflow = TextOverflow.Ellipsis) }
-                    item { Text(episode.date, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                    item { Text("Episode notes", style = MaterialTheme.typography.titleLarge) }
-                    item { BrinkShowNotes(episode) { position -> model.play(episode, position) } }
-                }
-            }
-        }
-    }
     }
 }
 

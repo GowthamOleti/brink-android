@@ -3,9 +3,7 @@ package club.cred.brink
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
@@ -16,6 +14,7 @@ import androidx.work.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -109,6 +108,7 @@ internal object BrinkShowUpdates {
     suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!notificationsAllowed(context)) return@withContext ListenableWorker.Result.success()
         val epoch = BrinkStorage.restoreEpoch()
+        val task = currentCoroutineContext()
         val selected = BrinkPersistenceExecutor.submit {
             if (BrinkStorage.restoring) emptyList() else {
                 val ids = active(context)
@@ -123,27 +123,32 @@ internal object BrinkShowUpdates {
             ensureActive()
             if (!notificationsAllowed(context)) break
             try {
-                val before = BrinkPersistenceExecutor.submit {
-                    if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring || id !in active(context)) null else BrinkCatalogStore.show(context, id)
+                BrinkPersistenceExecutor.submit {
+                    if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring || id !in active(context) || !BrinkCatalogStore.containsShow(context, id)) null
+                    else BrinkCatalogStore.header(context, id)
                 }.get() ?: continue
-                val fetched = repository.refresh(before)
+                val fetched = repository.refreshSavedShow(id)
                 ensureActive()
                 val release = BrinkPersistenceExecutor.mutate(context, epoch) {
+                    task.ensureActive()
                     if (id !in active(context)) return@mutate null
-                    val current = BrinkCatalogStore.show(context, id) ?: return@mutate null
+                    if (!BrinkCatalogStore.containsShow(context, id)) return@mutate null
+                    val current = BrinkCatalogStore.header(context, id)
                     val result = BrinkShowReleasePolicy.advance(ledger(context, id), fetched.episodes, System.currentTimeMillis())
-                    if (fetched !== before) BrinkCatalogStore.addReleases(context, fetched)
+                    BrinkCatalogStore.addReleases(context, fetched)
                     saveLedger(context, id, result.first)
-                    current.title to result.second
+                    task.ensureActive()
+                    current.getString("title") to result.second
                 }.get() ?: continue
                 BrinkPersistenceExecutor.submit {
+                    task.ensureActive()
                     if (epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring && id in active(context) && notificationsAllowed(context) && release.second.isNotEmpty()) {
-                        val intent = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                        val intent = BrinkEpisodeLaunchIntents.pendingIntent(context, release.second.first().id)
                         val text = if (release.second.size == 1) release.second.first().title else "${release.second.size} new episodes · ${release.second.first().title}"
                         val notification = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_launcher_foreground)
                             .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
                             .setContentIntent(intent).setAutoCancel(true).build()
-                        context.getSystemService(NotificationManager::class.java).notify(id.hashCode(), notification)
+                        context.getSystemService(NotificationManager::class.java).notify(BrinkEpisodeLaunchIntents.notificationTag(id), 0, notification)
                     }
                 }.get()
             } catch (cancelled: CancellationException) { throw cancelled }
