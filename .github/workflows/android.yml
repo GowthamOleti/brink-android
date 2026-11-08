@@ -47,7 +47,7 @@ jobs:
           log-accepted-android-sdk-licenses: false
 
       - name: Install pinned SDK packages
-        run: sdkmanager 'platforms;android-37' 'build-tools;36.0.0'
+        run: sdkmanager 'platforms;android-37.0' 'build-tools;36.0.0'
 
       - name: Set up Gradle and validate wrapper
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
