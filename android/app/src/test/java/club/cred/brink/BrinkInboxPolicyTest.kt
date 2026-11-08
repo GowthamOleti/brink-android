@@ -67,4 +67,30 @@ class BrinkInboxPolicyTest {
         assertEquals("Today", result.first().label)
         assertEquals("30", result.last().episodes.single().id)
     }
+    @Test fun inboxDateFiltersRespectLocalMidnightAndExcludeOtherDays() {
+        val today = LocalDate.of(2026, 11, 9)
+        val zone = ZoneId.of("Asia/Kolkata")
+        val midnight = today.atStartOfDay(zone).toInstant().toEpochMilli()
+        val episodes = listOf(episode("unknown", date = 0), episode("yesterday", date = midnight - 1),
+            episode("today", date = midnight), episode("tomorrow", date = today.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()))
+        assertEquals(listOf("today"), BrinkInboxPolicy.filter(episodes, "Today", emptySet(), today, zone).map { it.id })
+        assertEquals(listOf("yesterday"), BrinkInboxPolicy.filter(episodes, "Yesterday", emptySet(), today, zone).map { it.id })
+        assertEquals(episodes, BrinkInboxPolicy.filter(episodes, "All", emptySet(), today, zone))
+    }
+
+    @Test fun thisWeekUsesLocaleCalendarAndDstSafeBoundaries() {
+        val today = LocalDate.of(2026, 11, 1)
+        val zone = ZoneId.of("America/New_York")
+        val episodes = listOf(episode("saturday", date = today.minusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()),
+            episode("sunday", date = today.atTime(23, 30).atZone(zone).toInstant().toEpochMilli()))
+        assertEquals(listOf("sunday"), BrinkInboxPolicy.filter(episodes, "This week", emptySet(), today, zone, Locale.US).map { it.id })
+        assertEquals(listOf("saturday", "sunday"), BrinkInboxPolicy.filter(episodes, "This week", emptySet(), today, zone, Locale.UK).map { it.id })
+    }
+
+    @Test fun priorityFilterOnlyIncludesEpisodesFromPriorityShows() {
+        val episodes = listOf(episode("regular", "regular"), episode("priority", "priority"))
+        assertEquals(listOf("priority"), BrinkInboxPolicy.filter(episodes, "Priority", setOf("priority"),
+            LocalDate.of(2026, 11, 9), ZoneId.of("UTC")).map { it.id })
+    }
+
 }

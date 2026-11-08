@@ -1,0 +1,146 @@
+package club.cred.brink
+
+import android.app.Application
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import androidx.media3.common.Player
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows
+import org.robolectric.annotation.Config
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.TimeUnit
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], application = Application::class, manifest = Config.NONE)
+class BrinkWidgetsTest {
+    private lateinit var context: Context
+    @Before fun setup() {
+        context = RuntimeEnvironment.getApplication()
+        BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
+        BrinkSurfaceArtwork.clear()
+    }
+    @After fun close() { BrinkStorage.closeForTests(); BrinkSurfaceArtwork.clear() }
+    private fun episode(id: String = "episode") = Episode(id, "show", "Episode title", "Show title", "rich notes", "https://example.invalid/audio", 120, "", 0)
+    private fun catalog() = BrinkCatalogStore.save(context, listOf(Show("show", "Show title", "", "", "", 0, listOf(episode()))))
+    @Test fun coldWidgetReadsSavedPreviewAsPausedWithoutStartingPlayback() {
+        catalog()
+        BrinkStorage.write(context, "playback", PlaybackSnapshot("episode", positionMs = 30_000).json().toString())
+        val state = BrinkWidgetStateReader.read(context, null)
+        assertEquals(BrinkWidgetPhase.Paused, state.phase); assertEquals("episode", state.episodeId)
+        assertEquals("Episode title", state.title); assertEquals(250, state.progress)
+        assertFalse(state.pause); assertTrue(state.enabled)
+    }
+    @Test fun queueOnlySavedSessionCanOfferItsFirstEpisode() {
+        catalog()
+        BrinkStorage.write(context, "playback", PlaybackSnapshot(queue = listOf("episode")).json().toString())
+        assertEquals("episode", BrinkWidgetStateReader.read(context, null).episodeId)
+    }
+    @Test fun emptyWidgetNeverInvokesLegacyFullLibraryInitialization() {
+        BrinkStorage.write(context, "catalog", "malformed legacy catalog")
+        assertEquals(BrinkWidgetPhase.Empty, BrinkWidgetStateReader.read(context, null).phase)
+        assertNull(BrinkStorage.read(context, "playback"))
+    }
+    @Test fun restoreStateClearsEpisodeAndDisablesControls() {
+        catalog()
+        val state = BrinkWidgetStateReader.read(context, BrinkWidgetLiveState("episode", "Old title", playWhenReady = true), true)
+        assertEquals(BrinkWidgetPhase.Restoring, state.phase); assertNull(state.episodeId); assertFalse(state.enabled)
+        assertEquals("", state.artworkUrl)
+    }
+    @Test fun staleLiveGenerationCannotReplaceCurrentSavedSelection() {
+        catalog(); BrinkStorage.write(context, "playback", PlaybackSnapshot("episode").json().toString())
+        val stale = BrinkWidgetLiveState("other", "Wrong episode", restoreEpoch = BrinkStorage.restoreEpoch() - 1)
+        assertEquals("episode", BrinkWidgetStateReader.read(context, stale).episodeId)
+    }
+    @Test fun bufferingAndErrorRemainDistinctAndTransportStaysAvailableOffline() {
+        assertEquals(BrinkWidgetPhase.Buffering, BrinkWidgetStateReader.phase("episode", Player.STATE_BUFFERING, true, false, false))
+        assertEquals(BrinkWidgetPhase.Paused, BrinkWidgetStateReader.phase("episode", Player.STATE_READY, false, false, false))
+        val state = BrinkWidgetState(episodeId = "episode", phase = BrinkWidgetPhase.Error, offline = true)
+        assertTrue(state.enabled); assertFalse(state.pause); assertTrue(state.detail.contains("retry"))
+        assertEquals(BrinkWidgetPhase.Error, BrinkWidgetStateReader.phase("episode", Player.STATE_IDLE, true, true, false))
+    }
+    @Test fun endedOrErroredPlayIntentRetriesRatherThanPausingAndColdPlayAwaitsRealItem() {
+        assertTrue(BrinkWidgetCommandPolicy.shouldPause(true, Player.STATE_BUFFERING, false))
+        assertFalse(BrinkWidgetCommandPolicy.shouldPause(true, Player.STATE_ENDED, false))
+        assertFalse(BrinkWidgetCommandPolicy.shouldPause(true, Player.STATE_IDLE, true))
+        assertFalse(BrinkWidgetCommandPolicy.readyAfterPlay(false, true))
+        assertFalse(BrinkWidgetCommandPolicy.readyAfterPlay(true, false))
+        assertTrue(BrinkWidgetCommandPolicy.readyAfterPlay(true, true))
+    }
+    @Test fun commandsHaveDistinctImmutableExplicitPendingIntentsAndRejectMalformedActions() {
+        val back = BrinkWidgetIntents.action(context, 11, BrinkWidgetAction.Back)
+        val forward = BrinkWidgetIntents.action(context, 11, BrinkWidgetAction.Forward)
+        val otherWidget = BrinkWidgetIntents.action(context, 12, BrinkWidgetAction.Back)
+        assertNotEquals(back, forward); assertNotEquals(back, otherWidget)
+        val saved = Shadows.shadowOf(back)
+        assertTrue(saved.isBroadcast); assertTrue(saved.flags and PendingIntent.FLAG_IMMUTABLE != 0)
+        assertEquals(BrinkWidgetActionReceiver::class.java.name, saved.savedIntent.component!!.className)
+        assertEquals(BrinkWidgetAction.Back, BrinkWidgetIntents.parse(saved.savedIntent))
+        assertNull(BrinkWidgetIntents.parse(Intent(BrinkWidgetIntents.ACTION).setData(Uri.parse("https://control/11/Back"))))
+        assertNull(BrinkWidgetIntents.parse(Intent(BrinkWidgetIntents.ACTION).setData(Uri.parse("brink-widget://control/-1/Back"))))
+    }
+    @Test fun artworkAndTitleUseDirectActivityPendingIntentWithSharedTypedPlayerRoute() {
+        val pending = Shadows.shadowOf(BrinkWidgetIntents.open(context, 10, "episode"))
+        assertTrue(pending.isActivity); assertTrue(pending.flags and PendingIntent.FLAG_IMMUTABLE != 0)
+        assertNull(pending.savedIntent.data)
+        assertEquals(BrinkShortcutTarget.Player, BrinkLauncherShortcuts.parse(pending.savedIntent)!!.target)
+    }
+    @Test fun receiverGateAllowsDoubleTapBoundsBurstsAndReleasesExactlyOnce() {
+        val gate = BrinkWidgetCommandGate()
+        val first = gate.acquire()!!; val second = gate.acquire()!!
+        assertNull(gate.acquire())
+        first.close(); val third = gate.acquire()!!
+        first.close(); assertNull(gate.acquire()) // A duplicate completion cannot free another command's slot.
+        second.close(); third.close()
+        assertNotNull(gate.acquire()); assertNotNull(gate.acquire()); assertNull(gate.acquire())
+    }
+    @Test fun bundledLargeRasterIsSampledBeforeAllocationAndFinalSurfaceIsBounded() {
+        val decoded = CompletableFuture.supplyAsync { BrinkSurfaceArtwork.loadResource(context, R.drawable.masters, 256) }.get(5, TimeUnit.SECONDS)
+        assertNotNull(decoded)
+        assertTrue(decoded!!.width <= 512 && decoded.height <= 512)
+        assertTrue(decoded.allocationByteCount <= 1024 * 1024)
+        val final = CompletableFuture.supplyAsync { BrinkSurfaceArtwork.load(context, "", R.drawable.masters, 256) }.get(5, TimeUnit.SECONDS)
+        assertNotNull(final); assertTrue(final!!.width <= 256 && final.height <= 256)
+    }
+    @Test fun timeoutAndLateAcknowledgementReleaseReceiverExactlyOnce() {
+        val outcomes = ArrayList<Boolean>()
+        val pending = BrinkWidgetCommandLifetime { outcomes.add(it) }
+        pending.expire(); pending.finish(false); pending.expire()
+        assertEquals(listOf(true), outcomes); assertTrue(pending.finished)
+        val success = BrinkWidgetCommandLifetime { outcomes.add(it) }
+        success.finish(false); success.expire()
+        assertEquals(listOf(true, false), outcomes)
+    }
+    @Test fun coalescingRetainsOneScheduledRenderAcrossBurstAndAllowsNextBurst() {
+        val gate = BrinkWidgetUpdateGate(); var scheduled = 0
+        repeat(100) { gate.request { scheduled++ } }
+        assertEquals(1, scheduled)
+        gate.consume(); gate.request { scheduled++ }
+        assertEquals(2, scheduled)
+    }
+    @Test fun progressProjectionHonorsActualPlaybackSpeedPauseAndDurationWithoutSecondTimer() {
+        val playing = BrinkWidgetLiveState(positionMs = 10_000, durationMs = 60_000, playbackState = Player.STATE_READY,
+            playWhenReady = true, playbackSpeed = 2f)
+        assertEquals(40_000L, BrinkPlayerWidgets.projectedPosition(playing, 15_000))
+        assertEquals(60_000L, BrinkPlayerWidgets.projectedPosition(playing, 60_000))
+        assertEquals(10_000L, BrinkPlayerWidgets.projectedPosition(playing.copy(isPlaying = false), 15_000))
+        assertEquals(0, BrinkWidgetState(positionMs = Long.MAX_VALUE, durationMs = 0).progress)
+    }
+    @Test fun artworkBoundsAndCacheMissesCannotTriggerNetworkOrLargeDecode() {
+        assertEquals(256, BrinkSurfaceArtwork.boundedSize(4096)); assertEquals(1, BrinkSurfaceArtwork.boundedSize(-1))
+        val sample = BrinkSurfaceArtwork.sampleSize(32768, 16384, 256)
+        assertTrue(32768 / sample <= 512); assertTrue(16384 / sample <= 512)
+        val image = CompletableFuture.supplyAsync { BrinkSurfaceArtwork.load(context, "", R.drawable.ic_launcher_foreground, 4096) }.get(5, TimeUnit.SECONDS)
+        assertNotNull(image); assertTrue(image!!.width <= 256 && image.height <= 256)
+        val miss = CompletableFuture.supplyAsync { BrinkSurfaceArtwork.load(context, "https://example.invalid/not-in-cache", 0, 256) }.get(5, TimeUnit.SECONDS)
+        assertNull(miss)
+    }
+}

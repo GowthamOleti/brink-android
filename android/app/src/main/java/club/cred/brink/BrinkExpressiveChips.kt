@@ -14,6 +14,8 @@ internal fun BrinkActionPill(onClick: () -> Unit, label: @Composable () -> Unit,
     enabled: Boolean = true, leadingIcon: (@Composable () -> Unit)? = null, trailingIcon: (@Composable () -> Unit)? = null) {
     val feedback = LocalBrinkFeedback.current
     FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); onClick() }, enabled = enabled,
+        colors = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = BrinkArtworkTones.ink(MaterialTheme.colorScheme.secondaryContainer)),
         shapes = ButtonDefaults.shapes(), modifier = modifier.heightIn(min = 40.dp), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
         leadingIcon?.let { it(); Spacer(Modifier.width(8.dp)) }
         label()
@@ -30,8 +32,10 @@ internal fun BrinkSelectionChip(selected: Boolean, onClick: () -> Unit, label: @
         onCheckedChange = { feedback(if (selected) BrinkHaptic.ToggleOff else BrinkHaptic.ToggleOn); onClick() },
         enabled = enabled, modifier = modifier.heightIn(min = 40.dp),
         shapes = FilledTonalToggleButtonDefaults.shapesFor(40.dp).copy(shape = CircleShape, pressedShape = CircleShape, checkedShape = CircleShape),
-        colors = FilledTonalToggleButtonDefaults.colors(checkedContainerColor = MaterialTheme.colorScheme.primary,
-            checkedContentColor = MaterialTheme.colorScheme.onPrimary),
+        colors = FilledTonalToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = BrinkArtworkTones.ink(MaterialTheme.colorScheme.secondaryContainer),
+            checkedContainerColor = MaterialTheme.colorScheme.primary,
+            checkedContentColor = BrinkArtworkTones.ink(MaterialTheme.colorScheme.primary)),
         contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
         leadingIcon?.let { it(); Spacer(Modifier.width(8.dp)) }
         label()

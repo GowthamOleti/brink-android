@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun BrinkApp(model: BrinkViewModel) {
+internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest? = null, onLaunchConsumed: (String) -> Unit = {}) {
     val state by model.state.collectAsStateWithLifecycle()
     val extras: BrinkExtrasViewModel = viewModel(key = "brink-extras")
     val extraState by extras.state.collectAsStateWithLifecycle()
@@ -96,17 +96,43 @@ fun BrinkApp(model: BrinkViewModel) {
         val isHome = route == "tab:0" && state.loaded
         val homeInk = if (homeBackdrop.darkStatusIcons) Color.Black else Color.White
         val bottomChrome = rememberBrinkBottomChromeState(route,
-            forceExpanded = player || state.restoring || state.pendingRestore != null || state.playlistEpisodeId != null)
+            forceExpanded = true)
         BrinkSystemBars(if (showingShow) showColors!!.background else MaterialTheme.colorScheme.background,
             darkStatusIcons = if (isHome) homeBackdrop.darkStatusIcons else null)
         LaunchedEffect(route) { if (route.startsWith("show:")) model.openShow(route.removePrefix("show:")) else model.closeShowExcept() }
         fun openShow(id: String) { if (id == "__import_audio__") audio.launch(arrayOf("audio/*")) else model.openShow(id)?.let { showId = it } }
+        LaunchedEffect(launchRequest?.token, state.loaded, state.connected, state.restoring, state.loadFailed) {
+            val request = launchRequest ?: return@LaunchedEffect
+            if (!state.loaded || state.restoring) return@LaunchedEffect
+            if (request.target == BrinkShortcutTarget.Resume && !state.connected) return@LaunchedEffect
+            backup = false; settings = false; profile = false; showId = null; collection = null; player = false
+            if (state.loadFailed) backup = true
+            else if (request.voiceQuery != null) { tab = 0; player = model.playFromVoiceSearch(request.voiceQuery) && state.playbackSettings.autoOpenPlayer }
+            else when (val target = request.target) {
+                BrinkShortcutTarget.UpNext -> tab = 1
+                BrinkShortcutTarget.Search -> { searchReturnTab = 0; tab = 3 }
+                BrinkShortcutTarget.Downloads -> { tab = 2; collection = "Downloads" }
+                BrinkShortcutTarget.Player -> { tab = 0; player = true }
+                BrinkShortcutTarget.Resume -> { tab = 0; player = model.resumeFromShortcut() && state.playbackSettings.autoOpenPlayer }
+                is BrinkShortcutTarget.Show -> {
+                    tab = 2
+                    if (state.shows.any { it.id == target.showId }) openShow(target.showId)
+                    else snackbar.showSnackbar("This show is no longer in your library.")
+                }
+            }
+            onLaunchConsumed(request.token)
+        }
         fun back() { when { backup -> backup = false; settings -> settings = false; profile -> profile = false; showId != null -> showId = null; collection != null -> collection = null; tab == 3 -> tab = searchReturnTab; else -> tab = 0 } }
         BackHandler(backup || profile || settings || showId != null || collection != null || tab != 0) { back() }
         LaunchedEffect(state.error) {
             state.error?.let { snackbar.showSnackbar(it); model.dismissError() }
         }
-        val play: (Episode) -> Unit = { model.play(it); player = true }
+        val play: (Episode) -> Unit = { model.play(it); player = state.playbackSettings.autoOpenPlayer }
+        val screenView = androidx.compose.ui.platform.LocalView.current
+        DisposableEffect(screenView, state.playing, state.playbackSettings.keepScreenAwake) {
+            screenView.keepScreenOn = state.playing && state.playbackSettings.keepScreenAwake
+            onDispose { screenView.keepScreenOn = false }
+        }
         Box(Modifier.fillMaxSize()) {
         if (isHome) BrinkHomeBackdrop(homeBackdrop, isSystemInDarkTheme(), MaterialTheme.colorScheme.background, Modifier.fillMaxSize())
         Scaffold(modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection)
@@ -128,7 +154,11 @@ fun BrinkApp(model: BrinkViewModel) {
                         }
                     })
                 else MaterialTheme(colorScheme = showColors ?: MaterialTheme.colorScheme) { TopAppBar(modifier = Modifier.background(Brush.verticalGradient(listOf(MaterialTheme.colorScheme.background.copy(alpha = .85f), MaterialTheme.colorScheme.background.copy(alpha = .65f)))), scrollBehavior = scrollBehavior, title = { Text(show.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    navigationIcon = { ActionIcon(Icons.AutoMirrored.Filled.ArrowBack, "Back") { showId = null } },
+                    navigationIcon = {
+                        FilledTonalIconButton(onClick = { haptic(false); showId = null }, shapes = IconButtonDefaults.shapes(),
+                            modifier = Modifier.padding(start = 12.dp).size(48.dp)) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+                    },
+                    actions = { BrinkShowPageActions(show, state, model) },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent)) }
             },
             snackbarHost = { SnackbarHost(snackbar) },
@@ -139,9 +169,7 @@ fun BrinkApp(model: BrinkViewModel) {
                         haptic(false); tab = index; showId = null; collection = null
                         settings = false; profile = false; backup = false
                     }, episode = state.current, playing = state.playing, buffering = state.buffering,
-                    progress = if (state.durationMs > 0) state.positionMs.toFloat() / state.durationMs else 0f,
                     queueCount = state.queue.size, skipForwardSeconds = state.skipForwardSeconds, playerColors = playbackColors ?: MaterialTheme.colorScheme,
-                    animateProgress = rememberBrinkDeviceProfile().decorativeEffects,
                     artwork = { compact ->
                         state.current?.let { episode ->
                             val size = if (compact) 30.dp else 44.dp

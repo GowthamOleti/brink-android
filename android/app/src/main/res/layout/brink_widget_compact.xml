@@ -1,0 +1,4 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/brink_widget_surface" android:padding="4dp">
+ <ImageView android:id="@+id/widget_art" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/brink_widget_art" android:clipToOutline="true" android:scaleType="centerCrop" android:src="@drawable/ic_launcher_foreground" android:contentDescription="Open Brink" />
+ <ImageButton android:id="@+id/widget_play" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="bottom|end" android:layout_margin="4dp" android:padding="12dp" android:background="@drawable/brink_widget_play" android:src="@drawable/brink_widget_play_icon" android:contentDescription="Play podcast" />
+</FrameLayout>

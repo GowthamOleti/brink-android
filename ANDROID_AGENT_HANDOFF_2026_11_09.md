@@ -1,0 +1,205 @@
+# Brink Android — agent handoff and expanded parity audit
+
+Updated: 9 November 2026, Asia/Kolkata.
+
+## Start here
+
+- Canonical Android checkout: `/Users/gowthamoleti/Documents/brink-android`.
+- Original iOS checkout: `/Users/gowthamoleti/Documents/ProjectBrink`. Do not overwrite Android from that older checkout.
+- GitHub: https://github.com/GowthamOleti/brink-android
+- Current working branch: `codex/android-foundation`. Read `git status` and latest commit before editing; preserve any uncommitted work. Do not reset or clean. Validated checkpoints are committed/pushed separately from ongoing packet work.
+- Read the Android checkout's `AGENTS.md` before editing.
+- No iOS simulator, XCUITest, automated UI suites or screenshot-driven verification. The user handles visual testing. Physical Android installation/launch is authorized.
+- Pixel 7 serial: `2A231FDH2004TJ`. ADB: `/Users/gowthamoleti/Library/Android/sdk/platform-tools/adb`.
+- App: `club.cred.brink/.MainActivity`; minSdk26, compileSdk37, targetSdk36. Material 3 Expressive is not Android17-only.
+
+## Product requirements that persist
+
+Build an exceptionally polished, reliable podcast app, fast on entry-level Android phones. Keep the main app canvas/chrome monochrome. Artwork supplies player/carousel/show colour. Keep secondary controls light/pastel; use stronger artwork colour for primary play/progress. Decorative strokes belong only on the top carousel. Adjacent actions use native M3 Expressive connected buttons; chips stay separate and horizontally scrollable. Floating mini-player/navigation overlays require live trailing scroll clearance, including Library grid and list.
+
+Keep audio/session ownership in one service. Bound metadata windows, image sizes/caches, network concurrency and background work. Never use largeHeap, synchronous rich-body loading or whole-library JSON copies to mask performance issues. Preserve all user data. Retain mandatory MPL notices and exact adapted source distribution; independent Brink code can remain separately licensed. General branding changes do not remove source licence obligations.
+
+## Latest user requests and implementation state
+
+1. **Carousel drag haptic:** user rejected separate ticks, then rejected a fixed-duration sweep. Current implementation samples real card mask expansion, derives amplitude from expansion velocity/stretch, and updates short continuous look-ahead envelopes. Passive pointer observation gates feedback to actual finger contact/movement. Release cancels immediately; a 40ms no-movement watchdog cancels while holding still. Inertial snap/fling is silent. No repeated tap fallback on motors without amplitude control. Respects app toggle, system touch setting and `USAGE_TOUCH`. Subjective smoothness still requires user/device review.
+   - `BrinkInboxHome.kt`, `BrinkCarouselHaptics.kt`, `BrinkSweepHaptics.kt`, manifest VIBRATE permission.
+2. **Wrong podcast images:** confirmed foreign shows inherited bundled Vergecast artwork as a default, including saved records. Current fix introduces neutral `brink_podcast_placeholder.xml` and `BrinkArtworkFallback.forShow`. Only genuine seeded IDs vergecast/masters/dailybreak receive their own bundled cover. Codec lazily repairs old resource fallbacks when records are read; publisher URLs, IDs, notes and progress remain intact. Repository/import defaults and raw-header widget/Auto reads use the same ownership policy. RSS artwork relative URLs now resolve against that feed. No evidence of a cross-URL Coil cache collision was found; do not claim that was the cause.
+   - `BrinkCatalogCodec.kt`, `BrinkRepository.kt`, `BrinkCatalog.kt`, `BrinkFeedParser.kt`, `BrinkSurfaceArtwork.kt`, `BrinkViewModel.kt`, new fallback helper/resource.
+3. **Sheet opening lag:** no opening-time feed fetch, synchronous persistence or artificial delay was found. Shared settings sheet derived its height from its own dialog window, then changed list padding after measuring its toolbar. Current mitigation uses stable parent-relative height and seeds toolbar clearance before measuring it. Native modal gestures/motion remain. This is a geometry fix, not a proven frame-stall root cause. No frame trace captured; monitor only runs first30 seconds after startup, so absent logs do not prove smoothness.
+   - `BrinkPlaybackSettingsSheet.kt`.
+4. **Sheet design:** playback settings uses neutral native grouped sections. Cancel/Apply float as a connected toolbar over scroll content with measured trailing clearance. Bedtime is dark-only, keeps artwork accents and groups current timer, duration, episode/chapter endings and restart options. Adjustment controls are inline, not detached underneath the row.
+5. **Artwork corners:** carousel artwork restored to previous20dp. Inbox feed card outer radius32dp minus inset12dp yields artwork radius20dp. Do not change carousel artwork to28dp again; user meant Inbox feed cards.
+6. **Edge-to-edge/back:** show back is a native expressive filled-tonal icon button. Full-screen detail wrapper no longer reserves a fixed top safe-area strip. Episode/player notes/search/player details/transcript use scroll-content insets instead of padding the scroll viewport. Fixed player controls retain navigation-bar clearance. Still needs manual visual/large-text/cutout review.
+7. **Inbox:** larger single-row chips exactly All, Today, Yesterday, This week, Priority. Calendar filters use device zone and locale week start. Archived releases remain excluded.
+8. **Completed vs archive:** completed means listened and appears in show Completed. Archive hides active content and removes eligible download/pending queue entry while preserving progress/likes/bookmarks. Both can be true; Completed includes completed+archived entries.
+
+## Already implemented — do not list as missing
+
+Core service playback/recovery; bounded streaming disk cache; speed/trim levels/voice boost; show overrides; skip intervals/intro/outro; headphone skip/bookmark controls; durable Up Next with long-press reorder and bounded bulk actions; folders, manual/smart playlists; bookmarks with notes/search/sort/timestamp seek; publisher chapters/artwork and transcript selection/highlighting/seek; rich show notes/timestamp chapters; follow/priority/show notifications; archive/retention; auto-download from opted-in show/queue/playlist/follow sources, Wi-Fi/charging/storage constraints, retry/cancel/cleanup; local audio import; OPML import; Brink/Drive backup and recovery; MediaLibraryService car browsing/voice groundwork; compact/wide widgets; static/dynamic/pinned shortcuts.
+
+Implemented does not mean full Pocket Casts parity or device acceptance. Android Auto is not a dedicated standalone Automotive app. Drive snapshot backup is not live cross-device sync.
+
+## Expanded Pocket Casts audit
+
+Reference: Automattic/pocket-casts-android commit `154161cf16c31208406043d6fcf6c0188cb13bc8`. `git ls-remote origin HEAD` confirmed the same upstream HEAD during this audit. Local reference `/tmp/brink-pocketcasts-android-ui-ref` is sparse: use `git ls-tree` / `git show HEAD:path` for omitted files. Public source proves code exists, not that every feature flag is enabled in production.
+
+Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists with gaps; **Flagged** = upstream source feature with unverified rollout/access. This is the identified source-backed inventory, not a guarantee that every remote configuration or server feature has been enumerated.
+
+### Playback, queue and show controls
+
+| ID | Brink gap | Status | Upstream evidence / scope |
+|---|---|---|---|
+| P01 | Auto-add new episodes to Up Next per show; top/bottom insertion | Missing | settings/AutoAddSettingsPage.kt, AutoAddSettingsViewModel.kt |
+| P02 | Auto-add queue limit and limit-reached behaviour | Missing | Auto Add settings; Brink show prefs have no auto-queue model |
+| P03 | Date / remaining-duration Up Next sorting | Missing | player/view/UpNextSortFragment.kt; duration modes may be flagged |
+| P04 | Queue history browser and restoring prior snapshots | Implemented in wave one | settings/history/upnext/UpNextHistoryPage.kt, UpNextHistoryDetailsPage.kt |
+| P05 | Continue selecting episodes once explicit queue empties | Missing | PlaybackSettingsFragment.kt autoPlayNextEpisodeOnEmpty |
+| P06 | Default episode-row Play vs Download action | Missing | PlaybackSettingsFragment.kt174–199 |
+| P07 | Configurable swipe action: Play Next vs Play Last | Missing | Same settings; Brink actions fixed |
+| P08 | Episode grouping: downloaded/unplayed/season/starred, defaults/apply-existing | Missing | models/to/PodcastGrouping.kt; PlaybackSettingsFragment.kt206–232 |
+| P09 | Show sorts by title/duration in either direction | Partial | podcasts/view/podcast/PodcastFragment.kt382–439; Brink only Newest/Oldest |
+| P10 | Configurable player shortcut shelf/order | Missing | player/view/shelf/MenuShelfItems.kt |
+| P11 | Play/pause long-press actions | Missing | player/view/LongPressOptionsPage.kt |
+| P12 | Configurable notification/Auto media action order/priority | Missing | settings/notification/MediaActionsPage.kt |
+| P13 | Keep screen awake while listening | Implemented in wave one | PlaybackSettingsFragment.kt291–312 |
+| P14 | Auto-open full player preference | Implemented in wave one | Same settings; Brink currently opens player through fixed flows |
+| P15 | Speed-adjusted remaining-time preference | Implemented in wave one | PlaybackSettingsFragment.kt366–373 |
+| P16 | Global intelligent-resumption preference/behaviour | Partial | PlaybackSettingsFragment.kt338–345; Brink has fixed per-show five-second rewind |
+| P17 | Configurable Up Next tap-to-play behaviour | Missing | PlaybackSettingsFragment.kt |
+| P18 | Whole-show Download all action | Missing | PodcastFragment.kt498; bounded selected-row download exists |
+| P19 | Edit show membership in smart playlists from show settings | Missing convenience | PodcastSettingsHomePage.kt268–283; rules editor already exists |
+| P20 | Ratings, network/podroll and show website navigation | Partial | PodcastFragment.kt800–836,933–935; publisher/category text exists |
+
+### Storage, files, appearance and portability
+
+| ID | Brink gap | Status | Evidence / scope |
+|---|---|---|---|
+| L01 | Select custom download storage and move existing downloads | Missing | settings/StorageSettingsPage.kt194–260 |
+| L02 | Explicit Fix downloads/reconciliation tool | Missing | StorageSettingsPage.kt |
+| L03 | User background refresh policy | Partial | StorageSettingsPage.kt278–303; Brink has bounded workers but limited policy controls |
+| L04 | Cellular streaming warning preference | Missing | StorageSettingsPage.kt278–303; download network constraints already exist |
+| L05 | OPML subscription export/share | Implemented in wave one | settings/ExportSettingsPage.kt; import exists |
+| L06 | OPML import by URL | Missing dedicated flow | ExportSettingsPage.kt; Brink imports a selected file |
+| L07 | Cloud Files upload, storage usage, remote playback and cross-device library | Missing | profile/cloud/* |
+| L08 | File rename/custom artwork/full file management | Partial | cloud/AddFilePage.kt, CloudFileBottomSheetFragment.kt; local audio import exists |
+| L09 | Files auto-upload/download/add-to-queue and post-play cloud/local removal rules | Missing | cloud/CloudSettingsPage.kt |
+| L10 | Video playback, PiP, audio-only video setting | Missing | player/view/video/*; PlaybackSettingsFragment.kt394–401 |
+| L11 | Episode-artwork preference by screen | Missing | settings/EpisodeArtworkConfigurationFragment.kt |
+| L12 | Refresh all publisher artwork tool | Missing | settings/AppearanceSettingsPage.kt |
+| L13 | App theme override and alternate app icons | Missing customization | AppearanceSettingsPage.kt; intentionally separate from Brink monochrome design |
+| L14 | Widget dynamic-colour preference and dark Up Next preference | Missing customization | AppearanceSettingsPage.kt; widgets/queue already exist |
+| L15 | Broad translations and native adaptive large-screen experience | Partial/unverified | Upstream localization and device layouts; Brink largely inline English; acceptance unverified |
+
+**Correction to earlier tracker:** user-controlled download pause/resume is NOT a confirmed Pocket Casts parity gap from inspected upstream code. It may be a useful Brink improvement, but do not claim Pocket Casts has it without evidence. Upstream stop-all/clear-errors overlaps controls Brink already has.
+
+### Search, transcripts, bookmarks and sharing
+
+| ID | Brink gap | Status | Evidence / scope |
+|---|---|---|---|
+| D01 | Global server episode search | Missing | servers/discover/GlobalServerSearch.kt; Brink episode search covers saved previews |
+| D02 | Curated collections, networks and richer regional/category discovery | Partial | discover/viewmodel/DiscoverViewModel.kt, NetworksGridViewModel.kt |
+| D03 | Read/submit show ratings | Missing | sync/SyncManager.kt140–142; podcast rating UI |
+| D04 | Transcript find text, next/previous match | Implemented in wave one | transcripts/TranscriptViewModel.kt344–508 |
+| D05 | Transcript sharing and passage-to-bookmark workflow | Partial | Same VM; selection and timed seeking already exist; some upstream access restrictions |
+| D06 | Transcript excerpt editing on bookmarks | Missing | player/view/bookmark/BookmarkTranscriptEditPage.kt |
+| D07 | Episode-level bookmark sort options | Partial | BookmarksSortByDialog.kt; Brink global search/sort exists, episode sheet fixed ordering |
+| D08 | Timestamp/bookmark share links and incoming Brink app links | Missing | reimagine/timestamp/ShareEpisodeTimestampFragment.kt; Brink shares plain publisher/audio URLs |
+| D09 | Podcast/episode visual share cards | Missing | reimagine/episode/*, podcast/* |
+| D10 | Clip range editor, preview and audio/video/link export, aspect-ratio formats | Missing | reimagine/clip/ShareClipViewModel.kt; sharing/CardType.kt |
+| D11 | Share/receive curated podcast lists | Missing | podcasts/view/share/ShareListCreateFragment.kt, ShareListIncomingFragment.kt |
+| D12 | Actionable notifications opening specific episode/show | Partial | Brink current release notification opens MainActivity generically |
+
+### Accounts, statistics and other devices
+
+| ID | Brink gap | Status | Evidence / scope |
+|---|---|---|---|
+| A01 | Brink account identity, recovery, deletion and device approval | Missing | account/*; own backend required |
+| A02 | Incremental Android/iOS queue, state, subscription, folder, playlist, bookmark/history sync | Missing | repositories/sync/SyncManager.kt; Drive snapshots do not merge |
+| A03 | Detailed listening/time-saved reports: speed, silence, skipping, auto-skip | Partial | settings/stats/StatsViewModel.kt; Brink total/history exist |
+| A04 | Shareable annual listening recap | Missing / rollout dependent | endofyear/ui/*, playback2026/* |
+| A05 | Google Cast remote playback, reconnect and queue/session ownership | Missing | repositories/chromecast/CastManagerImpl.kt |
+| A06 | Wear OS standalone playback/downloads/queue/files and phone auth handoff | Missing | wear/*, account/watchsync/WatchSync.kt; upstream access restrictions |
+| A07 | Dedicated Android Automotive app/settings/auth/distribution | Partial | automotive/*; Brink car service groundwork exists, car acceptance not completed |
+| A08 | Android TV client | Missing | tv/* |
+| A09 | Sonos account linking | Missing | profile/sonos/SonosAppLinkActivity.kt |
+| A10 | Tasker automation integration | Missing | modules/features/taskerplugin |
+| A11 | Connected web/desktop experience | Missing ecosystem | Not supplied by copying Android UI; depends on shared Brink sync service |
+
+### Source-present capabilities with unverified production rollout
+
+These must not be advertised as universally available Pocket Casts features solely from source inspection:
+
+- **Episode Chat:** Q&A, summaries/starter/follow-up prompts, streamed answers, source quotes/timestamp playback, history and deletion/undo. `features/chat/ChatViewModel.kt`, `EpisodeChatAccess.kt`; `EPISODE_CHAT` / free-beta flags and account/tier rules.
+- **Generated chapters:** `GeneratedChaptersAvailability.kt`; flag, subscription and user setting requirements.
+- **Server-generated/synced transcripts and audio-fingerprint timing correction:** `TranscriptManagerImpl.kt`, `FingerprintTimingManager.kt`; generated content/timing-map access restrictions.
+- **Listening heatmap:** `STATS_HEATMAP` is feature-flag controlled.
+- **Playback2026 recap:** debug default plus remote kill switch in Feature.kt. General yearly recap implementation exists, but current-year rollout is not established here.
+
+Hosted sync, search/catalogue, generated content and Chat require Brink-owned service equivalents. MPL client code does not grant use of Pocket Casts' private hosted APIs. Avoid copying account/billing/ads/referrals simply to tick parity boxes; prioritize user value and Brink's model.
+
+## Recommended next work, in order
+
+1. Validate current artwork correction, drag haptics, sheet entry, show open/back and edge-to-edge rendering manually on Pixel; measure on entry-level hardware before calling performance fixed. Add targeted timing around tap-to-audio and sheet entry if stalls persist. Do not use UI/simulator testing without user authorization.
+2. Finish daily local workflows: P01/P02 auto-queue rules + P04 queue undo/history, L05 OPML export, D04 transcript search, D12 notification targets.
+3. Add P08/P09 episode grouping/sorting and P12 configurable media controls; incremental storage reconciliation and data warnings. Keep ID queries paged. `BrinkBookmarksScreen.kt` still constructs a broad preview lookup; target/paginate it before scaling bookmark counts.
+4. Design incremental Android/iOS sync: identity, durable change log, stable IDs, tombstones, conflict rules, offline retries and account deletion. Do not implement snapshot replacement as live sync.
+5. Add Cast with explicit local/remote ownership and recovery. Then sharing/clip tools and richer stats. Video, Wear/TV and generated/AI features are later independent projects.
+
+## Work coordination for additional agents
+
+- Begin read-only; choose one bounded feature and publish file ownership before edits.
+- Do not concurrently modify `BrinkViewModel.kt`, `BrinkApp.kt`, `BrinkScreens.kt`, the manifest or shared codecs. Assign one integration owner for these files.
+- Separate workers can add isolated policy/parser tests or research a backend design without editing shared files.
+- Freeze all source edits before lint. Concurrent source mutation during Kotlin/FIR lint has caused false internal crashes.
+- No broad rewrite or feature removal without evidence. Existing data/restore and source-distribution tests are release requirements.
+
+## Verification commands and receipt
+
+Use one Gradle worker. Java: `/Applications/Android Studio.app/Contents/jbr/Contents/Home`. SDK: `/Users/gowthamoleti/Library/Android/sdk`.
+
+```sh
+cd /Users/gowthamoleti/Documents/brink-android
+ANDROID_HOME='/Users/gowthamoleti/Library/Android/sdk' JAVA_HOME='/Applications/Android Studio.app/Contents/jbr/Contents/Home' android/gradlew -p android :app:assembleDebug :app:testDebugUnitTest :app:lintDebug --max-workers=1 --console=plain
+```
+
+For release packaging add `:app:bundleRelease`. Debug APK is `android/app/build/outputs/apk/debug/app-debug.apk`. Install with `adb -s 2A231FDH2004TJ install -r ...` to preserve data, then `shell am start -W -n club.cred.brink/.MainActivity`.
+
+Latest verification receipt will be appended after the current integrated checks complete. Previous baseline before this batch:460 tests passed and lint had no errors. Current log: `/tmp/brink-artwork-drag-sheet.log`. One outdated assertion expected the wrong Vergecast default; it was updated to the new neutral-placeholder contract before the rerun. Do not describe it as an unfixed product failure.
+
+No UI, simulator, real-car or physical low-end-device acceptance has been performed in this batch. Android build/install is separate from visual and tactile verification.
+
+## References
+
+- Existing tracker: `docs/ANDROID_POCKET_CASTS_PARITY.md` (the pause/resume row is superseded by the correction above).
+- Auto/widgets/shortcuts details: `docs/ANDROID_AUTO_WIDGETS_SHORTCUTS_2026_11_09.md`.
+- Source reference: https://github.com/Automattic/pocket-casts-android/tree/154161cf16c31208406043d6fcf6c0188cb13bc8
+- Pocket Casts docs: https://support.pocketcasts.com/knowledge-base/pocket-casts-sync/ ; https://support.pocketcasts.com/knowledge-base/episode-transcripts/ ; https://support.pocketcasts.com/knowledge-base/sharing-podcasts-and-episodes/ ; https://support.pocketcasts.com/knowledge-base/apps/
+
+### Integrated receipt
+
+- Debug build and lint: BUILD SUCCESSFUL.
+- Host tests: 463; failures 0, errors 0, skipped 0.
+- Lint: 0 fatal, 0 errors, 130 warnings.
+- No UI verification; latest phone installation receipt follows separately.
+
+- Pixel7: install-r succeeded; activity launch returned Status:ok. Data retained. The latest artwork/drag/sheet changes are installed.
+- Phone copy: Downloads/Brink-Android-Agent-Handoff.md. Local copy is canonical for further agent work.
+
+## Follow-up work after initial handoff
+
+The user has now requested complete setting/feature parity. This remains an ongoing program, not a completed claim. Three local packets are being integrated: OPML export, active-transcript find/next/previous, and durable queue history. Root added playback behaviour preferences (awake/auto-open/speed-adjusted remaining) with strict additive backup/store support. These must pass the next integrated build before being reported as installed.
+
+Transcript reading has returned to its bounded player area. Publisher nested JSON word clocks and inline VTT timestamp markers are preserved; only actual publisher word clocks enable accurate word highlighting. Sentence-only timing remains sentence-level. Visible transcript alone samples controller position every40ms. Cache-v2 refreshes previously flattened transcript data once and retains legacy reading offline. Player pills now set fill and contrast-derived ink explicitly for both toggle states; secondary artwork controls are brighter/chromatic.
+
+**Sync architecture correction:** the iOS project already contains `Backend/sync/README.md`, a Cloudflare Worker/D1 implementation and `ProjectBrink/Service/BrinkSyncClient.swift`. Reuse these contracts. The iOS bridge currently exchanges follow/star/folder/setting/established queue data; progress/history/playlists/bookmarks/stats/files adapters remain authority gates. Do not assume accepted server namespaces mean completed iOS sync. Android must port canonical feed/entity identities, outbox/cursor/restore/account fences and the established queue format; experimental causal writes remain disabled. Missing Android configuration currently being requested: deployed sync API URL and Apple web Services ID/redirect configuration. No secrets should be supplied in chat.
+
+## Latest validated checkpoint — wave one
+
+- All three local packets integrated: OPML export (Profile/Library), active transcript search, and queue history/restore (Up Next/History).
+- Root player behaviour preferences persisted/backed-up and wired: keep awake, auto-open player (also voice/Resume), speed-adjusted remaining time.
+- Queue history restores through an own-UID custom session command; atomic main-looper pending-only edits preserve the current item and play state. Cold restore checks saved playback revision, play intent, callback request generation, restore epoch and history-clear serial. Refreshes cold Resume/launcher eligibility. Resolver reuses one progress snapshot. Metadata is bounded before any queue change, with explicit failure instead of truncation. Undo-capture failure is surfaced separately from successful queue restore.
+- Exact publisher word timing is now parsed and cached-v2; old flattened caches refresh once while legacy content remains usable offline. Sentence-only timing still cannot produce exact word alignment.
+- Validation: 508 tests; 0 failures / 0 errors / 0 skipped. Lint 0 errors, 130 warnings. Debug APK + unsigned release AAB built. All18 MPL-covered sources/notices match both packages byte-for-byte.
+- No visual, tactile, real-car, simulator or low-end hardware acceptance performed.
+- Next concrete work packets, contracts and race tests: `docs/ANDROID_PARITY_IMPLEMENTATION_PLAN.md`.
+- Autonomous parity goal active at user’s explicit instruction to continue without routine involvement. Do not mark complete until the audited applicable backlog and validation are actually complete. External Android Apple web-auth setup remains unavailable; endpoint itself is healthy and known.

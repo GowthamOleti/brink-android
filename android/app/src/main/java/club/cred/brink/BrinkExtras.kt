@@ -1,6 +1,10 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 import android.content.Intent
 import android.net.Uri
 import android.speech.tts.TextToSpeech
@@ -83,35 +87,85 @@ fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBackup: () -> Unit
     var editing by rememberSaveable { mutableStateOf(false) }
     var name by rememberSaveable { mutableStateOf("") }
     var topicsOpen by rememberSaveable { mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = LocalBrinkPageTopInset.current + 24.dp, bottom = LocalBrinkPageBottomInset.current + 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item { Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Default.AccountCircle, null, Modifier.size(64.dp))
+    val enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed && profile.loaded
+    val scope = rememberCoroutineScope()
+    var exportingSubscriptions by rememberSaveable { mutableStateOf(false) }
+    val canExport by rememberUpdatedState(enabled)
+    val exportSubscriptions = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/x-opml")) { uri ->
+        if (uri == null) exportingSubscriptions = false
+        else scope.launch {
+            try {
+                check(canExport) { "Wait for your library to finish loading or restoring, then try exporting again." }
+                val count = BrinkOpmlExport.export(context.applicationContext, uri)
+                model.message("Exported $count podcast ${if (count == 1) "subscription" else "subscriptions"}.")
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                model.message(failure.message?.take(180) ?: "Subscriptions could not be exported. Try saving the file again.")
+            } finally { exportingSubscriptions = false }
+        }
+    }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp,
+        top = LocalBrinkPageTopInset.current + 24.dp, bottom = LocalBrinkPageBottomInset.current + 24.dp)) {
+        item { BrinkSettingsSection("Your profile") {
+            Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(Icons.Default.AccountCircle, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.onSurface)
                 Text(profile.displayName.ifBlank { "Brink Listener" }, style = MaterialTheme.typography.headlineMedium)
-                Text("On this device · backed up with your library")
-                TextButton(onClick = { haptic(false); name = profile.displayName; editing = true }) { Text("Edit name") }
+                Text("On this device · backed up with your library", style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FilledTonalButton(onClick = { haptic(false); name = profile.displayName; editing = true }, enabled = enabled,
+                    modifier = Modifier.heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
+                    Icon(Icons.Default.Edit, null); Spacer(Modifier.width(8.dp)); Text("Edit name")
+                }
             }
         } }
-        item { Text("Your listening", style = MaterialTheme.typography.titleLarge) }
-        item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text("${state.totalListeningMs / 60_000}", style = MaterialTheme.typography.headlineMedium); Text("minutes listened") } }
-            Card(Modifier.weight(1f)) { Column(Modifier.padding(16.dp)) { Text("${state.history.size}", style = MaterialTheme.typography.headlineMedium); Text("episodes in history") } }
+        item { BrinkSettingsSection("Your listening") {
+            ListItem(headlineContent = { Text("${state.totalListeningMs / 60_000} minutes listened") },
+                supportingContent = { Text("${state.history.size} episodes in listening history") },
+                leadingContent = { Icon(Icons.Default.Headphones, null) },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
+            ListItem(headlineContent = { Text("${state.followed.size} followed shows") },
+                supportingContent = { Text("${state.liked.size} liked episodes · ${state.bookmarks.size} bookmarks") },
+                leadingContent = { Icon(Icons.Default.LibraryMusic, null) },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
         } }
-        item { Text("${state.followed.size} followed shows · ${state.liked.size} liked episodes · ${state.bookmarks.size} bookmarks") }
-        item { ProfileAction("Your interests", profile.topics.sorted().joinToString().ifBlank { "Choose your topics" }, Icons.Default.Interests) { topicsOpen = !topicsOpen } }
-        if (topicsOpen) items(brinkTopics.chunked(2)) { row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEach { topic -> BrinkSelectionChip(selected = topic in profile.topics, onClick = { extras.setTopics(toggle(profile.topics, topic)) }, label = { Text(topic) }, modifier = Modifier.weight(1f)) } } }
-        item { ProfileAction("Import podcasts", "Bring subscriptions from an OPML file", Icons.Default.FileOpen, onImport) }
-        item { ProfileAction("Library Backup", "Google Drive backups and portable file copies", Icons.Default.SaveAlt, onBackup) }
-        item { ProfileAction("Restore library", "Choose a Brink Android backup", Icons.Default.Restore, onRestore) }
-        item { ProfileAction("Settings", "Appearance, haptics and playback", Icons.Default.Settings, onSettings) }
-        item { ProfileAction("Personalize again", "Repeat the welcome and topic setup", Icons.Default.AutoAwesome) { extras.resetOnboarding() } }
-        item { ProfileAction("Privacy policy", "Read Brink's privacy policy", Icons.Default.PrivacyTip) { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") } }
-        item { ProfileAction("About Brink", "Visit the Brink website", Icons.Default.Info) { openBrinkLink(context, "https://www.gowthamoleti.com/brink") } }
-        item { Text("Your library works offline. Connect Google Drive in Library Backup to save a recovery copy for another Android phone.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        item { BrinkSettingsSection("Interests", "Choose topics to personalize discovery") {
+            BrinkSettingsAction("Your topics", profile.topics.sorted().joinToString().ifBlank { "Choose your interests" }, Icons.Default.Interests, enabled) { topicsOpen = !topicsOpen }
+            if (topicsOpen) FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                brinkTopics.forEach { topic -> BrinkSelectionChip(selected = topic in profile.topics,
+                    enabled = enabled, onClick = { haptic(false); extras.setTopics(toggle(profile.topics, topic)) }, label = { Text(topic) }) }
+            }
+        } }
+        item { BrinkSettingsSection("Library") {
+            BrinkSettingsAction("Import podcasts", "Bring subscriptions from an OPML file", Icons.Default.FileOpen, enabled, onImport)
+            BrinkSettingsAction(if (exportingSubscriptions) "Exporting podcasts…" else "Export podcasts",
+                "Save followed podcast subscriptions as an OPML file", Icons.Default.FileUpload, enabled && !exportingSubscriptions) {
+                exportingSubscriptions = true
+                try { exportSubscriptions.launch("Brink-subscriptions.opml") }
+                catch (_: Exception) {
+                    exportingSubscriptions = false
+                    model.message("The file picker could not open. Please try exporting again.")
+                }
+            }
+            BrinkSettingsAction("Library Backup", "Google Drive backups and portable recovery files", Icons.Default.SaveAlt, enabled, onBackup)
+            BrinkSettingsAction("Restore library", "Choose a Brink Android backup", Icons.Default.Restore,
+                !state.restoring && !state.bulkWorking, onRestore)
+        } }
+        item { BrinkSettingsSection("App") {
+            BrinkSettingsAction("Settings", "Playback, downloads and preferences", Icons.Default.Settings, enabled, onSettings)
+            BrinkSettingsAction("Personalize again", "Repeat the welcome and topic setup", Icons.Default.AutoAwesome, enabled) { extras.resetOnboarding() }
+        } }
+        item { BrinkSettingsSection("About & privacy") {
+            BrinkSettingsAction("Privacy policy", "How Brink handles your information", Icons.Default.PrivacyTip) { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") }
+            BrinkSettingsAction("About Brink", "Visit the Brink website", Icons.Default.Info) { openBrinkLink(context, "https://www.gowthamoleti.com/brink") }
+        }
+            Text("Your library works offline. Connect Google Drive in Library Backup to save a recovery copy for another Android phone.",
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
     if (editing) AlertDialog(onDismissRequest = { editing = false }, title = { Text("Your name") },
         text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text("Name") }) },
-        confirmButton = { TextButton(onClick = { haptic(true); extras.updateName(name); editing = false }) { Text("Save") } },
+        confirmButton = { TextButton(enabled = enabled, onClick = { haptic(true); extras.updateName(name); editing = false }) { Text("Save") } },
         dismissButton = { TextButton(onClick = { editing = false }) { Text("Cancel") } })
 }
 

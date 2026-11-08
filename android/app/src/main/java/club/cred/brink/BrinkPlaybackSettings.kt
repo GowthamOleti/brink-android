@@ -23,6 +23,9 @@ data class BrinkPlaybackSettings(
     val bookmarkConfirmationSound: Boolean = true,
     val skipBackSeconds: Int = 30,
     val skipForwardSeconds: Int = 30,
+    val keepScreenAwake: Boolean = false,
+    val autoOpenPlayer: Boolean = true,
+    val adjustRemainingTime: Boolean = false,
 ) {
     val skipSilence: Boolean get() = trimMode != BrinkTrimMode.Off
     fun validated(): BrinkPlaybackSettings = apply {
@@ -47,7 +50,9 @@ class BrinkPlaybackSettingsStore(context: Context) {
             action("headphoneNext", BrinkHeadphoneAction.SkipForward),
             preferences.getBoolean("bookmarkConfirmationSound", true),
             preferences.getInt("skipBackSeconds", 30).takeIf { it in 5..120 } ?: 30,
-            preferences.getInt("skipForwardSeconds", 30).takeIf { it in 5..120 } ?: 30)
+            preferences.getInt("skipForwardSeconds", 30).takeIf { it in 5..120 } ?: 30,
+            preferences.getBoolean("keepScreenAwake", false), preferences.getBoolean("autoOpenPlayer", true),
+            preferences.getBoolean("adjustRemainingTime", false))
     }
     fun save(value: BrinkPlaybackSettings) {
         value.validated()
@@ -55,7 +60,9 @@ class BrinkPlaybackSettingsStore(context: Context) {
             .putString("trimMode", value.trimMode.name).putBoolean("volumeBoost", value.volumeBoost)
             .putString("headphonePrevious", value.headphonePrevious.name).putString("headphoneNext", value.headphoneNext.name)
             .putBoolean("bookmarkConfirmationSound", value.bookmarkConfirmationSound)
-            .putInt("skipBackSeconds", value.skipBackSeconds).putInt("skipForwardSeconds", value.skipForwardSeconds).commit()) { "Playback settings could not be saved" }
+            .putInt("skipBackSeconds", value.skipBackSeconds).putInt("skipForwardSeconds", value.skipForwardSeconds)
+            .putBoolean("keepScreenAwake", value.keepScreenAwake).putBoolean("autoOpenPlayer", value.autoOpenPlayer)
+            .putBoolean("adjustRemainingTime", value.adjustRemainingTime).commit()) { "Playback settings could not be saved" }
     }
 }
 
@@ -138,5 +145,12 @@ internal class BrinkHeadphoneControls(
         closed = true
         releaseTone?.cancel(); releaseTone = null
         runCatching { tone?.release() }; tone = null
+    }
+}
+
+internal object BrinkPlaybackTimeDisplay {
+    fun remaining(positionMs: Long, durationMs: Long, speed: Float, adjust: Boolean): Long {
+        val remaining = (durationMs.coerceAtLeast(0) - positionMs.coerceAtLeast(0)).coerceAtLeast(0)
+        return if (adjust && speed.isFinite() && speed in .5f..5f) (remaining / speed.toDouble()).toLong() else remaining
     }
 }

@@ -127,7 +127,7 @@ class BrinkRepository(context: Context) {
     suspend fun addFeed(url: String): Show = withContext(Dispatchers.IO) {
         val normalized = https(url)
         val existing = cachedShows().firstOrNull { it.feedUrl == normalized }
-        refresh(existing ?: Show("feed-" + BrinkFeedParser.stableId(normalized), "Podcast", "", "Podcast", "", R.drawable.vergecast, emptyList(), normalized))
+        refresh(existing ?: Show("feed-" + BrinkFeedParser.stableId(normalized), "Podcast", "", "Podcast", "", R.drawable.brink_podcast_placeholder, emptyList(), normalized))
     }
     private fun searchCacheKey(query: String) = "in|40|${BrinkSearchPolicy.requestKey(query)}"
     internal fun cachedSearch(query: String): List<Show>? = directoryCache.get(searchCacheKey(query))
@@ -166,7 +166,7 @@ class BrinkRepository(context: Context) {
             val feed = row.optString("feedUrl").takeIf { it.startsWith("https://") || it.startsWith("http://") } ?: return@mapNotNull null
             val old = cached[feed]
             Show(old?.id ?: "itunes-${row.optLong("collectionId")}", row.optString("collectionName"), row.optString("artistName"),
-                row.optJSONArray("genres")?.optString(0) ?: "Podcast", old?.description.orEmpty(), old?.artwork ?: R.drawable.vergecast,
+                row.optJSONArray("genres")?.optString(0) ?: "Podcast", old?.description.orEmpty(), old?.artwork ?: R.drawable.brink_podcast_placeholder,
                 old?.episodes.orEmpty(), feed, row.optString("artworkUrl600").ifBlank { row.optString("artworkUrl100") })
         }.distinctBy { it.feedUrl }
     }
@@ -191,7 +191,9 @@ class BrinkRepository(context: Context) {
     }
 
     suspend fun transcript(episode: Episode): List<TranscriptCue> = cancellablePublisherRequest { register ->
-        val file = File(app.cacheDir, "transcript-${BrinkFeedParser.stableId(episode.id)}.json")
+        val identity = BrinkFeedParser.stableId(episode.id)
+        val file = File(app.cacheDir, "transcript-v2-$identity.json")
+        val legacy = File(app.cacheDir, "transcript-$identity.json")
         var lastFailure: Exception? = null
         if (file.exists()) {
             val cached = try { parseTranscript(BrinkTranscriptCache.read(file)) }
@@ -204,10 +206,17 @@ class BrinkRepository(context: Context) {
                 val cues = parseTranscript(fetch(source, register))
                 if (cues.isNotEmpty()) {
                     BrinkTranscriptCache.write(file, cues)
+                    legacy.delete()
                     return@cancellablePublisherRequest cues
                 }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (failure: Exception) { lastFailure = failure }
+        }
+        // Old caches lost nested word clocks. Refresh them once, but retain offline reading
+        // if the publisher is unavailable rather than destroying an existing transcript.
+        if (legacy.exists()) {
+            val cached = runCatching { parseTranscript(BrinkTranscriptCache.read(legacy)) }.getOrNull()
+            if (!cached.isNullOrEmpty()) return@cancellablePublisherRequest cached
         }
         if (lastFailure != null) throw IllegalStateException("Publisher transcript could not load. Try again later.", lastFailure)
         error("This publisher has not provided a transcript for this episode.")
@@ -252,23 +261,16 @@ class BrinkRepository(context: Context) {
             val text = raw.trim().removePrefix("\uFEFF")
             if (text.startsWith("{") || text.startsWith("[")) {
                 val json = if (text.startsWith("[")) JSONArray(text) else JSONObject(text).let { root ->
-                    root.optJSONArray("segments") ?: root.optJSONArray("transcript") ?: root.optJSONObject("transcript")?.optJSONArray("segments") ?: JSONArray()
+                    root.optJSONArray("words") ?: root.optJSONArray("segments") ?: root.optJSONArray("transcript") ?: root.optJSONObject("transcript")?.let { it.optJSONArray("words") ?: it.optJSONArray("segments") } ?: JSONArray()
                 }
-                return (0 until json.length()).mapNotNull { i ->
-                    val cue = json.optJSONObject(i) ?: return@mapNotNull null
-                    val words = BrinkFeedParser.clean(cue.optString("text").ifBlank { cue.optString("body") })
-                    if (words.isBlank()) return@mapNotNull null
-                    val start = if (cue.has("startMs")) cue.optLong("startMs") else (cue.optDouble("startTime", cue.optDouble("start", 0.0)) * 1000).toLong()
-                    val end = if (cue.has("endMs")) cue.optLong("endMs") else (cue.optDouble("endTime", cue.optDouble("end", start / 1000.0 + cue.optDouble("duration", 0.0))) * 1000).toLong()
-                    TranscriptCue(start.coerceAtLeast(0), end.coerceAtLeast(start), words)
-                }.sortedBy { it.startMs }
+                return BrinkTranscriptWordTiming.json(json)
             }
             val timing = Regex("(?m)^\\s*((?:\\d+:)?\\d{1,2}:\\d{2}[.,]\\d{1,3})\\s*-->\\s*((?:\\d+:)?\\d{1,2}:\\d{2}[.,]\\d{1,3})[^\\r\\n]*[\\r\\n]+")
             val matches = timing.findAll(text).toList()
-            if (matches.isNotEmpty()) return matches.mapIndexedNotNull { index, match ->
+            if (matches.isNotEmpty()) return matches.flatMapIndexed { index, match ->
                 val end = if (index + 1 < matches.size) matches[index + 1].range.first else text.length
-                val words = BrinkFeedParser.clean(text.substring(match.range.last + 1, end).trim().replace(Regex("\\n\\s*\\d+\\s*$"), ""))
-                words.takeIf { it.isNotBlank() }?.let { TranscriptCue(BrinkFeedParser.timeMs(match.groupValues[1]), BrinkFeedParser.timeMs(match.groupValues[2]), it) }
+                val body = text.substring(match.range.last + 1, end).trim().replace(Regex("\\n\\s*\\d+\\s*$"), "")
+                BrinkTranscriptWordTiming.vtt(BrinkFeedParser.timeMs(match.groupValues[1]), BrinkFeedParser.timeMs(match.groupValues[2]), body)
             }
             val words = BrinkFeedParser.clean(text)
             return if (words.isBlank()) emptyList() else listOf(TranscriptCue(0, 0, words))

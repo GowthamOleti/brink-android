@@ -6,12 +6,12 @@ import org.junit.Test
 
 class BrinkCatalogCodecTest {
     private fun episode(id: String = "episode", notes: String = "<p>Notes 😀 हिन्दी తెలుగు</p>") =
-        Episode(id, "show", "Episode", "Show", "Plain description", "https://example.com/audio.mp3", 3600, "Nov 8", R.drawable.vergecast,
+        Episode(id, "show", "Episode", "Show", "Plain description", "https://example.com/audio.mp3", 3600, "Nov 8", R.drawable.brink_podcast_placeholder,
             artworkUrl = "https://example.com/episode.jpg", feedUrl = "https://example.com/feed", guid = "opaque:guid|😀", publishedAt = 123456,
             transcriptUrls = listOf("https://example.com/transcript.vtt"),
             chapters = listOf(Chapter(1000, "Topic", "https://example.com/article", "https://example.com/chapter.jpg")),
             link = "https://example.com/episode", chaptersUrl = "https://example.com/chapters.json", notesHtml = notes)
-    private fun show(episodes: List<Episode>) = Show("show", "Show", "Publisher", "Technology", "Description", R.drawable.vergecast,
+    private fun show(episodes: List<Episode>) = Show("show", "Show", "Publisher", "Technology", "Description", R.drawable.brink_podcast_placeholder,
         episodes, "https://example.com/feed", "https://example.com/show.jpg")
 
     @Test fun separateHeaderAndEpisodeRoundtripEveryFieldWithoutRewritingStableIds() {
@@ -82,6 +82,21 @@ class BrinkCatalogCodecTest {
         val ui = BrinkCatalogCodec.uiEpisode(original)
         assertFalse(ui.detailsLoaded); assertSame(ui, BrinkCatalogCodec.uiEpisode(ui))
         assertEquals("", ui.notesHtml); assertTrue(ui.chapters.isEmpty())
+    }
+
+    @Test fun oldForeignPublisherFallbackIsRepairedOnReadWithoutChangingIdentityOrRemoteArtwork() {
+        val original = show(listOf(episode()))
+        val header = BrinkCatalogCodec.header(original).put("artwork", R.drawable.vergecast)
+        val row = BrinkCatalogCodec.episode(original.episodes.single()).put("artwork", R.drawable.vergecast)
+        val repaired = BrinkCatalogCodec.show(header, listOf(BrinkCatalogCodec.episode(row, header)))
+        assertEquals(original, repaired)
+    }
+    @Test fun seededArtworkComesFromOwnerNotBuildSpecificResourceIntegers() {
+        for (id in listOf("vergecast", "masters", "dailybreak", "global-news", "local-files")) {
+            val header = BrinkCatalogCodec.header(show(emptyList())).put("id", id).put("artwork", -123)
+            assertEquals(BrinkArtworkFallback.forShow(id), BrinkCatalogCodec.show(header, emptyList()).artwork)
+        }
+        assertEquals(R.drawable.brink_podcast_placeholder, BrinkArtworkFallback.forShow("global-news"))
     }
 
 }

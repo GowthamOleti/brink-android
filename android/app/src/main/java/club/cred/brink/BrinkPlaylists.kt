@@ -36,8 +36,8 @@ private fun CreatePlaylistDialog(onDismiss: () -> Unit, onCreate: (String) -> Un
 internal fun PlaylistPicker(state: BrinkState, model: BrinkViewModel, onClose: () -> Unit = { model.requestPlaylist(null) }) {
     var creating by rememberSaveable { mutableStateOf(false) }
     val haptic = LocalBrinkHaptic.current
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalBrinkPageBottomInset.current + 32.dp)) {
-        item { TextButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null); Text("Back") } }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = LocalBrinkPageTopInset.current + 16.dp, bottom = LocalBrinkPageBottomInset.current + 32.dp)) {
+        item { FilledTonalIconButton(onClick = onClose, shapes = IconButtonDefaults.shapes(), modifier = Modifier.padding(start = 16.dp).size(48.dp)) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }
         item { SectionHeading("Add to playlist") }
         item { PrimaryAction("New playlist", Icons.Default.Add, Modifier.padding(horizontal = 24.dp)) { creating = true } }
         items(state.playlists, key = { it.id }) { playlist ->

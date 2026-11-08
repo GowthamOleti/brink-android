@@ -1,0 +1,7 @@
+<resources>
+    <color name="brink_widget_surface">#F4F4F4</color><color name="brink_widget_ink">#151515</color>
+    <color name="brink_widget_muted">#686868</color><color name="brink_widget_button">#E4E4E4</color>
+    <color name="brink_widget_accent">#151515</color><color name="brink_widget_accent_ink">#FFFFFF</color>
+    <string name="brink_widget_compact_label">Brink · Compact player</string><string name="brink_widget_wide_label">Brink · Playback controls</string>
+    <string name="brink_widget_description">Resume your podcast, pause, or skip without opening Brink.</string>
+</resources>

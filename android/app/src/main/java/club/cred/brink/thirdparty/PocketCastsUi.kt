@@ -148,10 +148,10 @@ internal fun PocketPlayerControls(playing: Boolean, buffering: Boolean, enabled:
     }
 }
 
-/** Compose adaptation of MiniPlayer's artwork, transport, progress and Up Next action. */
+/** Compose adaptation of MiniPlayer's artwork, transport and Up Next action. */
 @Composable
 internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean, buffering: Boolean,
-    progress: Float, queueCount: Int, artwork: @Composable () -> Unit, animateProgress: Boolean = true,
+    queueCount: Int, artwork: @Composable () -> Unit,
     compact: Boolean = false, inset: Boolean = true, enabled: Boolean = true, modifier: Modifier = Modifier,
     skipForwardSeconds: Int = 30,
     onOpen: () -> Unit, onPlayPause: () -> Unit, onSkipForward: () -> Unit, onQueue: () -> Unit) {
@@ -161,7 +161,7 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
             toolbarContainerColor = brinkFloatingContainerColor(tint), toolbarContentColor = MaterialTheme.colorScheme.onSurface),
         contentPadding = PaddingValues(0.dp), expandedShadowElevation = 0.dp,
         modifier = modifier.fillMaxWidth().then(if (inset) Modifier.padding(horizontal = 16.dp, vertical = 4.dp) else Modifier)
-            .height(if (compact) 64.dp else 76.dp)
+            .height(64.dp)
             .shadow(6.dp, FloatingToolbarDefaults.ContainerShape, clip = false)
             .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, tint)
             .clickable(enabled = enabled, role = Role.Button, onClick = onOpen)) {
@@ -184,11 +184,6 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
                 PocketMiniTransportGroup(playing, buffering, queueCount, false, enabled,
                     onPlayPause, onSkipForward, onQueue, skipForwardSeconds)
             }
-            if (buffering) LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth().height(8.dp),
-                color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.primaryContainer)
-            else LinearWavyProgressIndicator(progress = { progress.coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth().height(8.dp),
-                color = MaterialTheme.colorScheme.primary, trackColor = MaterialTheme.colorScheme.primaryContainer,
-                amplitude = { 1f }, waveSpeed = if (playing && animateProgress) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp)
         }
     }
 }

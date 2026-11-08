@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import coil3.imageLoader
 import coil3.request.ImageRequest
+import coil3.request.CachePolicy
 import coil3.request.SuccessResult
 import coil3.request.allowHardware
 import coil3.toBitmap
@@ -22,6 +23,11 @@ internal fun rememberArtworkColors(resource: Int, artworkUrl: String): ColorSche
     return key(resource, artworkUrl) { loadArtworkColors(resource, artworkUrl, ArtworkSurface.Pastel) }
 }
 
+/** Inbox covers already own image loading; deriving button tones never starts another fetch. */
+@Composable
+internal fun rememberInboxButtonColors(resource: Int, artworkUrl: String): ColorScheme =
+    key(resource, artworkUrl) { loadArtworkColors(resource, artworkUrl, ArtworkSurface.Pastel, cacheOnly = true) }
+
 @Composable
 internal fun rememberShowColors(resource: Int, artworkUrl: String): ColorScheme =
     key(resource, artworkUrl) { loadArtworkColors(resource, artworkUrl, ArtworkSurface.Show) }
@@ -35,7 +41,7 @@ private enum class ArtworkSurface { Pastel, Show, Carousel }
 private val artworkColorCache = android.util.LruCache<String, BrinkArtworkSwatch>(64)
 
 @Composable
-private fun loadArtworkColors(resource: Int, artworkUrl: String, surface: ArtworkSurface): ColorScheme {
+private fun loadArtworkColors(resource: Int, artworkUrl: String, surface: ArtworkSurface, cacheOnly: Boolean = false): ColorScheme {
     val context = LocalContext.current.applicationContext
     val cacheKey = BrinkArtworkLoadSignals.key(resource, artworkUrl)
     val ready = remember(cacheKey) { mutableIntStateOf(0) }
@@ -49,7 +55,9 @@ private fun loadArtworkColors(resource: Int, artworkUrl: String, surface: Artwor
         var cacheable = false
         value = try {
             withContext(Dispatchers.IO) {
-                val request = ImageRequest.Builder(context).data(artwork).size(64).allowHardware(false).build()
+                val request = ImageRequest.Builder(context).data(artwork).size(64).allowHardware(false).apply {
+                    if (cacheOnly) { networkCachePolicy(CachePolicy.DISABLED); diskCachePolicy(CachePolicy.READ_ONLY) }
+                }.build()
                 val result = context.imageLoader.execute(request)
                 cacheable = result is SuccessResult
                 val image = (result as? SuccessResult)?.image ?: (context.imageLoader.execute(

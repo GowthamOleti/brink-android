@@ -6,24 +6,55 @@ Reference: pinned open-source Android revision `154161cf16c31208406043d6fcf6c018
 | --- | --- | --- |
 | Playback/session recovery | Implemented core | Device stress tests for audio focus, interrupted streams, process death and OEM power limits |
 | Streaming disk cache | Implemented bounded read-through cache | Measure hit rate and cold-start timing across slow networks |
-| Automatic downloads/cleanup | Implemented show/queue/playlist/follow sources, charging/network controls, bounded queue and management actions | Download engine pause/resume and broader scheduling controls |
+| Automatic downloads/cleanup | Implemented show/queue/playlist/follow sources, charging/network controls, bounded queue and management actions | Storage destination/move/repair tools and broader refresh/data policies; user pause/resume not confirmed as upstream parity |
 | Bulk actions | Implemented bounded selection, whole-show listened/archive actions | Remaining upstream contextual shortcuts |
-| Folders and smart playlists | Implemented local collections/rules | More filter dimensions, ordering options and sync |
+| Folders and smart playlists | Implemented local collections/rules | More filter dimensions, show grouping/ordering options and sync |
 | Playback effects/settings | Implemented speed, trim levels, voice boost, show overrides, skips and headphone actions | Real-device audio/remote regression matrix; upstream time-saved reporting |
 | Bedtime | Implemented presets, custom/count timers, fade, extension, restart, auto restart and shake | Screen-off/OEM sensor and boundary stress testing |
 | Bookmarks | Implemented episode sheet, notes, timestamp seeks and headphone capture | Cloud sync and additional bookmark sharing/export workflows |
 | Chapters/transcripts/show notes | Implemented core parsing, artwork and player display | Broader publisher-format fixtures and all upstream transcript interactions |
-| Up Next | Implemented durable queue, long-press reorder, bulk operations | Complete upstream queue history/shortcuts and cloud behavior |
+| Up Next | Implemented durable queue, long-press reorder, bulk operations | Remaining queue sorting/shortcuts and cloud behavior; queue history/restore now implemented |
 | Search/discovery | Implemented Brink search and discovery | Upstream catalogue breadth, recommendations and account-backed discovery |
 | Show controls | Implemented follow, priority, notifications, listened/archive status and global/show retention | Remaining upstream show preferences |
-| Import/export | Implemented Brink backup/recovery and OPML subscription import | OPML export and broader external migration formats |
+| Import/export | Implemented Brink backup/recovery and OPML subscription import | Broader external migration formats; OPML export now implemented |
 | Accounts and cross-device sync | Missing | Identity, conflict resolution, playback/collection sync and backend service |
 | Cast | Missing | Route discovery, remote playback, recovery and queue synchronization |
-| Android Auto / Automotive | Partial native media session | Full browsable catalogue, voice search and driving-safe flows |
-| Widgets and shortcuts | Missing | Responsive widgets, launcher shortcuts and background refresh |
+| Android Auto / Automotive | Implemented bounded MediaLibraryService browsing, local search/voice and shared playback | DHU/real-car validation, exact global search/sort indexes and Automotive distribution acceptance |
+| Widgets and shortcuts | Implemented compact/wide widgets, static/dynamic/pinned shortcuts and event-driven refresh | Launcher/TalkBack/resize and physical low-end acceptance |
 | Wear OS / TV / desktop / web | Missing | Separate clients and shared synchronization |
 | Video and local file workflows | Partial local files | Video playback, PiP, audio/video switching and full file-management parity |
 | Statistics and listening history | Partial local totals/history | Detailed reports, time-saved statistics and synchronization |
 | Notifications/accessibility/localization | Partial | Full upstream interaction, TalkBack, large-text and language matrix |
 
 Archive, retention and download-management implementation details are in `ANDROID_ARCHIVE_AND_DOWNLOAD_MANAGEMENT_2026_11_09.md`. Remaining batches should validate the local behavior on entry-level hardware and add the service/device features above. Keep catalogue work off the main thread, ID queries paged, queues bounded and automatic network/storage work opt-in for low-end phones.
+
+## Code audit — 9 November 2026
+
+This is a source inspection of the current Android checkout, checked against Pocket Casts' official feature documentation. Implemented means a code path exists, not that every device/publisher case has passed acceptance. Latest full host verification before this audit: 451 tests passed; lint 0 errors / 130 warnings. No UI, real-car or entry-level hardware acceptance was performed.
+
+### Confirmed gaps
+
+- **Live account sync:** Drive uploads/restores backup snapshots; it does not merge playback, subscriptions, queue, folders, playlists or bookmarks between Android and iOS. Requires Brink-owned identity/backend, durable incremental changes, tombstones and conflict rules. Pocket Casts source does not supply access to their hosted service.
+- **Automatic Up Next rules:** Show preferences have priority, notifications and automatic download options, but no auto-add toggle, insertion position, queue cap or overflow policy. Manual/durable queues and auto-download of queued items already exist.
+- **Google Cast:** No Cast sender/session/remote queue integration in dependencies, manifest or playback ownership. Bluetooth/system audio routing is separate.
+- **Download controls:** Existing DownloadManager adapter supports bounded admission, retry/cancel/cleanup, waiting reasons and metered override. Custom storage/move/repair and richer data/refresh preferences remain missing. User pause/resume is not confirmed as a Pocket Casts feature and must not be counted as proven parity.
+- **Search depth:** Directory search fetches up to 40 podcast matches for India; discovery has regional charts. Episode search works over saved catalogue previews, not a global episode directory. Car search is intentionally windowed. No transcript find-in-text UI.
+- **Sharing and inbound links:** Player shares episode text + publisher/audio URL. No clip editor/export, timestamp-aware Brink share links or incoming HTTP app-link resolver in MainActivity's manifest filters.
+- **Portability:** OPML import and Brink backup/Drive recovery exist; OPML subscription export does not. Local audio import exists; full video/PiP/audio-video switching and cloud file workflows do not.
+- **Statistics:** Profile exposes total listening minutes/history; no detailed per-day/show reports or separately measured speed/silence time-saved reports.
+- **Other clients:** No Wear OS, Android TV or dedicated Automotive application module. MediaLibraryService provides car integration groundwork, not proof of standalone Automotive distribution readiness. No Brink Android-connected web/desktop client sync.
+- **Release coverage:** Most UI text remains inline English; no broad translation resources or dedicated adaptive tablet layout. TalkBack, large text, launcher resizing, screen-off/OEM behavior and physical low-memory acceptance remain unverified.
+
+### Recommended implementation order
+
+1. **Release confidence:** measure tap-to-audio latency, repeated show open/back behavior, long-library memory, interrupted playback, process death, offline restore and storage-full scenarios on an entry-level device. Validate car browse/resume and widget resizing separately. Keep operations paged and images sampled; do not raise heap limits.
+2. **Finish local daily use:** automatic Up Next rules with deterministic insertion/deduplication and safe caps; OPML export; transcript search with timestamp navigation; actionable new-release notifications opening the relevant episode/show. The current notification opens MainActivity generically. Prefer one coordinated bounded feed-refresh pipeline for notifications/downloads/queue automation.
+3. **Storage management:** add reconciliation/repair, storage destination and data-policy controls while retaining concurrency/storage limits and protecting current playback. User pause/resume is a potential Brink enhancement, not a verified upstream parity requirement.
+4. **Largest product expansion:** design incremental Android/iOS sync against Brink's own service, then implement it; add Cast with explicit local/remote player ownership and recovery. These are independent projects, not small UI additions.
+5. **Later expansion:** rich statistics, clips, video/PiP and companion clients after the phone release is stable.
+
+Reference documentation: [Sync](https://support.pocketcasts.com/knowledge-base/pocket-casts-sync/), [Up Next](https://support.pocketcasts.com/knowledge-base/up-next-continuous-playback/), [Transcripts](https://support.pocketcasts.com/knowledge-base/episode-transcripts/), [Sharing](https://support.pocketcasts.com/knowledge-base/sharing-podcasts-and-episodes/), [OPML export](https://support.pocketcasts.com/knowledge-base/exporting-an-opml/), [Supported apps](https://support.pocketcasts.com/knowledge-base/apps/).
+
+Expanded source-backed feature inventory and agent handoff: [ANDROID_AGENT_HANDOFF_2026_11_09.md](../ANDROID_AGENT_HANDOFF_2026_11_09.md). This supersedes earlier broad or speculative gap wording.
+
+Validated wave-one additions: OPML export, active transcript find/next/previous and publisher word timing, queue history/restore, player awake/auto-open/adjusted-time preferences. Latest host suite508 passed; lint0errors/130warnings; debug+release bundles built. See root handoff for limitations and next packets.

@@ -1,0 +1,152 @@
+package club.cred.brink
+
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.View
+import android.widget.RemoteViews
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
+
+internal class BrinkWidgetUpdateGate {
+    private var queued = false
+    @Synchronized fun request(schedule: () -> Unit) { if (!queued) { queued = true; schedule() } }
+    @Synchronized fun consume() { queued = false }
+}
+
+class BrinkCompactPlayerWidgetProvider : BrinkPlayerWidgetProvider()
+class BrinkWidePlayerWidgetProvider : BrinkPlayerWidgetProvider()
+open class BrinkPlayerWidgetProvider : AppWidgetProvider() {
+    override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) = BrinkPlayerWidgets.refresh(context)
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) = BrinkPlayerWidgets.refresh(context)
+    override fun onEnabled(context: Context) = BrinkPlayerWidgets.refresh(context)
+    override fun onDisabled(context: Context) = BrinkPlayerWidgets.refresh(context)
+    override fun onRestored(context: Context, oldWidgetIds: IntArray, newWidgetIds: IntArray) = BrinkPlayerWidgets.refresh(context)
+}
+
+/** One coalesced renderer for all widget instances. No clock runs when no widget or live playback exists. */
+internal object BrinkPlayerWidgets {
+    private val main = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val running = AtomicBoolean()
+    private val revision = AtomicLong()
+    private val gate = BrinkWidgetUpdateGate()
+    private data class Live(val state: BrinkWidgetLiveState, val at: Long)
+    @Volatile private var live: Live? = null
+    @Volatile private var blocked = false
+    @Volatile private var commandFailed = false
+    @Volatile private var app: Context? = null
+    private val render = Runnable { gate.consume(); app?.let(::flush) }
+    private val tick = object : Runnable { override fun run() { app?.let(::refresh) } }
+
+    fun publish(context: Context, liveState: BrinkWidgetLiveState) {
+        commandFailed = false
+        live = Live(liveState, SystemClock.elapsedRealtime())
+        refresh(context)
+    }
+    fun actionFailed(context: Context) { commandFailed = true; refresh(context) }
+    fun serviceStopped(context: Context) {
+        live = live?.let { it.copy(state = it.state.copy(playWhenReady = false, isPlaying = false)) }
+        refresh(context)
+    }
+    fun restoring(context: Context, active: Boolean) {
+        blocked = active
+        live = null
+        BrinkSurfaceArtwork.clear()
+        refresh(context)
+    }
+    fun refresh(context: Context) {
+        app = context.applicationContext
+        revision.incrementAndGet()
+        main.removeCallbacks(tick)
+        gate.request { main.postDelayed(render, 100) }
+    }
+    internal fun projectedPosition(value: BrinkWidgetLiveState, elapsed: Long): Long {
+        if (!value.isPlaying || value.error) return value.positionMs.coerceAtLeast(0)
+        val advance = (elapsed.coerceIn(0, 86_400_000) * value.playbackSpeed.coerceIn(.5f, 5f)).toLong()
+        val position = if (Long.MAX_VALUE - value.positionMs.coerceAtLeast(0) < advance) Long.MAX_VALUE else value.positionMs.coerceAtLeast(0) + advance
+        return if (value.durationMs > 0) position.coerceAtMost(value.durationMs) else position
+    }
+    private fun flush(context: Context) {
+        if (!running.compareAndSet(false, true)) return
+        scope.launch {
+            var completed = -1L
+            try {
+                do {
+                    val ticket = revision.get()
+                    val epoch = BrinkStorage.restoreEpoch()
+                    val manager = AppWidgetManager.getInstance(context)
+                    if (manager == null) { completed = ticket; break }
+                    val compact = manager.getAppWidgetIds(ComponentName(context, BrinkCompactPlayerWidgetProvider::class.java))
+                    val wide = manager.getAppWidgetIds(ComponentName(context, BrinkWidePlayerWidgetProvider::class.java))
+                    if (compact.isEmpty() && wide.isEmpty()) { completed = ticket; break }
+                    val latest = live
+                    val captured = latest?.state?.copy(positionMs = projectedPosition(latest.state, SystemClock.elapsedRealtime() - latest.at))
+                    val state = try { BrinkWidgetStateReader.read(context, captured, blocked).let { if (commandFailed && it.enabled) it.copy(phase = BrinkWidgetPhase.Error) else it } }
+                        catch (_: Exception) { BrinkWidgetState(title = "Open Brink", showTitle = "Your player could not be loaded", phase = BrinkWidgetPhase.Error) }
+                    val art = if (state.phase == BrinkWidgetPhase.Restoring) null else BrinkSurfaceArtwork.load(context, state.artworkUrl, state.artworkRes, 160)
+                    if (epoch != BrinkStorage.restoreEpoch() || ticket != revision.get()) continue
+                    compact.forEach { id -> if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) manager.updateAppWidget(id, views(context, id, state, art, compact = true, tall = false)) }
+                    wide.forEach { id ->
+                        val options = manager.getAppWidgetOptions(id)
+                        val tall = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 90) >= 160
+                        if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) {
+                            val remote = views(context, id, state, art, compact = false, tall = tall)
+                            if (!tall && options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320) < 300) remote.setViewVisibility(R.id.widget_art, View.GONE)
+                            manager.updateAppWidget(id, remote)
+                        }
+                    }
+                    completed = ticket
+                    if (latest?.state?.isPlaying == true && !blocked && !BrinkStorage.restoring) main.postDelayed(tick, 15_000)
+                } while (completed != revision.get())
+            } catch (_: Exception) { completed = revision.get() }
+            finally {
+                running.set(false)
+                if (completed != revision.get()) main.post(render)
+            }
+        }
+    }
+    internal fun views(context: Context, id: Int, state: BrinkWidgetState, bitmap: android.graphics.Bitmap?, compact: Boolean, tall: Boolean): RemoteViews {
+        val layout = if (compact) R.layout.brink_widget_compact else if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
+        return RemoteViews(context.packageName, layout).apply {
+            val open = BrinkWidgetIntents.open(context, id, state.episodeId)
+            setOnClickPendingIntent(R.id.widget_root, open)
+            setOnClickPendingIntent(R.id.widget_art, open)
+            setContentDescription(R.id.widget_art, if (state.episodeId == null) "Open Brink" else "Open ${state.title}")
+            if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.ic_launcher_foreground)
+            setImageViewResource(R.id.widget_play, if (state.pause) R.drawable.brink_widget_pause_icon else R.drawable.brink_widget_play_icon)
+            setContentDescription(R.id.widget_play, when {
+                state.phase == BrinkWidgetPhase.Restoring -> "Library restoring"
+                state.episodeId == null -> "Open Brink"
+                state.pause -> "Pause podcast"
+                state.phase == BrinkWidgetPhase.Error -> "Retry playback"
+                else -> "Play podcast"
+            })
+            setBoolean(R.id.widget_play, "setEnabled", state.phase != BrinkWidgetPhase.Restoring)
+            setFloat(R.id.widget_play, "setAlpha", if (state.phase == BrinkWidgetPhase.Restoring) .4f else 1f)
+            setOnClickPendingIntent(R.id.widget_play, if (state.episodeId == null) open else BrinkWidgetIntents.action(context, id, BrinkWidgetAction.PlayPause))
+            if (!compact) {
+                setTextViewText(R.id.widget_title, state.title)
+                setTextViewText(R.id.widget_detail, state.detail)
+                setOnClickPendingIntent(R.id.widget_title, open)
+                setOnClickPendingIntent(R.id.widget_detail, open)
+                setProgressBar(R.id.widget_progress, 1000, state.progress, state.phase == BrinkWidgetPhase.Buffering)
+                setViewVisibility(R.id.widget_progress, if (state.episodeId == null || state.phase == BrinkWidgetPhase.Restoring) View.INVISIBLE else View.VISIBLE)
+                listOf(R.id.widget_back to BrinkWidgetAction.Back, R.id.widget_forward to BrinkWidgetAction.Forward).forEach { (view, action) ->
+                    setBoolean(view, "setEnabled", state.enabled)
+                    setFloat(view, "setAlpha", if (state.enabled) 1f else .4f)
+                    setOnClickPendingIntent(view, BrinkWidgetIntents.action(context, id, action))
+                }
+            }
+        }
+    }
+}

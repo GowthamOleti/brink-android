@@ -198,6 +198,7 @@ internal object BrinkPlaybackSettingsBackupCodec {
             .put("headphonePrevious", value.headphonePrevious.name).put("headphoneNext", value.headphoneNext.name)
             .put("bookmarkConfirmationSound", value.bookmarkConfirmationSound)
             .put("skipBackSeconds", value.skipBackSeconds).put("skipForwardSeconds", value.skipForwardSeconds)
+            .put("keepScreenAwake", value.keepScreenAwake).put("autoOpenPlayer", value.autoOpenPlayer).put("adjustRemainingTime", value.adjustRemainingTime)
     }
     fun decode(value: JSONObject): BrinkPlaybackSettings {
         fun number(key: String, default: Number): Number {
@@ -220,7 +221,8 @@ internal object BrinkPlaybackSettingsBackupCodec {
             headphonePrevious = BrinkHeadphoneAction.valueOf(text("headphonePrevious", BrinkHeadphoneAction.SkipBack.name)),
             headphoneNext = BrinkHeadphoneAction.valueOf(text("headphoneNext", BrinkHeadphoneAction.SkipForward.name)),
             bookmarkConfirmationSound = flag("bookmarkConfirmationSound", true), skipBackSeconds = count("skipBackSeconds"),
-            skipForwardSeconds = count("skipForwardSeconds")).validated()
+            skipForwardSeconds = count("skipForwardSeconds"), keepScreenAwake = flag("keepScreenAwake", false),
+            autoOpenPlayer = flag("autoOpenPlayer", true), adjustRemainingTime = flag("adjustRemainingTime", false)).validated()
     }
     fun fromDocument(document: JSONObject): BrinkPlaybackSettings {
         if (document.has("playbackSettings")) return decode(document.opt("playbackSettings") as? JSONObject

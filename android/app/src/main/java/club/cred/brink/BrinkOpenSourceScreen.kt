@@ -58,7 +58,7 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = LocalBrinkPageTopInset.current + 16.dp, bottom = LocalBrinkPageBottomInset.current + 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item { TextButton(onClick = { feedback(BrinkHaptic.Press); onBack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null); Text("Back to Settings") } }
         item { Text("Open source licenses", style = MaterialTheme.typography.headlineSmall) }
-        item { Text("Pocket Casts Android adaptations, Google Sans and Haze backdrop blur. Licenses, notices and every exact adapted source file are included below.") }
+        item { Text("Licences and notices for open-source software included in Brink. Included source files are available below.") }
         item {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 files.forEachIndexed { index, file -> BrinkSelectionChip(selected = selected == index, onClick = { selected = index }, label = { Text(file.first) }) }

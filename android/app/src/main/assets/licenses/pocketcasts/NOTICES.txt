@@ -100,3 +100,14 @@ choices from AutoDownloadLimitSetting.kt. Brink retains Android DownloadManager
 and its own durable lightweight waiting queue, rather than importing upstream's
 WorkManager transfer engine, accounts or analytics. Both modified MPL sources
 are bundled exactly with the app; original source hashes are in the manifest.
+
+Android Auto browse policy
+
+PocketCastsAutoBrowsePolicy.kt adapts BrowseTreeProvider.kt and auto/AutoConverter.kt
+at the pinned revision. Brink retains recent/current and Up Next identity rules,
+completion metadata and archived/played visibility, while adding fixed windows,
+continuation nodes and a response-size budget. Exact modified MPL 2.0 source ships
+with the app. Session callbacks, artwork provider, RemoteViews widgets and launcher
+shortcuts are native Brink implementations using upstream behavioral references.
+Release certificate data is referenced from allowed_media_browser_callers.xml;
+AOSP/Apache PackageValidator source was not incorporated.

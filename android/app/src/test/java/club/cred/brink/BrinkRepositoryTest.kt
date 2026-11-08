@@ -23,7 +23,7 @@ class BrinkRepositoryTest {
             listOf("https://example.com/text.vtt"), listOf(Chapter(1000, "Intro", "https://example.com/chapter", "https://example.com/chapter.jpg")), "https://example.com/episode", "https://example.com/chapters.json")
         val show = Show("show", "Show", "Publisher", "Tech", "Description", 123456, listOf(episode), "https://example.com/feed", "https://example.com/show.jpg")
         val restored = BrinkRepository.readShow(BrinkRepository.writeShow(show))
-        assertEquals(show.copy(artwork = R.drawable.vergecast, episodes = listOf(episode.copy(artwork = R.drawable.vergecast))), restored)
+        assertEquals(show.copy(artwork = R.drawable.brink_podcast_placeholder, episodes = listOf(episode.copy(artwork = R.drawable.brink_podcast_placeholder))), restored)
     }
     @Test fun podcastIndexChapterImagesKeepTheirOwnWebLinksAndLegacyChapterDataStillReads() {
         val chapters = BrinkRepository.parseChapters("""{"chapters":[{"startTime":0,"title":"Opening","url":"https://example.com/article","img":"https://example.com/opening.jpg"},{"startTime":60,"title":"Topic","imageurl":"https://example.com/topic.jpg"}]}""")

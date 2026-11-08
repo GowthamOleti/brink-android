@@ -35,11 +35,7 @@ object BrinkCatalog {
         return List(data.length()) { index ->
             val show = data.getJSONObject(index)
             val id = show.getString("id")
-            val artwork = when (id) {
-                "masters" -> R.drawable.masters
-                "dailybreak" -> R.drawable.dailybreak
-                else -> R.drawable.vergecast
-            }
+            val artwork = BrinkArtworkFallback.forShow(id)
             val title = show.getString("title")
             val entries = show.getJSONArray("episodes")
             Show(id, title, show.getString("publisher"), show.getString("category"),

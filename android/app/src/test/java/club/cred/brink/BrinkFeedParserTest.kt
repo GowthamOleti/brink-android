@@ -64,4 +64,14 @@ class BrinkFeedParserTest {
         assertEquals("https://example.com/chapter.jpg", chapter.artworkUrl)
     }
 
+    @Test fun relativePublisherArtworkResolvesAgainstItsOwnFeed() {
+        val xml = """<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"><channel><title>News</title><itunes:image href="../show.jpg"/><item><title>One</title><guid>one</guid><enclosure url="https://example.com/one.mp3"/><itunes:image href="art/episode.jpg"/></item><item><title>Two</title><guid>two</guid><enclosure url="https://example.com/two.mp3"/></item></channel></rss>"""
+        val original = Show("news", "News", "", "", "", R.drawable.vergecast, emptyList(), "https://example.com/feeds/news.xml")
+        val parsed = BrinkFeedParser.parse(xml, original)
+        assertEquals("https://example.com/show.jpg", parsed.artworkUrl)
+        assertEquals("https://example.com/feeds/art/episode.jpg", parsed.episodes.first { it.guid == "one" }.artworkUrl)
+        assertEquals(parsed.artworkUrl, parsed.episodes.first { it.guid == "two" }.artworkUrl)
+        assertEquals(R.drawable.brink_podcast_placeholder, parsed.artwork)
+    }
+
 }

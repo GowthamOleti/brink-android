@@ -1,0 +1,79 @@
+# Autonomous Android parity implementation plan
+
+User authorization: keep auditing and adding Pocket Casts Android features/settings without routine user involvement. Goal remains active. Do not claim all-feature parity from a UI inventory alone. Read `AGENTS.md` and the root agent handoff first.
+
+## Current integrated wave
+
+- OPML export: Profile → Library; SAF Save file, Unicode/signed URL roundtrip, bounded streaming headers and cancellation/restore fences.
+- Active transcript: bounded player viewport, genuine publisher JSON/VTT word timestamps, transcript-only40ms position sampling, cache-v2 refresh with offline legacy fallback, find/count/next/previous with off-main capped search and exact prose offsets.
+- Queue history: device-local16-snapshot ID-only ring, paged payloads, copy-on-write banks, no capture per playback tick, explicit remove/reorder/bulk-remove/replace hooks, clear/history browser. Restore resolves IDs off-main, preserves current engine item/position/play intent, uses an own-UID MediaSession command and checks timeline/intent/restore/history/cold-playback revisions. Existing/large queues never silently truncated; oversize metadata fails before changing the queue.
+- Player behaviour: keep screen awake, auto-open player toggle, speed-adjusted remaining display; additive strict persistence/backup and saved-sheet draft support.
+- Player pill contrast: explicit contrast-derived ink in checked/unchecked states; brighter chromatic secondary colours.
+
+All current source edits must remain frozen during integrated lint. See latest receipt in root handoff before installing/committing.
+
+## Next wave: automatic Up Next
+
+### Q1 — pure admission/merge policy
+
+Owner: independent worker; new `BrinkAutoQueuePolicy.kt` and tests.
+
+Types: mode Off/Next/Last; global pending limit default100; immutable token/generation/sequence/showId/episodeId/mode/acceptedAt command; batch <=32; merge result pending IDs/handled tokens/added IDs.
+
+Invariants: current item never changes; existing IDs retain manual order; Next group inserts in acceptance order rather than reversed repeated-prepend; Last group appends; full or already-over-limit queue receives no automatic additions and loses no existing/manual IDs. Exclude completed/archive/unfollowed/unavailable. Full admission is terminal, not a surprise backlog refill later.
+
+### Q2 — durable rules/ledger/mailbox
+
+Owner: independent worker; new `BrinkAutoQueueStore.kt` and tests.
+
+Mutations use existing ordered worker and `BrinkStorage.transaction`. Persist a UUID mailbox/library generation (the in-memory restore epoch is not a process-stable identifier). Rules may be portable; baselines and pending commands stay device-local. Modes per show, one global cap; first enable/re-enable establishes baseline on the first successful refresh and must not queue cached/history backlog. Equal-date release IDs require a bounded boundary ledger.
+
+APIs: settings/mode/setMode/setLimit; atomic baselineAndEnqueue; readBatch(limit32); commitSnapshotAndAck(snapshot,generation,EXACT handled tokens,epoch); drainCold(epoch); clearForReplacement.
+
+Mailbox <=128commands /256KiB, bounded records. Disabling/unfollowing removes undrained commands only. A full mailbox stops admission without growing memory. Expose a committed revision through a small stored-preference listener family for service wakeup; never write the active queue in a worker.
+
+### Q3 — bounded WorkManager feed discovery
+
+Owner: independent worker; new `BrinkAutoQueueWorker.kt` and tests after Q1/Q2 APIs freeze.
+
+Process <=4 opted-in followed shows per periodic run using a rotating cursor and existing conditional publisher requests. Independent of notification permission/bell/download settings: `BrinkShowUpdatesWorker` is notification-only and must not be reused unchanged. Ledger advancement and mailbox acceptance commit together; retries do not duplicate releases. No foreground service/controller startup to enqueue.
+
+### Root integration — queue ownership and durability
+
+Own existing App/Application/VM/Service/Persistence/Storage/Backup/UI contracts. Do not parallelize these shared files.
+
+Live service observes/coalesces mailbox changes, captures timelineSerial/playIntentSerial/callback generation/current ID/epoch/pending IDs, resolves <=32 IDs off-main, and rechecks guards before applying only pending `addMediaItems` changes. No play/prepare/setMediaItems/current replacement.
+
+**Critical acknowledgement rule:** pass the exact token list captured ON MAIN with the matching queue snapshot into both persistence `checkpoint()` and `advance()`. Save snapshot+ack in one transaction. Never let a persistence callback read a mutable global pending-ack list: an older queued checkpoint could acknowledge commands while saving the pre-add queue. Keep applied-unacknowledged tokens until a durable receipt.
+
+Cold startup: transactionally merge+ack mailbox into saved pending queue before constructing the paused restore plan and before UI publishes detached queue state. Preserve saved current/position; no-current queue stays detached, no autoplay. Explicit Resume already supports detached queues. Clear mailbox/ledgers generation on replacement AND recovery; rebaseline portable rules.
+
+Tests: notification denied, enable baseline, failed fetch, duplicate retries, future/unknown dates, boundaries, all exclusions, next/last ordering/caps, snapshot+ack rollback, old checkpoint cannot acknowledge later commands, crash windows, manual removal not resurrected, cold queue-only remains paused, restoration fences and process restart.
+
+## Next independent wave: show display/sorting
+
+### G1 — exact preview-only paged query and settings
+
+New `BrinkShowEpisodeQuery.kt`, `BrinkShowDisplaySettings.kt`, tests. Six sorts: newest/oldest/title A–Z/Z–A/shortest/longest. Groupings None/Downloaded/Unplayed/Season/Liked. Grouping partitions rather than filters; fixed group priority and unknown metadata last in either sort direction. Existing Episodes/In progress/Liked/Completed tabs still determine eligibility.
+
+Use `BrinkCatalogStore.showPreviewPage` (<=128rows), NEVER `episode()`/`forEachEpisode()` rich bodies. Off-main cancellable full saved-show preview scan with a bounded top40 heap after a keyset cursor, not sorting the first128 then claiming global order. Cursor binds query/generation. Invalidate from downloaded membership, not download byte ticks. No additional whole-show rich graph.
+
+Root wires global defaults, per-show override and Apply to existing. `null` override inherits. Existing Newest/Oldest remains compatible. Avoid per-show commits serializing the entire preference family repeatedly; use bounded batch or generation-based override records.
+
+### G2 — additive season metadata
+
+After ownership assignment: append optional `Episode.seasonNumber`, preserve positional constructors, capture only direct iTunes `season` with namespace check/64char budget/positive integer. Add to full/preview codecs and strict optional backup validation. Existing JSON records permit additive metadata; no whole-catalog migration/schema bump. Backup snapshots already stream raw records.
+
+Tests: six comparator/tie modes, unknown metadata, every group, >128 exact ordering,40-row paging without gaps/duplicates, cancellation/stale cursors, no rich loader, RSS/Atom season/malformed/missing, old catalogue and backup roundtrip.
+
+## Later dependency chains
+
+- Shared episode destination → strict typed notification episode target/inbound links; tap opens correct episode without autoplay, unique PendingIntent identities.
+- Passage mapper → transcript quote bookmark/share (target captured episode, never whichever episode is current after async work).
+- Download repair inventory → location authority → journaled SAF storage moves, preserving source until durable verified destination.
+- Existing Brink sync Worker transport/auth/identity/outbox → current supported iOS adapters → unfinished iOS adapters and authority gates. Public endpoint verified healthy: `https://brink-sync.oletigowtham8803.workers.dev`; Android Apple Services ID/web redirect setup still unavailable. User answered “no idea”; do not keep asking routine questions. Existing Worker accepts only native audience `gow.ProjectBrink`.
+- Cast options/default receiver → single local/remote ownership abstraction → transfer/reconnect/queue/timer policy; no second player.
+- Additive media MIME/type → service-owned video surface → audio-only/PiP/lifecycle.
+- Sharing cards/clips, listening stats, customization, integrations and companion clients follow the expanded root handoff inventory.
+
+Pocket Casts source-only feature flags do not establish production availability. AI/generated transcript/chapters/chat and hosted catalogue/sync need Brink-owned service equivalents. Do not reuse Pocket Casts private credentials, accounts or hosted service access.

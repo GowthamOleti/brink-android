@@ -40,4 +40,33 @@ class BrinkTranscriptCacheTest {
             assertEquals(BrinkTranscriptCache.MAX_BYTES + 1, file.length())
         } finally { directory.deleteRecursively() }
     }
+    @Test fun legacyTranscriptRemainsReadableOfflineAfterWordTimingUpgrade() = kotlinx.coroutines.runBlocking {
+        val context = org.robolectric.RuntimeEnvironment.getApplication()
+        val id = "legacy-offline-word-upgrade"
+        val file = File(context.cacheDir, "transcript-${BrinkFeedParser.stableId(id)}.json")
+        val modern = File(context.cacheDir, "transcript-v2-${BrinkFeedParser.stableId(id)}.json")
+        try {
+            modern.delete()
+            val cues = listOf(TranscriptCue(1000, 3000, "Saved publisher passage"))
+            BrinkTranscriptCache.write(file, cues)
+            val episode = Episode(id, "show", "Episode", "Show", "", "https://example.com/audio.mp3", 0, "", 0)
+            assertEquals(cues, BrinkRepository(context).transcript(episode))
+            assertTrue(file.exists())
+        } finally { file.delete(); modern.delete() }
+    }
+
+    @Test fun upgradedCachePreservesFineWordClocksInsteadOfReadingOldPassage() = kotlinx.coroutines.runBlocking {
+        val context = org.robolectric.RuntimeEnvironment.getApplication()
+        val id = "modern-word-upgrade"
+        val file = File(context.cacheDir, "transcript-${BrinkFeedParser.stableId(id)}.json")
+        val modern = File(context.cacheDir, "transcript-v2-${BrinkFeedParser.stableId(id)}.json")
+        try {
+            BrinkTranscriptCache.write(file, listOf(TranscriptCue(1000,3000,"Old passage")))
+            val cues = listOf(TranscriptCue(1000,1200,"One"), TranscriptCue(1400,1800,"word"))
+            BrinkTranscriptCache.write(modern, cues)
+            val episode = Episode(id, "show", "Episode", "Show", "", "https://example.com/audio.mp3", 0, "", 0)
+            assertEquals(cues, BrinkRepository(context).transcript(episode))
+        } finally { file.delete(); modern.delete() }
+    }
+
 }

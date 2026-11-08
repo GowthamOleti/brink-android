@@ -45,8 +45,15 @@ internal object BrinkArtworkTones {
         val stroke = Color.hsv(family, .45f, .30f)
         return BrinkArtworkSwatch(pastel, accent, stroke, background)
     }
-    // Secondary actions stay soft; only the primary transport uses the deeper accent.
-    fun controlContainer(background: Color, accent: Color): Color = lerp(background, Color.White, .65f)
+    // Bright chromatic controls, never the dark accent used by primary playback.
+    fun controlContainer(background: Color, accent: Color): Color {
+        val chroma = maxOf(background.red, background.green, background.blue) - minOf(background.red, background.green, background.blue)
+        if (chroma < .04f) return lerp(background, Color.White, .65f)
+        val family = hue(background)
+        var result = Color.hsv(family, .52f, .99f)
+        while (result.luminance() < .28f) result = lerp(result, Color.White, .08f)
+        return result
+    }
     fun showBackground(swatch: BrinkArtworkSwatch): Color = swatch.source ?: swatch.background
     fun carouselBackground(swatch: BrinkArtworkSwatch): Color = lerp(swatch.background, Color.Black, .04f)
     fun actionFill(surface: Color, candidate: Color): Color {

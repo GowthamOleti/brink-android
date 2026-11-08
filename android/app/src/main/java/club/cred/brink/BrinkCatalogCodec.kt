@@ -5,10 +5,6 @@ import org.json.JSONObject
 
 /** One metadata header or one episode at a time. Legacy reads preserve their raw text verbatim. */
 internal object BrinkCatalogCodec {
-    private fun safeArtwork(value: Int): Int = value.takeIf {
-        it == R.drawable.masters || it == R.drawable.dailybreak || it == R.drawable.vergecast
-    } ?: R.drawable.vergecast
-
     fun header(show: Show): JSONObject = JSONObject().put("id", show.id).put("title", show.title)
         .put("publisher", show.publisher).put("category", show.category).put("description", show.description)
         .put("artwork", show.artwork).put("feedUrl", show.feedUrl).put("artworkUrl", show.artworkUrl)
@@ -28,7 +24,7 @@ internal object BrinkCatalogCodec {
 
     fun show(header: JSONObject, episodes: List<Episode>): Show = Show(
         header.getString("id"), header.getString("title"), header.optString("publisher"), header.optString("category"),
-        header.optString("description"), safeArtwork(header.optInt("artwork", R.drawable.vergecast)), episodes,
+        header.optString("description"), BrinkArtworkFallback.forShow(header.getString("id")), episodes,
         header.optString("feedUrl"), header.optString("artworkUrl"))
 
     @Suppress("UNUSED_PARAMETER") // Legacy episodes carry their own required showId/showTitle; never synthesize or rewrite IDs.
@@ -38,7 +34,7 @@ internal object BrinkCatalogCodec {
         val chapters = row.optJSONArray("chapters") ?: JSONArray()
         return Episode(row.getString("id"), row.getString("showId"), row.getString("title"), row.optString("showTitle"),
             row.optString("description"), row.getString("audio"), row.optLong("duration"), row.optString("date"),
-            safeArtwork(row.optInt("artwork", R.drawable.vergecast)), row.optString("artworkUrl"), row.optString("feedUrl"),
+            BrinkArtworkFallback.forShow(row.getString("showId")), row.optString("artworkUrl"), row.optString("feedUrl"),
             row.optString("guid"), row.optLong("publishedAt"), List(transcripts.length()) { transcripts.getString(it) },
             List(chapters.length()) { index -> chapters.getJSONObject(index).let {
                 Chapter(it.optLong("start"), it.optString("title"), it.optString("url"), it.optString("artworkUrl"))

@@ -206,11 +206,11 @@ object BrinkFeedParser {
             val rawDate = item.values["pubdate"].orEmpty().ifBlank { item.values["published"].orEmpty().ifBlank { item.values["updated"].orEmpty() } }
             val published = date(rawDate)
             val body = item.values["encoded"].orEmpty().ifBlank { item.values["description"].orEmpty().ifBlank { item.values["summary"].orEmpty().ifBlank { item.values["content"].orEmpty() } } }
-            val ownArtwork = item.image.ifBlank { item.values["logo"].orEmpty().ifBlank { item.values["icon"].orEmpty() } }
+            val ownArtwork = BrinkChapterArtworkPolicy.resolveUrl(item.image.ifBlank { item.values["logo"].orEmpty().ifBlank { item.values["icon"].orEmpty() } }, original.feedUrl).orEmpty()
             val episode = Episode(existing?.id ?: stableId(original.feedUrl + "|" + guid.ifBlank { rawAudio }), original.id,
                 clean(item.values["title"].orEmpty()).ifBlank { "Untitled episode" }, original.title, clean(body).take(500_000), audio,
                 timeMs(item.values["duration"].orEmpty()) / 1000,
-                if (published > 0) dateLabel.format(Instant.ofEpochMilli(published)) else rawDate, original.artwork,
+                if (published > 0) dateLabel.format(Instant.ofEpochMilli(published)) else rawDate, BrinkArtworkFallback.forShow(original.id),
                 artworkUrl = ownArtwork, feedUrl = original.feedUrl, guid = guid, publishedAt = published,
                 transcriptUrls = item.transcripts, chapters = item.chapters,
                 link = item.values["link"].orEmpty().ifBlank { item.link }, chaptersUrl = item.chaptersUrl, notesHtml = body.take(200_000))
@@ -219,8 +219,9 @@ object BrinkFeedParser {
         fun result(): Show {
             require(channelDepth > 0) { "This RSS document has no podcast channel" }
             val title = clean(values["title"].orEmpty()).ifBlank { original.title }
-            val image = showImage.ifBlank { values["logo"].orEmpty().ifBlank { values["icon"].orEmpty().ifBlank { original.artworkUrl } } }
-            return original.copy(title = title, publisher = values["author"].orEmpty().ifBlank { values["managingeditor"].orEmpty().ifBlank { original.publisher } },
+            val image = BrinkChapterArtworkPolicy.resolveUrl(showImage.ifBlank { values["logo"].orEmpty().ifBlank { values["icon"].orEmpty() } }, original.feedUrl)
+                ?: BrinkChapterArtworkPolicy.resolveUrl(original.artworkUrl, original.feedUrl).orEmpty()
+            return original.copy(artwork = BrinkArtworkFallback.forShow(original.id), title = title, publisher = values["author"].orEmpty().ifBlank { values["managingeditor"].orEmpty().ifBlank { original.publisher } },
                 description = clean(values["description"].orEmpty().ifBlank { values["subtitle"].orEmpty() }).ifBlank { original.description },
                 artworkUrl = image, episodes = episodes.map { parsed -> parsed.episode.copy(showTitle = title,
                     artworkUrl = if (parsed.usesShowArtwork) image else parsed.episode.artworkUrl) }.distinctBy { it.id }.sortedByDescending { it.publishedAt })

@@ -1,0 +1,8 @@
+<resources>
+<string name="brink_shortcut_resume">Resume listening</string>
+<string name="brink_shortcut_player">Open player</string>
+<string name="brink_shortcut_up_next">Up Next</string>
+<string name="brink_shortcut_search">Search</string>
+<string name="brink_shortcut_downloads">Downloads</string>
+<string name="brink_shortcut_show">Podcast show</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <color name="brink_widget_surface">#202020</color><color name="brink_widget_ink">#FAFAFA</color>
+    <color name="brink_widget_muted">#B8B8B8</color><color name="brink_widget_button">#383838</color>
+    <color name="brink_widget_accent">#FFFFFF</color><color name="brink_widget_accent_ink">#101010</color>
+</resources>

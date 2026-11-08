@@ -33,7 +33,7 @@ internal class BrinkPlaybackPersistence(context: Context,
         }
     }
 
-    fun restorePlan(): CompletableFuture<PlaybackRestorePlan?> = enqueue {
+    fun restorePlan(includeDetachedQueue: Boolean = false): CompletableFuture<PlaybackRestorePlan?> = enqueue {
         // Legacy initialization can itself create a playback record. Retry until the returned
         // plan is tied to one committed library/session generation.
         while (true) {
@@ -42,23 +42,31 @@ internal class BrinkPlaybackPersistence(context: Context,
                 val saved = playback.snapshot()
                 val listening = progress.snapshot()
                 cached = CachedListening(listening, before, BrinkStorage.restoreEpoch())
-                val currentId = saved.currentId ?: return@transaction null
-                val episodes = BrinkRepository(app).cachedShows().flatMap { it.episodes }.associateBy { it.id }
-                val ids = listOf(currentId) + saved.queue
-                check(ids.all { it in episodes }) { "Saved playback contains unavailable library items" }
-                PlaybackRestorePlan(ids.map { id -> episodeMediaItem(app, episodes.getValue(id)) },
-                    if (currentId in listening.completed) 0L else saved.positionMs, before, BrinkStorage.restoreEpoch())
+                val currentId = saved.currentId ?: (if (includeDetachedQueue) saved.queue.firstOrNull() else null) ?: return@transaction null
+                val ids = listOf(currentId) + saved.queue.filterNot { it == currentId }
+                // Cold external controls resolve the saved timeline only, never the whole catalogue.
+                val items = ids.map { id -> episodeMediaItem(app, requireNotNull(BrinkCatalogStore.preview(app, id)) {
+                    "Saved playback contains an unavailable library item"
+                }) }
+                PlaybackRestorePlan(items,
+                    if (currentId in listening.completed) 0L else if (saved.currentId == null) BrinkProgressPolicy.position(listening, currentId) else saved.positionMs, before, BrinkStorage.restoreEpoch())
             }
             if (before == BrinkStorage.playbackRevision()) return@enqueue plan
         }
         @Suppress("UNREACHABLE_CODE") null
     }
 
+    private var lastShortcutCurrent: String? = null
     fun checkpoint(epoch: Long, update: PlaybackProgressUpdate?, snapshot: PlaybackSnapshot?): CompletableFuture<Boolean> = enqueue {
-        mutate(epoch) {
+        val result = mutate(epoch) {
             update?.let { progress.record(it.episodeId, it.positionMs, it.elapsedMs) }
             snapshot?.let(playback::save)
         }
+        if (result && snapshot != null && snapshot.currentId != lastShortcutCurrent) {
+            lastShortcutCurrent = snapshot.currentId
+            BrinkLauncherShortcuts.refresh(app)
+        }
+        result
     }
 
     fun advance(epoch: Long, previousId: String, previousDurationMs: Long, elapsedMs: Long,

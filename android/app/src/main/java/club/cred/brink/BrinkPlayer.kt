@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+
 import android.content.Intent
 import android.os.Build
 import androidx.compose.foundation.background
@@ -55,6 +57,12 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
     var transcriptVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
     var chaptersVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
     var bookmarksVisible by rememberSaveable(episode.id) { mutableStateOf(false) }
+    val transcriptAvailable = BrinkPlayerFeatureAvailability.transcript(episode, state)
+    val chaptersAvailable = BrinkPlayerFeatureAvailability.chapters(episode, state)
+    LaunchedEffect(episode.id, transcriptAvailable, chaptersAvailable) {
+        if (!transcriptAvailable) transcriptVisible = false
+        if (!chaptersAvailable) chaptersVisible = false
+    }
     var seekPosition by remember(episode.id) { mutableStateOf<Float?>(null) }
     var lastSeekStep by remember(episode.id) { mutableStateOf<Long?>(null) }
     val chapterSource = if (state.chaptersEpisodeId == episode.id) state.chapters else episode.chapters
@@ -76,9 +84,9 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                         label = { Text(if (episode.id in state.liked) "Liked" else "Like") }, modifier = Modifier.widthIn(min = 104.dp),
                         leadingIcon = { Icon(if (episode.id in state.liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder, null, Modifier.size(18.dp)) }) }
                     item { BrinkActionPill(onClick = { bookmarksVisible = true }, label = { Text("Bookmark") }, leadingIcon = { Icon(Icons.Default.BookmarkAdd, null, Modifier.size(18.dp)) }) }
-                    item { BrinkSelectionChip(selected = transcriptVisible, onClick = { transcriptVisible = !transcriptVisible },
+                    if (transcriptAvailable) item(key = "transcript") { BrinkSelectionChip(selected = transcriptVisible, onClick = { transcriptVisible = !transcriptVisible },
                         label = { Text("Transcript") }, leadingIcon = { Icon(Icons.Default.Subtitles, null, Modifier.size(18.dp)) }) }
-                    item { BrinkActionPill(onClick = { chaptersVisible = true }, label = { Text("Chapters") }, leadingIcon = { Icon(Icons.Default.Segment, null, Modifier.size(18.dp)) }) }
+                    if (chaptersAvailable) item(key = "chapters") { BrinkActionPill(onClick = { chaptersVisible = true }, label = { Text("Chapters") }, leadingIcon = { Icon(Icons.Default.Segment, null, Modifier.size(18.dp)) }) }
                     item { BrinkActionPill(onClick = { panel = "Up Next" }, label = { Text("Up Next · ${state.queue.size}") }, leadingIcon = { Icon(Icons.Default.QueueMusic, null, Modifier.size(18.dp)) }) }
                     item { BrinkActionPill(onClick = { panel = "Episode info" }, label = { Text("Notes") }) }
                     if (episode.audio.startsWith("https://")) item {
@@ -138,21 +146,21 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                         }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Playback position" })
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(timestamp(seekPosition?.toLong() ?: state.positionMs), style = MaterialTheme.typography.labelSmall)
-                        Text("−${timestamp((state.durationMs - (seekPosition?.toLong() ?: state.positionMs)).coerceAtLeast(0))}", style = MaterialTheme.typography.labelSmall)
+                        Text("−${timestamp(BrinkPlaybackTimeDisplay.remaining(seekPosition?.toLong() ?: state.positionMs, state.durationMs, state.speed, state.playbackSettings.adjustRemainingTime))}", style = MaterialTheme.typography.labelSmall)
                     }
                     BrinkPlayerControls(state, model, compact = compact)
                 }
             }
         }
-        val details: @Composable (Modifier) -> Unit = { modifier ->
-            if (transcriptVisible) BrinkPlayerTranscript(episode, state, model, modifier)
-            else LazyColumn(modifier, contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
+        val details: @Composable (Modifier, PaddingValues) -> Unit = { modifier, insets ->
+            if (transcriptVisible && transcriptAvailable) BrinkPlayerTranscript(episode, state, model, modifier.padding(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()))
+            else LazyColumn(modifier, contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = insets.calculateTopPadding() + 16.dp, bottom = insets.calculateBottomPadding() + 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 item(key = "artwork") { PlayerArtwork(displayedArtwork, compact, episode.artworkUrl) { onShow(episode.showId) } }
                 item(key = "title") {
                     if (hasPlayerChapters(episode, state)) BrinkChapterNavigation(episode, state, model)
                     else Text(episode.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold,
-                        textAlign = TextAlign.Center)
+                        textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -168,8 +176,8 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     FilledTonalIconButton(onClick = { haptic(false); onClose() }, shapes = IconButtonDefaults.shapes(shape = CircleShape), modifier = Modifier.padding(4.dp)) {
                         Icon(Icons.Default.KeyboardArrowDown, "Close player")
                     }
-                }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
-                    windowInsets = WindowInsets(0, 0, 0, 0), actions = {
+                }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background.copy(alpha = .85f)),
+                    actions = {
                         FilledTonalIconButton(onClick = {
                             haptic(false)
                             context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
@@ -179,24 +187,28 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                             Icon(Icons.Default.Share, "Share episode")
                         }
                     })
-            }, bottomBar = { if (!compact) controls() }) { padding ->
-            val viewport = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)
-            if (compact) Row(viewport, verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).fillMaxHeight()) { details(Modifier.fillMaxSize()) }
-                Box(Modifier.weight(1f)) { controls() }
-            } else details(viewport)
+            }, bottomBar = { if (!compact) Box(Modifier.navigationBarsPadding()) { controls() } }) { padding ->
+            if (compact) Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).fillMaxHeight()) { details(Modifier.fillMaxSize(), padding) }
+                Box(Modifier.weight(1f).padding(top = padding.calculateTopPadding()).navigationBarsPadding()) { controls() }
+            } else details(Modifier.fillMaxSize(), padding)
         }
     }
     if (bookmarksVisible) BrinkPlayerBookmarkSheet(episode, state, model, onDismiss = { bookmarksVisible = false })
     if (chaptersVisible) BrinkPlayerChapterSheet(episode, state, model, onDismiss = { chaptersVisible = false })
     if (panel != null) BrinkFullScreen(onDismiss = { panel = null }) { dismiss ->
-        Column(Modifier.fillMaxSize()) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                ActionIcon(Icons.Default.ArrowBack, "Back to player", onClick = dismiss)
-                Text(panel!!, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-            }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-                if (panel == "Episode info") LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(24.dp)) {
+        Scaffold(topBar = {
+            TopAppBar(title = { Text(panel!!, maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = {
+                FilledTonalIconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes(), modifier = Modifier.padding(start = 8.dp).size(48.dp)) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back to player")
+                }
+            }, actions = { if (panel == "Episode info") BrinkEpisodePageActions(episode, state, model) },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background.copy(alpha = .9f)))
+        }) { padding ->
+            CompositionLocalProvider(LocalBrinkPageTopInset provides padding.calculateTopPadding(),
+                LocalBrinkPageBottomInset provides padding.calculateBottomPadding()) {
+                if (panel == "Episode info") LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp,
+                    top = padding.calculateTopPadding() + 24.dp, bottom = padding.calculateBottomPadding() + 24.dp)) {
                     item { Text(episode.title, style = MaterialTheme.typography.headlineSmall) }
                     item { Spacer(Modifier.height(16.dp)); BrinkShowNotes(episode) { model.seek(it) } }
                 } else CollectionScreen("Up Next", state, model,

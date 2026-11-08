@@ -86,85 +86,82 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
             }
         }
     }
-    if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, notifications) { settings = false }
+    if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, notifications,
+        enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed) { settings = false }
 }
 
 @Composable
 private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences, global: BrinkPlaybackSettings, retention: BrinkRetentionOverrides, model: BrinkViewModel,
-    notifications: (Boolean) -> Unit, onDismiss: () -> Unit) {
+    notifications: (Boolean) -> Unit, enabled: Boolean, onDismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
+    val context = LocalContext.current
     fun update(transform: (BrinkShowPreferences) -> BrinkShowPreferences) { model.updateShowPreferences(show.id, transform) }
-    BrinkBottomSheet(show.title, onDismiss) {
-        ShowPreferenceSwitch("Episode notifications", "Alert for new releases from this show", preferences.notifications, notifications)
-        ShowPreferenceSwitch("Download new episodes", "Automatically save new releases. Older episodes are not downloaded when enabled.", preferences.autoDownload) { value ->
-            update { it.copy(autoDownload = value) }
+    BrinkPlaybackModalSheet("Show settings", onDismiss) { dismiss ->
+        item {
+            Text(show.title, style = MaterialTheme.typography.titleLarge)
+            Text("Changes apply to this podcast", style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, bottom = 24.dp))
         }
-        BrinkRetentionChoice("Automatic download limit", preferences.autoDownloadLimit, listOf<Int?>(null, 1, 2, 3, 5, 10),
-            { if (it == null) "App default" else "$it episodes" }) { value -> update { it.copy(autoDownloadLimit = value) } }
-        Text("Auto archive", style = MaterialTheme.typography.titleLarge)
-        BrinkRetentionChoice("Played episodes", retention.played, listOf<BrinkArchivePlayed?>(null) + BrinkArchivePlayed.entries,
-            { it?.let(::brinkPlayedRetentionLabel) ?: "App default" }) { value -> model.updateShowRetention(show.id) { it.copy(played = value) } }
-        BrinkRetentionChoice("Inactive episodes", retention.inactive, listOf<BrinkArchiveInactive?>(null) + BrinkArchiveInactive.entries,
-            { it?.let(::brinkInactiveRetentionLabel) ?: "App default" }) { value -> model.updateShowRetention(show.id) { it.copy(inactive = value) } }
-        BrinkRetentionChoice("Keep latest episodes", retention.episodeLimit, listOf(0, 1, 2, 5, 10),
-            { if (it == 0) "No limit" else "$it episodes" }) { value -> model.updateShowRetention(show.id) { it.copy(episodeLimit = value) } }
-        Text("Automatic archive keeps the current episode, Up Next and bookmarks. Restored episodes are protected from the episode limit.", style = MaterialTheme.typography.bodySmall)
-        ShowPreferenceSwitch("Priority show", "Prefer this show in the Home carousel", preferences.priority) { value ->
-            update { it.copy(priority = value) }
+        item { BrinkSettingsSection("Notifications") {
+            BrinkSettingsSwitch("New episodes", "Get an alert when this show releases an episode", preferences.notifications, enabled, notifications)
+        } }
+        item { BrinkSettingsSection("Downloads", "Save new releases automatically. Existing episodes stay as they are.") {
+            BrinkSettingsSwitch("Download new episodes", "Uses your automatic download network and battery settings", preferences.autoDownload, enabled) { value -> update { it.copy(autoDownload = value) } }
+            BrinkSettingsChoice("Episode limit", preferences.autoDownloadLimit, listOf<Int?>(null, 1, 2, 3, 5, 10),
+                { if (it == null) "Use app default" else "$it episodes" }, enabled) { value -> update { it.copy(autoDownloadLimit = value) } }
+        } }
+        item { BrinkSettingsSection("Retention", "Use app defaults or choose rules for this show.") {
+            BrinkSettingsChoice("Archive played episodes", retention.played, listOf<BrinkArchivePlayed?>(null) + BrinkArchivePlayed.entries,
+                { it?.let(::brinkPlayedRetentionLabel) ?: "Use app default" }, enabled) { value -> model.updateShowRetention(show.id) { it.copy(played = value) } }
+            BrinkSettingsChoice("Archive inactive episodes", retention.inactive, listOf<BrinkArchiveInactive?>(null) + BrinkArchiveInactive.entries,
+                { it?.let(::brinkInactiveRetentionLabel) ?: "Use app default" }, enabled) { value -> model.updateShowRetention(show.id) { it.copy(inactive = value) } }
+            BrinkSettingsChoice("Keep latest episodes", retention.episodeLimit, listOf(0, 1, 2, 5, 10),
+                { if (it == 0) "No limit" else "$it episodes" }, enabled) { value -> model.updateShowRetention(show.id) { it.copy(episodeLimit = value) } }
         }
-        ShowPreferenceSwitch("Show played episodes", "Include completed episodes in this show's list", preferences.includeCompleted) { value -> update { it.copy(includeCompleted = value) } }
-        ShowPreferenceChoice("Episode order", preferences.sortOrder, BrinkShowSortOrder.entries,
-            { if (it == BrinkShowSortOrder.Newest) "Newest first" else "Oldest first" }) { value -> update { it.copy(sortOrder = value) } }
-        HorizontalDivider(Modifier.padding(vertical = 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .35f))
-        Text("Playback", style = MaterialTheme.typography.titleLarge)
-        ShowPreferenceSwitch("Custom playback settings", "Override app speed and audio effects for this show", preferences.customPlayback) { value -> update { it.copy(customPlayback = value) } }
-        if (preferences.customPlayback) {
-            ShowPreferenceChoice("Playback speed", preferences.speed, (5..50).map { it / 10f }, ::brinkPlaybackSpeedLabel) { value -> update { it.copy(speed = value) } }
-            ShowPreferenceChoice("Trim silence", preferences.effectiveTrimMode, BrinkTrimMode.entries, ::brinkTrimModeLabel) { value ->
-                update { it.copy(trimMode = value, skipSilence = value != BrinkTrimMode.Off) }
+            Text("Automatic archive keeps the current episode, Up Next and bookmarks. Restored episodes are protected from the episode limit.",
+                modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 24.dp), style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        item { BrinkSettingsSection("Playback", "Speed and audio effects") {
+            BrinkSettingsSwitch("Custom playback", "Use different speed and effects for this podcast", preferences.customPlayback, enabled) { value -> update { it.copy(customPlayback = value) } }
+            if (preferences.customPlayback) {
+                BrinkSettingsSpeed(preferences.speed, enabled) { value -> update { it.copy(speed = value) } }
+                BrinkSettingsChoice("Trim silence", preferences.effectiveTrimMode, BrinkTrimMode.entries, ::brinkTrimModeLabel, enabled) { value ->
+                    update { it.copy(trimMode = value, skipSilence = value != BrinkTrimMode.Off) }
+                }
+                BrinkSettingsSwitch("Voice boost", "Make quiet voices easier to hear", preferences.volumeBoost, enabled) { value -> update { it.copy(volumeBoost = value) } }
             }
-            ShowPreferenceSwitch("Voice boost", "Make quiet voices easier to hear", preferences.volumeBoost) { value -> update { it.copy(volumeBoost = value) } }
-        }
-        ShowPreferenceSwitch("Custom skip intervals", "Override the app's skip controls for this show", preferences.hasCustomSkipIntervals) { value ->
-            update { it.copy(customSkipIntervals = value,
-                skipBackSeconds = if (value) global.skipBackSeconds else 30,
-                skipForwardSeconds = if (value) global.skipForwardSeconds else 30) }
-        }
-        if (preferences.hasCustomSkipIntervals) {
+        } }
+        item { BrinkSettingsSection("Skip controls") {
+            BrinkSettingsSwitch("Custom skip intervals", "Choose intervals for this podcast", preferences.hasCustomSkipIntervals, enabled) { value ->
+                update { it.copy(customSkipIntervals = value, skipBackSeconds = if (value) global.skipBackSeconds else 30,
+                    skipForwardSeconds = if (value) global.skipForwardSeconds else 30) }
+            }
             val intervals = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120)
-            ShowPreferenceChoice("Skip back", preferences.skipBackSeconds, intervals, { "$it seconds" }) { value -> update { it.copy(skipBackSeconds = value, customSkipIntervals = true) } }
-            ShowPreferenceChoice("Skip forward", preferences.skipForwardSeconds, intervals, { "$it seconds" }) { value -> update { it.copy(skipForwardSeconds = value, customSkipIntervals = true) } }
-        } else Text("App defaults · back ${global.skipBackSeconds}s, forward ${global.skipForwardSeconds}s", style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant)
-        val endings = listOf(0, 15, 30, 45, 60, 90, 120, 180, 300, 600)
-        ShowPreferenceChoice("Skip intro", preferences.skipIntroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }) { value -> update { it.copy(skipIntroSeconds = value) } }
-        ShowPreferenceChoice("Skip outro", preferences.skipOutroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }) { value -> update { it.copy(skipOutroSeconds = value) } }
-        ShowPreferenceSwitch("Resume rewind", "Rewind 5 seconds after a pause longer than 30 seconds", preferences.resumeRewind) { value -> update { it.copy(resumeRewind = value) } }
-        Spacer(Modifier.height(16.dp))
-    }
-}
-
-@Composable
-private fun ShowPreferenceSwitch(title: String, subtitle: String, checked: Boolean, change: (Boolean) -> Unit) {
-    val feedback = LocalBrinkFeedback.current
-    ListItem(content = { Text(title) }, supportingContent = { Text(subtitle) },
-        onClick = { feedback(if (checked) BrinkHaptic.ToggleOff else BrinkHaptic.ToggleOn); change(!checked) },
-        trailingContent = { Switch(checked, { value -> feedback(if (value) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff); change(value) }) },
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
-}
-
-@Composable
-private fun <T> ShowPreferenceChoice(title: String, selected: T, options: List<T>, label: (T) -> String, select: (T) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    val feedback = LocalBrinkFeedback.current
-    Box {
-        ListItem(onClick = { feedback(BrinkHaptic.Press); expanded = true },
-            content = { Text(title) }, trailingContent = { Text(label(selected), color = MaterialTheme.colorScheme.onSurfaceVariant) },
-            colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
-        DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
-            options.forEach { option -> DropdownMenuItem(text = { Text(label(option)) },
-                trailingIcon = { if (selected == option) Icon(Icons.Default.Check, null) },
-                onClick = { feedback(BrinkHaptic.Selection); select(option); expanded = false }) }
+            BrinkSettingsChoice("Skip back", if (preferences.hasCustomSkipIntervals) preferences.skipBackSeconds else global.skipBackSeconds, intervals,
+                { "$it seconds" }, enabled && preferences.hasCustomSkipIntervals) { value -> update { it.copy(skipBackSeconds = value, customSkipIntervals = true) } }
+            BrinkSettingsChoice("Skip forward", if (preferences.hasCustomSkipIntervals) preferences.skipForwardSeconds else global.skipForwardSeconds, intervals,
+                { "$it seconds" }, enabled && preferences.hasCustomSkipIntervals) { value -> update { it.copy(skipForwardSeconds = value, customSkipIntervals = true) } }
+            val endings = listOf(0, 15, 30, 45, 60, 90, 120, 180, 300, 600)
+            BrinkSettingsChoice("Skip intro", preferences.skipIntroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }, enabled) { value -> update { it.copy(skipIntroSeconds = value) } }
+            BrinkSettingsChoice("Skip outro", preferences.skipOutroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }, enabled) { value -> update { it.copy(skipOutroSeconds = value) } }
+            BrinkSettingsSwitch("Resume rewind", "Rewind 5 seconds after a pause longer than 30 seconds", preferences.resumeRewind, enabled) { value -> update { it.copy(resumeRewind = value) } }
+        } }
+        item { BrinkSettingsSection("Display") {
+            BrinkSettingsSwitch("Priority show", "Prefer this podcast in the Home carousel", preferences.priority, enabled) { value -> update { it.copy(priority = value) } }
+            BrinkSettingsChoice("Episode order", preferences.sortOrder, BrinkShowSortOrder.entries,
+                { if (it == BrinkShowSortOrder.Newest) "Newest first" else "Oldest first" }, enabled) { value -> update { it.copy(sortOrder = value) } }
+        } }
+        item {
+            FilledTonalButton(onClick = {
+                feedback(BrinkHaptic.Press)
+                val accepted = BrinkLauncherShortcuts.requestPin(context, BrinkShortcutTarget.Show(show.id), show.title)
+                Toast.makeText(context, if (accepted) "Confirm the show shortcut on your Home screen." else "Your launcher couldn't add this shortcut.", Toast.LENGTH_SHORT).show()
+            }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
+                Icon(Icons.Default.AddToHomeScreen, null); Spacer(Modifier.width(8.dp)); Text("Add show to Home screen")
+            }
+            Spacer(Modifier.height(8.dp))
+            Button(onClick = dismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) { Text("Done") }
         }
     }
 }

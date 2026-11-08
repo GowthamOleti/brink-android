@@ -1,6 +1,7 @@
 package club.cred.brink
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -56,9 +57,9 @@ class BrinkArtworkTonesTest {
         for (cover in covers) {
             val swatch = BrinkArtworkTones.swatch(cover, emptyList())
             val secondary = BrinkArtworkTones.controlContainer(swatch.background, swatch.accent)
-            assertTrue(minOf(secondary.red, secondary.green, secondary.blue) >= .65f)
+            assertTrue(secondary.luminance() >= .28f)
             assertTrue(BrinkArtworkTones.contrast(secondary, BrinkArtworkTones.ink(secondary)) >= 4.5f)
-            assertTrue(BrinkArtworkTones.contrast(secondary, swatch.accent) >= 2f)
+            assertTrue(BrinkArtworkTones.contrast(secondary, swatch.accent) >= 1.3f)
         }
     }
 

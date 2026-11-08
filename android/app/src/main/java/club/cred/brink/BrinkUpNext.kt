@@ -29,6 +29,7 @@ import kotlinx.coroutines.isActive
 @Composable
 internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
     val episodes = remember(state.shows) { state.shows.flatMap { it.episodes }.associateBy { it.id } }
+    var historyVisible by remember { mutableStateOf(false) }
     val selection = rememberBrinkEpisodeSelection("upnext")
     LaunchedEffect(state.queue) { selection.prune(state.queue.toSet()) }
     val currentQueue by rememberUpdatedState(state.queue)
@@ -97,7 +98,10 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     Text("Up next", style = MaterialTheme.typography.titleLarge)
                     Text("${order.size} episodes · Hold an episode to reorder", style = MaterialTheme.typography.bodySmall)
                 }
-                if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() }, enabled = order.isNotEmpty() && !state.bulkWorking) { Text("Select") }
+                if (!selection.active) BrinkIconActionGroup(listOf(
+                    BrinkIconAction(Icons.Default.History, "Queue history", state.loaded && !state.restoring && !state.loadFailed) { historyVisible = true },
+                    BrinkIconAction(Icons.Default.Checklist, "Select episodes", order.isNotEmpty() && !state.bulkWorking) { feedback(BrinkHaptic.Selection); selection.start() },
+                ))
             }
         }
         items(order.mapNotNull(episodes::get), key = { "queue:${it.id}" }) { episode ->
@@ -176,6 +180,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         if (order.isEmpty()) item(key = "empty-queue") { EmptyCollection("Your queue is clear", "Add episodes to Up Next from their menus.") }
     }
     }
+    if (historyVisible) BrinkQueueHistorySheet(enabled = state.loaded && !state.restoring && !state.loadFailed,
+        onRestore = model::restoreQueueHistory, onDismiss = { historyVisible = false })
 }
 
 /** A drop is valid only against the exact queue snapshot where its preview began. */

@@ -88,11 +88,9 @@ internal fun BrinkBottomChrome(
     episode: Episode?,
     playing: Boolean,
     buffering: Boolean,
-    progress: Float,
     queueCount: Int,
     artwork: @Composable (compact: Boolean) -> Unit,
     playerColors: ColorScheme?,
-    animateProgress: Boolean = true,
     skipForwardSeconds: Int = 30,
     onOpen: () -> Unit,
     onPlayPause: () -> Unit,
@@ -128,7 +126,7 @@ internal fun BrinkBottomChrome(
                 episode?.let { current ->
                     MaterialTheme(colorScheme = playerColors ?: MaterialTheme.colorScheme) {
                         PocketMiniPlayer(title = current.title, subtitle = current.showTitle, playing = playing, buffering = buffering,
-                            progress = progress, queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(false) }, animateProgress = animateProgress,
+                            queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(false) },
                             enabled = !compact, onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue)
                     }
                 }
@@ -144,7 +142,7 @@ internal fun BrinkBottomChrome(
                 episode?.let { current ->
                     MaterialTheme(colorScheme = playerColors ?: MaterialTheme.colorScheme) {
                         PocketMiniPlayer(title = current.title, subtitle = current.showTitle, playing = playing, buffering = buffering,
-                            progress = progress, queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(true) }, animateProgress = false,
+                            queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(true) },
                             compact = true, inset = false, enabled = compact, modifier = Modifier.weight(1f),
                             onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue)
                     }

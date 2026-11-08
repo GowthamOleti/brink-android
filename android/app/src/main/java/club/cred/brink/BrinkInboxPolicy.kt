@@ -14,6 +14,23 @@ internal object BrinkInboxPolicy {
         .filter { it.id in followed }.flatMap { it.episodes }.distinctBy { it.id }
         .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id })
 
+    /** Calendar dates use the device zone (including DST); week starts follow its locale. */
+    fun filter(episodes: List<Episode>, selected: String, priorityShows: Set<String>, today: LocalDate,
+        zone: ZoneId, locale: Locale = Locale.getDefault()): List<Episode> {
+        if (selected == "All") return episodes
+        if (selected == "Priority") return episodes.filter { it.showId in priorityShows }
+        val start = when (selected) {
+            "Today" -> today
+            "Yesterday" -> today.minusDays(1)
+            "This week" -> today.with(java.time.temporal.TemporalAdjusters.previousOrSame(
+                java.time.temporal.WeekFields.of(locale).firstDayOfWeek))
+            else -> return episodes
+        }.atStartOfDay(zone).toInstant().toEpochMilli()
+        val end = (if (selected == "Yesterday") today else today.plusDays(1))
+            .atStartOfDay(zone).toInstant().toEpochMilli()
+        return episodes.filter { it.publishedAt > 0 && it.publishedAt >= start && it.publishedAt < end }
+    }
+
     fun carousel(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>, priorityShows: Set<String> = emptySet()): List<Episode> {
         val eligible = episodes.asSequence().filter { it.id !in completed && (resumes[it.id]?.positionMs ?: 0) == 0L }
         if (priorityShows.isEmpty()) return eligible.distinctBy { it.showId }.take(8).toList()
