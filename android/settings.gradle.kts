@@ -36,3 +36,5 @@ rootProject.name = "Brink"
 include(":app")
 // Wear OS client and the pure-Kotlin wire protocol it shares with the phone bridge.
 include(":wear", ":wear:protocol")
+include(":automotive")
+include(":tv")

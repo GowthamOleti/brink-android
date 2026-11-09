@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV manifest. Declares the leanback launcher activity plus the shared
+     MediaLibraryService, artwork provider and download receiver from the phone sources. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.software.leanback" android:required="true" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <application
+        android:name="club.cred.brink.BrinkApplication"
+        android:allowBackup="true"
+        android:banner="@drawable/brink_tv_banner"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BrinkTv">
+
+        <service android:name="club.cred.brink.BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
+            android:exported="true" android:grantUriPermissions="false" />
+
+        <!-- Actions on Brink's own episode and bookmark notifications (shared phone code). -->
+        <receiver android:name="club.cred.brink.BrinkEpisodeNotificationActionReceiver" android:exported="false" />
+        <receiver android:name="club.cred.brink.BrinkBookmarkActionReceiver" android:exported="false" />
+        <receiver android:name="club.cred.brink.BrinkDownloadCompletionReceiver" android:exported="true"
+            android:permission="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS">
+            <intent-filter><action android:name="android.intent.action.DOWNLOAD_COMPLETE" /></intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".tv.BrinkTvActivity"
+            android:exported="true"
+            android:banner="@drawable/brink_tv_banner"
+            android:configChanges="keyboard|keyboardHidden|navigation"
+            android:launchMode="singleTask"
+            android:screenOrientation="landscape"
+            android:theme="@style/Theme.BrinkTv">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Shared service/notification code targets club.cred.brink.MainActivity (the phone UI).
+             On TV that component name routes to the TV activity, which opens Now playing or the
+             requested episode/show. Not exported: only Brink's own PendingIntents reach it. -->
+        <activity-alias
+            android:name="club.cred.brink.MainActivity"
+            android:exported="false"
+            android:targetActivity=".tv.BrinkTvActivity" />
+    </application>
+</manifest>

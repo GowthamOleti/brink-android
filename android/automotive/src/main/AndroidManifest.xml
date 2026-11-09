@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android Automotive OS manifest. Only car-safe components from the shared phone sources are
+     declared: the MediaLibraryService, its artwork provider and download completion receiver.
+     The car's media center owns browsing and playback UI, so there is no launcher activity. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.type.automotive" android:required="true" />
+    <uses-feature android:name="android.hardware.wifi" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
+    <uses-feature android:name="android.hardware.screen.landscape" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <queries>
+        <package android:name="com.google.android.carassistant" />
+        <package android:name="com.google.android.googlequicksearchbox" />
+    </queries>
+
+    <application
+        android:name="club.cred.brink.BrinkApplication"
+        android:allowBackup="true"
+        android:appCategory="audio"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BrinkCar">
+
+        <meta-data android:name="com.android.automotive" android:resource="@xml/automotive_app_desc" />
+
+        <service android:name="club.cred.brink.BrinkPlaybackService" android:exported="true"
+            android:foregroundServiceType="mediaPlayback" android:icon="@mipmap/ic_launcher" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+                <action android:name="androidx.media3.session.MediaLibraryService" />
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </service>
+
+        <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
+            android:exported="true" android:grantUriPermissions="false" />
+
+        <!-- Actions on Brink's own episode and bookmark notifications (shared phone code). -->
+        <receiver android:name="club.cred.brink.BrinkEpisodeNotificationActionReceiver" android:exported="false" />
+        <receiver android:name="club.cred.brink.BrinkBookmarkActionReceiver" android:exported="false" />
+        <receiver android:name="club.cred.brink.BrinkDownloadCompletionReceiver" android:exported="true"
+            android:permission="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS">
+            <intent-filter><action android:name="android.intent.action.DOWNLOAD_COMPLETE" /></intent-filter>
+        </receiver>
+
+        <!-- Opened from the media center's settings button. Deliberately NOT distraction
+             optimized: the car blocks it while driving. Browsing and playback never need it. -->
+        <activity
+            android:name=".automotive.BrinkCarSettingsActivity"
+            android:exported="true"
+            android:label="@string/brink_car_settings_label"
+            android:launchMode="singleTask"
+            android:theme="@style/Theme.BrinkCar">
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

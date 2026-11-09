@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Deliberate: this build does not declare POST_NOTIFICATIONS (car quality IN-1: only
+         driver-relevant notifications; TV has no permission prompt). The shared phone code's
+         bookmark/episode notifications are therefore dropped by the OS on API 33+, never crash.
+         Only the shared file is ignored; new notification call sites still fail lint. -->
+    <issue id="NotificationPermission">
+        <ignore regexp="BrinkEpisodeNotificationActions\.kt" />
+    </issue>
+</lint>
