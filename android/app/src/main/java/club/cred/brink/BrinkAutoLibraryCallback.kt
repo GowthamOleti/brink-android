@@ -25,6 +25,7 @@ internal class BrinkAutoLibraryCallback(
     private val closing: () -> Boolean,
     private val restoreQueueHistory: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
     private val sortQueue: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
+    private val playerMenu: ((SessionCommand, Bundle) -> ListenableFuture<SessionResult>)? = null,
 ) : MediaLibraryService.MediaLibrarySession.Callback {
     private val repository by lazy { BrinkAutoBrowseRepository(context) }
     @Volatile var generation: Long = 0
@@ -46,6 +47,7 @@ internal class BrinkAutoLibraryCallback(
                 if (controller.uid == android.os.Process.myUid()) {
                     if (restoreQueueHistory != null) add(BrinkQueueHistoryCommands.restore)
                     if (sortQueue != null) add(BrinkQueueSortCommands.sort)
+                    if (playerMenu != null) { add(BrinkPlayerMenuCommands.open); add(BrinkPlayerMenuCommands.execute) }
                 }
             }.build(), MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS)
         else MediaSession.ConnectionResult.reject()
@@ -57,6 +59,7 @@ internal class BrinkAutoLibraryCallback(
         return when (customCommand.customAction) {
             BrinkQueueHistoryCommands.RESTORE -> restoreQueueHistory?.invoke(args)
             BrinkQueueSortCommands.ACTION -> sortQueue?.invoke(args)
+            BrinkPlayerMenuCommands.OPEN, BrinkPlayerMenuCommands.EXECUTE -> playerMenu?.invoke(customCommand, args)
             else -> null
         } ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
     }

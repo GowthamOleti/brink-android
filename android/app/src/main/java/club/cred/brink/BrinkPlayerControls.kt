@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compact: Boolean = false) {
     val feedback = LocalBrinkFeedback.current
     val interactions = remember { List(5) { MutableInteractionSource() } }
+    var episodeActionsRequest by remember { mutableIntStateOf(0) }
     var speedMenu by rememberSaveable { mutableStateOf(false) }
     var sleepMenu by rememberSaveable { mutableStateOf(false) }
     var effectsShowId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -56,6 +57,12 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
                         modifier = buttonModifier, interactionSource = interaction, shapes = IconButtonDefaults.shapes(),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary), content = content)
+                    else if (index == 3) BrinkPlayerMenuAnchor(state, model, episodeActionsRequest) { anchor ->
+                        FilledTonalIconButton(onClick = actions[index], enabled = enabled,
+                            modifier = buttonModifier.then(anchor), interactionSource = interaction, shapes = IconButtonDefaults.shapes(),
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer), content = content)
+                    }
                     else FilledTonalIconButton(onClick = actions[index], enabled = enabled,
                         modifier = buttonModifier, interactionSource = interaction, shapes = IconButtonDefaults.shapes(),
                         colors = IconButtonDefaults.filledTonalIconButtonColors(
@@ -65,6 +72,8 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
             }, menuContent = { menu ->
                 DropdownMenuItem(text = { Text(labels[index]) }, onClick = { menu.dismiss(); actions[index]() },
                     enabled = index == 0 || index == 4 || state.connected)
+                if (index == 3) DropdownMenuItem(text = { Text("Episode actions") }, enabled = state.connected && state.current != null,
+                    onClick = { menu.dismiss(); episodeActionsRequest++ })
             })
         }
     }

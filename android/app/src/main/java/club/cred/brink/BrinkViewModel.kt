@@ -756,6 +756,30 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         BrinkSleepStore.saveSettings(getApplication(), transform(BrinkSleepStore.settings(getApplication())).validated())
     }
     fun sleep(minutes: Int?) { if (minutes == null) cancelSleepTimer() else startSleepMinutes(minutes) }
+    internal suspend fun openPlayerMenu(id: String): BrinkPlayerMenuView? {
+        val state = mutableState.value
+        val player = controller ?: return null
+        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking) return null
+        val epoch = BrinkStorage.restoreEpoch()
+        return try {
+            val result = player.sendCustomCommand(BrinkPlayerMenuCommands.open, BrinkPlayerMenuCommands.opening(id, epoch)).awaitPlayerMenu()
+            if (result.resultCode != androidx.media3.session.SessionResult.RESULT_SUCCESS || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) null
+            else BrinkPlayerMenuView.decode(result.extras)?.takeIf { it.id == id && it.epoch == epoch }
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { null }
+    }
+    internal suspend fun executePlayerMenu(target: BrinkPlayerMenuView, action: BrinkPlayerMenuAction): Boolean {
+        val state = mutableState.value
+        val player = controller ?: return false
+        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking || target.epoch != BrinkStorage.restoreEpoch()) return false
+        return try {
+            val result = player.sendCustomCommand(BrinkPlayerMenuCommands.execute, BrinkPlayerMenuCommands.execution(target.token, action)).awaitPlayerMenu()
+            if (target.epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) false
+            else if (result.resultCode == androidx.media3.session.SessionResult.RESULT_SUCCESS) { syncPlayer(); readProgress(force = true); true }
+            else { message("Playback changed. Open episode actions again."); false }
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) { message("Episode actions could not finish. Try again."); false }
+    }
     internal fun episodeRowAction(episode: Episode, play: () -> Unit) {
         val state = mutableState.value
         val action = BrinkEpisodeRowPolicy.primary(state, episode)
@@ -1806,3 +1830,14 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     } }
     override fun onCleared() { synchronized(autoQueueListenerLock) { autoQueueEventsClosed = true; autoQueueEvents?.unregisterOnSharedPreferenceChangeListener(autoQueueListener) }; pendingBackup?.let { backup -> BrinkPersistenceExecutor.submit { backup.close() } }; pendingBackup = null; controller?.removeListener(listener); MediaController.releaseFuture(controllerFuture); super.onCleared() }
 }
+
+private suspend fun com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult>.awaitPlayerMenu(): androidx.media3.session.SessionResult =
+    kotlinx.coroutines.suspendCancellableCoroutine { continuation ->
+        addListener({
+            if (continuation.isActive) {
+                try { continuation.resumeWith(Result.success(get())) }
+                catch (failure: Exception) { continuation.resumeWith(Result.failure(failure)) }
+            }
+        }, { it.run() })
+        continuation.invokeOnCancellation { cancel(false) }
+    }

@@ -66,7 +66,8 @@ class BrinkProgress(context: Context) {
         BrinkStorage.transaction(app) { write(snapshot) }
     }
 
-    private fun update(transform: (ListeningSnapshot) -> ListeningSnapshot) = BrinkStorage.transaction(app) {
+    /** One decode/write for compound playback operations; caller transforms an immutable snapshot. */
+    internal fun update(transform: (ListeningSnapshot) -> ListeningSnapshot) = BrinkStorage.transaction(app) {
         write(transform(snapshot()))
     }
 

@@ -54,10 +54,10 @@ class BrinkPlaybackService : MediaLibraryService() {
         }
     }
     @Volatile private var timelineSerial = 0L
-    private var transitionSerial = 0L
+    @Volatile private var transitionSerial = 0L
     @Volatile private var playIntentSerial = 0L
     private var playRequestedAt = 0L
-    private var seekIntentSerial = 0L
+    @Volatile private var seekIntentSerial = 0L
     private var advancing = false
     private var explicitlyCleared = false
     @Volatile private var showStore: BrinkShowPreferencesStore? = null
@@ -194,6 +194,90 @@ class BrinkPlaybackService : MediaLibraryService() {
                 android.os.Bundle().apply { putString("message", "This saved queue is too large to restore at once. Your current queue was kept.") })) }
             catch (_: Exception) { result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE)) }
         }
+        return result
+    }
+
+    private val playerMenuAuthority = BrinkPlayerMenuAuthority()
+    private fun playerMenuSource(): BrinkPlayerMenuSource? {
+        val player = engine ?: return null
+        val id = player.currentMediaItem?.mediaId ?: return null
+        if (closing || advancing || !persistenceReady || BrinkStorage.restoring) return null
+        val next = (player.currentMediaItemIndex + 1).takeIf { it < player.mediaItemCount }?.let { player.getMediaItemAt(it).mediaId }
+        return BrinkPlayerMenuSource(BrinkStorage.restoreEpoch(), id, next, timelineSerial, playIntentSerial,
+            seekIntentSerial, transitionSerial, libraryCallback?.generation, BrinkStorage.playbackRevision().library)
+    }
+    private fun playerMenuCurrent(source: BrinkPlayerMenuSource): Boolean = !closing && !BrinkStorage.restoring &&
+        source.epoch == BrinkStorage.restoreEpoch() && source.timeline == timelineSerial && source.intent == playIntentSerial &&
+        source.seek == seekIntentSerial && source.transition == transitionSerial && source.request == libraryCallback?.generation &&
+        source.library == BrinkStorage.playbackRevision().library
+
+    private fun playerMenuCommand(command: androidx.media3.session.SessionCommand, args: android.os.Bundle):
+        com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
+        fun invalid() = com.google.common.util.concurrent.Futures.immediateFuture(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE))
+        val source = playerMenuSource() ?: return invalid()
+        if (command.customAction == BrinkPlayerMenuCommands.OPEN) {
+            val opening = BrinkPlayerMenuCommands.opening(args) ?: return invalid()
+            if (opening.first != source.id || opening.second != source.epoch) return invalid()
+            val ticket = playerMenuAuthority.open(source)
+            return com.google.common.util.concurrent.Futures.immediateFuture(androidx.media3.session.SessionResult(
+                androidx.media3.session.SessionResult.RESULT_SUCCESS, android.os.Bundle().apply {
+                    putString("ticket", ticket.token); putString("id", source.id); putLong("epoch", source.epoch); putBoolean("hasNext", source.nextId != null)
+                }))
+        }
+        if (command.customAction != BrinkPlayerMenuCommands.EXECUTE) return invalid()
+        val execution = BrinkPlayerMenuCommands.execution(args) ?: return invalid()
+        if (playerMenuAuthority.consume(execution.first, execution.second, source) == null) return invalid()
+        val player = engine ?: return invalid()
+        val pending = (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+        val now = SystemClock.elapsedRealtime()
+        val mutation = BrinkPlayerMenuMutation(source.epoch, execution.second, source.id, player.currentPosition.coerceAtLeast(0),
+            player.duration.coerceAtLeast(0), if (wasPlaying) (now - lastTick).coerceIn(0, 15_000) else 0, pending)
+        val resume = player.playWhenReady; val sleepSerial = sleepStopSerial
+        val receipt = autoQueueReceipts.capture(source.epoch)
+        val result = com.google.common.util.concurrent.SettableFuture.create<androidx.media3.session.SessionResult>()
+        advancing = true
+        wasPlaying = false; lastTick = now // Do not count the internal IO pause as listening.
+        player.pause() // Gate checkpoints first; this internal pause does not revoke user intent.
+        val job = serviceScope.launch {
+            var ownedTransition = source.transition
+            var applied = false
+            try {
+                val task = currentCoroutineContext()
+                val saved = BrinkPersistenceExecutor.submit {
+                    BrinkPlayerMenuStore.commit(this@BrinkPlaybackService, mutation, receipt, { playerMenuCurrent(source) }) { task.ensureActive() }
+                }.awaitResult()
+                if (receipt != null) autoQueueReceipts.acknowledge(receipt)
+                check(playerMenuCurrent(source) && player.currentMediaItem?.mediaId == source.id) { "Playback changed" }
+                autoQueueApplying = true
+                try {
+                    // Explicitly completing an episode consumes an end-of-episode timer once.
+                    if (execution.second == BrinkPlayerMenuAction.MarkPlayed) sleepTimer?.onTransition(saved.currentId, Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)
+                    lastId = ""; wasPlaying = false; lastTick = SystemClock.elapsedRealtime()
+                    BrinkPlayerMenuEngine.apply(player, source.id, pending, saved.positionMs)
+                    ownedTransition = transitionSerial
+                    explicitlyCleared = saved.currentId == null
+                } finally { autoQueueApplying = false }
+                applied = true; advancing = false
+                if (saved.currentId != null && player.currentMediaItem?.mediaId == saved.currentId && resume && source.intent == playIntentSerial &&
+                    sleepSerial == sleepStopSerial && !closing && !BrinkStorage.restoring) {
+                    if (player.playbackState == Player.STATE_IDLE) player.prepare()
+                    player.play()
+                }
+                checkpoint()
+                result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionResult.RESULT_SUCCESS))
+            } catch (cancelled: CancellationException) { result.cancel(false); throw cancelled }
+            catch (_: Exception) { result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE)) }
+            finally {
+                if (transitionSerial == ownedTransition) advancing = false
+                if (!applied && !closing) {
+                    // A newer seek/play/transition owns the engine. Never replay the old snapshot.
+                    if (resume && sleepSerial == sleepStopSerial && BrinkPlayerMenuResumePolicy.allowed(source, playerMenuSource())) player.play()
+                    checkpoint(force = true)
+                }
+                scheduleAutoQueueDrain()
+            }
+        }
+        result.addListener({ if (result.isCancelled) job.cancel() }, { it.run() })
         return result
     }
 
@@ -558,7 +642,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                 !closing && owner == timelineSerial && intent == playIntentSerial && request == libraryCallback?.generation
             }
         },
-            { playIntentSerial }, { closing }, ::restoreQueueHistory, ::sortQueue)
+            { playIntentSerial }, { closing }, ::restoreQueueHistory, ::sortQueue, ::playerMenuCommand)
         session = MediaLibrarySession.Builder(this, sessionPlayer, requireNotNull(libraryCallback))
             .setSessionActivity(android.app.PendingIntent.getActivity(this, 0x4252,
                 BrinkLauncherShortcuts.intent(this, BrinkShortcutTarget.Player),

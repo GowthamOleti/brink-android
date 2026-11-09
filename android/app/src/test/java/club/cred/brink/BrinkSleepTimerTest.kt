@@ -184,4 +184,29 @@ class BrinkSleepTimerTest {
         assertFalse(BrinkSleepStore.update(context, old.generation) { PocketCastsSleepTimerPolicy.finish(it, 10, "episode") })
         assertEquals(BrinkSleepMode.Time, BrinkSleepStore.snapshot(context).mode)
     }
+    @Test fun explicitMarkPlayedThenNativeRemovalConsumesAnEpisodeEndOnlyOnce() {
+        val fake = FakePlayer()
+        BrinkSleepStore.startEpisodes(context, 2)
+        controller = BrinkSleepTimerController(context, fake.player, scope, pauseForSleep = { fake.pauses++; fake.playing = false }).also { it.reload() }
+        controller!!.onTransition("two", Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) // Accepted Mark played before engine edit.
+        fake.id = "two"
+        controller!!.onTransition("two", Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED)
+        BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
+        assertEquals(1, BrinkSleepStore.snapshot(context).remainingCount)
+        assertEquals(0, fake.pauses)
+        controller!!.onEnded()
+        assertEquals(1, fake.pauses)
+    }
+    @Test fun manualNextKeepsEpisodeTimerCountAndFinishingLastPausesOnce() {
+        val fake = FakePlayer()
+        BrinkSleepStore.startEpisodes(context, 1)
+        controller = BrinkSleepTimerController(context, fake.player, scope, pauseForSleep = { fake.pauses++; fake.playing = false }).also { it.reload() }
+        fake.id = "two"
+        controller!!.onTransition("two", Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED)
+        assertEquals(0, fake.pauses)
+        controller!!.onTransition(null, Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)
+        controller!!.onTransition(null, Player.MEDIA_ITEM_TRANSITION_REASON_PLAYLIST_CHANGED)
+        assertEquals(1, fake.pauses)
+    }
+
 }

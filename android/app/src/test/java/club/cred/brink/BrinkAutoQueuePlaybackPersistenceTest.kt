@@ -139,4 +139,39 @@ class BrinkAutoQueuePlaybackPersistenceTest {
         assertEquals(listOf("latest"), io { BrinkPlaybackStore(context).snapshot().queue })
         assertEquals(listOf("B"), io { BrinkAutoQueueStore.readBatch(context).commands.map { it.episodeId } })
     }
+    @Test fun explicitPlayerActionAtomicallyAdvancesAndAcknowledgesOnlyItsCapturedQueueTokens() {
+        offer("B", 200); val captured = receipt(); offer("C", 300)
+        val next = io { BrinkPlayerMenuStore.commit(context,
+            BrinkPlayerMenuMutation(BrinkStorage.restoreEpoch(), BrinkPlayerMenuAction.MarkPlayed, "A", 1000, 600_000, 200, listOf("B")),
+            captured, { true }) }
+        assertEquals(PlaybackSnapshot("B", emptyList(), 0), next)
+        io {
+            assertEquals(next, BrinkPlaybackStore(context).snapshot())
+            assertTrue("A" in BrinkProgress(context).snapshot().completed)
+            assertEquals(listOf("C"), BrinkAutoQueueStore.readBatch(context).commands.map { it.episodeId })
+        }
+    }
+    @Test fun explicitPlayerActionOwnerRevocationRollsBackMailboxAndCompletionTogether() {
+        offer("B", 200); val captured = receipt()
+        io {
+            val before = BrinkAutoQueueStore.readBatch(context); val saved = BrinkPlaybackStore(context).snapshot()
+            var calls = 0
+            assertThrows(IllegalStateException::class.java) { BrinkPlayerMenuStore.commit(context,
+                BrinkPlayerMenuMutation(BrinkStorage.restoreEpoch(), BrinkPlayerMenuAction.MarkPlayed, "A", 1000, 600_000, 200, listOf("B")),
+                captured, { ++calls == 1 }) }
+            assertEquals(before, BrinkAutoQueueStore.readBatch(context)); assertEquals(saved, BrinkPlaybackStore(context).snapshot())
+            assertFalse("A" in BrinkProgress(context).snapshot().completed)
+        }
+    }
+    @Test fun explicitPlayerActionCannotAcceptAReceiptFromADifferentRestoreEpoch() {
+        offer("B", 200); val captured = receipt()
+        io {
+            assertThrows(IllegalArgumentException::class.java) { BrinkPlayerMenuStore.commit(context,
+                BrinkPlayerMenuMutation(BrinkStorage.restoreEpoch(), BrinkPlayerMenuAction.NextEpisode, "A", 1000, 600_000, 0, listOf("B")),
+                captured.copy(restoreEpoch = captured.restoreEpoch + 1), { true }) }
+            assertEquals(listOf("B"), BrinkAutoQueueStore.readBatch(context).commands.map { it.episodeId })
+            assertEquals("A", BrinkPlaybackStore(context).snapshot().currentId)
+        }
+    }
+
 }

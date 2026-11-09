@@ -75,3 +75,6 @@ P06/P07 common episode-list actions are implemented: saved primary Play/Download
 
 
 P17 Up Next tap preference is implemented: on plays immediately; off opens the canonical ID-targeted episode page from both main and full-player queue entry points. Explicit Play/details remain in More. User-required long-press reorder stays in both modes.715 Android host tests +6 CI shell contract tests pass, lint0 errors; debug/release builds pass. Remote CI on the prior checkpoint hit Maven429; bounded transport-only retries now preserve per-attempt logs and failure status. Source audit correction: P11 is the Skip-forward long-press Mark played/Next episode menu, not Play/Pause.
+
+
+P11 Skip-forward long-press episode actions are implemented with a native M3 persistent action tooltip and overflow/accessibility entry. Mark played completes/removes current; Next preserves its resume. Service-owned single-use tickets prevent stale retargeting, and progress+next queue+exact automatic receipts commit transactionally with cancellation fences. Only the next preview is loaded, compound listening state is decoded/written once, and finishing the last item cannot restore past engine windows. Actual long-press/READY-audio/sleep/low-end acceptance remains manual; final receipt in root handoff.
