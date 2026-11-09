@@ -682,7 +682,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     /** Loaded on demand when the stats sheet opens; never polled or kept in BrinkState. */
-    internal suspend fun listeningStats(): BrinkListeningStats = BrinkPersistenceExecutor.submit { BrinkListeningStatsStore.read(getApplication()) }.awaitDurably()
+    internal suspend fun listeningStats(): BrinkListeningStats = BrinkPersistenceExecutor.submit { BrinkListeningStatsStore.readSeeded(getApplication()) }.awaitDurably()
     fun resetListeningStats() { enqueueMutation { BrinkListeningStatsStore.reset(getApplication()) }; message("Listening stats reset") }
     internal fun shareRecap(recap: BrinkListeningStatsPolicy.Recap, topTitles: List<String>) = sharingJob("Your recap") {
         val app = getApplication<Application>()

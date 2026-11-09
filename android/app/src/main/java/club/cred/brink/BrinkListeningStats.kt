@@ -28,6 +28,8 @@ data class BrinkListeningStats(
     /** "year" → distinct episodes started that year (counted once per episode per year). */
     val yearEpisodes: Map<String, Int> = emptyMap(),
     val yearEpisodeIds: Map<String, List<String>> = emptyMap(),
+    /** Listening from before the recorder existed has been filled in from listening history (once). */
+    val seeded: Boolean = false,
 ) {
     val savedMs: Long get() = speedSavedMs + trimSavedMs + skippedMs + autoSkippedMs
 }
@@ -35,9 +37,67 @@ data class BrinkListeningStats(
 internal data class BrinkStatsDelta(val showId: String?, val episodeId: String?, val wallMs: Long, val mediaMs: Long, val speed: Float,
     val skippedMs: Long = 0, val autoSkippedMs: Long = 0, val atMs: Long)
 
+/** One episode's lifetime listening from the durable history, used once to backfill stats. */
+internal data class BrinkHistorySeedEntry(val episodeId: String, val showId: String?, val listenedMs: Long, val lastPlayedAt: Long)
+
 internal object BrinkListeningStatsPolicy {
     const val MAX_DAYS = 400
     const val MAX_YEAR_EPISODES = 1_000
+    /** Newest episodes considered by the one-time backfill; bounds catalogue lookups on large libraries. */
+    const val SEED_LIMIT = 5_000
+
+    /**
+     * Fills in listening the recorder never saw, so totals match listening history exactly. History stores
+     * wall-clock listening per episode with its last play time: each episode's missing share is credited to
+     * that day, show and year. Episodes played on both sides of the recorder's start share the remainder in
+     * proportion. Speed and silence savings were never tracked, so time saved is left as measured.
+     */
+    fun seed(stats: BrinkListeningStats, historyTotalMs: Long, entries: List<BrinkHistorySeedEntry>, nowMs: Long,
+        zone: ZoneId = ZoneId.systemDefault()): BrinkListeningStats {
+        if (stats.seeded) return stats
+        val missing = (historyTotalMs - stats.listenedMs).coerceAtLeast(0)
+        if (missing == 0L) return stats.copy(seeded = true)
+        val recordingSince = stats.since.takeIf { it > 0 } ?: Long.MAX_VALUE
+        val (older, newer) = entries.filter { it.listenedMs > 0 && it.lastPlayedAt > 0 }.partition { it.lastPlayedAt < recordingSince }
+        var budget = missing
+        val portions = ArrayList<Pair<BrinkHistorySeedEntry, Long>>()
+        older.sortedByDescending { it.lastPlayedAt }.forEach { entry ->
+            val take = minOf(entry.listenedMs, budget)
+            if (take > 0) { portions += entry to take; budget -= take }
+        }
+        val newerTotal = newer.sumOf { it.listenedMs }
+        if (budget > 0 && newerTotal > 0) {
+            val pool = budget
+            newer.forEach { entry ->
+                val take = minOf(entry.listenedMs, (pool.toDouble() * entry.listenedMs / newerTotal).toLong(), budget)
+                if (take > 0) { portions += entry to take; budget -= take }
+            }
+        }
+        val nowYear = Instant.ofEpochMilli(nowMs).atZone(zone).year
+        val keepYears = setOf(nowYear.toString(), (nowYear - 1).toString())
+        val daily = stats.daily.toMutableMap()
+        val shows = stats.yearShows.toMutableMap()
+        val ids = stats.yearEpisodeIds.mapValuesTo(mutableMapOf()) { it.value.toMutableList() }
+        val counts = stats.yearEpisodes.toMutableMap()
+        portions.forEach { (entry, ms) ->
+            val date = Instant.ofEpochMilli(minOf(entry.lastPlayedAt, recordingSince - 1)).atZone(zone).toLocalDate()
+            val year = date.year.toString()
+            daily.merge(date.toString(), ms, Long::plus)
+            if (year in keepYears) {
+                entry.showId?.takeIf { it.isNotBlank() && it.length <= 4096 }?.let { shows.merge("$year|$it", ms, Long::plus) }
+                val key = episodeKey(entry.episodeId)
+                val seen = ids.getOrPut(year) { mutableListOf() }
+                if (key !in seen) { seen += key; counts.merge(year, 1, Int::plus) }
+            }
+        }
+        val trimmed = if (daily.size > MAX_DAYS) daily.toSortedMap().entries.drop(daily.size - MAX_DAYS).associate { it.key to it.value } else daily
+        val start = portions.minOfOrNull { (entry, ms) -> (minOf(entry.lastPlayedAt, recordingSince - 1) - ms).coerceAtLeast(1) }
+        return stats.copy(seeded = true, listenedMs = stats.listenedMs + missing,
+            since = listOfNotNull(start, stats.since.takeIf { it > 0 }).minOrNull() ?: stats.since,
+            daily = trimmed, yearShows = shows.filterKeys { it.substringBefore('|') in keepYears },
+            yearEpisodes = counts.filterKeys { it in keepYears },
+            yearEpisodeIds = ids.filterKeys { it in keepYears }.mapValues { it.value.takeLast(MAX_YEAR_EPISODES) })
+    }
     /** Recap episode counting keeps short hashes, never full episode IDs, so the record stays small. */
     fun episodeKey(id: String): String = java.security.MessageDigest.getInstance("SHA-256").digest(id.toByteArray(Charsets.UTF_8))
         .take(5).joinToString("") { "%02x".format(it.toInt() and 255) }
@@ -95,14 +155,17 @@ internal object BrinkListeningStatsCodec {
         .put("daily", JSONObject(value.daily as Map<*, *>)).put("yearShows", JSONObject(value.yearShows as Map<*, *>))
         .put("yearEpisodes", JSONObject(value.yearEpisodes as Map<*, *>))
         .put("yearEpisodeIds", JSONObject().apply { value.yearEpisodeIds.forEach { (year, ids) -> put(year, org.json.JSONArray(ids)) } })
+        .put("seeded", value.seeded)
     fun decode(json: JSONObject): BrinkListeningStats {
         fun longs(key: String) = json.optJSONObject(key)?.let { rows -> rows.keys().asSequence().associateWith { rows.getLong(it).coerceAtLeast(0) } }.orEmpty()
         return BrinkListeningStats(json.optLong("since"), json.optLong("listenedMs").coerceAtLeast(0), json.optLong("speedSavedMs").coerceAtLeast(0),
             json.optLong("trimSavedMs").coerceAtLeast(0), json.optLong("skippedMs").coerceAtLeast(0), json.optLong("autoSkippedMs").coerceAtLeast(0),
             longs("daily"), longs("yearShows"), longs("yearEpisodes").mapValues { it.value.toInt() },
             json.optJSONObject("yearEpisodeIds")?.let { rows -> rows.keys().asSequence().associateWith { year ->
-                rows.getJSONArray(year).let { ids -> List(minOf(ids.length(), BrinkListeningStatsPolicy.MAX_YEAR_EPISODES)) { ids.getString(it) } } } }.orEmpty())
+                rows.getJSONArray(year).let { ids -> List(minOf(ids.length(), BrinkListeningStatsPolicy.MAX_YEAR_EPISODES)) { ids.getString(it) } } } }.orEmpty(),
+            json.optBoolean("seeded"))
     }
+
 }
 
 internal object BrinkListeningStatsStore {
@@ -117,12 +180,26 @@ internal object BrinkListeningStatsStore {
     }
     fun add(context: Context, deltas: List<BrinkStatsDelta>) {
         if (deltas.isEmpty()) return
-        val next = deltas.fold(read(context)) { stats, delta -> BrinkListeningStatsPolicy.apply(stats, delta) }
+        write(context, deltas.fold(read(context)) { stats, delta -> BrinkListeningStatsPolicy.apply(stats, delta) })
+    }
+    /** The stats screen's read: backfills pre-recorder listening from history once, then plain reads. */
+    fun readSeeded(context: Context): BrinkListeningStats = BrinkStorage.transaction(context) {
+        val current = read(context)
+        if (current.seeded || BrinkStorage.restoring) return@transaction current
+        val history = BrinkProgress(context).snapshot()
+        val entries = history.resumes.values.asSequence().filter { it.listenedMs > 0 }
+            .sortedByDescending { it.lastPlayedAt }.take(BrinkListeningStatsPolicy.SEED_LIMIT)
+            .map { BrinkHistorySeedEntry(it.episodeId, BrinkCatalogStore.preview(context, it.episodeId)?.showId, it.listenedMs, it.lastPlayedAt) }
+            .toList()
+        BrinkListeningStatsPolicy.seed(current, history.totalMs, entries, System.currentTimeMillis()).also { write(context, it) }
+    }
+    /** Starts again from zero; marked seeded so history is not backfilled into a deliberate reset. */
+    fun reset(context: Context) = write(context, BrinkListeningStats(seeded = true))
+    private fun write(context: Context, next: BrinkListeningStats) {
         val raw = BrinkListeningStatsCodec.encode(next).toString()
         check(BrinkStorage.preferences(context, FAMILY).edit().putString(KEY, raw).commit())
         memo = raw to next
     }
-    fun reset(context: Context) { check(BrinkStorage.preferences(context, FAMILY).edit().remove(KEY).commit()); memo = null }
 }
 
 /**

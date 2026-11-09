@@ -64,7 +64,7 @@ internal fun BrinkStatsSheet(state: BrinkState, model: BrinkViewModel, onDismiss
         item { BrinkStatsActions(
             BrinkStatsAction("Reset", Icons.Default.RestartAlt) { confirmReset = true },
             BrinkStatsAction("Your year", Icons.Default.AutoAwesome) { recap = true }) }
-        item { Text("Stats are measured on this phone from now on and are not part of backups.",
+        item { Text("Listening time includes this phone's listening history. Time saved is counted from when stats started. Stats are not part of backups.",
             Modifier.padding(top = 16.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
     if (confirmReset) AlertDialog(onDismissRequest = { confirmReset = false }, title = { Text("Reset listening stats?") },
