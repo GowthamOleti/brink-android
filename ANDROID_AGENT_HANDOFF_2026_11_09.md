@@ -4,7 +4,7 @@ Updated: 9 November 2026, Asia/Kolkata.
 
 ## Start here
 
-Latest validated source: P06/P07 common episode-row actions (714 host tests); final build/device receipt is recorded below. P03 queue sorting (704 tests) was the preceding validated checkpoint. Earlier wave sections are historical checkpoints.
+Latest validated source: P17 Up Next tap behavior + CI retry contract (715 Android host tests +6 shell contract tests); final build/device receipt is recorded below. P06/P07 row actions (714 tests) was the preceding checkpoint. Earlier wave sections are historical checkpoints.
 
 - Canonical Android checkout: `/Users/gowthamoleti/Documents/brink-android`.
 - Original iOS checkout: `/Users/gowthamoleti/Documents/ProjectBrink`. Do not overwrite Android from that older checkout.
@@ -61,13 +61,13 @@ Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists 
 | P08 | Episode grouping: downloaded/unplayed/season/starred, defaults/apply-existing | Implemented in wave two | models/to/PodcastGrouping.kt; PlaybackSettingsFragment.kt206–232 |
 | P09 | Show sorts by title/duration in either direction | Implemented in wave two | Six exact sorts over lightweight paged saved previews |
 | P10 | Configurable player shortcut shelf/order | Missing | player/view/shelf/MenuShelfItems.kt |
-| P11 | Play/pause long-press actions | Missing | player/view/LongPressOptionsPage.kt |
+| P11 | Skip-forward long-press actions: Mark played / Next episode | Missing; audited next | Corrected trigger from PlayerControls.kt82 → PlayerViewModel.onSkipForwardLongClick → LongPressOptionsFragment. Play/pause wording in earlier audit was wrong |
 | P12 | Configurable notification/Auto media action order/priority | Missing | settings/notification/MediaActionsPage.kt |
 | P13 | Keep screen awake while listening | Implemented in wave one | PlaybackSettingsFragment.kt291–312 |
 | P14 | Auto-open full player preference | Implemented in wave one | Same settings; Brink currently opens player through fixed flows |
 | P15 | Speed-adjusted remaining-time preference | Implemented in wave one | PlaybackSettingsFragment.kt366–373 |
 | P16 | Global intelligent-resumption preference/behaviour | Partial | PlaybackSettingsFragment.kt338–345; Brink has fixed per-show five-second rewind |
-| P17 | Configurable Up Next tap-to-play behaviour | Missing | PlaybackSettingsFragment.kt |
+| P17 | Configurable Up Next tap-to-play behaviour | Implemented | Play Up Next on tap; off opens shared episode destination from main/player queue. User-required long-press drag stays in both modes; explicit Play/details in More |
 | P18 | Whole-show Download all action | Missing | PodcastFragment.kt498; bounded selected-row download exists |
 | P19 | Edit show membership in smart playlists from show settings | Missing convenience | PodcastSettingsHomePage.kt268–283; rules editor already exists |
 | P20 | Ratings, network/podroll and show website navigation | Partial | PodcastFragment.kt800–836,933–935; publisher/category text exists |
@@ -312,3 +312,15 @@ Additional audit finding from the pinned UpNextAdapter: Up Next has an account-t
 P06/P07 final receipt:714 host tests,0 failures/errors/skips; lint0 errors/141 warnings/1 hint. Debug APK + unsigned release AAB built. All20 adapted-source files and notices match both packages byte-for-byte. Full log `/tmp/brink-row-actions-final.log`. No UI/simulator/physical low-end acceptance was run. P03 CI42541934928 was confirmed still live in its build/test/lint step at the last read; inspect its result/new source run rather than inferring success. Parity goal remains ACTIVE.
 
 P06/P07 Pixel receipt: `install -r` succeeded with existing app data retained. Explicit MainActivity start returned Status ok/delivered to the already running instance; process11788 present. Filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue errors empty. Handoff copied to Download. Startup evidence does not establish swipe/row-button/audio/low-end acceptance; no UI interaction was automated.
+
+
+## P17 — Up Next tap preference and CI transport recovery
+
+- Settings → Player behaviour → Play Up Next on tap. Enabled preserves existing immediate play; disabled opens the shared ID-targeted episode destination without issuing Play/prepare/network. Applies to the main Up Next screen, collection route and the full player’s Up Next panel. Player-panel details close the player and use the canonical app destination/visit token; no duplicate rich episode page implementation.
+- Pending rows expose explicit Play episode and Episode details in More in either mode; artwork retains show navigation. Long-press remains drag-to-reorder in both modes as explicitly required by the user. Upstream swaps tap/long-press playback/details; Brink intentionally prioritizes the user’s drag requirement and retains the alternate action in More.
+- Added strict optional boolean to persisted playback preferences, portable backup codec and saved playback-sheet draft. Older settings/backups default true. Reopen/show-inheritance tests preserve false; invalid type/null backup values fail before restoration. Queue titles now explicitly ellipsize after two lines.
+- CI42542871560 failed before source tasks because Maven Central returned HTTP429 for Robolectric `nativeruntime-dist-compat:1.0.19`; the ConfigurationCacheError was a wrapper around that transport failure. Log `/tmp/brink-row-actions-ci-failure.log`. This is not a source/test pass and not a reason to disable tests/configuration cache. New `android/ci-checks.sh` retries the same complete check at most3 times only for the actual GET/HEAD429 transport exception, logs every attempt under uploaded build/reports, preserves failure exit status and defaults to20s backoff. Compile/test/lint/403 failures are not retried. Python shell contract tests use a fake Gradle process; workflow runs them before real checks.
+- Final local receipt:715 Android host tests,0 failures/errors/skips;6 CI shell contract tests pass; lint0 errors/141 warnings/1 hint. Debug APK + unsigned release AAB built successfully. All20 MPL-adapted source files and notices match both archives byte-for-byte. Log `/tmp/brink-upnext-tap-final2.log`. An initial compile caught a second CollectionScreen caller in Player.kt; all callers are now wired and the full corrected build passed. No UI/simulator/low-end acceptance was run.
+- Next implement P11 using the detailed service-ownership contract appended to the implementation plan. Upstream trigger is Skip forward long press, not Play/Pause. Do not route Next episode through MediaController.seekToNext: Brink intentionally forwards that command to headphone/Auto skip behavior. Goal remains ACTIVE.
+
+P17 Pixel receipt: `install -r` succeeded, retaining existing app data. Explicit MainActivity start returned Status ok/delivered to the existing top instance; process15170 present. Filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue error logs empty. Handoff copied to Download. This is install/warm-start evidence; preference navigation, drag, physical audio, UI and low-end acceptance remain manual.

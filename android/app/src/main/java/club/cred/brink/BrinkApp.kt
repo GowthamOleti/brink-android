@@ -220,8 +220,10 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             }
                         }
                     }
-                    destination.startsWith("collection:") -> CollectionScreen(destination.removePrefix("collection:"), state, model, play, ::openShow)
-                    destination == "tab:1" -> CollectionScreen("Up Next", state, model, play, ::openShow)
+                    destination.startsWith("collection:") -> CollectionScreen(destination.removePrefix("collection:"), state, model, play, ::openShow,
+                        { episodeVisit = java.util.UUID.randomUUID().toString(); episodeId = it })
+                    destination == "tab:1" -> CollectionScreen("Up Next", state, model, play, ::openShow,
+                        { episodeVisit = java.util.UUID.randomUUID().toString(); episodeId = it })
                     destination == "tab:2" -> LibraryScreen(state, model, { collection = it }, ::openShow)
                     destination == "tab:3" -> SearchScreen(state, model, play, ::openShow, onClose = { tab = searchReturnTab })
                     else -> HomeScreen(state, model, play, ::openShow, { tab = 1 }, { searchReturnTab = 0; tab = 3 }, { episodeVisit = java.util.UUID.randomUUID().toString(); episodeId = it })
@@ -243,7 +245,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             val playerColors = playbackColors ?: MaterialTheme.colorScheme
             MaterialTheme(colorScheme = playerColors) {
                 BrinkFullScreen(onDismiss = { player = false }) { dismiss ->
-                    PlayerScreen(state, model, onClose = dismiss, onShow = { openShow(it); dismiss(); profile = false; backup = false; settings = false })
+                    PlayerScreen(state, model, onClose = dismiss,
+                        onShow = { openShow(it); dismiss(); profile = false; backup = false; settings = false },
+                        openEpisode = { episodeVisit = java.util.UUID.randomUUID().toString(); episodeId = it; dismiss() })
                 }
             }
         }

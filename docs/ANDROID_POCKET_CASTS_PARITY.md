@@ -72,3 +72,6 @@ P03 Up Next sorting is implemented: newest/oldest release date and shortest/long
 
 
 P06/P07 common episode-list actions are implemented: saved primary Play/Download choice, state-aware Play/Pause/Retry/Mark unplayed/Download/Cancel, and native leading queue swipe configured as Next/Last (queued→Remove). Trailing swipe archives with confirmation/unarchives. Settings persist/backup with strict additive enums; local sources remain playable; current playback is protected. Explicit card/player/episode Play stays Play. Wider upstream multi-action swipe trays and Inbox/Up Next custom row coverage remain P21; this is not full swipe parity. Buffering Pause now cancels the play intent instead of restarting its source. Final receipt belongs in root handoff.
+
+
+P17 Up Next tap preference is implemented: on plays immediately; off opens the canonical ID-targeted episode page from both main and full-player queue entry points. Explicit Play/details remain in More. User-required long-press reorder stays in both modes.715 Android host tests +6 CI shell contract tests pass, lint0 errors; debug/release builds pass. Remote CI on the prior checkpoint hit Maven429; bounded transport-only retries now preserve per-attempt logs and failure status. Source audit correction: P11 is the Skip-forward long-press Mark played/Next episode menu, not Play/Pause.

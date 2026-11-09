@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
@@ -35,7 +36,7 @@ private data class QueueEpisodeRead(val epoch: Long, val requested: Set<String>,
 
 /** Drag previews are local; dropping commits exactly one pending-timeline move. */
 @Composable
-internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
+internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, openEpisode: (String) -> Unit) {
     val context = LocalContext.current.applicationContext
     var sortVisible by rememberSaveable { mutableStateOf(false) }
     var visibleCount by rememberSaveable { mutableIntStateOf(50) }
@@ -171,7 +172,10 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     }.padding(horizontal = 8.dp)) {
                 Column {
                     var menu by remember(episode.id) { mutableStateOf(false) }
-                    ListItem(onClick = { feedback(BrinkHaptic.Press); play(episode) },
+                    ListItem(onClick = {
+                        feedback(BrinkHaptic.Press)
+                        if (state.playbackSettings.upNextTapToPlay) play(episode) else openEpisode(episode.id)
+                    }, enabled = readable && !state.bulkWorking && (!state.playbackSettings.upNextTapToPlay || state.connected),
                         modifier = Modifier.semantics {
                             customActions = buildList {
                                 if (order.indexOf(episode.id) > 0) add(CustomAccessibilityAction("Move earlier") { model.moveQueue(episode.id, -1); true })
@@ -205,8 +209,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                                 }
                             })
                         },
-                        content = { Text(episode.title, maxLines = 2) },
-                        overlineContent = { Text(episode.showTitle, maxLines = 1) },
+                        content = { Text(episode.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                        overlineContent = { Text(episode.showTitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         supportingContent = { Text("${episode.durationSeconds / 60} min") },
                         leadingContent = {
                             Cover(episode.artwork, artworkUrl = episode.artworkUrl, size = 48.dp,
@@ -217,6 +221,10 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                                     Icon(Icons.Default.MoreVert, "More options for ${episode.title}")
                                 }
                                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                                    DropdownMenuItem(text = { Text("Play episode") }, enabled = readable && state.connected && !state.bulkWorking,
+                                        onClick = { menu = false; feedback(BrinkHaptic.Press); play(episode) })
+                                    DropdownMenuItem(text = { Text("Episode details") }, enabled = readable,
+                                        onClick = { menu = false; feedback(BrinkHaptic.Press); openEpisode(episode.id) })
                                     DropdownMenuItem(text = { Text("Remove from Up Next") }, leadingIcon = { Icon(Icons.Default.Close, null) },
                                         onClick = { menu = false; feedback(BrinkHaptic.Confirm); model.removeQueued(episode.id) })
                                 }

@@ -54,10 +54,11 @@ jobs:
         with:
           cache-provider: basic
 
+      - name: Check bounded CI transport retries
+        run: python3 -B -m unittest discover -s ci-tests -v
+
       - name: Build, run JVM tests, lint and prepare unsigned release bundle
-        run: >-
-          ./gradlew --no-daemon --stacktrace --console=plain --continue --max-workers=1
-          :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:bundleRelease
+        run: bash ci-checks.sh
 
       - name: Upload test and lint reports
         if: always()

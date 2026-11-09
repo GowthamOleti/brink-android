@@ -38,13 +38,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun PlayerScreen(state: BrinkState, model: BrinkViewModel, onClose: () -> Unit, onShow: (String) -> Unit) {
+internal fun PlayerScreen(state: BrinkState, model: BrinkViewModel, onClose: () -> Unit, onShow: (String) -> Unit, openEpisode: (String) -> Unit) {
     val episode = state.current ?: return
-    PlayerContent(episode, state, model, onClose, onShow)
+    PlayerContent(episode, state, model, onClose, onShow, openEpisode)
 }
 
 @Composable
-private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewModel, onClose: () -> Unit, onShow: (String) -> Unit) {
+private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewModel, onClose: () -> Unit, onShow: (String) -> Unit, openEpisode: (String) -> Unit) {
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
@@ -212,7 +212,8 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     item { Text(episode.title, style = MaterialTheme.typography.headlineSmall) }
                     item { Spacer(Modifier.height(16.dp)); BrinkShowNotes(episode) { model.seek(it) } }
                 } else CollectionScreen("Up Next", state, model,
-                    play = { model.play(it); panel = null }, show = { onShow(it); panel = null })
+                    play = { model.play(it); panel = null }, show = { onShow(it); panel = null },
+                    openEpisode = { panel = null; openEpisode(it) })
             }
         }
     }

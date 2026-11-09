@@ -101,7 +101,7 @@ class BrinkPlaybackSettingsTest {
     }
 
     @Test fun rowDefaultsSurviveReopenAndRemainGlobalWithShowAudioOverrides() {
-        val selected = BrinkPlaybackSettings(episodeRowDefault = BrinkEpisodeRowDefault.Download, queueSwipeDefault = BrinkQueueSwipeDefault.Last)
+        val selected = BrinkPlaybackSettings(episodeRowDefault = BrinkEpisodeRowDefault.Download, queueSwipeDefault = BrinkQueueSwipeDefault.Last, upNextTapToPlay = false)
         BrinkPlaybackSettingsStore(context).save(selected)
         BrinkStorage.closeForTests()
         val restored = BrinkPlaybackSettingsStore(context).snapshot()
@@ -109,6 +109,7 @@ class BrinkPlaybackSettingsTest {
         val effective = BrinkPlaybackSettingsPolicy.effective(BrinkShowPreferences(customPlayback = true, speed = 2f), restored)
         assertEquals(BrinkEpisodeRowDefault.Download, effective.episodeRowDefault)
         assertEquals(BrinkQueueSwipeDefault.Last, effective.queueSwipeDefault)
+        assertFalse(effective.upNextTapToPlay)
     }
     @Test fun missingAndUnrecognizedStoredRowDefaultsFallBackWithoutChangingOtherSettings() {
         val prefs = BrinkStorage.preferences(context, "brink-native")

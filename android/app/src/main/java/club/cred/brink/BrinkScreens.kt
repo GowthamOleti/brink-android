@@ -252,11 +252,11 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, pl
 }
 
 @Composable
-internal fun CollectionScreen(title: String, state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
+internal fun CollectionScreen(title: String, state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, openEpisode: (String) -> Unit) {
     when (title) {
         "Downloads" -> BrinkDownloadsScreen(state, model, play, show)
         "Bookmarks" -> BrinkBookmarksScreen(state, model, play, show)
-        "Up Next" -> BrinkUpNext(state, model, play, show)
+        "Up Next" -> BrinkUpNext(state, model, play, show, openEpisode)
         "Playlists" -> PlaylistsScreen(state, model, play, show)
         else -> BrinkSavedEpisodeCollection(title, state, model, play, show)
     }
@@ -299,6 +299,7 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBackup: 
                 { if (it == BrinkQueueSwipeDefault.Next) "Play next" else "Play last" }, enabled) { value -> model.updatePlaybackSettings { it.copy(queueSwipeDefault = value) } }
         } }
         item { BrinkSettingsSection("Player behaviour") {
+            BrinkSettingsSwitch("Play Up Next on tap", "Turn off to open episode details. Hold a row to reorder in either mode.", state.playbackSettings.upNextTapToPlay, enabled) { value -> model.updatePlaybackSettings { it.copy(upNextTapToPlay = value) } }
             BrinkSettingsSwitch("Keep screen awake", "While audio is playing and Brink is open", state.playbackSettings.keepScreenAwake, enabled) { value -> model.updatePlaybackSettings { it.copy(keepScreenAwake = value) } }
             BrinkSettingsSwitch("Open player when playback starts", "Expand the player when you choose an episode", state.playbackSettings.autoOpenPlayer, enabled) { value -> model.updatePlaybackSettings { it.copy(autoOpenPlayer = value) } }
             BrinkSettingsSwitch("Adjust remaining time", "Account for playback speed in the player’s time remaining", state.playbackSettings.adjustRemainingTime, enabled) { value -> model.updatePlaybackSettings { it.copy(adjustRemainingTime = value) } }

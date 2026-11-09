@@ -30,6 +30,7 @@ data class BrinkPlaybackSettings(
     val adjustRemainingTime: Boolean = false,
     val episodeRowDefault: BrinkEpisodeRowDefault = BrinkEpisodeRowDefault.Play,
     val queueSwipeDefault: BrinkQueueSwipeDefault = BrinkQueueSwipeDefault.Next,
+    val upNextTapToPlay: Boolean = true,
 ) {
     val skipSilence: Boolean get() = trimMode != BrinkTrimMode.Off
     fun validated(): BrinkPlaybackSettings = apply {
@@ -58,7 +59,8 @@ class BrinkPlaybackSettingsStore(context: Context) {
             preferences.getBoolean("keepScreenAwake", false), preferences.getBoolean("autoOpenPlayer", true),
             preferences.getBoolean("adjustRemainingTime", false),
             BrinkEpisodeRowDefault.entries.firstOrNull { it.name == preferences.getString("episodeRowDefault", null) } ?: BrinkEpisodeRowDefault.Play,
-            BrinkQueueSwipeDefault.entries.firstOrNull { it.name == preferences.getString("queueSwipeDefault", null) } ?: BrinkQueueSwipeDefault.Next)
+            BrinkQueueSwipeDefault.entries.firstOrNull { it.name == preferences.getString("queueSwipeDefault", null) } ?: BrinkQueueSwipeDefault.Next,
+            preferences.getBoolean("upNextTapToPlay", true))
     }
     fun save(value: BrinkPlaybackSettings) {
         value.validated()
@@ -69,7 +71,8 @@ class BrinkPlaybackSettingsStore(context: Context) {
             .putInt("skipBackSeconds", value.skipBackSeconds).putInt("skipForwardSeconds", value.skipForwardSeconds)
             .putBoolean("keepScreenAwake", value.keepScreenAwake).putBoolean("autoOpenPlayer", value.autoOpenPlayer)
             .putBoolean("adjustRemainingTime", value.adjustRemainingTime)
-            .putString("episodeRowDefault", value.episodeRowDefault.name).putString("queueSwipeDefault", value.queueSwipeDefault.name).commit()) { "Playback settings could not be saved" }
+            .putString("episodeRowDefault", value.episodeRowDefault.name).putString("queueSwipeDefault", value.queueSwipeDefault.name)
+            .putBoolean("upNextTapToPlay", value.upNextTapToPlay).commit()) { "Playback settings could not be saved" }
     }
 }
 
