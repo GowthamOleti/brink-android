@@ -53,6 +53,8 @@ internal object BrinkPlayerWidgets {
         live = Live(liveState, SystemClock.elapsedRealtime())
         refresh(context)
     }
+    /** Latest service-published state with its position projected to now; null when no service has published. */
+    fun liveSnapshot(): BrinkWidgetLiveState? = live?.let { it.state.copy(positionMs = projectedPosition(it.state, SystemClock.elapsedRealtime() - it.at)) }
     fun actionFailed(context: Context) { commandFailed = true; refresh(context) }
     fun serviceStopped(context: Context) {
         live = live?.let { it.copy(state = it.state.copy(playWhenReady = false, isPlaying = false)) }

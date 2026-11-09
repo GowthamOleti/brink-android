@@ -99,6 +99,8 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    implementation(project(":wear:protocol"))
+    implementation(libs.play.services.wearable)
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
     testImplementation("org.json:json:20240303")

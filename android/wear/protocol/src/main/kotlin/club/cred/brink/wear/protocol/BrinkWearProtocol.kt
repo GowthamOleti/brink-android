@@ -1,0 +1,230 @@
+package club.cred.brink.wear.protocol
+
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.io.DataInputStream
+import java.io.DataOutputStream
+import java.io.EOFException
+import java.io.IOException
+
+/**
+ * Data Layer contract between the Brink phone app and the Brink watch app.
+ *
+ * The watch is a remote for the phone's single playback service: it asks for a small snapshot and
+ * sends transport commands. There is no library sync here; the snapshot carries at most
+ * [BrinkWearProtocol.MAX_UP_NEXT] queued episodes so payloads stay far below the Data Layer message limit.
+ */
+object BrinkWearProtocol {
+    const val VERSION = 1
+    const val STATE_REQUEST_PATH = "/brink/wear/v1/state-request"
+    const val STATE_PATH = "/brink/wear/v1/state"
+    const val COMMAND_PATH = "/brink/wear/v1/command"
+    /** Declared by the phone app (res/values/wear.xml) so the watch only talks to nodes running Brink. */
+    const val PHONE_CAPABILITY = "brink_phone_remote"
+    /** Declared by the watch app so the phone can tell whether a Brink watch is reachable. */
+    const val WATCH_CAPABILITY = "brink_watch"
+
+    const val MAX_UP_NEXT = 10
+    const val MAX_ID = 512
+    const val MAX_TITLE = 200
+    const val MAX_SHOW_TITLE = 160
+    const val MAX_URL = 2048
+    /** Data Layer messages are limited to about 100KB; stay well under it. */
+    const val MAX_PAYLOAD_BYTES = 48 * 1024
+
+    internal const val MAGIC_0 = 0x42 // 'B'
+    internal const val MAGIC_1 = 0x57 // 'W'
+    internal const val KIND_STATE = 1
+    internal const val KIND_COMMAND = 2
+    internal const val KIND_STATE_REQUEST = 3
+}
+
+enum class BrinkRemotePhase(internal val wire: Int) {
+    Empty(0), Paused(1), Playing(2), Buffering(3), Error(4), Restoring(5);
+    val hasEpisode: Boolean get() = this != Empty && this != Restoring
+    /** True when the next press of the primary control should pause rather than play. */
+    val pauses: Boolean get() = this == Playing || this == Buffering
+    companion object { internal fun of(wire: Int) = entries.firstOrNull { it.wire == wire } }
+}
+
+enum class BrinkRemoteCommand(internal val wire: Int) {
+    Play(1), Pause(2), SkipBack(3), SkipForward(4);
+    companion object { internal fun of(wire: Int) = entries.firstOrNull { it.wire == wire } }
+}
+
+data class BrinkRemoteEpisode(
+    val id: String,
+    val title: String,
+    val showTitle: String,
+    val durationMs: Long,
+    /** Publisher HTTPS enclosure, or empty when the episode cannot be fetched by the watch (local files, http). */
+    val audioUrl: String,
+) {
+    val downloadable: Boolean get() = BrinkWearText.isHttpsUrl(audioUrl)
+}
+
+data class BrinkRemoteState(
+    val phase: BrinkRemotePhase,
+    val current: BrinkRemoteEpisode? = null,
+    val positionMs: Long = 0,
+    val durationMs: Long = 0,
+    val speed: Float = 1f,
+    val upNext: List<BrinkRemoteEpisode> = emptyList(),
+    /** Full pending count on the phone; only the first [BrinkWearProtocol.MAX_UP_NEXT] are sent. */
+    val upNextTotal: Int = upNext.size,
+    val offline: Boolean = false,
+) {
+    init {
+        require(phase.hasEpisode == (current != null)) { "Phase $phase does not match the current episode" }
+        require(positionMs >= 0 && durationMs >= 0) { "Negative time" }
+        require(speed.isFinite() && speed in MIN_SPEED..MAX_SPEED) { "Invalid speed" }
+        require(upNext.size <= BrinkWearProtocol.MAX_UP_NEXT && upNextTotal >= upNext.size) { "Invalid Up Next window" }
+    }
+
+    /** Position the watch should draw [elapsedMs] after the snapshot arrived. Paused/errored state does not advance. */
+    fun projectedPosition(elapsedMs: Long): Long {
+        val base = positionMs
+        if (phase != BrinkRemotePhase.Playing) return clamp(base)
+        val advance = (elapsedMs.coerceIn(0, MAX_PROJECTION_MS) * speed).toLong()
+        return clamp(base + advance)
+    }
+    private fun clamp(value: Long) = if (durationMs > 0) value.coerceIn(0, durationMs) else value.coerceAtLeast(0)
+
+    companion object {
+        const val MIN_SPEED = .25f
+        const val MAX_SPEED = 5f
+        /** A watch that stops hearing from the phone should not keep inventing progress for long. */
+        const val MAX_PROJECTION_MS = 60_000L
+        val EMPTY = BrinkRemoteState(BrinkRemotePhase.Empty)
+    }
+}
+
+object BrinkWearText {
+    /** Truncates by code point so a surrogate pair is never split. */
+    fun bounded(value: String, maximum: Int): String {
+        if (value.length <= maximum) return value
+        var end = maximum
+        if (end > 0 && Character.isHighSurrogate(value[end - 1])) end--
+        return value.substring(0, end)
+    }
+    fun isHttpsUrl(value: String): Boolean = value.length in 9..BrinkWearProtocol.MAX_URL &&
+        value.startsWith("https://", ignoreCase = true) && value.none { it.isWhitespace() || it.isISOControl() }
+}
+
+class BrinkWearProtocolException(message: String) : IOException(message)
+
+/** Strict, versioned binary codec. Decoding rejects unknown kinds/enums, oversized fields and trailing bytes. */
+object BrinkWearCodec {
+    fun encodeStateRequest(): ByteArray = frame(BrinkWearProtocol.KIND_STATE_REQUEST) {}
+
+    fun isStateRequest(bytes: ByteArray): Boolean = try {
+        read(bytes, BrinkWearProtocol.KIND_STATE_REQUEST) {}
+        true
+    } catch (_: IOException) { false }
+
+    fun encodeCommand(command: BrinkRemoteCommand): ByteArray = frame(BrinkWearProtocol.KIND_COMMAND) { writeByte(command.wire) }
+
+    fun decodeCommand(bytes: ByteArray): BrinkRemoteCommand = read(bytes, BrinkWearProtocol.KIND_COMMAND) {
+        BrinkRemoteCommand.of(readUnsignedByte()) ?: throw BrinkWearProtocolException("Unknown command")
+    }
+
+    fun encodeState(state: BrinkRemoteState): ByteArray = frame(BrinkWearProtocol.KIND_STATE) {
+        writeByte(state.phase.wire)
+        writeBoolean(state.offline)
+        writeLong(state.positionMs)
+        writeLong(state.durationMs)
+        writeFloat(state.speed)
+        writeBoolean(state.current != null)
+        state.current?.let { episode(it) }
+        writeByte(state.upNext.size)
+        state.upNext.forEach { episode(it) }
+        writeInt(state.upNextTotal)
+    }
+
+    fun decodeState(bytes: ByteArray): BrinkRemoteState = read(bytes, BrinkWearProtocol.KIND_STATE) {
+        val phase = BrinkRemotePhase.of(readUnsignedByte()) ?: throw BrinkWearProtocolException("Unknown phase")
+        val offline = readBoolean()
+        val position = readLong()
+        val duration = readLong()
+        val speed = readFloat()
+        val current = if (readBoolean()) episode() else null
+        val count = readUnsignedByte()
+        if (count > BrinkWearProtocol.MAX_UP_NEXT) throw BrinkWearProtocolException("Too many queued episodes")
+        val upNext = List(count) { episode() }
+        val total = readInt()
+        try {
+            BrinkRemoteState(phase, current, position, duration, speed, upNext, total, offline)
+        } catch (error: IllegalArgumentException) {
+            throw BrinkWearProtocolException(error.message ?: "Invalid state")
+        }
+    }
+
+    private fun DataOutputStream.episode(value: BrinkRemoteEpisode) {
+        text(value.id, BrinkWearProtocol.MAX_ID)
+        text(value.title, BrinkWearProtocol.MAX_TITLE)
+        text(value.showTitle, BrinkWearProtocol.MAX_SHOW_TITLE)
+        writeLong(value.durationMs.coerceAtLeast(0))
+        text(value.audioUrl.takeIf(BrinkWearText::isHttpsUrl).orEmpty(), BrinkWearProtocol.MAX_URL)
+    }
+
+    private fun DataInputStream.episode(): BrinkRemoteEpisode {
+        val id = text(BrinkWearProtocol.MAX_ID)
+        if (id.isBlank()) throw BrinkWearProtocolException("Blank episode ID")
+        val title = text(BrinkWearProtocol.MAX_TITLE)
+        val show = text(BrinkWearProtocol.MAX_SHOW_TITLE)
+        val duration = readLong()
+        if (duration < 0) throw BrinkWearProtocolException("Negative duration")
+        val url = text(BrinkWearProtocol.MAX_URL)
+        if (url.isNotEmpty() && !BrinkWearText.isHttpsUrl(url)) throw BrinkWearProtocolException("Audio URL must be HTTPS")
+        return BrinkRemoteEpisode(id, title, show, duration, url)
+    }
+
+    private fun DataOutputStream.text(value: String, maximum: Int) {
+        val bytes = BrinkWearText.bounded(value, maximum).toByteArray(Charsets.UTF_8)
+        writeShort(bytes.size)
+        write(bytes)
+    }
+
+    private fun DataInputStream.text(maximum: Int): String {
+        val size = readUnsignedShort()
+        // UTF-8 uses at most three bytes per UTF-16 unit, so this bounds the read before decoding.
+        if (size > maximum * 3) throw BrinkWearProtocolException("Text field too long")
+        val bytes = ByteArray(size).also(::readFully)
+        val decoder = Charsets.UTF_8.newDecoder()
+        val value = try { decoder.decode(java.nio.ByteBuffer.wrap(bytes)).toString() }
+            catch (_: java.nio.charset.CharacterCodingException) { throw BrinkWearProtocolException("Malformed text") }
+        if (value.length > maximum) throw BrinkWearProtocolException("Text field too long")
+        return value
+    }
+
+    private fun frame(kind: Int, body: DataOutputStream.() -> Unit): ByteArray {
+        val buffer = ByteArrayOutputStream(256)
+        DataOutputStream(buffer).use { out ->
+            out.writeByte(BrinkWearProtocol.MAGIC_0)
+            out.writeByte(BrinkWearProtocol.MAGIC_1)
+            out.writeByte(BrinkWearProtocol.VERSION)
+            out.writeByte(kind)
+            out.body()
+        }
+        return buffer.toByteArray().also {
+            check(it.size <= BrinkWearProtocol.MAX_PAYLOAD_BYTES) { "Wear payload exceeds ${BrinkWearProtocol.MAX_PAYLOAD_BYTES} bytes" }
+        }
+    }
+
+    private fun <T> read(bytes: ByteArray, kind: Int, body: DataInputStream.() -> T): T {
+        if (bytes.size > BrinkWearProtocol.MAX_PAYLOAD_BYTES) throw BrinkWearProtocolException("Payload too large")
+        try {
+            DataInputStream(ByteArrayInputStream(bytes)).use { input ->
+                if (input.readUnsignedByte() != BrinkWearProtocol.MAGIC_0 || input.readUnsignedByte() != BrinkWearProtocol.MAGIC_1)
+                    throw BrinkWearProtocolException("Not a Brink Wear payload")
+                if (input.readUnsignedByte() != BrinkWearProtocol.VERSION) throw BrinkWearProtocolException("Unsupported version")
+                if (input.readUnsignedByte() != kind) throw BrinkWearProtocolException("Unexpected payload kind")
+                val value = input.body()
+                if (input.read() != -1) throw BrinkWearProtocolException("Trailing bytes")
+                return value
+            }
+        } catch (_: EOFException) {
+            throw BrinkWearProtocolException("Truncated payload")
+        }
+    }
+}

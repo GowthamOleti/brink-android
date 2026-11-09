@@ -1,0 +1,10 @@
+<!-- Same six-bar artwork as ProjectBrink/AppIcon.icon/Assets, including its 1.06 scale. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="1024" android:viewportHeight="1024">
+    <path android:pathData="M348.4224,284.1453 L284.1460,348.4217" android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="76.32" android:strokeLineCap="round" />
+    <path android:pathData="M512.4113,276.7312 L276.7305,512.4120" android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="76.32" android:strokeLineCap="round" />
+    <path android:pathData="M665.6885,280.0280 L280.0288,665.6877" android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="76.32" android:strokeLineCap="round" />
+    <path android:pathData="M626.1325,476.1524 L476.1539,626.1310" android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="76.32" android:strokeLineCap="round" />
+    <path android:pathData="M768.6967,490.1637 L490.1644,768.6959" android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="76.32" android:strokeLineCap="round" />
+    <path android:pathData="M739.8595,675.5792 L675.5822,739.8565" android:fillColor="@android:color/transparent" android:strokeColor="#FFFFFF" android:strokeWidth="76.32" android:strokeLineCap="round" />
+</vector>

@@ -85,7 +85,7 @@ Already implemented (do not rebuild): see "Already implemented" in the handoff p
 | N23 | Voice assistant / play-from-search intent | Already implemented (MEDIA_PLAY_FROM_SEARCH and Android Auto voice) | `PlayFromSearchDeepLink`, `AssistantDeepLink` |
 | A05 | Google Cast using the Default Media Receiver | **Implemented B8**: Media3 `CastPlayer` wraps the local ExoPlayer and moves Up Next and the position to and from the Cast device. Session, notification, persistence and widgets keep one player. A Cast button sits in the player top bar. Silence trim and boost are phone-only | `BrinkCast.kt` |
 | A07 | Dedicated Android Automotive build | Partial | `automotive/*` |
-| A06 | Wear OS app | Missing | `wear/*` (standalone playback and downloads work without sync; phone handoff needs a channel) |
+| A06 | Wear OS app | **Partial W1** (phone remote: now playing, play/pause, skip, read-only Up Next; up to 5 saved episodes downloaded over Wi-Fi/LTE and played on the watch; no library/auth handoff or progress write-back until a sync channel exists) | `wear/*`, `account/watchsync/WatchSync.kt` — see `docs/ANDROID_WEAR_OS_2026_11_09.md` |
 | A08 | Android TV app | Missing | `tv/*` |
 
 ### Sweep 2 additions (upstream screen inventory, 9 Nov)

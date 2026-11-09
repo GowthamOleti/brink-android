@@ -17,10 +17,10 @@ import java.util.concurrent.atomic.AtomicBoolean
 internal enum class BrinkWidgetAction { PlayPause, Back, Forward }
 internal object BrinkWidgetIntents {
     const val ACTION = "club.cred.brink.WIDGET_PLAYBACK"
+    fun intent(context: Context, widgetId: Int, action: BrinkWidgetAction): Intent = Intent(context, BrinkWidgetActionReceiver::class.java)
+        .setAction(ACTION).setData(Uri.parse("brink-widget://control/$widgetId/${action.name}"))
     fun action(context: Context, widgetId: Int, action: BrinkWidgetAction): PendingIntent = PendingIntent.getBroadcast(context,
-        widgetId, Intent(context, BrinkWidgetActionReceiver::class.java).setAction(ACTION)
-            .setData(Uri.parse("brink-widget://control/$widgetId/${action.name}")),
-        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        widgetId, intent(context, widgetId, action), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     @Suppress("UNUSED_PARAMETER")
     fun open(context: Context, widgetId: Int, episodeId: String?): PendingIntent = PendingIntent.getActivity(context,
         widgetId, BrinkLauncherShortcuts.intent(context, BrinkShortcutTarget.Player),
