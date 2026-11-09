@@ -39,59 +39,6 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-fun OnboardingScreen(onComplete: () -> Unit, onRestore: () -> Unit) {
-    val extras: BrinkExtrasViewModel = viewModel(key = "brink-extras")
-    val state by extras.state.collectAsStateWithLifecycle()
-    val haptic = LocalBrinkHaptic.current
-    var step by rememberSaveable { mutableIntStateOf(0) }
-    var name by rememberSaveable(state.displayName) { mutableStateOf(state.displayName) }
-    var selected by remember { mutableStateOf(state.topics) }
-    val accounts: BrinkAccountViewModel = viewModel()
-    val account by accounts.state.collectAsStateWithLifecycle()
-    val signIn = rememberBrinkGoogleSignIn { google -> if (name.isBlank()) name = google.firstName.take(60) }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = LocalBrinkPageTopInset.current + 24.dp, bottom = LocalBrinkPageBottomInset.current + 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-        item { Text("Welcome to Brink", style = MaterialTheme.typography.displaySmall) }
-        item { LinearWavyProgressIndicator(progress = { (step + 1) / 3f }, modifier = Modifier.fillMaxWidth()) }
-        when (step) {
-            0 -> {
-                item { Text("Make room for curiosity.", style = MaterialTheme.typography.headlineMedium) }
-                item { Text("Podcasts and your next good idea, together. Your library works offline. Back it up to Google Drive to bring it to your next Android phone.") }
-                item { OutlinedButton(onClick = onRestore, modifier = Modifier.fillMaxWidth()) { Text("Already use Brink? Restore your library") } }
-                // Optional: Brink stays fully usable without an account.
-                val google = account.account
-                if (google != null) item { Text("Signed in as ${google.email}", style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                else if (account.available) item { BrinkGoogleSignInButton(Modifier.fillMaxWidth(), label = "Continue with Google",
-                    enabled = !account.busy, onClick = signIn) }
-                account.message?.let { item { Text(it, style = MaterialTheme.typography.bodyMedium) } }
-                item { OutlinedTextField(value = name, onValueChange = { name = it.take(60) }, label = { Text("What should we call you?") }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
-                item { PrimaryAction("Continue", Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth()) { step = 1 } }
-            }
-            1 -> {
-                item { Text("Pick what you love", style = MaterialTheme.typography.headlineMedium) }
-                item { Text("Pick a few interests, or skip for now. You can change these later.") }
-                items(brinkTopics.chunked(2)) { row ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        row.forEach { topic ->
-                            BrinkSelectionChip(selected = topic in selected, onClick = { selected = toggle(selected, topic) },
-                                label = { Text(topic) }, modifier = Modifier.weight(1f))
-                        }
-                    }
-                }
-                item { PrimaryAction(if (selected.isEmpty()) "Skip for now" else "Continue · ${selected.size} selected", Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth()) { step = 2 } }
-            }
-            else -> {
-                item { Text("Your next listen awaits", style = MaterialTheme.typography.headlineMedium) }
-                item { Text("Find and follow shows in Search, or bring your subscriptions from another app using OPML in Profile. Build playlists and keep your favorite moments in Library.") }
-                item { Card { ListItem(headlineContent = { Text("Feel every action") }, supportingContent = { Text("Native haptics follow your system preference. Customize them in Settings.") }, leadingContent = { Icon(Icons.Default.Vibration, null) }) } }
-                item { PrimaryAction("Start exploring", Icons.Default.Explore, Modifier.fillMaxWidth(), enabled = !state.loading) { extras.completeOnboarding(name, selected); onComplete() } }
-            }
-        }
-        if (step > 0) item { TextButton(onClick = { haptic(false); step-- }) { Text("Back") } }
-    }
-}
-
-@Composable
 fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBackup: () -> Unit, onRestore: () -> Unit, onImport: () -> Unit, onSettings: () -> Unit,
     onCollection: (String) -> Unit = {}) {
     var statsOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }

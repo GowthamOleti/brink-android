@@ -63,16 +63,21 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             return@BrinkTheme
         }
         if (!extraState.onboardingComplete) {
+            val onboardingPages = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
             Surface(Modifier.fillMaxSize()) {
                 Column(Modifier.safeDrawingPadding()) {
                     if (backup) {
                         BackHandler { backup = false }
-                        TextButton(onClick = { backup = false }) { Text("Back to welcome") }
+                        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { backup = false }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back to welcome") }
+                            Text("Restore your library", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp))
+                        }
                         if (state.loaded) DriveBackupScreen(model,
                             onExport = { export.launch("Brink-${java.time.LocalDate.now()}.brink-android.json") },
                             onImport = { import.launch(arrayOf("application/json", "application/octet-stream")) })
                         else BrinkLoadingIndicator()
-                    } else OnboardingScreen(onComplete = {}, onRestore = { backup = true })
+                    // Keeps the typed name and current step while the listener visits Restore and comes back.
+                    } else onboardingPages.SaveableStateProvider("welcome") { OnboardingScreen(onComplete = {}, onRestore = { backup = true }) }
                 }
             }
             return@BrinkTheme
