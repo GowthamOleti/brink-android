@@ -103,6 +103,9 @@ dependencies {
     // Cast stays inert here (no OPTIONS_PROVIDER meta-data): BrinkCast falls back to the local player.
     implementation("androidx.media3:media3-cast:1.11.1")
     implementation("androidx.appcompat:appcompat:1.7.1")
+    // Shared phone sources include the Wear OS bridge (BrinkWearRemote.kt); not registered in this manifest.
+    implementation(project(":wear:protocol"))
+    implementation(libs.play.services.wearable)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     // Compose for TV: focus-aware Surface/Card/Button and TV Material theme for D-pad screens.
