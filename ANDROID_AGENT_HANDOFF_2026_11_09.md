@@ -4,7 +4,7 @@ Updated: 9 November 2026, Asia/Kolkata.
 
 ## Start here
 
-Latest validated source: N1 notification destinations + bounded active-player preview fallback (624 host tests); see the final receipt below. Earlier wave sections are historical checkpoints.
+Latest validated source: R1 verified download reconciliation (688 host tests); see the final receipt below. N1 (624 tests) was the preceding committed checkpoint. Earlier wave sections are historical checkpoints.
 
 - Canonical Android checkout: `/Users/gowthamoleti/Documents/brink-android`.
 - Original iOS checkout: `/Users/gowthamoleti/Documents/ProjectBrink`. Do not overwrite Android from that older checkout.
@@ -77,7 +77,7 @@ Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists 
 | ID | Brink gap | Status | Evidence / scope |
 |---|---|---|---|
 | L01 | Select custom download storage and move existing downloads | Missing | settings/StorageSettingsPage.kt194–260 |
-| L02 | Explicit Fix downloads/reconciliation tool | Missing | StorageSettingsPage.kt |
+| L02 | Explicit Fix downloads/reconciliation tool | Implemented R1 | Settings/Offline listening and Downloads/More; verified local copies only, no repair-time network/deletion |
 | L03 | User background refresh policy | Partial | StorageSettingsPage.kt278–303; Brink has bounded workers but limited policy controls |
 | L04 | Cellular streaming warning preference | Missing | StorageSettingsPage.kt278–303; download network constraints already exist |
 | L05 | OPML subscription export/share | Implemented in wave one | settings/ExportSettingsPage.kt; import exists |
@@ -252,3 +252,26 @@ Wave-two Pixel receipt: install-r succeeded on `2A231FDH2004TJ` (Pixel7), explic
 N1 integration follow-up: playback outside the visible library preview window previously left ViewModel current metadata null. `BrinkPlaybackPreviewCache` now holds at most eight lightweight, epoch/library-revision-scoped previews; rich notes/chapters are not retained. Explicit episode playback primes the cache; external service/Auto transitions resolve exactly one missing current preview off-main with item/source/cancellation fences and no per-tick retry loop. Pending queue IDs derive from the engine even while metadata is loading. Three added host tests cover preserved older-item metadata, stripped bodies, bounded retention and replacement invalidation. Manual media/notification flows remain unverified.
 
 N1 Pixel receipt: final build install-r succeeded, MainActivity launch Status ok, process29860 present, filtered AndroidRuntime/BrinkPersistence/BrinkAutoQueue recent startup logs empty. Existing app data retained. Handoff copied to Download. This is startup evidence, not UI/notification-tap acceptance. Source checkpoint is committed/pushed on codex/android-foundation. Goal remains ACTIVE; continue R1 next without routine user involvement. CI42536170437 was still live at the last check; the new source push may supersede it through configured workflow concurrency. Do not claim a remote pass without inspecting the new run.
+
+## R1 — verified download reconciliation
+
+- New CopyStore/policy/inventory/repair-session worker/sheet. Entry points Settings → Offline listening → Fix downloads and Downloads → More → Fix downloads.
+- Successful fresh app-owned DownloadManager row with exact expected app Podcasts hash path + bytes is completion authority. Completion broadcasts save incremental, owner/generation-bound receipts. A missing OS row can recover from an unchanged receipt (size/mtime/path); filename existence alone is insufficient. No content checksum is claimed. Untrusted/partial/modified/symlink/foreign files stay untouched, with explicit review/missing counts.
+- Dedicated derived inventory SQLite cache is bounded32MiB, streamed≤32 OS rows per chunk, single app-scoped Cursor, no all-row map/cutoff. Completed inventory survives process restart; incomplete builds are rebuilt. Actual selected AND current ownership DM IDs are requeried in≤32 batches before adoption, including active rows with null local URI.
+- Repair scans catalogue previews32 at a time, no rich bodies. Durable catalogue publication UUID + native installation owner + native session tombstone supplement restore epoch. Ownership/receipts/cursor/counts share one SQL transaction with pre/post cancellation/source checks. System stop preserves resumable Running; explicit cancel revokes authority; restore/recovery invalidates native nonce before replacing SQL, preventing old session resurrection.
+- Recovered copies have explicit `OfflineDownload.recoveredFile` and synthetic ID−2, never submitted to DownloadManager remove/query as a real ID. Existing automatic ownership/counts are retained. Focused playback uses strict file validation. Bulk snapshots reuse small existing-inventory metadata and rotate≤32 filesystem validations, invalidated by owner/generation/restore epoch; strict lookup bypasses this cache.
+- Protected delete revalidates exact receipt/path before direct file removal. Failed/changed-file deletions retain data for review. The repair worker itself does not download/delete files or change episode progress, bookmarks, likes or notes.
+- Downloads rows now load their displayed page's exact preview IDs on IO in32-record chunks, rather than relying on the Home/library preview window. Old restored copies can expose their episode controls without loading rich bodies.
+- Initial Mac/Robolectric platform-root alias failures were corrected with bounded canonical root caching and strict file symlink rejection; all helper/integration tests subsequently passed. No unresolved test failure is being hidden.
+- Final validation passed: 688 host tests, 0 failures/errors/skips; lint 0 errors/141 warnings/1 hint; debug APK + unsigned release AAB built. All18 adapted-source files and notices match both packages byte-for-byte. Log `/tmp/brink-download-repair-final4.log`. No UI/low-end/broadcast acceptance was run.
+- N1 remote CI passed: https://github.com/GowthamOleti/brink-android/actions/runs/42537334690 . Inspect the R1 commit's own run after push; do not infer remote success.
+
+Next local options: custom storage/moves now require a journal and generalized URI authority (file-copy receipts currently bind the app Podcasts root); upstream queue sorting/media-action configuration remain unimplemented and can proceed independently. The full parity goal remains ACTIVE. Android Apple Services ID configuration remains unavailable; continue local work instead of re-asking the sleeping user.
+
+R1 completion broadcast configuration: source manifest now exports only BrinkDownloadCompletionReceiver, protected by sender permission `android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS` (not requested by Brink). The Pixel's DownloadProvider uses a separate UID and holds that signature permission; the former private receiver could exclude its broadcasts. New manifest contract test prevents reverting to an unprotected/private receiver. Receiver still resolves only known owned completed IDs and verifies actual file evidence; intent extras cannot mint a completion record. AOSP definition/uses-permission: https://android.googlesource.com/platform/packages/providers/DownloadProvider/+/refs/heads/main/AndroidManifest.xml . Actual completion-broadcast delivery and OEM behavior remain physical acceptance work; no automated UI/broadcast interaction was run.
+
+R1 displayed-row metadata refinement includes a real loading state and retry for transient read errors, distinct from a genuinely unavailable episode. Only displayed ID pages are resolved, in32-record IO chunks; no rich-body loads from list composition.
+
+R1 validation scope: 64 new host tests cover trusted/partial/foreign/symlink/missing-file cases, lost mapping and OS row loss, automatic ownership, protected deletion, sampled32-file checks vs strict playback lookup, 161-row paging with storage restarts, transactional cursor/count/ownership rollback, stale/native/source revocation, worker cancellation queued behind a controlled writer, inventory reuse/rebuild/budgets, metadata root aliases and receiver manifest permissions. Device RAM/slow-SD/OEM timing and actual user flows remain unverified; do not claim performance acceptance or all-feature parity from these host tests.
+
+R1 Pixel receipt: final debug APK installed with `-r`, MainActivity explicit launch returned Status ok, process9409 present. Filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue logs were empty. Compiled APK manifest independently shows the completion receiver exported with SEND_DOWNLOAD_COMPLETED_INTENTS sender permission. User data retained; no repair run or UI interaction was automated. Handoff copied to Downloads after the source checkpoint. The full parity goal remains ACTIVE.

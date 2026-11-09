@@ -16,16 +16,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import club.cred.brink.thirdparty.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+
+private data class DownloadEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false)
 
 @Composable
 internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
     var management by remember { mutableStateOf<BrinkDownloadManagementAction?>(null) }
     var menu by remember { mutableStateOf(false) }
+    var repair by rememberSaveable { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf(PocketDownloadFilter.All) }
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
-    val downloadIds = remember(state.downloads) { state.downloads.keys.toSet() }
-    val episodes = remember(state.shows, downloadIds) { downloadIds.mapNotNull(model::episodePreview).associateBy { it.id } }
     val presentations = remember(state.downloads) { state.downloads.mapValues { presentDownload(it.value) } }
     val entries = remember(state.downloads, presentations, filter) {
         state.downloads.values.filter { filter.includes(presentations.getValue(it.episodeId)) }
@@ -33,6 +38,36 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     }
     var visibleCount by rememberSaveable(filter) { mutableIntStateOf(50) }
     val page = remember(entries, visibleCount) { entries.take(visibleCount) }
+    val pageIds = remember(page) { page.map { it.episodeId } }
+    val epoch = BrinkStorage.restoreEpoch()
+    val readable = state.loaded && !state.restoring && !state.loadFailed
+    var metadataAttempt by remember { mutableIntStateOf(0) }
+    val episodeRead by produceState<DownloadEpisodeRead?>(null, pageIds, epoch, readable, state.shows, metadataAttempt) {
+        if (!readable) { value = null; return@produceState }
+        try {
+            value = withContext(Dispatchers.IO) {
+                val task = currentCoroutineContext()
+                val found = linkedMapOf<String, Episode>()
+                for (chunk in pageIds.chunked(32)) {
+                    task.ensureActive()
+                    BrinkStorage.transaction(context) {
+                        for (id in chunk) {
+                            val preview = BrinkEpisodeDestinationLookup.load(id, checkCurrent = {
+                                task.ensureActive(); check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
+                            }, readPreview = { BrinkCatalogStore.preview(context, it) })
+                            if (preview != null) found[id] = preview
+                        }
+                    }
+                }
+                DownloadEpisodeRead(epoch, pageIds.toSet(), found)
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) {
+            value = DownloadEpisodeRead(epoch, pageIds.toSet(), value?.takeIf { it.epoch == epoch }?.episodes.orEmpty(), failed = true)
+        }
+    }
+    val currentEpisodeRead = episodeRead?.takeIf { readable && it.epoch == epoch }
+    val episodes = currentEpisodeRead?.episodes.orEmpty()
     val selection = rememberBrinkEpisodeSelection("downloads:$filter")
     val shownIds = remember(page) { page.map { it.episodeId } }
     LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
@@ -50,6 +85,8 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                     Box {
                         ActionIcon(Icons.Default.MoreVert, "Manage downloads", enabled = !state.bulkWorking && !state.restoring) { menu = true }
                         DropdownMenu(menu, { menu = false }) {
+                            DropdownMenuItem(text = { Text("Fix downloads") }, enabled = state.loaded && !state.restoring && !state.loadFailed,
+                                onClick = { feedback(BrinkHaptic.Selection); menu = false; repair = true })
                             BrinkDownloadManagementAction.entries.forEach { action ->
                                 DropdownMenuItem(text = { Text(brinkDownloadManagementLabel(action)) }, enabled = state.downloads.isNotEmpty(),
                                     onClick = { feedback(BrinkHaptic.Selection); menu = false; management = action })
@@ -77,13 +114,19 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
             Column(Modifier.padding(top = 16.dp)) {
                 if (episode != null) EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) },
                     { model.enqueue(episode) }, { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
-                else ListItem(content = { Text("Saved download") }, supportingContent = { Text("Episode information is unavailable in this library.") },
-                    leadingContent = { Icon(Icons.Default.Download, null) })
+                else {
+                    val loadingEpisode = currentEpisodeRead == null || download.episodeId !in currentEpisodeRead.requested
+                    ListItem(content = { Text(if (loadingEpisode) "Loading episode…" else "Saved download") },
+                        supportingContent = if (loadingEpisode) null else ({ Text(if (currentEpisodeRead?.failed == true)
+                            "Episode details could not load. Try again." else "Episode information is unavailable in this library.") }),
+                        leadingContent = { if (loadingEpisode) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) else Icon(Icons.Default.Download, null) },
+                        trailingContent = if (currentEpisodeRead?.failed == true) ({ ActionIcon(Icons.Default.Refresh, "Retry episode details") { metadataAttempt++ } }) else null)
+                }
                 Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Text(presentation.label, style = MaterialTheme.typography.labelLarge)
-                            Text(if (download.automatic) "Automatic download" else "Saved by you", style = MaterialTheme.typography.labelSmall,
+                            Text(if (download.recoveredFile) "Recovered local copy" else if (download.automatic) "Automatic download" else "Saved by you", style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (presentation.detail.isNotBlank()) Text(presentation.detail, style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -119,6 +162,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
         }
     }
     }
+    if (repair) BrinkDownloadRepairSheet(state.loaded && !state.restoring && !state.loadFailed) { repair = false }
     management?.let { action ->
         val candidates = state.downloads.values.filter { download ->
             BrinkDownloadManagementPolicy.matches(action, download.status, download.pendingSlot, download.episodeId in state.completed)

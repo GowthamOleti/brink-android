@@ -273,6 +273,7 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBackup: 
     val enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed
     var playback by rememberSaveable { mutableStateOf(false) }
     var playlists by rememberSaveable { mutableStateOf(false) }
+    var repairDownloads by rememberSaveable { mutableStateOf(false) }
     val automation = state.downloadAutomation
     val playlistOptions = state.playlists.map { "manual:${it.id}" to it.name } + state.smartPlaylists.map { "smart:${it.id}" to it.name }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp,
@@ -299,6 +300,7 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBackup: 
         item { BrinkShowDisplaySettingsSection(model, state.showDisplayVersion, enabled) }
         item { BrinkAutoQueueSettingsSection(model, state, enabled) }
         item { BrinkSettingsSection("Offline listening", "Saved downloads stay on this device. Streaming cache is temporary.") {
+            BrinkSettingsAction("Fix downloads", "Find completed files and restore offline links", Icons.Default.Build, enabled) { repairDownloads = true }
             BrinkSettingsSwitch("Downloads on mobile data", "Applies to new manual downloads", state.meteredDownloads, enabled, model::meteredDownloads)
             BrinkSettingsSwitch("Automatic downloads", "Allow background download rules", automation.enabled, enabled) { value -> model.updateDownloadAutomation { it.copy(enabled = value) } }
             BrinkSettingsSwitch("Download Up Next", "Save queued episodes for offline listening", automation.autoDownloadUpNext, enabled) { value -> model.updateDownloadAutomation { it.copy(autoDownloadUpNext = value) } }
@@ -328,6 +330,7 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBackup: 
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+    if (repairDownloads) BrinkDownloadRepairSheet(enabled) { repairDownloads = false }
     if (playback) BrinkPlaybackSettingsSheet(state.playbackSettings, null, null, null, enabled = enabled,
         onApply = model::applyPlaybackSettings, onDismiss = { playback = false })
     if (playlists) BrinkPlaybackModalSheet("Automatic playlist downloads", { playlists = false }) {

@@ -388,6 +388,12 @@ class BrinkDownloadQueueWorker(context: Context, parameters: WorkerParameters) :
 /** DownloadManager completion wakes a bounded reconciliation; it never decodes state in a receiver. */
 class BrinkDownloadCompletionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == DownloadManager.ACTION_DOWNLOAD_COMPLETE) BrinkDownloadAutomation.requestRun(context)
+        if (intent.action != DownloadManager.ACTION_DOWNLOAD_COMPLETE) return
+        val id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1)
+        val result = goAsync()
+        BrinkPersistenceExecutor.submit {
+            try { if (id > 0) BrinkDownloads(context.applicationContext).captureCompleted(id) }
+            finally { BrinkDownloadAutomation.requestRun(context.applicationContext) }
+        }.whenComplete { _, _ -> result.finish() }
     }
 }

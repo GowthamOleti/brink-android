@@ -1625,6 +1625,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     player.pause(); player.clearMediaItems()
                     withTimeout(3000) { while (player.currentMediaItem != null) delay(25) }
                     withContext(Dispatchers.IO + NonCancellable) {
+                        BrinkDownloadRepair.invalidateForReplacement(getApplication())
                         if (recovery) {
                             // recoverPreviousLibrary owns its transaction; the outer gate remains active.
                             BrinkStorage.recoverPreviousLibrary(getApplication()) {
