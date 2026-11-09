@@ -211,6 +211,7 @@ internal object BrinkPlaybackSettingsBackupCodec {
             .put("bookmarkConfirmationSound", value.bookmarkConfirmationSound)
             .put("skipBackSeconds", value.skipBackSeconds).put("skipForwardSeconds", value.skipForwardSeconds)
             .put("keepScreenAwake", value.keepScreenAwake).put("autoOpenPlayer", value.autoOpenPlayer).put("adjustRemainingTime", value.adjustRemainingTime)
+            .put("episodeRowDefault", value.episodeRowDefault.name).put("queueSwipeDefault", value.queueSwipeDefault.name)
     }
     fun decode(value: JSONObject): BrinkPlaybackSettings {
         fun number(key: String, default: Number): Number {
@@ -234,7 +235,9 @@ internal object BrinkPlaybackSettingsBackupCodec {
             headphoneNext = BrinkHeadphoneAction.valueOf(text("headphoneNext", BrinkHeadphoneAction.SkipForward.name)),
             bookmarkConfirmationSound = flag("bookmarkConfirmationSound", true), skipBackSeconds = count("skipBackSeconds"),
             skipForwardSeconds = count("skipForwardSeconds"), keepScreenAwake = flag("keepScreenAwake", false),
-            autoOpenPlayer = flag("autoOpenPlayer", true), adjustRemainingTime = flag("adjustRemainingTime", false)).validated()
+            autoOpenPlayer = flag("autoOpenPlayer", true), adjustRemainingTime = flag("adjustRemainingTime", false),
+            episodeRowDefault = BrinkEpisodeRowDefault.valueOf(text("episodeRowDefault", BrinkEpisodeRowDefault.Play.name)),
+            queueSwipeDefault = BrinkQueueSwipeDefault.valueOf(text("queueSwipeDefault", BrinkQueueSwipeDefault.Next.name))).validated()
     }
     fun fromDocument(document: JSONObject): BrinkPlaybackSettings {
         if (document.has("playbackSettings")) return decode(document.opt("playbackSettings") as? JSONObject

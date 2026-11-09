@@ -13,6 +13,8 @@ import kotlinx.coroutines.launch
 /** Off and three strengths match the PCM presets exposed by Pocket Casts Android. */
 enum class BrinkTrimMode { Off, Mild, Medium, Maximum }
 enum class BrinkHeadphoneAction { SkipBack, SkipForward, AddBookmark }
+enum class BrinkEpisodeRowDefault { Play, Download }
+enum class BrinkQueueSwipeDefault { Next, Last }
 
 data class BrinkPlaybackSettings(
     val speed: Float = 1f,
@@ -26,6 +28,8 @@ data class BrinkPlaybackSettings(
     val keepScreenAwake: Boolean = false,
     val autoOpenPlayer: Boolean = true,
     val adjustRemainingTime: Boolean = false,
+    val episodeRowDefault: BrinkEpisodeRowDefault = BrinkEpisodeRowDefault.Play,
+    val queueSwipeDefault: BrinkQueueSwipeDefault = BrinkQueueSwipeDefault.Next,
 ) {
     val skipSilence: Boolean get() = trimMode != BrinkTrimMode.Off
     fun validated(): BrinkPlaybackSettings = apply {
@@ -52,7 +56,9 @@ class BrinkPlaybackSettingsStore(context: Context) {
             preferences.getInt("skipBackSeconds", 30).takeIf { it in 5..120 } ?: 30,
             preferences.getInt("skipForwardSeconds", 30).takeIf { it in 5..120 } ?: 30,
             preferences.getBoolean("keepScreenAwake", false), preferences.getBoolean("autoOpenPlayer", true),
-            preferences.getBoolean("adjustRemainingTime", false))
+            preferences.getBoolean("adjustRemainingTime", false),
+            BrinkEpisodeRowDefault.entries.firstOrNull { it.name == preferences.getString("episodeRowDefault", null) } ?: BrinkEpisodeRowDefault.Play,
+            BrinkQueueSwipeDefault.entries.firstOrNull { it.name == preferences.getString("queueSwipeDefault", null) } ?: BrinkQueueSwipeDefault.Next)
     }
     fun save(value: BrinkPlaybackSettings) {
         value.validated()
@@ -62,7 +68,8 @@ class BrinkPlaybackSettingsStore(context: Context) {
             .putBoolean("bookmarkConfirmationSound", value.bookmarkConfirmationSound)
             .putInt("skipBackSeconds", value.skipBackSeconds).putInt("skipForwardSeconds", value.skipForwardSeconds)
             .putBoolean("keepScreenAwake", value.keepScreenAwake).putBoolean("autoOpenPlayer", value.autoOpenPlayer)
-            .putBoolean("adjustRemainingTime", value.adjustRemainingTime).commit()) { "Playback settings could not be saved" }
+            .putBoolean("adjustRemainingTime", value.adjustRemainingTime)
+            .putString("episodeRowDefault", value.episodeRowDefault.name).putString("queueSwipeDefault", value.queueSwipeDefault.name).commit()) { "Playback settings could not be saved" }
     }
 }
 

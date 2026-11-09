@@ -119,3 +119,10 @@ Brink preserves date and remaining-duration modes and unknown-duration ordering,
 uses bounded ID-only preview resolution, and keeps manual order for equal keys
 instead of inventing an historical queue-added timestamp. Exact modified MPL
 source ships with the app; original source hash is in the manifest.
+
+Episode row actions
+PocketCastsEpisodeRowActions.kt adapts PlayButtonType.kt and the queue action
+selection in SwipeRowActions.kt from the pinned revision above. Brink replaces
+Pocket Casts model dependencies with pure state inputs, maps Android transfer
+states and keeps local sources playable. Native M3 swipe rendering and Brink
+settings/persistence integration are separate. Exact modified source is bundled.

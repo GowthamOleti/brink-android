@@ -117,3 +117,10 @@ Up Next offers date newest/oldest and duration shortest/longest remaining. Adapt
 Up Next no longer silently omits older/unloaded IDs. It renders50 ID rows, resolves only displayed metadata in32-record IO batches, supports Load more and explicit unavailable/retry rows. Long-press reorder is unchanged. Host database rollback/cancellation and real Media3 engine-state contracts are tested; UI, real READY audio continuity and low-end device acceptance remain manual.
 
 Next root packet P06: inspect pinned upstream row-action Play/Download semantics, add strict portable default preference + native grouped settings, route common episode-row action through explicit download state while keeping row navigation and player controls consistent. Follow with P07 configured swipe-to-Next/Last using durable queue edits. Do not equate new switches with working flows.
+
+
+## P06/P07 — common episode row actions (implemented; final receipt in handoff)
+
+Global strict additive row-default/swipe enums are persisted and backed up; playback sheet drafts preserve them. Common list row primary rules adapt pinned upstream PlayButtonType, with transfer status mapping and local-source play fallback. Native M3 swipe uses transient state + epoch fence + one-commit latch and native reset motion; current episode protected; selection/busy/restore states disable it. Queue edits use existing ordered detached edits or service-owned active timeline; no per-frame persistence. Archive remains confirmed. Native source inspected at Material3 1.5.0-rc01; gesture acceptance manual.
+
+P21 documents remaining context-specific multi-action trays, secondary queue/share/playlist actions and custom Inbox/Up Next coverage. Next P17 Up Next tap preference must inspect `tapOnUpNextShouldPlay` in UpNextAdapter/Fragment and preserve Brink’s long-press drag requirement. P11 long-press player menu (Mark played/Next episode) follows; use current ID/position capture and service timeline fences rather than acting on a newer item after a sheet opens.

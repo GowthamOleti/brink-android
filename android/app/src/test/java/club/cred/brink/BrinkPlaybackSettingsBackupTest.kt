@@ -41,4 +41,15 @@ class BrinkPlaybackSettingsBackupTest {
         assertEquals(original, BrinkPlaybackSettingsBackupCodec.fromDocument(document))
         assertFalse(document.has("sleepTimer")); assertFalse(document.has("sleepUntil")); assertFalse(document.has("sleepSettings"))
     }
+    @Test fun rowDefaultsArePortableAndMalformedEnumsCannotPartiallyRestore() {
+        val original = BrinkPlaybackSettings(episodeRowDefault = BrinkEpisodeRowDefault.Download, queueSwipeDefault = BrinkQueueSwipeDefault.Last)
+        assertEquals(original, BrinkPlaybackSettingsBackupCodec.decode(BrinkPlaybackSettingsBackupCodec.encode(original)))
+        val old = BrinkPlaybackSettingsBackupCodec.decode(JSONObject())
+        assertEquals(BrinkEpisodeRowDefault.Play, old.episodeRowDefault)
+        assertEquals(BrinkQueueSwipeDefault.Next, old.queueSwipeDefault)
+        for ((key, bad) in listOf("episodeRowDefault" to "download", "queueSwipeDefault" to "Top", "episodeRowDefault" to 1, "queueSwipeDefault" to true)) {
+            assertThrows(IllegalArgumentException::class.java) { BrinkPlaybackSettingsBackupCodec.decode(JSONObject().put(key, bad)) }
+        }
+    }
+
 }

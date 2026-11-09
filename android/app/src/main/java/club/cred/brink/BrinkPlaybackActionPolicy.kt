@@ -4,6 +4,10 @@ import androidx.media3.common.PlaybackException
 
 /** Explicit bookmark/transcript positions take priority over the default replay-from-zero rule. */
 internal object BrinkPlaybackActionPolicy {
+    /** A pending/buffering play is still a play intent; Pause must not restart its source. */
+    fun shouldPause(playing: Boolean, playWhenReady: Boolean, failed: Boolean, ended: Boolean = false): Boolean =
+        !failed && !ended && (playing || playWhenReady)
+
     fun requestedPosition(explicitMs: Long?, replaying: Boolean): Long? =
         explicitMs?.coerceAtLeast(0) ?: if (replaying) 0L else null
 

@@ -4,7 +4,7 @@ Updated: 9 November 2026, Asia/Kolkata.
 
 ## Start here
 
-Latest validated source: P03 Up Next sorting (704 host tests); final build/device receipt is recorded below. R1 download reconciliation (688 host tests) was the preceding validated checkpoint. Earlier wave sections are historical checkpoints.
+Latest validated source: P06/P07 common episode-row actions (714 host tests); final build/device receipt is recorded below. P03 queue sorting (704 tests) was the preceding validated checkpoint. Earlier wave sections are historical checkpoints.
 
 - Canonical Android checkout: `/Users/gowthamoleti/Documents/brink-android`.
 - Original iOS checkout: `/Users/gowthamoleti/Documents/ProjectBrink`. Do not overwrite Android from that older checkout.
@@ -56,8 +56,8 @@ Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists 
 | P03 | Date / remaining-duration Up Next sorting | Implemented | Up Next → Sort: newest/oldest/shortest/longest remaining; pending range only, stable manual ties, unknown last; duration modes source-flagged upstream |
 | P04 | Queue history browser and restoring prior snapshots | Implemented in wave one | settings/history/upnext/UpNextHistoryPage.kt, UpNextHistoryDetailsPage.kt |
 | P05 | Continue selecting episodes once explicit queue empties | Missing | PlaybackSettingsFragment.kt autoPlayNextEpisodeOnEmpty |
-| P06 | Default episode-row Play vs Download action | Missing | PlaybackSettingsFragment.kt174–199 |
-| P07 | Configurable swipe action: Play Next vs Play Last | Missing | Same settings; Brink actions fixed |
+| P06 | Default episode-row Play vs Download action | Implemented, common list rows | Native Episode lists settings; state-aware downloaded/active/completed/cancel/retry rules; explicit Play remains |
+| P07 | Configurable swipe action: Play Next vs Play Last | Implemented, common list rows | Leading native swipe follows saved Next/Last choice, queued rows remove; trailing archive/unarchive; gesture acceptance pending |
 | P08 | Episode grouping: downloaded/unplayed/season/starred, defaults/apply-existing | Implemented in wave two | models/to/PodcastGrouping.kt; PlaybackSettingsFragment.kt206–232 |
 | P09 | Show sorts by title/duration in either direction | Implemented in wave two | Six exact sorts over lightweight paged saved previews |
 | P10 | Configurable player shortcut shelf/order | Missing | player/view/shelf/MenuShelfItems.kt |
@@ -71,6 +71,8 @@ Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists 
 | P18 | Whole-show Download all action | Missing | PodcastFragment.kt498; bounded selected-row download exists |
 | P19 | Edit show membership in smart playlists from show settings | Missing convenience | PodcastSettingsHomePage.kt268–283; rules editor already exists |
 | P20 | Ratings, network/podroll and show website navigation | Partial | PodcastFragment.kt800–836,933–935; publisher/category text exists |
+| P21 | Context-specific multi-action swipe trays and wider row coverage | Partial | Common rows have full-swipe queue/archive; upstream SwipeRowActions.Factory also reveals alternate queue/share/playlist actions and special Up Next/manual-playlist/file contexts. Brink Inbox cards/Up Next custom rows retain explicit controls; trays remain |
+| P22 | Up Next shuffle mode | Missing | UpNextAdapter.HeaderViewHolder toggles settings.upNextShuffle with account-tier gating; inspect UpNextQueue/PlayerViewModel ordering and restore semantics before implementing |
 
 ### Storage, files, appearance and portability
 
@@ -292,3 +294,21 @@ R1 Pixel receipt: final debug APK installed with `-r`, MainActivity explicit lau
 P03 final build receipt:704 host tests,0 failures/errors/skips; lint0 errors/141 warnings/1 hint. Debug APK and unsigned release AAB built successfully; all19 adapted-source files and notices match both packages byte-for-byte. Integrated log `/tmp/brink-queue-sort-final.log`. Sources were frozen throughout integrated lint. No UI/simulator/physical low-end acceptance was run. Parity goal remains ACTIVE.
 
 P03 Pixel receipt: `install -r` succeeded with app data retained. Explicit MainActivity start returned Status ok and delivered to the already running top instance; process10201 present. Filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue error logs were empty. This is install/warm-start evidence, not manual sort/audio/UI acceptance. Handoff copied to Download after updating this receipt.
+
+
+## P06/P07 — episode-list actions and native queue swipes
+
+- Settings → Episode lists contains the saved Play/Download primary row-button choice and Next/Last queue-swipe choice. Defaults preserve Play and use Next for the new leading swipe. Values persist on the ordered writer, survive process reopen, remain global with custom show audio effects, and are additive strict portable-backup fields. Old backups retain existing defaults; malformed enum/type values are rejected before restore. Playback-sheet saved drafts preserve both fields through recreation/apply.
+- Common `EpisodeRow` screens now use the pinned upstream priority rules: failed current playback retries, active/pending playback pauses, completed marks unplayed, successful downloads play, active/pending/paused transfers cancel in Download mode, and absent/failed transfers download. Non-HTTPS/local sources remain playable. Explicit menu Play/Next/Last/Download/Cancel remain. Artwork still opens the show; row body keeps its existing explicit Play flow. Top carousel/episode toolbar Play remains explicitly Play.
+- Adapted `thirdparty/PocketCastsEpisodeRowActions.kt` contains pure rules from pinned upstream `PlayButtonType.kt` and queue selection in `SwipeRowActions.kt`. Provenance/MPL notice and exact source packaging retained; now20 adapted source files. Upstream special model/analytics/services are not copied into the app.
+- Native M3 `SwipeToDismissBox` handles horizontal drag arbitration and its own settle motion. Leading action follows the configured queue choice; already queued rows remove and the current episode has no pending-queue action. Trailing archive uses Brink’s existing confirmation; unarchive is immediate. Local imports have no archive gesture. Both actions have accessibility alternatives. Selection/loading/restore/failed/busy/disconnected modes disable gestures. State is transient rather than saveable and a commit latch prevents recompositions from repeating a completed gesture during reset; epoch guards prevent old-library callbacks. No metadata/IO is loaded per drag frame.
+- This covers shared list rows, not all upstream swipe trays. Inbox custom cards and custom Up Next drag rows retain explicit controls. Upstream reveals secondary queue/share/playlist buttons and context-specific remove/manual-list/file actions; added P21 makes this wider gap explicit. Do not call complete swipe-feature parity.
+- Playback reliability fix discovered here: `togglePlayback` now pauses a pending playWhenReady intent instead of issuing another Play while buffering. Failed/ended media still takes the retry/replay path. Runtime intent is published separately from actual audible playing state; it is not exported as a saved setting/session.
+- New host coverage checks rule priorities across every Android transfer phase, foreign-current failure isolation, local/non-downloadable sources, controller-independent data actions, loading/restore/busy gates, current/queued/Next/Last decisions, buffering/paused/failed/ended intent, database reopen and show inheritance, additive backup defaults and strict invalid enums. Gesture motion/RTL/back-edge/long-press accessibility acceptance remain manual; no UI/simulator tests.
+- After this checkpoint continue P17 Up Next tap-to-play and P11 player long-press menu, then P12 notification/Auto action customization. P17 upstream key is `tapOnUpNextShouldPlay` (UpNextAdapter.kt126/141 and UpNextFragment.kt515/529), not the tracker’s earlier guessed name. Preserve Brink’s user-required long-press drag gesture rather than replacing it without design consideration.
+
+Additional audit finding from the pinned UpNextAdapter: Up Next has an account-tier-gated shuffle toggle, absent from the previous inventory. Added P22; do not treat P03 date/duration one-shot sorting as shuffle parity. Next implementation must inspect how the queue preserves/reconstructs order when shuffle is disabled, and avoid randomly rewriting a large active queue or replacing current playback.
+
+P06/P07 final receipt:714 host tests,0 failures/errors/skips; lint0 errors/141 warnings/1 hint. Debug APK + unsigned release AAB built. All20 adapted-source files and notices match both packages byte-for-byte. Full log `/tmp/brink-row-actions-final.log`. No UI/simulator/physical low-end acceptance was run. P03 CI42541934928 was confirmed still live in its build/test/lint step at the last read; inspect its result/new source run rather than inferring success. Parity goal remains ACTIVE.
+
+P06/P07 Pixel receipt: `install -r` succeeded with existing app data retained. Explicit MainActivity start returned Status ok/delivered to the already running instance; process11788 present. Filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue errors empty. Handoff copied to Download. Startup evidence does not establish swipe/row-button/audio/low-end acceptance; no UI interaction was automated.

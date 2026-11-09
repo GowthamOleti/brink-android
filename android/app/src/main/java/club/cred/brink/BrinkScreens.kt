@@ -292,6 +292,12 @@ internal fun SettingsScreen(state: BrinkState, model: BrinkViewModel, onBackup: 
             BrinkSettingsSwitch("Skip silence", "Shorten silent pauses while listening", state.playbackSettings.skipSilence, enabled, model::skipSilence)
             BrinkSettingsSwitch("Voice boost", "Make quieter voices easier to hear", state.playbackSettings.volumeBoost, enabled, model::volumeBoost)
         } }
+        item { BrinkSettingsSection("Episode lists", "Choose the main row button and the first queue swipe. Explicit Play and queue actions remain in More.") {
+            BrinkSettingsChoice("Episode row button", state.playbackSettings.episodeRowDefault, BrinkEpisodeRowDefault.entries,
+                { if (it == BrinkEpisodeRowDefault.Play) "Play" else "Download" }, enabled) { value -> model.updatePlaybackSettings { it.copy(episodeRowDefault = value) } }
+            BrinkSettingsChoice("Up Next swipe", state.playbackSettings.queueSwipeDefault, BrinkQueueSwipeDefault.entries,
+                { if (it == BrinkQueueSwipeDefault.Next) "Play next" else "Play last" }, enabled) { value -> model.updatePlaybackSettings { it.copy(queueSwipeDefault = value) } }
+        } }
         item { BrinkSettingsSection("Player behaviour") {
             BrinkSettingsSwitch("Keep screen awake", "While audio is playing and Brink is open", state.playbackSettings.keepScreenAwake, enabled) { value -> model.updatePlaybackSettings { it.copy(keepScreenAwake = value) } }
             BrinkSettingsSwitch("Open player when playback starts", "Expand the player when you choose an episode", state.playbackSettings.autoOpenPlayer, enabled) { value -> model.updatePlaybackSettings { it.copy(autoOpenPlayer = value) } }

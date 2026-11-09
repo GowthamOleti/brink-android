@@ -3,6 +3,7 @@ package club.cred.brink
 
 import coil3.compose.AsyncImage
 import club.cred.brink.thirdparty.PocketEpisodeRow
+import club.cred.brink.thirdparty.PocketCastsEpisodeRowAction
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
 import android.app.DownloadManager
@@ -108,11 +109,32 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
     val selectionEnabled = !state.bulkWorking && !state.restoring && !state.loadFailed
     val feedback = LocalBrinkFeedback.current
     fun selectEpisode() { if (selectionEnabled) { feedback(BrinkHaptic.Selection); selection?.toggle(episode.id) } }
+    val primary = if (model != null) BrinkEpisodeRowPolicy.primary(state, episode)
+        else if (active && state.playing) PocketCastsEpisodeRowAction.Pause else PocketCastsEpisodeRowAction.Play
+    val queueSwipe = BrinkEpisodeRowPolicy.queue(state, episode.id)
+    val queueSwipeLabel = queueSwipe?.let(BrinkEpisodeRowPolicy::queueLabel)
+    val archiveSwipeLabel = if (episode.showId == "local-files") null else if (episode.id in state.archived) "Unarchive" else "Archive"
+    fun archiveEpisode() {
+        if (!selectionEnabled || model == null) return
+        if (episode.id in state.archived) model.setArchived(listOf(episode.id), false) else archiveConfirmation = true
+    }
+    val downloadStatus = state.downloads[episode.id]?.status
     val duration = if (episode.durationSeconds > 0) "${episode.durationSeconds / 60} min" else "Duration unavailable"
+    BrinkEpisodeSwipe(enabled = model != null && !selectionMode && state.loaded && selectionEnabled && state.connected,
+        episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), queueLabel = queueSwipeLabel, archiveLabel = archiveSwipeLabel,
+        onQueue = { model?.episodeQueueSwipe(episode) }, onArchive = ::archiveEpisode) {
     Column {
     PocketEpisodeRow(
         title = episode.title, header = episode.showTitle,
-        status = when { episode.id in state.archived -> "Archived · $duration"; active && state.playing -> "Playing · $duration"; else -> duration },
+        status = when {
+            episode.id in state.archived -> "Archived · $duration"
+            active && state.playing -> "Playing · $duration"
+            downloadStatus == DownloadManager.STATUS_RUNNING -> "Downloading · $duration"
+            downloadStatus == DownloadManager.STATUS_PENDING -> "Waiting to download · $duration"
+            downloadStatus == DownloadManager.STATUS_PAUSED -> "Download paused · $duration"
+            downloadStatus == DownloadManager.STATUS_FAILED -> "Download failed · $duration"
+            else -> duration
+        },
         active = active, inQueue = episode.id in state.queue,
         downloaded = state.downloads[episode.id]?.status == DownloadManager.STATUS_SUCCESSFUL,
         completed = episode.id in state.completed, enabled = if (selectionMode) selectionEnabled else state.connected && selectionEnabled,
@@ -125,9 +147,16 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
         trailing = {
             if (selectionMode) Checkbox(checked = selected, onCheckedChange = { selectEpisode() }, enabled = selectionEnabled)
             else BrinkIconActionGroup(listOf(
-                BrinkIconAction(if (active && state.playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-                    if (active && state.playing) "Pause ${episode.title}" else "Play ${episode.title}", state.connected && selectionEnabled) {
-                    haptic(false); if (active && state.playing && model != null) model.togglePlayback() else onPlay()
+                BrinkIconAction(when (primary) {
+                    PocketCastsEpisodeRowAction.Play -> Icons.Default.PlayArrow
+                    PocketCastsEpisodeRowAction.Pause -> Icons.Default.Pause
+                    PocketCastsEpisodeRowAction.RetryPlayback -> Icons.Default.Refresh
+                    PocketCastsEpisodeRowAction.MarkUnplayed -> Icons.Default.CheckCircle
+                    PocketCastsEpisodeRowAction.Download -> Icons.Default.Download
+                    PocketCastsEpisodeRowAction.CancelDownload -> Icons.Default.Close
+                }, "${BrinkEpisodeRowPolicy.label(primary)} ${episode.title}",
+                    if (model != null) BrinkEpisodeRowPolicy.enabled(primary, state) else state.connected && selectionEnabled) {
+                    haptic(false); if (model != null) model.episodeRowAction(episode, onPlay) else onPlay()
                 },
                 BrinkIconAction(Icons.Default.MoreVert, "Options for ${episode.title}", selectionEnabled) { haptic(false); menu = true }
             )) {
@@ -138,6 +167,8 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
                         onClick = { haptic(false); menu = false; onPlay() })
                     if (model != null) DropdownMenuItem(text = { Text("Play next") }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; model.enqueue(episode, true) })
+                    if (model != null) DropdownMenuItem(text = { Text("Play last") }, enabled = state.connected && selectionEnabled,
+                        onClick = { haptic(true); menu = false; model.enqueue(episode, false) })
                     DropdownMenuItem(text = { Text(if (episode.id in state.queue) "Remove from Up Next" else "Add to Up Next") }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; if (episode.id in state.queue && model != null) model.removeQueued(episode.id) else onQueue() })
                     DropdownMenuItem(text = { Text(if (episode.id in state.liked) "Unlike episode" else "Like episode") }, enabled = selectionEnabled,
@@ -172,6 +203,7 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
             confirmButton = { TextButton(enabled = selectionEnabled, onClick = { archiveConfirmation = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text("Archive") } },
             dismissButton = { TextButton(onClick = { archiveConfirmation = false }) { Text("Cancel") } })
         EpisodeListeningProgress(episode, state, Modifier.padding(start = 88.dp, end = 24.dp, bottom = 8.dp))
+    }
     }
 }
 

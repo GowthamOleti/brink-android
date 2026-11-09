@@ -151,6 +151,14 @@
     {
       "path": "modules/services/model/src/main/java/au/com/shiftyjelly/pocketcasts/models/type/UpNextSortType.kt",
       "sha256": "affe4d7ebe7ff5cd1f113b330d0414ac80f3c9ba990f49957d047d11e0313763"
+    },
+    {
+      "path": "modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/buttons/PlayButtonType.kt",
+      "sha256": "1e04341a16f1e875f466ddb7a925484382490ee121cd0f8c9eb78a2b493d57be"
+    },
+    {
+      "path": "modules/services/views/src/main/java/au/com/shiftyjelly/pocketcasts/views/swipe/SwipeRowActions.kt",
+      "sha256": "74937b89c973521eb06cd465551341e341b09756065cf97d692f390415392a03"
     }
   ],
   "covered_files": [
@@ -172,7 +180,8 @@
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsArchivePolicy.kt",
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsDownloadAdmission.kt",
     "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsAutoBrowsePolicy.kt",
-    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsUpNextSort.kt"
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsUpNextSort.kt",
+    "android/app/src/main/java/club/cred/brink/thirdparty/PocketCastsEpisodeRowActions.kt"
   ],
   "ios_behavior_reference": {
     "paths": [

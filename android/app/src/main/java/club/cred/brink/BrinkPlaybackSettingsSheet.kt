@@ -40,12 +40,14 @@ private data class PlaybackSheetDraft(
 private val playbackDraftSaver = Saver<PlaybackSheetDraft, ArrayList<Any>>(
     save = { d -> arrayListOf(d.global.speed, d.global.trimMode.name, d.global.volumeBoost,
         d.global.headphonePrevious.name, d.global.headphoneNext.name, d.global.bookmarkConfirmationSound,
-        d.showSpeed, d.showTrim.name, d.showBoost, d.useShow, d.skipBack, d.skipForward, d.skipIntro, d.skipOutro, d.resumeRewind, d.global.skipBackSeconds, d.global.skipForwardSeconds, d.customSkip, d.global.keepScreenAwake, d.global.autoOpenPlayer, d.global.adjustRemainingTime) },
+        d.showSpeed, d.showTrim.name, d.showBoost, d.useShow, d.skipBack, d.skipForward, d.skipIntro, d.skipOutro, d.resumeRewind, d.global.skipBackSeconds, d.global.skipForwardSeconds, d.customSkip, d.global.keepScreenAwake, d.global.autoOpenPlayer, d.global.adjustRemainingTime, d.global.episodeRowDefault.name, d.global.queueSwipeDefault.name) },
     restore = { values -> PlaybackSheetDraft(
         BrinkPlaybackSettings(speed = values[0] as Float, trimMode = BrinkTrimMode.valueOf(values[1] as String), volumeBoost = values[2] as Boolean,
             headphonePrevious = BrinkHeadphoneAction.valueOf(values[3] as String), headphoneNext = BrinkHeadphoneAction.valueOf(values[4] as String), bookmarkConfirmationSound = values[5] as Boolean, skipBackSeconds = values.getOrNull(15) as? Int ?: 30, skipForwardSeconds = values.getOrNull(16) as? Int ?: 30,
             keepScreenAwake = values.getOrNull(18) as? Boolean ?: false, autoOpenPlayer = values.getOrNull(19) as? Boolean ?: true,
-            adjustRemainingTime = values.getOrNull(20) as? Boolean ?: false),
+            adjustRemainingTime = values.getOrNull(20) as? Boolean ?: false,
+            episodeRowDefault = BrinkEpisodeRowDefault.entries.firstOrNull { it.name == values.getOrNull(21) } ?: BrinkEpisodeRowDefault.Play,
+            queueSwipeDefault = BrinkQueueSwipeDefault.entries.firstOrNull { it.name == values.getOrNull(22) } ?: BrinkQueueSwipeDefault.Next),
         values[6] as Float, BrinkTrimMode.valueOf(values[7] as String), values[8] as Boolean, values[9] as Boolean,
         values[10] as Int, values[11] as Int, values[12] as Int, values[13] as Int, values[14] as Boolean, values.getOrNull(17) as? Boolean ?: false,
     ) },

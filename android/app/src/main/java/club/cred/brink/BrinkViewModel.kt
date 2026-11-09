@@ -64,6 +64,7 @@ data class BrinkState(
     val transcript: List<TranscriptCue> = emptyList(), val transcriptLoading: Boolean = false,
     val transcriptEpisodeId: String? = null, val transcriptError: String? = null,
     val chapters: List<Chapter> = emptyList(), val chaptersEpisodeId: String? = null, val chaptersLoading: Boolean = false, val chaptersError: String? = null,
+    val playbackRequested: Boolean = false,
 )
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
@@ -491,7 +492,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val queue = if (currentId == null) mutableState.value.queue else
             (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
         val effective = BrinkPlaybackSettingsPolicy.effective(showPreferences(current?.showId.orEmpty()), mutableState.value.playbackSettings)
-        mutableState.update { it.copy(current = current, connected = true, playing = player.isPlaying,
+        mutableState.update { it.copy(current = current, connected = true, playing = player.isPlaying, playbackRequested = BrinkPlaybackActionPolicy.shouldPause(player.isPlaying, player.playWhenReady, player.playerError != null, player.playbackState == Player.STATE_ENDED),
             buffering = player.playbackState == Player.STATE_BUFFERING, positionMs = player.currentPosition.coerceAtLeast(0),
             durationMs = player.duration.takeIf { d -> d > 0 } ?: ((current?.durationSeconds ?: 0) * 1000),
             speed = player.playbackParameters.speed, queue = queue,
@@ -662,7 +663,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
         val player = controller ?: return
-        if (player.isPlaying) player.pause() else mutableState.value.current?.let { play(it) }
+        if (BrinkPlaybackActionPolicy.shouldPause(player.isPlaying, player.playWhenReady, player.playerError != null, player.playbackState == Player.STATE_ENDED)) player.pause()
+        else mutableState.value.current?.let { play(it) }
     }
     fun playPlaylist(id: String) {
         val playlist = mutableState.value.playlists.firstOrNull { it.id == id } ?: return
@@ -754,6 +756,30 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         BrinkSleepStore.saveSettings(getApplication(), transform(BrinkSleepStore.settings(getApplication())).validated())
     }
     fun sleep(minutes: Int?) { if (minutes == null) cancelSleepTimer() else startSleepMinutes(minutes) }
+    internal fun episodeRowAction(episode: Episode, play: () -> Unit) {
+        val state = mutableState.value
+        val action = BrinkEpisodeRowPolicy.primary(state, episode)
+        if (!BrinkEpisodeRowPolicy.enabled(action, state)) return
+        when (action) {
+            club.cred.brink.thirdparty.PocketCastsEpisodeRowAction.Play,
+            club.cred.brink.thirdparty.PocketCastsEpisodeRowAction.RetryPlayback -> play()
+            club.cred.brink.thirdparty.PocketCastsEpisodeRowAction.Pause -> togglePlayback()
+            club.cred.brink.thirdparty.PocketCastsEpisodeRowAction.MarkUnplayed -> markCompleted(episode.id)
+            club.cred.brink.thirdparty.PocketCastsEpisodeRowAction.Download -> download(episode)
+            club.cred.brink.thirdparty.PocketCastsEpisodeRowAction.CancelDownload -> removeDownload(episode.id)
+        }
+    }
+    internal fun episodeQueueSwipe(episode: Episode) {
+        val state = mutableState.value
+        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking || !state.connected) return
+        if (controller?.currentMediaItem?.mediaId == episode.id) return
+        when (BrinkEpisodeRowPolicy.queue(state, episode.id)) {
+            club.cred.brink.thirdparty.PocketCastsQueueRowAction.Next -> enqueue(episode, true)
+            club.cred.brink.thirdparty.PocketCastsQueueRowAction.Last -> enqueue(episode, false)
+            club.cred.brink.thirdparty.PocketCastsQueueRowAction.Remove -> removeQueued(episode.id)
+            null -> Unit
+        }
+    }
     fun enqueue(episode: Episode, next: Boolean = false) {
         if (episode.id in mutableState.value.archived) {
             val epoch = BrinkStorage.restoreEpoch()
@@ -768,7 +794,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private fun enqueueAccepted(episode: Episode, next: Boolean) {
         val player = controller ?: return
         val s = mutableState.value
-        if (episode.id == s.current?.id) return
+        if (episode.id == player.currentMediaItem?.mediaId || episode.id == s.current?.id) return
         if (episode.id in s.queue) removeQueued(episode.id)
         mutableState.update { it.copy(queue = if (next) listOf(episode.id) + it.queue else it.queue + episode.id) }
         if (player.currentMediaItem != null) {
