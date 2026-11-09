@@ -101,6 +101,49 @@ internal object BrinkShowEpisodeQueries {
         return BrinkShowEpisodePage(episodes, groups, matchingCount, next, sourceGeneration)
     }
 
+    /**
+     * Continuous playback: the first unplayed, unarchived episode after [currentId] in this show's exact
+     * order, wrapping to the first. The finished episode keeps its unplayed/downloaded group, as upstream.
+     * Two bounded passes over lightweight previews; nothing beyond one page is retained.
+     */
+    fun nextEpisode(
+        display: BrinkShowDisplaySettings,
+        context: BrinkShowEpisodeQueryContext,
+        currentId: String?,
+        readPreviewPage: (offset: Int, limit: Int) -> BrinkEpisodePreviewPage,
+        checkActive: () -> Unit = {},
+    ): Episode? {
+        val currentContext = if (currentId == null) context else
+            context.copy(completed = context.completed - currentId, downloaded = context.downloaded + currentId)
+        fun scan(action: (Episode) -> Unit): Long? {
+            var offset = 0; var generation: Long? = null
+            do {
+                checkActive()
+                val page = readPreviewPage(offset, 128)
+                require(generation == null || generation == page.generation) { "The show catalogue changed while loading" }
+                generation = page.generation
+                page.episodes.forEach(action)
+                if (page.episodes.isEmpty()) break
+                offset = page.nextOffset
+            } while (offset < page.total)
+            return generation
+        }
+        var currentKey: BrinkShowEpisodeKey? = null
+        val firstGeneration = if (currentId == null) null else scan { if (it.id == currentId) currentKey = key(it, display, currentContext) }
+        var after: Pair<Episode, BrinkShowEpisodeKey>? = null
+        var first: Pair<Episode, BrinkShowEpisodeKey>? = null
+        val secondGeneration = scan { episode ->
+            if (episode.id == currentId || episode.id in context.completed || episode.id in context.archived) return@scan
+            val candidate = key(episode, display, currentContext)
+            if (first == null || compare(candidate, first!!.second, display.sort) < 0) first = episode to candidate
+            val pivot = currentKey
+            if (pivot != null && compare(candidate, pivot, display.sort) > 0 &&
+                (after == null || compare(candidate, after!!.second, display.sort) < 0)) after = episode to candidate
+        }
+        require(firstGeneration == null || firstGeneration == secondGeneration) { "The show catalogue changed while loading" }
+        return (after ?: first)?.first
+    }
+
     private fun key(episode: Episode, display: BrinkShowDisplaySettings, context: BrinkShowEpisodeQueryContext): BrinkShowEpisodeKey {
         val group = when (display.grouping) {
             BrinkShowEpisodeGrouping.None -> 0L

@@ -54,6 +54,11 @@ internal object BrinkBackupSnapshot {
             it != "local-files" && BrinkCatalogStore.containsShow(context, it)
         })
         val playbackSettings = BrinkPlaybackSettingsBackupCodec.encode(BrinkPlaybackSettingsStore(context).snapshot())
+        val librarySettings = BrinkLibrarySettingsStore(context).snapshot().let { value ->
+            fun known(id: String) = id != "local-files" && BrinkCatalogStore.containsShow(context, id)
+            BrinkLibrarySettingsCodec.encode(value.copy(customOrder = value.customOrder.filter(::known),
+                followedAt = value.followedAt.filterKeys(::known)))
+        }
         val showDisplay = BrinkShowDisplayStore.export(context)
         val autoQueue = BrinkAutoQueueStore.portableRules(context).let { rules ->
             val decoded = BrinkAutoQueueStore.decodeRules(rules)
@@ -66,10 +71,15 @@ internal object BrinkBackupSnapshot {
             (0 until rows.length()).map { "manual:${rows.getJSONObject(it).getString("id")}" }.toSet()
         } + (0 until collections.getJSONArray("smartPlaylists").length()).map { "smart:${collections.getJSONArray("smartPlaylists").getJSONObject(it).getString("id")}" }
         val automation = BrinkDownloadAutomation.settings(context).let { BrinkDownloadAutomationCodec.encode(it.copy(playlistIds = it.playlistIds.intersect(validLists))) }
-        val progressSize = BrinkStorage.preferences(context, "brink-progress")
+        // History and resume points live in progress tables; export them through the store.
+        val progress = BrinkProgress(context).export()
+        val historyText = progress.getJSONArray("history").toString()
+        val resumesText = progress.getJSONArray("resumes").toString()
+        require(historyText.length <= BrinkBackupJson.MAX_ENTITY_CHARS && resumesText.length <= BrinkBackupJson.MAX_ENTITY_CHARS) {
+            "Backup preference metadata exceeds the safe record limit" }
         val extrasSize = BrinkStorage.preferences(context, "brink-extras")
         val rawSize = listOf(prefs.getString("bookmarks", "[]"), prefs.getString("playlists", "[]"),
-            progressSize.getString("history", "[]"), progressSize.getString("resumes", "[]"), extrasSize.getString("savedArticles", "[]"))
+            historyText, resumesText, extrasSize.getString("savedArticles", "[]"))
             .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length + archive.toString().length + automation.toString().length + showDisplay.toString().length + autoQueue.toString().length
         require(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS) { "Backup preference metadata exceeds the safe restoration budget" }
         fun array(key: String): JSONArray = boundedArray(prefs.getString(key, "[]"))
@@ -86,11 +96,6 @@ internal object BrinkBackupSnapshot {
                 put(row)
             }
         } }
-        val progressPrefs = BrinkStorage.preferences(context, "brink-progress")
-        val progress = JSONObject().put("history", boundedArray(progressPrefs.getString("history", "[]")))
-            .put("completed", JSONArray(progressPrefs.getStringSet("completed", emptySet()).orEmpty().toList()))
-            .put("total", progressPrefs.getLong("total", 0))
-        if (progressPrefs.contains("resumes")) progress.put("resumes", boundedArray(progressPrefs.getString("resumes", "[]")))
         val extraPrefs = BrinkStorage.preferences(context, "brink-extras")
         require(extraPrefs.getString("savedArticles", "[]").orEmpty().length <= BrinkBackupJson.MAX_ENTITY_CHARS) { "Saved article metadata exceeds the safe backup record limit" }
         val saved = BrinkPlaybackStore(context).snapshot()
@@ -105,6 +110,7 @@ internal object BrinkBackupSnapshot {
             .put("speed", prefs.getFloat("speed", 1f)).put("meteredDownloads", BrinkDownloads(context).metered())
             .put("archive", archive).put("downloadAutomation", automation)
             .put("playbackSettings", playbackSettings).put("showDisplay", showDisplay).put("autoQueue", autoQueue)
+            .put("librarySettings", librarySettings)
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(BrinkShowPreferencesStore(context).snapshot().filterKeys { BrinkCatalogStore.containsShow(context, it) }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
             .put("extras", BrinkExtrasBackup.export(context))
@@ -131,7 +137,8 @@ internal object BrinkBackupSnapshot {
             .put("shows", JSONObject().apply { s.showRetention.filterKeys { it in showIds }.forEach { (id, value) ->
                 put(id, JSONObject().put("played", value.played?.name ?: JSONObject.NULL).put("inactive", value.inactive?.name ?: JSONObject.NULL).put("episodeLimit", value.episodeLimit))
             } }).put("entries", JSONArray().apply { s.archived.filter { it in episodeIds }.forEach { put(JSONObject().put("id", it).put("archived", true).put("excludeLimit", false)) } })
-        val bookmarks = JSONArray().apply { s.bookmarks.filter { it.episodeId in episodeIds }.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)) } }
+        val bookmarks = JSONArray().apply { s.bookmarks.filter { it.episodeId in episodeIds }.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)
+            .apply { if (it.excerpt.isNotEmpty()) put("excerpt", it.excerpt) }) } }
         val playlists = JSONArray().apply { s.playlists.forEach { put(JSONObject().put("id", it.id).put("name", it.name).put("episodes", JSONArray(it.episodeIds.filter { id -> id in episodeIds }))) } }
         return JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", System.currentTimeMillis())
             .put("catalog", JSONArray().apply { shows.forEach { put(BrinkRepository.writeShow(it)) } }).put("liked", JSONArray(s.liked.filter { it in episodeIds })).put("followed", JSONArray(s.followed.filter { it in showIds }))
@@ -150,6 +157,8 @@ internal object BrinkBackupSnapshot {
                 playlistIds = s.downloadAutomation.playlistIds.intersect(s.playlists.map { "manual:${it.id}" }.toSet() +
                     (0 until collections.getJSONArray("smartPlaylists").length()).map { "smart:${collections.getJSONArray("smartPlaylists").getJSONObject(it).getString("id")}" }))))
             .put("playbackSettings", BrinkPlaybackSettingsBackupCodec.encode(globalPlayback)).put("showDisplay", showDisplay)
+            .put("librarySettings", BrinkLibrarySettingsCodec.encode(s.librarySettings.copy(customOrder = s.librarySettings.customOrder.filter { it in showIds },
+                followedAt = s.librarySettings.followedAt.filterKeys { it in showIds })))
             .put("showPreferences", BrinkShowPreferencesStore.encodeMap(s.showPreferences.filterKeys { it in showIds }))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
             .put("extras", extras)

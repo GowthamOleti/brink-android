@@ -26,6 +26,8 @@ internal class BrinkAutoLibraryCallback(
     private val restoreQueueHistory: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
     private val sortQueue: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
     private val playerMenu: ((SessionCommand, Bundle) -> ListenableFuture<SessionResult>)? = null,
+    private val mediaAction: ((BrinkMediaAction) -> ListenableFuture<SessionResult>)? = null,
+    private val episodeCommand: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
 ) : MediaLibraryService.MediaLibrarySession.Callback {
     private val repository by lazy { BrinkAutoBrowseRepository(context) }
     @Volatile var generation: Long = 0
@@ -44,7 +46,10 @@ internal class BrinkAutoLibraryCallback(
     override fun onConnectAsync(session: MediaSession, controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> = background {
         if (BrinkAutoControllerPolicy.allowed(context, controller)) MediaSession.ConnectionResult.accept(
             MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().apply {
+                // Current-episode media actions for every accepted controller (notification, system UI, car).
+                if (mediaAction != null) BrinkMediaActionCommands.all.forEach(::add)
                 if (controller.uid == android.os.Process.myUid()) {
+                    if (episodeCommand != null) add(BrinkEpisodeCommands.command)
                     if (restoreQueueHistory != null) add(BrinkQueueHistoryCommands.restore)
                     if (sortQueue != null) add(BrinkQueueSortCommands.sort)
                     if (playerMenu != null) { add(BrinkPlayerMenuCommands.open); add(BrinkPlayerMenuCommands.execute) }
@@ -54,12 +59,16 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onCustomCommand(session: MediaSession, controller: MediaSession.ControllerInfo,
         customCommand: SessionCommand, args: Bundle): ListenableFuture<SessionResult> {
+        BrinkMediaActionCommands.parse(customCommand.customAction)?.let { action ->
+            return mediaAction?.invoke(action) ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
+        }
         if (controller.uid != android.os.Process.myUid())
             return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
         return when (customCommand.customAction) {
             BrinkQueueHistoryCommands.RESTORE -> restoreQueueHistory?.invoke(args)
             BrinkQueueSortCommands.ACTION -> sortQueue?.invoke(args)
             BrinkPlayerMenuCommands.OPEN, BrinkPlayerMenuCommands.EXECUTE -> playerMenu?.invoke(customCommand, args)
+            BrinkEpisodeCommands.ACTION -> episodeCommand?.invoke(args)
             else -> null
         } ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
     }

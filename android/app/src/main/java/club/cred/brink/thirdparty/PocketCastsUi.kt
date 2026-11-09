@@ -14,7 +14,8 @@
  * modules/features/podcasts/.../view/podcast/PodcastHeader.kt
  *
  * Brink adaptations: slot-based APIs, Material 3, Android system icons,
- * accessible explicit actions, no Pocket Casts models/services/assets.
+ * accessible explicit actions, Material 3 Expressive play/pause shape morph,
+ * no Pocket Casts models/services/assets.
  * Modifications copyright (c) 2026 Gowtham Oleti.
  * Exact modified source is bundled in assets/licenses/pocketcasts/sources.
  */
@@ -22,8 +23,10 @@ package club.cred.brink.thirdparty
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -42,6 +45,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import club.cred.brink.BrinkBottomSheet
+import club.cred.brink.BrinkControlLoadingIndicator
+import club.cred.brink.rememberBrinkConnectedPlayPauseShape
 import club.cred.brink.brinkFrostedSurface
 import club.cred.brink.brinkFloatingContainerColor
 import androidx.compose.ui.graphics.Color
@@ -116,8 +121,9 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
 internal fun <T> PocketPodcastGrid(podcasts: List<T>, key: (T) -> Any,
     header: @Composable () -> Unit,
     contentPadding: PaddingValues = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+    minCellSize: androidx.compose.ui.unit.Dp = 96.dp,
     item: @Composable (T) -> Unit) {
-    LazyVerticalGrid(columns = GridCells.Adaptive(minSize = 96.dp),
+    LazyVerticalGrid(columns = GridCells.Adaptive(minSize = minCellSize),
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
         modifier = Modifier.fillMaxSize()) {
@@ -154,7 +160,8 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
     queueCount: Int, artwork: @Composable () -> Unit,
     compact: Boolean = false, inset: Boolean = true, enabled: Boolean = true, modifier: Modifier = Modifier,
     skipForwardSeconds: Int = 30,
-    onOpen: () -> Unit, onPlayPause: () -> Unit, onSkipForward: () -> Unit, onQueue: () -> Unit) {
+    onOpen: () -> Unit, onPlayPause: () -> Unit, onSkipForward: () -> Unit, onQueue: () -> Unit,
+    onLongPress: (() -> Unit)? = null) {
     val tint = MaterialTheme.colorScheme.surfaceContainerHigh
     HorizontalFloatingToolbar(expanded = true,
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
@@ -164,7 +171,8 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
             .height(64.dp)
             .shadow(6.dp, FloatingToolbarDefaults.ContainerShape, clip = false)
             .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, tint)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onOpen)) {
+            .combinedClickable(enabled = enabled, role = Role.Button, onClick = onOpen,
+                onLongClick = onLongPress, onLongClickLabel = if (onLongPress != null) "More playback actions" else null)) {
         if (compact) {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(start = 17.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(30.dp)) { artwork() }
@@ -218,8 +226,7 @@ private fun PocketMiniTransportGroup(playing: Boolean, buffering: Boolean, queue
                     .semantics { contentDescription = labels[index] }
                 val content: @Composable () -> Unit = {
                     when (index) {
-                        0 -> if (buffering) CircularProgressIndicator(Modifier.size(20.dp),
-                            color = MaterialTheme.colorScheme.onPrimary, strokeWidth = 2.dp)
+                        0 -> if (buffering) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.onPrimary, size = 28.dp)
                             else Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, null)
                         1 -> if (skipForwardSeconds == 30) Icon(Icons.Default.Forward30, null)
                             else Text("${skipForwardSeconds}s", style = MaterialTheme.typography.labelMedium)
@@ -228,8 +235,13 @@ private fun PocketMiniTransportGroup(playing: Boolean, buffering: Boolean, queue
                         }
                     }
                 }
-                if (index == 0) FilledIconButton(onClick = callbacks[index], enabled = enabled, modifier = modifier,
-                    shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressed), interactionSource = sources[index], content = content)
+                if (index == 0) {
+                    val isPressed by sources[index].collectIsPressedAsState()
+                    val playPauseShape = rememberBrinkConnectedPlayPauseShape(playing = playing, pressed = isPressed, height = 48.dp)
+                    FilledIconButton(onClick = callbacks[index], enabled = enabled, modifier = modifier,
+                        shapes = IconButtonDefaults.shapes(shape = playPauseShape, pressedShape = playPauseShape),
+                        interactionSource = sources[index], content = content)
+                }
                 else FilledTonalIconButton(onClick = callbacks[index], enabled = enabled, modifier = modifier,
                     colors = IconButtonDefaults.filledTonalIconButtonColors(),
                     shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressed), interactionSource = sources[index], content = content)

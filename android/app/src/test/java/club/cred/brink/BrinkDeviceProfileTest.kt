@@ -17,4 +17,13 @@ class BrinkDeviceProfileTest {
         assertFalse(profile.decorativeEffects)
         assertEquals(8L * 1024 * 1024, profile.imageCacheBytes)
     }
+    @Test fun entryLevelPhonesWithRoomyHeapsAreStillConstrained() {
+        val gib = 1024L * 1024 * 1024
+        assertTrue(BrinkDeviceProfile.forMemory(false, 256, 3 * gib + gib / 2).constrained)
+        assertTrue(BrinkDeviceProfile.forMemory(false, 192, 2 * gib).constrained)
+        assertFalse(BrinkDeviceProfile.forMemory(false, 256, 6 * gib).constrained)
+        assertTrue(BrinkDeviceProfile.forMemory(false, 512, 8 * gib).decorativeEffects)
+        // Unknown total RAM falls back to the heap and low-RAM signals.
+        assertFalse(BrinkDeviceProfile.forMemory(false, 256, 0).constrained)
+    }
 }

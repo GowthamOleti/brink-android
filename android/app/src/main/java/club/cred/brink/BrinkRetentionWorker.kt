@@ -29,7 +29,9 @@ internal object BrinkRetentionMaintenance {
         if (installed.compareAndSet(false, true)) {
             listOf("brink-progress", BrinkArchiveStore.FAMILY, "brink-native").forEach { family ->
                 val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                    if ((family == "brink-progress" && key == "revision") ||
+                    // Completion drives played-episode rules; position checkpoints only bump "revision".
+                    // Inactivity rules are time-based and covered by the hourly periodic run.
+                    if ((family == "brink-progress" && (key == "completed" || key == null)) ||
                         (family == BrinkArchiveStore.FAMILY && key in setOf("settings", "shows")) ||
                         (family == "brink-native" && key in setOf("followed", "liked", "bookmarksRevision"))) requestRun(app)
                 }

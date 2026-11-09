@@ -1,0 +1,190 @@
+package club.cred.brink
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import java.util.Locale
+
+enum class BrinkLibraryLayout(val label: String) { LargeGrid("Large grid"), SmallGrid("Small grid"), List("List") }
+enum class BrinkLibrarySort(val label: String) {
+    Name("Name"), LatestRelease("Latest release"), RecentlyPlayed("Recently played"), DateFollowed("Date followed"), Custom("Custom order")
+}
+/** Bookmark orders, remembered separately for the Bookmarks screen and each episode's bookmark sheet. */
+enum class BrinkBookmarkSort(val label: String) { Newest("Newest saved"), Oldest("Oldest saved"), Timestamp("Episode position") }
+enum class BrinkLibraryBadge(val label: String) { Off("Off"), Count("Unplayed count"), Latest("New episode dot") }
+enum class BrinkThemeMode(val label: String) { System("Follow system"), Light("Light"), Dark("Dark") }
+/** Files sort orders (Pocket Casts cloudSortOrder). */
+enum class BrinkFilesSort(val label: String) { Newest("Newest added"), Oldest("Oldest added"), TitleAscending("Title A–Z"), TitleDescending("Title Z–A"), Shortest("Shortest"), Longest("Longest") }
+/** Where episode artwork may replace the show's artwork (Pocket Casts artwork configuration). */
+enum class BrinkArtworkSurface(val label: String) { Home("Home"), Player("Player and mini-player"), UpNext("Up Next"), Lists("Episode lists and pages") }
+
+/**
+ * Library, appearance and region choices. [customOrder] and [followedAt] hold show IDs only and are
+ * bounded; this is not read on the playback path.
+ */
+data class BrinkLibrarySettings(
+    val layout: BrinkLibraryLayout = BrinkLibraryLayout.SmallGrid,
+    val sort: BrinkLibrarySort = BrinkLibrarySort.Name,
+    val badge: BrinkLibraryBadge = BrinkLibraryBadge.Off,
+    val customOrder: List<String> = emptyList(),
+    val folderSorts: Map<String, BrinkLibrarySort> = emptyMap(),
+    val followedAt: Map<String, Long> = emptyMap(),
+    val showArchived: Boolean = false,
+    val episodeArtwork: Set<BrinkArtworkSurface> = BrinkArtworkSurface.entries.toSet(),
+    val theme: BrinkThemeMode = BrinkThemeMode.System,
+    val darkUpNext: Boolean = false,
+    /** Two-letter Apple directory storefront; blank follows the device region. */
+    val region: String = "",
+    /** Periodic feed refresh for alerts, automatic Up Next and automatic downloads. */
+    val backgroundRefresh: Boolean = true,
+    val filesSort: BrinkFilesSort = BrinkFilesSort.Newest,
+    /** Remove an imported file once it has been played to the end. */
+    val deleteFileAfterPlaying: Boolean = false,
+    val bookmarkSortLibrary: BrinkBookmarkSort = BrinkBookmarkSort.Newest,
+    val bookmarkSortEpisode: BrinkBookmarkSort = BrinkBookmarkSort.Timestamp,
+    /** Optional folder colour index into [BrinkFolderColors.palette]; absent folders stay monochrome. */
+    val folderColors: Map<String, Int> = emptyMap(),
+) {
+    fun validated(): BrinkLibrarySettings = apply {
+        require(customOrder.size <= MAX_SHOWS && customOrder.distinct().size == customOrder.size && customOrder.all(::validId)) { "Invalid custom order" }
+        require(folderSorts.size <= MAX_SHOWS && folderSorts.keys.all(::validId)) { "Invalid folder sorts" }
+        require(followedAt.size <= MAX_SHOWS && followedAt.keys.all(::validId) && followedAt.values.all { it >= 0 }) { "Invalid follow dates" }
+        require(region.isEmpty() || region.matches(Regex("[a-z]{2}"))) { "Invalid region" }
+        require(folderColors.size <= MAX_SHOWS && folderColors.all { (id, index) -> validId(id) && index in BrinkFolderColors.palette.indices }) { "Invalid folder colour" }
+    }
+    /** Directory storefront actually used: chosen region, else the device's, else India (the previous fixed value). */
+    fun storefront(locale: Locale = Locale.getDefault()): String = region.ifEmpty {
+        locale.country.lowercase(Locale.ROOT).takeIf { it.matches(Regex("[a-z]{2}")) } ?: "in"
+    }
+    companion object {
+        const val MAX_SHOWS = 5_000
+        private fun validId(id: String) = id.isNotBlank() && id.length <= 4096
+    }
+}
+
+internal object BrinkLibrarySettingsCodec {
+    fun encode(value: BrinkLibrarySettings): JSONObject = JSONObject().put("version", 1)
+        .put("layout", value.layout.name).put("sort", value.sort.name).put("badge", value.badge.name)
+        .put("customOrder", JSONArray(value.customOrder))
+        .put("folderSorts", JSONObject().apply { value.folderSorts.toSortedMap().forEach { (id, sort) -> put(id, sort.name) } })
+        .put("followedAt", JSONObject().apply { value.followedAt.toSortedMap().forEach { (id, at) -> put(id, at) } })
+        .put("showArchived", value.showArchived).put("episodeArtwork", JSONArray(value.episodeArtwork.map { it.name }.sorted()))
+        .put("theme", value.theme.name).put("darkUpNext", value.darkUpNext).put("region", value.region)
+        .put("backgroundRefresh", value.backgroundRefresh).put("filesSort", value.filesSort.name).put("deleteFileAfterPlaying", value.deleteFileAfterPlaying)
+        .put("bookmarkSortLibrary", value.bookmarkSortLibrary.name).put("bookmarkSortEpisode", value.bookmarkSortEpisode.name)
+        .put("folderColors", JSONObject().apply { value.folderColors.toSortedMap().forEach { (id, index) -> put(id, index) } })
+
+    /** Strict for backups; unknown enum names and malformed rows are rejected rather than guessed. */
+    fun decode(json: JSONObject, knownShow: (String) -> Boolean = { true }): BrinkLibrarySettings {
+        require(json.optInt("version", 1) == 1) { "Unsupported library settings" }
+        fun text(key: String, fallback: String) = if (!json.has(key)) fallback else json.opt(key) as? String ?: throw IllegalArgumentException("Library setting $key must be text")
+        fun flag(key: String, fallback: Boolean) = if (!json.has(key)) fallback else json.opt(key) as? Boolean ?: throw IllegalArgumentException("Library setting $key must be true or false")
+        fun array(key: String): List<String> = if (!json.has(key)) emptyList() else (json.opt(key) as? JSONArray ?: throw IllegalArgumentException("Library setting $key must be a list")).let { rows ->
+            require(rows.length() <= BrinkLibrarySettings.MAX_SHOWS) { "Library setting $key is too long" }
+            List(rows.length()) { rows.opt(it) as? String ?: throw IllegalArgumentException("Library setting $key must list text") }
+        }
+        fun obj(key: String): JSONObject = if (!json.has(key)) JSONObject() else json.opt(key) as? JSONObject ?: throw IllegalArgumentException("Library setting $key must be an object")
+        val sorts = obj("folderSorts").let { rows -> rows.keys().asSequence().associateWith { BrinkLibrarySort.valueOf(rows.get(it) as? String ?: throw IllegalArgumentException("Invalid folder sort")) } }
+        val followed = obj("followedAt").let { rows -> rows.keys().asSequence().filter(knownShow).associateWith {
+            (rows.get(it) as? Number)?.toLong()?.takeIf { at -> at >= 0 } ?: throw IllegalArgumentException("Invalid follow date") } }
+        val artwork = if (!json.has("episodeArtwork")) BrinkArtworkSurface.entries.toSet() else array("episodeArtwork").map(BrinkArtworkSurface::valueOf).toSet()
+        return BrinkLibrarySettings(BrinkLibraryLayout.valueOf(text("layout", BrinkLibraryLayout.SmallGrid.name)),
+            BrinkLibrarySort.valueOf(text("sort", BrinkLibrarySort.Name.name)), BrinkLibraryBadge.valueOf(text("badge", BrinkLibraryBadge.Off.name)),
+            array("customOrder").filter(knownShow).distinct(), sorts, followed, flag("showArchived", false), artwork,
+            BrinkThemeMode.valueOf(text("theme", BrinkThemeMode.System.name)), flag("darkUpNext", false), text("region", ""),
+            flag("backgroundRefresh", true), BrinkFilesSort.valueOf(text("filesSort", BrinkFilesSort.Newest.name)),
+            flag("deleteFileAfterPlaying", false), BrinkBookmarkSort.valueOf(text("bookmarkSortLibrary", BrinkBookmarkSort.Newest.name)),
+            BrinkBookmarkSort.valueOf(text("bookmarkSortEpisode", BrinkBookmarkSort.Timestamp.name)),
+            obj("folderColors").let { rows -> rows.keys().asSequence().associateWith { id ->
+                (rows.get(id) as? Number)?.toInt()?.takeIf { it in BrinkFolderColors.palette.indices } ?: throw IllegalArgumentException("Invalid folder colour") } }).validated()
+    }
+}
+
+/** One small record in brink-native. Read on the persistence worker; the UI keeps the last snapshot. */
+internal class BrinkLibrarySettingsStore(context: Context) {
+    private val preferences = BrinkStorage.preferences(context.applicationContext, "brink-native")
+    fun snapshot(): BrinkLibrarySettings = preferences.getString(KEY, null)?.let { raw ->
+        runCatching { BrinkLibrarySettingsCodec.decode(JSONObject(raw)) }.getOrNull()
+    } ?: BrinkLibrarySettings()
+    fun save(value: BrinkLibrarySettings) {
+        check(preferences.edit().putString(KEY, BrinkLibrarySettingsCodec.encode(value.validated()).toString()).commit()) { "Library settings could not be saved" }
+    }
+    companion object { const val KEY = "librarySettings" }
+}
+
+internal data class BrinkLibraryShowFacts(val latestRelease: Long, val lastPlayed: Long, val unplayed: Int, val newestUnplayed: Boolean)
+
+internal object BrinkLibraryPolicy {
+    /** Facts come from the bounded in-memory episode window and listening history only. */
+    fun facts(show: Show, completed: Set<String>, archived: Set<String>, lastPlayedByEpisode: Map<String, Long>): BrinkLibraryShowFacts {
+        var latest = 0L; var played = 0L; var unplayed = 0
+        var newest: Episode? = null
+        for (episode in show.episodes) {
+            if (episode.publishedAt > latest) latest = episode.publishedAt
+            lastPlayedByEpisode[episode.id]?.let { if (it > played) played = it }
+            if (episode.id !in completed && episode.id !in archived) unplayed++
+            if (newest == null || episode.publishedAt > newest.publishedAt) newest = episode
+        }
+        val newestUnplayed = newest != null && newest.id !in completed && newest.id !in archived
+        return BrinkLibraryShowFacts(latest, played, unplayed, newestUnplayed)
+    }
+    fun badge(type: BrinkLibraryBadge, facts: BrinkLibraryShowFacts): String? = when (type) {
+        BrinkLibraryBadge.Off -> null
+        BrinkLibraryBadge.Count -> facts.unplayed.takeIf { it > 0 }?.let { if (it > 99) "99+" else it.toString() }
+        BrinkLibraryBadge.Latest -> "".takeIf { facts.newestUnplayed }
+    }
+    fun sort(shows: List<Show>, sort: BrinkLibrarySort, settings: BrinkLibrarySettings, facts: (Show) -> BrinkLibraryShowFacts): List<Show> {
+        val byName = compareBy<Show> { it.title.lowercase(Locale.ROOT) }.thenBy { it.id }
+        return when (sort) {
+            BrinkLibrarySort.Name -> shows.sortedWith(byName)
+            BrinkLibrarySort.LatestRelease -> shows.sortedWith(compareByDescending<Show> { facts(it).latestRelease }.then(byName))
+            BrinkLibrarySort.RecentlyPlayed -> shows.sortedWith(compareByDescending<Show> { facts(it).lastPlayed }.then(byName))
+            // Shows followed before dates were recorded sort by name after dated follows.
+            BrinkLibrarySort.DateFollowed -> shows.sortedWith(compareByDescending<Show> { settings.followedAt[it.id] ?: 0L }.then(byName))
+            BrinkLibrarySort.Custom -> {
+                val index = settings.customOrder.withIndex().associate { it.value to it.index }
+                shows.sortedWith(compareBy<Show> { index[it.id] ?: Int.MAX_VALUE }.then(byName))
+            }
+        }
+    }
+    /** Custom order covers every followed show; new follows join the end. */
+    fun customOrder(settings: BrinkLibrarySettings, followedInOrder: List<String>): List<String> {
+        val known = followedInOrder.toSet()
+        val kept = settings.customOrder.filter { it in known }
+        return kept + followedInOrder.filterNot { it in kept.toSet() }
+    }
+    /** Local suggested folders: categories shared by at least two unfiled followed shows. */
+    fun suggestedFolders(shows: List<Show>, followed: Set<String>, folders: List<BrinkFolder>): List<Pair<String, List<String>>> {
+        val filed = folders.flatMap { it.showIds }.toSet()
+        val names = folders.map { it.name.lowercase(Locale.ROOT) }.toSet()
+        return shows.asSequence().filter { it.id in followed && it.id !in filed && it.id != "local-files" }
+            .mapNotNull { show -> show.category.split('/', ',', '&').firstOrNull()?.trim()?.takeIf { it.length in 2..40 }?.let { it to show.id } }
+            .groupBy({ it.first }, { it.second }).filter { (name, ids) -> ids.size >= 2 && name.lowercase(Locale.ROOT) !in names }
+            .toList().sortedWith(compareByDescending<Pair<String, List<String>>> { it.second.size }.thenBy { it.first }).take(8)
+    }
+}
+
+/** Apple directory storefronts offered in Settings; blank means the device region. */
+internal object BrinkRegions {
+    val codes = listOf("au", "br", "ca", "de", "es", "fr", "gb", "id", "ie", "in", "it", "jp", "kr", "mx", "nl", "nz", "ph", "pl", "pt", "se", "sg", "tr", "us", "za")
+    fun label(code: String): String = if (code.isEmpty()) "Device region" else Locale("", code.uppercase(Locale.ROOT)).displayCountry.ifBlank { code.uppercase(Locale.ROOT) }
+}
+
+internal object BrinkRefreshPolicy {
+    /** Background workers skip feed refresh when the listener turned it off; manual refresh always works. */
+    fun backgroundAllowed(context: Context): Boolean = runCatching { BrinkLibrarySettingsStore(context).snapshot().backgroundRefresh }.getOrDefault(true)
+}
+
+/** Pocket Casts folder colours. Opt-in per folder; Brink chrome stays monochrome when none is chosen. */
+internal object BrinkFolderColors {
+    val palette: List<Long> = listOf(0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF00897B, 0xFF1E88E5, 0xFF8E24AA, 0xFFD81B60)
+    val names = listOf("Red", "Orange", "Yellow", "Green", "Teal", "Blue", "Purple", "Pink")
+}
+
+/** Widget wallpaper colours (Android 12+), opt-in and device-local: a plain flag so widget renders stay cheap. */
+internal object BrinkWidgetColors {
+    private const val KEY = "widgetDynamicColor"
+    fun enabled(context: Context): Boolean = android.os.Build.VERSION.SDK_INT >= 31 &&
+        BrinkStorage.preferences(context, "brink-native").getBoolean(KEY, false)
+    fun set(context: Context, value: Boolean) { check(BrinkStorage.preferences(context, "brink-native").edit().putBoolean(KEY, value).commit()) }
+}

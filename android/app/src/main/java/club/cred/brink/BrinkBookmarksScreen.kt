@@ -19,12 +19,19 @@ import club.cred.brink.thirdparty.*
 internal fun BrinkBookmarksScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var notesOnly by rememberSaveable { mutableStateOf(false) }
-    var sort by rememberSaveable { mutableStateOf(PocketBookmarkSort.Newest) }
+    // Remembered per screen (Pocket Casts keeps separate bookmark sorts for each context).
+    val sort = PocketBookmarkSort.valueOf(state.librarySettings.bookmarkSortLibrary.name)
     var sorting by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<Bookmark?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
     val feedback = LocalBrinkFeedback.current
-    val episodes = remember(state.shows) { state.shows.flatMap { it.episodes }.associateBy { it.id } }
+    // Only bookmarked episodes: a whole-library id map is large and rebuilt on every catalog change.
+    val bookmarkIds = remember(state.bookmarks) { state.bookmarks.mapTo(HashSet()) { it.episodeId } }
+    val episodes = remember(state.shows, bookmarkIds) {
+        val found = HashMap<String, Episode>(bookmarkIds.size)
+        for (show in state.shows) for (episode in show.episodes) if (episode.id in bookmarkIds) found[episode.id] = episode
+        found
+    }
     val entries = remember(state.bookmarks, episodes, query, notesOnly, sort) {
         bookmarkEntries(state.bookmarks, episodes, query, notesOnly, sort)
     }
@@ -48,7 +55,8 @@ internal fun BrinkBookmarksScreen(state: BrinkState, model: BrinkViewModel, play
                     ActionIcon(Icons.Default.Sort, "Sort bookmarks: ${sort.label}") { sorting = true }
                     DropdownMenu(expanded = sorting, onDismissRequest = { sorting = false }) {
                         PocketBookmarkSort.entries.forEach { option ->
-                            DropdownMenuItem(text = { Text(option.label) }, onClick = { feedback(BrinkHaptic.Selection); sort = option; sorting = false },
+                            DropdownMenuItem(text = { Text(option.label) }, onClick = { feedback(BrinkHaptic.Selection); sorting = false
+                                model.updateLibrarySettings { it.copy(bookmarkSortLibrary = BrinkBookmarkSort.valueOf(option.name)) } },
                                 trailingIcon = { if (sort == option) Icon(Icons.Default.Check, null) })
                         }
                     }
@@ -69,6 +77,8 @@ internal fun BrinkBookmarksScreen(state: BrinkState, model: BrinkViewModel, play
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Saved at ${timestamp(bookmarkPlaybackTimeMs(bookmark.positionMs))}", style = MaterialTheme.typography.labelLarge)
                         if (bookmark.note.isNotBlank()) Text(bookmark.note, style = MaterialTheme.typography.bodyMedium)
+                        if (bookmark.excerpt.isNotBlank()) Text("“${bookmark.excerpt}”", style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 4)
                     }
                     BrinkIconActionGroup(listOf(
                         BrinkIconAction(Icons.Default.EditNote, "Edit bookmark note") { feedback(BrinkHaptic.Press); editing = bookmark; note = bookmark.note },

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -118,12 +119,18 @@ private fun BrinkEpisodePage(episode: Episode, state: BrinkState, model: BrinkVi
             top = padding.calculateTopPadding() + 24.dp, bottom = padding.calculateBottomPadding() + 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Cover(episode.artwork, size = 88.dp, artworkUrl = episode.artworkUrl, onClick = { show(episode.showId); dismiss() })
+                Cover(episode.artwork, size = 88.dp, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists), onClick = { show(episode.showId); dismiss() })
                 TextButton(onClick = { show(episode.showId); dismiss() }) { Text(episode.showTitle) }
             } }
             item { Text(episode.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold,
                 maxLines = 2, overflow = TextOverflow.Ellipsis) }
             item { Text(episode.date, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant) }
+            state.linkStart?.takeIf { it.first == episode.id }?.let { (_, start) -> item {
+                FilledTonalButton(onClick = { model.play(episode, start); dismiss() }, enabled = state.connected, shapes = ButtonDefaults.shapes()) {
+                    Icon(Icons.Default.PlayArrow, null); Spacer(Modifier.width(8.dp)); Text("Play from ${BrinkShareLinks.clock(start)}")
+                }
+            } }
+            item { BrinkEpisodeShareRow(episode, state, model) }
             item { Text("Episode notes", style = MaterialTheme.typography.titleLarge) }
             item { BrinkShowNotes(episode) { position -> model.play(episode, position) } }
         }

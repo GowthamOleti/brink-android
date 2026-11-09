@@ -42,6 +42,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     var visibleCount by rememberSaveable { mutableIntStateOf(50) }
     var metadataAttempt by remember { mutableIntStateOf(0) }
     var historyVisible by remember { mutableStateOf(false) }
+    var clearConfirm by remember { mutableStateOf(false) }
     val selection = rememberBrinkEpisodeSelection("upnext")
     LaunchedEffect(state.queue) { selection.prune(state.queue.toSet()) }
     val currentQueue by rememberUpdatedState(state.queue)
@@ -52,6 +53,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     var startedAt by remember { mutableLongStateOf(0) }
     var dragQueue by remember { mutableStateOf<List<String>>(emptyList()) }
     val renderedIds = remember(order, visibleCount) { order.take(visibleCount) }
+    // One index per order change; rows otherwise scan the full queue several times each.
+    val positions = remember(order) { HashMap<String, Int>(order.size).apply { order.forEachIndexed { index, id -> put(id, index) } } }
     val wantedIds = remember(renderedIds) { renderedIds.toSet() }
     val epoch = BrinkStorage.restoreEpoch()
     val readable = state.loaded && !state.restoring && !state.loadFailed
@@ -136,6 +139,9 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     Text("${order.size} episodes · Hold an episode to reorder", style = MaterialTheme.typography.bodySmall)
                 }
                 if (!selection.active) BrinkIconActionGroup(listOf(
+                    BrinkIconAction(if (state.playbackSettings.upNextShuffle) Icons.Default.ShuffleOn else Icons.Default.Shuffle,
+                        if (state.playbackSettings.upNextShuffle) "Turn shuffle off" else "Turn shuffle on",
+                        state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking) { feedback(BrinkHaptic.Selection); model.toggleUpNextShuffle() },
                     BrinkIconAction(Icons.Default.Sort, "Sort Up Next", state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && order.size > 1) { sortVisible = true },
                     BrinkIconAction(Icons.Default.History, "Queue history", state.loaded && !state.restoring && !state.loadFailed) { historyVisible = true },
                     BrinkIconAction(Icons.Default.Checklist, "Select episodes", order.isNotEmpty() && !state.bulkWorking) { feedback(BrinkHaptic.Selection); selection.start() },
@@ -170,6 +176,10 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                             translationY = startTop + dragDistance - (current?.offset ?: startTop.toInt())
                         }
                     }.padding(horizontal = 8.dp)) {
+                BrinkEpisodeSwipe(enabled = readable && !state.bulkWorking && dragged == null, episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(),
+                    leading = if ((positions[episode.id] ?: -1) > 0) listOf(BrinkSwipeAction("Move to top", Icons.Default.VerticalAlignTop) { model.moveQueuedTo(episode.id, 0) }) else emptyList(),
+                    trailing = listOfNotNull(BrinkSwipeAction("Remove", Icons.Default.RemoveCircleOutline) { model.removeQueued(episode.id) },
+                        if ((positions[episode.id] ?: -1) < order.lastIndex) BrinkSwipeAction("Move to bottom", Icons.Default.VerticalAlignBottom) { model.moveQueuedTo(episode.id, order.lastIndex) } else null)) {
                 Column {
                     var menu by remember(episode.id) { mutableStateOf(false) }
                     ListItem(onClick = {
@@ -178,8 +188,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     }, enabled = readable && !state.bulkWorking && (!state.playbackSettings.upNextTapToPlay || state.connected),
                         modifier = Modifier.semantics {
                             customActions = buildList {
-                                if (order.indexOf(episode.id) > 0) add(CustomAccessibilityAction("Move earlier") { model.moveQueue(episode.id, -1); true })
-                                if (order.indexOf(episode.id) in 0 until order.lastIndex) add(CustomAccessibilityAction("Move later") { model.moveQueue(episode.id, 1); true })
+                                if ((positions[episode.id] ?: -1) > 0) add(CustomAccessibilityAction("Move earlier") { model.moveQueue(episode.id, -1); true })
+                                if ((positions[episode.id] ?: -1) in 0 until order.lastIndex) add(CustomAccessibilityAction("Move later") { model.moveQueue(episode.id, 1); true })
                             }
                         }.pointerInput(episode.id) {
                             detectDragGesturesAfterLongPress(onDragStart = { position ->
@@ -213,7 +223,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         overlineContent = { Text(episode.showTitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         supportingContent = { Text("${episode.durationSeconds / 60} min") },
                         leadingContent = {
-                            Cover(episode.artwork, artworkUrl = episode.artworkUrl, size = 48.dp,
+                            Cover(episode.artwork, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.UpNext), size = 48.dp,
                                 onClick = { show(episode.showId) })
                         }, trailingContent = {
                             Box {
@@ -232,6 +242,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         }, colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent))
                     EpisodeListeningProgress(episode, state, Modifier.padding(start = 80.dp, end = 24.dp, bottom = 8.dp))
                 }
+                }
             }
             }
         }
@@ -243,14 +254,24 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         if (order.isEmpty()) item(key = "empty-queue") { EmptyCollection("Your queue is clear", "Add episodes to Up Next from their menus.") }
     }
     }
-    if (sortVisible) BrinkPlaybackModalSheet("Sort Up Next", { sortVisible = false }) { dismiss ->
+    if (sortVisible) BrinkPlaybackModalSheet("Up Next order", { sortVisible = false }) { dismiss ->
         item { Text("Reorders waiting episodes while keeping the current episode and playback state. Equal or unknown values keep their queue order.",
             Modifier.padding(bottom = 24.dp), style = MaterialTheme.typography.bodyMedium) }
         item { BrinkSettingsSection("Queue order", "Duration orders account for time already listened.") {
             BrinkQueueSort.entries.forEach { mode -> BrinkSettingsAction(mode.label, "", Icons.Default.Sort,
                 readable && !state.bulkWorking && order.size > 1) { feedback(BrinkHaptic.Confirm); model.sortQueue(mode); dismiss() } }
         } }
+        item { BrinkSettingsSection("Clear", "Remove every waiting episode. The playing episode stays, and queue history keeps a copy.") {
+            BrinkSettingsAction("Clear Up Next", "${order.size} episodes", Icons.Default.ClearAll,
+                readable && !state.bulkWorking && order.isNotEmpty()) { feedback(BrinkHaptic.Press); dismiss(); clearConfirm = true }
+        } }
+        item { BrinkSettingsSection("Save", "Keep a copy of the current episode and Up Next as a playlist. Up Next itself does not change.") {
+            BrinkSettingsAction("Save as playlist", "${order.size + if (state.current != null) 1 else 0} episodes", Icons.Default.PlaylistAdd,
+                readable && !state.bulkWorking && (order.isNotEmpty() || state.current != null)) { feedback(BrinkHaptic.Confirm); model.saveUpNextAsPlaylist(); dismiss() }
+        } }
     }
+    if (clearConfirm) BrinkClearQueueDialog(order.size, onConfirm = { clearConfirm = false; feedback(BrinkHaptic.Confirm); model.clearQueue() },
+        onDismiss = { clearConfirm = false })
     if (historyVisible) BrinkQueueHistorySheet(enabled = state.loaded && !state.restoring && !state.loadFailed,
         onRestore = model::restoreQueueHistory, onDismiss = { historyVisible = false })
 }
@@ -263,4 +284,12 @@ internal object BrinkQueueDragPolicy {
         val target = preview.indexOf(id)
         return target.takeIf { from >= 0 && it >= 0 && it != from }
     }
+}
+
+@Composable
+internal fun BrinkClearQueueDialog(count: Int, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(onDismissRequest = onDismiss, title = { Text("Clear Up Next?") },
+        text = { Text("Remove $count waiting episodes. The playing episode keeps playing, and you can restore the list from queue history.") },
+        confirmButton = { TextButton(onClick = onConfirm) { Text("Clear") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } })
 }

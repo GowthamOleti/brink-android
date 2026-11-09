@@ -1,0 +1,114 @@
+package club.cred.brink
+
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+import java.io.File
+import java.util.Locale
+
+class BrinkLibrarySettingsTest {
+    private fun episode(id: String, show: String, date: Long) = Episode(id, show, id, show, "", "https://example.com/$id.mp3", 60, "", 0, publishedAt = date)
+    private fun show(id: String, title: String, category: String = "", vararg episodes: Episode) = Show(id, title, "", category, "", 0, episodes.toList(), "https://example.com/$id")
+
+    @Test fun settingsRoundTripStrictlyAndDropUnknownShows() {
+        val value = BrinkLibrarySettings(BrinkLibraryLayout.List, BrinkLibrarySort.Custom, BrinkLibraryBadge.Count, listOf("b", "a"),
+            mapOf("folder" to BrinkLibrarySort.Name), mapOf("a" to 5L), true, setOf(BrinkArtworkSurface.Player), BrinkThemeMode.Dark, true, "us")
+        assertEquals(value, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(value)))
+        val filtered = BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(value)) { it == "a" }
+        assertEquals(listOf("a"), filtered.customOrder)
+        assertEquals(BrinkLibrarySettings(), BrinkLibrarySettingsCodec.decode(JSONObject()))
+        fun rejects(key: String, raw: Any) = assertTrue(key, runCatching { BrinkLibrarySettingsCodec.decode(JSONObject().put(key, raw)) }.isFailure)
+        rejects("layout", "Huge")
+        rejects("region", "USA")
+        rejects("showArchived", "yes")
+        rejects("customOrder", "a,b")
+        rejects("episodeArtwork", JSONArray().put("Everywhere"))
+        rejects("followedAt", JSONObject().put("a", -1))
+    }
+
+    @Test fun storefrontFallsBackToTheDeviceThenIndia() {
+        assertEquals("gb", BrinkLibrarySettings(region = "gb").storefront(Locale.US))
+        assertEquals("us", BrinkLibrarySettings().storefront(Locale.US))
+        assertEquals("in", BrinkLibrarySettings().storefront(Locale.ENGLISH))
+    }
+
+    @Test fun factsAndBadgesUseTheEpisodeWindow() {
+        val s = show("s", "Show", "", episode("new", "s", 30), episode("old", "s", 10))
+        val facts = BrinkLibraryPolicy.facts(s, completed = setOf("old"), archived = emptySet(), lastPlayedByEpisode = mapOf("old" to 99L))
+        assertEquals(BrinkLibraryShowFacts(30, 99, 1, true), facts)
+        assertEquals("1", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Count, facts))
+        assertEquals("", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Latest, facts))
+        assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Off, facts))
+        assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Latest, facts.copy(newestUnplayed = false)))
+        assertEquals("99+", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Count, facts.copy(unplayed = 150)))
+    }
+
+    @Test fun everySortIsDeterministic() {
+        val a = show("a", "Alpha"); val b = show("b", "beta"); val c = show("c", "Gamma")
+        val facts = mapOf("a" to BrinkLibraryShowFacts(1, 300, 0, false), "b" to BrinkLibraryShowFacts(3, 100, 0, false), "c" to BrinkLibraryShowFacts(2, 0, 0, false))
+        fun sorted(sort: BrinkLibrarySort, settings: BrinkLibrarySettings = BrinkLibrarySettings()) =
+            BrinkLibraryPolicy.sort(listOf(c, b, a), sort, settings) { facts.getValue(it.id) }.map { it.id }
+        assertEquals(listOf("a", "b", "c"), sorted(BrinkLibrarySort.Name))
+        assertEquals(listOf("b", "c", "a"), sorted(BrinkLibrarySort.LatestRelease))
+        assertEquals(listOf("a", "b", "c"), sorted(BrinkLibrarySort.RecentlyPlayed))
+        assertEquals(listOf("c", "a", "b"), sorted(BrinkLibrarySort.DateFollowed, BrinkLibrarySettings(followedAt = mapOf("c" to 9L))))
+        assertEquals(listOf("c", "a", "b"), sorted(BrinkLibrarySort.Custom, BrinkLibrarySettings(customOrder = listOf("c", "a"))))
+    }
+
+    @Test fun customOrderKeepsKnownShowsAndAppendsNewFollows() {
+        val settings = BrinkLibrarySettings(customOrder = listOf("gone", "b", "a"))
+        assertEquals(listOf("b", "a", "c"), BrinkLibraryPolicy.customOrder(settings, listOf("a", "b", "c")))
+    }
+
+    @Test fun suggestedFoldersGroupUnfiledSharedCategoriesOnly() {
+        val shows = listOf(show("a", "A", "Comedy"), show("b", "B", "Comedy/Improv"), show("c", "C", "News"), show("d", "D", "Tech"), show("e", "E", "Tech"))
+        val folders = listOf(BrinkFolder("f", "tech", listOf("x")))
+        val suggestions = BrinkLibraryPolicy.suggestedFolders(shows, setOf("a", "b", "c", "d", "e"), folders)
+        assertEquals(listOf("Comedy" to listOf("a", "b")), suggestions) // Tech already exists as a folder name; News has one show
+        assertTrue(BrinkLibraryPolicy.suggestedFolders(shows, setOf("a"), emptyList()).isEmpty())
+    }
+
+    @Test fun showLinksAreHttpsBoundedAndSurviveTheCatalogCodec() {
+        assertEquals("", BrinkShowLinksPolicy.web("http://example.com"))
+        assertEquals("", BrinkShowLinksPolicy.web("javascript:alert(1)"))
+        val rows = JSONArray().put(JSONObject().put("feedUrl", "http://example.com/a").put("title", "A"))
+            .put(JSONObject().put("feedUrl", "ftp://bad")).put(JSONObject().put("feedUrl", "https://example.com/a"))
+        assertEquals(listOf(BrinkPodrollItem("https://example.com/a", "A")), BrinkShowLinksPolicy.podroll(rows))
+        val original = Show("s", "Show", "", "", "", 0, emptyList(), "https://example.com/feed", "", "https://example.com", "https://example.com/give",
+            listOf(BrinkPodrollItem("https://example.org/feed", "Friend")))
+        assertEquals(original.copy(artwork = BrinkArtworkFallback.forShow("s")), BrinkCatalogCodec.show(BrinkCatalogCodec.header(original), emptyList()))
+        assertFalse(BrinkCatalogCodec.header(original.copy(link = "", fundingUrl = "", podroll = emptyList())).has("podroll"))
+    }
+
+    @Test fun feedParserReadsWebsiteFundingAndPodroll() {
+        val xml = """<rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>Show</title><link>https://example.com/site</link>
+            <podcast:funding url="https://example.com/support">Support</podcast:funding>
+            <podcast:podroll><podcast:remoteItem feedGuid="g1" feedUrl="https://friend.example/feed" title="Friend"/><podcast:remoteItem feedGuid="g2"/></podcast:podroll>
+            <podcast:publisher><podcast:remoteItem feedGuid="p" feedUrl="https://publisher.example/feed"/></podcast:publisher>
+            <item><title>One</title><guid>1</guid><enclosure url="https://example.com/1.mp3" type="audio/mpeg"/></item></channel></rss>"""
+        val parsed = BrinkFeedParser.parse(xml, Show("s", "Show", "", "", "", 0, emptyList(), "https://example.com/feed"))
+        assertEquals("https://example.com/site", parsed.link)
+        assertEquals("https://example.com/support", parsed.fundingUrl)
+        assertEquals(listOf(BrinkPodrollItem("https://friend.example/feed", "Friend")), parsed.podroll)
+    }
+
+    @Test fun backupValidatesLibrarySettingsAndShowLinks() {
+        fun fixture(): JSONObject {
+            val episode = JSONObject().put("id", "ep").put("showId", "show").put("title", "Episode").put("audio", "https://example.com/audio.mp3")
+            val show = JSONObject().put("id", "show").put("title", "Show").put("episodes", JSONArray().put(episode))
+            return JSONObject().put("format", "brink-android").put("version", 1).put("catalog", JSONArray().put(show))
+                .put("liked", JSONArray()).put("followed", JSONArray().put("show")).put("queue", JSONArray())
+                .put("bookmarks", JSONArray()).put("playlists", JSONArray())
+                .put("progress", JSONObject().put("history", JSONArray()).put("completed", JSONArray()).put("total", 0))
+        }
+        fun validate(json: JSONObject) = BrinkBackup.validateDocument(json, File(System.getProperty("java.io.tmpdir"), "brink-backup-test-audio"))
+        validate(fixture().put("librarySettings", BrinkLibrarySettingsCodec.encode(BrinkLibrarySettings(region = "us"))))
+        assertTrue(runCatching { validate(fixture().put("librarySettings", JSONObject().put("theme", "Neon"))) }.isFailure)
+        val linked = fixture().apply { getJSONArray("catalog").getJSONObject(0).put("link", "https://example.com")
+            .put("podroll", JSONArray().put(JSONObject().put("feedUrl", "https://example.org/feed").put("title", "Friend"))) }
+        validate(linked)
+        assertTrue(runCatching { validate(fixture().apply { getJSONArray("catalog").getJSONObject(0).put("link", "javascript:alert(1)") }) }.isFailure)
+        assertTrue(runCatching { validate(fixture().apply { getJSONArray("catalog").getJSONObject(0).put("podroll", JSONArray().put(JSONObject().put("feedUrl", "ftp://x"))) }) }.isFailure)
+    }
+}

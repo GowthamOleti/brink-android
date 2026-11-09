@@ -58,31 +58,56 @@ internal object BrinkSearchPolicy {
         (cp in 65..90 || cp in 97..122 || cp in 0x00C0..0x024F || cp in 0x1E00..0x1EFF)
 
     internal data class ShowEntry(val show: Show, val title: String, val author: String, val category: String, val tokens: Set<String>)
-    internal data class EpisodeEntry(val episode: Episode, val title: String, val showTitle: String, val description: String, val category: String, val tokens: Set<String>)
-    internal data class Index(val source: List<Show>, val shows: List<ShowEntry>, val episodes: List<EpisodeEntry>, val includesEpisodes: Boolean)
+    /** No per-episode word set: query words are matched as whole words in the normalized fields,
+     * which is equivalent because [normalizedText] joins words with single spaces. */
+    internal class EpisodeEntry(val episode: Episode, val title: String, val showTitle: String, val description: String, val category: String) {
+        fun containsWord(word: String): Boolean = hasWord(title, word) || hasWord(showTitle, word) || hasWord(description, word)
+    }
+    /** Normalized entries for one show; reused while the catalog keeps the same Show instance. */
+    internal class ShowSlot(val show: Show, val entry: ShowEntry, val episodes: List<EpisodeEntry>?)
+    internal class Index(val source: List<Show>, val shows: List<ShowEntry>, val episodes: List<EpisodeEntry>, val includesEpisodes: Boolean,
+        val slots: Map<String, ShowSlot>)
     private val cachedIndex = AtomicReference<Index?>()
 
+    /** Release the library-sized index when Search closes or memory is tight; it rebuilds on demand. */
+    fun clearIndex() { cachedIndex.set(null) }
+
+    private fun hasWord(text: String, word: String): Boolean {
+        var from = 0
+        while (true) {
+            val at = text.indexOf(word, from)
+            if (at < 0) return false
+            val end = at + word.length
+            if ((at == 0 || text[at - 1] == ' ') && (end == text.length || text[end] == ' ')) return true
+            from = at + 1
+        }
+    }
+
     private fun index(catalog: List<Show>, includeEpisodes: Boolean, checkActive: () -> Unit): Index {
-        cachedIndex.get()?.takeIf { it.source === catalog && (!includeEpisodes || it.includesEpisodes) }?.let { return it }
-        val shows = catalog.map { show ->
+        val previous = cachedIndex.get()
+        previous?.takeIf { it.source === catalog && (!includeEpisodes || it.includesEpisodes) }?.let { return it }
+        // A catalog update usually changes one show: keep every unchanged show's normalized entries.
+        val reusable = previous?.slots.orEmpty()
+        val slots = LinkedHashMap<String, ShowSlot>(catalog.size)
+        for (show in catalog) {
             checkActive()
-            val title = normalizedText(show.title)
-            val author = normalizedText(show.publisher)
-            val category = normalizedText(show.category)
-            ShowEntry(show, title, author, category, normalizedTokens("$title $author $category"))
-        }
-        val episodes = if (!includeEpisodes) emptyList() else catalog.flatMap { show ->
-            val category = normalizedText(show.category)
-            show.episodes.map { episode ->
-                checkActive()
-                val title = normalizedText(episode.title)
-                val showTitle = normalizedText(episode.showTitle)
-                val description = normalizedText(episode.description)
-                EpisodeEntry(episode, title, showTitle, description, category, normalizedTokens("$title $showTitle $description"))
+            val old = reusable[show.id]?.takeIf { it.show === show }
+            val entry = old?.entry ?: run {
+                val title = normalizedText(show.title)
+                val author = normalizedText(show.publisher)
+                val category = normalizedText(show.category)
+                ShowEntry(show, title, author, category, normalizedTokens("$title $author $category"))
             }
+            val episodes = if (!includeEpisodes) old?.episodes else old?.episodes ?: show.episodes.map { episode ->
+                checkActive()
+                EpisodeEntry(episode, normalizedText(episode.title), normalizedText(episode.showTitle), normalizedText(episode.description), entry.category)
+            }
+            slots[show.id] = ShowSlot(show, entry, episodes)
         }
+        val built = slots.values
         checkActive()
-        return Index(catalog, shows, episodes, includeEpisodes).also(cachedIndex::set)
+        return Index(catalog, built.map { it.entry }, if (includeEpisodes) built.flatMap { it.episodes.orEmpty() } else emptyList(),
+            includeEpisodes, slots).also(cachedIndex::set)
     }
 
     private fun showScore(entry: ShowEntry, query: String, tokens: Set<String>): Int {
@@ -124,7 +149,7 @@ internal object BrinkSearchPolicy {
             val titlePhrase = entry.title.contains(normalized)
             val showPhrase = entry.showTitle.contains(normalized)
             val descriptionPhrase = entry.description.contains(normalized)
-            val allTokens = tokens.isNotEmpty() && entry.tokens.containsAll(tokens)
+            val allTokens = tokens.isNotEmpty() && tokens.all(entry::containsWord)
             if (!titlePhrase && !showPhrase && !descriptionPhrase && !allTokens) return@mapNotNull null
             val score = (if (entry.title == normalized) 1000 else 0) + (if (entry.title.startsWith(normalized)) 650 else 0) +
                 (if (titlePhrase) 400 else 0) + (if (showPhrase) 180 else 0) + (if (descriptionPhrase) 60 else 0)
@@ -167,4 +192,57 @@ internal class BrinkDirectoryCache<T>(private val capacity: Int = 40, private va
         while (rows.size > capacity) rows.remove(rows.keys.first())
     }
     @Synchronized fun clear() = rows.clear()
+}
+
+/** Pocket Casts search history: last 20 distinct terms, newest first, stored only on this device. */
+internal object BrinkSearchHistory {
+    const val MAX = 20
+    private const val KEY = "searchHistory"
+    fun normalize(raw: String): String? = raw.trim().replace(Regex("\\s+"), " ").takeIf { it.length in 2..200 && it.none(Char::isISOControl) }
+    fun add(history: List<String>, term: String): List<String> = (listOf(term) + history.filterNot { it.equals(term, ignoreCase = true) }).take(MAX)
+    fun read(context: android.content.Context): List<String> = runCatching {
+        val rows = org.json.JSONArray(BrinkStorage.preferences(context, "brink-native").getString(KEY, "[]"))
+        List(rows.length()) { rows.getString(it) }.mapNotNull(::normalize).distinct().take(MAX)
+    }.getOrDefault(emptyList())
+    fun write(context: android.content.Context, terms: List<String>) {
+        check(BrinkStorage.preferences(context, "brink-native").edit().putString(KEY, org.json.JSONArray(terms.take(MAX)).toString()).commit())
+    }
+}
+
+/** An episode from the directory's global episode search (Pocket Casts D01). Small: no notes or descriptions kept. */
+data class BrinkRemoteEpisode(val title: String, val showTitle: String, val feedUrl: String, val guid: String,
+    val audio: String, val publishedAt: Long, val durationMs: Long, val artworkUrl: String, val genres: List<String>) {
+    internal val request get() = BrinkShareLinks.Request(feedUrl, guid, audio, 0)
+}
+
+internal object BrinkRemoteEpisodes {
+    const val LIMIT = 25
+    fun url(query: String, storefront: String): String =
+        "https://itunes.apple.com/search?term=${java.net.URLEncoder.encode(query.trim(), "UTF-8")}&media=podcast&entity=podcastEpisode&limit=$LIMIT&country=$storefront"
+    /** Parses Apple's episode search; rows without an HTTPS feed or a guid/audio to match later are dropped. */
+    fun parse(json: String): List<BrinkRemoteEpisode> {
+        val rows = org.json.JSONObject(json).optJSONArray("results") ?: return emptyList()
+        return (0 until minOf(rows.length(), LIMIT * 2)).mapNotNull { index ->
+            val row = rows.optJSONObject(index) ?: return@mapNotNull null
+            val kind = row.optString("kind")
+            if (if (kind.isNotBlank()) kind != "podcast-episode" else row.optString("wrapperType") != "podcastEpisode") return@mapNotNull null
+            val feed = row.optString("feedUrl").takeIf { it.startsWith("https://") } ?: return@mapNotNull null
+            val guid = row.optString("episodeGuid").take(2_000)
+            val audio = row.optString("episodeUrl").takeIf { it.startsWith("https://") }.orEmpty()
+            if (guid.isBlank() && audio.isBlank()) return@mapNotNull null
+            val title = row.optString("trackName").trim().take(300).ifBlank { return@mapNotNull null }
+            val published = runCatching { java.time.Instant.parse(row.optString("releaseDate")).toEpochMilli() }.getOrDefault(0L)
+            val genres = row.optJSONArray("genres")?.let { list -> (0 until list.length()).mapNotNull { i ->
+                list.optJSONObject(i)?.optString("name")?.takeIf(String::isNotBlank) ?: list.optString(i).takeIf { it.isNotBlank() && !it.startsWith("{") } } }.orEmpty()
+            BrinkRemoteEpisode(title, row.optString("collectionName").trim().take(300), feed, guid, audio, published,
+                row.optLong("trackTimeMillis").coerceAtLeast(0), row.optString("artworkUrl600").ifBlank { row.optString("artworkUrl160") }
+                    .takeIf { it.startsWith("https://") }.orEmpty(), genres)
+        }.distinctBy { it.feedUrl + "|" + it.guid.ifBlank { it.audio } }.take(LIMIT)
+    }
+    /** Drops directory rows already shown from the library, and applies the category chip. */
+    fun visible(rows: List<BrinkRemoteEpisode>, local: List<Episode>, category: String): List<BrinkRemoteEpisode> {
+        val guids = local.mapTo(HashSet()) { it.guid }; val audios = local.mapTo(HashSet()) { it.audio }
+        return rows.filter { (it.guid.isBlank() || it.guid !in guids) && (it.audio.isBlank() || it.audio !in audios) &&
+            (category == "All" || it.genres.any { genre -> genre.contains(category, ignoreCase = true) }) }
+    }
 }

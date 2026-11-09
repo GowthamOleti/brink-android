@@ -5,6 +5,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Play on Sonos: SSDP discovery of speakers on the local Wi-Fi. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -27,6 +29,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Brink">
+        <!-- Google Cast: Media3's options provider targets the Default Media Receiver (no Brink receiver app). -->
+        <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="androidx.media3.cast.DefaultCastOptionsProvider" />
 
         <service android:name=".BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -37,6 +42,10 @@
         </service>
 
         <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc" />
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.shares"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/brink_share_paths" />
+        </provider>
         <provider android:name=".BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
             android:exported="true" android:grantUriPermissions="false" />
         <receiver android:name=".BrinkCompactPlayerWidgetProvider" android:exported="false" android:label="@string/brink_widget_compact_label">
@@ -48,6 +57,24 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/brink_widget_wide_info" />
         </receiver>
         <receiver android:name=".BrinkWidgetActionReceiver" android:exported="false" />
+        <receiver android:name=".BrinkEpisodeNotificationActionReceiver" android:exported="false" />
+        <receiver android:name=".BrinkBookmarkActionReceiver" android:exported="false" />
+        <!-- Engage republish requests come from Google Play services; the receiver only republishes. -->
+        <receiver android:name=".BrinkEngageReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.engage.action.PUBLISH_RECOMMENDATION" />
+                <action android:name="com.google.android.engage.action.PUBLISH_FEATURED" />
+                <action android:name="com.google.android.engage.action.PUBLISH_CONTINUATION" />
+            </intent-filter>
+        </receiver>
+        <!-- Tasker / Locale plugin: playback controls and sleep timer only. -->
+        <activity android:name=".BrinkTaskerEditActivity" android:exported="true" android:label="Brink"
+            android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.Brink">
+            <intent-filter><action android:name="com.twofortyfouram.locale.intent.action.EDIT_SETTING" /></intent-filter>
+        </activity>
+        <receiver android:name=".BrinkTaskerFireReceiver" android:exported="true">
+            <intent-filter><action android:name="com.twofortyfouram.locale.intent.action.FIRE_SETTING" /></intent-filter>
+        </receiver>
         <receiver android:name=".BrinkDownloadCompletionReceiver" android:exported="true"
             android:permission="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS">
             <intent-filter><action android:name="android.intent.action.DOWNLOAD_COMPLETE" /></intent-filter>
@@ -56,18 +83,55 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
             android:launchMode="singleTop"
             android:theme="@style/Theme.Brink">
-            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
             <intent-filter>
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- Timestamped episode links shared from Brink. Opening one never starts playback. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="brink" android:host="episode" />
+            </intent-filter>
+        </activity>
+        <!-- Launcher icons (Pocket Casts app icons). Exactly one alias is enabled; the activity itself has no launcher entry. -->
+        <activity-alias android:name=".LauncherDefault" android:targetActivity=".MainActivity" android:exported="true"
+            android:enabled="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+        <activity-alias android:name=".LauncherBlack" android:targetActivity=".MainActivity" android:exported="true"
+            android:enabled="false" android:icon="@mipmap/ic_launcher_black" android:roundIcon="@mipmap/ic_launcher_black">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".LauncherWhite" android:targetActivity=".MainActivity" android:exported="true"
+            android:enabled="false" android:icon="@mipmap/ic_launcher_white" android:roundIcon="@mipmap/ic_launcher_white">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".LauncherGraphite" android:targetActivity=".MainActivity" android:exported="true"
+            android:enabled="false" android:icon="@mipmap/ic_launcher_graphite" android:roundIcon="@mipmap/ic_launcher_graphite">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/brink_shortcuts" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 
 </manifest>

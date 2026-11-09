@@ -1,8 +1,12 @@
 package club.cred.brink
 
-/** Automatic additions are opt-in; a cap never truncates an existing/manual queue. */
+/**
+ * Automatic additions are opt-in. By default a cap never truncates an existing/manual queue; the
+ * explicit "Only add to top" choice lets Play-next releases displace the last queued episode, as upstream.
+ */
 internal enum class BrinkAutoQueueMode { Off, Next, Last }
-internal data class BrinkAutoQueueSettings(val limit: Int = 100) {
+internal enum class BrinkAutoQueueLimitBehaviour { StopAdding, OnlyAddToTop }
+internal data class BrinkAutoQueueSettings(val limit: Int = 100, val limitBehaviour: BrinkAutoQueueLimitBehaviour = BrinkAutoQueueLimitBehaviour.StopAdding) {
     fun validated(): BrinkAutoQueueSettings = apply { require(limit in 1..500) { "Automatic queue limit must be between 1 and 500" } }
 }
 internal data class BrinkAutoQueueCommand(
@@ -23,6 +27,8 @@ internal data class BrinkAutoQueueBatch(val generation: String, val revision: Lo
 }
 internal data class BrinkAutoQueueMerge(
     val pendingIds: List<String>, val handledTokens: List<String>, val addedIds: List<String>, val nextAnchorId: String? = null,
+    /** Existing queue rows displaced by "Only add to top"; always empty for Stop adding. */
+    val removedIds: List<String> = emptyList(),
 )
 internal data class BrinkAutoQueueLedger(val watermark: Long, val seen: List<String>, val saturated: Boolean = false) {
     fun validated(): BrinkAutoQueueLedger = apply {
@@ -92,20 +98,35 @@ internal object BrinkAutoQueuePolicy {
         val handled = linkedSetOf<String>()
         val next = ArrayList<String>()
         val last = ArrayList<String>()
+        val removed = LinkedHashSet<String>()
+        var evictFrom = pendingIds.size - 1
         for (command in batch.commands.sortedWith(commandOrder)) {
             if (!handled.add(command.token)) continue
-            if (!allowed(command.showId, command.episodeId, context) || command.episodeId in used || slots == 0) continue
+            if (!allowed(command.showId, command.episodeId, context) || command.episodeId in used) continue
+            if (slots == 0) {
+                if (settings.limitBehaviour != BrinkAutoQueueLimitBehaviour.OnlyAddToTop || command.mode != BrinkAutoQueueMode.Next) continue
+                // Displace the queue's last row: newest automatic Play-last first, then existing rows from the end.
+                if (last.isNotEmpty()) last.removeAt(last.lastIndex)
+                else {
+                    while (evictFrom >= 0 && pendingIds[evictFrom] == context.nextAnchorId) evictFrom--
+                    if (evictFrom < 0) continue
+                    removed.add(pendingIds[evictFrom--])
+                }
+                used.add(command.episodeId); next.add(command.episodeId)
+                continue
+            }
             used.add(command.episodeId); slots--
             if (command.mode == BrinkAutoQueueMode.Next) next.add(command.episodeId) else last.add(command.episodeId)
         }
-        val anchorAt = context.nextAnchorId?.let(pendingIds::indexOf)?.takeIf { it >= 0 }
+        val kept = if (removed.isEmpty()) pendingIds else pendingIds.filterNot { it in removed }
+        val anchorAt = context.nextAnchorId?.let(kept::indexOf)?.takeIf { it >= 0 }
         val insertAt = anchorAt?.plus(1) ?: 0
-        val result = if (next.isEmpty() && last.isEmpty()) pendingIds else buildList {
-            addAll(pendingIds.subList(0, insertAt)); addAll(next)
-            addAll(pendingIds.subList(insertAt, pendingIds.size)); addAll(last)
+        val result = if (next.isEmpty() && last.isEmpty()) kept else buildList {
+            addAll(kept.subList(0, insertAt)); addAll(next)
+            addAll(kept.subList(insertAt, kept.size)); addAll(last)
         }
         return BrinkAutoQueueMerge(result, handled.toList(), next + last,
-            next.lastOrNull() ?: context.nextAnchorId?.takeIf { it in existing })
+            next.lastOrNull() ?: context.nextAnchorId?.takeIf { it in existing }, removed.toList())
     }
 
     /** Producer budget: reserve existing queue/mailbox IDs without rewriting either collection. */
@@ -126,7 +147,8 @@ internal object BrinkAutoQueuePolicy {
         for (command in proposed.sortedWith(commandOrder)) {
             val size = estimatedCommandBytes(command)
             if (!tokens.add(command.token)) continue
-            if (command.episodeId in usedIds || reserved.size >= settings.limit ||
+            val displaces = settings.limitBehaviour == BrinkAutoQueueLimitBehaviour.OnlyAddToTop && command.mode == BrinkAutoQueueMode.Next
+            if (command.episodeId in usedIds || (reserved.size >= settings.limit && !displaces) ||
                 mailbox.size + accepted.size >= maxCommands || bytes + size > maxBytes) {
                 rejected.add(command.token); continue
             }

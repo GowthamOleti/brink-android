@@ -26,8 +26,12 @@ data class BrinkDownloadAutomationSettings(
     val onlyWhenCharging: Boolean = false,
     val playlistIds: Set<String> = emptySet(),
     val autoDownloadOnFollow: Boolean = false,
+    /** Pocket Casts filter download limit: only the first N episodes of a playlist download; absent means all matching. */
+    val playlistLimits: Map<String, Int> = emptyMap(),
 ) {
-    fun validated(): BrinkDownloadAutomationSettings = apply { require(perShowLimit in club.cred.brink.thirdparty.PocketCastsDownloadAdmission.limits); require(playlistIds.size <= 500 && playlistIds.all { it.isNotBlank() && it.length <= 4096 }) }
+    fun validated(): BrinkDownloadAutomationSettings = apply { require(perShowLimit in club.cred.brink.thirdparty.PocketCastsDownloadAdmission.limits); require(playlistIds.size <= 500 && playlistIds.all { it.isNotBlank() && it.length <= 4096 })
+        require(playlistLimits.size <= 500 && playlistLimits.all { (id, limit) -> id.isNotBlank() && id.length <= 4096 && limit in PLAYLIST_LIMITS }) { "Invalid playlist download limit" } }
+    companion object { val PLAYLIST_LIMITS = listOf(5, 10, 20, 40, 100) }
 }
 
 /** Additional live protection covers the interval before the next durable player checkpoint. */
@@ -58,13 +62,16 @@ internal object BrinkDownloadAutomation {
     fun settings(context: Context): BrinkDownloadAutomationSettings = prefs(context).let {
         BrinkDownloadAutomationSettings(it.getBoolean("queue", false), it.getBoolean("cleanup", false),
             it.getBoolean("wifiOnly", true), it.getInt("perShowLimit", 3), it.getBoolean("enabled", true),
-            it.getBoolean("onlyWhenCharging", false), it.getStringSet("playlistIds", emptySet()).orEmpty(), it.getBoolean("autoDownloadOnFollow", false)).validated()
+            it.getBoolean("onlyWhenCharging", false), it.getStringSet("playlistIds", emptySet()).orEmpty(), it.getBoolean("autoDownloadOnFollow", false),
+            runCatching { org.json.JSONObject(it.getString("playlistLimits", "{}")!!).let { rows -> rows.keys().asSequence().associateWith(rows::getInt) } }
+                .getOrDefault(emptyMap()).filterValues { limit -> limit in BrinkDownloadAutomationSettings.PLAYLIST_LIMITS }).validated()
     }
     fun saveSettings(context: Context, value: BrinkDownloadAutomationSettings) {
         value.validated()
         check(prefs(context).edit().putBoolean("queue", value.autoDownloadUpNext).putBoolean("cleanup", value.cleanupPlayed)
             .putBoolean("wifiOnly", value.wifiOnly).putInt("perShowLimit", value.perShowLimit).putBoolean("enabled", value.enabled)
-            .putBoolean("onlyWhenCharging", value.onlyWhenCharging).putStringSet("playlistIds", value.playlistIds).putBoolean("autoDownloadOnFollow", value.autoDownloadOnFollow).commit())
+            .putBoolean("onlyWhenCharging", value.onlyWhenCharging).putStringSet("playlistIds", value.playlistIds).putBoolean("autoDownloadOnFollow", value.autoDownloadOnFollow)
+            .putString("playlistLimits", org.json.JSONObject(value.playlistLimits.toSortedMap() as Map<*, *>).toString()).commit())
         requestRun(context)
     }
     fun queueOnFollow(context: Context, showId: String) {
@@ -78,7 +85,9 @@ internal object BrinkDownloadAutomation {
         val app = context.applicationContext
         if (listener != null) return
         listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-            if (key == null || key in setOf("followed", "queue", "cleanup", "wifiOnly", "perShowLimit", "enabled", "onlyWhenCharging", "playlistIds", "autoDownloadOnFollow", "playlists", "revision") || key.startsWith("show:")) requestRun(app)
+            // Progress: react to the completed set only. "revision" also bumps on every playback
+            // position checkpoint, which would reconcile WorkManager and wake feed work every 2s.
+            if (key == null || key in RUN_KEYS || key.startsWith("show:")) requestRun(app)
             // Show preference keys are show IDs and have no fixed prefix.
         }
         val showPrefs = BrinkShowPreferencesStore(app).preferences
@@ -102,6 +111,8 @@ internal object BrinkDownloadAutomation {
         if (BrinkDownloads(app).hasPending()) scheduleQueueDrain(app)
     }
     private var showListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
+    private val RUN_KEYS = setOf("followed", "queue", "cleanup", "wifiOnly", "perShowLimit", "enabled", "onlyWhenCharging",
+        "playlistIds", "autoDownloadOnFollow", "playlistLimits", "playlists", "completed")
     fun requestRun(context: Context) {
         if (!scheduling.compareAndSet(false, true)) return
         val app = context.applicationContext
@@ -316,9 +327,13 @@ internal object BrinkDownloadAutomation {
         if (playlist != null) {
             val candidates = BrinkPersistenceExecutor.mutate(context, epoch) {
                 val key = "playlistOffset:" + BrinkFeedParser.stableId(playlist)
-                val page = BrinkDownloadPlaylistCandidates.page(context, playlist, prefs(context).getInt(key, 0), downloads.snapshot())
-                check(prefs(context).edit().putInt(key, page.next).commit())
-                page.episodes.take(10)
+                val limit = settings(context).playlistLimits[playlist]
+                if (limit != null) BrinkDownloadPlaylistCandidates.firstEpisodes(context, playlist, limit, downloads.snapshot()).take(10)
+                else {
+                    val page = BrinkDownloadPlaylistCandidates.page(context, playlist, prefs(context).getInt(key, 0), downloads.snapshot())
+                    check(prefs(context).edit().putInt(key, page.next).commit())
+                    page.episodes.take(10)
+                }
             }.get().orEmpty()
             for (episode in candidates) {
                 kotlin.coroutines.coroutineContext.ensureActive()
@@ -327,6 +342,8 @@ internal object BrinkDownloadAutomation {
             }
         }
         if (remaining <= 0 || remainingProbes <= 0) return ListenableWorker.Result.success()
+        // Feed refresh for new releases is background work the listener can turn off; queue/playlist downloads above still run.
+        if (!BrinkRefreshPolicy.backgroundAllowed(context)) return ListenableWorker.Result.success()
         val selected = BrinkPersistenceExecutor.mutate(context, epoch) {
             val active = activeShows(context).keys.sorted()
             val cursor = prefs(context).getInt("cursor", 0)

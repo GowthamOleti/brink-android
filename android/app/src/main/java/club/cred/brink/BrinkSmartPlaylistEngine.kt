@@ -14,7 +14,14 @@ data class BrinkSmartPlaylist(val id: String, val name: String, val rules: Brink
 }
 enum class BrinkSmartStatus { Any, Unplayed, InProgress, Completed }
 enum class BrinkSmartDownload { Any, Downloaded, NotDownloaded }
-enum class BrinkSmartSort { Newest, Oldest, Shortest, Longest }
+enum class BrinkSmartSort { Newest, Oldest, Shortest, Longest, TitleAscending, TitleDescending }
+/** Pocket Casts media type rule. Video is inferred from the publisher media URL; no network probe. */
+enum class BrinkSmartMediaType { Any, Audio, Video }
+internal object BrinkMediaTypePolicy {
+    private val videoExtensions = setOf("mp4", "m4v", "mov", "webm", "mkv", "3gp")
+    fun isVideo(episode: Episode): Boolean = android.net.Uri.parse(episode.audio).lastPathSegment.orEmpty()
+        .substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in videoExtensions
+}
 data class BrinkSmartRules(
     val showIds: Set<String> = emptySet(),
     val folderId: String? = null,
@@ -26,6 +33,7 @@ data class BrinkSmartRules(
     val releasedWithinDays: Int? = null,
     val sort: BrinkSmartSort = BrinkSmartSort.Newest,
     val includeArchived: Boolean = false,
+    val mediaType: BrinkSmartMediaType = BrinkSmartMediaType.Any,
 ) {
     fun validated(): BrinkSmartRules = apply {
         require(showIds.size <= 10_000 && showIds.all { it.isNotBlank() && it.length <= 4096 }) { "Invalid smart playlist shows" }
@@ -46,7 +54,8 @@ object BrinkSmartPlaylistCodec {
             .put("status", rules.status.name).put("downloaded", rules.downloaded.name)
             .put("likedOnly", rules.likedOnly).put("minDurationSec", rules.minDurationSec)
             .put("maxDurationSec", rules.maxDurationSec ?: JSONObject.NULL)
-            .put("releasedWithinDays", rules.releasedWithinDays ?: JSONObject.NULL).put("sort", rules.sort.name).put("includeArchived", rules.includeArchived))
+            .put("releasedWithinDays", rules.releasedWithinDays ?: JSONObject.NULL).put("sort", rules.sort.name).put("includeArchived", rules.includeArchived)
+            .apply { if (rules.mediaType != BrinkSmartMediaType.Any) put("mediaType", rules.mediaType.name) })
     }
     fun decode(json: JSONObject): BrinkSmartPlaylist {
         fun text(obj: JSONObject, key: String): String {
@@ -75,6 +84,7 @@ object BrinkSmartPlaylistCodec {
             releasedWithinDays = if (raw.isNull("releasedWithinDays")) null else number(raw, "releasedWithinDays"),
             sort = if (raw.has("sort")) BrinkSmartSort.valueOf(text(raw, "sort")) else BrinkSmartSort.Newest,
             includeArchived = raw.optBoolean("includeArchived", false),
+            mediaType = if (raw.has("mediaType")) BrinkSmartMediaType.valueOf(text(raw, "mediaType")) else BrinkSmartMediaType.Any,
         )).validated()
     }
     fun validateRefs(value: BrinkSmartPlaylist, knownShow: (String) -> Boolean, folders: Set<String>) {
@@ -126,6 +136,8 @@ internal object BrinkSmartPlaylistEngine {
                 descending = sort == BrinkSmartSort.Newest)
             BrinkSmartSort.Shortest, BrinkSmartSort.Longest -> compareKnown(a.durationSeconds, b.durationSeconds,
                 descending = sort == BrinkSmartSort.Longest)
+            BrinkSmartSort.TitleAscending -> a.title.compareTo(b.title, ignoreCase = true)
+            BrinkSmartSort.TitleDescending -> b.title.compareTo(a.title, ignoreCase = true)
         }
         if (first != 0) first else a.id.compareTo(b.id)
     }
@@ -134,5 +146,26 @@ internal object BrinkSmartPlaylistEngine {
         b <= 0 && a > 0 -> -1
         descending -> b.compareTo(a)
         else -> a.compareTo(b)
+    }
+}
+
+/** Show-settings membership editing for smart playlists, matching upstream filter checkboxes. */
+internal enum class BrinkSmartPlaylistMembership(val included: Boolean) {
+    AllShows(true), Selected(true), NotSelected(false), Folder(false);
+    companion object {
+        fun of(rules: BrinkSmartRules, showId: String): BrinkSmartPlaylistMembership = when {
+            rules.folderId != null -> Folder
+            rules.showIds.isEmpty() -> AllShows
+            showId in rules.showIds -> Selected
+            else -> NotSelected
+        }
+        /** Removing one show from "all shows" keeps every other followed show explicitly. */
+        fun toggle(rules: BrinkSmartRules, showId: String, include: Boolean, followed: Set<String>): BrinkSmartRules {
+            if (rules.folderId != null) return rules
+            val selected = if (rules.showIds.isEmpty()) followed.filterNot { it == "local-files" }.toSet() else rules.showIds
+            val updated = if (include) selected + showId else selected - showId
+            // An empty explicit selection would mean "all shows"; keep this show excluded by leaving the rule untouched.
+            return if (updated.isEmpty()) rules else rules.copy(showIds = updated)
+        }
     }
 }

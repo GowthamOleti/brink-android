@@ -6,6 +6,8 @@ import android.content.Intent
 import android.content.pm.ShortcutInfo
 import android.content.pm.ShortcutManager
 import android.graphics.drawable.Icon
+import coil3.request.allowHardware
+import coil3.toBitmap
 import org.json.JSONObject
 import java.security.MessageDigest
 import java.util.UUID
@@ -19,6 +21,9 @@ internal sealed interface BrinkShortcutTarget {
     data object Downloads : BrinkShortcutTarget
     data class Show(val showId: String) : BrinkShortcutTarget
     data class Episode(val episodeId: String) : BrinkShortcutTarget
+    /** Inbound brink:// episode link: resolved against the library, opened without playback. */
+    data class Link(val request: BrinkShareLinks.Request) : BrinkShortcutTarget
+    data object Bookmarks : BrinkShortcutTarget
 }
 internal data class BrinkShortcutRequest(val token: String, val target: BrinkShortcutTarget, val voiceQuery: String? = null)
 
@@ -44,11 +49,17 @@ internal object BrinkLauncherShortcuts {
         return "brink-show-" + digest.joinToString("") { "%02x".format(it.toInt() and 255) }
     }
     fun intent(context: Context, target: BrinkShortcutTarget): Intent =
-        if (target is BrinkShortcutTarget.Episode) BrinkEpisodeLaunchIntents.intent(context, target.episodeId) else Intent(ACTION)
+        if (target is BrinkShortcutTarget.Episode) BrinkEpisodeLaunchIntents.intent(context, target.episodeId)
+        else if (target is BrinkShortcutTarget.Link) Intent(Intent.ACTION_VIEW, BrinkShareLinks.uri(target.request))
+            .setComponent(ComponentName(context, MainActivity::class.java)).setPackage(context.packageName)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        else Intent(ACTION)
         .setComponent(ComponentName(context, MainActivity::class.java)).setPackage(context.packageName)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         .putExtra(TARGET, when (target) {
             is BrinkShortcutTarget.Episode -> error("Episode destinations use their own intent contract")
+            is BrinkShortcutTarget.Link -> error("Links use their own intent contract")
+            BrinkShortcutTarget.Bookmarks -> "bookmarks"
             BrinkShortcutTarget.Resume -> "resume"
             BrinkShortcutTarget.Player -> "player"
             BrinkShortcutTarget.UpNext -> "up-next"
@@ -68,6 +79,7 @@ internal object BrinkLauncherShortcuts {
                 "up-next" -> BrinkShortcutTarget.UpNext
                 "search" -> BrinkShortcutTarget.Search
                 "downloads" -> BrinkShortcutTarget.Downloads
+                "bookmarks" -> BrinkShortcutTarget.Bookmarks
                 "show" -> (show as? String)?.takeIf(::validShowId)?.let { BrinkShortcutTarget.Show(it) }
                 else -> null
             }
@@ -123,14 +135,43 @@ internal object BrinkLauncherShortcuts {
             else manager.disableShortcuts(listOf(RESUME_ID), "Play an episode in Brink first")
         }
     }
-    fun requestPin(context: Context, target: BrinkShortcutTarget, title: String? = null): Boolean = try {
+    fun requestPin(context: Context, target: BrinkShortcutTarget, title: String? = null, icon: Icon? = null): Boolean = try {
         val manager = context.getSystemService(ShortcutManager::class.java)
-        manager != null && manager.isRequestPinShortcutSupported && manager.requestPinShortcut(shortcut(context, target, title), null)
+        manager != null && manager.isRequestPinShortcutSupported && manager.requestPinShortcut(shortcut(context, target, title, icon), null)
     } catch (_: RuntimeException) { false }
 
-    private fun shortcut(context: Context, target: BrinkShortcutTarget, title: String?): ShortcutInfo {
+    /** Pins a show with its own artwork as the launcher icon; the generic show glyph remains the fallback. */
+    suspend fun requestShowPin(context: Context, show: Show): Boolean =
+        requestPin(context, BrinkShortcutTarget.Show(show.id), show.title, showIcon(context, show.artworkUrl.ifBlank { null } ?: show.artwork))
+
+    /**
+     * Adaptive icon from artwork: the cover fills the 72dp visible mask region exactly, over a full-bleed
+     * copy that only shows during launcher parallax. One small bitmap, decoded off the main thread.
+     */
+    internal suspend fun showIcon(context: Context, artwork: Any?): Icon? = runCatching {
+        val size = ADAPTIVE_ICON_PX
+        val inset = size / 6
+        val art = (coil3.SingletonImageLoader.get(context).execute(coil3.request.ImageRequest.Builder(context)
+            .data(artwork).size(size - 2 * inset).allowHardware(false)
+            .memoryCachePolicy(coil3.request.CachePolicy.DISABLED).build()) as? coil3.request.SuccessResult)
+            ?.image?.toBitmap() ?: return@runCatching null
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            val bitmap = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+            val canvas = android.graphics.Canvas(bitmap)
+            val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG or android.graphics.Paint.FILTER_BITMAP_FLAG)
+            canvas.drawBitmap(art, null, android.graphics.Rect(0, 0, size, size), paint)
+            canvas.drawBitmap(art, null, android.graphics.Rect(inset, inset, size - inset, size - inset), paint)
+            Icon.createWithAdaptiveBitmap(bitmap)
+        }
+    }.getOrNull()
+    /** 108dp adaptive canvas at xxxhdpi. */
+    private const val ADAPTIVE_ICON_PX = 432
+
+    private fun shortcut(context: Context, target: BrinkShortcutTarget, title: String?, customIcon: Icon? = null): ShortcutInfo {
         val (id, label, icon) = when (target) {
             is BrinkShortcutTarget.Episode -> error("Episode destinations are not launcher shortcuts")
+            is BrinkShortcutTarget.Link -> error("Links are not launcher shortcuts")
+            BrinkShortcutTarget.Bookmarks -> Triple("brink-bookmarks", R.string.brink_shortcut_player, R.drawable.brink_shortcut_play)
             BrinkShortcutTarget.Resume -> Triple(RESUME_ID, R.string.brink_shortcut_resume, R.drawable.brink_shortcut_play)
             BrinkShortcutTarget.Player -> Triple("brink-player", R.string.brink_shortcut_player, R.drawable.brink_shortcut_play)
             BrinkShortcutTarget.UpNext -> Triple("brink-up-next", R.string.brink_shortcut_up_next, R.drawable.brink_shortcut_up_next)
@@ -140,6 +181,6 @@ internal object BrinkLauncherShortcuts {
         }
         val text = title?.trim()?.takeIf { it.isNotEmpty() }?.take(80) ?: context.getString(label)
         return ShortcutInfo.Builder(context, id).setShortLabel(text).setLongLabel(text)
-            .setIcon(Icon.createWithResource(context, icon)).setIntent(intent(context, target)).build()
+            .setIcon(customIcon ?: Icon.createWithResource(context, icon)).setIntent(intent(context, target)).build()
     }
 }

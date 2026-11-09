@@ -25,6 +25,9 @@ internal object BrinkStorage {
     private val changes = linkedMapOf<String, MutableSet<String>>()
     private val writtenRecords = linkedSetOf<String>()
     private val originalPreferenceDocuments = mutableMapOf<String, String?>()
+    /** Decoded preference documents for the current outer transaction only. Getters inside a
+     * transaction otherwise re-read and re-parse the whole record on every call. */
+    private val transactionDocuments = mutableMapOf<String, Map<String, Any>>()
     private var transactionActive = false
     private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "download-owner", "catalog-format")
     private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/") || name.startsWith("archive-v1/")
@@ -63,11 +66,13 @@ internal object BrinkStorage {
                     super.onOpen(db)
                     db.execSQL("CREATE TABLE IF NOT EXISTS recovery_records (name TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)")
                     db.execSQL("CREATE TABLE IF NOT EXISTS recovery_swap (name TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)")
+                    BrinkProgressTable.create(db)
                 }
                 override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
                     error("Unsupported Brink library migration: $oldVersion to $newVersion")
                 }
             }.apply { setWriteAheadLoggingEnabled(true) }
+            databaseGeneration++
         }
         return checkNotNull(helper).writableDatabase
     }
@@ -78,11 +83,20 @@ internal object BrinkStorage {
         if (transactionActive && !reservedRecord(name) && !preferences.containsKey(name) && !originalPreferenceDocuments.containsKey(name)) {
             originalPreferenceDocuments[name] = readRecord(db, name)
         }
+        transactionDocuments.remove(name)
         val values = ContentValues().apply { put("name", name); put("value", value) }
         check(db.insertWithOnConflict("records", null, values, SQLiteDatabase.CONFLICT_REPLACE) != -1L) { "Library could not be saved" }
         writtenRecords.add(name)
     }
     fun initialize(context: Context) = synchronized(lock) { database(context); Unit }
+    /** Changes whenever the database is reopened (tests, restores that replace the file). */
+    @Volatile var databaseGeneration = 0L
+        private set
+    /** Progress table access for [BrinkProgress]; always inside a transaction. Table writes mark the
+     * progress record written so storage revisions and the playback service see the change. */
+    internal fun <T> progressTables(context: Context, write: Boolean, action: (SQLiteDatabase) -> T): T = transaction(context) {
+        action(database(context)).also { if (write) writtenRecords.add("brink-progress") }
+    }
     fun read(context: Context, name: String): String? = synchronized(lock) { readRecord(database(context), name) }
     private fun readRecord(db: SQLiteDatabase, name: String): String? {
         val length = db.rawQuery("SELECT length(value) FROM records WHERE name = ?", arrayOf(name)).use {
@@ -214,6 +228,7 @@ internal object BrinkStorage {
         if (db.inTransaction()) return@synchronized action()
         writtenRecords.clear()
         originalPreferenceDocuments.clear()
+        transactionDocuments.clear()
         db.beginTransaction()
         transactionActive = true
         var successful = false
@@ -229,7 +244,9 @@ internal object BrinkStorage {
                 // make UI getters wait for the database or repeatedly decode JSON.
                 // A preference family may have been first acquired inside this transaction.
                 // On rollback its constructor must not leave an uncommitted read snapshot behind.
-                writtenRecords.forEach { preferences[it]?.refreshCommitted() }
+                // A committed family's final decoded document is already known; reuse it instead
+                // of reading and parsing the record again. Rollbacks always re-read.
+                writtenRecords.forEach { preferences[it]?.refreshCommitted(if (successful) transactionDocuments[it] else null) }
                 if (successful) revision = revision.copy(
                     library = revision.library + if (writtenRecords.any(::catalogRecord)) 1 else 0,
                     playback = revision.playback + if ("playback" in writtenRecords) 1 else 0,
@@ -238,7 +255,7 @@ internal object BrinkStorage {
                 val notifications = if (successful) changes.mapValues { it.value.toList() } else emptyMap()
                 changes.clear()
                 notifications.forEach { (name, keys) -> preferences[name]?.notifyChanges(keys) }
-            } finally { changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionActive = false }
+            } finally { changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false }
         }
     }
     fun <T> restore(context: Context, action: () -> T): T {
@@ -256,6 +273,7 @@ internal object BrinkStorage {
         val db = database(context)
         db.delete("recovery_records", null, null)
         db.execSQL("INSERT INTO recovery_records(name, value) SELECT name, value FROM records WHERE name != 'pre-restore'")
+        BrinkProgressTable.saveRecovery(db)
         put(db, "pre-restore", "{\"version\":2,\"storage\":\"recovery_records\"}")
     }
     fun hasRecoveryPoint(context: Context): Boolean = hasRecord(context, "pre-restore")
@@ -297,6 +315,8 @@ internal object BrinkStorage {
         db.delete("records", "name != ?", arrayOf("pre-restore"))
         db.execSQL("INSERT INTO records(name, value) SELECT name, value FROM recovery_swap")
         db.delete("recovery_swap", null, null)
+        BrinkProgressTable.swapRecovery(db, modern)
+        transactionDocuments.clear()
         writtenRecords.addAll(preferences.keys)
         writtenRecords.addAll(listOf("catalog", "playback", "brink-progress"))
         put(db, "pre-restore", "{\"version\":2,\"storage\":\"recovery_records\"}")
@@ -307,7 +327,7 @@ internal object BrinkStorage {
         }
     }
     internal fun closeForTests() = synchronized(lock) {
-        helper?.close(); helper = null; preferences.clear(); changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionActive = false; restoreGate = RestoreGate(); revision = PlaybackStorageRevision(); BrinkCatalogStore.clearMemory()
+        helper?.close(); helper = null; preferences.clear(); changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false; restoreGate = RestoreGate(); revision = PlaybackStorageRevision(); BrinkCatalogStore.clearMemory(); BrinkProgress.clearMemory()
     }
     private fun encode(value: Any): JSONObject = when (value) {
         is String -> JSONObject().put("type", "string").put("value", value)
@@ -337,10 +357,21 @@ internal object BrinkStorage {
             val json = JSONObject(raw ?: "{}")
             return json.keys().asSequence().associateWith { decode(json.getJSONObject(it)) }
         }
-        fun refreshCommitted() { committed = runCatching { decodeDocument() } }
+        fun refreshCommitted(known: Map<String, Any>? = null) { committed = if (known != null) Result.success(known) else runCatching { decodeDocument() } }
         // Transaction owners see their own pending writes. Other threads see the last durable
         // snapshot without acquiring a lock held by a feed refresh or restore.
-        private fun values(): Map<String, Any> = if (Thread.holdsLock(lock)) decodeDocument() else committed.getOrThrow()
+        private fun values(): Map<String, Any> {
+            if (!Thread.holdsLock(lock)) return committed.getOrThrow()
+            if (!transactionActive) return decodeDocument()
+            transactionDocuments[name]?.let { return it }
+            // Not yet written in this transaction: the durable record is exactly the last
+            // published snapshot, so no SQLite read or JSON parse is needed.
+            // A family whose committed value is a pre-transaction preimage must read the record.
+            val durable = name !in writtenRecords && !originalPreferenceDocuments.containsKey(name)
+            val value = (if (durable) committed.getOrNull() else null) ?: decodeDocument()
+            transactionDocuments[name] = value
+            return value
+        }
         private fun value(key: String?): Any? = values()[key ?: ""]
         override fun getAll(): MutableMap<String, *> = values().mapValues { (_, value) ->
             if (value is Set<*>) value.toMutableSet() else value
@@ -374,6 +405,23 @@ internal object BrinkStorage {
             override fun clear() = apply { clear = true }
             override fun commit(): Boolean {
                 transaction(app) {
+                    // Diff decoded values: no record read, deep JSON copy or per-key toString.
+                    val old = runCatching { values() }.getOrNull() ?: return@transaction commitDocument()
+                    val next: LinkedHashMap<String, Any> = if (clear) LinkedHashMap() else LinkedHashMap(old)
+                    updates.forEach { (key, value) -> if (value == null) next.remove(key) else next[key] = value }
+                    val keys = (old.keys + next.keys).filter { old[it] != next[it] }
+                    if (keys.isNotEmpty()) {
+                        val document = JSONObject()
+                        next.forEach { (key, value) -> document.put(key, encode(value)) }
+                        write(app, name, document.toString())
+                        transactionDocuments[name] = next
+                        changes.getOrPut(name) { linkedSetOf() }.addAll(keys)
+                    }
+                }
+                return true
+            }
+            /** Raw-JSON path for a document this build cannot decode; unknown entries survive. */
+            private fun commitDocument() {
                     val old = document()
                     val next = if (clear) JSONObject() else JSONObject(old.toString())
                     updates.forEach { (key, value) -> if (value == null) next.remove(key) else next.put(key, encode(value)) }
@@ -382,8 +430,6 @@ internal object BrinkStorage {
                         write(app, name, next.toString())
                         changes.getOrPut(name) { linkedSetOf() }.addAll(keys)
                     }
-                }
-                return true
             }
             override fun apply() { commit() }
         }

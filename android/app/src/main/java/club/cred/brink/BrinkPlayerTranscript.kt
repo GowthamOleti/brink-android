@@ -13,6 +13,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Subtitles
@@ -87,12 +89,15 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     val selectedMatch = found?.matches?.getOrNull(matchIndex)
     val matchesByParagraph = remember(found) { found?.matches.orEmpty().groupBy { it.paragraph } }
     var searchBounds by remember(selectedMatch) { mutableStateOf<TranscriptSearchBounds?>(null) }
-    val position by produceState(model.transcriptPlaybackPosition(episode.id), episode.id, state.playing, state.positionMs) {
+    val livePosition = LocalBrinkPlaybackPosition.current
+    val position by produceState(model.transcriptPlaybackPosition(episode.id), episode.id, state.playing, livePosition) {
         value = model.transcriptPlaybackPosition(episode.id)
         if (state.playing) while (true) {
             delay(40)
             value = model.transcriptPlaybackPosition(episode.id)
         }
+        // Paused: follow seeks through the shared clock without recomposing this screen per tick.
+        else snapshotFlow { livePosition.value }.collect { value = model.transcriptPlaybackPosition(episode.id) }
     }
     val activeCue by remember(ready) { derivedStateOf { ready?.activeCueAt(position) ?: -1 } }
     val activeParagraph = ready?.paragraphForCue(activeCue) ?: -1
@@ -187,6 +192,21 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                             verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                 Text("Transcript", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                                // Passage actions act on the paragraph being read now (or the first one before playback starts).
+                                val passage = ready.paragraphs.getOrNull(activeParagraph) ?: ready.paragraphs.firstOrNull()
+                                val passageText = passage?.phrases?.joinToString(" ") { it.text }.orEmpty()
+                                // Read the live position only when tapped, so the header doesn't recompose every playback tick.
+                                val livePosition = LocalBrinkPlaybackPosition.current
+                                val timedStart = passage?.phrases?.firstNotNullOfOrNull { it.startMs }
+                                fun passageStart() = timedStart ?: livePosition.value
+                                BrinkIconActionGroup(listOf(
+                                    BrinkIconAction(Icons.Default.BookmarkAdd, "Bookmark this passage", passageText.isNotBlank()) {
+                                        feedback(BrinkHaptic.Confirm); model.bookmarkPassage(episode.id, passageStart(), passageText)
+                                    },
+                                    BrinkIconAction(Icons.Default.Share, "Share this passage", passageText.isNotBlank()) {
+                                        feedback(BrinkHaptic.Press); model.shareEpisode(episode, passageStart(), quote = passageText)
+                                    },
+                                ), Modifier.padding(end = 8.dp))
                                 FilledTonalIconButton(onClick = {
                                     feedback(BrinkHaptic.Press)
                                     searchOpen = !searchOpen

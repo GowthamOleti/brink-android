@@ -26,9 +26,10 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
     var sources by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
     val files = remember(sources) { listOf(
         "Notices" to "licenses/pocketcasts/NOTICES.txt", "MPL 2.0" to "licenses/pocketcasts/MPL-2.0.txt",
-        "Google Sans" to "licenses/google-sans/OFL.txt",
+        "Google Sans Flex" to "licenses/google-sans/OFL.txt",
         "Haze (Apache 2.0)" to "licenses/haze/LICENSE.txt",
-        "Haze notices" to "licenses/haze/NOTICE.txt") + sources }
+        "Haze notices" to "licenses/haze/NOTICE.txt",
+        "ZXing (Apache 2.0)" to "licenses/zxing/LICENSE.txt", "ZXing notices" to "licenses/zxing/NOTICE.txt") + sources }
     LaunchedEffect(Unit) {
         sources = withContext(Dispatchers.IO) {
             context.assets.list("licenses/pocketcasts/sources").orEmpty().filter { it.endsWith(".kt.txt") }.sorted().map {

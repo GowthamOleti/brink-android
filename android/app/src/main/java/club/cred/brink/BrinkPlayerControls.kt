@@ -2,6 +2,7 @@
 package club.cred.brink
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -40,23 +41,29 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
             customItem(buttonGroupContent = {
                 val interaction = interactions[index]
                 Box(Modifier.weight(if (index == 2) 1.5f else 1f).animateWidth(interaction, 4.dp)) {
-                    val buttonModifier = Modifier.fillMaxWidth().height(if (index == 2) { if (compact) 64.dp else 80.dp } else { if (compact) 48.dp else 56.dp })
+                    val buttonHeight = if (index == 2) { if (compact) 64.dp else 80.dp } else { if (compact) 48.dp else 56.dp }
+                    val buttonModifier = Modifier.fillMaxWidth().height(buttonHeight)
                         .semantics { contentDescription = labels[index] }
                     val enabled = index == 0 || index == 4 || state.connected
                     val content: @Composable () -> Unit = {
                         when (index) {
                             0 -> Text("${state.speed}×", style = MaterialTheme.typography.labelLarge)
                             1 -> if (state.skipBackSeconds == 30) Icon(Icons.Default.Replay30, null, Modifier.size(28.dp)) else Text("${state.skipBackSeconds}s")
-                            2 -> if (state.buffering) CircularProgressIndicator(Modifier.size(28.dp), color = MaterialTheme.colorScheme.onPrimary)
+                            2 -> if (state.buffering) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.onPrimary, size = if (compact) 32.dp else 40.dp)
                                 else Icon(if (state.playing) Icons.Default.Pause else Icons.Default.PlayArrow, null, Modifier.size(40.dp))
                             3 -> if (state.skipForwardSeconds == 30) Icon(Icons.Default.Forward30, null, Modifier.size(28.dp)) else Text("${state.skipForwardSeconds}s")
                             4 -> Icon(if (state.sleepTimer.active) Icons.Default.Bedtime else Icons.Default.BedtimeOff, null, Modifier.size(24.dp))
                         }
                     }
-                    if (index == 2) FilledIconButton(onClick = actions[index], enabled = enabled,
-                        modifier = buttonModifier, interactionSource = interaction, shapes = IconButtonDefaults.shapes(),
+                    if (index == 2) {
+                        val pressed by interaction.collectIsPressedAsState()
+                        val playPauseShape = rememberBrinkPlayPauseShape(playing = state.playing, pressed = pressed, height = buttonHeight)
+                        FilledIconButton(onClick = actions[index], enabled = enabled,
+                        modifier = buttonModifier, interactionSource = interaction,
+                        shapes = IconButtonDefaults.shapes(shape = playPauseShape, pressedShape = playPauseShape),
                         colors = IconButtonDefaults.filledIconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary), content = content)
+                    }
                     else if (index == 3) BrinkPlayerMenuAnchor(state, model, episodeActionsRequest) { anchor ->
                         FilledTonalIconButton(onClick = actions[index], enabled = enabled,
                             modifier = buttonModifier.then(anchor), interactionSource = interaction, shapes = IconButtonDefaults.shapes(),

@@ -15,6 +15,8 @@ enum class BrinkTrimMode { Off, Mild, Medium, Maximum }
 enum class BrinkHeadphoneAction { SkipBack, SkipForward, AddBookmark }
 enum class BrinkEpisodeRowDefault { Play, Download }
 enum class BrinkQueueSwipeDefault { Next, Last }
+/** Pocket Casts' play-over-notifications choices: pause, lower volume, or keep full volume. */
+enum class BrinkPlayOverNotifications { Never, Duck, Always }
 
 data class BrinkPlaybackSettings(
     val speed: Float = 1f,
@@ -31,11 +33,31 @@ data class BrinkPlaybackSettings(
     val episodeRowDefault: BrinkEpisodeRowDefault = BrinkEpisodeRowDefault.Play,
     val queueSwipeDefault: BrinkQueueSwipeDefault = BrinkQueueSwipeDefault.Next,
     val upNextTapToPlay: Boolean = true,
+    val intelligentResumption: Boolean = true,
+    val prioritizeSeekAccuracy: Boolean = false,
+    val playOverNotifications: BrinkPlayOverNotifications = BrinkPlayOverNotifications.Never,
+    val autoPlayOnEmpty: Boolean = true,
+    val autoFollowOnPlay: Boolean = false,
+    val cacheWholeEpisode: Boolean = false,
+    val upNextShuffle: Boolean = false,
+    val mediaActionsVisible: Boolean = true,
+    val mediaActions: List<BrinkMediaAction> = BrinkMediaAction.defaultOrder,
+    val skipButtonsInNotification: Boolean = true,
+    val hideNotificationOnPause: Boolean = false,
+    val lockScreenArtwork: Boolean = true,
+    val shelf: List<BrinkShelfItem> = BrinkShelfItem.defaultOrder,
+    val newEpisodeActions: List<BrinkNewEpisodeAction> = BrinkNewEpisodeAction.defaultSelection,
+    /** Ask before streaming an episode that is not downloaded while on mobile data. */
+    val warnBeforeStreaming: Boolean = false,
+    /** Play video podcasts as audio only (no video decoding). */
+    val videoAsAudio: Boolean = false,
 ) {
     val skipSilence: Boolean get() = trimMode != BrinkTrimMode.Off
     fun validated(): BrinkPlaybackSettings = apply {
         require(speed.isFinite() && speed in .5f..5f) { "Playback speed must be between 0.5× and 5×" }
         require(skipBackSeconds in 5..120 && skipForwardSeconds in 5..120) { "Skip interval must be between 5 and 120 seconds" }
+        require(mediaActions.distinct().size == mediaActions.size && shelf.distinct().size == shelf.size) { "Duplicate shortcut" }
+        require(newEpisodeActions.distinct().size == newEpisodeActions.size && newEpisodeActions.size <= BrinkNewEpisodeAction.MAX) { "Choose up to three notification actions" }
     }
 }
 
@@ -60,7 +82,18 @@ class BrinkPlaybackSettingsStore(context: Context) {
             preferences.getBoolean("adjustRemainingTime", false),
             BrinkEpisodeRowDefault.entries.firstOrNull { it.name == preferences.getString("episodeRowDefault", null) } ?: BrinkEpisodeRowDefault.Play,
             BrinkQueueSwipeDefault.entries.firstOrNull { it.name == preferences.getString("queueSwipeDefault", null) } ?: BrinkQueueSwipeDefault.Next,
-            preferences.getBoolean("upNextTapToPlay", true))
+            preferences.getBoolean("upNextTapToPlay", true),
+            preferences.getBoolean("intelligentResumption", true), preferences.getBoolean("prioritizeSeekAccuracy", false),
+            BrinkPlayOverNotifications.entries.firstOrNull { it.name == preferences.getString("playOverNotifications", null) } ?: BrinkPlayOverNotifications.Never,
+            preferences.getBoolean("autoPlayOnEmpty", true), preferences.getBoolean("autoFollowOnPlay", false),
+            preferences.getBoolean("cacheWholeEpisode", false), preferences.getBoolean("upNextShuffle", false),
+            preferences.getBoolean("mediaActionsVisible", true),
+            BrinkOrderedChoices.decode(preferences.getString("mediaActions", null), BrinkMediaAction.defaultOrder),
+            preferences.getBoolean("skipButtonsInNotification", true), preferences.getBoolean("hideNotificationOnPause", false),
+            preferences.getBoolean("lockScreenArtwork", true),
+            BrinkOrderedChoices.decode(preferences.getString("shelf", null), BrinkShelfItem.defaultOrder),
+            BrinkOrderedChoices.decode(preferences.getString("newEpisodeActions", null), BrinkNewEpisodeAction.defaultSelection).take(BrinkNewEpisodeAction.MAX),
+            preferences.getBoolean("warnBeforeStreaming", false), preferences.getBoolean("videoAsAudio", false))
     }
     fun save(value: BrinkPlaybackSettings) {
         value.validated()
@@ -72,7 +105,16 @@ class BrinkPlaybackSettingsStore(context: Context) {
             .putBoolean("keepScreenAwake", value.keepScreenAwake).putBoolean("autoOpenPlayer", value.autoOpenPlayer)
             .putBoolean("adjustRemainingTime", value.adjustRemainingTime)
             .putString("episodeRowDefault", value.episodeRowDefault.name).putString("queueSwipeDefault", value.queueSwipeDefault.name)
-            .putBoolean("upNextTapToPlay", value.upNextTapToPlay).commit()) { "Playback settings could not be saved" }
+            .putBoolean("upNextTapToPlay", value.upNextTapToPlay)
+            .putBoolean("intelligentResumption", value.intelligentResumption).putBoolean("prioritizeSeekAccuracy", value.prioritizeSeekAccuracy)
+            .putString("playOverNotifications", value.playOverNotifications.name).putBoolean("autoPlayOnEmpty", value.autoPlayOnEmpty)
+            .putBoolean("autoFollowOnPlay", value.autoFollowOnPlay).putBoolean("cacheWholeEpisode", value.cacheWholeEpisode)
+            .putBoolean("upNextShuffle", value.upNextShuffle)
+            .putBoolean("mediaActionsVisible", value.mediaActionsVisible).putString("mediaActions", BrinkOrderedChoices.encode(value.mediaActions))
+            .putBoolean("skipButtonsInNotification", value.skipButtonsInNotification).putBoolean("hideNotificationOnPause", value.hideNotificationOnPause)
+            .putBoolean("lockScreenArtwork", value.lockScreenArtwork).putString("shelf", BrinkOrderedChoices.encode(value.shelf))
+            .putString("newEpisodeActions", BrinkOrderedChoices.encode(value.newEpisodeActions))
+            .putBoolean("warnBeforeStreaming", value.warnBeforeStreaming).putBoolean("videoAsAudio", value.videoAsAudio).commit()) { "Playback settings could not be saved" }
     }
 }
 
@@ -132,7 +174,10 @@ internal class BrinkHeadphoneControls(
             scope.launch(Dispatchers.Main.immediate) {
                 if (closed || epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring) return@launch
                 if (failure != null) android.util.Log.w("BrinkPlayback", "A headphone bookmark could not be saved")
-                else if (added == true && confirmation) playConfirmation()
+                else if (added == true) {
+                    if (confirmation) playConfirmation()
+                    BrinkBookmarkNotifications.show(app, Bookmark(id, position), player.currentMediaItem?.mediaMetadata?.title?.toString())
+                }
             }
         }
     }

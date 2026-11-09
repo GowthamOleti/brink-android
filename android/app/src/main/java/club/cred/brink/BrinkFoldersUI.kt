@@ -1,7 +1,14 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
@@ -13,6 +20,7 @@ import androidx.compose.ui.unit.dp
 /** Callback-only folder editing; the screen owns persistence and exclusive membership updates. */
 @Composable
 internal fun BrinkFolderEditor(folder: BrinkFolder?, shows: List<Show>, followed: Set<String>,
+    color: Int? = null, onColor: ((Int?) -> Unit)? = null,
     onSave: (String, List<String>) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable(folder?.id) { mutableStateOf(folder?.name.orEmpty()) }
     var selected by rememberSaveable(folder?.id) { mutableStateOf(folder?.showIds.orEmpty()) }
@@ -26,6 +34,17 @@ internal fun BrinkFolderEditor(folder: BrinkFolder?, shows: List<Show>, followed
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(if (folder == null) "New folder" else "Edit folder", style = MaterialTheme.typography.headlineSmall)
             OutlinedTextField(name, { name = it.take(80) }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Folder name") })
+            if (onColor != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Colour", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(end = 4.dp))
+                FilterChip(selected = color == null, onClick = { onColor(null) }, label = { Text("None") })
+                BrinkFolderColors.palette.forEachIndexed { index, value ->
+                    Box(Modifier.size(28.dp).background(androidx.compose.ui.graphics.Color(value), androidx.compose.foundation.shape.CircleShape)
+                        .clickable(role = androidx.compose.ui.semantics.Role.RadioButton) { feedback(BrinkHaptic.Selection); onColor(index) }
+                        .semantics { contentDescription = BrinkFolderColors.names[index] + if (color == index) ", selected" else "" }) {
+                        if (color == index) Icon(Icons.Default.Check, null, Modifier.align(Alignment.Center).size(16.dp), tint = androidx.compose.ui.graphics.Color.White)
+                    }
+                }
+            }
             Text("Choose shows · ${selected.size} selected", style = MaterialTheme.typography.titleMedium)
             Text("Moving a show here removes it from its previous folder.", style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)

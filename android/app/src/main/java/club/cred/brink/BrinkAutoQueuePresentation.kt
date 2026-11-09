@@ -61,10 +61,16 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
                     (listOf(10, 25, 50, 100, 200, 500) + snapshot.settings.limit).distinct().sorted(), { "$it pending episodes" }, enabled) {
                     model.updateAutoQueueLimit(it)
                 }
+                BrinkSettingsChoice("When the limit is reached", snapshot.settings.limitBehaviour, BrinkAutoQueueLimitBehaviour.entries,
+                    { if (it == BrinkAutoQueueLimitBehaviour.StopAdding) "Stop adding" else "Only add to top" }, enabled) {
+                    model.updateAutoQueueLimitBehaviour(it)
+                }
                 val active = snapshot.shows.count { snapshot.modes[it.id]?.let { mode -> mode != BrinkAutoQueueMode.Off } == true }
                 BrinkSettingsAction("Choose podcasts", "$active of ${snapshot.shows.size} podcasts enabled", Icons.Default.PlaylistAdd,
                     enabled && snapshot.shows.isNotEmpty()) { choosingShows = true }
-                AutoQueueStatus("When the limit is reached, new automatic additions are skipped. Manual queue items stay in place.")
+                AutoQueueStatus(if (snapshot.settings.limitBehaviour == BrinkAutoQueueLimitBehaviour.StopAdding)
+                    "When the limit is reached, new automatic additions are skipped. Manual queue items stay in place."
+                    else "When the limit is reached, Play next releases go to the top and the last episode in Up Next is removed. Play last releases are skipped.")
             }
         }
     }

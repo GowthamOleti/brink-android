@@ -52,10 +52,27 @@ internal fun PlaylistPicker(state: BrinkState, model: BrinkViewModel, onClose: (
 
 private data class SmartMembership(val inProgress: Set<String>, val downloaded: Set<String>)
 private data class ManualPlaylistPage(val episodes: List<Episode>, val positions: Map<String, Int>)
+
+/** Newest-first top K with the same order as a stable full sort, without sorting the whole library. */
+internal object BrinkTopEpisodes {
+    fun newest(episodes: Sequence<Episode>, limit: Int, checkActive: () -> Unit = {}): List<Episode> {
+        if (limit <= 0) return emptyList()
+        // Weakest kept candidate on top: oldest date, then latest encounter (ties keep encounter order).
+        val heap = java.util.PriorityQueue<IndexedValue<Episode>>(limit + 1,
+            compareBy<IndexedValue<Episode>> { it.value.publishedAt }.thenByDescending { it.index })
+        episodes.forEachIndexed { index, episode ->
+            if (index % 256 == 0) checkActive()
+            heap.add(IndexedValue(index, episode))
+            if (heap.size > limit) heap.poll()
+        }
+        return heap.sortedWith(compareByDescending<IndexedValue<Episode>> { it.value.publishedAt }.thenBy { it.index }).map { it.value }
+    }
+}
 private data class PlaylistPlaybackRequest(val ids: List<String>, val name: String, val matchingCount: Int)
 
 @Composable
-internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
+internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
+    playFrom: ((Episode, BrinkAutoPlaySource) -> Unit)? = null) {
     var creating by rememberSaveable { mutableStateOf(false) }
     var editingSmart by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
@@ -72,6 +89,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     val smart = selected?.takeIf { it.startsWith("smart:") }?.removePrefix("smart:")?.let { id -> state.smartPlaylists.firstOrNull { it.id == id } }
     val hasSelection = manual != null || smart != null
     BackHandler(selected != null) { selected = null }
+    var addingEpisodes by rememberSaveable(selected) { mutableStateOf(false) }
+    if (addingEpisodes && manual != null) BrinkAddEpisodesSheet(manual, state, model) { addingEpisodes = false }
     val selection = rememberBrinkEpisodeSelection("playlist:${selected.orEmpty()}")
     val membership by produceState<SmartMembership?>(null, state.resumes, state.downloads) {
         value = withContext(Dispatchers.Default) {
@@ -91,18 +110,21 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         BrinkSmartPlaylistContext(state.followed, state.folders, state.completed, membership?.inProgress.orEmpty(),
             membership?.downloaded.orEmpty(), state.liked, System.currentTimeMillis(), state.archived)
     }
-    val smartResult by produceState<BrinkSmartPlaylistResult?>(null, smart?.id, smart?.rules, state.shows, smartContext, visibleCount, membership == null) {
-        value = null
-        val rules = smart?.rules
-        if (rules != null && membership != null) value = withContext(Dispatchers.Default) {
+    // Both results keep their current rows while re-evaluating (likes, completions, Load more):
+    // resetting to null would flash the spinner and rebuild every row. Another playlist starts empty.
+    val smartRead by produceState<Pair<String, BrinkSmartPlaylistResult>?>(null, smart?.id, smart?.rules, state.shows, smartContext, visibleCount, membership == null) {
+        val playlist = smart
+        val rules = playlist?.rules
+        if (playlist == null || rules == null || membership == null) { value = null; return@produceState }
+        value = playlist.id to withContext(Dispatchers.Default) {
             val coroutine = currentCoroutineContext()
             BrinkSmartPlaylistEngine.evaluate(state.shows.asSequence().flatMap { it.episodes.asSequence() }, rules, smartContext,
                 visibleCount, { coroutine.ensureActive() })
         }
     }
-    val manualPage by produceState<ManualPlaylistPage?>(null, manual?.id, manual?.episodeIds, state.shows, visibleCount) {
-        value = null
-        manual?.let { playlist -> value = withContext(Dispatchers.Default) {
+    val smartResult = smartRead?.takeIf { it.first == smart?.id }?.second
+    val manualRead by produceState<Pair<String, ManualPlaylistPage>?>(null, manual?.id, manual?.episodeIds, state.shows, visibleCount) {
+        manual?.let { playlist -> value = playlist.id to withContext(Dispatchers.Default) {
             val requested = playlist.episodeIds.take(visibleCount)
             if (requested.isEmpty()) return@withContext ManualPlaylistPage(emptyList(), emptyMap())
             val members = requested.toHashSet()
@@ -115,8 +137,9 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 if (found.size == members.size) break
             }
             ManualPlaylistPage(requested.mapNotNull(found::get), requested.withIndex().associate { it.value to it.index })
-        } }
+        } } ?: run { value = null }
     }
+    val manualPage = manualRead?.takeIf { it.first == manual?.id }?.second
     val rows = if (smart != null) smartResult?.episodes.orEmpty() else manualPage?.episodes.orEmpty()
     val loading = if (smart != null) smartResult == null else manual != null && manualPage == null
     val total = smartResult?.totalCount ?: manual?.episodeIds?.size ?: 0
@@ -173,7 +196,9 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     ActionIcon(Icons.AutoMirrored.Filled.ArrowBack, "Back to playlists") { selected = null }
                     Text(name, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-                    BrinkIconActionGroup(listOf(
+                    BrinkIconActionGroup(listOfNotNull(
+                        if (manual != null) BrinkIconAction(Icons.Default.PlaylistAdd, "Add episodes", !state.bulkWorking) {
+                            feedback(BrinkHaptic.Press); addingEpisodes = true } else null,
                         BrinkIconAction(Icons.Default.Edit, if (smart != null) "Edit smart playlist rules" else "Rename playlist") {
                             feedback(BrinkHaptic.Press)
                             if (smart != null) editingSmart = true else { rename = name; renaming = true }
@@ -218,7 +243,10 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     if (smart != null) "Edit the rules or follow more shows. Matching episodes will appear automatically." else "Use an episode’s menu to add it to this playlist.")
             }
             items(rows, key = { it.id }) { episode ->
-                EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
+                EpisodeRow(episode, state, {
+                    val source = manual?.let { BrinkAutoPlaySource.Playlist(it.id) } ?: smart?.let { BrinkAutoPlaySource.Smart(it.id) }
+                    if (playFrom != null && source != null) playFrom(episode, source) else play(episode)
+                }, { show(episode.showId) }, { model.enqueue(episode) },
                     { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
                 if (manual != null && !selection.active) {
                     val index = manualPage?.positions?.get(episode.id) ?: -1
@@ -243,7 +271,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         }
     }
     if (creating) CreatePlaylistDialog({ creating = false }) { model.createPlaylist(it); creating = false }
-    if (editingSmart) BrinkSmartPlaylistEditor(smart, state.shows.filter { it.id in state.followed }, state.folders,
+    if (editingSmart) BrinkSmartPlaylistEditor(smart, remember(state.shows, state.followed) { state.shows.filter { it.id in state.followed } }, state.folders,
         onSave = { name, rules -> model.saveSmartPlaylist(smart?.id, name, rules) }, onDismiss = { editingSmart = false })
     if (renaming && manual != null) AlertDialog(onDismissRequest = { renaming = false }, title = { Text("Rename playlist") },
         text = { OutlinedTextField(value = rename, onValueChange = { rename = it.take(80) }, singleLine = true, label = { Text("Name") }) },
@@ -261,5 +289,38 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
             text = { Text("Start ${request.name} with ${request.ids.size} episodes${if (request.matchingCount > request.ids.size) " from its ${request.matchingCount} matches" else ""} and replace the current queue?") },
             confirmButton = { TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.playEpisodeBatch(request.ids); pendingPlayback = null }) { Text("Play") } },
             dismissButton = { TextButton(onClick = { pendingPlayback = null }) { Text("Cancel") } })
+    }
+}
+
+/** Pocket Casts "Add episodes" for manual playlists: search the loaded library and add several at once. */
+@Composable
+private fun BrinkAddEpisodesSheet(playlist: Playlist, state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var chosen by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val existing = remember(playlist.episodeIds) { playlist.episodeIds.toHashSet() }
+    // Library-wide scan: debounce typing and run it off the main thread; keep the last matches meanwhile.
+    val matches by produceState(emptyList<Episode>(), state.shows, state.followed, query, existing) {
+        if (value.isNotEmpty()) delay(200)
+        val term = query.trim()
+        value = withContext(Dispatchers.Default) {
+            val coroutine = currentCoroutineContext()
+            BrinkTopEpisodes.newest(state.shows.asSequence().filter { it.id in state.followed || it.id == "local-files" }.flatMap { it.episodes.asSequence() }
+                .filter { it.id !in existing && (term.isEmpty() || it.title.contains(term, true) || it.showTitle.contains(term, true)) }, 100) { coroutine.ensureActive() }
+        }
+    }
+    BrinkPlaybackModalSheet("Add to ${playlist.name}", onDismiss) { dismiss ->
+        item { OutlinedTextField(query, { query = it.take(100) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Search your podcasts") },
+            leadingIcon = { Icon(Icons.Default.Search, null) }) }
+        item { FilledTonalButton(onClick = { model.bulkAddToPlaylist(chosen, playlist.id); dismiss() }, enabled = chosen.isNotEmpty() && !state.bulkWorking,
+            shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+            Text(if (chosen.isEmpty()) "Choose episodes" else "Add ${chosen.size} episodes") } }
+        if (matches.isEmpty()) item { Text("No episodes match.", style = MaterialTheme.typography.bodyMedium) }
+        items(matches, key = { it.id }) { episode ->
+            val picked = episode.id in chosen
+            ListItem(onClick = { chosen = if (picked) chosen - episode.id else (chosen + episode.id).take(100) },
+                content = { Text(episode.title, maxLines = 2) }, overlineContent = { Text(episode.showTitle, maxLines = 1) },
+                leadingContent = { Checkbox(checked = picked, onCheckedChange = null) },
+                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
+        }
     }
 }

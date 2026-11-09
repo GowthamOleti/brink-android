@@ -74,7 +74,8 @@ internal class BrinkPlaybackPersistence(context: Context,
         require(receipt == null || captured != null) { "Queue acknowledgement requires its matching snapshot" }
         return enqueue {
         val result = mutate(epoch, receipt) {
-            update?.let { progress.record(it.episodeId, it.positionMs, it.elapsedMs) }
+            // Periodic position saves touch progress rows only; see BrinkProgress for the document mirror.
+            update?.let { progress.record(it.episodeId, it.positionMs, it.elapsedMs, checkpoint = true) }
             captured?.let { saveSnapshot(it, receipt, epoch) }
         }
         if (result && snapshot != null && snapshot.currentId != lastShortcutCurrent) {

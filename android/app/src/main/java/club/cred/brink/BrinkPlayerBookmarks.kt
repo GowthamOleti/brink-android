@@ -22,9 +22,16 @@ internal fun BrinkPlayerBookmarkSheet(episode: Episode, state: BrinkState, model
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val dismiss: () -> Unit = { scope.launch { sheet.hide(); onDismiss() } }
-    val entries = remember(episode.id, state.bookmarks) {
-        state.bookmarks.withIndex().filter { it.value.episodeId == episode.id }.sortedBy { it.value.positionMs }
+    val sort = state.librarySettings.bookmarkSortEpisode
+    var sorting by remember { mutableStateOf(false) }
+    val entries = remember(episode.id, state.bookmarks, sort) {
+        state.bookmarks.withIndex().filter { it.value.episodeId == episode.id }.let { rows -> when (sort) {
+            BrinkBookmarkSort.Timestamp -> rows.sortedBy { it.value.positionMs }
+            BrinkBookmarkSort.Newest -> rows.sortedByDescending { it.index }
+            BrinkBookmarkSort.Oldest -> rows.sortedBy { it.index }
+        } }
     }
+    var excerpt by rememberSaveable(episode.id) { mutableStateOf("") }
     var editing by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
     var note by rememberSaveable(episode.id) { mutableStateOf("") }
     val writable = state.loaded && !state.restoring && !state.loadFailed
@@ -41,18 +48,29 @@ internal fun BrinkPlayerBookmarkSheet(episode: Episode, state: BrinkState, model
                 Text("Saved at ${timestamp(bookmarkPlaybackTimeMs(selected.positionMs))}", style = MaterialTheme.typography.labelLarge)
                 OutlinedTextField(value = note, onValueChange = { note = it.take(20_000) },
                     modifier = Modifier.fillMaxWidth().weight(1f), label = { Text("What stood out?") }, enabled = writable)
+                OutlinedTextField(value = excerpt, onValueChange = { excerpt = it.take(2_000) },
+                    modifier = Modifier.fillMaxWidth(), label = { Text("Transcript excerpt") }, enabled = writable, maxLines = 4)
                 ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
                     overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
                     clickableItem(onClick = { feedback(BrinkHaptic.Press); editing = null }, label = "Cancel", weight = 1f)
-                    clickableItem(onClick = { feedback(BrinkHaptic.Confirm); model.editBookmark(selected, note); editing = null },
+                    clickableItem(onClick = { feedback(BrinkHaptic.Confirm); model.editBookmark(selected, note, excerpt); editing = null },
                         label = "Save note", weight = 1f, enabled = writable)
                 }
             } else {
                 FilledTonalButton(onClick = { feedback(BrinkHaptic.Confirm); model.bookmark() }, shapes = ButtonDefaults.shapes(),
                     enabled = writable && state.current?.id == episode.id, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.BookmarkAdd, null); Spacer(Modifier.width(8.dp)); Text("Add at ${timestamp(state.positionMs)}")
+                    Icon(Icons.Default.BookmarkAdd, null); Spacer(Modifier.width(8.dp)); Text("Add at ${timestamp(LocalBrinkPlaybackPosition.current.value)}")
                 }
-                Text("${entries.size} saved moments", style = MaterialTheme.typography.labelLarge)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("${entries.size} saved moments", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+                    Box {
+                        TextButton(onClick = { sorting = true }) { Text(sort.label) }
+                        DropdownMenu(sorting, { sorting = false }) { BrinkBookmarkSort.entries.forEach { option ->
+                            DropdownMenuItem(text = { Text(option.label) }, onClick = { sorting = false; model.updateLibrarySettings { it.copy(bookmarkSortEpisode = option) } },
+                                trailingIcon = { if (option == sort) Icon(Icons.Default.Check, null) })
+                        } }
+                    }
+                }
                 LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (entries.isEmpty()) item {
                         EmptyCollection("Keep this moment", "Add a bookmark to return to its exact timestamp or save a note.", Icons.Default.BookmarkBorder)
@@ -62,12 +80,12 @@ internal fun BrinkPlayerBookmarkSheet(episode: Episode, state: BrinkState, model
                         ListItem(onClick = { feedback(BrinkHaptic.Press); model.play(episode, bookmarkPlaybackTimeMs(bookmark.positionMs)); dismiss() },
                             enabled = state.connected && !state.restoring && !state.loadFailed,
                             content = { Text(timestamp(bookmarkPlaybackTimeMs(bookmark.positionMs))) },
-                            supportingContent = { Text(bookmark.note.ifBlank { "Tap to play from here" }, maxLines = 3) },
+                            supportingContent = { Text(bookmark.note.ifBlank { bookmark.excerpt.takeIf { it.isNotBlank() }?.let { "“$it”" } ?: "Tap to play from here" }, maxLines = 3) },
                             leadingContent = { Icon(Icons.Default.Bookmark, null) },
                             trailingContent = {
                                 BrinkIconActionGroup(listOf(
                                     BrinkIconAction(Icons.Default.EditNote, "Edit note at ${timestamp(bookmark.positionMs)}", writable) {
-                                        feedback(BrinkHaptic.Press); editing = bookmark; note = bookmark.note
+                                        feedback(BrinkHaptic.Press); editing = bookmark; note = bookmark.note; excerpt = bookmark.excerpt
                                     },
                                     BrinkIconAction(Icons.Default.DeleteOutline, "Delete bookmark at ${timestamp(bookmark.positionMs)}", writable) {
                                         feedback(BrinkHaptic.Confirm); model.removeBookmark(bookmark)

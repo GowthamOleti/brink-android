@@ -40,7 +40,12 @@ private data class PlaybackSheetDraft(
 private val playbackDraftSaver = Saver<PlaybackSheetDraft, ArrayList<Any>>(
     save = { d -> arrayListOf(d.global.speed, d.global.trimMode.name, d.global.volumeBoost,
         d.global.headphonePrevious.name, d.global.headphoneNext.name, d.global.bookmarkConfirmationSound,
-        d.showSpeed, d.showTrim.name, d.showBoost, d.useShow, d.skipBack, d.skipForward, d.skipIntro, d.skipOutro, d.resumeRewind, d.global.skipBackSeconds, d.global.skipForwardSeconds, d.customSkip, d.global.keepScreenAwake, d.global.autoOpenPlayer, d.global.adjustRemainingTime, d.global.episodeRowDefault.name, d.global.queueSwipeDefault.name, d.global.upNextTapToPlay) },
+        d.showSpeed, d.showTrim.name, d.showBoost, d.useShow, d.skipBack, d.skipForward, d.skipIntro, d.skipOutro, d.resumeRewind, d.global.skipBackSeconds, d.global.skipForwardSeconds, d.customSkip, d.global.keepScreenAwake, d.global.autoOpenPlayer, d.global.adjustRemainingTime, d.global.episodeRowDefault.name, d.global.queueSwipeDefault.name, d.global.upNextTapToPlay,
+        d.global.intelligentResumption, d.global.prioritizeSeekAccuracy, d.global.playOverNotifications.name, d.global.autoPlayOnEmpty,
+        d.global.autoFollowOnPlay, d.global.cacheWholeEpisode, d.global.upNextShuffle,
+        d.global.mediaActionsVisible, BrinkOrderedChoices.encode(d.global.mediaActions), d.global.skipButtonsInNotification,
+        d.global.hideNotificationOnPause, d.global.lockScreenArtwork, BrinkOrderedChoices.encode(d.global.shelf),
+        BrinkOrderedChoices.encode(d.global.newEpisodeActions), d.global.warnBeforeStreaming, d.global.videoAsAudio) },
     restore = { values -> PlaybackSheetDraft(
         BrinkPlaybackSettings(speed = values[0] as Float, trimMode = BrinkTrimMode.valueOf(values[1] as String), volumeBoost = values[2] as Boolean,
             headphonePrevious = BrinkHeadphoneAction.valueOf(values[3] as String), headphoneNext = BrinkHeadphoneAction.valueOf(values[4] as String), bookmarkConfirmationSound = values[5] as Boolean, skipBackSeconds = values.getOrNull(15) as? Int ?: 30, skipForwardSeconds = values.getOrNull(16) as? Int ?: 30,
@@ -48,7 +53,18 @@ private val playbackDraftSaver = Saver<PlaybackSheetDraft, ArrayList<Any>>(
             adjustRemainingTime = values.getOrNull(20) as? Boolean ?: false,
             episodeRowDefault = BrinkEpisodeRowDefault.entries.firstOrNull { it.name == values.getOrNull(21) } ?: BrinkEpisodeRowDefault.Play,
             queueSwipeDefault = BrinkQueueSwipeDefault.entries.firstOrNull { it.name == values.getOrNull(22) } ?: BrinkQueueSwipeDefault.Next,
-            upNextTapToPlay = values.getOrNull(23) as? Boolean ?: true),
+            upNextTapToPlay = values.getOrNull(23) as? Boolean ?: true,
+            intelligentResumption = values.getOrNull(24) as? Boolean ?: true, prioritizeSeekAccuracy = values.getOrNull(25) as? Boolean ?: false,
+            playOverNotifications = BrinkPlayOverNotifications.entries.firstOrNull { it.name == values.getOrNull(26) } ?: BrinkPlayOverNotifications.Never,
+            autoPlayOnEmpty = values.getOrNull(27) as? Boolean ?: true, autoFollowOnPlay = values.getOrNull(28) as? Boolean ?: false,
+            cacheWholeEpisode = values.getOrNull(29) as? Boolean ?: false, upNextShuffle = values.getOrNull(30) as? Boolean ?: false,
+            mediaActionsVisible = values.getOrNull(31) as? Boolean ?: true,
+            mediaActions = BrinkOrderedChoices.decode(values.getOrNull(32) as? String, BrinkMediaAction.defaultOrder),
+            skipButtonsInNotification = values.getOrNull(33) as? Boolean ?: true, hideNotificationOnPause = values.getOrNull(34) as? Boolean ?: false,
+            lockScreenArtwork = values.getOrNull(35) as? Boolean ?: true,
+            shelf = BrinkOrderedChoices.decode(values.getOrNull(36) as? String, BrinkShelfItem.defaultOrder),
+            newEpisodeActions = BrinkOrderedChoices.decode(values.getOrNull(37) as? String, BrinkNewEpisodeAction.defaultSelection).take(BrinkNewEpisodeAction.MAX),
+            warnBeforeStreaming = values.getOrNull(38) as? Boolean ?: false, videoAsAudio = values.getOrNull(39) as? Boolean ?: false),
         values[6] as Float, BrinkTrimMode.valueOf(values[7] as String), values[8] as Boolean, values[9] as Boolean,
         values[10] as Int, values[11] as Int, values[12] as Int, values[13] as Int, values[14] as Boolean, values.getOrNull(17) as? Boolean ?: false,
     ) },
@@ -80,7 +96,7 @@ internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: S
         val normalized = (value.coerceIn(.5f, 5f) * 10).roundToInt() / 10f
         draft = if (draft.useShow) draft.copy(showSpeed = normalized) else draft.copy(global = draft.global.copy(speed = normalized))
     }
-    MaterialTheme(colorScheme = monochromeColors(isSystemInDarkTheme())) {
+    MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
     BrinkPlaybackModalSheet("Playback settings", onDismiss, floatingActions = { dismiss ->
         BrinkPlaybackApplyToolbar(canEdit, onCancel = dismiss, onApply = {
                     if (!committing) {

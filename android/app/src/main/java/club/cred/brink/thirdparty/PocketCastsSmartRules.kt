@@ -39,6 +39,11 @@ internal object PocketCastsSmartRules {
             BrinkSmartDownload.NotDownloaded -> if (episode.id in context.downloaded) return false
         }
         if (rules.likedOnly && episode.id !in context.liked) return false
+        when (rules.mediaType) {
+            club.cred.brink.BrinkSmartMediaType.Any -> Unit
+            club.cred.brink.BrinkSmartMediaType.Audio -> if (club.cred.brink.BrinkMediaTypePolicy.isVideo(episode)) return false
+            club.cred.brink.BrinkSmartMediaType.Video -> if (!club.cred.brink.BrinkMediaTypePolicy.isVideo(episode)) return false
+        }
         rules.releasedWithinDays?.let { days ->
             val cutoff = (context.nowMs - days * 86_400_000L).coerceAtLeast(0)
             if (episode.publishedAt <= cutoff || episode.publishedAt > context.nowMs) return false

@@ -257,11 +257,14 @@ class BrinkDownloads(private val context: Context) {
         existing?.takeIf { it.downloadId >= 0 }?.let { manager.remove(it.downloadId) }
         BrinkDownloadCopyStore.forget(context, episode.id, ownerToken)
         val filename = BrinkDownloadCopyStore.filename(episode.id)
+        val removable = if (prefs.getString("location", BrinkDownloadLocation.PRIMARY) == BrinkDownloadLocation.REMOVABLE) BrinkDownloadLocation.removableDir(context) else null
         val id = manager.enqueue(DownloadManager.Request(Uri.parse(episode.audio))
             .setTitle(episode.title).setDescription(episode.showTitle)
             .setAllowedOverMetered(if (automatic) !unmeteredOnly else meteredOverride || prefs.getBoolean("metered", true)).setAllowedOverRoaming(false)
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-            .setDestinationInExternalFilesDir(context, Environment.DIRECTORY_PODCASTS, filename))
+            // SD card copies live in Brink's own app folder on that card; DownloadManager allows app-specific dirs on any volume.
+            .apply { if (removable != null) setDestinationUri(Uri.fromFile(java.io.File(removable, filename)))
+                else setDestinationInExternalFilesDir(context, Environment.DIRECTORY_PODCASTS, filename) })
         val ownership = automaticRecords()
         if (automatic) ownership.put(episode.id, JSONObject().put("downloadId", id).put("showId", episode.showId).put("expectedBytes", expectedBytes.coerceAtLeast(0)).put("requestedAt", System.currentTimeMillis()))
         else ownership.remove(episode.id)
@@ -377,7 +380,7 @@ class BrinkDownloads(private val context: Context) {
     } }
 
     /** Each invocation scans a fair bounded page, including protected/nonmatching rows. */
-    fun manage(action: BrinkDownloadManagementAction, limit: Int = 32, epoch: Long = BrinkStorage.restoreEpoch()): BrinkDownloadManagementResult =
+    fun manage(action: BrinkDownloadManagementAction, limit: Int = 32, epoch: Long = BrinkStorage.restoreEpoch(), keepLiked: Boolean = false): BrinkDownloadManagementResult =
         BrinkStorage.transaction(context) { synchronized(operationLock) {
             if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@synchronized BrinkDownloadManagementResult(0, 0)
             val all = snapshot()
@@ -386,18 +389,21 @@ class BrinkDownloads(private val context: Context) {
             val after = prefs.getString(cursorKey, "").orEmpty()
 
             val completed = BrinkStorage.preferences(context, "brink-progress").getStringSet("completed", emptySet()).orEmpty()
+            val inProgress = if (action == BrinkDownloadManagementAction.DeleteUnplayed || action == BrinkDownloadManagementAction.DeleteInProgress)
+                BrinkProgress(context).snapshot().resumes.filterValues { it.positionMs > 0 }.keys else emptySet()
+            val liked = if (keepLiked) BrinkStorage.preferences(context, "brink-native").getStringSet("liked", emptySet()).orEmpty() else emptySet()
+            fun eligibleFor(id: String, item: OfflineDownload) = BrinkDownloadManagementPolicy.matches(action, item.status, item.pendingSlot,
+                id in completed, id in inProgress, id in liked, keepLiked)
             val protected = protectedDownloads()
             val eligible = ordered.filter { id ->
-                val item = all.getValue(id)
-                BrinkDownloadManagementPolicy.matches(action, item.status, item.pendingSlot, id in completed) &&
-                    !(action in setOf(BrinkDownloadManagementAction.DeletePlayed, BrinkDownloadManagementAction.DeleteAll) && id in protected)
+                eligibleFor(id, all.getValue(id)) && !(action in BrinkDownloadManagementPolicy.deletions && id in protected)
             }
             val candidates = BrinkDownloadManagementPolicy.page(eligible, after, limit)
             var processed = 0; var skipped = 0
             candidates.forEach { id ->
                 val item = all.getValue(id)
-                if (!BrinkDownloadManagementPolicy.matches(action, item.status, item.pendingSlot, id in completed)) return@forEach
-                if (action in setOf(BrinkDownloadManagementAction.DeletePlayed, BrinkDownloadManagementAction.DeleteAll) &&
+                if (!eligibleFor(id, item)) return@forEach
+                if (action in BrinkDownloadManagementPolicy.deletions &&
                     (id in protected || id in BrinkDownloadPlaybackProtection.snapshot())) { skipped++; return@forEach }
                 if (action == BrinkDownloadManagementAction.RetryFailed) {
                     val value = sources().optJSONObject(id)
@@ -413,6 +419,57 @@ class BrinkDownloads(private val context: Context) {
             BrinkDownloadAutomation.requestRun(context)
             BrinkDownloadManagementResult(processed, skipped, remaining)
         } }
+    /**
+     * Moves saved downloads to the chosen location (Pocket Casts "move downloads to SD card"). Android's DownloadManager
+     * owns each saved file's path, so a move downloads the episode again into the new folder; the old copy is released
+     * as the new transfer is queued. Bounded pages; Up Next and the current episode are never interrupted.
+     */
+    fun relocate(limit: Int = 16, epoch: Long = BrinkStorage.restoreEpoch()): BrinkDownloadManagementResult =
+        BrinkStorage.transaction(context) { synchronized(operationLock) {
+            if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@synchronized BrinkDownloadManagementResult(0, 0)
+            val target = (if (location() == BrinkDownloadLocation.REMOVABLE) BrinkDownloadLocation.removableDir(context)
+                else context.getExternalFilesDir(Environment.DIRECTORY_PODCASTS)) ?: return@synchronized BrinkDownloadManagementResult(0, 0)
+            val all = snapshot(); val owned = ids(); val automatic = automaticIds()
+            val protected = protectedDownloads() + BrinkDownloadPlaybackProtection.snapshot()
+            val cursorKey = "management:relocate"
+            val eligible = all.filter { (id, item) -> item.status == DownloadManager.STATUS_SUCCESSFUL && (owned[id] ?: -1L) >= 0 &&
+                BrinkDownloadLocation.needsMove(item.localUri, target) }.keys
+            val candidates = BrinkDownloadManagementPolicy.page(eligible, prefs.getString(cursorKey, "").orEmpty(), limit)
+            var processed = 0; var skipped = 0
+            candidates.forEach { id ->
+                if (id in protected) { skipped++; return@forEach }
+                val episode = sources().optJSONObject(id)?.let(::episode) ?: BrinkCatalogStore.preview(context, id)
+                if (episode == null || runCatching { request(episode, automatic = id in automatic) }.isFailure) { skipped++; return@forEach }
+                processed++
+            }
+            val last = candidates.lastOrNull().orEmpty()
+            val remaining = eligible.count { it > last }
+            check(prefs.edit().putString(cursorKey, if (remaining == 0) "" else last).commit())
+            BrinkDownloadAutomation.requestRun(context)
+            BrinkDownloadManagementResult(processed, skipped, remaining)
+        } }
     fun setMetered(enabled: Boolean) { prefs.edit().putBoolean("metered", enabled).apply() }
+    fun location(): String = prefs.getString("location", BrinkDownloadLocation.PRIMARY) ?: BrinkDownloadLocation.PRIMARY
+    fun setLocation(value: String) { require(value in BrinkDownloadLocation.values); check(prefs.edit().putString("location", value).commit()) }
     fun metered(): Boolean = prefs.getBoolean("metered", true)
+}
+
+/** Download destination for new downloads. Existing copies move only through [BrinkDownloads.relocate]. */
+internal object BrinkDownloadLocation {
+    const val PRIMARY = "primary"
+    const val REMOVABLE = "removable"
+    val values = setOf(PRIMARY, REMOVABLE)
+    /** A saved file needs moving when its path is not inside the target folder. Unknown paths are left alone. */
+    fun needsMove(localUri: String?, target: java.io.File): Boolean {
+        val uri = localUri?.let { runCatching { java.net.URI(it) }.getOrNull() } ?: return false
+        if (uri.scheme != "file") return false
+        val path = uri.path ?: return false
+        val root = target.absolutePath.trimEnd('/') + "/"
+        return !path.startsWith(root)
+    }
+    fun removableDir(context: android.content.Context): java.io.File? = runCatching {
+        context.getExternalFilesDirs(Environment.DIRECTORY_PODCASTS).drop(1).firstOrNull { dir ->
+            dir != null && Environment.isExternalStorageRemovable(dir) && Environment.getExternalStorageState(dir) == Environment.MEDIA_MOUNTED
+        }
+    }.getOrNull()
 }

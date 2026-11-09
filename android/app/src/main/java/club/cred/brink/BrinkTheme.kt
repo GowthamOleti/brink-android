@@ -13,6 +13,15 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.unit.dp
 
 internal val LocalBrinkHaptic = staticCompositionLocalOf<(Boolean) -> Unit> { {} }
+/** Effective dark mode after the listener's System/Light/Dark choice. */
+internal val LocalBrinkDarkTheme = staticCompositionLocalOf { false }
+/** Changes after Refresh artwork so visible covers request their images again. */
+internal val LocalBrinkArtworkGeneration = staticCompositionLocalOf { 0 }
+/** Episode artwork, or the show's artwork on surfaces where the listener turned episode artwork off. */
+internal val LocalBrinkEpisodeArtwork = staticCompositionLocalOf<(Episode, BrinkArtworkSurface) -> String> { { episode, _ -> episode.artworkUrl } }
+
+@Composable
+internal fun brinkEpisodeArtwork(episode: Episode, surface: BrinkArtworkSurface): String = LocalBrinkEpisodeArtwork.current(episode, surface)
 
 internal fun monochromeColors(dark: Boolean): ColorScheme {
     val ink = if (dark) Color.White else Color.Black
@@ -37,20 +46,32 @@ internal fun monochromeColors(dark: Boolean): ColorScheme {
 }
 
 @Composable
-internal fun BrinkTheme(state: BrinkState, content: @Composable () -> Unit) {
+internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, content: @Composable () -> Unit) {
     val view = LocalView.current
-    val colors = monochromeColors(isSystemInDarkTheme())
+    val systemDark = isSystemInDarkTheme()
+    val dark = when (state.librarySettings.theme) { BrinkThemeMode.System -> systemDark; BrinkThemeMode.Light -> false; BrinkThemeMode.Dark -> true }
+    val colors = remember(dark) { monochromeColors(dark) }
+    val surfaces = state.librarySettings.episodeArtwork
+    val showArtwork = remember(state.shows) { state.shows.associate { it.id to it.artworkUrl } }
+    val artwork = remember(surfaces, showArtwork) { { episode: Episode, surface: BrinkArtworkSurface ->
+        if (surface in surfaces) episode.artworkUrl else showArtwork[episode.showId]?.takeIf { it.isNotBlank() } ?: episode.artworkUrl } }
+    // These are static locals: a new instance invalidates every reader below, so the callbacks
+    // must keep one identity and read the latest haptics toggle at call time.
+    val hapticsEnabled by rememberUpdatedState(state.haptics)
     val platformFeedback = LocalHapticFeedback.current
-    val materialFeedback = remember(state.haptics, platformFeedback) { object : HapticFeedback {
+    val materialFeedback = remember(platformFeedback) { object : HapticFeedback {
         override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
-            if (state.haptics) platformFeedback.performHapticFeedback(hapticFeedbackType)
+            if (hapticsEnabled) platformFeedback.performHapticFeedback(hapticFeedbackType)
         }
     } }
-    val feedback: (BrinkHaptic) -> Unit = { event -> if (state.haptics) view.brinkFeedback(event) }
+    val feedback: (BrinkHaptic) -> Unit = remember(view) { { event -> if (hapticsEnabled) view.brinkFeedback(event) } }
+    val confirmFeedback: (Boolean) -> Unit = remember(feedback) { { confirm -> feedback(if (confirm) BrinkHaptic.Confirm else BrinkHaptic.Press) } }
     CompositionLocalProvider(LocalHapticFeedback provides materialFeedback, LocalBrinkFeedback provides feedback,
-        LocalBrinkHaptic provides { confirm -> feedback(if (confirm) BrinkHaptic.Confirm else BrinkHaptic.Press) }) {
-        MaterialExpressiveTheme(colorScheme = colors, typography = brinkTypography(),
-            shapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp)),
-            content = content)
+        LocalBrinkDarkTheme provides dark, LocalBrinkEpisodeArtwork provides artwork, LocalBrinkArtworkGeneration provides state.artworkGeneration,
+        LocalBrinkHaptic provides confirmFeedback, LocalBrinkPlaybackPosition provides playbackPosition) {
+        MaterialExpressiveTheme(colorScheme = colors, typography = BrinkAppTypography, shapes = BrinkAppShapes, content = content)
     }
 }
+
+private val BrinkAppTypography = brinkTypography()
+private val BrinkAppShapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp))

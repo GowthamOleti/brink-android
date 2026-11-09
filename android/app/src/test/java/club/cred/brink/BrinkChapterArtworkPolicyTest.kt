@@ -41,9 +41,9 @@ class BrinkChapterArtworkPolicyTest {
     @Test fun mismatchedLoadedChaptersCannotSupplyAnotherEpisodesImage() {
         val episode = Episode("current", "show", "Episode", "Show", "", "https://example.com/audio", 120, "", 1,
             chapters = listOf(Chapter(0, "Own marker", artworkUrl = "https://example.com/own.jpg")))
-        val state = BrinkState(current = episode, durationMs = 120_000, positionMs = 10_000, chaptersEpisodeId = "old",
+        val state = BrinkState(current = episode, durationMs = 120_000, chaptersEpisodeId = "old",
             chapters = listOf(Chapter(0, "Old marker", artworkUrl = "https://example.com/old.jpg")))
-        assertEquals("https://example.com/own.jpg", playerChapterArtworkUrl(episode, state))
-        assertNull(playerChapterArtworkUrl(episode.copy(id = "other"), state))
+        assertEquals("https://example.com/own.jpg", playerChapterArtworkUrl(episode, state, 10_000))
+        assertNull(playerChapterArtworkUrl(episode.copy(id = "other"), state, 10_000))
     }
 }

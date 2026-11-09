@@ -60,6 +60,8 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
                 singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.weight(1f), isError = !validDuration)
         }
         if (!validDuration) Text("Use a maximum at least as long as the minimum.", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+        SmartEditorChoice("Media type", rules.mediaType, BrinkSmartMediaType.entries,
+            { when (it) { BrinkSmartMediaType.Any -> "Audio and video"; BrinkSmartMediaType.Audio -> "Audio only"; BrinkSmartMediaType.Video -> "Video only" } }) { rules = rules.copy(mediaType = it) }
         SmartEditorChoice("Episode order", rules.sort, BrinkSmartSort.entries, ::smartSortLabel) { rules = rules.copy(sort = it) }
         Spacer(Modifier.height(16.dp))
         ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
@@ -159,4 +161,5 @@ internal fun smartDownloadLabel(value: BrinkSmartDownload): String = when (value
 internal fun smartSortLabel(value: BrinkSmartSort): String = when (value) {
     BrinkSmartSort.Newest -> "Newest first"; BrinkSmartSort.Oldest -> "Oldest first"
     BrinkSmartSort.Shortest -> "Shortest first"; BrinkSmartSort.Longest -> "Longest first"
+    BrinkSmartSort.TitleAscending -> "Title A–Z"; BrinkSmartSort.TitleDescending -> "Title Z–A"
 }

@@ -1,79 +1,107 @@
 package club.cred.brink
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.AnchoredDraggableDefaults
+import androidx.compose.foundation.gestures.AnchoredDraggableState
+import androidx.compose.foundation.gestures.DraggableAnchors
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.anchoredDraggable
+import androidx.compose.foundation.gestures.animateTo
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
-import androidx.compose.material.icons.filled.Archive
-import androidx.compose.material.icons.filled.Unarchive
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
+/** One swipe tray button. The first action on each side also runs on a full swipe. */
+internal data class BrinkSwipeAction(val label: String, val icon: ImageVector, val run: () -> Unit)
+
+internal enum class BrinkSwipeTray { EndCommit, EndOpen, Closed, StartOpen, StartCommit }
+
+internal object BrinkSwipeTrayPolicy {
+    /** Anchors in drag pixels: trays open to their button width; a full swipe commits the primary action. */
+    fun anchors(width: Float, buttonWidth: Float, leading: Int, trailing: Int): Map<BrinkSwipeTray, Float> = buildMap {
+        put(BrinkSwipeTray.Closed, 0f)
+        if (width <= 0f) return@buildMap
+        if (leading > 0) { put(BrinkSwipeTray.StartOpen, (buttonWidth * leading).coerceAtMost(width * .6f)); put(BrinkSwipeTray.StartCommit, width) }
+        if (trailing > 0) { put(BrinkSwipeTray.EndOpen, -(buttonWidth * trailing).coerceAtMost(width * .6f)); put(BrinkSwipeTray.EndCommit, -width) }
+    }
+}
 
 /** Native horizontal drag arbitration; transient gesture state is never restored as an action. */
 @Composable
-internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long, queueLabel: String?, archiveLabel: String?,
-    onQueue: () -> Unit, onArchive: () -> Unit, content: @Composable () -> Unit) {
-    if (!enabled) { content(); return }
+internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
+    leading: List<BrinkSwipeAction>, trailing: List<BrinkSwipeAction>, content: @Composable () -> Unit) {
+    if (!enabled || (leading.isEmpty() && trailing.isEmpty())) { content(); return }
     key(episodeId, epoch) {
         val feedback = LocalBrinkFeedback.current
-        val currentQueue by rememberUpdatedState(onQueue)
-        val currentArchive by rememberUpdatedState(onArchive)
-        val latestQueueLabel by rememberUpdatedState(queueLabel)
-        val latestArchiveLabel by rememberUpdatedState(archiveLabel)
-        // Intentionally remember, not rememberSaveable: a completed old gesture must not execute
-        // again after process restoration/rotation or on another library generation.
-        val swipe = remember { SwipeToDismissBoxState(SwipeToDismissBoxValue.Settled) { distance -> distance * .4f } }
+        val density = LocalDensity.current
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+        val latestLeading by rememberUpdatedState(leading)
+        val latestTrailing by rememberUpdatedState(trailing)
+        // Intentionally remember, not rememberSaveable: a completed gesture must not run again after
+        // process restoration/rotation or in another library generation.
+        val state = remember { AnchoredDraggableState(BrinkSwipeTray.Closed) }
         val scope = rememberCoroutineScope()
-        var handling by remember { mutableStateOf(false) }
-        SwipeToDismissBox(state = swipe, enableDismissFromStartToEnd = queueLabel != null,
-            enableDismissFromEndToStart = archiveLabel != null,
-            modifier = Modifier.semantics {
-                customActions = buildList {
-                    queueLabel?.let { label -> add(CustomAccessibilityAction(label) { feedback(BrinkHaptic.Confirm); currentQueue(); true }) }
-                    archiveLabel?.let { label -> add(CustomAccessibilityAction(label) { feedback(BrinkHaptic.Confirm); currentArchive(); true }) }
-                }
-            },
-            onDismiss = { direction ->
-                if (direction != SwipeToDismissBoxValue.Settled && !handling) {
-                    handling = true
-                    scope.launch {
-                        try {
-                            if (!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch()) {
-                                if (direction == SwipeToDismissBoxValue.StartToEnd && latestQueueLabel != null) {
-                                    feedback(BrinkHaptic.Confirm); currentQueue()
-                                } else if (direction == SwipeToDismissBoxValue.EndToStart && latestArchiveLabel != null) {
-                                    feedback(BrinkHaptic.Confirm); currentArchive()
-                                }
-                            }
-                        } finally {
-                            // Native settling motion; the latch prevents recompositions from
-                            // committing again while settledValue still points offscreen.
-                            try { swipe.reset() } finally { handling = false }
+        val buttonWidth = with(density) { 84.dp.toPx() }
+        var width by remember { mutableFloatStateOf(0f) }
+        LaunchedEffect(width, leading.size, trailing.size) {
+            val anchors = BrinkSwipeTrayPolicy.anchors(width, buttonWidth, leading.size, trailing.size)
+            state.updateAnchors(DraggableAnchors { anchors.forEach { (value, position) -> value at position } })
+        }
+        fun close() { scope.launch { state.animateTo(BrinkSwipeTray.Closed) } }
+        fun run(action: BrinkSwipeAction) {
+            if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) { close(); return }
+            feedback(BrinkHaptic.Confirm); action.run(); close()
+        }
+        LaunchedEffect(state.settledValue) {
+            when (state.settledValue) {
+                BrinkSwipeTray.StartCommit -> latestLeading.firstOrNull()?.let(::run) ?: close()
+                BrinkSwipeTray.EndCommit -> latestTrailing.firstOrNull()?.let(::run) ?: close()
+                else -> Unit
+            }
+        }
+        val offset = state.offset.takeIf { !it.isNaN() } ?: 0f
+        Box(Modifier.fillMaxWidth().onSizeChanged { width = it.width.toFloat() }.semantics {
+            customActions = (leading + trailing).map { action ->
+                CustomAccessibilityAction(action.label) { feedback(BrinkHaptic.Confirm); action.run(); true }
+            }
+        }) {
+            // Tray buttons sit behind the row; leading actions on the start edge, trailing on the end.
+            val showingLeading = offset > 0f
+            val actions = if (showingLeading) leading else trailing
+            if (offset != 0f && actions.isNotEmpty()) Row(Modifier.matchParentSize()
+                .background(if (showingLeading) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh),
+                horizontalArrangement = if (showingLeading) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                val full = kotlin.math.abs(offset) > width * .6f
+                (if (full) actions.take(1) else actions).forEach { action ->
+                    val ink = if (showingLeading) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
+                    TextButton(onClick = { run(action) }, modifier = Modifier.width(84.dp).fillMaxHeight(),
+                        colors = ButtonDefaults.textButtonColors(contentColor = ink)) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Icon(action.icon, null)
+                            Text(action.label, style = MaterialTheme.typography.labelSmall, maxLines = 2)
                         }
                     }
                 }
-            },
-            backgroundContent = {
-                val leading = swipe.dismissDirection != SwipeToDismissBoxValue.EndToStart
-                val label = if (leading) queueLabel else archiveLabel
-                val background = if (leading) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh
-                val ink = if (leading) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
-                Box(Modifier.fillMaxSize().background(background).padding(horizontal = 24.dp),
-                    contentAlignment = if (leading) Alignment.CenterStart else Alignment.CenterEnd) {
-                    if (label != null) Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Icon(if (leading) Icons.AutoMirrored.Filled.QueueMusic else if (archiveLabel == "Unarchive") Icons.Default.Unarchive else Icons.Default.Archive, null, tint = ink)
-                        Text(label, style = MaterialTheme.typography.labelMedium, color = ink)
-                    }
-                }
-            }) {
-            Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface)) { content() }
+            }
+            Box(Modifier.fillMaxWidth()
+                .offset { IntOffset((if (rtl) -offset else offset).roundToInt(), 0) }
+                .anchoredDraggable(state = state, reverseDirection = rtl, orientation = Orientation.Horizontal,
+                    flingBehavior = AnchoredDraggableDefaults.flingBehavior(state, positionalThreshold = { distance -> distance * .5f }))
+                .background(MaterialTheme.colorScheme.surface)) { content() }
         }
     }
 }

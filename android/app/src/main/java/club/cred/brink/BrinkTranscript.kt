@@ -18,6 +18,7 @@ internal fun TranscriptPanel(episode: Episode, state: BrinkState, model: BrinkVi
     val haptic = LocalBrinkHaptic.current
     var query by rememberSaveable(episode.id) { mutableStateOf("") }
     val matches = remember(state.transcript, query) { state.transcript.filter { query.isBlank() || it.text.contains(query, true) } }
+    val live = LocalBrinkPlaybackPosition.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         when {
             state.transcriptLoading -> item { BrinkLoadingIndicator() }
@@ -30,7 +31,7 @@ internal fun TranscriptPanel(episode: Episode, state: BrinkState, model: BrinkVi
                 item { OutlinedTextField(value = query, onValueChange = { query = it }, label = { Text("Find in transcript") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
                 if (matches.isEmpty()) item { Text("No matching text") }
                 itemsIndexed(matches, key = { index, cue -> "${cue.startMs}-$index" }) { _, cue ->
-                    val active = state.positionMs >= cue.startMs && state.positionMs < cue.endMs
+                    val active by remember(cue, live) { derivedStateOf { live.value >= cue.startMs && live.value < cue.endMs } }
                     Card(onClick = { haptic(false); model.seek(cue.startMs) }, modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(containerColor = if (active) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLow)) {
                         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

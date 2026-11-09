@@ -68,6 +68,8 @@ internal object BrinkAutoQueueStore {
     fun mode(context: Context, showId: String): BrinkAutoQueueMode = repository(context).rules().first.modes[showId] ?: BrinkAutoQueueMode.Off
     fun setMode(context: Context, showId: String, mode: BrinkAutoQueueMode, epoch: Long): Boolean = repository(context).setMode(showId, mode, epoch)
     fun setLimit(context: Context, limit: Int, epoch: Long): Boolean = repository(context).setLimit(limit, epoch)
+    fun setLimitBehaviour(context: Context, behaviour: BrinkAutoQueueLimitBehaviour, epoch: Long): Boolean =
+        repository(context).setLimitBehaviour(behaviour, epoch)
     fun reconcileFollowed(context: Context, followed: Set<String>, epoch: Long): Boolean = repository(context).reconcileFollowed(followed, epoch)
     fun baselineAndEnqueue(context: Context, showId: String, episodes: List<Episode>, eligibility: BrinkAutoQueueEligibility,
         epoch: Long, generation: String, expectedRulesRevision: Long, now: Long = System.currentTimeMillis()): AdmissionResult? =
@@ -90,7 +92,10 @@ internal object BrinkAutoQueueStore {
             require(id.isNotBlank() && id.length <= 4096)
             if (mode != BrinkAutoQueueMode.Off) modes.put(id, mode.name)
         }
-        return JSONObject().put("version", 1).put("limit", value.settings.limit).put("modes", modes).also {
+        return JSONObject().put("version", 1).put("limit", value.settings.limit).put("modes", modes).apply {
+            // Optional field: older readers ignore it and keep the safe Stop adding behaviour.
+            if (value.settings.limitBehaviour != BrinkAutoQueueLimitBehaviour.StopAdding) put("limitBehaviour", value.settings.limitBehaviour.name)
+        }.also {
             require(it.toString().toByteArray(Charsets.UTF_8).size <= MAX_RULE_BYTES - 128) { "Automatic queue rules are too large" }
         }
     }
@@ -99,7 +104,10 @@ internal object BrinkAutoQueueStore {
         require(value.opt("version") is Number && (value.get("version") as Number).toDouble() == 1.0)
         val rawLimit = value.get("limit")
         require(rawLimit is Number && rawLimit.toDouble() == rawLimit.toInt().toDouble())
-        val settings = BrinkAutoQueueSettings(rawLimit.toInt()).validated()
+        val rawBehaviour = value.opt("limitBehaviour")
+        require(rawBehaviour == null || rawBehaviour is String) { "Invalid automatic queue limit behaviour" }
+        val settings = BrinkAutoQueueSettings(rawLimit.toInt(),
+            (rawBehaviour as String?)?.let(BrinkAutoQueueLimitBehaviour::valueOf) ?: BrinkAutoQueueLimitBehaviour.StopAdding).validated()
         val rows = value.getJSONObject("modes")
         require(rows.length() <= MAX_RULE_SHOWS)
         val modes = linkedMapOf<String, BrinkAutoQueueMode>()
@@ -209,7 +217,16 @@ internal object BrinkAutoQueueStore {
             if (!records.validEpoch(epoch)) return@transaction false
             val before = device(); val (old, revision) = rules()
             if (old.settings.limit != limit) {
-                saveRules(old.copy(settings = BrinkAutoQueueSettings(limit)), Math.addExact(revision, 1))
+                saveRules(old.copy(settings = old.settings.copy(limit = limit)), Math.addExact(revision, 1))
+                publish(before)
+            }
+            true
+        }
+        fun setLimitBehaviour(behaviour: BrinkAutoQueueLimitBehaviour, epoch: Long): Boolean = records.transaction {
+            if (!records.validEpoch(epoch)) return@transaction false
+            val before = device(); val (old, revision) = rules()
+            if (old.settings.limitBehaviour != behaviour) {
+                saveRules(old.copy(settings = old.settings.copy(limitBehaviour = behaviour)), Math.addExact(revision, 1))
                 publish(before)
             }
             true

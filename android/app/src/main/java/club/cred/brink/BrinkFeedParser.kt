@@ -1,5 +1,9 @@
 package club.cred.brink
 
+import org.json.JSONObject
+
+import org.json.JSONArray
+
 import org.xml.sax.Attributes
 import org.xml.sax.InputSource
 import org.xml.sax.SAXException
@@ -121,6 +125,9 @@ object BrinkFeedParser {
         private var capture: Capture? = null
         private val values = linkedMapOf<String, String>()
         private var showImage = ""
+        private var fundingUrl = ""
+        private var podrollDepth = -1
+        private val podroll = JSONArray()
         private val episodes = arrayListOf<Parsed>()
         private val audioIndex = HashMap<String, Existing>()
         private val guidIndex = HashMap<String, Existing>()
@@ -172,6 +179,8 @@ object BrinkFeedParser {
                         else if (showImage.isBlank()) showImage = image
                     }
                     "transcript" -> if (current != null && attrs.attr("url").isNotBlank()) current.transcripts += attrs.attr("url")
+                    "funding" -> if (current == null && fundingUrl.isBlank()) fundingUrl = attrs.attr("url")
+                    "podroll" -> if (current == null) podrollDepth = depth
                     "chapters" -> if (current != null && current.chaptersUrl.isBlank()) current.chaptersUrl = attrs.attr("url")
                 }
                 if (current != null && tag == "season" && uri in setOf(
@@ -182,6 +191,9 @@ object BrinkFeedParser {
                     val rich = tag in setOf("description", "encoded", "summary", "content")
                     capture = Capture(tag, depth, if (rich) 500_000 else 20_000, rich)
                 }
+            } else if (tag == "remoteitem" && current == null && podrollDepth > 0 && depth == podrollDepth + 1 && podroll.length() < BrinkShowLinksPolicy.MAX_PODROLL) {
+                val feed = attrs.attr("feedUrl").ifBlank { attrs.attr("feedurl") }
+                if (feed.isNotBlank()) podroll.put(JSONObject().put("feedUrl", feed).put("title", attrs.attr("title")))
             } else if (tag == "url" && depth == base + 2) {
                 capture = Capture("image-url", depth, 20_000, false)
             } else if (tag == "chapter" && current != null && depth == current.depth + 2) {
@@ -203,6 +215,7 @@ object BrinkFeedParser {
                     capture = null
                 } else if (depth > active.depth && active.rich) active.append("</$tag>")
             }
+            if (depth == podrollDepth) podrollDepth = -1
             if (item?.depth == depth && (tag == "item" || tag == "entry")) {
                 finish(requireNotNull(item)); item = null
             }
@@ -239,7 +252,9 @@ object BrinkFeedParser {
                 ?: BrinkChapterArtworkPolicy.resolveUrl(original.artworkUrl, original.feedUrl).orEmpty()
             return original.copy(artwork = BrinkArtworkFallback.forShow(original.id), title = title, publisher = values["author"].orEmpty().ifBlank { values["managingeditor"].orEmpty().ifBlank { original.publisher } },
                 description = clean(values["description"].orEmpty().ifBlank { values["subtitle"].orEmpty() }).ifBlank { original.description },
-                artworkUrl = image, episodes = episodes.map { parsed -> parsed.episode.copy(showTitle = title,
+                artworkUrl = image, link = BrinkShowLinksPolicy.web(values["link"].orEmpty()).ifBlank { original.link },
+                fundingUrl = BrinkShowLinksPolicy.web(fundingUrl).ifBlank { original.fundingUrl },
+                podroll = BrinkShowLinksPolicy.podroll(podroll).ifEmpty { original.podroll }, episodes = episodes.map { parsed -> parsed.episode.copy(showTitle = title,
                     artworkUrl = if (parsed.usesShowArtwork) image else parsed.episode.artworkUrl) }.distinctBy { it.id }.sortedByDescending { it.publishedAt })
         }
     }

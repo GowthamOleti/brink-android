@@ -71,8 +71,15 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     val selection = rememberBrinkEpisodeSelection("downloads:$filter")
     val shownIds = remember(page) { page.map { it.episodeId } }
     LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
-    val offline = presentations.values.count { it.phase == PocketDownloadPhase.Downloaded }
-    val storedBytes = state.downloads.values.filter { presentations[it.episodeId]?.phase == PocketDownloadPhase.Downloaded }.sumOf { it.bytes }
+    // One pass per downloads change, instead of separate scans for the header and each filter chip.
+    val filterCounts = remember(presentations) { PocketDownloadFilter.entries.associateWith { option -> presentations.values.count(option::includes) } }
+    val stored = remember(state.downloads, presentations) {
+        var count = 0; var bytes = 0L
+        for (download in state.downloads.values) if (presentations[download.episodeId]?.phase == PocketDownloadPhase.Downloaded) { count++; bytes += download.bytes }
+        count to bytes
+    }
+    val offline = stored.first
+    val storedBytes = stored.second
     Column(Modifier.fillMaxSize()) {
     if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
         BrinkBulkSelectionBar(selection, state, model, shownIds)
@@ -102,7 +109,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
         item {
             LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(PocketDownloadFilter.entries) { option ->
-                    val count = presentations.values.count(option::includes)
+                    val count = filterCounts[option] ?: 0
                     FilterChip(selected = filter == option, onClick = { feedback(BrinkHaptic.Selection); filter = option },
                         shapes = FilterChipDefaults.shapes(), label = { Text("${option.label} · $count") })
                 }
@@ -165,7 +172,8 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     if (repair) BrinkDownloadRepairSheet(state.loaded && !state.restoring && !state.loadFailed) { repair = false }
     management?.let { action ->
         val candidates = state.downloads.values.filter { download ->
-            BrinkDownloadManagementPolicy.matches(action, download.status, download.pendingSlot, download.episodeId in state.completed)
+            BrinkDownloadManagementPolicy.matches(action, download.status, download.pendingSlot, download.episodeId in state.completed,
+                (state.resumes[download.episodeId]?.positionMs ?: 0) > 0)
         }
         val bytes = candidates.sumOf { it.bytes.coerceAtLeast(0) }
         AlertDialog(onDismissRequest = { management = null }, title = { Text("${brinkDownloadManagementLabel(action)}?") },
@@ -189,4 +197,6 @@ private fun brinkDownloadManagementLabel(action: BrinkDownloadManagementAction):
     BrinkDownloadManagementAction.RetryFailed -> "Retry failed downloads"
     BrinkDownloadManagementAction.DeletePlayed -> "Delete played downloads"
     BrinkDownloadManagementAction.DeleteAll -> "Delete all downloads"
+    BrinkDownloadManagementAction.DeleteUnplayed -> "Delete unplayed downloads"
+    BrinkDownloadManagementAction.DeleteInProgress -> "Delete in-progress downloads"
 }

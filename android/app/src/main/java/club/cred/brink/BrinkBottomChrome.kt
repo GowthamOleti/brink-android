@@ -97,6 +97,7 @@ internal fun BrinkBottomChrome(
     onSkipForward: () -> Unit,
     onQueue: () -> Unit,
     modifier: Modifier = Modifier,
+    onMore: (() -> Unit)? = null,
 ) {
     val compact = state.compact
     val transition = updateTransition(compact, label = "Bottom chrome mode")
@@ -127,7 +128,7 @@ internal fun BrinkBottomChrome(
                     MaterialTheme(colorScheme = playerColors ?: MaterialTheme.colorScheme) {
                         PocketMiniPlayer(title = current.title, subtitle = current.showTitle, playing = playing, buffering = buffering,
                             queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(false) },
-                            enabled = !compact, onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue)
+                            enabled = !compact, onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue, onLongPress = onMore)
                     }
                 }
                 BrinkNavigationToolbar(selected = selectedTab, onSelect = select, enabled = !compact)
@@ -144,7 +145,7 @@ internal fun BrinkBottomChrome(
                         PocketMiniPlayer(title = current.title, subtitle = current.showTitle, playing = playing, buffering = buffering,
                             queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(true) },
                             compact = true, inset = false, enabled = compact, modifier = Modifier.weight(1f),
-                            onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue)
+                            onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue, onLongPress = onMore)
                     }
                 }
             }

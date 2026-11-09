@@ -49,7 +49,8 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
         viewModelScope.launch {
             try {
                 val result = Identity.getAuthorizationClient(getApplication<Application>())
-                    .authorize(BrinkDriveBackup.authorization(mutable.value.account)).await()
+                    // A signed-in listener skips Drive's account picker; their Google account is preselected.
+                    .authorize(BrinkDriveBackup.authorization(mutable.value.account ?: BrinkGoogleAccounts.email(getApplication()))).await()
                 if (result.hasResolution()) {
                     val intent = result.pendingIntent ?: error("Google authorization could not open")
                     mutable.update { it.copy(resolution = IntentSenderRequest.Builder(intent.intentSender).build()) }
@@ -81,6 +82,9 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
             val email = client.accountEmail()
             val previous = mutable.value.account
             check(previous == null || previous.equals(email, ignoreCase = true)) { "Reconnect the selected Google account" }
+            if (previous == null) BrinkGoogleAccounts.email(getApplication())?.let { signedIn ->
+                check(signedIn.equals(email, ignoreCase = true)) { "Connect Google Drive with $signedIn, the account you signed in with" }
+            }
             val backups = client.backups()
             // Connecting only discovers recovery points. It never overwrites them with an empty library.
             if (previous == null) prefs.edit().putString("account", email).remove("problem").apply()

@@ -16,7 +16,7 @@ import kotlinx.coroutines.withContext
 
 /** Sample a small cached Coil image once per artwork, never on playback-position updates. */
 @Composable
-internal fun rememberPlayerColors(episode: Episode): ColorScheme = rememberArtworkColors(episode.artwork, episode.artworkUrl)
+internal fun rememberPlayerColors(episode: Episode): ColorScheme = rememberArtworkColors(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player))
 
 @Composable
 internal fun rememberArtworkColors(resource: Int, artworkUrl: String): ColorScheme {

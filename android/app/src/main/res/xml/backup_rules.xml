@@ -6,4 +6,5 @@
     <exclude domain="database" path="exoplayer_internal.db-shm" />
     <exclude domain="sharedpref" path="brink-downloads.xml" />
         <exclude domain="sharedpref" path="brink-drive.xml" />
+        <exclude domain="sharedpref" path="brink-account.xml" />
 </full-backup-content>

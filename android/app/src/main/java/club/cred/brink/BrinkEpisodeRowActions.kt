@@ -23,7 +23,7 @@ internal object BrinkEpisodeRowPolicy {
             })
 
     fun queue(state: BrinkState, id: String): PocketCastsQueueRowAction? = PocketCastsEpisodeRowActions.queue(
-        state.current?.id == id, id in state.queue, state.playbackSettings.queueSwipeDefault == BrinkQueueSwipeDefault.Next)
+        state.current?.id == id, id in state.queueSet, state.playbackSettings.queueSwipeDefault == BrinkQueueSwipeDefault.Next)
 
     fun label(action: PocketCastsEpisodeRowAction): String = when (action) {
         PocketCastsEpisodeRowAction.Play -> "Play"

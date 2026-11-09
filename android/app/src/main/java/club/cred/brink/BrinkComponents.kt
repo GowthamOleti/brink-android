@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import club.cred.brink.thirdparty.PocketCastsQueueRowAction
+
 import coil3.compose.AsyncImage
 import club.cred.brink.thirdparty.PocketEpisodeRow
 import club.cred.brink.thirdparty.PocketCastsEpisodeRowAction
@@ -18,6 +20,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -59,7 +62,7 @@ internal fun PrimaryAction(label: String, icon: ImageVector, modifier: Modifier 
 internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp, artworkUrl: String = "",
     elevation: Dp = 0.dp, contentScale: ContentScale = ContentScale.Crop, onClick: (() -> Unit)? = null, label: String = "Open podcast show", cornerRadius: Dp = 8.dp, fallbackArtworkUrl: String = "") {
     val feedback = LocalBrinkFeedback.current
-    key(artwork, artworkUrl, fallbackArtworkUrl) {
+    key(artwork, artworkUrl, fallbackArtworkUrl, LocalBrinkArtworkGeneration.current) {
         var fallback by remember { mutableIntStateOf(0) }
         var loading by remember { mutableStateOf(true) }
         Box(modifier.size(size).shadow(elevation, RoundedCornerShape(cornerRadius)).clip(RoundedCornerShape(cornerRadius))
@@ -120,9 +123,26 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
     }
     val downloadStatus = state.downloads[episode.id]?.status
     val duration = if (episode.durationSeconds > 0) "${episode.durationSeconds / 60} min" else "Duration unavailable"
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val leadingTray = buildList {
+        if (queueSwipe != null && queueSwipeLabel != null) add(BrinkSwipeAction(queueSwipeLabel,
+            if (queueSwipe == PocketCastsQueueRowAction.Remove) Icons.Default.RemoveCircleOutline else Icons.AutoMirrored.Filled.QueueMusic) { model?.episodeQueueSwipe(episode) })
+        when (queueSwipe) {
+            PocketCastsQueueRowAction.Next -> add(BrinkSwipeAction("Play last", Icons.Default.PlaylistAdd) { model?.enqueue(episode, next = false) })
+            PocketCastsQueueRowAction.Last -> add(BrinkSwipeAction("Play next", Icons.Default.PlaylistPlay) { model?.enqueue(episode, next = true) })
+            else -> Unit
+        }
+    }
+    val trailingTray = buildList {
+        archiveSwipeLabel?.let { label -> add(BrinkSwipeAction(label, if (label == "Unarchive") Icons.Default.Unarchive else Icons.Default.Archive, ::archiveEpisode)) }
+        if (episode.link.startsWith("https://") || episode.audio.startsWith("https://")) add(BrinkSwipeAction("Share", Icons.Default.Share) {
+            context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                type = "text/plain"; putExtra(android.content.Intent.EXTRA_TEXT, "${episode.title} — ${episode.showTitle}\n${episode.link.ifBlank { episode.audio }}")
+            }, "Share episode"))
+        })
+    }
     BrinkEpisodeSwipe(enabled = model != null && !selectionMode && state.loaded && selectionEnabled && state.connected,
-        episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), queueLabel = queueSwipeLabel, archiveLabel = archiveSwipeLabel,
-        onQueue = { model?.episodeQueueSwipe(episode) }, onArchive = ::archiveEpisode) {
+        episodeId = episode.id, epoch = BrinkStorage.restoreEpoch(), leading = leadingTray, trailing = trailingTray) {
     Column {
     PocketEpisodeRow(
         title = episode.title, header = episode.showTitle,
@@ -135,13 +155,13 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
             downloadStatus == DownloadManager.STATUS_FAILED -> "Download failed · $duration"
             else -> duration
         },
-        active = active, inQueue = episode.id in state.queue,
+        active = active, inQueue = episode.id in state.queueSet,
         downloaded = state.downloads[episode.id]?.status == DownloadManager.STATUS_SUCCESSFUL,
         completed = episode.id in state.completed, enabled = if (selectionMode) selectionEnabled else state.connected && selectionEnabled,
         selected = selected,
         onLongClick = selection?.let { { if (selectionEnabled) { feedback(BrinkHaptic.Selection); it.start(episode.id) } } },
         onClick = { if (selectionMode) selectEpisode() else { haptic(false); onPlay() } },
-        artwork = { Cover(episode.artwork, size = 56.dp, artworkUrl = episode.artworkUrl,
+        artwork = { Cover(episode.artwork, size = 56.dp, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists),
             onClick = if (selectionMode) ::selectEpisode else onShow,
             label = if (selectionMode) "Select ${episode.title}" else "Open ${episode.showTitle}") },
         trailing = {
@@ -169,8 +189,8 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
                         onClick = { haptic(true); menu = false; model.enqueue(episode, true) })
                     if (model != null) DropdownMenuItem(text = { Text("Play last") }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; model.enqueue(episode, false) })
-                    DropdownMenuItem(text = { Text(if (episode.id in state.queue) "Remove from Up Next" else "Add to Up Next") }, enabled = state.connected && selectionEnabled,
-                        onClick = { haptic(true); menu = false; if (episode.id in state.queue && model != null) model.removeQueued(episode.id) else onQueue() })
+                    DropdownMenuItem(text = { Text(if (episode.id in state.queueSet) "Remove from Up Next" else "Add to Up Next") }, enabled = state.connected && selectionEnabled,
+                        onClick = { haptic(true); menu = false; if (episode.id in state.queueSet && model != null) model.removeQueued(episode.id) else onQueue() })
                     DropdownMenuItem(text = { Text(if (episode.id in state.liked) "Unlike episode" else "Like episode") }, enabled = selectionEnabled,
                         onClick = { haptic(true); menu = false; onLike() })
                     if (model != null) {
@@ -214,7 +234,7 @@ internal fun EpisodeRail(episodes: List<Episode>, state: BrinkState, onPlay: (Ep
         items(episodes, key = { it.id }) { episode ->
             Card(onClick = { haptic(false); onShow(episode.showId) }, modifier = Modifier.width(176.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                Cover(episode.artwork, artworkUrl = episode.artworkUrl,
+                Cover(episode.artwork, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Lists),
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f), size = 176.dp, onClick = { onShow(episode.showId) })
                 Column(Modifier.padding(top = 10.dp, bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(episode.showTitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -231,9 +251,8 @@ internal fun EpisodeRail(episodes: List<Episode>, state: BrinkState, onPlay: (Ep
 internal fun EmptyCollection(title: String, message: String, icon: ImageVector = Icons.Default.Headphones) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = MaterialTheme.shapes.extraLarge) {
-            Icon(icon, null, Modifier.padding(20.dp).size(32.dp))
-        }
+        BrinkShapedIcon(icon, BrinkShapes.EmptyState, containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer, size = 72.dp)
         Text(title, style = MaterialTheme.typography.titleLarge)
         Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

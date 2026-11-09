@@ -21,9 +21,8 @@ internal fun BrinkSettingsSection(title: String, subtitle: String? = null, conte
             Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), content = content)
-        }
+        // Expressive segmented group: each row is its own rounded segment with a 2dp seam.
+        BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth(), content = content)
     }
 }
 
@@ -89,8 +88,10 @@ internal fun BrinkSettingsSpeed(value: Float, enabled: Boolean, change: (Float) 
 internal fun BrinkSettingsAction(title: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
     enabled: Boolean = true, onClick: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
-    ListItem(content = { Text(title) }, supportingContent = { Text(subtitle) }, leadingContent = { Icon(icon, null) },
-        trailingContent = { Icon(Icons.Default.ChevronRight, null) }, enabled = enabled, modifier = Modifier.heightIn(min = 64.dp),
+    ListItem(content = { Text(title) }, supportingContent = { Text(subtitle) },
+        leadingContent = { BrinkShapedIcon(icon, MaterialShapes.Circle, MaterialTheme.colorScheme.secondaryContainer,
+            MaterialTheme.colorScheme.onSecondaryContainer, size = 40.dp) },
+        trailingContent = { Icon(Icons.Default.ChevronRight, null) }, enabled = enabled, modifier = Modifier.heightIn(min = 72.dp),
         onClick = { feedback(BrinkHaptic.Press); onClick() },
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
 }

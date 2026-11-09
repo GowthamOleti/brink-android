@@ -49,6 +49,15 @@ internal object BrinkAudioCache {
             opened
         } catch (_: Exception) { unavailable = true; null }
     }
+    /** Bytes held by the temporary stream cache; call off the main thread. */
+    fun usage(context: Context): Long = runCatching { obtain(context.applicationContext)?.cacheSpace ?: 0L }.getOrDefault(0L)
+    /** Removes every cached resource not currently locked by playback; returns false when something was kept. */
+    fun clear(context: Context): Boolean {
+        val cache = obtain(context.applicationContext) ?: return true
+        var complete = true
+        for (key in cache.keys.toList()) try { cache.removeResource(key) } catch (_: Exception) { complete = false }
+        return complete && cache.cacheSpace == 0L
+    }
     fun factory(context: Context, upstream: DataSource.Factory): DataSource.Factory {
         val app = context.applicationContext
         return BrinkCachingDataSourceFactory(upstream, { obtain(app) },

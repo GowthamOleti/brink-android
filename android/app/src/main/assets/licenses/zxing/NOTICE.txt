@@ -1,0 +1,5 @@
+ZXing ("Zebra Crossing") core 3.5.3
+https://github.com/zxing/zxing
+Copyright (C) ZXing authors
+Licensed under the Apache License, Version 2.0 (see LICENSE.txt).
+Used unmodified to encode QR codes for share links.

@@ -8,6 +8,11 @@ internal object BrinkCatalogCodec {
     fun header(show: Show): JSONObject = JSONObject().put("id", show.id).put("title", show.title)
         .put("publisher", show.publisher).put("category", show.category).put("description", show.description)
         .put("artwork", show.artwork).put("feedUrl", show.feedUrl).put("artworkUrl", show.artworkUrl)
+        .apply {
+            if (show.link.isNotBlank()) put("link", show.link)
+            if (show.fundingUrl.isNotBlank()) put("fundingUrl", show.fundingUrl)
+            if (show.podroll.isNotEmpty()) put("podroll", JSONArray().apply { show.podroll.forEach { put(JSONObject().put("feedUrl", it.feedUrl).put("title", it.title)) } })
+        }
 
     fun episode(episode: Episode): JSONObject = JSONObject().put("id", episode.id).put("showId", episode.showId)
         .put("title", episode.title).put("showTitle", episode.showTitle).put("description", episode.description)
@@ -26,7 +31,8 @@ internal object BrinkCatalogCodec {
     fun show(header: JSONObject, episodes: List<Episode>): Show = Show(
         header.getString("id"), header.getString("title"), header.optString("publisher"), header.optString("category"),
         header.optString("description"), BrinkArtworkFallback.forShow(header.getString("id")), episodes,
-        header.optString("feedUrl"), header.optString("artworkUrl"))
+        header.optString("feedUrl"), header.optString("artworkUrl"), header.optString("link"), header.optString("fundingUrl"),
+        BrinkShowLinksPolicy.podroll(header.optJSONArray("podroll")))
 
     @Suppress("UNUSED_PARAMETER") // Legacy episodes carry their own required showId/showTitle; never synthesize or rewrite IDs.
     fun episode(json: JSONObject, header: JSONObject, detailsLoaded: Boolean = true): Episode {
@@ -73,5 +79,19 @@ internal object BrinkCatalogCodec {
     fun legacyShow(json: JSONObject): Show {
         val entries = json.optJSONArray("episodes") ?: JSONArray()
         return show(json, List(entries.length()) { episode(entries.getJSONObject(it), json) })
+    }
+}
+
+/** Website/funding/podroll links are publisher data: https only, bounded, never fetched until tapped. */
+internal object BrinkShowLinksPolicy {
+    const val MAX_PODROLL = 50
+    fun web(raw: String): String = raw.trim().takeIf { it.length <= 4096 && it.startsWith("https://", true) }.orEmpty()
+    fun podroll(rows: JSONArray?): List<BrinkPodrollItem> {
+        if (rows == null) return emptyList()
+        return (0 until minOf(rows.length(), MAX_PODROLL)).mapNotNull { index ->
+            val row = rows.optJSONObject(index) ?: return@mapNotNull null
+            val url = row.optString("feedUrl").trim().let { if (it.startsWith("http://", true)) "https://" + it.substring(7) else it }
+            web(url).takeIf { it.isNotEmpty() }?.let { BrinkPodrollItem(it, row.optString("title").trim().take(200)) }
+        }.distinctBy { it.feedUrl }
     }
 }

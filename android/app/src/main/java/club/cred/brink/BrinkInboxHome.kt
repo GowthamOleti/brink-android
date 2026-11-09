@@ -46,7 +46,8 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val priorities = remember(state.showPreferences) { state.showPreferences.filterValues { it.priority }.keys }
     val hero = remember(episodes, state.resumes, state.completed, priorities) { BrinkInboxPolicy.carousel(episodes, state.resumes, state.completed, priorities) }
     val currentId = state.current?.id
-    val startedCurrent = state.positionMs > 0
+    val livePosition = LocalBrinkPlaybackPosition.current
+    val startedCurrent by remember(livePosition) { derivedStateOf { livePosition.value > 0 } }
     val unfinished = remember(byId, state.resumes, state.completed, currentId, startedCurrent) {
         BrinkInboxPolicy.continueListening(byId, state.resumes, state.completed, currentId, if (startedCurrent) 1 else 0)
     }
@@ -218,7 +219,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
 @Composable
 private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier,
     openEpisode: () -> Unit, openShow: () -> Unit, play: () -> Unit) {
-    val palette = rememberCarouselColors(episode.artwork, episode.artworkUrl)
+    val palette = rememberCarouselColors(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home))
     val backdrop = LocalBrinkHomeBackdrop.current
     SideEffect { backdrop?.publishHeroColor(episode.id, palette.background) }
     val haptic = LocalBrinkHaptic.current
@@ -229,7 +230,7 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
             colors = CardDefaults.cardColors(containerColor = palette.background),
             border = BorderStroke(1.dp, palette.onSurface.copy(alpha = .12f))) {
             Box(Modifier.fillMaxWidth().padding(start = edgePadding, top = edgePadding, end = edgePadding), contentAlignment = Alignment.Center) {
-                Cover(episode.artwork, artworkUrl = episode.artworkUrl, size = 340.dp, onClick = openShow,
+                Cover(episode.artwork, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home), size = 340.dp, onClick = openShow,
                     cornerRadius = 20.dp, contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f))
             }
@@ -250,26 +251,29 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
 
 @Composable
 private fun InboxResume(episode: Episode, state: BrinkState, model: BrinkViewModel, open: () -> Unit, show: () -> Unit, play: () -> Unit) {
-    val position = if (episode.id == state.current?.id) state.positionMs else state.resumes[episode.id]?.positionMs ?: 0
-    val duration = if (episode.id == state.current?.id && state.durationMs > 0) state.durationMs else episode.durationSeconds * 1000
+    val current = episode.id == state.current?.id
+    val live = LocalBrinkPlaybackPosition.current
+    val saved = state.resumes[episode.id]?.positionMs ?: 0L
+    val duration = if (current && state.durationMs > 0) state.durationMs else episode.durationSeconds * 1000
+    val position = remember(current, live, saved) { { if (current) live.value else saved } }
+    // Whole minutes only change about once a minute; the bar itself reads the position while drawing.
+    val minutesLeft by remember(position, duration) { derivedStateOf { position().let { if (duration > it) (duration - it) / 60_000 else -1L } } }
     val haptic = LocalBrinkHaptic.current
     Card(onClick = { haptic(false); open() }, modifier = Modifier.width(244.dp), shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(Modifier.padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Cover(episode.artwork, size = 52.dp, artworkUrl = episode.artworkUrl, onClick = show)
+                Cover(episode.artwork, size = 52.dp, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home), onClick = show)
                 Text(episode.showTitle, Modifier.weight(1f).clickable { haptic(false); show() },
                     style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             Text(episode.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold,
                 minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
             BrinkListeningProgress(position, duration)
-            FilledTonalButton(onClick = { haptic(false); if (episode.id == state.current?.id && state.playing) model.togglePlayback() else play() },
-                shapes = ButtonDefaults.shapes(), enabled = state.connected) {
-                Icon(if (episode.id == state.current?.id && state.playing) Icons.Default.Pause else Icons.Default.PlayArrow, null)
-                Spacer(Modifier.width(6.dp)); Text(if (episode.id == state.current?.id && state.playing) "Pause" else "Resume")
-                if (duration > position) Text(" · ${(duration - position) / 60_000} min left", style = MaterialTheme.typography.labelSmall)
-            }
+            if (minutesLeft >= 0) Text("$minutesLeft min left", style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // Connected Resume + Download, the same native group as Inbox cards, sized for the narrow rail card.
+            BrinkEpisodeButtons(episode, state, model, play, playLabel = "Resume", showQueue = false, height = 48.dp)
         }
     }
 }
@@ -278,7 +282,7 @@ private fun InboxResume(episode: Episode, state: BrinkState, model: BrinkViewMod
 private fun InboxEpisodeCard(episode: Episode, state: BrinkState, model: BrinkViewModel, open: () -> Unit, show: () -> Unit, play: () -> Unit) {
     val haptic = LocalBrinkHaptic.current
     val feedback = LocalBrinkFeedback.current
-    val actionColors = rememberInboxButtonColors(episode.artwork, episode.artworkUrl)
+    val actionColors = rememberInboxButtonColors(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home))
     var menu by remember { mutableStateOf(false) }
     val cardRadius = 32.dp
     val cardInset = 12.dp
@@ -287,7 +291,7 @@ private fun InboxEpisodeCard(episode: Episode, state: BrinkState, model: BrinkVi
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(Modifier.padding(cardInset), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Cover(episode.artwork, size = 64.dp, cornerRadius = cardRadius - cardInset, artworkUrl = episode.artworkUrl, onClick = show)
+                Cover(episode.artwork, size = 64.dp, cornerRadius = cardRadius - cardInset, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home), onClick = show)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(episode.showTitle, Modifier.clickable { haptic(false); show() }, style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)

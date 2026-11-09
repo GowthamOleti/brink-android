@@ -31,9 +31,41 @@ private fun chapterDuration(episode: Episode, state: BrinkState): Long =
     else episode.durationSeconds.coerceIn(0L, Long.MAX_VALUE / 1000) * 1000
 
 /** Only the active episode's current chapter may supply its artwork. Root owns episode fallback. */
-internal fun playerChapterArtworkUrl(episode: Episode, state: BrinkState): String? {
+internal fun playerChapterArtworkUrl(episode: Episode, state: BrinkState, positionMs: Long): String? {
     if (state.current?.id != episode.id) return null
-    return BrinkChapterArtworkPolicy.activeArtwork(chapterSource(episode, state), state.positionMs, chapterDuration(episode, state))
+    return BrinkChapterArtworkPolicy.activeArtwork(chapterSource(episode, state), positionMs, chapterDuration(episode, state))
+}
+
+/** Chapter artwork that invalidates its caller only when the active chapter's image changes, not every tick. */
+@Composable
+internal fun rememberPlayerChapterArtworkUrl(episode: Episode?, state: BrinkState): String? {
+    val position = LocalBrinkPlaybackPosition.current
+    val latestEpisode by rememberUpdatedState(episode)
+    val latestState by rememberUpdatedState(state)
+    val artwork by remember(position) { derivedStateOf { latestEpisode?.let { playerChapterArtworkUrl(it, latestState, position.value) } } }
+    return artwork
+}
+
+/**
+ * Which chapter is active, with the ticking elapsed/remaining shares zeroed so the caller only
+ * recomposes on chapter changes. Read the live share through [rememberChapterElapsed].
+ */
+@Composable
+private fun rememberChapterProgress(episode: Episode, state: BrinkState, timeline: BrinkChapterTimeline): BrinkChapterProgress {
+    val position = LocalBrinkPlaybackPosition.current
+    val active = state.current?.id == episode.id
+    val progress by remember(position, timeline, active) { derivedStateOf {
+        timeline.at(if (active) position.value else 0L).copy(elapsed = 0f, remaining = 0f)
+    } }
+    return progress
+}
+
+/** Live share of the active chapter, for draw-phase progress lambdas. */
+@Composable
+private fun rememberChapterElapsed(episode: Episode, state: BrinkState, timeline: BrinkChapterTimeline): () -> Float {
+    val position = LocalBrinkPlaybackPosition.current
+    val active = state.current?.id == episode.id
+    return remember(position, timeline, active) { { timeline.at(if (active) position.value else 0L).elapsed } }
 }
 
 internal fun hasPlayerChapters(episode: Episode, state: BrinkState): Boolean =
@@ -51,7 +83,8 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
     val source = chapterSource(episode, state)
     val duration = chapterDuration(episode, state)
     val timeline = remember(source, duration) { BrinkChapterTimeline(source, duration) }
-    val progress = timeline.at(if (state.current?.id == episode.id) state.positionMs else 0L)
+    val progress = rememberChapterProgress(episode, state, timeline)
+    val elapsed = rememberChapterElapsed(episode, state, timeline)
     var sheet by remember(episode.id) { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
     val title = progress.current?.title?.ifBlank { "Chapter ${progress.index + 1}" } ?: episode.title
@@ -60,7 +93,7 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ChapterArrow(previous = true, enabled = state.connected && progress.previous != null,
-            progress = progress.elapsed, chapter = progress.previous) {
+            progress = elapsed, chapter = progress.previous) {
             progress.previous?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
         }
         TextButton(onClick = { feedback(BrinkHaptic.Press); sheet = true }, modifier = Modifier.weight(1f)
@@ -79,7 +112,7 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
             }
         }
         ChapterArrow(previous = false, enabled = state.connected && progress.next != null,
-            progress = progress.elapsed, chapter = progress.next) {
+            progress = elapsed, chapter = progress.next) {
             progress.next?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
         }
     }
@@ -87,10 +120,10 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
 }
 
 @Composable
-private fun ChapterArrow(previous: Boolean, enabled: Boolean, progress: Float,
+private fun ChapterArrow(previous: Boolean, enabled: Boolean, progress: () -> Float,
     chapter: Chapter?, onClick: () -> Unit) {
     Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
-        if (!previous) CircularProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxSize().clearAndSetSemantics { },
+        if (!previous) CircularProgressIndicator(progress = progress, modifier = Modifier.fillMaxSize().clearAndSetSemantics { },
             color = MaterialTheme.colorScheme.primary.copy(alpha = if (enabled) 1f else .38f),
             trackColor = MaterialTheme.colorScheme.primaryContainer)
         FilledTonalIconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(48.dp)
@@ -108,7 +141,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
     val source = chapterSource(episode, state)
     val duration = chapterDuration(episode, state)
     val timeline = remember(source, duration) { BrinkChapterTimeline(source, duration) }
-    val progress = timeline.at(if (state.current?.id == episode.id) state.positionMs else 0L)
+    val progress = rememberChapterProgress(episode, state, timeline)
     val loading = state.chaptersEpisodeId != episode.id || state.chaptersLoading
     val error = state.chaptersError.takeIf { state.chaptersEpisodeId == episode.id }
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -119,7 +152,12 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.fillMaxWidth().heightIn(max = height)) {
             Text("Chapters", style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.padding(horizontal = 24.dp).padding(bottom = 16.dp))
+                modifier = Modifier.padding(horizontal = 24.dp))
+            Text(if (state.chaptersEpisodeId == episode.id && state.skippedChapters.isNotEmpty())
+                "${state.skippedChapters.size} skipped. Clear a checkbox to skip a chapter while listening."
+                else "Clear a checkbox to skip a chapter while listening.",
+                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 24.dp).padding(top = 4.dp, bottom = 16.dp))
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -154,7 +192,15 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                             } else Text((index + 1).toString(), style = MaterialTheme.typography.labelLarge)
                         },
                         supportingContent = { Text(timestamp(chapter.startMs)) },
-                        trailingContent = { if (index == progress.index) Icon(Icons.Default.Check, "Current chapter") },
+                        trailingContent = {
+                            val included = state.chaptersEpisodeId != episode.id || chapter.startMs !in state.skippedChapters
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                if (index == progress.index) Icon(Icons.Default.Check, "Current chapter")
+                                Checkbox(checked = included, enabled = state.chaptersEpisodeId == episode.id && !loading,
+                                    onCheckedChange = { value -> feedback(BrinkHaptic.Selection); model.setChapterIncluded(episode.id, chapter.startMs, value) },
+                                    modifier = Modifier.semantics { contentDescription = if (included) "Skip ${chapter.title.ifBlank { "chapter ${index + 1}" }}" else "Play ${chapter.title.ifBlank { "chapter ${index + 1}" }}" })
+                            }
+                        },
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                         Text(chapter.title.ifBlank { "Chapter ${index + 1}" }, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }

@@ -47,7 +47,7 @@ internal class BrinkMediaSourceResolver(
                 download = { id -> downloads.lookup(id) },
                 readable = { uri -> app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { true } ?: false },
             )
-            return DefaultMediaSourceFactory(ResolvingDataSource.Factory(BrinkAudioCache.factory(app, DefaultDataSource.Factory(app)), resolver))
+            return DefaultMediaSourceFactory(ResolvingDataSource.Factory(BrinkAudioCache.factory(app, DefaultDataSource.Factory(app)), resolver), BrinkExtractors)
                 .setLoadErrorHandlingPolicy(club.cred.brink.thirdparty.BrinkPocketCastsLoadErrorHandlingPolicy())
         }
     }

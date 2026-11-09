@@ -12,21 +12,21 @@ internal class BrinkBookmarksStore(context: Context) {
     fun snapshot(): List<Bookmark> {
         val rows = JSONArray(prefs.getString("bookmarks", "[]"))
         return List(rows.length()) { index -> rows.getJSONObject(index).let {
-            Bookmark(it.getString("episode"), it.getLong("position"), it.optString("note"))
+            Bookmark(it.getString("episode"), it.getLong("position"), it.optString("note"), it.optString("excerpt"))
         } }
     }
     fun add(bookmark: Bookmark): Boolean = BrinkStorage.transaction(app) {
-        require(bookmark.episodeId.isNotBlank() && bookmark.positionMs >= 0 && bookmark.note.length <= 20_000)
+        require(bookmark.episodeId.isNotBlank() && bookmark.positionMs >= 0 && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000)
         val rows = snapshot()
         if (rows.any { it.episodeId == bookmark.episodeId && kotlin.math.abs(it.positionMs - bookmark.positionMs) < 1000 }) return@transaction false
         save(rows + bookmark)
         true
     }
-    fun edit(original: Bookmark, note: String) = BrinkStorage.transaction(app) {
-        require(note.length <= 20_000)
+    fun edit(original: Bookmark, note: String, excerpt: String = original.excerpt) = BrinkStorage.transaction(app) {
+        require(note.length <= 20_000 && excerpt.length <= 20_000)
         val rows = snapshot()
         val at = rows.indexOf(original)
-        if (at >= 0) save(rows.toMutableList().apply { set(at, original.copy(note = note.trim())) })
+        if (at >= 0) save(rows.toMutableList().apply { set(at, original.copy(note = note.trim(), excerpt = excerpt.trim())) })
     }
     fun remove(original: Bookmark) = BrinkStorage.transaction(app) {
         val rows = snapshot()
@@ -34,7 +34,8 @@ internal class BrinkBookmarksStore(context: Context) {
         if (at >= 0) save(rows.toMutableList().apply { removeAt(at) })
     }
     private fun save(rows: List<Bookmark>) {
-        val json = JSONArray().apply { rows.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)) } }
+        val json = JSONArray().apply { rows.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)
+            .apply { if (it.excerpt.isNotEmpty()) put("excerpt", it.excerpt) }) } }
         check(prefs.edit().putString("bookmarks", json.toString()).putLong("bookmarksRevision", revision() + 1).commit())
     }
 }

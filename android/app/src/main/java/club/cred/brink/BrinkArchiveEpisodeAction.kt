@@ -8,6 +8,9 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Unarchive
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -20,6 +23,7 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
     val shareUrl = episode.link.ifBlank { episode.audio }
+    if (episode.showId == "local-files") { BrinkLocalFileActions(episode, state, model); return }
     BrinkIconActionGroup(listOf(
         BrinkIconAction(if (archived) Icons.Default.Unarchive else Icons.Default.Archive,
             if (archived) "Unarchive episode" else "Archive episode", writable) {
@@ -38,4 +42,30 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
         text = { Text("Hide this episode and remove its download and pending Up Next entry. Listening status, likes and bookmarks stay saved. The current episode is kept.") },
         confirmButton = { TextButton(enabled = writable, onClick = { confirm = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text("Archive") } },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel") } })
+}
+
+/** Imported files: rename, custom artwork and delete (Pocket Casts file management). */
+@Composable
+private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: BrinkViewModel) {
+    val writable = state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking
+    val feedback = LocalBrinkFeedback.current
+    var renaming by remember(episode.id) { mutableStateOf(false) }
+    var deleting by remember(episode.id) { mutableStateOf(false) }
+    var title by remember(episode.id) { mutableStateOf(episode.title) }
+    val image = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) model.setFileArtwork(episode.id, uri)
+    }
+    BrinkIconActionGroup(listOf(
+        BrinkIconAction(Icons.Default.Edit, "Rename file", writable) { feedback(BrinkHaptic.Press); title = episode.title; renaming = true },
+        BrinkIconAction(Icons.Default.Image, "Change artwork", writable) { feedback(BrinkHaptic.Press); image.launch("image/*") },
+        BrinkIconAction(Icons.Default.Delete, "Delete file", writable && state.current?.id != episode.id) { feedback(BrinkHaptic.Press); deleting = true },
+    ), Modifier.padding(end = 12.dp))
+    if (renaming) AlertDialog(onDismissRequest = { renaming = false }, title = { Text("Rename file") },
+        text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text("Title") }) },
+        confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }) { Text("Save") } },
+        dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } })
+    if (deleting) AlertDialog(onDismissRequest = { deleting = false }, title = { Text("Delete this file?") },
+        text = { Text("Remove ${episode.title} and its audio from this device. This can't be undone.") },
+        confirmButton = { TextButton(enabled = writable, onClick = { deleting = false; feedback(BrinkHaptic.Confirm); model.deleteFiles(listOf(episode.id)) }) { Text("Delete") } },
+        dismissButton = { TextButton(onClick = { deleting = false }) { Text("Cancel") } })
 }

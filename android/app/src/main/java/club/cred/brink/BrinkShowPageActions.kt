@@ -1,5 +1,6 @@
 package club.cred.brink
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -17,6 +18,10 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
     val feedback = LocalBrinkFeedback.current
     val enabled = state.loaded && !state.bulkWorking && !state.restoring && !state.loadFailed
     val hasEpisodes = show.episodes.isNotEmpty()
+    // Keyed on download ids only: the downloads map is replaced every 2s while any transfer runs.
+    val downloadable = remember(show.episodes, state.completed, state.archived, state.downloads.keys) {
+        BrinkShowDownloadAllPolicy.candidates(show.episodes, state.completed, state.archived, state.downloads.keys)
+    }
     BrinkIconActionGroup(listOf(
         BrinkIconAction(Icons.Default.DoneAll, "Mark all as listened", enabled && hasEpisodes) {
             feedback(BrinkHaptic.Press); confirmation = "listened"
@@ -26,6 +31,11 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
         }
     ), Modifier.padding(end = 12.dp)) {
         DropdownMenu(menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(text = { Text(state.folders.firstOrNull { show.id in it.showIds }?.let { "Folder: ${it.name}" } ?: "Add to folder…") },
+                enabled = enabled && show.id in state.followed, leadingIcon = { Icon(Icons.Default.Folder, null) },
+                onClick = { menu = false; confirmation = "folder" })
+            DropdownMenuItem(text = { Text("Download all…") }, enabled = enabled && downloadable.isNotEmpty(),
+                leadingIcon = { Icon(Icons.Default.Download, null) }, onClick = { menu = false; confirmation = "download" })
             DropdownMenuItem(text = { Text("Archive all played episodes…") }, enabled = enabled && hasEpisodes,
                 leadingIcon = { Icon(Icons.Default.Archive, null) }, onClick = { menu = false; confirmation = "archive" })
             DropdownMenuItem(text = { Text("Unarchive all episodes") }, enabled = enabled && hasEpisodes,
@@ -33,6 +43,42 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
                     feedback(BrinkHaptic.Confirm); menu = false; model.archiveShow(show.id, false)
                 })
         }
+    }
+    if (confirmation == "folder") {
+        var newName by rememberSaveable(show.id) { mutableStateOf("") }
+        val current = state.folders.firstOrNull { show.id in it.showIds }
+        BrinkPlaybackModalSheet("Folder for ${show.title}", { confirmation = null }) { dismiss ->
+            item { BrinkSettingsSection("Folders", "A show can be in one folder.") {
+                state.folders.forEach { folder ->
+                    BrinkSettingsAction(folder.name, if (folder.id == current?.id) "Current folder" else "${folder.showIds.size} shows",
+                        if (folder.id == current?.id) Icons.Default.FolderSpecial else Icons.Default.Folder, enabled) {
+                        feedback(BrinkHaptic.Confirm); if (folder.id != current?.id) model.saveFolder(folder.id, folder.name, folder.showIds + show.id); dismiss()
+                    }
+                }
+                if (current != null) BrinkSettingsAction("Remove from ${current.name}", "", Icons.Default.FolderOff, enabled) {
+                    feedback(BrinkHaptic.Confirm); model.saveFolder(current.id, current.name, current.showIds - show.id); dismiss()
+                }
+            } }
+            item { BrinkSettingsSection("New folder") {
+                OutlinedTextField(newName, { newName = it.take(60) }, Modifier.fillMaxWidth(), label = { Text("Folder name") }, singleLine = true)
+                TextButton(enabled = enabled && newName.isNotBlank(), onClick = {
+                    feedback(BrinkHaptic.Confirm); model.saveFolder(null, newName, listOf(show.id)); dismiss()
+                }) { Text("Create and add") }
+            } }
+        }
+        return
+    }
+    if (confirmation == "download") {
+        AlertDialog(onDismissRequest = { confirmation = null },
+            title = { Text("Download ${downloadable.size} episodes?") },
+            text = { Text("Save the newest ${downloadable.size} unplayed episodes of ${show.title} for offline listening" +
+                (if (downloadable.size == BrinkShowDownloadAllPolicy.MAX) ", the most Brink downloads at once" else "") +
+                ". Downloads follow your mobile-data setting.") },
+            confirmButton = { TextButton(enabled = enabled && downloadable.isNotEmpty(), onClick = {
+                feedback(BrinkHaptic.Confirm); confirmation = null; model.bulkEpisodes(downloadable, BrinkBulkAction.Download)
+            }) { Text("Download") } },
+            dismissButton = { TextButton(onClick = { confirmation = null }) { Text("Cancel") } })
+        return
     }
     confirmation?.let { action ->
         val archive = action == "archive"
@@ -47,4 +93,12 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
             }) { Text(if (archive) "Archive played episodes" else "Mark all as listened") } },
             dismissButton = { TextButton(onClick = { confirmation = null }) { Text("Cancel") } })
     }
+}
+
+/** Whole-show download stays within the shared 100-episode bulk bound used on low-memory phones. */
+internal object BrinkShowDownloadAllPolicy {
+    const val MAX = 100
+    fun candidates(episodes: List<Episode>, completed: Set<String>, archived: Set<String>, downloaded: Set<String>): List<String> =
+        episodes.asSequence().filter { it.id !in completed && it.id !in archived && it.id !in downloaded && it.audio.startsWith("https://", true) }
+            .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }).map { it.id }.distinct().take(MAX).toList()
 }

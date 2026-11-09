@@ -1,19 +1,21 @@
 {
   "repository": "https://github.com/google/fonts",
-  "revision": "d4eb04601981780781306966afb88e876652bab4",
-  "family": "Google Sans",
+  "revision": "5bb28733cec313b63fbd415b574b5ae35c8aa8b8",
+  "family": "Google Sans Flex",
+  "upstreamPath": "ofl/googlesansflex/GoogleSansFlex[ROND,opsz,slnt,wdth,wght].ttf",
+  "axes": { "wght": [1, 1000], "opsz": [1, 144], "wdth": [25, 151], "ROND": [0, 100], "slnt": [-10, 0] },
   "files": [
     {
-      "path": "android/app/src/main/res/font/google_sans.ttf",
-      "sha256": "d0a87d835a944b8b40d0e82a5651bb59ab97b936a2aeed5946eb57e7b2a3a90a"
+      "path": "android/app/src/main/res/font/google_sans_flex.ttf",
+      "sha256": "a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba"
     },
     {
       "path": "android/app/src/main/assets/licenses/google-sans/OFL.txt",
-      "sha256": "2b75ef20f13d83a7514aee452c4782c20cdc9ff2dee17600f44d37a06d4fb958"
+      "sha256": "fc13d69f63e36d284b6e383d4d1463d8ad404f0aa065e57cf961252d51063137"
     },
     {
       "path": "android/app/src/main/assets/licenses/google-sans/TRADEMARKS.txt",
-      "sha256": "215bc8c1ce46d1b81531f33ebb5af201e7a5da76b8f3ae4c705336fd70fc89e1"
+      "sha256": "5cad381c0828db656f32a787a1eff76db3303c74ec4f94668ae9fc2873ffe42f"
     }
   ]
 }

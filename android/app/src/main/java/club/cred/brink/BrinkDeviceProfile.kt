@@ -11,15 +11,23 @@ internal data class BrinkDeviceProfile(val constrained: Boolean, val imageCacheB
     val decorativeEffects: Boolean get() = !constrained
 
     companion object {
-        fun forMemory(lowRam: Boolean, memoryClassMb: Int): BrinkDeviceProfile {
-            val constrained = lowRam || memoryClassMb <= 128
+        /** Phones sold as 4 GB report a little under 4 GiB of total RAM; 4.5 GiB leaves headroom. */
+        internal const val CONSTRAINED_TOTAL_RAM_BYTES = 4_608L * 1024 * 1024
+
+        /**
+         * isLowRamDevice is essentially Android Go only, and many 2–4 GB phones report a 192–256 MB
+         * app heap, so total RAM is the signal that actually reaches entry-level hardware.
+         */
+        fun forMemory(lowRam: Boolean, memoryClassMb: Int, totalRamBytes: Long = Long.MAX_VALUE): BrinkDeviceProfile {
+            val constrained = lowRam || memoryClassMb <= 128 || totalRamBytes in 1 until CONSTRAINED_TOTAL_RAM_BYTES
             val heapBytes = memoryClassMb.coerceAtLeast(16).toLong() * 1024 * 1024
             return BrinkDeviceProfile(constrained, minOf(heapBytes / 16, (if (constrained) 8L else 24L) * 1024 * 1024))
         }
 
         fun from(context: Context): BrinkDeviceProfile {
             val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
-            return forMemory(manager.isLowRamDevice, manager.memoryClass)
+            val memory = ActivityManager.MemoryInfo().also(manager::getMemoryInfo)
+            return forMemory(manager.isLowRamDevice, manager.memoryClass, memory.totalMem)
         }
     }
 }

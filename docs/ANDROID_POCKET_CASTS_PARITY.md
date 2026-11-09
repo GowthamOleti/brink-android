@@ -78,3 +78,6 @@ P17 Up Next tap preference is implemented: on plays immediately; off opens the c
 
 
 P11 Skip-forward long-press episode actions are implemented with a native M3 persistent action tooltip and overflow/accessibility entry. Mark played completes/removes current; Next preserves its resume. Service-owned single-use tickets prevent stale retargeting, and progress+next queue+exact automatic receipts commit transactionally with cancellation fences. Only the next preview is loaded, compound listening state is decoded/written once, and finishing the last item cannot restore past engine windows. Actual long-press/READY-audio/sleep/low-end acceptance remains manual; final receipt in root handoff.
+
+
+Full-parity re-sweep (settings keys, deep links, feature modules) with new N-series gaps and batch order: [ANDROID_POCKET_CASTS_FULL_PARITY_GAPS_2026_11_09.md](ANDROID_POCKET_CASTS_FULL_PARITY_GAPS_2026_11_09.md).

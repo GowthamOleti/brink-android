@@ -5,6 +5,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AudioFile
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -25,7 +26,9 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
     val historyIds = remember(state.history) { state.history.map { it.episodeId } }
     val relevantHistory = if (title == "History") historyIds else emptyList()
     val relevantLiked = if (title == "Liked") state.liked else emptySet()
-    val page by produceState<SavedCollectionPage?>(null, title, state.shows, state.archived, relevantHistory, relevantLiked, limit) {
+    val filesSort = state.librarySettings.filesSort
+    var sortMenu by remember { mutableStateOf(false) }
+    val page by produceState<SavedCollectionPage?>(null, title, state.shows, state.archived, relevantHistory, relevantLiked, limit, filesSort) {
         value = withContext(Dispatchers.Default) {
             if (title == "History") {
                 val episodes = relevantHistory.mapNotNull(model::episodePreview)
@@ -33,7 +36,8 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             } else {
                 val scope = coroutineContext
                 val context = BrinkSmartPlaylistContext(state.shows.mapTo(HashSet()) { it.id }, emptyList(), emptySet(), emptySet(), emptySet(), relevantLiked, System.currentTimeMillis(), state.archived)
-                val rules = BrinkSmartRules(showIds = if (title == "Files") setOf("local-files") else emptySet(), likedOnly = title == "Liked")
+                val rules = BrinkSmartRules(showIds = if (title == "Files") setOf("local-files") else emptySet(), likedOnly = title == "Liked",
+                    sort = if (title == "Files") brinkFilesSmartSort(filesSort) else BrinkSmartSort.Newest)
                 val result = BrinkSmartPlaylistEngine.evaluate(state.shows.asSequence().flatMap { it.episodes.asSequence() }, rules, context, limit) { scope.ensureActive() }
                 SavedCollectionPage(title, result.episodes, result.totalCount)
             }
@@ -53,6 +57,14 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             item {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+                    if (title == "Files") Box {
+                        TextButton(onClick = { sortMenu = true }) { Text(filesSort.label) }
+                        DropdownMenu(sortMenu, { sortMenu = false }) {
+                            BrinkFilesSort.entries.forEach { option -> DropdownMenuItem(text = { Text(option.label) },
+                                onClick = { sortMenu = false; model.updateLibrarySettings { it.copy(filesSort = option) } },
+                                trailingIcon = { if (option == filesSort) Icon(Icons.Default.Check, null) }) }
+                        }
+                    }
                     if (!selection.active) TextButton(onClick = { selection.start() }, enabled = episodes.isNotEmpty() && !state.bulkWorking) { Text("Select") }
                 }
             }
@@ -71,4 +83,10 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             }
         }
     }
+}
+
+internal fun brinkFilesSmartSort(sort: BrinkFilesSort): BrinkSmartSort = when (sort) {
+    BrinkFilesSort.Newest -> BrinkSmartSort.Newest; BrinkFilesSort.Oldest -> BrinkSmartSort.Oldest
+    BrinkFilesSort.TitleAscending -> BrinkSmartSort.TitleAscending; BrinkFilesSort.TitleDescending -> BrinkSmartSort.TitleDescending
+    BrinkFilesSort.Shortest -> BrinkSmartSort.Shortest; BrinkFilesSort.Longest -> BrinkSmartSort.Longest
 }

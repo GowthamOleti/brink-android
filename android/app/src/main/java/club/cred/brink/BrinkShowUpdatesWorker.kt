@@ -42,10 +42,11 @@ internal object BrinkShowReleasePolicy {
         List(minOf(4, ids.size)) { ids[(cursor.mod(ids.size) + it) % ids.size] }
 }
 
-/** Show bells opt into release alerts only: never queue, download, or archive episodes. */
+/** Show bells opt into release alerts only: they never queue, download or archive automatically; buttons act only when tapped. */
 internal object BrinkShowUpdates {
     private const val WORK = "brink-show-release-alerts"
-    private const val CHANNEL = "brink-show-releases"
+    const val CHANNEL_ID = "brink-show-releases"
+    private const val CHANNEL = CHANNEL_ID
     private const val LEDGERS = "brink-release-ledgers"
     private var listener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     private fun native(context: Context) = BrinkStorage.preferences(context, "brink-native")
@@ -145,10 +146,13 @@ internal object BrinkShowUpdates {
                     if (epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring && id in active(context) && notificationsAllowed(context) && release.second.isNotEmpty()) {
                         val intent = BrinkEpisodeLaunchIntents.pendingIntent(context, release.second.first().id)
                         val text = if (release.second.size == 1) release.second.first().title else "${release.second.size} new episodes · ${release.second.first().title}"
-                        val notification = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_launcher_foreground)
+                        val tag = BrinkEpisodeLaunchIntents.notificationTag(id)
+                        val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_launcher_foreground)
                             .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
-                            .setContentIntent(intent).setAutoCancel(true).build()
-                        context.getSystemService(NotificationManager::class.java).notify(BrinkEpisodeLaunchIntents.notificationTag(id), 0, notification)
+                            .setContentIntent(intent).setAutoCancel(true)
+                        BrinkEpisodeNotificationActions.add(builder, context, BrinkPlaybackSettingsStore(context).snapshot().newEpisodeActions,
+                            release.second.first().id, tag)
+                        context.getSystemService(NotificationManager::class.java).notify(tag, 0, builder.build())
                     }
                 }.get()
             } catch (cancelled: CancellationException) { throw cancelled }
@@ -159,5 +163,6 @@ internal object BrinkShowUpdates {
 }
 
 class BrinkShowUpdatesWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
-    override suspend fun doWork(): Result = BrinkShowUpdates.run(applicationContext)
+    override suspend fun doWork(): Result =
+        if (!BrinkRefreshPolicy.backgroundAllowed(applicationContext)) Result.success() else BrinkShowUpdates.run(applicationContext)
 }

@@ -25,4 +25,11 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         BrinkStorage.initialize(this)
         BrinkPersistenceExecutor.submit { BrinkAutoQueueAutomation.install(this); BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this); BrinkRetentionMaintenance.install(this); BrinkLauncherShortcuts.install(this); BrinkPlayerWidgets.refresh(this) }
     }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // The local search index is library-sized and rebuilds on demand; never keep it under pressure.
+        @Suppress("DEPRECATION")
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) BrinkSearchPolicy.clearIndex()
+    }
 }

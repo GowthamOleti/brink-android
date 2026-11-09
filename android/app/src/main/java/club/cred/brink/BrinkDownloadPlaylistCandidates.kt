@@ -43,6 +43,26 @@ internal object BrinkDownloadPlaylistCandidates {
         val matched = BrinkSmartPlaylistEngine.evaluate(page.episodes.asSequence().filter { it.id !in downloads && !BrinkArchiveStore(context).isArchived(it.id) }, playlist.rules, contextRules, 10).episodes
         return Page(matched, if (page.nextOffset >= page.total) 0 else page.nextOffset)
     }
+    /** Limited playlists download only their first [limit] episodes in playlist order (manual) or rule order (smart). */
+    fun firstEpisodes(context: Context, key: String, limit: Int, downloads: Map<String, OfflineDownload>): List<Episode> {
+        val count = limit.coerceIn(1, 100)
+        val archive = BrinkArchiveStore(context)
+        if (key.startsWith("manual:")) {
+            val first = page(context, key, 0, emptyMap()).episodes.take(count)
+            return first.filter { it.id !in downloads && !archive.isArchived(it.id) }
+        }
+        if (!key.startsWith("smart:")) return emptyList()
+        val collections = BrinkCollectionsStore(context).snapshot()
+        val playlist = collections.smartPlaylists.firstOrNull { it.id == key.removePrefix("smart:") } ?: return emptyList()
+        val all = sequence {
+            var offset = 0
+            do { val next = BrinkCatalogStore.previewPage(context, offset, 128); yieldAll(next.episodes); offset = next.nextOffset }
+            while (offset < next.total && next.episodes.isNotEmpty())
+        }
+        val rules = ruleContext(context, null, collections, downloads)
+        return BrinkSmartPlaylistEngine.evaluate(all, playlist.rules, rules, count).episodes
+            .filter { it.id !in downloads && !archive.isArchived(it.id) }
+    }
     /** Recheck after the publisher HEAD probe, against current rules and membership in the same writer transaction. */
     fun contains(context: Context, key: String, episodeId: String): Boolean {
         if (key.startsWith("manual:")) {
@@ -74,27 +94,18 @@ internal object BrinkDownloadPlaylistCandidates {
         val rules = ruleContext(context, setOf(episodeId), collections, if (download == null) emptyMap() else mapOf(episodeId to download))
         return BrinkSmartPlaylistEngine.evaluate(sequenceOf(episode), playlist.rules, rules, 1).episodes.isNotEmpty()
     }
-    private fun ruleContext(context: Context, pageIds: Set<String>, collections: BrinkCollections,
+    /** [pageIds] null keeps membership for the whole catalogue (limited playlists rank every episode). */
+    private fun ruleContext(context: Context, pageIds: Set<String>?, collections: BrinkCollections,
         downloads: Map<String, OfflineDownload>): BrinkSmartPlaylistContext {
         val native = BrinkStorage.preferences(context, "brink-native")
         val progress = BrinkStorage.preferences(context, "brink-progress")
-        val inProgress = HashSet<String>()
-        // Resume metadata may be long-lived. Stream it once; retain only membership for this page.
-        JsonReader(StringReader(progress.getString(if (progress.contains("resumes")) "resumes" else "history", "[]")!!)).use { reader ->
-            reader.beginArray(); while (reader.hasNext()) {
-                var id = ""; var position = 0L
-                reader.beginObject(); while (reader.hasNext()) when (reader.nextName()) {
-                    "episode", "id" -> id = reader.nextString()
-                    "position" -> position = reader.nextLong()
-                    else -> reader.skipValue()
-                }; reader.endObject()
-                if (id in pageIds && position > 0) inProgress.add(id)
-            }; reader.endArray()
-        }
+        // Resume points live in progress tables; the store keeps them decoded, so no JSON is streamed.
+        val inProgress = BrinkProgress(context).inProgress(pageIds)
         return BrinkSmartPlaylistContext(native.getStringSet("followed", emptySet()).orEmpty(), collections.folders,
             progress.getStringSet("completed", emptySet()).orEmpty(), inProgress,
             downloads.filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys,
-            native.getStringSet("liked", emptySet()).orEmpty(), System.currentTimeMillis(), pageIds.asSequence().filter { BrinkArchiveStore(context).isArchived(it) }.toSet())
+            native.getStringSet("liked", emptySet()).orEmpty(), System.currentTimeMillis(),
+            pageIds?.asSequence()?.filter { BrinkArchiveStore(context).isArchived(it) }?.toSet() ?: BrinkArchiveStore(context).snapshot())
     }
 
 }

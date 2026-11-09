@@ -1,0 +1,118 @@
+package club.cred.brink
+
+import android.app.Application
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], application = Application::class, manifest = Config.NONE)
+class BrinkSharingTest {
+    private val episode = Episode("e1", "s1", "The Episode", "The Show", "", "https://cdn.example.com/e1.mp3", 3600, "", 0,
+        feedUrl = "https://example.com/feed.xml", guid = "guid-1", link = "")
+
+    @Test fun linksRoundTripAndCarryTheRange() {
+        val uri = requireNotNull(BrinkShareLinks.link(episode, 754_000, 784_000))
+        assertEquals("brink", uri.scheme)
+        val parsed = requireNotNull(BrinkShareLinks.parse(uri))
+        assertEquals(BrinkShareLinks.Request("https://example.com/feed.xml", "guid-1", "https://cdn.example.com/e1.mp3", 754_000, 784_000), parsed)
+        assertEquals(parsed, BrinkShareLinks.parse(BrinkShareLinks.uri(parsed)))
+        assertNull(BrinkShareLinks.link(episode.copy(feedUrl = ""), 0))
+    }
+
+    @Test fun inboundParserRejectsUnsafeOrUnknownInput() {
+        fun parse(raw: String) = BrinkShareLinks.parse(Uri.parse(raw))
+        assertNull(parse("brink://episode?feed=http://example.com/f&guid=g"))
+        assertNull(parse("brink://episode?feed=https://example.com/f"))
+        assertNull(parse("brink://episode?feed=https://example.com/f&guid=g&play=1"))
+        assertNull(parse("brink://show?feed=https://example.com/f&guid=g"))
+        assertNull(parse("https://episode?feed=https://example.com/f&guid=g"))
+        assertNull(parse("brink://episode?feed=https://example.com/f&guid=g&t=-4"))
+        assertNull(parse("brink://episode?feed=https://example.com/f&guid=g&t=999999999"))
+        assertEquals(null, parse("brink://episode?feed=https://example.com/f&guid=g&t=30&end=10")?.endMs)
+    }
+
+    @Test fun shareTextIncludesQuoteTimeAndBothLinks() {
+        val text = BrinkShareLinks.shareText(episode, 90_000, quote = "  A   memorable\nline ")
+        assertTrue(text.startsWith("“A memorable line”"))
+        assertTrue(text.contains("From 1:30"))
+        assertTrue(text.contains("https://cdn.example.com/e1.mp3#t=90"))
+        assertTrue(text.contains("Open in Brink: brink://episode?"))
+        assertEquals("1:02:03", BrinkShareLinks.clock(3_723_000))
+    }
+
+    @Test fun linkTargetsSurviveSavedStateAndExternalParsing() {
+        val context = RuntimeEnvironment.getApplication()
+        val link = requireNotNull(BrinkShareLinks.link(episode, 60_000))
+        val view = Intent(Intent.ACTION_VIEW, link)
+        val request = requireNotNull(BrinkExternalLaunchIntents.parse(view))
+        assertEquals(BrinkShortcutTarget.Link(requireNotNull(BrinkShareLinks.parse(link))), request.target)
+        val bundle = Bundle(); BrinkLaunchRequestState.save(context, bundle, request)
+        assertEquals(request, BrinkLaunchRequestState.restore(bundle))
+        val bookmarks = BrinkShortcutRequest("t", BrinkShortcutTarget.Bookmarks)
+        Bundle().also { BrinkLaunchRequestState.save(context, it, bookmarks); assertEquals(bookmarks, BrinkLaunchRequestState.restore(it)) }
+    }
+
+    @Test fun qrCodesDecodeBackToTheShareLink() {
+        val text = requireNotNull(BrinkShareLinks.link(episode, 60_000)).toString()
+        val bitmap = BrinkQrCodes.bitmap(text, 400)
+        val pixels = IntArray(bitmap.width * bitmap.height).also { bitmap.getPixels(it, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height) }
+        val source = com.google.zxing.RGBLuminanceSource(bitmap.width, bitmap.height, pixels)
+        val decoded = com.google.zxing.qrcode.QRCodeReader().decode(com.google.zxing.BinaryBitmap(com.google.zxing.common.HybridBinarizer(source)))
+        assertEquals(text, decoded.text)
+    }
+
+    @Test fun clipRangesStayWithinBoundsAndFiveMinutes() {
+        assertEquals(10_000L to 40_000L, BrinkClipPolicy.initial(10_000, 3_600_000))
+        assertEquals(3_570_000L to 3_600_000L, BrinkClipPolicy.initial(3_600_000, 3_600_000))
+        assertEquals(0L to 1_000L, BrinkClipPolicy.normalize(-5_000, 0, 60_000))
+        assertEquals(1_000L to 301_000L, BrinkClipPolicy.normalize(1_000, 900_000, 3_600_000))
+        assertEquals(59_000L to 60_000L, BrinkClipPolicy.normalize(70_000, 90_000, 60_000))
+    }
+
+    @Test fun searchHistoryKeepsTwentyDistinctTerms() {
+        assertNull(BrinkSearchHistory.normalize(" a "))
+        assertEquals("hard fork", BrinkSearchHistory.normalize("  hard   fork "))
+        var history = emptyList<String>()
+        (1..25).forEach { history = BrinkSearchHistory.add(history, "term $it") }
+        assertEquals(BrinkSearchHistory.MAX, history.size)
+        assertEquals("term 25", history.first())
+        assertEquals(listOf("Term 24", "term 25"), BrinkSearchHistory.add(history, "Term 24").take(2))
+    }
+
+    @Test fun bookmarkExcerptsPersistAndValidate() {
+        val context = RuntimeEnvironment.getApplication()
+        val store = BrinkBookmarksStore(context)
+        assertTrue(store.add(Bookmark("e1", 5_000, excerpt = "A line")))
+        assertEquals("A line", store.snapshot().single().excerpt)
+        store.edit(store.snapshot().single(), "note", "Edited line")
+        assertEquals(Bookmark("e1", 5_000, "note", "Edited line"), store.snapshot().single())
+        val settings = BrinkLibrarySettings(bookmarkSortLibrary = BrinkBookmarkSort.Oldest, bookmarkSortEpisode = BrinkBookmarkSort.Newest)
+        assertEquals(settings, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(settings)))
+        val ep = JSONObject().put("id", "ep").put("showId", "show").put("title", "Episode").put("audio", "https://example.com/audio.mp3")
+        val doc = JSONObject().put("format", "brink-android").put("version", 1)
+            .put("catalog", JSONArray().put(JSONObject().put("id", "show").put("title", "Show").put("episodes", JSONArray().put(ep))))
+            .put("liked", JSONArray()).put("followed", JSONArray()).put("queue", JSONArray()).put("playlists", JSONArray())
+            .put("progress", JSONObject().put("history", JSONArray()).put("completed", JSONArray()).put("total", 0))
+        fun validate(bookmark: JSONObject) = BrinkBackup.validateDocument(JSONObject(doc.toString()).put("bookmarks", JSONArray().put(bookmark)),
+            File(System.getProperty("java.io.tmpdir"), "brink-backup-test-audio"))
+        validate(JSONObject().put("episode", "ep").put("position", 1).put("note", "").put("excerpt", "quote"))
+        assertTrue(runCatching { validate(JSONObject().put("episode", "ep").put("position", 1).put("excerpt", 5)) }.isFailure)
+    }
+
+    @Test fun bookmarkDeleteActionsParseStrictly() {
+        val good = Intent("club.cred.brink.BOOKMARK_DELETE").putExtra("id", "e1").putExtra("position", 5_000L)
+        assertEquals(Bookmark("e1", 5_000), BrinkBookmarkNotifications.parseDelete(good))
+        assertNull(BrinkBookmarkNotifications.parseDelete(Intent("other").putExtra("id", "e1").putExtra("position", 5_000L)))
+        assertNull(BrinkBookmarkNotifications.parseDelete(Intent("club.cred.brink.BOOKMARK_DELETE").putExtra("id", "e1")))
+    }
+}

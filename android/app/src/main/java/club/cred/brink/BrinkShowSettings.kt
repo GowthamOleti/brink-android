@@ -8,8 +8,9 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.*
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -17,10 +18,15 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.launch
 
 /** The show owns these preferences; opening another show never changes their identity. */
 @Composable
@@ -41,62 +47,88 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
-    AnimatedContent(targetState = followed, modifier = Modifier.fillMaxWidth(),
-        transitionSpec = { (fadeIn(effects) togetherWith fadeOut(effects)).using(SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> spatial })) },
-        label = "Show follow controls") { isFollowed ->
-        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (!isFollowed) {
-                ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-                    horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    customItem(buttonGroupContent = {
-                        val interaction = remember { MutableInteractionSource() }
-                        FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); show.episodes.firstOrNull()?.let(play) },
-                            enabled = state.connected && show.episodes.isNotEmpty(),
-                            modifier = Modifier.size(56.dp).animateWidth(interaction, 4.dp), interactionSource = interaction,
-                            shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                                pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
-                            Icon(Icons.Default.PlayArrow, "Play latest")
-                        }
-                    }, menuContent = { menu ->
-                        DropdownMenuItem(text = { Text("Play latest") }, enabled = state.connected && show.episodes.isNotEmpty(),
-                            onClick = { menu.dismiss(); feedback(BrinkHaptic.Press); show.episodes.firstOrNull()?.let(play) })
-                    })
-                    customItem(buttonGroupContent = {
-                        val interaction = remember { MutableInteractionSource() }
-                        FilledTonalButton(onClick = { feedback(BrinkHaptic.Confirm); model.follow(show.id) },
-                            modifier = Modifier.weight(1f).height(56.dp).animateWidth(interaction, 4.dp), interactionSource = interaction,
-                            shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                                pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
-                            Icon(Icons.Default.Add, null); Spacer(Modifier.width(8.dp)); Text("Follow")
-                        }
-                    }, menuContent = { menu ->
-                        DropdownMenuItem(text = { Text("Follow") }, onClick = { menu.dismiss(); feedback(BrinkHaptic.Confirm); model.follow(show.id) })
-                    })
+    // One group morphs between [Follow | Play] and [Following | Alerts | Settings | Priority]. Every width derives from a
+    // single progress value so the row keeps the same 48dp height and total width as BrinkIconActionGroup throughout.
+    val transition = updateTransition(followed, label = "Show follow controls")
+    val progress by transition.animateFloat({ MaterialTheme.motionScheme.defaultSpatialSpec<Float>() }, label = "Follow morph") { if (it) 1f else 0f }
+    val p = progress.coerceIn(0f, 1f)
+    val gap = 2.dp
+    val unit = (FollowGroupWidth - gap * 3) / 4
+    val canPlay = state.connected && show.episodes.isNotEmpty()
+    val playLatest = { feedback(BrinkHaptic.Press); show.episodes.firstOrNull()?.let(play); Unit }
+    val toggleFollow = { feedback(BrinkHaptic.Confirm); model.follow(show.id) }
+    val composePlay = !transition.currentState || !transition.targetState
+    val composeFollowed = transition.currentState || transition.targetState
+    val followedActions = listOf(
+        BrinkIconAction(if (preferences.notifications) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
+            if (preferences.notifications) "Turn off episode alerts" else "Turn on episode alerts") { feedback(BrinkHaptic.Selection); notifications(!preferences.notifications) },
+        BrinkIconAction(Icons.Default.Settings, "Show settings") { feedback(BrinkHaptic.Press); settings = true },
+        BrinkIconAction(if (preferences.priority) Icons.Default.Star else Icons.Default.StarBorder,
+            if (preferences.priority) "Remove priority" else "Make this a priority show") { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) })
+    // A plain Row with connected shapes: ButtonGroup's overflow measuring rejects slots whose widths animate.
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Row(Modifier.width(FollowGroupWidth).height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+            FilledTonalButton(onClick = toggleFollow,
+                modifier = Modifier.width(lerp(unit * 3 + gap * 2, unit, p)).fillMaxHeight(),
+                contentPadding = PaddingValues(horizontal = 12.dp),
+                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
+                Crossfade(followed, animationSpec = effects, label = "Follow icon") { isFollowed ->
+                    Icon(if (isFollowed) Icons.Default.Check else Icons.Default.Add,
+                        if (isFollowed) "Following. Unfollow ${show.title}" else null)
                 }
-            } else {
-                BrinkIconActionGroup(listOf(
-                    BrinkIconAction(Icons.Default.Check, "Following. Unfollow ${show.title}") { feedback(BrinkHaptic.Confirm); model.follow(show.id) },
-                    BrinkIconAction(if (preferences.notifications) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-                        if (preferences.notifications) "Turn off episode alerts" else "Turn on episode alerts") { feedback(BrinkHaptic.Selection); notifications(!preferences.notifications) },
-                    BrinkIconAction(Icons.Default.Settings, "Show settings") { feedback(BrinkHaptic.Press); settings = true },
-                    BrinkIconAction(if (preferences.priority) Icons.Default.Star else Icons.Default.StarBorder,
-                        if (preferences.priority) "Remove priority" else "Make this a priority show") { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) }
-                ))
+                AnimatedVisibility(!followed, enter = fadeIn(effects) + expandHorizontally(spatial, Alignment.Start),
+                    exit = fadeOut(effects) + shrinkHorizontally(spatial, Alignment.Start)) {
+                    Row { Spacer(Modifier.width(8.dp)); Text("Follow", maxLines = 1, softWrap = false) }
+                }
+            }
+            if (composeFollowed) followedActions.forEachIndexed { index, action ->
+                val last = index == followedActions.lastIndex
+                // Later buttons arrive slightly after earlier ones so the row fills in left to right.
+                val reveal = ((p - index * .12f) / (1f - followedActions.lastIndex * .12f)).coerceIn(0f, 1f)
+                FollowMorphSlot(width = (unit + gap) * p, gap = gap * p, alpha = reveal) {
+                    FilledTonalIconButton(onClick = action.onClick, enabled = action.enabled,
+                        shapes = IconButtonDefaults.shapes(
+                            shape = if (last) ButtonGroupDefaults.connectedTrailingButtonShape else MaterialTheme.shapes.small,
+                            pressedShape = if (last) ButtonGroupDefaults.connectedTrailingButtonPressShape else MaterialTheme.shapes.small),
+                        modifier = Modifier.fillMaxSize()) {
+                        Icon(action.icon, action.label)
+                    }
+                }
+            }
+            if (composePlay) FollowMorphSlot(width = (unit + gap) * (1f - p), gap = gap * (1f - p), alpha = (1f - p * 1.6f).coerceIn(0f, 1f)) {
+                FilledTonalIconButton(onClick = playLatest, enabled = canPlay, modifier = Modifier.fillMaxSize(),
+                    shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
+                    Icon(Icons.Default.PlayArrow, "Play latest")
+                }
             }
         }
     }
     if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, notifications,
         enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed,
-        displayVersion = state.showDisplayVersion, autoQueueVersion = state.autoQueueVersion, followed = show.id in state.followed) { settings = false }
+        displayVersion = state.showDisplayVersion, autoQueueVersion = state.autoQueueVersion, followed = show.id in state.followed,
+        smartPlaylists = state.smartPlaylists, followedShows = state.followed) { settings = false }
+}
+
+/** Matches BrinkIconActionGroup's four-button width so following never changes the row's footprint. */
+private val FollowGroupWidth = (4 * 56).dp
+
+/** A connected-group slot whose width, leading gap and opacity are driven by the follow morph. */
+@Composable
+private fun FollowMorphSlot(width: Dp, gap: Dp, alpha: Float, content: @Composable () -> Unit) {
+    Box(Modifier.width(width).fillMaxHeight().clipToBounds().padding(start = gap).alpha(alpha), contentAlignment = Alignment.CenterStart) { content() }
 }
 
 @Composable
 private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences, global: BrinkPlaybackSettings, retention: BrinkRetentionOverrides, model: BrinkViewModel,
-    notifications: (Boolean) -> Unit, enabled: Boolean, displayVersion: Long, autoQueueVersion: Long, followed: Boolean, onDismiss: () -> Unit) {
+    notifications: (Boolean) -> Unit, enabled: Boolean, displayVersion: Long, autoQueueVersion: Long, followed: Boolean,
+    smartPlaylists: List<BrinkSmartPlaylist>, followedShows: Set<String>, onDismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
     fun update(transform: (BrinkShowPreferences) -> BrinkShowPreferences) { model.updateShowPreferences(show.id, transform) }
+    // The caller passes the two fields this sheet reads; a second whole-state collector here
+    // recomposed the sheet on every emission.
     BrinkPlaybackModalSheet("Show settings", onDismiss) { dismiss ->
         item {
             Text(show.title, style = MaterialTheme.typography.titleLarge)
@@ -150,15 +182,34 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
         } }
         item { BrinkShowDisplaySettingsSection(model, displayVersion, enabled, show.id, preferences.sortOrder) }
         item { BrinkShowAutoQueueSettingsSection(show.id, model, autoQueueVersion, enabled && followed) }
+        if (smartPlaylists.isNotEmpty()) item { BrinkSettingsSection("Smart playlists", "Choose which smart playlists include episodes from this show.") {
+            smartPlaylists.forEach { playlist ->
+                val membership = BrinkSmartPlaylistMembership.of(playlist.rules, show.id)
+                BrinkSettingsSwitch(playlist.name, when (membership) {
+                    BrinkSmartPlaylistMembership.Folder -> "Uses a folder. Edit the playlist to change its shows."
+                    BrinkSmartPlaylistMembership.AllShows -> "Includes all followed shows"
+                    else -> "Selected shows"
+                }, membership.included, enabled && membership != BrinkSmartPlaylistMembership.Folder) { include ->
+                    model.saveSmartPlaylist(playlist.id, playlist.name,
+                        BrinkSmartPlaylistMembership.toggle(playlist.rules, show.id, include, followedShows))
+                }
+            }
+        } }
         item { BrinkSettingsSection("Display") {
             BrinkSettingsSwitch("Priority show", "Prefer this podcast in the Home carousel", preferences.priority, enabled) { value -> update { it.copy(priority = value) } }
         } }
         item {
+            val pinScope = rememberCoroutineScope()
+            var pinning by remember { mutableStateOf(false) }
             FilledTonalButton(onClick = {
                 feedback(BrinkHaptic.Press)
-                val accepted = BrinkLauncherShortcuts.requestPin(context, BrinkShortcutTarget.Show(show.id), show.title)
-                Toast.makeText(context, if (accepted) "Confirm the show shortcut on your Home screen." else "Your launcher couldn't add this shortcut.", Toast.LENGTH_SHORT).show()
-            }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
+                pinning = true
+                pinScope.launch {
+                    val accepted = BrinkLauncherShortcuts.requestShowPin(context, show)
+                    pinning = false
+                    Toast.makeText(context, if (accepted) "Confirm the show shortcut on your Home screen." else "Your launcher couldn't add this shortcut.", Toast.LENGTH_SHORT).show()
+                }
+            }, enabled = enabled && !pinning, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
                 Icon(Icons.Default.AddToHomeScreen, null); Spacer(Modifier.width(8.dp)); Text("Add show to Home screen")
             }
             Spacer(Modifier.height(8.dp))

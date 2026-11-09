@@ -17,6 +17,7 @@
 ## Android visual baseline
 
 - Keep app-wide chrome and the canvas monochrome: black, white and neutral greys. Do not introduce a fixed mint/green tint or a coloured loading fallback.
+- Profile, Listening stats and Settings stay on the monochrome scheme and add fixed pastel accents (lavender, peach, sky, blush, butter via `brinkPastelPair`) with black/white ink. No Material You wallpaper colour and no mint/green. They lean on M3E library shapes, shape morphs, emphasized type and segmented list groups (`BrinkSegmentedColumn`).
 - Artwork supplies colour: softer saturated player surfaces, lighter pastel carousel cards with subtle strokes and full dominant-colour show pages. Secondary controls stay light and soft; reserve the saturated accent for play/pause and progress. Added decorative strokes belong only on the top carousel card. Icons use contrasting black/white ink.
 - Keep floating bottom controls over the content; use their live measured height only as trailing scroll padding, including Library grid and list layouts.
 - Group adjacent actions with native Material 3 Expressive connected buttons. Up Next reordering starts with a long press rather than a prominent drag handle.

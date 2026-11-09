@@ -16,6 +16,7 @@ import java.util.Locale
 class BrinkRepository(context: Context) {
     private val app = context.applicationContext
     private val directoryCache = BrinkDirectoryCache<List<Show>>()
+    private val episodeSearchCache = BrinkDirectoryCache<List<BrinkRemoteEpisode>>()
     private fun encoded(value: String) = URLEncoder.encode(value, "UTF-8")
     private fun https(raw: String): String {
         val uri = URI(raw.trim())
@@ -160,25 +161,41 @@ class BrinkRepository(context: Context) {
         }
     }
 
+    /** Pocket Casts "Import OPML from URL": bounded download, then the same OPML parser as file import. */
+    suspend fun opmlFeeds(url: String): List<String> = cancellablePublisherRequest { register ->
+        BrinkFeedParser.parseOpml(fetch(url, register))
+    }
     suspend fun addFeed(url: String): Show = withContext(Dispatchers.IO) {
         val normalized = https(url)
         val existing = cachedShows().firstOrNull { it.feedUrl == normalized }
         refresh(existing ?: Show("feed-" + BrinkFeedParser.stableId(normalized), "Podcast", "", "Podcast", "", R.drawable.brink_podcast_placeholder, emptyList(), normalized))
     }
-    private fun searchCacheKey(query: String) = "in|40|${BrinkSearchPolicy.requestKey(query)}"
+    /** Chosen Discover/search storefront (Settings → Region); device region by default. */
+    private fun storefront(): String = runCatching { BrinkLibrarySettingsStore(app).snapshot().storefront() }.getOrDefault("in")
+    private fun searchCacheKey(query: String) = "${storefront()}|40|${BrinkSearchPolicy.requestKey(query)}"
     internal fun cachedSearch(query: String): List<Show>? = directoryCache.get(searchCacheKey(query))
-    internal fun clearDirectoryCache() { directoryCache.clear() }
+    internal fun clearDirectoryCache() { directoryCache.clear(); episodeSearchCache.clear() }
+    internal fun cachedEpisodeSearch(query: String): List<BrinkRemoteEpisode>? = episodeSearchCache.get(searchCacheKey(query))
+    /** Pocket Casts-style global episode search through Apple's public directory (no key, no Brink backend). */
+    suspend fun searchEpisodes(query: String): List<BrinkRemoteEpisode> {
+        if (query.trim().length < 2) return emptyList()
+        cachedEpisodeSearch(query)?.let { return it }
+        val results = cancellablePublisherRequest { register -> BrinkRemoteEpisodes.parse(fetch(BrinkRemoteEpisodes.url(query, storefront()), register)) }
+        kotlinx.coroutines.currentCoroutineContext().ensureActive()
+        episodeSearchCache.put(searchCacheKey(query), results)
+        return results
+    }
     suspend fun search(query: String, knownShows: List<Show>? = null): List<Show> {
         if (query.trim().isEmpty()) return emptyList()
         cachedSearch(query)?.let { return it }
         val results = cancellablePublisherRequest { register ->
-            directory("https://itunes.apple.com/search?term=${encoded(query.trim())}&media=podcast&entity=podcast&limit=40&country=in", register, knownShows)
+            directory("https://itunes.apple.com/search?term=${encoded(query.trim())}&media=podcast&entity=podcast&limit=40&country=${storefront()}", register, knownShows)
         }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
         directoryCache.put(searchCacheKey(query), results)
         return results
     }
-    suspend fun discover(country: String = "in", knownShows: List<Show>? = null, force: Boolean = false): List<Show> {
+    suspend fun discover(country: String = storefront(), knownShows: List<Show>? = null, force: Boolean = false): List<Show> {
         val region = country.lowercase(Locale.ROOT).takeIf { it.matches(Regex("[a-z]{2}")) } ?: "in"
         val key = "charts:$region"
         if (!force) directoryCache.get(key)?.let { return it }

@@ -120,6 +120,15 @@ internal object BrinkPlayerWidgets {
         return RemoteViews(context.packageName, layout).apply {
             val open = BrinkWidgetIntents.open(context, id, state.episodeId)
             setOnClickPendingIntent(R.id.widget_root, open)
+            if (BrinkWidgetColors.enabled(context) && android.os.Build.VERSION.SDK_INT >= 31) {
+                // Wallpaper (Material You) tones instead of the monochrome widget surface, only when chosen in Appearance.
+                setColorStateList(R.id.widget_root, "setBackgroundTintList", android.content.res.ColorStateList.valueOf(context.getColor(android.R.color.system_accent1_100)))
+                setColorStateList(R.id.widget_play, "setBackgroundTintList", android.content.res.ColorStateList.valueOf(context.getColor(android.R.color.system_accent1_600)))
+                if (!compact) {
+                    setTextColor(R.id.widget_title, context.getColor(android.R.color.system_accent1_900))
+                    setTextColor(R.id.widget_detail, context.getColor(android.R.color.system_accent1_700))
+                }
+            }
             setOnClickPendingIntent(R.id.widget_art, open)
             setContentDescription(R.id.widget_art, if (state.episodeId == null) "Open Brink" else "Open ${state.title}")
             if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.ic_launcher_foreground)

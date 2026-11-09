@@ -209,6 +209,7 @@ internal object BrinkAutoQueueAutomation {
 
 class BrinkAutoQueueWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): ListenableWorker.Result = try {
+        if (!BrinkRefreshPolicy.backgroundAllowed(applicationContext)) return ListenableWorker.Result.success()
         val result = BrinkAutoQueueAutomation.run(applicationContext)
         if ((result.stale || result.failed > 0 && result.committed == 0) && runAttemptCount < 3) ListenableWorker.Result.retry()
         else ListenableWorker.Result.success()

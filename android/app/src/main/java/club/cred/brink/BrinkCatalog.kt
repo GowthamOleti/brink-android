@@ -10,7 +10,11 @@ data class Show(
     val id: String, val title: String, val publisher: String, val category: String,
     val description: String, val artwork: Int, val episodes: List<Episode>,
     val feedUrl: String = "", val artworkUrl: String = "",
+    /** Publisher website, Podcasting 2.0 funding link and podroll recommendations (feed-URL entries only). */
+    val link: String = "", val fundingUrl: String = "", val podroll: List<BrinkPodrollItem> = emptyList(),
 )
+
+data class BrinkPodrollItem(val feedUrl: String, val title: String = "")
 
 data class Episode(
     val id: String, val showId: String, val title: String, val showTitle: String,
@@ -28,7 +32,8 @@ data class Chapter(val startMs: Long, val title: String, val url: String = "", v
 
 data class Playlist(val id: String, val name: String, val episodeIds: List<String> = emptyList())
 
-data class Bookmark(val episodeId: String, val positionMs: Long, val note: String = "")
+/** [excerpt] is an optional transcript passage saved with the moment (Pocket Casts transcript bookmarks). */
+data class Bookmark(val episodeId: String, val positionMs: Long, val note: String = "", val excerpt: String = "")
 
 object BrinkCatalog {
     fun load(context: Context): List<Show> {

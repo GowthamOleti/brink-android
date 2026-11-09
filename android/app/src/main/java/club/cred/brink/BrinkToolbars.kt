@@ -79,11 +79,12 @@ internal fun BrinkEpisodeToolbar(episode: Episode, state: BrinkState, model: Bri
 }
 
 @Composable
-internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit) {
+internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit,
+    playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp) {
     val feedback = LocalBrinkFeedback.current
     val sources = remember { List(3) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
     val active = state.current?.id == episode.id && state.playing
-    val queued = episode.id in state.queue
+    val queued = episode.id in state.queueSet
     val download = state.downloads[episode.id]
     val downloading = download?.status in listOf(DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED)
     val playAction = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() }
@@ -96,16 +97,16 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
         horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
         customItem(buttonGroupContent = {
             Button(onClick = playAction, enabled = state.connected, shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape, pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
-                interactionSource = sources[0], modifier = Modifier.weight(1f).height(56.dp).animateWidth(sources[0], 4.dp)) {
+                interactionSource = sources[0], modifier = Modifier.weight(1f).height(height).animateWidth(sources[0], 4.dp)) {
                 Icon(if (active) Icons.Default.Pause else Icons.Default.PlayArrow, null)
-                Spacer(Modifier.width(8.dp)); Text(if (active) "Pause" else "Play")
+                Spacer(Modifier.width(8.dp)); Text(if (active) "Pause" else playLabel, maxLines = 1)
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (active) "Pause" else "Play") },
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (active) "Pause" else playLabel) },
             enabled = state.connected, onClick = { menu.dismiss(); playAction() }) })
-        customItem(buttonGroupContent = {
+        if (showQueue) customItem(buttonGroupContent = {
             FilledTonalIconButton(onClick = queueAction, enabled = state.connected && !queued,
                 shapes = IconButtonDefaults.shapes(shape = MaterialTheme.shapes.small, pressedShape = MaterialTheme.shapes.small), interactionSource = sources[1],
-                modifier = Modifier.size(56.dp).animateWidth(sources[1], 4.dp)) {
+                modifier = Modifier.size(height).animateWidth(sources[1], 4.dp)) {
                 Icon(if (queued) Icons.Default.PlaylistAddCheck else Icons.Default.PlaylistAdd, if (queued) "Already in queue" else "Add to queue")
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text("Add to queue") }, enabled = state.connected && !queued,
@@ -113,7 +114,7 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
         customItem(buttonGroupContent = {
             FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://"),
                 shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape, pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[2],
-                modifier = Modifier.size(56.dp).animateWidth(sources[2], 4.dp)) {
+                modifier = Modifier.size(height).animateWidth(sources[2], 4.dp)) {
                 if (downloading) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
                 else Icon(if (download?.status == DownloadManager.STATUS_SUCCESSFUL) Icons.Default.DownloadDone else Icons.Default.Download,
                     if (download?.status == DownloadManager.STATUS_SUCCESSFUL) "Remove download" else "Download episode")

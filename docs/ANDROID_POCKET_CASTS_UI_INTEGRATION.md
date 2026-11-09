@@ -21,7 +21,7 @@ Brink keeps its native Compose application, durable library and Media3 service. 
 | Plain episode descriptions | Native rich HTML notes, lists/formatting/links and validated timestamp seeking; parsing runs off main |
 | Generic downloads/bookmarks collections | Dedicated filtered download states with retry/cancel/remove; searchable/sortable bookmarks with exact-position playback and note editing |
 
-The global interface is monochrome, with bundled Google Sans throughout. Show pages retain the full dominant artwork colour. Carousel cards use a lightly toned artwork pastel with a subtle stroke; player surfaces use a softer, moderately saturated version. The play control uses a deeper accent while secondary controls stay light and soft, with subtle outlines and automatically contrasting black/white icons and independent readable progress strokes. No fixed mint loading tint is used. The show-page background image is removed. Show/player cover shadows use Material elevation levels. The Android adaptive logo uses the actual six SVG bars and orange gradient from the iOS `AppIcon.icon` source. News, the greeting and the empty-queue Home banner are removed.
+The global interface is monochrome, with bundled Google Sans Flex throughout (variable optical size per type tier; emphasized styles fully rounded). Show pages retain the full dominant artwork colour. Carousel cards use a lightly toned artwork pastel with a subtle stroke; player surfaces use a softer, moderately saturated version. The play control uses a deeper accent while secondary controls stay light and soft, with subtle outlines and automatically contrasting black/white icons and independent readable progress strokes. No fixed mint loading tint is used. The show-page background image is removed. Show/player cover shadows use Material elevation levels. The Android adaptive logo uses the actual six SVG bars and orange gradient from the iOS `AppIcon.icon` source. News, the greeting and the empty-queue Home banner are removed.
 
 ## Source and licensing
 
@@ -29,7 +29,7 @@ Upstream: https://github.com/Automattic/pocket-casts-android/tree/154161cf16c312
 
 `android/pocketcasts-ui-source-manifest.json` records original paths, revision, SHA-256 hashes and adapted file scope. All MPL adaptations live in `android/app/src/main/java/club/cred/brink/thirdparty/`. The build bundles every exact compiled adaptation into APK/AAB assets; Settings → Open source licenses discovers and exports these files, notices and the complete MPL 2.0 text. Root LICENSE identifies the exception to Brink's MIT code.
 
-Google Sans comes from the official Google Fonts repository and has its own OFL/trademark notices and `android/google-sans-source-manifest.json`. Compose Material 3 is pinned to `1.5.0-rc01`; carousel, progress, search, lists, button groups, floating toolbars, sheets and motion use native APIs.
+Google Sans Flex (variable: wght, opsz, wdth, ROND, slnt) comes from the official Google Fonts repository and has its own OFL/trademark notices and `android/google-sans-source-manifest.json`. Compose Material 3 is pinned to `1.5.0-rc01`; carousel, progress, search, lists, button groups, floating toolbars, sheets and motion use native APIs.
 
 ## Loading and performance contracts
 

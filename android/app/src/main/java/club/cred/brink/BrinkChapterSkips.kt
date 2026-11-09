@@ -1,0 +1,65 @@
+package club.cred.brink
+
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import java.security.MessageDigest
+
+/**
+ * Pocket Casts chapter selection: deselected chapters are skipped during playback. Stored per episode on
+ * this device only, keyed by publisher chapter start time, bounded to the most recently edited episodes.
+ * Call on the persistence worker.
+ */
+internal object BrinkChapterSkipStore {
+    const val FAMILY = "brink-chapter-skips"
+    const val MAX_EPISODES = 300
+    const val MAX_CHAPTERS = 500
+    private fun key(id: String) = "e/" + MessageDigest.getInstance("SHA-256").digest(id.toByteArray(Charsets.UTF_8))
+        .joinToString("") { "%02x".format(it.toInt() and 255) }
+
+    fun read(context: Context, episodeId: String): Set<Long> {
+        val raw = BrinkStorage.preferences(context, FAMILY).getString(key(episodeId), null) ?: return emptySet()
+        return runCatching {
+            val json = JSONObject(raw)
+            require(json.getString("id") == episodeId)
+            val starts = json.getJSONArray("starts")
+            (0 until minOf(starts.length(), MAX_CHAPTERS)).map { starts.getLong(it) }.filter { it >= 0 }.toSet()
+        }.getOrDefault(emptySet())
+    }
+
+    fun write(context: Context, episodeId: String, skipped: Set<Long>, nowMs: Long = System.currentTimeMillis()) {
+        require(episodeId.isNotBlank() && episodeId.length <= 4096 && skipped.size <= MAX_CHAPTERS && skipped.all { it >= 0 })
+        val prefs = BrinkStorage.preferences(context, FAMILY)
+        val edit = prefs.edit()
+        if (skipped.isEmpty()) edit.remove(key(episodeId)) else {
+            edit.putString(key(episodeId), JSONObject().put("id", episodeId).put("at", nowMs).put("starts", JSONArray(skipped.sorted())).toString())
+            val entries = prefs.all.filterKeys { it.startsWith("e/") && it != key(episodeId) }
+            if (entries.size >= MAX_EPISODES) entries.entries
+                .sortedBy { (_, value) -> runCatching { JSONObject(value as String).getLong("at") }.getOrDefault(0L) }
+                .take(entries.size - MAX_EPISODES + 1).forEach { edit.remove(it.key) }
+        }
+        check(edit.commit()) { "Chapter choices could not be saved" }
+    }
+}
+
+internal object BrinkChapterSkipPolicy {
+    /** Where playback should jump when [positionMs] is inside a deselected chapter; null to keep playing. */
+    fun target(timeline: BrinkChapterTimeline, skipped: Set<Long>, positionMs: Long): Long? {
+        if (skipped.isEmpty()) return null
+        val progress = timeline.at(positionMs)
+        val current = progress.current ?: return null
+        if (current.startMs !in skipped) return null
+        for (index in progress.index + 1 until timeline.chapters.size) {
+            val start = timeline.chapters[index].startMs
+            if (start !in skipped) return start
+        }
+        return timeline.durationMs
+    }
+    /** At least one chapter stays selected, so an episode can never skip itself entirely by accident. */
+    fun toggle(chapters: List<Chapter>, skipped: Set<Long>, startMs: Long, include: Boolean): Set<Long>? {
+        val starts = chapters.map { it.startMs }.toSet()
+        if (startMs !in starts) return null
+        val next = (if (include) skipped - startMs else skipped + startMs).filterTo(HashSet()) { it in starts }
+        return if (next.size >= starts.size) null else next
+    }
+}

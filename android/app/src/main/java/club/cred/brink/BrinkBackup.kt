@@ -67,7 +67,12 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 val id = text(show, "id", "show ID")
                 if (!showIds.add(id)) fail("catalog", "contains duplicate show IDs")
                 text(show, "title", "show title", 20_000)
-                for (key in listOf("publisher", "category", "description", "feedUrl", "artworkUrl")) text(show, key, key, if (key == "description") 500_000 else 20_000, false)
+                for (key in listOf("publisher", "category", "description", "feedUrl", "artworkUrl", "link", "fundingUrl")) text(show, key, key, if (key == "description") 500_000 else 20_000, false)
+                for (key in listOf("link", "fundingUrl")) if (show.optString(key).isNotEmpty() && BrinkShowLinksPolicy.web(show.optString(key)).isEmpty()) fail(key, "must be an https link")
+                if (show.has("podroll")) {
+                    val rows = show.opt("podroll") as? JSONArray ?: fail("podroll", "must be a list")
+                    if (rows.length() > BrinkShowLinksPolicy.MAX_PODROLL || BrinkShowLinksPolicy.podroll(rows).size != rows.length()) fail("podroll", "has invalid recommendations")
+                }
                 remote(show.optString("feedUrl"), "feed URL", true)
                 remote(show.optString("artworkUrl"), "show artwork", true)
                 if (show.has("artwork")) number(show, "artwork", "show artwork", Int.MAX_VALUE.toLong())
@@ -120,6 +125,7 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 if (text(bookmark, "episode", "bookmark episode").let { if (externalEpisode != null) !externalEpisode(it) else it !in episodeIds }) fail("bookmark", "references a missing episode")
                 number(bookmark, "position", "bookmark position")
                 text(bookmark, "note", "bookmark note", 20_000, false)
+                text(bookmark, "excerpt", "bookmark excerpt", 20_000, false)
             }
             val playlists = array(json, "playlists", "playlists", 10_000)
             val playlistIds = mutableSetOf<String>()
@@ -180,6 +186,10 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 }
             }
             if (json.has("playbackSettings")) BrinkPlaybackSettingsBackupCodec.fromDocument(json)
+            if (json.has("librarySettings")) {
+                val settings = json.opt("librarySettings") as? JSONObject ?: fail("librarySettings", "must be an object")
+                runCatching { BrinkLibrarySettingsCodec.decode(settings) }.getOrElse { fail("librarySettings", it.message ?: "is invalid") }
+            }
             if (json.has("speed")) {
                 val speed = json.opt("speed")
                 if (speed !is Number || !speed.toDouble().isFinite() || speed.toDouble() !in 0.5..5.0) fail("speed", "must be between 0.5 and 5")
@@ -212,6 +222,14 @@ internal object BrinkPlaybackSettingsBackupCodec {
             .put("skipBackSeconds", value.skipBackSeconds).put("skipForwardSeconds", value.skipForwardSeconds)
             .put("keepScreenAwake", value.keepScreenAwake).put("autoOpenPlayer", value.autoOpenPlayer).put("adjustRemainingTime", value.adjustRemainingTime)
             .put("episodeRowDefault", value.episodeRowDefault.name).put("queueSwipeDefault", value.queueSwipeDefault.name).put("upNextTapToPlay", value.upNextTapToPlay)
+            .put("intelligentResumption", value.intelligentResumption).put("prioritizeSeekAccuracy", value.prioritizeSeekAccuracy)
+            .put("playOverNotifications", value.playOverNotifications.name).put("autoPlayOnEmpty", value.autoPlayOnEmpty)
+            .put("autoFollowOnPlay", value.autoFollowOnPlay).put("cacheWholeEpisode", value.cacheWholeEpisode).put("upNextShuffle", value.upNextShuffle)
+            .put("mediaActionsVisible", value.mediaActionsVisible).put("mediaActions", org.json.JSONArray(value.mediaActions.map { it.name }))
+            .put("skipButtonsInNotification", value.skipButtonsInNotification).put("hideNotificationOnPause", value.hideNotificationOnPause)
+            .put("lockScreenArtwork", value.lockScreenArtwork).put("shelf", org.json.JSONArray(value.shelf.map { it.name }))
+            .put("newEpisodeActions", org.json.JSONArray(value.newEpisodeActions.map { it.name }))
+            .put("warnBeforeStreaming", value.warnBeforeStreaming).put("videoAsAudio", value.videoAsAudio)
     }
     fun decode(value: JSONObject): BrinkPlaybackSettings {
         fun number(key: String, default: Number): Number {
@@ -226,6 +244,10 @@ internal object BrinkPlaybackSettingsBackupCodec {
             ?: throw IllegalArgumentException("Playback setting $key must be true or false")
         fun text(key: String, fallback: String): String = if (!value.has(key)) fallback else value.opt(key) as? String
             ?: throw IllegalArgumentException("Playback setting $key must be text")
+        fun names(key: String): List<String>? = if (!value.has(key)) null else (value.opt(key) as? org.json.JSONArray)?.let { array ->
+            require(array.length() <= 32) { "Playback setting $key has too many entries" }
+            List(array.length()) { array.opt(it) as? String ?: throw IllegalArgumentException("Playback setting $key must list names") }
+        } ?: throw IllegalArgumentException("Playback setting $key must be a list")
         val speed = number("speed", 1f).toDouble()
         require(speed in .5..5.0) { "Playback speed must be between 0.5 and 5" }
         return BrinkPlaybackSettings(speed = speed.toFloat(),
@@ -238,7 +260,18 @@ internal object BrinkPlaybackSettingsBackupCodec {
             autoOpenPlayer = flag("autoOpenPlayer", true), adjustRemainingTime = flag("adjustRemainingTime", false),
             episodeRowDefault = BrinkEpisodeRowDefault.valueOf(text("episodeRowDefault", BrinkEpisodeRowDefault.Play.name)),
             queueSwipeDefault = BrinkQueueSwipeDefault.valueOf(text("queueSwipeDefault", BrinkQueueSwipeDefault.Next.name)),
-            upNextTapToPlay = flag("upNextTapToPlay", true)).validated()
+            upNextTapToPlay = flag("upNextTapToPlay", true),
+            intelligentResumption = flag("intelligentResumption", true), prioritizeSeekAccuracy = flag("prioritizeSeekAccuracy", false),
+            playOverNotifications = BrinkPlayOverNotifications.valueOf(text("playOverNotifications", BrinkPlayOverNotifications.Never.name)),
+            autoPlayOnEmpty = flag("autoPlayOnEmpty", true), autoFollowOnPlay = flag("autoFollowOnPlay", false),
+            cacheWholeEpisode = flag("cacheWholeEpisode", false), upNextShuffle = flag("upNextShuffle", false),
+            mediaActionsVisible = flag("mediaActionsVisible", true),
+            mediaActions = names("mediaActions")?.let { BrinkOrderedChoices.strict<BrinkMediaAction>(it) } ?: BrinkMediaAction.defaultOrder,
+            skipButtonsInNotification = flag("skipButtonsInNotification", true), hideNotificationOnPause = flag("hideNotificationOnPause", false),
+            lockScreenArtwork = flag("lockScreenArtwork", true),
+            shelf = names("shelf")?.let { BrinkOrderedChoices.strict<BrinkShelfItem>(it) } ?: BrinkShelfItem.defaultOrder,
+            newEpisodeActions = names("newEpisodeActions")?.let { BrinkOrderedChoices.strict<BrinkNewEpisodeAction>(it) } ?: BrinkNewEpisodeAction.defaultSelection,
+            warnBeforeStreaming = flag("warnBeforeStreaming", false), videoAsAudio = flag("videoAsAudio", false)).validated()
     }
     fun fromDocument(document: JSONObject): BrinkPlaybackSettings {
         if (document.has("playbackSettings")) return decode(document.opt("playbackSettings") as? JSONObject

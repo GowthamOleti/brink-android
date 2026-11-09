@@ -2,53 +2,97 @@
 package club.cred.brink
 
 import androidx.compose.material3.Typography
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 
-internal val BrinkGoogleSans = FontFamily(
-    Font(R.font.google_sans, weight = FontWeight(300), variationSettings = FontVariation.Settings(FontVariation.weight(300))),
-    Font(R.font.google_sans, weight = FontWeight(400), variationSettings = FontVariation.Settings(FontVariation.weight(400))),
-    Font(R.font.google_sans, weight = FontWeight(500), variationSettings = FontVariation.Settings(FontVariation.weight(500))),
-    Font(R.font.google_sans, weight = FontWeight(600), variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-    Font(R.font.google_sans, weight = FontWeight(700), variationSettings = FontVariation.Settings(FontVariation.weight(700))),
-    Font(R.font.google_sans, weight = FontWeight(800), variationSettings = FontVariation.Settings(FontVariation.weight(800))),
-    Font(R.font.google_sans, weight = FontWeight(900), variationSettings = FontVariation.Settings(FontVariation.weight(900)))
+/*
+ * Google Sans Flex is one variable font file (axes: wght 1–1000, opsz 1–144, wdth 25–151,
+ * ROND 0–100, slnt −10–0). Each FontFamily below is a fixed point on the opsz/ROND axes with
+ * the usual weight steps; Compose only instantiates the (family, weight) pairs that are drawn,
+ * and every instance shares the same font file, so the bounded tier set keeps typeface count low.
+ */
+private val BrinkFlexWeights = intArrayOf(300, 400, 500, 600, 700, 800, 900)
+
+/** Optical-size tiers, matched to the Material 3 type scale sizes they serve. */
+internal enum class BrinkOpticalTier(val opsz: Float) {
+    Text(14f),      // body + label (11–16sp)
+    Title(22f),     // title styles (14–22sp) and headlineSmall
+    Headline(32f),  // headlineLarge / headlineMedium (28–32sp)
+    Display(52f)    // display styles (36–57sp)
+}
+
+private const val BrinkRoundnessEmphasized = 100f
+
+private fun brinkFlexFamily(tier: BrinkOpticalTier, roundness: Float): FontFamily = FontFamily(
+    BrinkFlexWeights.map { weight ->
+        Font(
+            R.font.google_sans_flex,
+            weight = FontWeight(weight),
+            variationSettings = FontVariation.Settings(
+                FontVariation.weight(weight),
+                FontVariation.Setting("opsz", tier.opsz),
+                FontVariation.Setting("ROND", roundness)
+            )
+        )
+    }
 )
+
+private val BrinkFlexFamilies: Map<Pair<BrinkOpticalTier, Boolean>, FontFamily> =
+    BrinkOpticalTier.entries.flatMap { tier ->
+        listOf(
+            (tier to false) to brinkFlexFamily(tier, 0f),
+            (tier to true) to brinkFlexFamily(tier, BrinkRoundnessEmphasized)
+        )
+    }.toMap()
+
+/** Google Sans Flex at the text optical size; use for ad-hoc text outside the type scale. */
+internal val BrinkGoogleSans: FontFamily = BrinkFlexFamilies.getValue(BrinkOpticalTier.Text to false)
+
+internal fun brinkFlexFamily(tier: BrinkOpticalTier, emphasized: Boolean = false): FontFamily =
+    BrinkFlexFamilies.getValue(tier to emphasized)
+
+private fun TextStyle.flex(tier: BrinkOpticalTier, emphasized: Boolean = false): TextStyle =
+    copy(fontFamily = brinkFlexFamily(tier, emphasized))
 
 internal fun brinkTypography(): Typography {
     val base = Typography()
+    val display = BrinkOpticalTier.Display
+    val headline = BrinkOpticalTier.Headline
+    val title = BrinkOpticalTier.Title
+    val text = BrinkOpticalTier.Text
     return base.copy(
-        displayLarge = base.displayLarge.copy(fontFamily = BrinkGoogleSans),
-        displayMedium = base.displayMedium.copy(fontFamily = BrinkGoogleSans),
-        displaySmall = base.displaySmall.copy(fontFamily = BrinkGoogleSans),
-        headlineLarge = base.headlineLarge.copy(fontFamily = BrinkGoogleSans),
-        headlineMedium = base.headlineMedium.copy(fontFamily = BrinkGoogleSans),
-        headlineSmall = base.headlineSmall.copy(fontFamily = BrinkGoogleSans),
-        titleLarge = base.titleLarge.copy(fontFamily = BrinkGoogleSans),
-        titleMedium = base.titleMedium.copy(fontFamily = BrinkGoogleSans),
-        titleSmall = base.titleSmall.copy(fontFamily = BrinkGoogleSans),
-        bodyLarge = base.bodyLarge.copy(fontFamily = BrinkGoogleSans),
-        bodyMedium = base.bodyMedium.copy(fontFamily = BrinkGoogleSans),
-        bodySmall = base.bodySmall.copy(fontFamily = BrinkGoogleSans),
-        labelLarge = base.labelLarge.copy(fontFamily = BrinkGoogleSans),
-        labelMedium = base.labelMedium.copy(fontFamily = BrinkGoogleSans),
-        labelSmall = base.labelSmall.copy(fontFamily = BrinkGoogleSans),
-        displayLargeEmphasized = base.displayLargeEmphasized.copy(fontFamily = BrinkGoogleSans),
-        displayMediumEmphasized = base.displayMediumEmphasized.copy(fontFamily = BrinkGoogleSans),
-        displaySmallEmphasized = base.displaySmallEmphasized.copy(fontFamily = BrinkGoogleSans),
-        headlineLargeEmphasized = base.headlineLargeEmphasized.copy(fontFamily = BrinkGoogleSans),
-        headlineMediumEmphasized = base.headlineMediumEmphasized.copy(fontFamily = BrinkGoogleSans),
-        headlineSmallEmphasized = base.headlineSmallEmphasized.copy(fontFamily = BrinkGoogleSans),
-        titleLargeEmphasized = base.titleLargeEmphasized.copy(fontFamily = BrinkGoogleSans),
-        titleMediumEmphasized = base.titleMediumEmphasized.copy(fontFamily = BrinkGoogleSans),
-        titleSmallEmphasized = base.titleSmallEmphasized.copy(fontFamily = BrinkGoogleSans),
-        bodyLargeEmphasized = base.bodyLargeEmphasized.copy(fontFamily = BrinkGoogleSans),
-        bodyMediumEmphasized = base.bodyMediumEmphasized.copy(fontFamily = BrinkGoogleSans),
-        bodySmallEmphasized = base.bodySmallEmphasized.copy(fontFamily = BrinkGoogleSans),
-        labelLargeEmphasized = base.labelLargeEmphasized.copy(fontFamily = BrinkGoogleSans),
-        labelMediumEmphasized = base.labelMediumEmphasized.copy(fontFamily = BrinkGoogleSans),
-        labelSmallEmphasized = base.labelSmallEmphasized.copy(fontFamily = BrinkGoogleSans)
+        displayLarge = base.displayLarge.flex(display),
+        displayMedium = base.displayMedium.flex(display),
+        displaySmall = base.displaySmall.flex(display),
+        headlineLarge = base.headlineLarge.flex(headline),
+        headlineMedium = base.headlineMedium.flex(headline),
+        headlineSmall = base.headlineSmall.flex(title),
+        titleLarge = base.titleLarge.flex(title),
+        titleMedium = base.titleMedium.flex(title),
+        titleSmall = base.titleSmall.flex(title),
+        bodyLarge = base.bodyLarge.flex(text),
+        bodyMedium = base.bodyMedium.flex(text),
+        bodySmall = base.bodySmall.flex(text),
+        labelLarge = base.labelLarge.flex(text),
+        labelMedium = base.labelMedium.flex(text),
+        labelSmall = base.labelSmall.flex(text),
+        displayLargeEmphasized = base.displayLargeEmphasized.flex(display, emphasized = true),
+        displayMediumEmphasized = base.displayMediumEmphasized.flex(display, emphasized = true),
+        displaySmallEmphasized = base.displaySmallEmphasized.flex(display, emphasized = true),
+        headlineLargeEmphasized = base.headlineLargeEmphasized.flex(headline, emphasized = true),
+        headlineMediumEmphasized = base.headlineMediumEmphasized.flex(headline, emphasized = true),
+        headlineSmallEmphasized = base.headlineSmallEmphasized.flex(title, emphasized = true),
+        titleLargeEmphasized = base.titleLargeEmphasized.flex(title, emphasized = true),
+        titleMediumEmphasized = base.titleMediumEmphasized.flex(title, emphasized = true),
+        titleSmallEmphasized = base.titleSmallEmphasized.flex(title, emphasized = true),
+        bodyLargeEmphasized = base.bodyLargeEmphasized.flex(text, emphasized = true),
+        bodyMediumEmphasized = base.bodyMediumEmphasized.flex(text, emphasized = true),
+        bodySmallEmphasized = base.bodySmallEmphasized.flex(text, emphasized = true),
+        labelLargeEmphasized = base.labelLargeEmphasized.flex(text, emphasized = true),
+        labelMediumEmphasized = base.labelMediumEmphasized.flex(text, emphasized = true),
+        labelSmallEmphasized = base.labelSmallEmphasized.flex(text, emphasized = true)
     )
 }

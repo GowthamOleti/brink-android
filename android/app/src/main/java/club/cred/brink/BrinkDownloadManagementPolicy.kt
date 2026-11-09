@@ -9,16 +9,23 @@ import android.net.ConnectivityManager
 import org.json.JSONArray
 import org.json.JSONObject
 
-enum class BrinkDownloadManagementAction { CancelActive, ClearFailed, RetryFailed, DeletePlayed, DeleteAll }
+enum class BrinkDownloadManagementAction { CancelActive, ClearFailed, RetryFailed, DeletePlayed, DeleteAll, DeleteUnplayed, DeleteInProgress }
 data class BrinkDownloadManagementResult(val processed: Int, val skipped: Int, val remaining: Int = 0)
 
 internal object BrinkDownloadManagementPolicy {
-    fun matches(action: BrinkDownloadManagementAction, status: Int, pendingSlot: Boolean, completed: Boolean): Boolean = when (action) {
+    /** Deletion actions also honour [keepLiked] (Pocket Casts manual cleanup "include starred" off). */
+    fun matches(action: BrinkDownloadManagementAction, status: Int, pendingSlot: Boolean, completed: Boolean,
+        inProgress: Boolean = false, liked: Boolean = false, keepLiked: Boolean = false): Boolean =
+        !(keepLiked && liked && action in deletions) && when (action) {
         BrinkDownloadManagementAction.CancelActive -> pendingSlot || status in BrinkDownloads.ACTIVE_PHASES
         BrinkDownloadManagementAction.ClearFailed, BrinkDownloadManagementAction.RetryFailed -> status == DownloadManager.STATUS_FAILED
         BrinkDownloadManagementAction.DeletePlayed -> status == DownloadManager.STATUS_SUCCESSFUL && completed
         BrinkDownloadManagementAction.DeleteAll -> status == DownloadManager.STATUS_SUCCESSFUL
+        BrinkDownloadManagementAction.DeleteUnplayed -> status == DownloadManager.STATUS_SUCCESSFUL && !completed && !inProgress
+        BrinkDownloadManagementAction.DeleteInProgress -> status == DownloadManager.STATUS_SUCCESSFUL && !completed && inProgress
     }
+    val deletions = setOf(BrinkDownloadManagementAction.DeletePlayed, BrinkDownloadManagementAction.DeleteAll,
+        BrinkDownloadManagementAction.DeleteUnplayed, BrinkDownloadManagementAction.DeleteInProgress)
     /** Lexicographic cursor advances across protected rows so an old protected prefix cannot starve cleanup. */
     fun page(ids: Collection<String>, after: String, limit: Int = 32): List<String> = ids.sorted().filter { it > after }.take(limit.coerceIn(1, 32))
     fun rotating(ids: Collection<String>, cursor: Int, limit: Int): List<String> {
@@ -45,6 +52,7 @@ internal object BrinkDownloadAutomationCodec {
         JSONObject().put("autoDownloadUpNext", it.autoDownloadUpNext).put("cleanupPlayed", it.cleanupPlayed)
             .put("wifiOnly", it.wifiOnly).put("perShowLimit", it.perShowLimit).put("enabled", it.enabled)
             .put("autoDownloadOnFollow", it.autoDownloadOnFollow).put("onlyWhenCharging", it.onlyWhenCharging).put("playlistIds", JSONArray(it.playlistIds.sorted()))
+            .apply { if (it.playlistLimits.isNotEmpty()) put("playlistLimits", JSONObject().apply { it.playlistLimits.toSortedMap().forEach { (id, n) -> put(id, n) } }) }
     }
     fun decode(json: JSONObject): BrinkDownloadAutomationSettings {
         listOf("autoDownloadUpNext", "cleanupPlayed", "wifiOnly", "enabled", "onlyWhenCharging", "autoDownloadOnFollow").forEach {
@@ -55,7 +63,10 @@ internal object BrinkDownloadAutomationCodec {
         require(ids.length() <= 500)
         val selected = LinkedHashSet<String>()
         repeat(ids.length()) { val id = ids.get(it); require(id is String && selected.add(id)) { "Invalid download playlist" } }
+        val limits = if (!json.has("playlistLimits")) emptyMap() else (json.opt("playlistLimits") as? JSONObject ?: error("Invalid playlist download limits")).let { rows ->
+            rows.keys().asSequence().associateWith { id -> (rows.get(id) as? Number)?.takeIf { n -> n.toDouble() == n.toInt().toDouble() }?.toInt() ?: error("Invalid playlist download limit") }
+        }
         return BrinkDownloadAutomationSettings(json.optBoolean("autoDownloadUpNext"), json.optBoolean("cleanupPlayed"), json.optBoolean("wifiOnly", true),
-            json.optInt("perShowLimit", 3), json.optBoolean("enabled", true), json.optBoolean("onlyWhenCharging"), selected, json.optBoolean("autoDownloadOnFollow")).validated()
+            json.optInt("perShowLimit", 3), json.optBoolean("enabled", true), json.optBoolean("onlyWhenCharging"), selected, json.optBoolean("autoDownloadOnFollow"), limits).validated()
     }
 }

@@ -29,6 +29,10 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onExport: () -> Unit, onIm
     val context = LocalContext.current
     val libraryState by model.state.collectAsStateWithLifecycle()
     var disconnect by remember { mutableStateOf(false) }
+    val accounts: BrinkAccountViewModel = viewModel()
+    val signedIn by accounts.state.collectAsStateWithLifecycle()
+    // One flow: sign in, then Drive consent for that same account.
+    val signIn = rememberBrinkGoogleSignIn { drive.authorize(DriveAction.CONNECT, model) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) drive.cancelled()
         else try { drive.authorizationResult(Identity.getAuthorizationClient(context).getAuthorizationResultFromIntent(result.data)) }
@@ -44,11 +48,17 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onExport: () -> Unit, onIm
         item {
             Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
                 Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Icon(Icons.Default.CloudDone, null, Modifier.size(40.dp))
+                    BrinkShapedIcon(Icons.Default.CloudDone, BrinkShapes.StatusBadge,
+                        containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
                     Text("Keep your library with you", style = MaterialTheme.typography.headlineMedium)
                     Text("Save to your Google Drive and restore when you change Android phones. Brink keeps your three latest backups.")
-                    Text(state.account ?: "Choose a Google account to get started", style = MaterialTheme.typography.titleMedium)
-                    if (state.account == null) Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { drive.authorize(DriveAction.CONNECT, model) }) { Text("Connect Google Drive") }
+                    Text(state.account ?: signedIn.account?.email ?: if (signedIn.available) "Sign in with Google to get started"
+                        else "Choose a Google account to get started", style = MaterialTheme.typography.titleMedium)
+                    if (state.account == null) {
+                        if (signedIn.account == null && signedIn.available) BrinkGoogleSignInButton(enabled = !state.busy && !signedIn.busy, onClick = signIn)
+                        else Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy && !signedIn.busy, onClick = { drive.authorize(DriveAction.CONNECT, model) }) { Text("Connect Google Drive") }
+                    }
+                    signedIn.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 }
             }
         }

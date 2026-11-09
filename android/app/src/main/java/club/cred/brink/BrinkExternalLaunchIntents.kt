@@ -11,6 +11,9 @@ internal object BrinkExternalLaunchIntents {
     fun parse(intent: Intent): BrinkShortcutRequest? {
         BrinkEpisodeLaunchIntents.parse(intent)?.let { return it }
         BrinkLauncherShortcuts.parse(intent)?.let { return it }
+        if (intent.action == Intent.ACTION_VIEW) BrinkShareLinks.parse(intent.data)?.let {
+            return BrinkShortcutRequest(UUID.randomUUID().toString(), BrinkShortcutTarget.Link(it))
+        }
         return runCatching {
             if (intent.action != MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH || intent.data != null) return null
             val component = ComponentName("club.cred.brink", "club.cred.brink.MainActivity")
