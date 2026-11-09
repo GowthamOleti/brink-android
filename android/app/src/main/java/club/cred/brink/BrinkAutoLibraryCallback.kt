@@ -24,6 +24,7 @@ internal class BrinkAutoLibraryCallback(
     private val intentVersion: () -> Long,
     private val closing: () -> Boolean,
     private val restoreQueueHistory: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
+    private val sortQueue: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
 ) : MediaLibraryService.MediaLibrarySession.Callback {
     private val repository by lazy { BrinkAutoBrowseRepository(context) }
     @Volatile var generation: Long = 0
@@ -41,18 +42,23 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onConnectAsync(session: MediaSession, controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> = background {
         if (BrinkAutoControllerPolicy.allowed(context, controller)) MediaSession.ConnectionResult.accept(
-            if (controller.uid == android.os.Process.myUid() && restoreQueueHistory != null)
-                MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().add(BrinkQueueHistoryCommands.restore).build()
-            else MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS, MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS)
+            MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().apply {
+                if (controller.uid == android.os.Process.myUid()) {
+                    if (restoreQueueHistory != null) add(BrinkQueueHistoryCommands.restore)
+                    if (sortQueue != null) add(BrinkQueueSortCommands.sort)
+                }
+            }.build(), MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS)
         else MediaSession.ConnectionResult.reject()
     }
     override fun onCustomCommand(session: MediaSession, controller: MediaSession.ControllerInfo,
         customCommand: SessionCommand, args: Bundle): ListenableFuture<SessionResult> {
-        if (customCommand.customAction != BrinkQueueHistoryCommands.RESTORE)
-            return Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
         if (controller.uid != android.os.Process.myUid())
             return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
-        return restoreQueueHistory?.invoke(args) ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
+        return when (customCommand.customAction) {
+            BrinkQueueHistoryCommands.RESTORE -> restoreQueueHistory?.invoke(args)
+            BrinkQueueSortCommands.ACTION -> sortQueue?.invoke(args)
+            else -> null
+        } ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
     }
     override fun onGetLibraryRoot(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<MediaItem>> {

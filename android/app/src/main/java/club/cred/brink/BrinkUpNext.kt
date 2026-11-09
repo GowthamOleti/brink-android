@@ -11,6 +11,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -25,10 +31,15 @@ import androidx.compose.ui.zIndex
 import club.cred.brink.thirdparty.PocketCastsQueueScroll
 import kotlinx.coroutines.isActive
 
+private data class QueueEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false)
+
 /** Drag previews are local; dropping commits exactly one pending-timeline move. */
 @Composable
 internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit) {
-    val episodes = remember(state.shows) { state.shows.flatMap { it.episodes }.associateBy { it.id } }
+    val context = LocalContext.current.applicationContext
+    var sortVisible by rememberSaveable { mutableStateOf(false) }
+    var visibleCount by rememberSaveable { mutableIntStateOf(50) }
+    var metadataAttempt by remember { mutableIntStateOf(0) }
     var historyVisible by remember { mutableStateOf(false) }
     val selection = rememberBrinkEpisodeSelection("upnext")
     LaunchedEffect(state.queue) { selection.prune(state.queue.toSet()) }
@@ -39,6 +50,31 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     var dragDistance by remember { mutableFloatStateOf(0f) }
     var startedAt by remember { mutableLongStateOf(0) }
     var dragQueue by remember { mutableStateOf<List<String>>(emptyList()) }
+    val renderedIds = remember(order, visibleCount) { order.take(visibleCount) }
+    val wantedIds = remember(renderedIds) { renderedIds.toSet() }
+    val epoch = BrinkStorage.restoreEpoch()
+    val readable = state.loaded && !state.restoring && !state.loadFailed
+    val metadata by produceState<QueueEpisodeRead?>(null, wantedIds, epoch, readable, state.shows, metadataAttempt) {
+        if (!readable) { value = null; return@produceState }
+        try {
+            value = withContext(Dispatchers.IO) {
+                val task = currentCoroutineContext()
+                val found = linkedMapOf<String, Episode>()
+                for (chunk in wantedIds.chunked(32)) BrinkStorage.transaction(context) {
+                    for (id in chunk) {
+                        val episode = BrinkEpisodeDestinationLookup.load(id, checkCurrent = {
+                            task.ensureActive(); check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
+                        }, readPreview = { BrinkCatalogStore.preview(context, it) })
+                        if (episode != null) found[id] = episode
+                    }
+                }
+                QueueEpisodeRead(epoch, wantedIds, found)
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { value = QueueEpisodeRead(epoch, wantedIds, value?.takeIf { it.epoch == epoch }?.episodes.orEmpty(), failed = true) }
+    }
+    val readyMetadata = metadata?.takeIf { readable && it.epoch == epoch }
+    val episodes = readyMetadata?.episodes.orEmpty()
     val feedback = LocalBrinkFeedback.current
     val list = rememberLazyListState()
     val density = LocalDensity.current.density
@@ -82,7 +118,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     }
     Column(Modifier.fillMaxSize()) {
     if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
-        BrinkBulkSelectionBar(selection, state, model, order)
+        BrinkBulkSelectionBar(selection, state, model, renderedIds)
     }
     LazyColumn(Modifier.weight(1f), state = list,
         contentPadding = PaddingValues(top = if (selection.active) 0.dp else LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current + 32.dp),
@@ -99,13 +135,27 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     Text("${order.size} episodes · Hold an episode to reorder", style = MaterialTheme.typography.bodySmall)
                 }
                 if (!selection.active) BrinkIconActionGroup(listOf(
+                    BrinkIconAction(Icons.Default.Sort, "Sort Up Next", state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && order.size > 1) { sortVisible = true },
                     BrinkIconAction(Icons.Default.History, "Queue history", state.loaded && !state.restoring && !state.loadFailed) { historyVisible = true },
                     BrinkIconAction(Icons.Default.Checklist, "Select episodes", order.isNotEmpty() && !state.bulkWorking) { feedback(BrinkHaptic.Selection); selection.start() },
                 ))
             }
         }
-        items(order.mapNotNull(episodes::get), key = { "queue:${it.id}" }) { episode ->
-            if (selection.active) EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
+        items(renderedIds, key = { "queue:$it" }) { id ->
+            val episode = episodes[id]
+            if (episode == null) {
+                val loading = readyMetadata == null || id !in readyMetadata.requested
+                ListItem(content = { Text(if (loading) "Loading episode…" else "Episode unavailable") },
+                    supportingContent = if (loading) null else ({ Text(if (readyMetadata?.failed == true) "Details could not load. Try again." else "This saved queue entry is no longer in your library.") }),
+                    leadingContent = { if (loading) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) else Icon(Icons.Default.Podcasts, null) },
+                    trailingContent = {
+                        FilledTonalIconButton(onClick = { if (readyMetadata?.failed == true) metadataAttempt++ else model.removeQueued(id) },
+                            shapes = IconButtonDefaults.shapes(), enabled = readable && !state.bulkWorking && !loading) {
+                            Icon(if (readyMetadata?.failed == true) Icons.Default.Refresh else Icons.Default.Close,
+                                if (readyMetadata?.failed == true) "Retry episode details" else "Remove unavailable episode")
+                        }
+                    })
+            } else if (selection.active) EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                 { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
             else {
             val lifted = dragged == episode.id
@@ -177,8 +227,21 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
             }
             }
         }
+        if (visibleCount < order.size) item(key = "queue-more") {
+            TextButton(onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + 50).coerceAtMost(order.size) }, modifier = Modifier.fillMaxWidth()) {
+                Text("Load more · ${renderedIds.size} of ${order.size}")
+            }
+        }
         if (order.isEmpty()) item(key = "empty-queue") { EmptyCollection("Your queue is clear", "Add episodes to Up Next from their menus.") }
     }
+    }
+    if (sortVisible) BrinkPlaybackModalSheet("Sort Up Next", { sortVisible = false }) { dismiss ->
+        item { Text("Reorders waiting episodes while keeping the current episode and playback state. Equal or unknown values keep their queue order.",
+            Modifier.padding(bottom = 24.dp), style = MaterialTheme.typography.bodyMedium) }
+        item { BrinkSettingsSection("Queue order", "Duration orders account for time already listened.") {
+            BrinkQueueSort.entries.forEach { mode -> BrinkSettingsAction(mode.label, "", Icons.Default.Sort,
+                readable && !state.bulkWorking && order.size > 1) { feedback(BrinkHaptic.Confirm); model.sortQueue(mode); dismiss() } }
+        } }
     }
     if (historyVisible) BrinkQueueHistorySheet(enabled = state.loaded && !state.restoring && !state.loadFailed,
         onRestore = model::restoreQueueHistory, onDismiss = { historyVisible = false })

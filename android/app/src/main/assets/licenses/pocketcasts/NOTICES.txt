@@ -111,3 +111,11 @@ with the app. Session callbacks, artwork provider, RemoteViews widgets and launc
 shortcuts are native Brink implementations using upstream behavioral references.
 Release certificate data is referenced from allowed_media_browser_callers.xml;
 AOSP/Apache PackageValidator source was not incorporated.
+
+Up Next sorting
+
+PocketCastsUpNextSort.kt adapts UpNextSortType.kt at the pinned revision.
+Brink preserves date and remaining-duration modes and unknown-duration ordering,
+uses bounded ID-only preview resolution, and keeps manual order for equal keys
+instead of inventing an historical queue-added timestamp. Exact modified MPL
+source ships with the app; original source hash is in the manifest.

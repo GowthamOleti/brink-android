@@ -4,7 +4,7 @@ Updated: 9 November 2026, Asia/Kolkata.
 
 ## Start here
 
-Latest validated source: R1 verified download reconciliation (688 host tests); see the final receipt below. N1 (624 tests) was the preceding committed checkpoint. Earlier wave sections are historical checkpoints.
+Latest validated source: P03 Up Next sorting (704 host tests); final build/device receipt is recorded below. R1 download reconciliation (688 host tests) was the preceding validated checkpoint. Earlier wave sections are historical checkpoints.
 
 - Canonical Android checkout: `/Users/gowthamoleti/Documents/brink-android`.
 - Original iOS checkout: `/Users/gowthamoleti/Documents/ProjectBrink`. Do not overwrite Android from that older checkout.
@@ -53,7 +53,7 @@ Statuses: **Missing** = no equivalent workflow found; **Partial** = core exists 
 |---|---|---|---|
 | P01 | Auto-add new episodes to Up Next per show; top/bottom insertion | Implemented in wave two | settings/AutoAddSettingsPage.kt, AutoAddSettingsViewModel.kt |
 | P02 | Auto-add queue limit and limit-reached behaviour | Partial | Queue cap/Stop adding implemented in wave two; upstream Only add to top overflow setting remains |
-| P03 | Date / remaining-duration Up Next sorting | Missing | player/view/UpNextSortFragment.kt; duration modes may be flagged |
+| P03 | Date / remaining-duration Up Next sorting | Implemented | Up Next → Sort: newest/oldest/shortest/longest remaining; pending range only, stable manual ties, unknown last; duration modes source-flagged upstream |
 | P04 | Queue history browser and restoring prior snapshots | Implemented in wave one | settings/history/upnext/UpNextHistoryPage.kt, UpNextHistoryDetailsPage.kt |
 | P05 | Continue selecting episodes once explicit queue empties | Missing | PlaybackSettingsFragment.kt autoPlayNextEpisodeOnEmpty |
 | P06 | Default episode-row Play vs Download action | Missing | PlaybackSettingsFragment.kt174–199 |
@@ -275,3 +275,20 @@ R1 displayed-row metadata refinement includes a real loading state and retry for
 R1 validation scope: 64 new host tests cover trusted/partial/foreign/symlink/missing-file cases, lost mapping and OS row loss, automatic ownership, protected deletion, sampled32-file checks vs strict playback lookup, 161-row paging with storage restarts, transactional cursor/count/ownership rollback, stale/native/source revocation, worker cancellation queued behind a controlled writer, inventory reuse/rebuild/budgets, metadata root aliases and receiver manifest permissions. Device RAM/slow-SD/OEM timing and actual user flows remain unverified; do not claim performance acceptance or all-feature parity from these host tests.
 
 R1 Pixel receipt: final debug APK installed with `-r`, MainActivity explicit launch returned Status ok, process9409 present. Filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue logs were empty. Compiled APK manifest independently shows the completion receiver exported with SEND_DOWNLOAD_COMPLETED_INTENTS sender permission. User data retained; no repair run or UI interaction was automated. Handoff copied to Downloads after the source checkpoint. The full parity goal remains ACTIVE.
+
+
+## P03 — Up Next sorting and bounded row resolution
+
+- Up Next → Sort offers newest/oldest release date and shortest/longest remaining duration. The current item, position and play intent stay unchanged. Unknown metadata sorts last; equal keys retain the existing manual order (Brink has no historical addedDate field to invent). This is a one-shot sort, not an automatic continuously reordered queue. Upstream duration options exist behind a source feature flag; do not claim verified production rollout.
+- `thirdparty/PocketCastsUpNextSort.kt` adapts pinned upstream `UpNextSortType.kt`; its MPL notice/provenance and exact bundled source are retained. All19 adapted sources must match both packages byte-for-byte.
+- The service owns the operation through an own-UID MediaSession command carrying only mode+restore epoch. Sort work reads <=32 previews per IO transaction, retains ID/date/remaining-number keys and checks cancellation/source ownership while reading/comparing. No show-note/transcript bodies or feed requests.
+- Date/duration sorting preserves every pending ID, including metadata-missing entries. Remaining time uses independent resume positions, with completed queued items starting their replay from zero. Pending progress changes invalidate a duration sort; current-episode ticks do not. Queue/timeline/play-intent/restore/library/history fences prevent stale writes.
+- Detached saved queue + undo history commit in one SQL transaction with a post-write cancellation/ownership check that rolls back both. Saved current ID/position are retained; no-current remains detached and never autoplays. Live playback receives one pending-range `replaceMediaItems`, followed by the ordered checkpoint. A failed active checkpoint schedules a fresh-engine snapshot retry rather than replaying stale work or overwriting detached state.
+- The old Up Next list flattened only currently retained show previews and silently hid IDs outside that window. It now renders ID pages of50, resolves metadata on IO in32-record chunks, offers Load more, and retains unavailable entries with explicit remove/retry. Long-press reorder and accessibility move actions remain. Very large queue engine application cost and long-session retained preview growth need device profiling; bounded row/IO loading is not a performance acceptance claim.
+- Host tests exercise all four comparators, stable ties/unknowns, remaining-time/replay semantics,10,001 IDs, malformed command rejection, source replacement, newer detached writes, cancellation/post-write owner revocation rolling back queue+history, and251 unresolved saved IDs. A real Media3 ExoPlayer host test confirms pending replacement retains current item/position/playWhenReady/idle state; no prepare/network/activity/UI was used. Actual READY audio continuity and visual/large-text/low-end device acceptance remain manual.
+- R1 remote CI passed: https://github.com/GowthamOleti/brink-android/actions/runs/42540338588 . This does not establish the new P03 commit's remote result.
+- Next local packet: P06 default episode-row Play/Download action, followed by P07 configured Up Next swipe. Read pinned upstream settings semantics and preserve explicit episode/queue actions. External Apple web-auth remains documented unavailable; do not keep asking the user.
+
+P03 final build receipt:704 host tests,0 failures/errors/skips; lint0 errors/141 warnings/1 hint. Debug APK and unsigned release AAB built successfully; all19 adapted-source files and notices match both packages byte-for-byte. Integrated log `/tmp/brink-queue-sort-final.log`. Sources were frozen throughout integrated lint. No UI/simulator/physical low-end acceptance was run. Parity goal remains ACTIVE.
+
+P03 Pixel receipt: `install -r` succeeded with app data retained. Explicit MainActivity start returned Status ok and delivered to the already running top instance; process10201 present. Filtered recent AndroidRuntime/BrinkPersistence/BrinkAutoQueue error logs were empty. This is install/warm-start evidence, not manual sort/audio/UI acceptance. Handoff copied to Download after updating this receipt.

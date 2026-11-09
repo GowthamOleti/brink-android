@@ -791,6 +791,40 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    internal fun sortQueue(mode: BrinkQueueSort) {
+        val state = mutableState.value
+        val player = controller ?: return
+        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking) return
+        val epoch = BrinkStorage.restoreEpoch()
+        detachedQueueIntentSerial++
+        mutableState.update { it.copy(bulkWorking = true) }
+        val future = try { player.sendCustomCommand(BrinkQueueSortCommands.sort, BrinkQueueSortCommands.arguments(mode, epoch)) }
+        catch (_: Exception) {
+            mutableState.update { it.copy(bulkWorking = false) }
+            message("Up Next could not be sorted. Try again.")
+            return
+        }
+        future.addListener({
+            if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                try {
+                    val result = future.get()
+                    if (result.resultCode != androidx.media3.session.SessionResult.RESULT_SUCCESS)
+                        message(result.extras.getString("message") ?: "Up Next could not be sorted. Try again.")
+                    else {
+                        if (player.currentMediaItem == null) refreshDetachedQueue() else syncPlayer()
+                        message(when {
+                            !result.extras.getBoolean("changed") -> "Up Next is already in this order"
+                            !result.extras.getBoolean("saved", true) -> "Queue sorted. Saving will retry."
+                            !result.extras.getBoolean("undoSaved", true) -> "Queue sorted. Undo history could not be saved."
+                            else -> "Queue sorted · Undo in Queue history"
+                        })
+                    }
+                } catch (_: Exception) { message("Up Next could not be sorted. Try again.") }
+                finally { mutableState.update { it.copy(bulkWorking = false) } }
+            }
+        }, { it.run() })
+    }
+
     internal fun restoreQueueHistory(history: BrinkQueueHistoryResolved) {
         if (mutableState.value.restoring || mutableState.value.loadFailed || !mutableState.value.loaded) return
         val player = controller ?: return
