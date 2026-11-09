@@ -8,6 +8,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.*
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import club.cred.brink.BrinkAutoPlaySource
 import club.cred.brink.BrinkExternalLaunchIntents
 import club.cred.brink.BrinkShortcutTarget
 import club.cred.brink.BrinkViewModel
@@ -20,7 +21,8 @@ internal sealed interface TvRoute {
     data object NowPlaying : TvRoute
     data object About : TvRoute
     data class Show(val showId: String) : TvRoute
-    data class EpisodeDetails(val episodeId: String, val preview: Episode? = null) : TvRoute
+    /** [source] is the list the episode was opened from, so autoplay continues through it (P05). */
+    data class EpisodeDetails(val episodeId: String, val preview: Episode? = null, val source: BrinkAutoPlaySource? = null) : TvRoute
 }
 
 /**

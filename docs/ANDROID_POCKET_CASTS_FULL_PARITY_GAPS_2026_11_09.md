@@ -84,9 +84,9 @@ Already implemented (do not rebuild): see "Already implemented" in the handoff p
 | A10 | Tasker plugin (play, pause, queue, sleep timer and more) | **Implemented B6** (play, pause, toggle, skip, sleep 15/30/60, cancel sleep; no library-changing actions) | `modules/features/taskerplugin` |
 | N23 | Voice assistant / play-from-search intent | Already implemented (MEDIA_PLAY_FROM_SEARCH and Android Auto voice) | `PlayFromSearchDeepLink`, `AssistantDeepLink` |
 | A05 | Google Cast using the Default Media Receiver | **Implemented B8**: Media3 `CastPlayer` wraps the local ExoPlayer and moves Up Next and the position to and from the Cast device. Session, notification, persistence and widgets keep one player. A Cast button sits in the player top bar. Silence trim and boost are phone-only | `BrinkCast.kt` |
-| A07 | Dedicated Android Automotive build | Partial | `automotive/*` |
+| A07 | Dedicated Android Automotive build | **Implemented (build)** — `:automotive` module on the shared MediaLibraryService/browse tree, `automotiveApp` media descriptor, no launcher, parked-only `APPLICATION_PREFERENCES` settings (follow podcasts, playback, downloads, licences), no sign-in. Car acceptance, in-browse empty-library hint and API<33 notification gating pending (docs/ANDROID_TV_AUTOMOTIVE_2026_11_09.md) | `automotive/*` |
 | A06 | Wear OS app | Missing | `wear/*` (standalone playback and downloads work without sync; phone handoff needs a channel) |
-| A08 | Android TV app | Missing | `tv/*` |
+| A08 | Android TV app | **Implemented (build)** — `:tv` module: leanback launcher + banner, Compose for TV library, search, show, episode and now playing on the shared service and BrinkViewModel; Cast inert on TV. TV acceptance pending | `tv/*` |
 
 ### Sweep 2 additions (upstream screen inventory, 9 Nov)
 | ID | Feature | Status | Upstream evidence | Batch |

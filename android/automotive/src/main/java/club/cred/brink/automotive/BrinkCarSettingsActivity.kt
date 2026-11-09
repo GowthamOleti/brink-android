@@ -52,7 +52,8 @@ class BrinkCarSettingsActivity : ComponentActivity() {
         setContent {
             val model: BrinkViewModel = viewModel()
             val state by model.state.collectAsStateWithLifecycle()
-            BrinkTheme(state) { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { CarSettings(model, state) } }
+            val playbackPosition = model.playbackPosition.collectAsStateWithLifecycle()
+            BrinkTheme(state, playbackPosition) { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { CarSettings(model, state) } }
         }
     }
 }
@@ -224,7 +225,8 @@ private fun DownloadOptions(model: BrinkViewModel, state: BrinkState) {
 
 private val carLicenses = listOf(
     "Notices" to "licenses/pocketcasts/NOTICES.txt", "MPL 2.0" to "licenses/pocketcasts/MPL-2.0.txt",
-    "Google Sans" to "licenses/google-sans/OFL.txt", "Haze" to "licenses/haze/LICENSE.txt", "Haze notices" to "licenses/haze/NOTICE.txt")
+    "Google Sans Flex" to "licenses/google-sans/OFL.txt", "Haze" to "licenses/haze/LICENSE.txt", "Haze notices" to "licenses/haze/NOTICE.txt",
+    "ZXing" to "licenses/zxing/LICENSE.txt", "ZXing notices" to "licenses/zxing/NOTICE.txt")
 
 /** Read-only notices. Unlike the phone screen there is no "Save a copy": cars have no document picker. */
 @Composable

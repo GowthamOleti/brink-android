@@ -29,6 +29,13 @@ android {
         targetSdk = 36
         versionCode = 20_000_000 + phoneVersionCode
         versionName = "$phoneVersionName-tv"
+        // Shared phone code reads BuildConfig.GOOGLE_WEB_CLIENT_ID (Drive sign-in). Mirrors :app.
+        val googleWebClientId = providers.gradleProperty("brink.googleWebClientId")
+            .orElse(providers.environmentVariable("BRINK_GOOGLE_WEB_CLIENT_ID")).orElse("").get().trim()
+        require(googleWebClientId.isEmpty() || googleWebClientId.matches(Regex("[0-9]+-[a-z0-9]+\\.apps\\.googleusercontent\\.com"))) {
+            "brink.googleWebClientId must be a Web OAuth client ID ending in .apps.googleusercontent.com"
+        }
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
     }
 
     sourceSets {
@@ -41,7 +48,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Same R8 release configuration and keep rules as :app (low-end TVs/head units benefit too).
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "../app/proguard-rules.pro")
         }
     }
@@ -57,18 +66,26 @@ android {
         }
     }
 
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 
     lint {
         // Shared phone sources are linted by :app. Here, focus on TV manifest/quality checks.
         checkDependencies = false
+        lintConfig = file("lint.xml")
     }
 }
 
 dependencies {
     implementation("com.google.android.gms:play-services-auth:22.0.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
+    // Keep in step with :app's dependencies: the shared sources compile against all of them.
+    implementation("androidx.credentials:credentials:1.6.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
+    implementation("com.google.zxing:core:3.5.3")
+    implementation("com.google.android.play:review-ktx:2.0.2")
+    implementation("com.google.android.engage:engage-core:1.5.9")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.activity.compose)
@@ -83,6 +100,9 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation("androidx.media3:media3-database:1.11.1")
     implementation(libs.androidx.media3.session)
+    // Cast stays inert here (no OPTIONS_PROVIDER meta-data): BrinkCast falls back to the local player.
+    implementation("androidx.media3:media3-cast:1.11.1")
+    implementation("androidx.appcompat:appcompat:1.7.1")
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
     // Compose for TV: focus-aware Surface/Card/Button and TV Material theme for D-pad screens.

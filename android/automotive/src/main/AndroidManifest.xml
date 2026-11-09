@@ -48,6 +48,9 @@
         <provider android:name="club.cred.brink.BrinkAutoArtworkProvider" android:authorities="${applicationId}.auto.artwork"
             android:exported="true" android:grantUriPermissions="false" />
 
+        <!-- Actions on Brink's own episode and bookmark notifications (shared phone code). -->
+        <receiver android:name="club.cred.brink.BrinkEpisodeNotificationActionReceiver" android:exported="false" />
+        <receiver android:name="club.cred.brink.BrinkBookmarkActionReceiver" android:exported="false" />
         <receiver android:name="club.cred.brink.BrinkDownloadCompletionReceiver" android:exported="true"
             android:permission="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS">
             <intent-filter><action android:name="android.intent.action.DOWNLOAD_COMPLETE" /></intent-filter>

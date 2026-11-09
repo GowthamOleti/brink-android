@@ -40,6 +40,8 @@ import androidx.core.text.HtmlCompat
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import club.cred.brink.BrinkAutoPlaySource
 import club.cred.brink.BrinkCatalogStore
 import club.cred.brink.BrinkRepository
 import club.cred.brink.BrinkState
@@ -62,6 +64,7 @@ internal fun BrinkTvApp(model: BrinkViewModel, state: BrinkState, route: TvRoute
     when {
         state.loadFailed -> TvMessage("Your library could not be opened. Restart Brink to try again.")
         !state.loaded -> TvLoading()
+        state.streamWarning != null -> TvStreamWarning(model, state.streamWarning!!, navigate)
         else -> key(route) {
             when (route) {
                 TvRoute.Home -> TvHome(model, state, navigate)
@@ -118,6 +121,27 @@ private fun Artwork(model: Any?, modifier: Modifier, corner: Int = 16) {
 
 private fun Show.art(): Any = artworkUrl.ifBlank { null } ?: artwork
 private fun Episode.art(): Any = artworkUrl.ifBlank { null } ?: artwork
+
+/** TV form of the phone's "Stream on mobile data?" dialog (L04 cellular streaming warning). */
+@Composable
+private fun TvStreamWarning(model: BrinkViewModel, warning: club.cred.brink.BrinkStreamWarning, navigate: (TvRoute) -> Unit) {
+    androidx.activity.compose.BackHandler { model.dismissStreamWarning() }
+    val focus = rememberInitialFocus(warning)
+    Column(Modifier.fillMaxSize().padding(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
+        verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically)) {
+        Text("Stream on mobile data?", style = MaterialTheme.typography.headlineMedium)
+        Text("${warning.episode.title} isn't downloaded. Streaming uses mobile data.", style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            TvAction("Stream", {
+                model.play(warning.episode, warning.positionMs, warning.source, allowMetered = true)
+                navigate(TvRoute.NowPlaying)
+            }, Modifier.focusRequester(focus), primary = true)
+            TvAction("Download", { model.dismissStreamWarning(); model.download(warning.episode) })
+            TvAction("Cancel", { model.dismissStreamWarning() })
+        }
+    }
+}
 
 // ---------------------------------------------------------------- Home / library
 
@@ -254,7 +278,7 @@ private fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, nav
                 contentPadding = PaddingValues(vertical = 8.dp, horizontal = 8.dp)) {
                 item { Text(if (episodes.total > 0) "${episodes.total} episodes" else "Episodes", style = MaterialTheme.typography.titleLarge) }
                 items(episodes.episodes, key = { it.id }) { episode ->
-                    EpisodeTile(episode, state) { navigate(TvRoute.EpisodeDetails(episode.id, episode)) }
+                    EpisodeTile(episode, state) { navigate(TvRoute.EpisodeDetails(episode.id, episode, BrinkAutoPlaySource.Show(show.id))) }
                 }
                 when {
                     episodes.error != null -> item { TvAction("Retry", episodes.retry) }
@@ -326,7 +350,11 @@ private fun TvEpisode(model: BrinkViewModel, state: BrinkState, route: TvRoute.E
                     else -> "Play"
                 }
                 TvAction(playLabel, {
-                    if (isCurrent) model.togglePlayback() else { model.play(preview); navigate(TvRoute.NowPlaying) }
+                    if (isCurrent) model.togglePlayback() else {
+                        model.play(preview, source = route.source)
+                        // A metered-network warning replaces playback until the viewer chooses.
+                        if (model.state.value.streamWarning == null) navigate(TvRoute.NowPlaying)
+                    }
                 }, Modifier.focusRequester(focus), primary = true,
                     icon = { Icon(if (isCurrent && state.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null) })
                 if (!isCurrent && !queued) {
@@ -384,7 +412,8 @@ private fun TvNowPlaying(model: BrinkViewModel, state: BrinkState, navigate: (Tv
                 Text(episode.showTitle, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(episode.title, style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                SeekBar(state.positionMs, state.durationMs, onSeek = { delta -> model.skip(delta) }, back = back, forward = forward)
+                val position by model.playbackPosition.collectAsStateWithLifecycle()
+                SeekBar(position, state.durationMs, onSeek = { delta -> model.skip(delta) }, back = back, forward = forward)
                 Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     TvAction("${back}s", { model.skip(-back) }, icon = { Icon(Icons.Filled.FastRewind, "Skip back $back seconds") })
                     TvAction(if (state.playing || state.buffering) "Pause" else "Play", { model.togglePlayback() }, Modifier.focusRequester(focus),
@@ -446,7 +475,8 @@ private fun SeekBar(positionMs: Long, durationMs: Long, onSeek: (Int) -> Unit, b
 
 private val tvLicenses = listOf(
     "Notices" to "licenses/pocketcasts/NOTICES.txt", "MPL 2.0" to "licenses/pocketcasts/MPL-2.0.txt",
-    "Google Sans" to "licenses/google-sans/OFL.txt", "Haze" to "licenses/haze/LICENSE.txt", "Haze notices" to "licenses/haze/NOTICE.txt")
+    "Google Sans Flex" to "licenses/google-sans/OFL.txt", "Haze" to "licenses/haze/LICENSE.txt", "Haze notices" to "licenses/haze/NOTICE.txt",
+    "ZXing" to "licenses/zxing/LICENSE.txt", "ZXing notices" to "licenses/zxing/NOTICE.txt")
 
 /** Read-only notices; TVs generally have no document picker, so there is no export action. */
 @Composable
