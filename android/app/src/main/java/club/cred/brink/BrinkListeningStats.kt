@@ -30,6 +30,12 @@ data class BrinkListeningStats(
     val yearEpisodeIds: Map<String, List<String>> = emptyMap(),
     /** Listening from before the recorder existed has been filled in from listening history (once). */
     val seeded: Boolean = false,
+    /**
+     * ISO dates on which audio actually played in Brink, as measured by the recorder. "Days listened"
+     * counts only these: the history backfill and Mark as played (which stamps today on an episode)
+     * never add a day. The newest [BrinkListeningStatsPolicy.MAX_DAYS] are kept.
+     */
+    val playedDays: Set<String> = emptySet(),
 ) {
     val savedMs: Long get() = speedSavedMs + trimSavedMs + skippedMs + autoSkippedMs
 }
@@ -119,6 +125,8 @@ internal object BrinkListeningStatsPolicy {
         val day = date.toString()
         val daily = (stats.daily + (day to ((stats.daily[day] ?: 0) + delta.wallMs.coerceAtLeast(0))))
             .let { if (it.size > MAX_DAYS) it.toSortedMap().entries.drop(it.size - MAX_DAYS).associate { e -> e.key to e.value } else it }
+        val playedDays = if (delta.wallMs > 0 && day !in stats.playedDays) (stats.playedDays + day)
+            .let { if (it.size > MAX_DAYS) it.sorted().takeLast(MAX_DAYS).toSet() else it } else stats.playedDays
         val keepYears = setOf(year, (date.year - 1).toString())
         val showKey = delta.showId?.takeIf { it.isNotBlank() && it.length <= 4096 }?.let { "$year|$it" }
         val yearShows = (if (showKey != null && delta.wallMs > 0) stats.yearShows + (showKey to ((stats.yearShows[showKey] ?: 0) + delta.wallMs)) else stats.yearShows)
@@ -133,7 +141,7 @@ internal object BrinkListeningStatsPolicy {
             listenedMs = stats.listenedMs + delta.wallMs.coerceAtLeast(0), speedSavedMs = stats.speedSavedMs + speedSaved,
             trimSavedMs = stats.trimSavedMs + trimSaved, skippedMs = stats.skippedMs + delta.skippedMs.coerceAtLeast(0),
             autoSkippedMs = stats.autoSkippedMs + delta.autoSkippedMs.coerceAtLeast(0),
-            daily = daily, yearShows = yearShows, yearEpisodes = yearCounts, yearEpisodeIds = yearIds)
+            daily = daily, yearShows = yearShows, yearEpisodes = yearCounts, yearEpisodeIds = yearIds, playedDays = playedDays)
     }
 
     data class Recap(val year: Int, val listenedMs: Long, val daysListened: Int, val episodes: Int,
@@ -142,8 +150,11 @@ internal object BrinkListeningStatsPolicy {
         val days = stats.daily.filterKeys { it.startsWith("$year-") }.filterValues { it > 0 }
         val shows = stats.yearShows.filterKeys { it.startsWith("$year|") }.map { it.key.substringAfter('|') to it.value }
             .sortedByDescending { it.second }.take(5)
-        return Recap(year, days.values.sum(), days.size, stats.yearEpisodes["$year"] ?: 0, shows, days.maxByOrNull { it.value }?.toPair())
+        return Recap(year, days.values.sum(), daysListened(stats, year), stats.yearEpisodes["$year"] ?: 0, shows, days.maxByOrNull { it.value }?.toPair())
     }
+    /** Days with real in-app playback, in [year] or overall; never days that only had a status mark. */
+    fun daysListened(stats: BrinkListeningStats, year: Int? = null): Int =
+        if (year == null) stats.playedDays.size else stats.playedDays.count { it.startsWith("$year-") }
     fun lastDays(stats: BrinkListeningStats, today: LocalDate, count: Int = 30): List<Pair<LocalDate, Long>> =
         (count - 1 downTo 0).map { back -> today.minusDays(back.toLong()).let { it to (stats.daily[it.toString()] ?: 0L) } }
 }
@@ -155,7 +166,7 @@ internal object BrinkListeningStatsCodec {
         .put("daily", JSONObject(value.daily as Map<*, *>)).put("yearShows", JSONObject(value.yearShows as Map<*, *>))
         .put("yearEpisodes", JSONObject(value.yearEpisodes as Map<*, *>))
         .put("yearEpisodeIds", JSONObject().apply { value.yearEpisodeIds.forEach { (year, ids) -> put(year, org.json.JSONArray(ids)) } })
-        .put("seeded", value.seeded)
+        .put("seeded", value.seeded).put("playedDays", org.json.JSONArray(value.playedDays.sorted()))
     fun decode(json: JSONObject): BrinkListeningStats {
         fun longs(key: String) = json.optJSONObject(key)?.let { rows -> rows.keys().asSequence().associateWith { rows.getLong(it).coerceAtLeast(0) } }.orEmpty()
         return BrinkListeningStats(json.optLong("since"), json.optLong("listenedMs").coerceAtLeast(0), json.optLong("speedSavedMs").coerceAtLeast(0),
@@ -163,9 +174,15 @@ internal object BrinkListeningStatsCodec {
             longs("daily"), longs("yearShows"), longs("yearEpisodes").mapValues { it.value.toInt() },
             json.optJSONObject("yearEpisodeIds")?.let { rows -> rows.keys().asSequence().associateWith { year ->
                 rows.getJSONArray(year).let { ids -> List(minOf(ids.length(), BrinkListeningStatsPolicy.MAX_YEAR_EPISODES)) { ids.getString(it) } } } }.orEmpty(),
-            json.optBoolean("seeded"))
+            json.optBoolean("seeded"), playedDays(json))
     }
-
+    /** Records written before playedDays existed: an unseeded daily map is purely recorder-measured, so
+     * its days are genuine; a seeded one mixes in backfilled (possibly mark-dated) days and starts empty. */
+    private fun playedDays(json: JSONObject): Set<String> {
+        json.optJSONArray("playedDays")?.let { rows -> return List(minOf(rows.length(), BrinkListeningStatsPolicy.MAX_DAYS)) { rows.getString(it) }.toSet() }
+        if (json.optBoolean("seeded")) return emptySet()
+        return json.optJSONObject("daily")?.let { rows -> rows.keys().asSequence().filter { rows.optLong(it) > 0 }.toSet() }.orEmpty()
+    }
 }
 
 internal object BrinkListeningStatsStore {

@@ -146,9 +146,10 @@ private fun BrinkStatsTimeSaved(stats: BrinkListeningStats) {
 private fun BrinkStatsLastDays(stats: BrinkListeningStats) {
     val scheme = MaterialTheme.colorScheme
     val days = remember(stats) { BrinkListeningStatsPolicy.lastDays(stats, LocalDate.now()) }
-    val active = days.count { it.second > 0 }
+    // Same rule as Profile and the recap: only days the player measured playback, never mark-as-played dates.
+    val active = remember(stats) { days.count { (date, _) -> date.toString() in stats.playedDays } }
     val best = days.maxOf { it.second }
-    BrinkSettingsSection("Last 30 days", if (active == 0) "No listening yet" else
+    BrinkSettingsSection("Last 30 days", if (best == 0L) "No listening yet" else if (active == 0) "Best day ${brinkDuration(best)}" else
         "$active ${if (active == 1) "day" else "days"} listened · best day ${brinkDuration(best)}") {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val grow = rememberBrinkStatsEntrance()

@@ -84,7 +84,7 @@ fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBackup: () -> Unit
         }
         item {
             val stats by produceState<BrinkListeningStats?>(null, state.totalListeningMs / 600_000) { value = runCatching { model.listeningStats() }.getOrNull() }
-            BrinkProfileStatsStrip(state.followed.count { it != "local-files" }, stats?.daily?.count { it.value > 0 } ?: 0, stats?.savedMs ?: 0) { statsOpen = true }
+            BrinkProfileStatsStrip(state.followed.count { it != "local-files" }, stats?.let { BrinkListeningStatsPolicy.daysListened(it) } ?: 0, stats?.savedMs ?: 0) { statsOpen = true }
         }
         item {
             BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 24.dp)) {
