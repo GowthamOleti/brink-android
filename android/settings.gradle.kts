@@ -34,3 +34,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Brink"
 include(":app")
+include(":automotive")
+include(":tv")

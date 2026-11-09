@@ -1,0 +1,120 @@
+import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.DirectoryProperty
+
+// Android TV build. It compiles the phone app's sources, resources and assets verbatim, so
+// the TV runs the same BrinkPlaybackService MediaLibraryService, persistence, downloads and
+// BrinkViewModel as the phone. Only this module's manifest decides which components exist on
+// the TV: a leanback launcher activity with Compose for TV screens, no phone UI or widgets.
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+}
+
+// Play requires every artifact in one listing to use a unique versionCode. Keep the phone
+// base in sync with :app's versionCode/versionName when releasing.
+val phoneVersionCode = 1
+val phoneVersionName = "0.1.0"
+
+android {
+    // Same namespace as :app so shared code resolves club.cred.brink.R unchanged.
+    namespace = "club.cred.brink"
+    compileSdk = 37
+    buildToolsVersion = "36.0.0"
+
+    defaultConfig {
+        // TV builds ship in the phone app's Play listing on the Android TV track.
+        applicationId = "club.cred.brink"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 20_000_000 + phoneVersionCode
+        versionName = "$phoneVersionName-tv"
+    }
+
+    sourceSets {
+        getByName("main") {
+            java.srcDir("../app/src/main/java")
+            res.srcDir("../app/src/main/res")
+            assets.srcDir("../app/src/main/assets")
+        }
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "../app/proguard-rules.pro")
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
+
+    buildFeatures { compose = true }
+
+    lint {
+        // Shared phone sources are linted by :app. Here, focus on TV manifest/quality checks.
+        checkDependencies = false
+    }
+}
+
+dependencies {
+    implementation("com.google.android.gms:play-services-auth:22.0.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
+    implementation("androidx.work:work-runtime-ktx:2.11.1")
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.tooling.preview)
+    implementation(libs.androidx.compose.material3)
+    implementation("dev.chrisbanes.haze:haze-blur:2.1.0")
+    implementation(libs.androidx.compose.icons)
+    implementation(libs.androidx.lifecycle.compose)
+    implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation("androidx.media3:media3-database:1.11.1")
+    implementation(libs.androidx.media3.session)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
+    // Compose for TV: focus-aware Surface/Card/Button and TV Material theme for D-pad screens.
+    implementation("androidx.tv:tv-material:1.1.0")
+}
+
+// The TV build compiles the same MPL-covered adaptations as the phone, so it must ship
+// their exact sources too (mirrors :app's bundlePocketCastsUiSources).
+abstract class BundlePocketCastsUiSources : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val sourceFiles: ConfigurableFileCollection
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun bundle() {
+        val root = outputDirectory.get().asFile
+        root.deleteRecursively()
+        val destination = root.resolve("licenses/pocketcasts/sources").apply { mkdirs() }
+        sourceFiles.files.sortedBy { it.name }.forEach { source ->
+            check(source.readText().contains("MPL-2.0") || source.readText().contains("Mozilla Public")) {
+                "Third-party source lacks its license identifier: ${source.name}"
+            }
+            source.copyTo(destination.resolve("${source.name}.txt"), overwrite = true)
+        }
+    }
+}
+val bundlePocketCastsUiSources = tasks.register<BundlePocketCastsUiSources>("bundlePocketCastsUiSources") {
+    sourceFiles.from(fileTree("../app/src/main/java/club/cred/brink/thirdparty") { include("*.kt") })
+    outputDirectory.set(layout.buildDirectory.dir("generated/pocketcasts-ui-assets"))
+}
+androidComponents.onVariants { variant ->
+    variant.sources.assets?.addGeneratedSourceDirectory(bundlePocketCastsUiSources, BundlePocketCastsUiSources::outputDirectory)
+}
