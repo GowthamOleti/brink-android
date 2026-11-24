@@ -144,7 +144,7 @@ internal class BrinkAutoBrowseRepository(context: Context) {
         if (offset + consumed < ids.size) result.add(folder(node(kind, source, offset + consumed), "More podcasts"))
         return result
     }
-    fun children(parentId: String): List<MediaItem> {
+    fun children(parentId: String, includePlayed: Boolean? = null): List<MediaItem> {
         if (parentId == ROOT) return listOf("upnext" to "Up Next", "podcasts" to "Podcasts", "playlists" to "Playlists", "library" to "Library")
             .map { folder(node(it.first), it.second) }
         val n = parse(parentId) ?: throw IllegalArgumentException("Unknown browse item")
@@ -208,7 +208,7 @@ internal class BrinkAutoBrowseRepository(context: Context) {
             "show", "files" -> {
                 val page = BrinkCatalogStore.showPreviewPage(app, if (n.kind == "files") "local-files" else n.id, n.offset, 128)
                 rows = page.episodes; next = page.nextOffset; total = page.total
-                if (n.kind == "files") predicate = { it.id !in archived }
+                if (n.kind == "files" || (includePlayed ?: BrinkLibrarySettingsStore(app).snapshot().carShowPlayed)) predicate = { it.id !in archived }
             }
             "smart", "search" -> {
                 val page = BrinkCatalogStore.previewPage(app, n.offset, if (n.kind == "search") 127 else 128)

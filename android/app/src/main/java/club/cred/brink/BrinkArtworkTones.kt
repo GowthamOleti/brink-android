@@ -4,7 +4,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 
-internal data class BrinkArtworkSwatch(val background: Color, val accent: Color, val stroke: Color, val source: Color? = null)
+internal data class BrinkArtworkSwatch(val background: Color, val accent: Color, val stroke: Color, val source: Color? = null,
+    val showEdges: BrinkArtworkEdgeSample.Edges? = null, val playerEdges: BrinkArtworkEdgeSample.Edges? = null,
+    val playerAmbient: Color? = null)
 
 /** Resolve one artwork family once at image sampling time, not on animation frames. */
 internal object BrinkArtworkTones {

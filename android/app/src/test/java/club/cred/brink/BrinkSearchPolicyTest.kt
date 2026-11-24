@@ -32,6 +32,14 @@ class BrinkSearchPolicyTest {
         val result = BrinkSearchPolicy.results("cafe", "All", listOf(local, followed), setOf("mine"), listOf(first, second), emptyList())
         assertEquals(listOf("mine", "first", "second", "local"), result.shows.map { it.id })
     }
+    @Test fun exactNameLiftsAboveFollowedAndProviderMatchesWithoutReorderingOtherResults() {
+        val followed = show("mine", "The Daily Show Companion")
+        val prefix = show("prefix", "Daily Show Interviews")
+        val named = show("named", "The Daily Show")
+        val result = BrinkSearchPolicy.results("daily show", "All", listOf(followed), setOf(followed.id),
+            listOf(prefix, named), emptyList())
+        assertEquals(listOf("named", "mine", "prefix"), result.shows.map(Show::id))
+    }
     @Test fun remoteFeedUsesSavedIdentityAndNeverDuplicatesIt() {
         val saved = show("saved-id", "Saved", feed = "https://example.com/feed")
         val remote = show("directory-id", "Fresh metadata", feed = saved.feedUrl)

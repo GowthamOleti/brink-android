@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,7 +34,7 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onExport: () -> Unit, onIm
     val accounts: BrinkAccountViewModel = viewModel()
     val signedIn by accounts.state.collectAsStateWithLifecycle()
     // One flow: sign in, then Drive consent for that same account.
-    val signIn = rememberBrinkGoogleSignIn { drive.authorize(DriveAction.CONNECT, model) }
+    val signIn = rememberBrinkGoogleSignIn("backup") { drive.authorize(DriveAction.CONNECT, model) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) drive.cancelled()
         else try { drive.authorizationResult(Identity.getAuthorizationClient(context).getAuthorizationResultFromIntent(result.data)) }
@@ -50,62 +52,61 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onExport: () -> Unit, onIm
                 Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     BrinkShapedIcon(Icons.Default.CloudDone, BrinkShapes.StatusBadge,
                         containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
-                    Text("Keep your library with you", style = MaterialTheme.typography.headlineMedium)
-                    Text("Save to your Google Drive and restore when you change Android phones. Brink keeps your three latest backups.")
-                    Text(state.account ?: signedIn.account?.email ?: if (signedIn.available) "Sign in with Google to get started"
-                        else "Choose a Google account to get started", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.brink_ui_keep_your_library_with_you_ffffe8), style = MaterialTheme.typography.headlineMedium)
+                    Text(stringResource(R.string.brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909))
+                    Text(state.account ?: signedIn.account?.email ?: "Sign in with Google to get started", style = MaterialTheme.typography.titleMedium)
                     if (state.account == null) {
-                        if (signedIn.account == null && signedIn.available) BrinkGoogleSignInButton(enabled = !state.busy && !signedIn.busy, onClick = signIn)
-                        else Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy && !signedIn.busy, onClick = { drive.authorize(DriveAction.CONNECT, model) }) { Text("Connect Google Drive") }
+                        if (signedIn.account == null) BrinkGoogleSignInButton(enabled = !state.busy && !signedIn.busy, onClick = signIn)
+                        else Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy && !signedIn.busy, onClick = { drive.authorize(DriveAction.CONNECT, model) }) { Text(stringResource(R.string.brink_ui_connect_google_drive_4406cf)) }
                     }
                     signedIn.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                 }
             }
         }
-        if (state.busy) item { BrinkLoadingIndicator(); Text("Working with Google Drive…") }
+        if (state.busy) item { BrinkLoadingIndicator(); Text(stringResource(R.string.brink_ui_working_with_google_drive_1f08b2)) }
         state.message?.let { item { Text(it, style = MaterialTheme.typography.bodyMedium) } }
         state.problem?.let { item { Text(it, color = MaterialTheme.colorScheme.error) } }
         if (state.account != null) {
             item {
                 Card {
-                    ListItem(headlineContent = { Text("Back up automatically") }, supportingContent = { Text("Daily when Android allows background work") }, trailingContent = {
+                    ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_back_up_automatically_83f381)) }, supportingContent = { Text(stringResource(R.string.brink_ui_daily_when_android_allows_background_work_fb0f48)) }, trailingContent = {
                         Switch(state.automatic, onCheckedChange = drive::automatic, enabled = !state.busy)
                     })
-                    ListItem(headlineContent = { Text("Wi-Fi only") }, supportingContent = { Text("Automatic backups use an unmetered connection") }, trailingContent = {
+                    ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_wi_fi_only_ca99bb)) }, supportingContent = { Text(stringResource(R.string.brink_ui_automatic_backups_use_an_unmetered_connection_46cc88)) }, trailingContent = {
                         Switch(state.wifiOnly, onCheckedChange = drive::wifiOnly, enabled = !state.busy)
                     })
-                    if (state.lastBackup > 0) ListItem(headlineContent = { Text("Last successful backup") }, supportingContent = { Text(backupDate(Instant.ofEpochMilli(state.lastBackup))) })
+                    if (state.lastBackup > 0) ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_last_successful_backup_60d18c)) }, supportingContent = { Text(backupDate(Instant.ofEpochMilli(state.lastBackup))) })
                 }
             }
-            item { Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { drive.authorize(DriveAction.BACKUP, model) }, modifier = Modifier.fillMaxWidth()) { Text("Back up now") } }
+            item { Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { drive.authorize(DriveAction.BACKUP, model) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_back_up_now_02a284)) } }
             item {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Restore from Drive", style = MaterialTheme.typography.titleLarge)
-                    TextButton(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { drive.authorize(DriveAction.REFRESH, model) }) { Text("Refresh") }
+                    Text(stringResource(R.string.brink_ui_restore_from_drive_8c5ef7), style = MaterialTheme.typography.titleLarge)
+                    TextButton(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { drive.authorize(DriveAction.REFRESH, model) }) { Text(stringResource(R.string.brink_ui_refresh_0e9161)) }
                 }
             }
-            if (state.backups.isEmpty()) item { Text("Refresh to check this account for saved Brink libraries.") }
+            if (state.backups.isEmpty()) item { Text(stringResource(R.string.brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420)) }
             items(state.backups.take(3), key = { it.id }) { backup ->
                 OutlinedCard(onClick = { drive.authorize(DriveAction.RESTORE, model, backup) }, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
                     ListItem(headlineContent = { Text(backupDate(Instant.parse(backup.createdAt))) }, supportingContent = { Text("${(backup.bytes + 1023) / 1024} KB · Tap to restore") })
                 }
             }
-            item { TextButton(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { disconnect = true }) { Text("Disconnect Google Drive") } }
+            item { TextButton(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { disconnect = true }) { Text(stringResource(R.string.brink_ui_disconnect_google_drive_23dbd7)) } }
         }
-        item { Text("What is saved", style = MaterialTheme.typography.titleLarge) }
-        item { Text("Followed shows, likes, Up Next, playlists, bookmarks, listening progress, profile, and preferences. Audio downloads and imported audio files stay on your phone. Backups are private app data in your Google Drive; they do not sync with iCloud or merge changes between devices.") }
+        item { Text(stringResource(R.string.brink_ui_what_is_saved_0396e5), style = MaterialTheme.typography.titleLarge) }
+        item { Text(stringResource(R.string.brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3)) }
         if (libraryState.hasRecovery) item {
             OutlinedButton(onClick = model::requestPreviousLibrary, enabled = !state.busy && !libraryState.restoring,
-                modifier = Modifier.fillMaxWidth()) { Text("Recover previous library") }
+                modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_recover_previous_library_4e7ca9)) }
         }
-        item { Text("Keep a file copy", style = MaterialTheme.typography.titleLarge) }
-        item { OutlinedButton(onClick = onExport, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text("Export backup file") } }
-        item { OutlinedButton(onClick = onImport, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text("Restore backup file") } }
+        item { Text(stringResource(R.string.brink_ui_keep_a_file_copy_8a705d), style = MaterialTheme.typography.titleLarge) }
+        item { OutlinedButton(onClick = onExport, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_export_backup_file_41bb93)) } }
+        item { OutlinedButton(onClick = onImport, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_restore_backup_file_c2b19d)) } }
     }
-    if (disconnect) AlertDialog(onDismissRequest = { disconnect = false }, title = { Text("Disconnect Google Drive?") },
-        text = { Text("Automatic backups will stop. Your existing cloud backups and local library will be kept.") },
-        confirmButton = { TextButton(onClick = { disconnect = false; drive.disconnect() }) { Text("Disconnect") } },
-        dismissButton = { TextButton(onClick = { disconnect = false }) { Text("Cancel") } })
+    if (disconnect) BrinkAlertDialog(onDismissRequest = { disconnect = false }, title = { Text(stringResource(R.string.brink_ui_disconnect_google_drive_ec2573)) },
+        text = { Text(stringResource(R.string.brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787)) },
+        confirmButton = { TextButton(onClick = { disconnect = false; drive.disconnect() }) { Text(stringResource(R.string.brink_ui_disconnect_acfc5b)) } },
+        dismissButton = { TextButton(onClick = { disconnect = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 private fun backupDate(instant: Instant): String = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)

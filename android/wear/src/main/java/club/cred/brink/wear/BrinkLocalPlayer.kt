@@ -24,6 +24,10 @@ data class BrinkLocalState(
     val playing: Boolean,
     val positionMs: Long,
     val durationMs: Long,
+    val speed: Float = 1f,
+    val sleepUntil: Long = 0,
+    val trimSilence: Boolean = false,
+    val volumeBoost: Boolean = false,
 )
 
 /** Activity-scoped controller for the watch's own playback service; released when the activity stops. */
@@ -54,7 +58,7 @@ class BrinkLocalPlayer(context: Context) {
             publish()
         }, ContextCompat.getMainExecutor(app))
         ticker = scope.launch {
-            while (isActive) { delay(1_000); if (controller?.isPlaying == true) publish() }
+            while (isActive) { delay(1_000); if (controller?.isPlaying == true || BrinkWatchControls.timer(app) != 0L) publish() }
         }
     }
 
@@ -66,7 +70,7 @@ class BrinkLocalPlayer(context: Context) {
     }
 
     fun play(episode: BrinkWatchEpisode) = withController {
-        if (it.currentMediaItem?.mediaId == episode.id) { it.play(); return@withController }
+        if (it.currentMediaItem?.mediaId == episode.id && it.currentMediaItem?.mediaMetadata?.extras?.getString("brink.watch.replica") == episode.replica) { it.play(); return@withController }
         it.setMediaItem(MediaItem.Builder().setMediaId(episode.id).build(), episode.resumeMs)
         it.prepare()
         it.play()
@@ -75,6 +79,25 @@ class BrinkLocalPlayer(context: Context) {
     fun toggle() = withController { if (it.isPlaying || it.playWhenReady) it.pause() else { if (it.playbackState == Player.STATE_ENDED) it.seekTo(0); it.play() } }
     fun back() = withController { it.seekBack() }
     fun forward() = withController { it.seekForward() }
+    fun pauseIfPlaying(id: String) = withController { if (it.currentMediaItem?.mediaId == id) it.pause() }
+    fun speed(value: Float) = withController { if (value.isFinite() && value in .5f..3f) it.setPlaybackSpeed(value) }
+    fun effects(trim: Boolean, boost: Boolean) = withController { controller ->
+        controller.sendCustomCommand(BrinkWatchControls.effectsCommand, BrinkWatchControls.effectsArgs(trim, boost))
+            .addListener({ publish() }, ContextCompat.getMainExecutor(app))
+    }
+    fun resolveConflict(episode: BrinkWatchEpisode, keepWatch: Boolean) = withController { controller ->
+        controller.sendCustomCommand(BrinkWatchControls.resolveCommand, BrinkWatchControls.resolveArgs(episode, keepWatch))
+            .addListener({ publish() }, ContextCompat.getMainExecutor(app))
+    }
+    fun volume(up: Boolean) {
+        app.getSystemService(android.media.AudioManager::class.java).adjustStreamVolume(android.media.AudioManager.STREAM_MUSIC,
+            if (up) android.media.AudioManager.ADJUST_RAISE else android.media.AudioManager.ADJUST_LOWER,
+            android.media.AudioManager.FLAG_SHOW_UI)
+    }
+    fun sleep(minutes: Int) = withController { controller ->
+        controller.sendCustomCommand(BrinkWatchControls.command, BrinkWatchControls.timerArgs(minutes))
+            .addListener({ publish() }, ContextCompat.getMainExecutor(app))
+    }
 
     /** Stops playback before its file is deleted. */
     fun forget(id: String) = withController { if (it.currentMediaItem?.mediaId == id) { it.stop(); it.clearMediaItems() } }
@@ -89,7 +112,8 @@ class BrinkLocalPlayer(context: Context) {
         local.value = item?.let {
             BrinkLocalState(it.mediaId, it.mediaMetadata.title?.toString().orEmpty(), it.mediaMetadata.artist?.toString().orEmpty(),
                 player.playWhenReady && player.playbackState != Player.STATE_ENDED, player.currentPosition.coerceAtLeast(0),
-                player.duration.coerceAtLeast(0))
+                player.duration.coerceAtLeast(0), player.playbackParameters.speed, BrinkWatchControls.timer(app),
+                BrinkWatchControls.trim(app), BrinkWatchControls.boost(app))
         }
     }
 }

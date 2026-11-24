@@ -2,8 +2,7 @@
 package club.cred.brink
 
 import android.content.Context
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.unit.dp
 import androidx.media3.cast.CastPlayer
 import androidx.media3.cast.DefaultMediaItemConverter
@@ -74,20 +73,19 @@ internal class BrinkCastItemConverter(private val delegate: MediaItemConverter =
 
 /** Player top-bar Cast button (Media3's route picker). Hidden on phones where the Cast framework can't load. */
 @androidx.compose.runtime.Composable
-internal fun BrinkCastButton(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
+internal fun BrinkCastButton(modifier: androidx.compose.ui.Modifier, shape: androidx.compose.ui.graphics.Shape,
+    tint: BrinkPlayerButtonPalette) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val available = androidx.compose.runtime.remember { BrinkCast.initialize(context) }
     if (!available) return
-    androidx.compose.material3.Surface(modifier.padding(4.dp).size(40.dp), shape = androidx.compose.foundation.shape.CircleShape,
-        color = androidx.compose.material3.MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onSecondaryContainer) {
+    androidx.compose.material3.Surface(modifier, shape = shape, color = tint.fill, contentColor = tint.ink) {
         androidx.compose.foundation.layout.Box(contentAlignment = androidx.compose.ui.Alignment.Center) {
             // The route picker is an AppCompat dialog; Brink's activity theme is framework Material, so give it an AppCompat context.
-            val dark = androidx.compose.foundation.isSystemInDarkTheme()
+            val dark = tint.ink == androidx.compose.ui.graphics.Color.White
             val themed: android.content.Context = androidx.compose.runtime.remember(context, dark) { android.view.ContextThemeWrapper(context,
                 if (dark) androidx.appcompat.R.style.Theme_AppCompat_NoActionBar else androidx.appcompat.R.style.Theme_AppCompat_Light_NoActionBar) }
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalContext provides themed) {
-                androidx.media3.cast.MediaRouteButton(androidx.compose.ui.Modifier.size(40.dp), androidx.media3.cast.rememberMediaRouteButtonState())
+                androidx.media3.cast.MediaRouteButton(androidx.compose.ui.Modifier.fillMaxSize(), androidx.media3.cast.rememberMediaRouteButtonState())
             }
         }
     }

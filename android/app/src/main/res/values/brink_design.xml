@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="brink_nav_inbox">Inbox</string>
+    <string name="brink_design_about_show">About this show</string>
+    <string name="brink_design_hide_description">Show less</string>
+    <string name="brink_design_waiting">Waiting</string>
+    <string name="brink_design_welcome">Welcome to Brink</string>
+    <string name="brink_design_welcome_detail">Discover podcasts you’ll love, keep up with your favourite shows, and make every listen your own.</string>
+    <string name="brink_design_listening_time">Listening time</string>
+</resources>

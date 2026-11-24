@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.gestures.animateScrollBy
@@ -165,33 +167,33 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                     Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         CircularProgressIndicator()
-                        Text("Loading publisher transcript…", style = MaterialTheme.typography.bodyMedium)
+                        Text(stringResource(R.string.brink_ui_loading_publisher_transcript_f82755), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
                 state.transcriptError != null -> item {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text("Transcript could not load", style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.brink_ui_transcript_could_not_load_6e4dc2), style = MaterialTheme.typography.titleLarge)
                         Text(state.transcriptError, style = MaterialTheme.typography.bodyLarge)
-                        PrimaryAction("Retry", Icons.Default.Refresh) { model.loadTranscript(episode) }
+                        PrimaryAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
                     }
                 }
                 cues.isEmpty() -> item {
                     EmptyCollection(if (episode.transcriptUrls.isEmpty()) "No publisher transcript" else "No readable transcript",
                         if (episode.transcriptUrls.isEmpty()) "This publisher has not included a transcript in its feed. Episode notes are still available."
                         else "The publisher's transcript does not contain readable text. You can retry or read the episode notes.", Icons.Default.Subtitles)
-                    if (episode.transcriptUrls.isNotEmpty()) TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text("Retry") }
+                    if (episode.transcriptUrls.isNotEmpty()) TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                 }
                 ready == null -> item { CircularProgressIndicator() }
                 ready.paragraphs.isEmpty() -> item {
-                    EmptyCollection("No readable transcript", "The publisher's transcript contains no readable text. Episode notes are still available.", Icons.Default.Subtitles)
-                    TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text("Retry") }
+                    EmptyCollection(stringResource(R.string.brink_ui_no_readable_transcript_7a8815), stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8), Icons.Default.Subtitles)
+                    TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                 }
                 else -> {
                     stickyHeader(key = "reading-label") {
                         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).onSizeChanged { searchHeaderHeight = it.height }.padding(vertical = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                                Text("Transcript", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                                Text(stringResource(R.string.brink_ui_transcript_721164), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                                 // Passage actions act on the paragraph being read now (or the first one before playback starts).
                                 val passage = ready.paragraphs.getOrNull(activeParagraph) ?: ready.paragraphs.firstOrNull()
                                 val passageText = passage?.phrases?.joinToString(" ") { it.text }.orEmpty()
@@ -219,9 +221,9 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                             if (searchOpen) {
                                 OutlinedTextField(value = searchQuery,
                                     onValueChange = { searchQuery = it.take(BrinkTranscriptSearch.MAX_QUERY_LENGTH) },
-                                    label = { Text("Find in transcript") }, singleLine = true,
+                                    label = { Text(stringResource(R.string.brink_ui_find_in_transcript_8e56ce)) }, singleLine = true,
                                     modifier = Modifier.fillMaxWidth(), leadingIcon = { Icon(Icons.Default.Search, null) },
-                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { searchQuery = "" }) { Icon(Icons.Default.Close, "Clear transcript search") } })
+                                    trailingIcon = { if (searchQuery.isNotEmpty()) IconButton(onClick = { searchQuery = "" }) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_clear_transcript_search_7e52f8)) } })
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     val count = found?.matches?.size ?: 0
                                     Text(when {
@@ -263,7 +265,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         AnimatedVisibility(visible = !following && ready?.timed == true && activeCue >= 0,
             modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = contentInsets.calculateBottomPadding() + 16.dp)) {
             FilledTonalButton(onClick = { feedback(BrinkHaptic.Selection); searchOpen = false; searchQuery = ""; following = true }) {
-                Icon(Icons.Default.MyLocation, null); Spacer(Modifier.width(8.dp)); Text("Follow playback")
+                Icon(Icons.Default.MyLocation, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_follow_playback_3c732b))
             }
         }
     }

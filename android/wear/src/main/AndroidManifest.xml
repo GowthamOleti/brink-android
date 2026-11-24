@@ -8,6 +8,7 @@
     <!-- Wear guidance: request Wi-Fi/cellular for large audio files instead of the Bluetooth proxy. -->
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -34,6 +35,23 @@
             </intent-filter>
         </activity>
 
+        <service android:name=".BrinkWatchPeerListener" android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.CAPABILITY_CHANGED" />
+                <data android:scheme="wear" android:host="*" android:path="/brink_phone_peer_v2" />
+            </intent-filter>
+        </service>
+        <service android:name=".BrinkWatchTileService" android:exported="true" android:label="Brink saved episodes"
+            android:permission="com.google.android.wearable.permission.BIND_TILE_PROVIDER">
+            <intent-filter><action android:name="androidx.wear.tiles.action.BIND_TILE_PROVIDER" /></intent-filter>
+            <meta-data android:name="androidx.wear.tiles.PREVIEW" android:resource="@drawable/ic_watch" />
+        </service>
+        <service android:name=".BrinkWatchComplicationService" android:exported="true" android:label="Brink saved episodes"
+            android:icon="@drawable/ic_watch" android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter><action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" /></intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES" android:value="SHORT_TEXT,LONG_TEXT" />
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS" android:value="300" />
+        </service>
         <service
             android:name=".BrinkWatchPlaybackService"
             android:exported="true"

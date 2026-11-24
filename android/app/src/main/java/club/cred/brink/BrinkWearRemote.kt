@@ -29,7 +29,7 @@ internal object BrinkWearRemoteMapping {
     fun episode(value: Episode): BrinkRemoteEpisode = BrinkRemoteEpisode(
         value.id, value.title, value.showTitle,
         value.durationSeconds.coerceIn(0, Long.MAX_VALUE / 1000) * 1000,
-        value.audio.takeIf(BrinkWearText::isHttpsUrl).orEmpty(),
+        value.audio.takeIf { value.id.length <= BrinkWearProtocol.MAX_ID && value.id.none(Char::isISOControl) && BrinkWearText.isHttpsUrl(it) }.orEmpty(),
     )
 
     /**
@@ -43,7 +43,7 @@ internal object BrinkWearRemoteMapping {
         val preview = current?.takeIf { it.id == id }
         val playing = if (preview == null) BrinkRemoteEpisode(id, widget.title, widget.showTitle, widget.durationMs, "")
             else episode(preview).copy(title = widget.title.ifBlank { preview.title }, showTitle = widget.showTitle.ifBlank { preview.showTitle })
-        val upNext = queued.asSequence().filter { it.id != id }.distinctBy { it.id }
+        val upNext = queued.asSequence().filter { it.id != id && it.id.length <= BrinkWearProtocol.MAX_ID && it.id.none(Char::isISOControl) }.distinctBy { it.id }
             .take(BrinkWearProtocol.MAX_UP_NEXT).map(::episode).toList()
         val safeSpeed = speed.takeIf { it.isFinite() }?.coerceIn(BrinkRemoteState.MIN_SPEED, BrinkRemoteState.MAX_SPEED) ?: 1f
         return BrinkRemoteState(phase, playing, widget.positionMs.coerceAtLeast(0), widget.durationMs.coerceAtLeast(0), safeSpeed,
@@ -89,10 +89,30 @@ internal object BrinkWearRemoteReader {
  * so the watch uses the same single MediaSession, controller gate and timeout as launcher widgets.
  */
 class BrinkWearRemoteService : WearableListenerService() {
+    override fun onRequest(nodeId: String, path: String, data: ByteArray): com.google.android.gms.tasks.Task<ByteArray> =
+        BrinkWearPeerEndpoint.request(applicationContext, nodeId, path, data)
     override fun onMessageReceived(event: MessageEvent) {
         try {
             when (event.path) {
+                BrinkWearProtocol.BROWSE_REQUEST_PATH -> {
+                    val request = BrinkWearCodec.decodeBrowseRequest(event.data)
+                    val page = try { BrinkWearBrowseReader.page(this, request) }
+                    catch (_: Exception) { club.cred.brink.wear.protocol.BrinkWearBrowsePage(request, emptyList(), error = "This phone library page is unavailable. Open Brink on your phone and try again.") }
+                    Wearable.getMessageClient(this).sendMessage(event.sourceNodeId, BrinkWearProtocol.BROWSE_PAGE_PATH, BrinkWearCodec.encodeBrowsePage(page))
+                }
                 BrinkWearProtocol.STATE_REQUEST_PATH -> if (BrinkWearCodec.isStateRequest(event.data)) reply(event.sourceNodeId)
+                BrinkWearProtocol.HANDOFF_PATH -> {
+                    val request = BrinkWearCodec.decodeHandoff(event.data)
+                    sendBroadcast(android.content.Intent(this, BrinkWearEpisodeActionReceiver::class.java)
+                        .setAction(BrinkWearEpisodeActionReceiver.HANDOFF).putExtra("episode", request.episodeId)
+                        .putExtra("position", request.positionMs).putExtra("node", event.sourceNodeId))
+                }
+                BrinkWearProtocol.PLAY_EPISODE_PATH -> {
+                    val request = BrinkWearCodec.decodePlayEpisode(event.data)
+                    sendBroadcast(android.content.Intent(this, BrinkWearEpisodeActionReceiver::class.java)
+                        .setAction(BrinkWearEpisodeActionReceiver.ACTION).putExtra("episode", request.episodeId)
+                        .putExtra("current", request.expectedCurrentId).putExtra("node", event.sourceNodeId))
+                }
                 BrinkWearProtocol.COMMAND_PATH -> {
                     val command = BrinkWearCodec.decodeCommand(event.data)
                     val current = BrinkWearRemoteReader.read(this)

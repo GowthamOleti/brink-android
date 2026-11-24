@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import club.cred.brink.thirdparty.PocketCastsQueueRowAction
 
 import coil3.compose.AsyncImage
@@ -102,7 +104,7 @@ internal fun SectionHeading(title: String, subtitle: String? = null, action: (()
 }
 
 @Composable
-internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit, onShow: () -> Unit, onQueue: () -> Unit, onLike: () -> Unit, onPlaylist: (() -> Unit)? = null, model: BrinkViewModel? = null, selection: BrinkEpisodeSelection? = null) {
+internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit, onShow: () -> Unit, onQueue: () -> Unit, onLike: () -> Unit, onPlaylist: (() -> Unit)? = null, model: BrinkViewModel? = null, selection: BrinkEpisodeSelection? = null, durationLabel: String? = null) {
     var archiveConfirmation by remember(episode.id) { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
     val haptic = LocalBrinkHaptic.current
@@ -122,7 +124,7 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
         if (episode.id in state.archived) model.setArchived(listOf(episode.id), false) else archiveConfirmation = true
     }
     val downloadStatus = state.downloads[episode.id]?.status
-    val duration = if (episode.durationSeconds > 0) "${episode.durationSeconds / 60} min" else "Duration unavailable"
+    val duration = durationLabel ?: if (episode.durationSeconds > 0) "${episode.durationSeconds / 60} min" else "Duration unavailable"
     val context = androidx.compose.ui.platform.LocalContext.current
     val leadingTray = buildList {
         if (queueSwipe != null && queueSwipeLabel != null) add(BrinkSwipeAction(queueSwipeLabel,
@@ -181,13 +183,13 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
                 BrinkIconAction(Icons.Default.MoreVert, "Options for ${episode.title}", selectionEnabled) { haptic(false); menu = true }
             )) {
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    if (selection != null) DropdownMenuItem(text = { Text("Select episode") }, enabled = selectionEnabled,
+                    if (selection != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_select_episode_1060cc)) }, enabled = selectionEnabled,
                         onClick = { feedback(BrinkHaptic.Selection); menu = false; selection.start(episode.id) })
-                    DropdownMenuItem(text = { Text("Play episode") }, enabled = state.connected && selectionEnabled,
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_episode_b717b4)) }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(false); menu = false; onPlay() })
-                    if (model != null) DropdownMenuItem(text = { Text("Play next") }, enabled = state.connected && selectionEnabled,
+                    if (model != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; model.enqueue(episode, true) })
-                    if (model != null) DropdownMenuItem(text = { Text("Play last") }, enabled = state.connected && selectionEnabled,
+                    if (model != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_last_2b8d5b)) }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; model.enqueue(episode, false) })
                     DropdownMenuItem(text = { Text(if (episode.id in state.queueSet) "Remove from Up Next" else "Add to Up Next") }, enabled = state.connected && selectionEnabled,
                         onClick = { haptic(true); menu = false; if (episode.id in state.queueSet && model != null) model.removeQueued(episode.id) else onQueue() })
@@ -211,17 +213,17 @@ internal fun EpisodeRow(episode: Episode, state: BrinkState, onPlay: () -> Unit,
                         DropdownMenuItem(text = { Text(if (episode.id in state.completed) "Mark unplayed" else "Mark played") }, enabled = selectionEnabled,
                             onClick = { haptic(true); menu = false; model.markCompleted(episode.id) })
                     }
-                    if (onPlaylist != null) DropdownMenuItem(text = { Text("Add to playlist") }, enabled = selectionEnabled,
+                    if (onPlaylist != null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) }, enabled = selectionEnabled,
                         onClick = { haptic(false); menu = false; onPlaylist() })
-                    DropdownMenuItem(text = { Text("Go to show") }, onClick = { haptic(false); menu = false; onShow() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_go_to_show_7a36ae)) }, onClick = { haptic(false); menu = false; onShow() })
                 }
             }
         })
-        if (archiveConfirmation && model != null) AlertDialog(onDismissRequest = { archiveConfirmation = false },
-            title = { Text("Archive episode?") },
-            text = { Text("Hide this episode, remove its offline copy and remove it from Up Next. The current episode is kept. Likes, bookmarks and listening history stay saved.") },
-            confirmButton = { TextButton(enabled = selectionEnabled, onClick = { archiveConfirmation = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text("Archive") } },
-            dismissButton = { TextButton(onClick = { archiveConfirmation = false }) { Text("Cancel") } })
+        if (archiveConfirmation && model != null) BrinkAlertDialog(onDismissRequest = { archiveConfirmation = false },
+            title = { Text(stringResource(R.string.brink_ui_archive_episode_c9b729)) },
+            text = { Text(stringResource(R.string.brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d)) },
+            confirmButton = { TextButton(enabled = selectionEnabled, onClick = { archiveConfirmation = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text(stringResource(R.string.brink_ui_archive_66f480)) } },
+            dismissButton = { TextButton(onClick = { archiveConfirmation = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
         EpisodeListeningProgress(episode, state, Modifier.padding(start = 88.dp, end = 24.dp, bottom = 8.dp))
     }
     }
@@ -248,12 +250,14 @@ internal fun EpisodeRail(episodes: List<Episode>, state: BrinkState, onPlay: (Ep
 }
 
 @Composable
-internal fun EmptyCollection(title: String, message: String, icon: ImageVector = Icons.Default.Headphones) {
+internal fun EmptyCollection(title: String, message: String, icon: ImageVector = Icons.Default.Headphones,
+    action: (@Composable () -> Unit)? = null) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         BrinkShapedIcon(icon, BrinkShapes.EmptyState, containerColor = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer, size = 72.dp)
         Text(title, style = MaterialTheme.typography.titleLarge)
         Text(message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        action?.invoke()
     }
 }

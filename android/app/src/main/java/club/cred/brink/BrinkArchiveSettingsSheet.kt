@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -39,9 +41,9 @@ internal fun <T> BrinkRetentionChoice(title: String, value: T, choices: List<T>,
 @Composable
 internal fun BrinkArchiveSettingsCard(state: BrinkState, model: BrinkViewModel) {
     var open by remember { mutableStateOf(false) }
-    Text("Auto archive", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.brink_ui_auto_archive_eca6b8), style = MaterialTheme.typography.titleLarge)
     Card {
-        ListItem(content = { Text("Archive and retention") },
+        ListItem(content = { Text(stringResource(R.string.brink_ui_archive_and_retention_6dda01)) },
             supportingContent = { Text("Played: ${brinkPlayedRetentionLabel(state.retentionSettings.played)} · Inactive: ${brinkInactiveRetentionLabel(state.retentionSettings.inactive)}") },
             onClick = { open = true })
     }
@@ -52,14 +54,14 @@ internal fun BrinkArchiveSettingsCard(state: BrinkState, model: BrinkViewModel) 
 internal fun BrinkArchiveSettingsSheet(settings: BrinkRetentionSettings, onApply: (BrinkRetentionSettings) -> Unit, onDismiss: () -> Unit) {
     var draft by remember { mutableStateOf(settings) }
     val feedback = LocalBrinkFeedback.current
-    BrinkPlaybackModalSheet("Auto archive", onDismiss) { dismiss ->
-        item { Text("Archived episodes are hidden from your feed. Offline copies and pending queue entries are removed; listening history, likes and bookmarks stay saved.") }
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_auto_archive_eca6b8), onDismiss) { dismiss ->
+        item { Text(stringResource(R.string.brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886)) }
         item { BrinkRetentionChoice("Played episodes", draft.played, BrinkArchivePlayed.entries, ::brinkPlayedRetentionLabel) { draft = draft.copy(played = it) } }
         item { BrinkRetentionChoice("Inactive episodes", draft.inactive, BrinkArchiveInactive.entries, ::brinkInactiveRetentionLabel) { draft = draft.copy(inactive = it) } }
-        item { ListItem(headlineContent = { Text("Include liked episodes") }, trailingContent = {
+        item { ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_include_liked_episodes_b4c1bc)) }, trailingContent = {
             Switch(draft.includeLiked, { draft = draft.copy(includeLiked = it); feedback(BrinkHaptic.Selection) })
         }) }
-        item { Text("Automatic rules keep the current episode, Up Next and bookmarks. Liked episodes are kept unless enabled above. Unarchiving restores visibility without downloading again.", style = MaterialTheme.typography.bodySmall) }
-        item { Button(onClick = { feedback(BrinkHaptic.Confirm); onApply(draft); dismiss() }, modifier = Modifier.fillMaxWidth()) { Text("Apply") } }
+        item { Text(stringResource(R.string.brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b), style = MaterialTheme.typography.bodySmall) }
+        item { Button(onClick = { feedback(BrinkHaptic.Confirm); onApply(draft); dismiss() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_apply_31e392)) } }
     }
 }

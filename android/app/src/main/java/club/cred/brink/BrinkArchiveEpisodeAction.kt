@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.content.Intent
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.platform.LocalContext
@@ -38,10 +40,10 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
             }, "Share episode"))
         }
     ), Modifier.padding(end = 12.dp))
-    if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Archive episode?") },
-        text = { Text("Hide this episode and remove its download and pending Up Next entry. Listening status, likes and bookmarks stay saved. The current episode is kept.") },
-        confirmButton = { TextButton(enabled = writable, onClick = { confirm = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text("Archive") } },
-        dismissButton = { TextButton(onClick = { confirm = false }) { Text("Cancel") } })
+    if (confirm) BrinkAlertDialog(onDismissRequest = { confirm = false }, title = { Text(stringResource(R.string.brink_ui_archive_episode_c9b729)) },
+        text = { Text(stringResource(R.string.brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d)) },
+        confirmButton = { TextButton(enabled = writable, onClick = { confirm = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text(stringResource(R.string.brink_ui_archive_66f480)) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 /** Imported files: rename, custom artwork and delete (Pocket Casts file management). */
@@ -60,12 +62,12 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
         BrinkIconAction(Icons.Default.Image, "Change artwork", writable) { feedback(BrinkHaptic.Press); image.launch("image/*") },
         BrinkIconAction(Icons.Default.Delete, "Delete file", writable && state.current?.id != episode.id) { feedback(BrinkHaptic.Press); deleting = true },
     ), Modifier.padding(end = 12.dp))
-    if (renaming) AlertDialog(onDismissRequest = { renaming = false }, title = { Text("Rename file") },
-        text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text("Title") }) },
-        confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }) { Text("Save") } },
-        dismissButton = { TextButton(onClick = { renaming = false }) { Text("Cancel") } })
-    if (deleting) AlertDialog(onDismissRequest = { deleting = false }, title = { Text("Delete this file?") },
+    if (renaming) BrinkAlertDialog(onDismissRequest = { renaming = false }, title = { Text(stringResource(R.string.brink_ui_rename_file_e3526a)) },
+        text = { OutlinedTextField(title, { title = it.take(200) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_title_7e8cd2)) }) },
+        confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
+        dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    if (deleting) BrinkAlertDialog(onDismissRequest = { deleting = false }, title = { Text(stringResource(R.string.brink_ui_delete_this_file_ee4e10)) },
         text = { Text("Remove ${episode.title} and its audio from this device. This can't be undone.") },
-        confirmButton = { TextButton(enabled = writable, onClick = { deleting = false; feedback(BrinkHaptic.Confirm); model.deleteFiles(listOf(episode.id)) }) { Text("Delete") } },
-        dismissButton = { TextButton(onClick = { deleting = false }) { Text("Cancel") } })
+        confirmButton = { TextButton(enabled = writable, onClick = { deleting = false; feedback(BrinkHaptic.Confirm); model.deleteFiles(listOf(episode.id)) }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } },
+        dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

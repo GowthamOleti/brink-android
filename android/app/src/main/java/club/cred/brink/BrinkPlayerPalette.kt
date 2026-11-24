@@ -14,9 +14,22 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Sample a small cached Coil image once per artwork, never on playback-position updates. */
+internal data class BrinkEdgeArtworkTheme(val colors: ColorScheme, val top: Color, val bottom: Color = colors.background)
+internal val LocalBrinkCoverTop = compositionLocalOf<Color?> { null }
+
 @Composable
-internal fun rememberPlayerColors(episode: Episode): ColorScheme = rememberArtworkColors(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player))
+internal fun rememberEdgeArtworkTheme(resource: Int, artworkUrl: String, fallbackUrl: String = "", player: Boolean = false): BrinkEdgeArtworkTheme {
+    val sample = key(resource, artworkUrl, fallbackUrl) { rememberArtworkSample(resource, artworkUrl, fallbackUrl, cacheOnly = false, sampleEdges = true) }
+    val ambient = if (player && fallbackUrl.isNotBlank() && artworkUrl != fallbackUrl) key(resource, fallbackUrl) {
+        rememberArtworkSample(resource, fallbackUrl, "", cacheOnly = false, sampleEdges = true)?.playerAmbient
+    } else sample?.playerAmbient
+    return remember(sample, player, ambient) {
+        val swatch = (sample ?: BrinkArtworkTones.neutral).copy(playerAmbient = ambient)
+        val colors = artworkColorScheme(swatch, if (player) ArtworkSurface.PlayerEdges else ArtworkSurface.ShowEdges)
+        val edges = if (player) sample?.playerEdges else sample?.showEdges
+        BrinkEdgeArtworkTheme(colors, edges?.top ?: colors.background)
+    }
+}
 
 @Composable
 internal fun rememberArtworkColors(resource: Int, artworkUrl: String): ColorScheme {
@@ -33,24 +46,36 @@ internal fun rememberShowColors(resource: Int, artworkUrl: String): ColorScheme 
     key(resource, artworkUrl) { loadArtworkColors(resource, artworkUrl, ArtworkSurface.Show) }
 
 @Composable
-internal fun rememberCarouselColors(resource: Int, artworkUrl: String): ColorScheme =
-    key(resource, artworkUrl) { loadArtworkColors(resource, artworkUrl, ArtworkSurface.Carousel) }
+internal fun rememberCarouselArtworkTheme(resource: Int, artworkUrl: String): BrinkEdgeArtworkTheme {
+    val sample = key(resource, artworkUrl) { rememberArtworkSample(resource, artworkUrl, "", cacheOnly = false, sampleEdges = true) }
+    return remember(sample) {
+        val colors = artworkColorScheme(sample ?: BrinkArtworkTones.neutral, ArtworkSurface.Carousel)
+        BrinkEdgeArtworkTheme(colors, sample?.showEdges?.top ?: colors.background, sample?.showEdges?.bottom ?: colors.background)
+    }
+}
 
-private enum class ArtworkSurface { Pastel, Show, Carousel }
+private enum class ArtworkSurface { Pastel, Show, ShowEdges, PlayerEdges, Carousel }
 
 private val artworkColorCache = android.util.LruCache<String, BrinkArtworkSwatch>(64)
 
 @Composable
 private fun loadArtworkColors(resource: Int, artworkUrl: String, surface: ArtworkSurface, cacheOnly: Boolean = false): ColorScheme {
+    val dominant = rememberArtworkSample(resource, artworkUrl, fallbackUrl = "", cacheOnly = cacheOnly)
+    return remember(dominant, surface) { artworkColorScheme(dominant ?: BrinkArtworkTones.neutral, surface) }
+}
+
+@Composable
+private fun rememberArtworkSample(resource: Int, artworkUrl: String, fallbackUrl: String, cacheOnly: Boolean, sampleEdges: Boolean = false): BrinkArtworkSwatch? {
     val context = LocalContext.current.applicationContext
-    val cacheKey = BrinkArtworkLoadSignals.key(resource, artworkUrl)
+    val sourceKey = BrinkArtworkLoadSignals.key(resource, artworkUrl)
+    val cacheKey = if (sampleEdges) "edges|$sourceKey" else sourceKey
     val ready = remember(cacheKey) { mutableIntStateOf(0) }
     DisposableEffect(cacheKey, ready) {
-        BrinkArtworkLoadSignals.subscribe(cacheKey, ready)
-        onDispose { BrinkArtworkLoadSignals.unsubscribe(cacheKey, ready) }
+        BrinkArtworkLoadSignals.subscribe(sourceKey, ready)
+        onDispose { BrinkArtworkLoadSignals.unsubscribe(sourceKey, ready) }
     }
     val artwork: Any = artworkUrl.ifBlank { null } ?: resource
-    val dominant by produceState<BrinkArtworkSwatch?>(artworkColorCache.get(cacheKey), cacheKey, ready.intValue) {
+    val dominant by produceState<BrinkArtworkSwatch?>(artworkColorCache.get(cacheKey), cacheKey, fallbackUrl, ready.intValue) {
         artworkColorCache.get(cacheKey)?.let { value = it; return@produceState }
         var cacheable = false
         value = try {
@@ -60,14 +85,22 @@ private fun loadArtworkColors(resource: Int, artworkUrl: String, surface: Artwor
                 }.build()
                 val result = context.imageLoader.execute(request)
                 cacheable = result is SuccessResult
-                val image = (result as? SuccessResult)?.image ?: (context.imageLoader.execute(
+                val fallback = fallbackUrl.takeIf { !cacheOnly && it.isNotBlank() && it != artworkUrl }
+                val image = (result as? SuccessResult)?.image ?: fallback?.let {
+                    (context.imageLoader.execute(ImageRequest.Builder(context).data(it).size(64).allowHardware(false).build()) as? SuccessResult)?.image
+                } ?: (context.imageLoader.execute(
                     ImageRequest.Builder(context).data(resource).size(64).allowHardware(false).build()) as? SuccessResult)?.image
                 val bitmap = image?.toBitmap()
                 if (bitmap == null) null else {
+                    val width = bitmap.width.coerceAtMost(64)
+                    val height = bitmap.height.coerceAtMost(64)
+                    val pixels = IntArray(width * height) { index ->
+                        bitmap.getPixel(((index % width + .5) * bitmap.width / width).toInt().coerceAtMost(bitmap.width - 1),
+                            ((index / width + .5) * bitmap.height / height).toInt().coerceAtMost(bitmap.height - 1))
+                    }
                     val buckets = mutableMapOf<Int, Int>()
                     val allBuckets = mutableMapOf<Int, Int>()
-                    for (y in 0 until bitmap.height) for (x in 0 until bitmap.width) {
-                        val pixel = bitmap.getPixel(x, y)
+                    for (pixel in pixels) {
                         if (android.graphics.Color.alpha(pixel) < 200) continue
                         val red = android.graphics.Color.red(pixel)
                         val green = android.graphics.Color.green(pixel)
@@ -83,29 +116,36 @@ private fun loadArtworkColors(resource: Int, artworkUrl: String, surface: Artwor
                     val minimumCount = maxOf(4, allBuckets.values.sum() / 512)
                     val candidates = buckets.filterValues { it >= minimumCount }.ifEmpty { buckets }.ifEmpty { allBuckets }
                     val ranked = candidates.entries.sortedByDescending { it.value }.map { swatchColor(it.key) }
-                    ranked.firstOrNull()?.let { background -> BrinkArtworkTones.swatch(background, ranked.drop(1)) }
-
+                    val swatch = ranked.firstOrNull()?.let { background -> BrinkArtworkTones.swatch(background, ranked.drop(1)) }
+                        ?: BrinkArtworkTones.neutral
+                    if (!sampleEdges) swatch else swatch.copy(showEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 5),
+                        playerEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 10),
+                        playerAmbient = BrinkArtworkEdgeSample.playerAmbient(pixels))
                 }
             }
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { null }
         if (cacheable) value?.let { artworkColorCache.put(cacheKey, it) }
     }
-    return remember(dominant, surface) {
-        val swatch = dominant ?: BrinkArtworkTones.neutral
+    return dominant
+}
+
+private fun artworkColorScheme(swatch: BrinkArtworkSwatch, surface: ArtworkSurface): ColorScheme {
         val background = when (surface) {
             ArtworkSurface.Pastel -> swatch.background
             ArtworkSurface.Show -> BrinkArtworkTones.showBackground(swatch)
+            ArtworkSurface.ShowEdges -> swatch.showEdges?.bottom ?: BrinkArtworkTones.showBackground(swatch)
+            ArtworkSurface.PlayerEdges -> swatch.playerEdges?.bottom ?: swatch.playerAmbient ?: Color.Black
             ArtworkSurface.Carousel -> BrinkArtworkTones.carouselBackground(swatch)
         }
-        val accent = BrinkArtworkTones.actionFill(background, swatch.accent)
+        val accent = BrinkArtworkTones.actionFill(background, if (surface == ArtworkSurface.PlayerEdges) swatch.playerAmbient ?: Color.White else swatch.accent)
         val container = BrinkArtworkTones.controlContainer(swatch.background, accent)
         val controlInk = BrinkArtworkTones.ink(container)
         val ink = BrinkArtworkTones.ink(background)
         val stroke = if (surface == ArtworkSurface.Pastel) swatch.stroke else ink
         val muted = ink.copy(alpha = .72f)
         // Surface and controls come from the same artwork, with separately validated foreground ink.
-        monochromeColors(false).copy(background = background, surface = background,
+        return monochromeColors(false).copy(background = background, surface = background,
             onBackground = ink, onSurface = ink, primary = accent, onPrimary = BrinkArtworkTones.ink(accent),
             primaryContainer = container, onPrimaryContainer = controlInk,
             secondary = accent, onSecondary = BrinkArtworkTones.ink(accent),
@@ -120,5 +160,4 @@ private fun loadArtworkColors(resource: Int, artworkUrl: String, surface: Artwor
             tertiaryFixed = accent, tertiaryFixedDim = container, onTertiaryFixed = ink, onTertiaryFixedVariant = controlInk,
             surfaceContainerLow = background, surfaceContainer = background, surfaceContainerHigh = background,
             surfaceContainerHighest = background)
-    }
 }

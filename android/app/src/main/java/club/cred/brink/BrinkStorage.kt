@@ -97,6 +97,10 @@ internal object BrinkStorage {
     internal fun <T> progressTables(context: Context, write: Boolean, action: (SQLiteDatabase) -> T): T = transaction(context) {
         action(database(context)).also { if (write) writtenRecords.add("brink-progress") }
     }
+    /** Device-local paired-watch acknowledgements; indexed rows, excluded from portable backups. */
+    internal fun <T> wearPeerRows(context: Context, write: Boolean, action: (SQLiteDatabase) -> T): T = transaction(context) {
+        action(database(context)).also { if (write) writtenRecords.add("wear-peer-ledger") }
+    }
     fun read(context: Context, name: String): String? = synchronized(lock) { readRecord(database(context), name) }
     private fun readRecord(db: SQLiteDatabase, name: String): String? {
         val length = db.rawQuery("SELECT length(value) FROM records WHERE name = ?", arrayOf(name)).use {

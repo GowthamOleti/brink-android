@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Row
@@ -21,36 +23,59 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
     val context = LocalContext.current
     var actionsSheet by rememberSaveable { mutableStateOf(false) }
     var episodeSheet by rememberSaveable { mutableStateOf(false) }
-    BrinkSettingsSection("Notifications and media controls", "Applies to the media notification, lock screen and Android Auto.") {
-        BrinkSettingsSwitch("Custom media actions", "Show actions such as speed and Mark as played next to playback controls",
+    var reminderTime by rememberSaveable { mutableStateOf(false) }
+    val permission = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) model.updateLibrarySettings { it.copy(reminder = it.reminder.copy(enabled = true)) }
+    }
+    BrinkSettingsSection(stringResource(R.string.brink_ui_notifications_and_media_controls_775149), stringResource(R.string.brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c)) {
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_custom_media_actions_179a2c), stringResource(R.string.brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6),
             settings.mediaActionsVisible, enabled) { value -> model.updatePlaybackSettings { it.copy(mediaActionsVisible = value) } }
-        BrinkSettingsAction("Media action order", settings.mediaActions.take(2).joinToString(" · ") { it.label } + " first",
+        BrinkSettingsAction(stringResource(R.string.brink_ui_media_action_order_8d5fb9), settings.mediaActions.take(2).joinToString(" · ") { it.label } + " first",
             Icons.Default.Reorder, enabled && settings.mediaActionsVisible) { actionsSheet = true }
-        BrinkSettingsSwitch("Skip buttons", "Show skip back and forward. Turn off to show previous and next episode instead.",
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_show_played_episodes_in_the_car_50706b), stringResource(R.string.brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9),
+            state.librarySettings.carShowPlayed, enabled) { value -> model.updateLibrarySettings { it.copy(carShowPlayed = value) } }
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_skip_buttons_28df8f), stringResource(R.string.brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74),
             settings.skipButtonsInNotification, enabled) { value -> model.updatePlaybackSettings { it.copy(skipButtonsInNotification = value) } }
-        BrinkSettingsSwitch("Artwork on lock screen", "Show episode artwork in the media notification, lock screen and car display. Applies from the next episode.",
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_artwork_on_lock_screen_4a1f38), stringResource(R.string.brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc),
             settings.lockScreenArtwork, enabled) { value -> model.updatePlaybackSettings { it.copy(lockScreenArtwork = value) } }
-        BrinkSettingsSwitch("Hide notification when paused", "Remove the media notification while playback is paused",
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_hide_notification_when_paused_cd33a3), stringResource(R.string.brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2),
             settings.hideNotificationOnPause, enabled) { value -> model.updatePlaybackSettings { it.copy(hideNotificationOnPause = value) } }
-        BrinkSettingsAction("New episode actions", settings.newEpisodeActions.joinToString(" · ") { it.label }.ifEmpty { "None" },
+        BrinkSettingsAction(stringResource(R.string.brink_ui_new_episode_actions_3444c8), settings.newEpisodeActions.joinToString(" · ") { it.label }.ifEmpty { "None" },
             Icons.Default.NotificationsActive, enabled) { episodeSheet = true }
-        BrinkSettingsAction("Sound and vibration", "Choose the new-episode sound and vibration in Android settings", Icons.Default.VolumeUp, true) {
+        BrinkSettingsAction(stringResource(R.string.brink_ui_sound_and_vibration_849ea0), stringResource(R.string.brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a), Icons.Default.VolumeUp, true) {
             context.startActivity(Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
                 .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                 .putExtra(Settings.EXTRA_CHANNEL_ID, BrinkShowUpdates.CHANNEL_ID)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_daily_listening_reminder_30166c), stringResource(R.string.brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c),
+            state.librarySettings.reminder.enabled, enabled) { value ->
+            if (value && android.os.Build.VERSION.SDK_INT >= 33 && androidx.core.content.ContextCompat.checkSelfPermission(context,
+                    android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                permission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            else model.updateLibrarySettings { it.copy(reminder = it.reminder.copy(enabled = value)) }
+        }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_reminder_time_3e7cfd), java.time.LocalTime.of(state.librarySettings.reminder.hour, state.librarySettings.reminder.minute)
+            .format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)), Icons.Default.Schedule, enabled) { reminderTime = true }
     }
-    if (actionsSheet) BrinkPlaybackModalSheet("Media action order", { actionsSheet = false }) { _ ->
-        item { Text("The first two actions appear in the notification and lock screen. Android Auto can show more.",
+    if (reminderTime) {
+        val time = rememberTimePickerState(state.librarySettings.reminder.hour, state.librarySettings.reminder.minute,
+            android.text.format.DateFormat.is24HourFormat(context))
+        BrinkAlertDialog(onDismissRequest = { reminderTime = false }, title = { Text(stringResource(R.string.brink_ui_listening_reminder_time_c8ab44)) },
+            text = { TimeInput(time) },
+            confirmButton = { TextButton(onClick = { model.updateLibrarySettings { it.copy(reminder = it.reminder.copy(hour = time.hour, minute = time.minute)) }; reminderTime = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
+            dismissButton = { TextButton(onClick = { reminderTime = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    }
+    if (actionsSheet) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_media_action_order_8d5fb9), { actionsSheet = false }) { _ ->
+        item { Text(stringResource(R.string.brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81),
             style = MaterialTheme.typography.bodyMedium) }
-        item { BrinkSettingsSection("Order") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_order_6be090)) {
             val order = settings.mediaActions
             val all = order + BrinkMediaAction.entries.filterNot { it in order }
             all.forEach { action ->
                 val included = action in order
-                ListItem(headlineContent = { Text(action.label) },
-                    supportingContent = if (action == BrinkMediaAction.Archive) ({ Text("Archives the playing episode and plays the next one") }) else null,
+                ListItem(headlineContent = { Text(brinkUiLabel(action.label)) },
+                    supportingContent = if (action == BrinkMediaAction.Archive) ({ Text(stringResource(R.string.brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36)) }) else null,
                     trailingContent = { Row(verticalAlignment = Alignment.CenterVertically) {
                         if (included) {
                             IconButton(onClick = { model.updatePlaybackSettings { it.copy(mediaActions = BrinkOrderedChoices.move(it.mediaActions, action, -1)) } },
@@ -66,9 +91,9 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
             }
         } }
     }
-    if (episodeSheet) BrinkPlaybackModalSheet("New episode actions", { episodeSheet = false }) { _ ->
-        item { Text("Choose up to three buttons on new-episode notifications.", style = MaterialTheme.typography.bodyMedium) }
-        item { BrinkSettingsSection("Actions") {
+    if (episodeSheet) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_new_episode_actions_3444c8), { episodeSheet = false }) { _ ->
+        item { Text(stringResource(R.string.brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d), style = MaterialTheme.typography.bodyMedium) }
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_actions_ff8059)) {
             val chosen = settings.newEpisodeActions
             BrinkNewEpisodeAction.entries.forEach { action ->
                 val selected = action in chosen

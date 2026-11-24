@@ -29,4 +29,15 @@ class BrinkServiceCommandsTest {
         assertNull(BrinkEpisodeCommands.parse(Bundle().apply { putString("command", "Delete"); putLong("epoch", 1); putString("id", "e") }))
         assertNull(BrinkEpisodeCommands.parse(Bundle().apply { putString("command", "Play"); putInt("epoch", 1); putString("id", "e") }))
     }
+
+    @Test fun explicitHandoffRequiresABoundedLongPositionAndCannotSmuggleItIntoOtherCommands() {
+        val args = BrinkEpisodeCommands.args(BrinkEpisodeCommand.PlayFrom, "saved", 8, 42_000)
+        assertEquals(BrinkEpisodeCommands.Request(BrinkEpisodeCommand.PlayFrom, "saved", 8, 42_000), BrinkEpisodeCommands.parse(args))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { putInt("position", 42) }))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { putLong("position", -1) }))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { putLong("position", 360_000_001) }))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { remove("position") }))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { putString("command", "Play") }))
+        assertEquals(BrinkEpisodeCommand.Bookmark, BrinkEpisodeCommands.parse(BrinkEpisodeCommands.args(BrinkEpisodeCommand.Bookmark, "saved", 8))?.command)
+    }
 }

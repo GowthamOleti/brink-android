@@ -126,3 +126,11 @@ selection in SwipeRowActions.kt from the pinned revision above. Brink replaces
 Pocket Casts model dependencies with pure state inputs, maps Android transfer
 states and keeps local sources playable. Native M3 swipe rendering and Brink
 settings/persistence integration are separate. Exact modified source is bundled.
+
+UI translations
+
+Selected shared UI strings are adapted from modules/services/localization/src/main/res/values-*/strings.xml at the revision above.
+Pocket Casts contributors; modifications copyright (c) 2026 Gowtham Oleti.
+These adapted XML resources are provided under MPL 2.0; their exact compiled input is bundled as sources/brink_pc_*.xml.txt, discoverable and exportable in Open source licenses.
+The source paths, hashes, locale coverage and modifications are recorded in android/localization-source-manifest.json in the source distribution.
+New Brink-specific copy retains the English fallback.

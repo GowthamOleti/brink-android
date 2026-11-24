@@ -28,6 +28,8 @@ internal class BrinkAutoLibraryCallback(
     private val playerMenu: ((SessionCommand, Bundle) -> ListenableFuture<SessionResult>)? = null,
     private val mediaAction: ((BrinkMediaAction) -> ListenableFuture<SessionResult>)? = null,
     private val episodeCommand: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
+    private val wearSync: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
+    private val publisherAd: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
 ) : MediaLibraryService.MediaLibrarySession.Callback {
     private val repository by lazy { BrinkAutoBrowseRepository(context) }
     @Volatile var generation: Long = 0
@@ -50,6 +52,8 @@ internal class BrinkAutoLibraryCallback(
                 if (mediaAction != null) BrinkMediaActionCommands.all.forEach(::add)
                 if (controller.uid == android.os.Process.myUid()) {
                     if (episodeCommand != null) add(BrinkEpisodeCommands.command)
+                    if (wearSync != null) add(BrinkWearSyncCommands.command)
+                    if (publisherAd != null) add(BrinkPublisherAdCommands.command)
                     if (restoreQueueHistory != null) add(BrinkQueueHistoryCommands.restore)
                     if (sortQueue != null) add(BrinkQueueSortCommands.sort)
                     if (playerMenu != null) { add(BrinkPlayerMenuCommands.open); add(BrinkPlayerMenuCommands.execute) }
@@ -69,6 +73,8 @@ internal class BrinkAutoLibraryCallback(
             BrinkQueueSortCommands.ACTION -> sortQueue?.invoke(args)
             BrinkPlayerMenuCommands.OPEN, BrinkPlayerMenuCommands.EXECUTE -> playerMenu?.invoke(customCommand, args)
             BrinkEpisodeCommands.ACTION -> episodeCommand?.invoke(args)
+            BrinkWearSyncCommands.ACTION -> wearSync?.invoke(args)
+            BrinkPublisherAdCommands.ACTION -> publisherAd?.invoke(args)
             else -> null
         } ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
     }
@@ -92,7 +98,10 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onGetChildren(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         parentId: String, page: Int, pageSize: Int, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
-        library { LibraryResult.ofItemList(repository.children(parentId), params) }
+        library {
+            val setup = if (parentId == BrinkAutoBrowseRepository.ROOT) BrinkCarSetup.error(context) else null
+            if (setup != null) LibraryResult.ofError(setup) else LibraryResult.ofItemList(repository.children(parentId), params)
+        }
     override fun onGetItem(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         mediaId: String): ListenableFuture<LibraryResult<MediaItem>> = library {
         repository.item(mediaId)?.let { LibraryResult.ofItem(it, null) } ?: LibraryResult.ofError(SessionError.ERROR_BAD_VALUE)

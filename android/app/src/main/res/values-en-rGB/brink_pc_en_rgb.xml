@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0. Adapted from Automattic/pocket-casts-android 154161cf16c31208406043d6fcf6c0188cb13bc8. Pocket Casts contributors. Modifications copyright (c) 2026 Gowtham Oleti. Exact adapted source is bundled with the app. -->
+<resources>
+    <string name="brink_ui_about_4efca0" formatted="false">About</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Actions</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Advanced</string>
+    <string name="brink_ui_all_a52ace" formatted="false">All</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">All podcasts</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Appearance</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Archive</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Archive inactive episodes</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archive played episodes</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Auto archive</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Auto download</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
+    <string name="brink_ui_back_76900f" formatted="false">Back</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Badges</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Bookmark confirmation sound</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Bookmarks</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Cancel</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Chapters</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Choose folder</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Choose podcasts</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Clear all</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Clear Up Next</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Close player</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Continue</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Delete</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Delete folder</string>
+    <string name="brink_ui_done_11a676" formatted="false">Done</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Download</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Downloads</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Duration</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Episode limit</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Episodes</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Folder name</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Folders</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Group episodes</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Headphone controls</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Import</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">In progress</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligent playback resumption</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Keep screen awake</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Layout</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Mark as played</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark played</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark unplayed</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">More actions</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">More</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Move</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Name</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">New episodes</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">New folder</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Next episode</string>
+    <string name="brink_ui_none_dc937b" formatted="false">None</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Not now</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Notifications</string>
+    <string name="brink_ui_play_436e61" formatted="false">Play</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Play episode</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Play last</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Play next</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Play over notifications</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Playback speed</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Played</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Player</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Preview</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Privacy</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Privacy policy</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Refresh now</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Remove from Up Next</string>
+    <string name="brink_ui_retry_942087" formatted="false">Retry</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Save</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Select</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Settings</string>
+    <string name="brink_ui_share_29887a" formatted="false">Share</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Share episode</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Show archived</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Sign out</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Skip back</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Skip forward</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Sort episodes</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Storage</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Stream</string>
+    <string name="brink_ui_support_be9194" formatted="false">Support</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Theme</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Today</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Unarchive</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Unplayed</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up Next swipe</string>
+    <string name="brink_ui_history_0e7696" formatted="false">History</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Home</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Library</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Pause</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profile</string>
+    <string name="brink_ui_search_49c266" formatted="false">Search</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
+</resources>

@@ -81,3 +81,18 @@ P11 Skip-forward long-press episode actions are implemented with a native M3 per
 
 
 Full-parity re-sweep (settings keys, deep links, feature modules) with new N-series gaps and batch order: [ANDROID_POCKET_CASTS_FULL_PARITY_GAPS_2026_11_09.md](ANDROID_POCKET_CASTS_FULL_PARITY_GAPS_2026_11_09.md).
+
+## 10 November — Home releases and bookmark follow-up
+
+Home's top cards now contain only unplayed/unstarted latest releases from followed shows within seven days, never backlog, unknown dates or future releases. One eligible card bypasses carousel/swipe/haptic/blur machinery; multiple cards retain the native hero carousel with a scroll-driven artwork-colour backdrop blend.
+
+Bookmarks now include a show-level browser with its own backed-up sort preference, timestamp sharing from the global/show lists and player sheet, excerpt search/editing and a 40-preview IO query window backed by durable episode IDs. Missing metadata remains recoverable in the global list. Distinct player-versus-episode-page bookmark preferences, sync, generated titles and fingerprint correction remain open. Details and manual acceptance: [implementation receipt](ANDROID_HOME_BOOKMARKS_2026_11_10.md).
+
+Integrated verification: 863 host tests pass; phone lint 0 errors / 199 warnings / 1 hint; debug APK and unsigned release AAB built; shared Automotive/TV debug Kotlin compilation passed. No simulator/UI or physical low-end-device acceptance was run. Full Pocket Casts parity remains incomplete, including the service-backed gaps above.
+
+
+## 10 November — backend-free continuation across feature groups
+
+See [the implementation receipt](ANDROID_ON_DEVICE_PARITY_2026_11_10.md) for the current scope and validation. Added four independent bookmark contexts, publisher network/MIME metadata, three clip formats, background local-file cleanup, missing local preferences and daily reminders, OPML list sharing/receiving and all accepted-feed imports with durable per-subscription checkpoints, partial language resources/per-app locale selection, more Tasker actions, Automotive setup, and watch effects/sleep/Tile/complication/paired browsing/explicit handoff. Earlier statements that Wear Up Next is read-only or that language extraction has not started are superseded. Automatic paired sync for saved watch episodes and private phone-download transfer are now implemented; see [the paired-watch receipt](ANDROID_PAIRED_WATCH_2026_11_10.md). Full translation coverage and manual device acceptance remain open; backend/partner features are still separate.
+
+Final continuation receipt: **916 passing host tests** (881 phone, 24 watch, 11 protocol); all four target lint tasks passed with zero errors; phone/watch debug APK and release AAB plus Automotive/TV debug APK builds passed. Exact MPL source delivery verified inside phone APK/AAB and Automotive/TV APKs. Simulator/UI and physical low-end device checks were not run.

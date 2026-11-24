@@ -53,3 +53,10 @@ Host tests cover:
 - play with Bluetooth headphones, and with no headphones (the output switcher should appear);
 - reboot during a download and check it resumes;
 - remove an episode while it is playing.
+
+
+## 10 November — backend-free continuation across feature groups
+
+See [the implementation receipt](ANDROID_ON_DEVICE_PARITY_2026_11_10.md) for the current scope and validation. Added four independent bookmark contexts, publisher network/MIME metadata, three clip formats, background local-file cleanup, missing local preferences and daily reminders, OPML list sharing/receiving and all accepted-feed imports with durable per-subscription checkpoints, partial language resources/per-app locale selection, more Tasker actions, Automotive setup, and watch effects/sleep/Tile/complication/paired browsing/explicit handoff. Earlier statements that Wear Up Next is read-only or that language extraction has not started are superseded. Automatic paired sync for saved watch episodes and private phone-download transfer are now implemented; see [the paired-watch receipt](ANDROID_PAIRED_WATCH_2026_11_10.md). Full translation coverage and manual device acceptance remain open; backend/partner features are still separate.
+
+Final continuation receipt: **916 passing host tests** (881 phone, 24 watch, 11 protocol); all four target lint tasks passed with zero errors; phone/watch debug APK and release AAB plus Automotive/TV debug APK builds passed. Exact MPL source delivery verified inside phone APK/AAB and Automotive/TV APKs. Simulator/UI and physical low-end device checks were not run.

@@ -11,16 +11,19 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.unit.dp
 
 /** Full-window detail destination with a single bounded content viewport. */
 @Composable
-internal fun BrinkFullScreen(onDismiss: () -> Unit, content: @Composable (dismiss: () -> Unit) -> Unit) {
+internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
+    content: @Composable (dismiss: () -> Unit) -> Unit) {
     val visibility = remember { MutableTransitionState(false).apply { targetState = true } }
     var closing by remember { mutableStateOf(false) }
     val latestDismiss by rememberUpdatedState(onDismiss)
@@ -53,10 +56,13 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, content: @Composable (dismis
             enter = slideInHorizontally(animationSpec = spatial) { it * forwardSign },
             exit = slideOutHorizontally(animationSpec = spatial) { it * forwardSign }) {
             Surface(Modifier.fillMaxSize(), color = background) {
-                CompositionLocalProvider(
-                    LocalBrinkPageTopInset provides WindowInsets.statusBars.asPaddingValues().calculateTopPadding(),
-                    LocalBrinkPageBottomInset provides WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()) {
-                    Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).imePadding()) { content(dismiss) }
+                if (spanFold) content(dismiss)
+                else BrinkSafeFoldPane { pane ->
+                    val top = (WindowInsets.statusBars.asPaddingValues().calculateTopPadding() - pane.top.dp).coerceAtLeast(0.dp)
+                    val bottom = (WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() - pane.bottom.dp).coerceAtLeast(0.dp)
+                    CompositionLocalProvider(LocalBrinkPageTopInset provides top, LocalBrinkPageBottomInset provides bottom) {
+                        Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)).imePadding()) { content(dismiss) }
+                    }
                 }
             }
         }

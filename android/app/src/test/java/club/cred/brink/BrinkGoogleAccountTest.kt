@@ -37,6 +37,20 @@ class BrinkGoogleAccountTest {
         assertNull(BrinkGoogleAccounts.fromClaims("ada@example.com", "Ada", "Ada", "https://example.com/a.png").photoUrl)
     }
 
+    @Test fun userinfoProfileIsParsed() {
+        val account = BrinkGoogleAccounts.parseProfile("""{"sub":"1","email":"ada@example.com","email_verified":true,
+            "name":"Ada Lovelace","given_name":"Ada","picture":"https://lh3.googleusercontent.com/a/abc=s96-c"}""")
+        assertEquals(BrinkGoogleAccount("ada@example.com", "Ada Lovelace", "Ada", "https://lh3.googleusercontent.com/a/abc=s96-c"), account)
+        val bare = BrinkGoogleAccounts.parseProfile("""{"sub":"1","email":"ada@example.com","name":null}""")
+        assertEquals("", bare.name)
+        assertNull(bare.photoUrl)
+    }
+
+    @Test fun unverifiedOrMissingEmailIsRefused() {
+        assertThrows(BrinkAccountFailure::class.java) { BrinkGoogleAccounts.parseProfile("""{"sub":"1","email":"ada@example.com","email_verified":false}""") }
+        assertThrows(BrinkAccountFailure::class.java) { BrinkGoogleAccounts.parseProfile("""{"sub":"1"}""") }
+    }
+
     @Test fun signInMustMatchConnectedDriveAccount() {
         BrinkGoogleAccounts.checkDriveAccount("ada@example.com", null)
         BrinkGoogleAccounts.checkDriveAccount("Ada@Example.com", "ada@example.com")

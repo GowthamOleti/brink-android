@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -79,36 +81,36 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                ActionIcon(Icons.Default.Close, "Close selection", enabled = enabled) { selection.clear() }
+                ActionIcon(Icons.Default.Close, stringResource(R.string.brink_ui_close_selection_737c4e), enabled = enabled) { selection.clear() }
                 Text("${selection.ids.size} selected", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (state.bulkWorking) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.selectShown(shownIds) }, enabled = enabled && shownIds.isNotEmpty(),
-                    modifier = Modifier.weight(1f)) { Text("Select shown (up to 100)") }
+                    modifier = Modifier.weight(1f)) { Text(stringResource(R.string.brink_ui_select_shown_up_to_100_767dee)) }
                 BrinkIconActionGroup(listOf(
                     BrinkIconAction(Icons.Default.PlaylistPlay, "Play selected next", hasSelection && state.connected) { act(BrinkBulkAction.PlayNext) },
                     BrinkIconAction(Icons.Default.Download, "Download selected", hasSelection) { act(BrinkBulkAction.Download) },
                     BrinkIconAction(Icons.Default.MoreVert, "More selection actions", hasSelection) { feedback(BrinkHaptic.Press); menu = true },
                 )) {
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text("Add to end of Up Next") }, enabled = state.connected, onClick = { act(BrinkBulkAction.PlayLast) })
-                        DropdownMenuItem(text = { Text("Remove from Up Next") }, enabled = state.connected, onClick = { act(BrinkBulkAction.RemoveFromQueue) })
-                        DropdownMenuItem(text = { Text("Archive…") }, onClick = { menu = false; archiveConfirmation = true })
-                        DropdownMenuItem(text = { Text("Unarchive") }, onClick = { act(BrinkBulkAction.Unarchive) })
-                        DropdownMenuItem(text = { Text("Mark played") }, onClick = { act(BrinkBulkAction.MarkPlayed) })
-                        DropdownMenuItem(text = { Text("Mark unplayed") }, onClick = { act(BrinkBulkAction.MarkUnplayed) })
-                        DropdownMenuItem(text = { Text("Like selected") }, onClick = { act(BrinkBulkAction.Like) })
-                        DropdownMenuItem(text = { Text("Unlike selected") }, onClick = { act(BrinkBulkAction.Unlike) })
-                        DropdownMenuItem(text = { Text("Add to playlist") }, onClick = { menu = false; playlistPicker = true })
-                        DropdownMenuItem(text = { Text("Remove downloads…") }, onClick = { menu = false; removeConfirmation = true })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_end_of_up_next_3b4447)) }, enabled = state.connected, onClick = { act(BrinkBulkAction.PlayLast) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_from_up_next_357fcf)) }, enabled = state.connected, onClick = { act(BrinkBulkAction.RemoveFromQueue) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_archive_534112)) }, onClick = { menu = false; archiveConfirmation = true })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_unarchive_f56531)) }, onClick = { act(BrinkBulkAction.Unarchive) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_mark_played_ec3643)) }, onClick = { act(BrinkBulkAction.MarkPlayed) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_mark_unplayed_03a2dc)) }, onClick = { act(BrinkBulkAction.MarkUnplayed) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_like_selected_2ca063)) }, onClick = { act(BrinkBulkAction.Like) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_unlike_selected_2c9ca8)) }, onClick = { act(BrinkBulkAction.Unlike) })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_playlist_5d0200)) }, onClick = { menu = false; playlistPicker = true })
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_downloads_dd5ac5)) }, onClick = { menu = false; removeConfirmation = true })
                     }
                 }
             }
         }
     }
     if (playlistPicker) BrinkBottomSheet("Add ${selection.ids.size} episodes to playlist", { playlistPicker = false }) { dismiss ->
-        if (state.playlists.isEmpty()) Text("Create a manual playlist in Library first.")
+        if (state.playlists.isEmpty()) Text(stringResource(R.string.brink_ui_create_a_manual_playlist_in_library_first_868dda))
         else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
             items(state.playlists, key = { it.id }) { playlist ->
                 ListItem(content = { Text(playlist.name) }, supportingContent = { Text("${playlist.episodeIds.size} episodes") },
@@ -119,14 +121,14 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
             }
         }
     }
-    if (archiveConfirmation) AlertDialog(onDismissRequest = { archiveConfirmation = false },
+    if (archiveConfirmation) BrinkAlertDialog(onDismissRequest = { archiveConfirmation = false },
         title = { Text("Archive ${selection.ids.size} episodes?") },
-        text = { Text("Hide selected episodes, remove their offline copies and remove them from Up Next. The current episode is kept. Likes, bookmarks and listening history stay saved. Unarchiving does not download again.") },
-        confirmButton = { TextButton(enabled = hasSelection, onClick = { archiveConfirmation = false; act(BrinkBulkAction.Archive) }) { Text("Archive") } },
-        dismissButton = { TextButton(onClick = { archiveConfirmation = false }) { Text("Cancel") } })
-    if (removeConfirmation) AlertDialog(onDismissRequest = { removeConfirmation = false },
-        title = { Text("Remove selected downloads?") },
+        text = { Text(stringResource(R.string.brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2)) },
+        confirmButton = { TextButton(enabled = hasSelection, onClick = { archiveConfirmation = false; act(BrinkBulkAction.Archive) }) { Text(stringResource(R.string.brink_ui_archive_66f480)) } },
+        dismissButton = { TextButton(onClick = { archiveConfirmation = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    if (removeConfirmation) BrinkAlertDialog(onDismissRequest = { removeConfirmation = false },
+        title = { Text(stringResource(R.string.brink_ui_remove_selected_downloads_b2c997)) },
         text = { Text("Remove offline copies for up to ${selection.ids.size} selected episodes. Copies currently playing or in Up Next are kept. Episodes and saved moments stay in your library.") },
-        confirmButton = { TextButton(enabled = hasSelection, onClick = { removeConfirmation = false; act(BrinkBulkAction.RemoveDownloads) }) { Text("Remove downloads") } },
-        dismissButton = { TextButton(onClick = { removeConfirmation = false }) { Text("Cancel") } })
+        confirmButton = { TextButton(enabled = hasSelection, onClick = { removeConfirmation = false; act(BrinkBulkAction.RemoveDownloads) }) { Text(stringResource(R.string.brink_ui_remove_downloads_6ea41d)) } },
+        dismissButton = { TextButton(onClick = { removeConfirmation = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

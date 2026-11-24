@@ -1,8 +1,6 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
-import android.animation.ValueAnimator
-import androidx.compose.animation.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
@@ -32,6 +30,8 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     private val colors = object : LinkedHashMap<String, Color>(64, .75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Color>?): Boolean = size > 64
     }
+    private val weights = mutableStateMapOf<String, () -> Float>()
+    private var paletteRevision by mutableIntStateOf(0)
     private val itemSizes = HashMap<Int, Int>()
     var darkStatusIcons by mutableStateOf(BrinkHomeBackdropPolicy.darkInk(initialCanvas))
         private set
@@ -44,17 +44,26 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     }
     fun selectHero(id: String?) {
         if (id == null) {
-            activeHero = null; targetColor = null; colors.clear()
+            activeHero = null; targetColor = null
+            if (colors.isNotEmpty()) { colors.clear(); paletteRevision++ }
         } else {
             activeHero = id
-            colors[id]?.let { targetColor = it.takeIf { value -> value.alpha > 0f } }
+            targetColor = colors[id]?.takeIf { value -> value.alpha > 0f }
         }
+    }
+    fun observeHero(id: String, weight: () -> Float) { weights[id] = weight }
+    fun forgetHero(id: String, weight: () -> Float) { if (weights[id] === weight) weights.remove(id) }
+    /** Read only by drawing/contrast sampling: sliding never recomposes the Home feed. */
+    internal fun blendedColor(): Color {
+        paletteRevision
+        return if (weights.isEmpty()) targetColor?.let(BrinkHomeBackdropPolicy::balanced) ?: Color.Transparent
+        else BrinkHomeBackdropPolicy.blend(weights.map { (id, weight) -> colors[id] to weight() })
     }
     fun publishHeroColor(id: String, color: Color) {
         // Loading and monochrome covers keep the neutral canvas; never invent a green hue.
         val chroma = maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue)
         val resolved = color.takeIf { it.alpha > 0f && chroma >= .02f } ?: Color.Transparent
-        colors[id] = resolved
+        if (colors[id] != resolved) { colors[id] = resolved; paletteRevision++ }
         if (activeHero == id) targetColor = resolved.takeIf { it.alpha > 0f }
     }
     internal fun updateContrast(value: Boolean) { if (darkStatusIcons != value) darkStatusIcons = value }
@@ -83,14 +92,6 @@ internal fun rememberBrinkHomeBackdropState(): BrinkHomeBackdropState {
 @Composable
 internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean, canvasColor: Color, modifier: Modifier = Modifier) {
     val density = LocalDensity.current
-    val device = rememberBrinkDeviceProfile()
-    val target = remember(state.targetColor) { state.targetColor?.let(BrinkHomeBackdropPolicy::balanced) ?: Color.Transparent }
-    val animated = remember { Animatable(Color.Transparent) }
-    val animate = device.decorativeEffects && ValueAnimator.areAnimatorsEnabled()
-    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
-    LaunchedEffect(target, animate, effects) {
-        if (animate) animated.animateTo(target, effects) else animated.snapTo(target)
-    }
     BoxWithConstraints(modifier.fillMaxSize().background(canvasColor).clipToBounds()) {
         val extension = with(density) { 140.dp.toPx() }
         val heightPx = with(density) { max(480.dp.toPx(), maxHeight.toPx() * .75f) + extension }
@@ -99,7 +100,7 @@ internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean
         LaunchedEffect(state, darkTheme, canvasColor, heightPx) {
             snapshotFlow {
                 val offset = state.scrollOffsetPx()
-                val color = BrinkHomeBackdropPolicy.topColor(animated.value, darkTheme, canvasColor, offset, heightPx, extension)
+                val color = BrinkHomeBackdropPolicy.topColor(state.blendedColor(), darkTheme, canvasColor, offset, heightPx, extension)
                 BrinkHomeBackdropPolicy.darkInk(color)
             }.distinctUntilChanged().collect(state::updateContrast)
         }
@@ -110,7 +111,7 @@ internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean
         }.drawWithCache {
             // Only palette interpolation invalidates brushes. Scroll updates this render node's
             // translation; it does not rebuild a brush, rerun HSB math, or compose feed rows.
-            val palette = BrinkHomeBackdropPolicy.palette(animated.value, darkTheme, canvasColor)
+            val palette = BrinkHomeBackdropPolicy.palette(state.blendedColor(), darkTheme, canvasColor)
             val main = Brush.verticalGradient(*palette.main.map { it.position to it.color }.toTypedArray(), endY = size.height)
             val wash = Brush.verticalGradient(*palette.wash.map { it.position to it.color }.toTypedArray(), endY = size.height)
             onDrawBehind { drawRect(main); drawRect(wash) }
@@ -122,6 +123,25 @@ internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean
 internal object BrinkHomeBackdropPolicy {
     data class Stop(val position: Float, val color: Color)
     data class Palette(val main: List<Stop>, val wash: List<Stop>)
+
+    fun expansion(size: Float, minSize: Float, maxSize: Float): Float =
+        if (!size.isFinite() || !minSize.isFinite() || !maxSize.isFinite()) 0f
+        else if (maxSize <= minSize) 1f else ((size - minSize) / (maxSize - minSize)).coerceIn(0f, 1f)
+
+    /** Condition each artwork before mixing. Missing/neutral art fades to the neutral canvas. */
+    fun blend(samples: List<Pair<Color?, Float>>): Color {
+        var total = 0f; var alpha = 0f; var red = 0f; var green = 0f; var blue = 0f
+        for ((source, weight) in samples) {
+            if (!weight.isFinite() || weight <= 0f) continue
+            total += weight
+            if (source == null || source.alpha <= 0f) continue
+            val color = balanced(source)
+            val amount = weight * source.alpha
+            alpha += amount; red += color.red * amount; green += color.green * amount; blue += color.blue * amount
+        }
+        return if (total <= 0f || alpha <= 0f) Color.Transparent
+        else Color(red / alpha, green / alpha, blue / alpha, (alpha / total).coerceIn(0f, 1f))
+    }
 
     fun balanced(source: Color): Color {
         val r = source.red; val g = source.green; val b = source.blue

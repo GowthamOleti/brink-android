@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
@@ -16,7 +18,7 @@ import kotlinx.coroutines.launch
 
 /** Native TooltipBox owns long-press arbitration, so holding Skip never also skips seconds. */
 @Composable
-internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, request: Int, content: @Composable (Modifier) -> Unit) {
+internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, request: Boolean, onRequestConsumed: () -> Unit, content: @Composable (Modifier) -> Unit) {
     val tooltip = rememberTooltipState(isPersistent = true)
     val scope = rememberCoroutineScope()
     val feedback = LocalBrinkFeedback.current
@@ -27,7 +29,12 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
     var working by remember { mutableStateOf(false) }
     var title by remember { mutableStateOf("") }
     var attempt by remember { mutableIntStateOf(0) }
-    LaunchedEffect(request) { if (request > 0 && enabled) tooltip.show() }
+    LaunchedEffect(request) {
+        if (request) {
+            if (enabled) scope.launch { tooltip.show() }
+            onRequestConsumed()
+        }
+    }
     LaunchedEffect(tooltip.isVisible, attempt) {
         target = null; failed = false
         if (tooltip.isVisible && enabled) {
@@ -52,20 +59,20 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
     TooltipBox(positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above), state = tooltip,
         enableUserInput = enabled, focusable = true, hasAction = true,
         tooltip = {
-            RichTooltip(title = { Text("Episode actions") }, maxWidth = 340.dp,
+            RichTooltip(title = { Text(stringResource(R.string.brink_ui_episode_actions_5fdaa4)) }, maxWidth = 340.dp,
                 text = {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(title, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
                         when {
                             loading || target == null && !failed -> CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
                             target == null -> {
-                                Text("Playback changed. Try opening these actions again.")
-                                TextButton(onClick = { attempt++ }, enabled = enabled) { Text("Retry") }
+                                Text(stringResource(R.string.brink_ui_playback_changed_try_opening_these_actions_again_edebf3))
+                                TextButton(onClick = { attempt++ }, enabled = enabled) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                             }
-                            else -> BrinkSettingsSection("Current episode") {
-                                BrinkSettingsAction("Mark played", if (target?.hasNext == true) "Finish this episode and continue the queue" else "Finish playback and keep listening history", Icons.Default.CheckCircle,
+                            else -> BrinkSettingsSection(stringResource(R.string.brink_ui_current_episode_5e9ebc)) {
+                                BrinkSettingsAction(stringResource(R.string.brink_ui_mark_played_ec3643), if (target?.hasNext == true) "Finish this episode and continue the queue" else "Finish playback and keep listening history", Icons.Default.CheckCircle,
                                     enabled && !working) { act(BrinkPlayerMenuAction.MarkPlayed) }
-                                if (target?.hasNext == true) BrinkSettingsAction("Next episode", "Keep this episode’s listening position", Icons.Default.SkipNext,
+                                if (target?.hasNext == true) BrinkSettingsAction(stringResource(R.string.brink_ui_next_episode_a38c4e), stringResource(R.string.brink_ui_keep_this_episode_s_listening_position_d8fd5c), Icons.Default.SkipNext,
                                     enabled && !working) { act(BrinkPlayerMenuAction.NextEpisode) }
                             }
                         }

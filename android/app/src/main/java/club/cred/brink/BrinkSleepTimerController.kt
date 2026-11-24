@@ -72,6 +72,7 @@ internal class BrinkSleepTimerController(
         if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) { stopResources(); value = BrinkSleepTimerState(); return false }
         return true
     }
+    fun blocksChapterJump() = value.active && value.mode == BrinkSleepMode.Chapters
     fun reload() {
         if (closed || BrinkStorage.restoring) return
         var next = runCatching { BrinkSleepStore.snapshot(app) }.getOrDefault(BrinkSleepTimerState())

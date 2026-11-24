@@ -1,0 +1,29 @@
+// One upload identity for every form factor. Supply secrets outside the checkout.
+def signingNames = ["StoreFile", "StorePassword", "KeyAlias", "KeyPassword"]
+def signingValues = signingNames.collectEntries { name ->
+    def environment = "BRINK_RELEASE_" + name.replaceAll(/([a-z])([A-Z])/, '$1_$2').toUpperCase(java.util.Locale.ROOT)
+    [(name): providers.gradleProperty("brink.release" + name).orElse(providers.environmentVariable(environment)).orNull]
+}
+def hasSigning = signingValues.values().any { it != null && !it.isEmpty() }
+def requireSigning = providers.gradleProperty("brink.requireReleaseSigning").orElse("false").get()
+if (!(requireSigning in ["true", "false"])) {
+    throw new GradleException("brink.requireReleaseSigning must be true or false.")
+}
+if (hasSigning && !signingValues.values().every { it != null && !it.isEmpty() }) {
+    throw new GradleException("Release signing is incomplete. Set all four brink.release* properties or BRINK_RELEASE_* environment variables.")
+}
+if (requireSigning == "true" && !hasSigning) {
+    throw new GradleException("A Play release requires an upload keystore. Configure release signing first; no debug key is used as a fallback.")
+}
+if (hasSigning) {
+    def uploadFile = rootProject.file(signingValues.StoreFile)
+    if (!uploadFile.isFile()) throw new GradleException("The configured release keystore file does not exist.")
+    def androidExtension = extensions.getByName("android")
+    def upload = androidExtension.signingConfigs.create("brinkUpload") {
+        storeFile = uploadFile
+        storePassword = signingValues.StorePassword
+        keyAlias = signingValues.KeyAlias
+        keyPassword = signingValues.KeyPassword
+    }
+    androidExtension.buildTypes.getByName("release").signingConfig = upload
+}

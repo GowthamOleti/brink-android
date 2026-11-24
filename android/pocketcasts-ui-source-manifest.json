@@ -230,5 +230,30 @@
       }
     ],
     "notes": "Auto browse policy is an MPL adaptation. Widgets are native RemoteViews and shortcuts are native ShortcutManager implementations, referencing upstream behavior without copying Glance/application code. Controller trust uses UID, platform trust and release-certificate data; AOSP PackageValidator code was not copied."
+  },
+  "localization": {
+    "manifest": "android/localization-source-manifest.json",
+    "covered_files": [
+      "android/app/src/main/res/values-ar/brink_pc_ar.xml",
+      "android/app/src/main/res/values-ca/brink_pc_ca.xml",
+      "android/app/src/main/res/values-de/brink_pc_de.xml",
+      "android/app/src/main/res/values-el/brink_pc_el.xml",
+      "android/app/src/main/res/values-en-rGB/brink_pc_en_rgb.xml",
+      "android/app/src/main/res/values-es-rMX/brink_pc_es_rmx.xml",
+      "android/app/src/main/res/values-es/brink_pc_es.xml",
+      "android/app/src/main/res/values-fr-rCA/brink_pc_fr_rca.xml",
+      "android/app/src/main/res/values-fr/brink_pc_fr.xml",
+      "android/app/src/main/res/values-it/brink_pc_it.xml",
+      "android/app/src/main/res/values-ja/brink_pc_ja.xml",
+      "android/app/src/main/res/values-ko/brink_pc_ko.xml",
+      "android/app/src/main/res/values-nb/brink_pc_nb.xml",
+      "android/app/src/main/res/values-nl/brink_pc_nl.xml",
+      "android/app/src/main/res/values-pt-rBR/brink_pc_pt_rbr.xml",
+      "android/app/src/main/res/values-ru/brink_pc_ru.xml",
+      "android/app/src/main/res/values-sv/brink_pc_sv.xml",
+      "android/app/src/main/res/values-zh-rTW/brink_pc_zh_rtw.xml",
+      "android/app/src/main/res/values-zh/brink_pc_zh.xml"
+    ],
+    "notes": "Selected matching UI translations; new Brink copy retains English fallback. Exact adapted XML is bundled alongside adapted Kotlin source."
   }
 }

@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -27,16 +29,14 @@ internal fun BrinkFolderEditor(folder: BrinkFolder?, shows: List<Show>, followed
     val selectedSet = remember(selected) { selected.toHashSet() }
     val candidates = remember(shows, followed) { shows.filter { it.id in followed }.sortedBy { it.title.lowercase() } }
     val feedback = LocalBrinkFeedback.current
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = BrinkElevation.level1) {
+    BrinkSheet(onDismiss) { dismiss ->
         Column(Modifier.fillMaxWidth().fillMaxHeight(.88f).imePadding().padding(horizontal = 24.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(if (folder == null) "New folder" else "Edit folder", style = MaterialTheme.typography.headlineSmall)
-            OutlinedTextField(name, { name = it.take(80) }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text("Folder name") })
-            if (onColor != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("Colour", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(end = 4.dp))
-                FilterChip(selected = color == null, onClick = { onColor(null) }, label = { Text("None") })
+            OutlinedTextField(name, { name = it.take(80) }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.brink_ui_folder_name_14d34e)) })
+            if (onColor != null) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.Center) {
+                Text(stringResource(R.string.brink_ui_colour_3a9dfa), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(end = 4.dp))
+                FilterChip(selected = color == null, onClick = { onColor(null) }, label = { Text(stringResource(R.string.brink_ui_none_dc937b)) })
                 BrinkFolderColors.palette.forEachIndexed { index, value ->
                     Box(Modifier.size(28.dp).background(androidx.compose.ui.graphics.Color(value), androidx.compose.foundation.shape.CircleShape)
                         .clickable(role = androidx.compose.ui.semantics.Role.RadioButton) { feedback(BrinkHaptic.Selection); onColor(index) }
@@ -46,10 +46,10 @@ internal fun BrinkFolderEditor(folder: BrinkFolder?, shows: List<Show>, followed
                 }
             }
             Text("Choose shows · ${selected.size} selected", style = MaterialTheme.typography.titleMedium)
-            Text("Moving a show here removes it from its previous folder.", style = MaterialTheme.typography.bodySmall,
+            Text(stringResource(R.string.brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
-                if (candidates.isEmpty()) item { Text("Follow a show to add it to this folder.", style = MaterialTheme.typography.bodyMedium) }
+                if (candidates.isEmpty()) item { Text(stringResource(R.string.brink_ui_follow_a_show_to_add_it_to_this_folder_9da620), style = MaterialTheme.typography.bodyMedium) }
                 items(candidates, key = { it.id }) { show ->
                     fun toggle() {
                         feedback(BrinkHaptic.Selection)
@@ -64,7 +64,7 @@ internal fun BrinkFolderEditor(folder: BrinkFolder?, shows: List<Show>, followed
             }
             ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
                 overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
-                clickableItem(onClick = onDismiss, label = "Cancel", weight = 1f)
+                clickableItem(onClick = dismiss, label = "Cancel", weight = 1f)
                 clickableItem(onClick = { feedback(BrinkHaptic.Confirm); onSave(name.trim(), selected) }, label = "Save folder", weight = 1f,
                     enabled = name.isNotBlank())
             }

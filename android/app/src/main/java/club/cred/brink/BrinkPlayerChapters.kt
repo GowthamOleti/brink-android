@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -144,39 +146,61 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
     val progress = rememberChapterProgress(episode, state, timeline)
     val loading = state.chaptersEpisodeId != episode.id || state.chaptersLoading
     val error = state.chaptersError.takeIf { state.chaptersEpisodeId == episode.id }
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val feedback = LocalBrinkFeedback.current
     val height = LocalConfiguration.current.screenHeightDp.dp * .8f
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+    var adUndo by remember(episode.id) { mutableStateOf<String?>(null) }
+    var adBusy by remember(episode.id) { mutableStateOf(false) }
+    LaunchedEffect(adUndo) {
+        if (adUndo != null) {
+            kotlinx.coroutines.delay(10_000)
+            adUndo = null
+        }
+    }
+    BrinkSheet(onDismiss, tonalElevation = 0.dp, closeOnFold = true) { dismiss ->
         Column(Modifier.fillMaxWidth().heightIn(max = height)) {
-            Text("Chapters", style = MaterialTheme.typography.headlineSmall,
+            Text(stringResource(R.string.brink_ui_chapters_983137), style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(horizontal = 24.dp))
             Text(if (state.chaptersEpisodeId == episode.id && state.skippedChapters.isNotEmpty())
                 "${state.skippedChapters.size} skipped. Clear a checkbox to skip a chapter while listening."
                 else "Clear a checkbox to skip a chapter while listening.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 24.dp).padding(top = 4.dp, bottom = 16.dp))
+            val start = progress.current?.takeIf { BrinkPublisherAdPolicy.marked(it.title) &&
+                progress.next?.let { next -> !BrinkPublisherAdPolicy.marked(next.title) } == true }?.startMs
+            if (state.connected && state.current?.id == episode.id && (adUndo != null || (!loading && start != null))) {
+                FilledTonalButton(
+                    enabled = !adBusy, shapes = ButtonDefaults.shapes(),
+                    modifier = Modifier.padding(horizontal = 24.dp),
+                    onClick = {
+                        val undo = adUndo
+                        adBusy = true
+                        scope.launch {
+                            try { adUndo = model.publisherAdAction(episode.id, start.takeIf { undo == null }, undo) }
+                            finally { adBusy = false }
+                        }
+                    }
+                ) { Text(stringResource(if (adUndo != null) R.string.brink_publisher_ad_undo else R.string.brink_publisher_ad_skip)) }
+            }
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 if (loading) item(key = "loading") {
                     Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        CircularProgressIndicator(Modifier.size(24.dp)); Text("Loading chapters…")
+                        CircularProgressIndicator(Modifier.size(24.dp)); Text(stringResource(R.string.brink_ui_loading_chapters_487177))
                     }
                 }
                 if (error != null) item(key = "error") {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(error, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); model.loadChapters(episode) }, shapes = ButtonDefaults.shapes()) {
-                            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Retry")
+                            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_retry_942087))
                         }
                     }
                 }
                 if (!loading && error == null && timeline.chapters.isEmpty()) item(key = "empty") {
-                    Text("This publisher has not included chapter markers for this episode.",
+                    Text(stringResource(R.string.brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f),
                         Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 itemsIndexed(timeline.chapters, key = { _, chapter -> chapter.startMs }) { index, chapter ->
@@ -184,7 +208,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                         onClick = {
                             feedback(BrinkHaptic.Selection)
                             model.seek(chapter.startMs)
-                            scope.launch { sheet.hide(); onDismiss() }
+                            dismiss()
                         }, enabled = state.connected,
                         leadingContent = {
                             if (BrinkChapterArtworkPolicy.remoteUrl(chapter.artworkUrl) != null) {
@@ -195,7 +219,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                         trailingContent = {
                             val included = state.chaptersEpisodeId != episode.id || chapter.startMs !in state.skippedChapters
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (index == progress.index) Icon(Icons.Default.Check, "Current chapter")
+                                if (index == progress.index) Icon(Icons.Default.Check, stringResource(R.string.brink_ui_current_chapter_50309f))
                                 Checkbox(checked = included, enabled = state.chaptersEpisodeId == episode.id && !loading,
                                     onCheckedChange = { value -> feedback(BrinkHaptic.Selection); model.setChapterIncluded(episode.id, chapter.startMs, value) },
                                     modifier = Modifier.semantics { contentDescription = if (included) "Skip ${chapter.title.ifBlank { "chapter ${index + 1}" }}" else "Play ${chapter.title.ifBlank { "chapter ${index + 1}" }}" })

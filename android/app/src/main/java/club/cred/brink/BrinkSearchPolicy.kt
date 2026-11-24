@@ -122,6 +122,8 @@ internal object BrinkSearchPolicy {
         return score
     }
 
+    private fun withoutArticle(value: String): String = value.removePrefix("the ")
+
     fun results(query: String, category: String, catalog: List<Show>, followed: Set<String>,
         remote: List<Show>, discoveries: List<Show>, checkActive: () -> Unit = {}): BrinkSearchResults {
         val normalized = normalizedText(query)
@@ -143,7 +145,13 @@ internal object BrinkSearchPolicy {
         val personal = ranked.filter { it.id in followed }.take(2)
         // Preserve the provider's relevance order instead of the durable catalog's insertion order.
         val provider = remote.map { savedByFeed[identity(it)] ?: it }.filter { accepts(normalizedText(it.category)) }
-        val shows = (personal + provider + ranked).distinctBy(::identity)
+        val fused = (personal + provider + ranked).distinctBy(::identity)
+        val exactName = withoutArticle(normalized)
+        val (named, other) = fused.partition { show ->
+            checkActive()
+            withoutArticle(normalizedText(show.title)) == exactName
+        }
+        val shows = named + other
         val episodes = (if (includeEpisodes) local.episodes.asSequence() else emptySequence()).filter { accepts(it.category) }.mapNotNull { entry ->
             checkActive()
             val titlePhrase = entry.title.contains(normalized)

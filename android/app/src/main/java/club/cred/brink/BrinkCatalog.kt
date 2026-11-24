@@ -12,6 +12,7 @@ data class Show(
     val feedUrl: String = "", val artworkUrl: String = "",
     /** Publisher website, Podcasting 2.0 funding link and podroll recommendations (feed-URL entries only). */
     val link: String = "", val fundingUrl: String = "", val podroll: List<BrinkPodrollItem> = emptyList(),
+    val publisherFeeds: List<BrinkPodrollItem> = emptyList(),
 )
 
 data class BrinkPodrollItem(val feedUrl: String, val title: String = "")
@@ -25,6 +26,7 @@ data class Episode(
     val chapters: List<Chapter> = emptyList(), val link: String = "",
     val chaptersUrl: String = "", val notesHtml: String = "", val detailsLoaded: Boolean = true,
     val seasonNumber: Int? = null,
+    val mimeType: String = "",
 )
 
 data class TranscriptCue(val startMs: Long, val endMs: Long, val text: String)

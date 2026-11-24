@@ -92,7 +92,7 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                         colors = ButtonDefaults.textButtonColors(contentColor = ink)) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Icon(action.icon, null)
-                            Text(action.label, style = MaterialTheme.typography.labelSmall, maxLines = 2)
+                            Text(brinkUiLabel(action.label), style = MaterialTheme.typography.labelSmall, maxLines = 2)
                         }
                     }
                 }

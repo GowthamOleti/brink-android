@@ -50,6 +50,21 @@ class BrinkSharingTest {
         assertEquals("1:02:03", BrinkShareLinks.clock(3_723_000))
     }
 
+    @Test fun bookmarkSharingIncludesItsSavedTimestampAndPassageButNeverItsPrivateNote() {
+        val bookmark = Bookmark(episode.id, 95_000, "Private personal note", "A memorable line")
+        val text = requireNotNull(BrinkBookmarkSharing.text(episode, bookmark))
+        assertTrue(text.contains("From 1:35"))
+        assertTrue(text.contains("A memorable line"))
+        assertFalse(text.contains("Private personal note"))
+        assertTrue(text.contains("#t=95"))
+        assertEquals(95_000L, BrinkShareLinks.parse(Uri.parse(text.substringAfter("Open in Brink: ")))?.startMs)
+        assertNull(BrinkBookmarkSharing.text(episode, bookmark.copy(episodeId = "other")))
+        assertFalse(BrinkBookmarkSharing.canShare(null))
+        assertFalse(BrinkBookmarkSharing.canShare(episode.copy(showId = "local-files")))
+        assertFalse(BrinkBookmarkSharing.canShare(episode.copy(audio = "content://private/audio")))
+        assertFalse(BrinkBookmarkSharing.canShare(episode.copy(feedUrl = "https://user:secret@example.com/feed")))
+    }
+
     @Test fun linkTargetsSurviveSavedStateAndExternalParsing() {
         val context = RuntimeEnvironment.getApplication()
         val link = requireNotNull(BrinkShareLinks.link(episode, 60_000))

@@ -15,12 +15,19 @@ data class BrinkSmartPlaylist(val id: String, val name: String, val rules: Brink
 enum class BrinkSmartStatus { Any, Unplayed, InProgress, Completed }
 enum class BrinkSmartDownload { Any, Downloaded, NotDownloaded }
 enum class BrinkSmartSort { Newest, Oldest, Shortest, Longest, TitleAscending, TitleDescending }
-/** Pocket Casts media type rule. Video is inferred from the publisher media URL; no network probe. */
+/** Publisher-declared media types take precedence; older saved episodes use URL fallback. */
 enum class BrinkSmartMediaType { Any, Audio, Video }
 internal object BrinkMediaTypePolicy {
     private val videoExtensions = setOf("mp4", "m4v", "mov", "webm", "mkv", "3gp")
-    fun isVideo(episode: Episode): Boolean = android.net.Uri.parse(episode.audio).lastPathSegment.orEmpty()
-        .substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in videoExtensions
+    fun normalize(raw: String): String = raw.substringBefore(';').trim().lowercase(java.util.Locale.ROOT).takeIf {
+        it.length <= 100 && it.matches(Regex("(?:audio|video)/[a-z0-9!#$&^_.+\\-]+|application/ogg"))
+    }.orEmpty()
+    fun isVideo(episode: Episode): Boolean = when {
+        episode.mimeType.startsWith("video/") -> true
+        episode.mimeType.startsWith("audio/") || episode.mimeType == "application/ogg" -> false
+        else -> android.net.Uri.parse(episode.audio).lastPathSegment.orEmpty()
+            .substringAfterLast('.', "").lowercase(java.util.Locale.ROOT) in videoExtensions
+    }
 }
 data class BrinkSmartRules(
     val showIds: Set<String> = emptySet(),

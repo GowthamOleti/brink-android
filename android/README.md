@@ -35,21 +35,14 @@ Before testing account access:
 1. Select the Google Cloud project that will own Brink's Android OAuth configuration, and enable the Google Drive API.
 2. Configure OAuth branding, audience/test users, support contact, homepage, privacy policy, and requested app-data scope.
 3. Register an **Android OAuth client** with package **`club.cred.brink`** and this machine's debug certificate SHA-1: **`30:FB:3E:44:91:4B:D4:C7:5E:BD:A0:6D:51:78:D2:16:AA:8B:99:F4`**. Confirm the current certificate with `./gradlew :app:signingReport` on other development machines.
-4. Register the production Play App Signing SHA-1 before distributing a Play build. Release signing is not configured in this checkout. Keep Android clients for the same app in the intended Google Cloud project so users can recover their app data across builds.
-5. Complete required consent/publication review for the chosen distribution audience. No Google Cloud project or OAuth client has been created or verified by this change.
+4. Register the production Play App Signing SHA-1 before distributing a Play build. Release signing accepts an externally supplied upload keystore; see the production setup guide. No production key is configured on this machine. Keep Android clients for the same app in the intended Google Cloud project so users can recover their app data across builds.
+5. Complete required consent/publication review for the chosen distribution audience. Brink’s testing profile and debug Android client are now configured in project `future-mystery-447509-g1`, with Drive enabled. See [current Google production setup](../docs/ANDROID_GOOGLE_PRODUCTION_SETUP.md) for the public client identifiers, signing configuration and remaining release blockers.
 
 ### Sign in with Google
 
-Profile, the welcome screen and Library Backup offer **Sign in with Google** through Credential Manager (`GetSignInWithGoogleOption`). Brink has no backend: the Google ID token is read on the phone for the account email, name and avatar, then discarded. It is never stored or sent anywhere. The signed-in account fills an unnamed profile and is preselected for Drive consent, so Library Backup becomes one flow: sign in, then grant Drive app-data access. Drive access stays a separate, Google-enforced grant. A different account than the connected Drive account is refused. Signing out forgets the account on this phone and stops automatic backups. Your local library and Drive snapshots are kept. Sign-in is optional, and the app works fully without it.
+Sign-in is the first onboarding page and is optional. It is also on Profile and Library Backup. Brink has no backend, so sign-in uses the same on-device `AuthorizationClient` as Drive. It requests `openid email profile` with Google's account chooser. Then it reads the name, email and avatar from Google's userinfo endpoint. The access token is discarded. Only the profile is kept, on this phone and excluded from Android system backup. Drive consent is asked for separately, for the signed-in account, when backup is connected. Signing in with a different account than the connected Drive account is refused. Signing out forgets the account, stops automatic backups and revokes Brink's Google grant. The local library and Drive snapshots are kept.
 
-Credential Manager still needs a **Web application OAuth client** in the same Google Cloud project as the Android client. Google uses it as the token audience; nothing has to run at its address. Supply its ID at build time:
-
-```
-# ~/.gradle/gradle.properties (or export BRINK_GOOGLE_WEB_CLIENT_ID=...)
-brink.googleWebClientId=1234567890-abc123.apps.googleusercontent.com
-```
-
-Builds without the ID hide the sign-in buttons and keep Drive's own account picker.
+This needs no Web client ID, ID token or server, only the Android OAuth client described below. Until that client is registered for the build's package and signing SHA-1, Google returns `DEVELOPER_ERROR`. The app shows that as a setup message.
 
 See [Google authorization setup](https://developer.android.com/identity/authorization), [private app storage](https://developers.google.com/workspace/drive/api/guides/appdata), and [Drive account lookup scopes](https://developers.google.com/workspace/drive/api/reference/rest/v3/about/get).
 
@@ -133,3 +126,6 @@ Playback now uses bounded on-disk streaming cache with network fallback, low-mem
 ## Collections update
 
 Bulk episode actions, smart playlists and show folders are implemented with bounded selection/query work and transactional backup support. See [collection behaviour, limits and acceptance](../docs/ANDROID_COLLECTIONS_AND_BULK_2026_11_09.md).
+
+
+10 November backend-free continuation: four bookmark contexts, declared media MIME/publisher links, clip aspect ratios, background file cleanup, portable OPML lists and incremental full imports, partial per-app languages, local reminders/settings, more Tasker actions, Automotive setup and expanded Wear playback/browsing/handoff/Tile/complication support. See [implementation and verification receipt](../docs/ANDROID_ON_DEVICE_PARITY_2026_11_10.md). 916 host tests and all four target lint/build checks passed; real low-memory-device and UI acceptance remain manual.

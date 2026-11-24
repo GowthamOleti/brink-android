@@ -1,9 +1,15 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.app.DownloadManager
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
@@ -20,6 +26,39 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
+internal const val BRINK_PROFILE_TAB = 4
+private val brinkNavigationDestinations = listOf(
+    "Inbox" to Icons.Default.Inbox,
+    "Up Next" to Icons.AutoMirrored.Filled.QueueMusic,
+    "Library" to Icons.Default.LibraryMusic,
+    "Search" to Icons.Default.Search,
+    "Profile" to Icons.Default.AccountCircle,
+)
+
+@Composable
+private fun brinkNavigationLabel(label: String): String =
+    if (label == "Inbox") stringResource(R.string.brink_nav_inbox) else brinkUiLabel(label)
+
+@Composable
+internal fun BrinkSideNavigation(navigation: BrinkNavigation, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val sidebar = navigation == BrinkNavigation.Sidebar
+    Surface(modifier, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+            .verticalScroll(rememberScrollState()).selectableGroup().padding(horizontal = if (sidebar) 12.dp else 0.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (sidebar) Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLargeEmphasized,
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, bottom = 16.dp))
+            brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
+                val title = brinkNavigationLabel(label)
+                if (sidebar) NavigationDrawerItem(label = { Text(title) }, selected = selected == index,
+                    onClick = { onSelect(index) }, icon = { Icon(icon, null) })
+                else NavigationRailItem(selected = selected == index, onClick = { onSelect(index) }, icon = { Icon(icon, null) },
+                    label = { Text(title, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis) })
+            }
+        }
+    }
+}
+
 @Composable
 internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enabled: Boolean = true) {
     HorizontalFloatingToolbar(expanded = true,
@@ -29,17 +68,20 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(MaterialTheme.colorScheme.surfaceContainer)),
         expandedShadowElevation = 0.dp,
         contentPadding = PaddingValues(BrinkSpacing.small)) {
-        listOf("Home" to Icons.Default.Home, "Up Next" to Icons.AutoMirrored.Filled.QueueMusic,
-            "Library" to Icons.Default.LibraryMusic, "Search" to Icons.Default.Search).forEachIndexed { index, (label, icon) ->
+        brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
+            val displayLabel = brinkNavigationLabel(label)
+            val capsule = RoundedCornerShape(percent = 50)
             IconToggleButton(checked = selected == index, onCheckedChange = { onSelect(index) }, enabled = enabled,
-                shapes = IconButtonDefaults.toggleableShapes(shape = CircleShape, pressedShape = CircleShape, checkedShape = CircleShape),
-                modifier = Modifier.weight(1f).height(64.dp).semantics { role = Role.Tab; contentDescription = label },
+                shapes = IconButtonDefaults.toggleableShapes(shape = capsule, pressedShape = MaterialTheme.shapes.large, checkedShape = capsule),
+                modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics { role = Role.Tab; contentDescription = displayLabel },
                 colors = IconButtonDefaults.iconToggleButtonColors(
-                    checkedContainerColor = MaterialTheme.colorScheme.inverseSurface,
-                    checkedContentColor = MaterialTheme.colorScheme.inverseOnSurface)) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                    Icon(icon, null, Modifier.size(24.dp))
-                    Text(label, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                    checkedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    checkedContentColor = MaterialTheme.colorScheme.onSurface,
+                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Icon(icon, null, Modifier.size(22.dp))
+                    Text(displayLabel, style = if (selected == index) MaterialTheme.typography.labelSmallEmphasized else MaterialTheme.typography.labelSmall,
+                        maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 }
             }
         }
@@ -49,8 +91,7 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
 @Composable
 internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, onSelect: (Int) -> Unit, enabled: Boolean) {
     val feedback = LocalBrinkFeedback.current
-    val destinations = listOf("Home" to Icons.Default.Home, "Up Next" to Icons.AutoMirrored.Filled.QueueMusic,
-        "Library" to Icons.Default.LibraryMusic, "Search" to Icons.Default.Search)
+    val destinations = brinkNavigationDestinations
     val destination = destinations.getOrElse(selected) { destinations.first() }
     HorizontalFloatingToolbar(expanded = true, modifier = Modifier.size(48.dp)
         .shadow(BrinkElevation.level3, FloatingToolbarDefaults.ContainerShape, clip = false)
@@ -109,7 +150,7 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
                 modifier = Modifier.size(height).animateWidth(sources[1], 4.dp)) {
                 Icon(if (queued) Icons.Default.PlaylistAddCheck else Icons.Default.PlaylistAdd, if (queued) "Already in queue" else "Add to queue")
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text("Add to queue") }, enabled = state.connected && !queued,
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_queue_34b25c)) }, enabled = state.connected && !queued,
             onClick = { menu.dismiss(); queueAction() }) })
         customItem(buttonGroupContent = {
             FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://"),

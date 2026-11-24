@@ -1,0 +1,36 @@
+<!-- As with the existing partial per-app localization, new copy uses the default locale until translated. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <plurals name="brink_queue_episodes">
+        <item quantity="one">%d episode</item>
+        <item quantity="other">%d episodes</item>
+    </plurals>
+    <string name="brink_queue_time_left">%1$s · %2$s left</string>
+    <string name="brink_queue_time_known">%1$s · %2$s known</string>
+    <string name="brink_queue_row_time_left">%1$s left</string>
+    <string name="brink_queue_history_add_missing">Add missing episodes</string>
+    <string name="brink_queue_history_replace">Replace Up Next</string>
+    <string name="brink_queue_history_replace_title">Replace your Up Next queue?</string>
+    <string name="brink_queue_history_replace_description">The saved episodes will replace the waiting episodes. Your playing episode stays where it is.</string>
+    <string name="brink_youtube_podcasts">Podcasts on YouTube</string>
+    <string name="brink_youtube_see_all">See all</string>
+    <string name="brink_youtube_show_less">Show less</string>
+    <string name="brink_youtube_open_link">Open a YouTube link</string>
+    <string name="brink_youtube_link_label">YouTube channel, playlist, or video link</string>
+    <string name="brink_youtube_lookup">Look up</string>
+    <string name="brink_youtube_open">Open in YouTube</string>
+    <string name="brink_youtube_unavailable">The video catalog is unavailable right now.</string>
+    <string name="brink_youtube_empty">No verified videos are available for this source.</string>
+    <string name="brink_youtube_companion">Find companion video</string>
+    <string name="brink_youtube_no_companion">There’s no verified companion match in the current catalog.</string>
+    <string name="brink_preview_show">Preview show</string>
+    <string name="brink_open_show">Open show</string>
+    <string name="brink_card_cover">Cover</string>
+    <string name="brink_card_editorial">Editorial</string>
+    <string name="brink_card_split">Split</string>
+    <string name="brink_card_minimal">Minimal</string>
+    <string name="brink_card_preview">Share card preview</string>
+    <string name="brink_card_preparing">Preparing preview…</string>
+    <string name="brink_card_retry_preview">Retry preview</string>
+    <string name="brink_card_style">Style</string>
+    <string name="brink_card_format">Format</string>
+</resources>

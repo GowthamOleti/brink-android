@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.widget.Toast
@@ -26,14 +28,14 @@ internal fun BrinkHomeScreenSettingsCard(state: BrinkState) {
         result(runCatching { manager.isRequestPinAppWidgetSupported && manager.requestPinAppWidget(
             ComponentName(context, if (compact) BrinkCompactPlayerWidgetProvider::class.java else BrinkWidePlayerWidgetProvider::class.java), null, null) }.getOrDefault(false))
     }
-    BrinkSettingsSection("Home screen", "Add playback controls and direct routes to your library.") {
-        BrinkSettingsAction("Compact player widget", "Artwork and playback controls", androidx.compose.material.icons.Icons.Default.Widgets, enabled) { widget(true) }
-        BrinkSettingsAction("Wide player widget", "More room for episode information", androidx.compose.material.icons.Icons.Default.ViewAgenda, enabled) { widget(false) }
-        BrinkSettingsAction("Resume listening shortcut", "Continue your current episode", androidx.compose.material.icons.Icons.Default.PlayArrow,
+    BrinkSettingsSection(stringResource(R.string.brink_ui_home_screen_fd0aed), stringResource(R.string.brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603)) {
+        BrinkSettingsAction(stringResource(R.string.brink_ui_compact_player_widget_e7253b), stringResource(R.string.brink_ui_artwork_and_playback_controls_c3c698), androidx.compose.material.icons.Icons.Default.Widgets, enabled) { widget(true) }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_wide_player_widget_78fe71), stringResource(R.string.brink_ui_more_room_for_episode_information_c51291), androidx.compose.material.icons.Icons.Default.ViewAgenda, enabled) { widget(false) }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_resume_listening_shortcut_b66613), stringResource(R.string.brink_ui_continue_your_current_episode_203667), androidx.compose.material.icons.Icons.Default.PlayArrow,
             enabled && state.current != null) {
             feedback(BrinkHaptic.Press); result(BrinkLauncherShortcuts.requestPin(context, BrinkShortcutTarget.Resume))
         }
-        BrinkSettingsAction("Downloads shortcut", "Open episodes saved on this device", androidx.compose.material.icons.Icons.Default.Download, enabled) {
+        BrinkSettingsAction(stringResource(R.string.brink_ui_downloads_shortcut_2ad5eb), stringResource(R.string.brink_ui_open_episodes_saved_on_this_device_e5438c), androidx.compose.material.icons.Icons.Default.Download, enabled) {
             feedback(BrinkHaptic.Press); result(BrinkLauncherShortcuts.requestPin(context, BrinkShortcutTarget.Downloads))
         }
     }

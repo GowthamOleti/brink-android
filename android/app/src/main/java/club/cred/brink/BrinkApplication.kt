@@ -9,6 +9,7 @@ import coil3.memory.MemoryCache
 import okio.Path.Companion.toOkioPath
 
 class BrinkApplication : Application(), SingletonImageLoader.Factory {
+    override fun attachBaseContext(base: Context) { super.attachBaseContext(BrinkAppLanguages.wrap(base)) }
     override fun newImageLoader(context: Context): ImageLoader {
         val profile = BrinkDeviceProfile.from(context)
         return ImageLoader.Builder(context)
@@ -23,7 +24,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         BrinkMainThreadMonitor.start(this)
         // SQLite rolls back any interrupted restore before readers can observe it.
         BrinkStorage.initialize(this)
-        BrinkPersistenceExecutor.submit { BrinkAutoQueueAutomation.install(this); BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this); BrinkRetentionMaintenance.install(this); BrinkLauncherShortcuts.install(this); BrinkPlayerWidgets.refresh(this) }
+        BrinkPersistenceExecutor.submit { BrinkWearSyncStore.install(this); BrinkAutoQueueAutomation.install(this); BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this); BrinkRetentionMaintenance.install(this); BrinkReminders.install(this); BrinkLauncherShortcuts.install(this); BrinkPlayerWidgets.refresh(this) }
     }
 
     override fun onTrimMemory(level: Int) {

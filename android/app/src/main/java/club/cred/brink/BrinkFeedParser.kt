@@ -39,7 +39,7 @@ object BrinkFeedParser {
         .recoverCatching { ZonedDateTime.parse(raw, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() }.getOrDefault(0)
     private fun name(local: String?, qualified: String?): String = local.orEmpty().ifBlank { qualified.orEmpty().substringAfter(':') }.lowercase(Locale.ROOT)
     private fun Attributes.attr(name: String): String = getValue(name).orEmpty()
-    private fun Attributes.audio(): String = attr("url").takeIf { attr("type").startsWith("audio/") || attr("medium") == "audio" }.orEmpty()
+    private fun Attributes.media(): String = attr("url").takeIf { BrinkMediaTypePolicy.normalize(attr("type")).isNotEmpty() || attr("medium") in setOf("audio", "video") }.orEmpty()
 
     /** Reject declarations before the XML implementation can resolve any external entity. */
     private class GuardedReader(reader: Reader) : FilterReader(reader) {
@@ -106,6 +106,9 @@ object BrinkFeedParser {
     private class Item(val depth: Int) {
         val values = linkedMapOf<String, String>()
         var directEnclosure = ""
+        var directMime = ""
+        var linkedMime = ""
+        var contentMime = ""
         var linkedEnclosure = ""
         var contentEnclosure = ""
         var link = ""
@@ -128,6 +131,8 @@ object BrinkFeedParser {
         private var fundingUrl = ""
         private var podrollDepth = -1
         private val podroll = JSONArray()
+        private var publisherDepth = -1
+        private val publisherFeeds = JSONArray()
         private val episodes = arrayListOf<Parsed>()
         private val audioIndex = HashMap<String, Existing>()
         private val guidIndex = HashMap<String, Existing>()
@@ -166,13 +171,17 @@ object BrinkFeedParser {
             if (base < 0) return
             if (depth == base + 1) {
                 when (tag) {
-                    "enclosure" -> if (current != null && current.directEnclosure.isBlank()) current.directEnclosure = attrs.attr("url")
+                    "enclosure" -> if (current != null && current.directEnclosure.isBlank()) {
+                        current.directEnclosure = attrs.attr("url"); current.directMime = BrinkMediaTypePolicy.normalize(attrs.attr("type"))
+                    }
                     "link" -> if (current != null) {
                         if (attrs.attr("rel") == "enclosure") {
-                            if (current.linkedEnclosure.isBlank()) current.linkedEnclosure = attrs.attr("href")
+                            if (current.linkedEnclosure.isBlank()) { current.linkedEnclosure = attrs.attr("href"); current.linkedMime = BrinkMediaTypePolicy.normalize(attrs.attr("type")) }
                         } else if (current.link.isBlank()) current.link = attrs.attr("href")
                     }
-                    "content" -> if (current != null && current.contentEnclosure.isBlank()) current.contentEnclosure = attrs.audio()
+                    "content" -> if (current != null && current.contentEnclosure.isBlank()) {
+                        current.contentEnclosure = attrs.media(); current.contentMime = BrinkMediaTypePolicy.normalize(attrs.attr("type"))
+                    }
                     "image" -> {
                         val image = attrs.attr("href").ifBlank { attrs.attr("url") }
                         if (current != null) { if (current.image.isBlank()) current.image = image }
@@ -181,6 +190,7 @@ object BrinkFeedParser {
                     "transcript" -> if (current != null && attrs.attr("url").isNotBlank()) current.transcripts += attrs.attr("url")
                     "funding" -> if (current == null && fundingUrl.isBlank()) fundingUrl = attrs.attr("url")
                     "podroll" -> if (current == null) podrollDepth = depth
+                    "publisher" -> if (current == null && uri == "https://podcastindex.org/namespace/1.0") publisherDepth = depth
                     "chapters" -> if (current != null && current.chaptersUrl.isBlank()) current.chaptersUrl = attrs.attr("url")
                 }
                 if (current != null && tag == "season" && uri in setOf(
@@ -194,6 +204,9 @@ object BrinkFeedParser {
             } else if (tag == "remoteitem" && current == null && podrollDepth > 0 && depth == podrollDepth + 1 && podroll.length() < BrinkShowLinksPolicy.MAX_PODROLL) {
                 val feed = attrs.attr("feedUrl").ifBlank { attrs.attr("feedurl") }
                 if (feed.isNotBlank()) podroll.put(JSONObject().put("feedUrl", feed).put("title", attrs.attr("title")))
+            } else if (tag == "remoteitem" && current == null && publisherDepth > 0 && depth == publisherDepth + 1 && publisherFeeds.length() < BrinkShowLinksPolicy.MAX_PODROLL) {
+                val feed = attrs.attr("feedUrl").ifBlank { attrs.attr("feedurl") }
+                if (feed.isNotBlank()) publisherFeeds.put(JSONObject().put("feedUrl", feed).put("title", attrs.attr("title")))
             } else if (tag == "url" && depth == base + 2) {
                 capture = Capture("image-url", depth, 20_000, false)
             } else if (tag == "chapter" && current != null && depth == current.depth + 2) {
@@ -216,6 +229,7 @@ object BrinkFeedParser {
                 } else if (depth > active.depth && active.rich) active.append("</$tag>")
             }
             if (depth == podrollDepth) podrollDepth = -1
+            if (depth == publisherDepth) publisherDepth = -1
             if (item?.depth == depth && (tag == "item" || tag == "entry")) {
                 finish(requireNotNull(item)); item = null
             }
@@ -242,7 +256,11 @@ object BrinkFeedParser {
                 transcriptUrls = item.transcripts, chapters = item.chapters,
                 link = item.values["link"].orEmpty().ifBlank { item.link }, chaptersUrl = item.chaptersUrl, notesHtml = body.take(200_000),
                 seasonNumber = item.values["season"]?.takeIf { it.isNotEmpty() && it.all { char -> char in '0'..'9' } }
-                    ?.toIntOrNull()?.takeIf { it > 0 })
+                    ?.toIntOrNull()?.takeIf { it > 0 }, mimeType = when {
+                    item.directEnclosure.isNotBlank() -> item.directMime
+                    item.linkedEnclosure.isNotBlank() -> item.linkedMime
+                    else -> item.contentMime
+                })
             episodes += Parsed(episode, ownArtwork.isBlank())
         }
         fun result(): Show {
@@ -254,7 +272,8 @@ object BrinkFeedParser {
                 description = clean(values["description"].orEmpty().ifBlank { values["subtitle"].orEmpty() }).ifBlank { original.description },
                 artworkUrl = image, link = BrinkShowLinksPolicy.web(values["link"].orEmpty()).ifBlank { original.link },
                 fundingUrl = BrinkShowLinksPolicy.web(fundingUrl).ifBlank { original.fundingUrl },
-                podroll = BrinkShowLinksPolicy.podroll(podroll).ifEmpty { original.podroll }, episodes = episodes.map { parsed -> parsed.episode.copy(showTitle = title,
+                podroll = BrinkShowLinksPolicy.podroll(podroll).ifEmpty { original.podroll },
+                publisherFeeds = BrinkShowLinksPolicy.podroll(publisherFeeds).ifEmpty { original.publisherFeeds }, episodes = episodes.map { parsed -> parsed.episode.copy(showTitle = title,
                     artworkUrl = if (parsed.usesShowArtwork) image else parsed.episode.artworkUrl) }.distinctBy { it.id }.sortedByDescending { it.publishedAt })
         }
     }

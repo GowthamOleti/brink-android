@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.graphics.Bitmap
 import android.graphics.Paint
 import androidx.compose.animation.core.Animatable
@@ -57,20 +59,26 @@ internal fun BrinkStatsSheet(state: BrinkState, model: BrinkViewModel, onDismiss
         }
         if (recap) { item { BrinkRecap(value, titles, model) { recap = false } }; return@BrinkPlaybackModalSheet }
         item { BrinkStatsHero(value) }
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_recording_80e8dd)) {
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_record_detailed_listening_stats_b548fc), stringResource(R.string.brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00),
+                state.librarySettings.collectDetailedStats, state.loaded && !state.restoring && !state.loadFailed) { enabled ->
+                model.updateLibrarySettings { it.copy(collectDetailedStats = enabled) }
+            }
+        } }
         item { BrinkStatsTimeSaved(value) }
         item { BrinkStatsLastDays(value) }
         val top = BrinkListeningStatsPolicy.recap(value, LocalDate.now().year).topShows
-        if (top.isNotEmpty()) item { BrinkSettingsSection("Top shows this year") { BrinkStatsTopShows(top, titles) } }
+        if (top.isNotEmpty()) item { BrinkSettingsSection(stringResource(R.string.brink_ui_top_shows_this_year_400ee3)) { BrinkStatsTopShows(top, titles) } }
         item { BrinkStatsActions(
             BrinkStatsAction("Reset", Icons.Default.RestartAlt) { confirmReset = true },
             BrinkStatsAction("Your year", Icons.Default.AutoAwesome) { recap = true }) }
-        item { Text("Listening time includes this phone's listening history. Time saved is counted from when stats started. Stats are not part of backups.",
+        item { Text(stringResource(R.string.brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25),
             Modifier.padding(top = 16.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
-    if (confirmReset) AlertDialog(onDismissRequest = { confirmReset = false }, title = { Text("Reset listening stats?") },
-        text = { Text("Listening totals, time saved and your yearly recap start again from zero. Listening history is kept.") },
-        confirmButton = { TextButton(onClick = { confirmReset = false; model.resetListeningStats(); refresh++ }) { Text("Reset") } },
-        dismissButton = { TextButton(onClick = { confirmReset = false }) { Text("Cancel") } })
+    if (confirmReset) BrinkAlertDialog(onDismissRequest = { confirmReset = false }, title = { Text(stringResource(R.string.brink_ui_reset_listening_stats_a6dc4f)) },
+        text = { Text(stringResource(R.string.brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de)) },
+        confirmButton = { TextButton(onClick = { confirmReset = false; model.resetListeningStats(); refresh++ }) { Text(stringResource(R.string.brink_ui_reset_daee76)) } },
+        dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 /** One-shot 0→1 entrance shared by bars and progress; settled immediately on low-RAM devices. */
@@ -94,7 +102,7 @@ private fun BrinkStatsHero(stats: BrinkListeningStats) {
                 Icon(Icons.Default.Headphones, null, Modifier.size(44.dp), tint = scheme.onPrimary)
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("Listened", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.brink_ui_listened_320591), style = MaterialTheme.typography.labelLarge)
                 Text(brinkDuration(stats.listenedMs), style = MaterialTheme.typography.displaySmallEmphasized, maxLines = 1)
                 Text(if (stats.since > 0) "Since ${java.text.DateFormat.getDateInstance().format(java.util.Date(stats.since))}"
                     else "Start listening to collect stats", style = MaterialTheme.typography.bodySmall)
@@ -113,7 +121,7 @@ private fun BrinkStatsTimeSaved(stats: BrinkListeningStats) {
         Triple("Intro and outro", stats.autoSkippedMs, Icons.Default.SkipNext))
     // Four pastels with ink icons; the bar segments reuse the same colours as a legend.
     val tones = listOf(brinkPastelPair(4), brinkPastelPair(1), brinkPastelPair(2), brinkPastelPair(3))
-    BrinkSettingsSection("Time saved", "${brinkDuration(stats.savedMs)} in total") {
+    BrinkSettingsSection(stringResource(R.string.brink_ui_time_saved_ae8bfe), "${brinkDuration(stats.savedMs)} in total") {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // Share of the total; each segment matches its badge colour below, so no separate legend is needed.
             val total = stats.savedMs
@@ -149,7 +157,7 @@ private fun BrinkStatsLastDays(stats: BrinkListeningStats) {
     // Same rule as Profile and the recap: only days the player measured playback, never mark-as-played dates.
     val active = remember(stats) { days.count { (date, _) -> date.toString() in stats.playedDays } }
     val best = days.maxOf { it.second }
-    BrinkSettingsSection("Last 30 days", if (best == 0L) "No listening yet" else if (active == 0) "Best day ${brinkDuration(best)}" else
+    BrinkSettingsSection(stringResource(R.string.brink_ui_last_30_days_f8f03f), if (best == 0L) "No listening yet" else if (active == 0) "Best day ${brinkDuration(best)}" else
         "$active ${if (active == 1) "day" else "days"} listened · best day ${brinkDuration(best)}") {
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val grow = rememberBrinkStatsEntrance()
@@ -167,8 +175,8 @@ private fun BrinkStatsLastDays(stats: BrinkListeningStats) {
                 }
             }
             Row(Modifier.fillMaxWidth()) {
-                Text("30 days ago", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                Text("Today", style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
+                Text(stringResource(R.string.brink_ui_30_days_ago_35197c), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.brink_ui_today_2b065c), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
             }
         }
     }
@@ -220,18 +228,18 @@ private fun BrinkStatsActions(leading: BrinkStatsAction, trailing: BrinkStatsAct
                 shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                     pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[0], 4.dp)) {
-                Icon(leading.icon, null); Spacer(Modifier.width(8.dp)); Text(leading.label, maxLines = 1)
+                Icon(leading.icon, null); Spacer(Modifier.width(8.dp)); Text(brinkUiLabel(leading.label), maxLines = 1)
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(leading.label) }, enabled = leading.enabled,
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(brinkUiLabel(leading.label)) }, enabled = leading.enabled,
             onClick = { menu.dismiss(); leading.onClick() }) })
         customItem(buttonGroupContent = {
             Button(onClick = { feedback(BrinkHaptic.Press); trailing.onClick() }, enabled = trailing.enabled, interactionSource = sources[1],
                 shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                     pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
                 modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[1], 4.dp)) {
-                Icon(trailing.icon, null); Spacer(Modifier.width(8.dp)); Text(trailing.label, maxLines = 1)
+                Icon(trailing.icon, null); Spacer(Modifier.width(8.dp)); Text(brinkUiLabel(trailing.label), maxLines = 1)
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(trailing.label) }, enabled = trailing.enabled,
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(brinkUiLabel(trailing.label)) }, enabled = trailing.enabled,
             onClick = { menu.dismiss(); trailing.onClick() }) })
     }
 }
@@ -247,7 +255,7 @@ private fun BrinkRecap(stats: BrinkListeningStats, titles: Map<String, String>, 
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(brinkDuration(recap.listenedMs), style = MaterialTheme.typography.displayMediumEmphasized)
-            Text("of listening", style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
+            Text(stringResource(R.string.brink_ui_of_listening_a4d615), style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
         }
         val bestDay = recap.topDay?.let { (day, _) -> java.time.format.DateTimeFormatter.ofPattern("d MMM").format(LocalDate.parse(day)) }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -266,8 +274,8 @@ private fun BrinkRecap(stats: BrinkListeningStats, titles: Map<String, String>, 
                 }
         }
         if (recap.topShows.isNotEmpty()) Column(Modifier.fillMaxWidth()) {
-            BrinkSettingsSection("Your top shows") { BrinkStatsTopShows(recap.topShows, titles) }
-        } else Text("Listen to a few episodes and your top shows will appear here.", color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            BrinkSettingsSection(stringResource(R.string.brink_ui_your_top_shows_f81924)) { BrinkStatsTopShows(recap.topShows, titles) }
+        } else Text(stringResource(R.string.brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf), color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
         BrinkStatsActions(
             BrinkStatsAction("Back", Icons.AutoMirrored.Filled.ArrowBack, onClick = onBack),
             BrinkStatsAction("Share my year", Icons.Default.Share, enabled = recap.listenedMs > 0) {

@@ -101,6 +101,7 @@ internal object BrinkShowUpdates {
                 .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresBatteryNotLow(true).build()).build())
     }
     private fun notificationsAllowed(context: Context): Boolean {
+        if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE)) return false
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return false
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(NotificationChannel(CHANNEL, "New podcast episodes", NotificationManager.IMPORTANCE_DEFAULT))
@@ -120,7 +121,8 @@ internal object BrinkShowUpdates {
             }
         }.get()
         val repository = BrinkRepository(context)
-        for (id in selected) {
+        val progress = BrinkRefreshNotifications.begin(context, selected.size, BrinkLibrarySettingsStore(context).snapshot().notifyRefresh)
+        try { for (id in selected) {
             ensureActive()
             if (!notificationsAllowed(context)) break
             try {
@@ -157,7 +159,8 @@ internal object BrinkShowUpdates {
                 }.get()
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { /* One unavailable publisher must not starve the next opted-in show. */ }
-        }
+            finally { progress?.advance() }
+        } } finally { progress?.close() }
         ListenableWorker.Result.success()
     }
 }

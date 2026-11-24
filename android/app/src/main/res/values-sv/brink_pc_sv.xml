@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0. Adapted from Automattic/pocket-casts-android 154161cf16c31208406043d6fcf6c0188cb13bc8. Pocket Casts contributors. Modifications copyright (c) 2026 Gowtham Oleti. Exact adapted source is bundled with the app. -->
+<resources>
+    <string name="brink_ui_about_4efca0" formatted="false">Om</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Åtgärder</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Lägg till i spellista</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Justera återstående tid</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Avancerat</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Alla</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Alla podcasts</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Utseende</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Arkiv</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Arkivera avsnitt?</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Arkivera inaktiva avsnitt</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Arkivera uppspelade avsnitt</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Arkivera automatiskt</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Automatisk nedladdning</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Spela upp automatiskt</string>
+    <string name="brink_ui_back_76900f" formatted="false">Tillbaka</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Märken</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Bekräftelseljud för bokmärke</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Bokmärken</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Avbryt</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Kapitel</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Välj mapp</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Välj podcasts</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Rensa</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Rensa alla</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Rensa Nästa</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Stäng spelare</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Stäng sökning</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Fortsätt</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Fortsätt lyssna</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Skapa klipp</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Anpassad ordning</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Ta bort</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Ta bort mapp</string>
+    <string name="brink_ui_done_11a676" formatted="false">Klart</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Ladda ner</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Nedladdningar</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Varaktighet</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Avsnittsinformation</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Avsnittsgräns</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Avsnittslänk</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Avsnittet är inte tillgängligt</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Avsnitt</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Åtgärda nedladdningar</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Mappnamn</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Mappar</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Följ</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Gruppera avsnitt</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Hörlurskontroller</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Importera</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Importera podcasts</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Pågår</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligent återupptagning av uppspelning</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Håll skärmen vaken</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Layout</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Hantera nedladdningar</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Markera som uppspelat</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Markera som uppspelat</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Markera som ej uppspelat</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Fler åtgärder</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Mer</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Flytta</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Namn</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nya avsnitt</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Ny mapp</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Ny spellista</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Nästa avsnitt</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Inga resultat</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Ingen</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Inte nu</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Aviseringar</string>
+    <string name="brink_ui_older_03281c" formatted="false">Äldre</string>
+    <string name="brink_ui_play_436e61" formatted="false">Spela upp</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Spela upp avsnitt</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Spela upp sist</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Spela upp nästa</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Spela upp över aviseringar</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Uppspelning</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Uppspelningshastighet</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Uppspelat</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Spelare</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Spellistans namn</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Spellistor</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Förhandsgranska</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Integritet</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Integritetspolicy</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR-kod</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Senaste sökningarna</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Uppdatera nu</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Ta bort från Nästa</string>
+    <string name="brink_ui_retry_942087" formatted="false">Försök igen</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Spara</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Välj</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Inställningar</string>
+    <string name="brink_ui_share_29887a" formatted="false">Dela</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Dela avsnitt</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Visa arkiverade</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Logga ut</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Hoppa bakåt</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Hoppa framåt</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Smarta spellistor</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Sortera avsnitt</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Lagring</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Streama</string>
+    <string name="brink_ui_support_be9194" formatted="false">Support</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Rubrik</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Idag</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transkription</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Avarkivera</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Ej uppspelat</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Nästa-svepgest</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Webbplats</string>
+    <string name="brink_ui_following_344b42" formatted="false">Följer</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Historia</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Hem</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Bibliotek</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Pausa</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profil</string>
+    <string name="brink_ui_search_49c266" formatted="false">Sök</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Nästa</string>
+</resources>

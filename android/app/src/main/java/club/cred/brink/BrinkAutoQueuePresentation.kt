@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlaylistAdd
@@ -51,22 +53,22 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
     }
     val current = read?.takeIf { it.version == version }
     val snapshot = current?.value
-    BrinkSettingsSection("Automatic Up Next", "Add future releases from selected podcasts. Existing episodes are not added when you enable a rule.") {
+    BrinkSettingsSection(stringResource(R.string.brink_ui_automatic_up_next_2f8376), stringResource(R.string.brink_ui_add_future_releases_from_selected_podcasts_existin_12b067)) {
         when {
             !readable -> AutoQueueStatus("Automatic queue settings are unavailable while your library is loading or restoring.")
             current?.failed == true -> AutoQueueLoadFailure { retry++ }
             snapshot == null -> AutoQueueStatus("Loading automatic queue settings…", loading = true)
             else -> {
-                BrinkSettingsChoice("Auto-add limit", snapshot.settings.limit,
+                BrinkSettingsChoice(stringResource(R.string.brink_ui_auto_add_limit_a89df5), snapshot.settings.limit,
                     (listOf(10, 25, 50, 100, 200, 500) + snapshot.settings.limit).distinct().sorted(), { "$it pending episodes" }, enabled) {
                     model.updateAutoQueueLimit(it)
                 }
-                BrinkSettingsChoice("When the limit is reached", snapshot.settings.limitBehaviour, BrinkAutoQueueLimitBehaviour.entries,
+                BrinkSettingsChoice(stringResource(R.string.brink_ui_when_the_limit_is_reached_aea57a), snapshot.settings.limitBehaviour, BrinkAutoQueueLimitBehaviour.entries,
                     { if (it == BrinkAutoQueueLimitBehaviour.StopAdding) "Stop adding" else "Only add to top" }, enabled) {
                     model.updateAutoQueueLimitBehaviour(it)
                 }
                 val active = snapshot.shows.count { snapshot.modes[it.id]?.let { mode -> mode != BrinkAutoQueueMode.Off } == true }
-                BrinkSettingsAction("Choose podcasts", "$active of ${snapshot.shows.size} podcasts enabled", Icons.Default.PlaylistAdd,
+                BrinkSettingsAction(stringResource(R.string.brink_ui_choose_podcasts_40f9d3), "$active of ${snapshot.shows.size} podcasts enabled", Icons.Default.PlaylistAdd,
                     enabled && snapshot.shows.isNotEmpty()) { choosingShows = true }
                 AutoQueueStatus(if (snapshot.settings.limitBehaviour == BrinkAutoQueueLimitBehaviour.StopAdding)
                     "When the limit is reached, new automatic additions are skipped. Manual queue items stay in place."
@@ -84,9 +86,9 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
                 options.filter { coroutine.ensureActive(); it.title.contains(query.trim(), ignoreCase = true) }
             }
         }
-        BrinkPlaybackModalSheet("Automatic Up Next podcasts", { choosingShows = false }) {
+        BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_automatic_up_next_podcasts_391609), { choosingShows = false }) {
             item {
-                OutlinedTextField(query, { query = it.take(120) }, label = { Text("Find a followed podcast") }, singleLine = true,
+                OutlinedTextField(query, { query = it.take(120) }, label = { Text(stringResource(R.string.brink_ui_find_a_followed_podcast_43f99d)) }, singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp))
             }
             when {
@@ -103,7 +105,7 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
                     }
                     if (visible < filtered.size) item {
                         TextButton(onClick = { visible = (visible + 80).coerceAtMost(filtered.size) }, modifier = Modifier.fillMaxWidth()) {
-                            Text("Show more podcasts")
+                            Text(stringResource(R.string.brink_ui_show_more_podcasts_ee5d0b))
                         }
                     }
                 }
@@ -130,12 +132,12 @@ internal fun BrinkShowAutoQueueSettingsSection(showId: String, model: BrinkViewM
         }
     }
     val current = read?.takeIf { it.version == version }
-    BrinkSettingsSection("Automatic Up Next", "Choose where future releases from this podcast appear.") {
+    BrinkSettingsSection(stringResource(R.string.brink_ui_automatic_up_next_2f8376), stringResource(R.string.brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e)) {
         when {
             !enabled -> AutoQueueStatus("Follow this podcast to enable automatic queue settings. Controls are paused while loading or restoring.")
             current?.failed == true -> AutoQueueLoadFailure { retry++ }
             current?.value == null -> AutoQueueStatus("Loading automatic queue settings…", loading = true)
-            else -> BrinkSettingsChoice("Add new episodes", current.value.modes[showId] ?: BrinkAutoQueueMode.Off,
+            else -> BrinkSettingsChoice(stringResource(R.string.brink_ui_add_new_episodes_9d7d6f), current.value.modes[showId] ?: BrinkAutoQueueMode.Off,
                 BrinkAutoQueueMode.entries, ::autoQueueModeLabel, enabled) { model.updateAutoQueueMode(showId, it) }
         }
     }
@@ -157,9 +159,9 @@ private fun AutoQueueStatus(message: String, loading: Boolean = false) {
 @Composable
 private fun AutoQueueLoadFailure(retry: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Automatic queue settings could not load.", style = MaterialTheme.typography.bodyMedium)
+        Text(stringResource(R.string.brink_ui_automatic_queue_settings_could_not_load_ebc001), style = MaterialTheme.typography.bodyMedium)
         FilledTonalButton(onClick = retry, shapes = ButtonDefaults.shapes()) {
-            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Retry")
+            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_retry_942087))
         }
     }
 }

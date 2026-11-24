@@ -57,6 +57,7 @@ internal object BrinkClipExporter {
             var sampleRate = inputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE); var channels = inputFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
             var writtenFrames = 0L
             val pending = ArrayDeque<ByteArray>()
+            var pendingBytes = 0
             fun startEncoder() {
                 encoder = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC).apply {
                     configure(MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, sampleRate, channels).apply {
@@ -75,14 +76,15 @@ internal object BrinkClipExporter {
                     if (size < 0 || extractor.sampleTime > endUs) { decoder.queueInputBuffer(index, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM); inputDone = true }
                     else { decoder.queueInputBuffer(index, 0, size, extractor.sampleTime, 0); extractor.advance() }
                 }
-                if (!decodeDone) {
+                if (!decodeDone && pendingBytes < 512 * 1024) {
                     val out = decoder.dequeueOutputBuffer(info, TIMEOUT_US)
                     if (out == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) decoder.outputFormat.let { f ->
                         sampleRate = f.getInteger(MediaFormat.KEY_SAMPLE_RATE); channels = f.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
                     } else if (out >= 0) {
                         val pcm = decoder.getOutputBuffer(out)!!
                         if (info.size > 0 && info.presentationTimeUs in startUs..endUs) {
-                            val bytes = ByteArray(info.size); pcm.position(info.offset); pcm.get(bytes); pending.addLast(bytes)
+                            require(info.size <= 512 * 1024) { "This audio format needs an oversized clip buffer" }
+                            val bytes = ByteArray(info.size); pcm.position(info.offset); pcm.get(bytes); pending.addLast(bytes); pendingBytes += bytes.size
                         }
                         decoder.releaseOutputBuffer(out, false)
                         if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) decodeDone = true
@@ -94,9 +96,10 @@ internal object BrinkClipExporter {
                     val buffer = codec.getInputBuffer(index)!!
                     val chunk = pending.removeFirstOrNull()
                     if (chunk != null) {
+                        pendingBytes -= chunk.size
                         val length = minOf(chunk.size, buffer.capacity())
                         buffer.clear(); buffer.put(chunk, 0, length)
-                        if (length < chunk.size) pending.addFirst(chunk.copyOfRange(length, chunk.size))
+                        if (length < chunk.size) { pending.addFirst(chunk.copyOfRange(length, chunk.size)); pendingBytes += chunk.size - length }
                         val pts = writtenFrames * 1_000_000L / sampleRate
                         writtenFrames += length / (2 * channels)
                         codec.queueInputBuffer(index, 0, length, pts, 0)
@@ -126,7 +129,7 @@ internal object BrinkClipExporter {
 
 /**
  * Pocket Casts video clips: the episode card with a filling progress bar, muxed with the AAC clip into an .mp4 for
- * apps that only accept video. Encoded on the phone at 720 × 720 and 2 frames a second to stay light on low-end devices.
+ * apps that only accept video. Encoded on the phone in square, portrait or landscape at 2 frames a second to stay light on low-end devices.
  */
 internal object BrinkClipVideo {
     const val SIZE = 720
@@ -135,6 +138,16 @@ internal object BrinkClipVideo {
     /** Progress bar geometry on the square frame (rows and columns, even-aligned for chroma). */
     const val BAR_TOP = SIZE - 64; const val BAR_HEIGHT = 8; const val BAR_MARGIN = 56
 
+    data class Geometry(val width: Int = SIZE, val height: Int = SIZE) {
+        init { require(width in 240..1280 && height in 240..1280 && width % 2 == 0 && height % 2 == 0) }
+        val barTop: Int get() = height - 64
+        val margin: Int get() = 56
+        companion object { fun forFormat(format: BrinkCardFormat): Geometry = when (format) {
+            BrinkCardFormat.Square -> Geometry()
+            BrinkCardFormat.Story -> Geometry(720, 1280)
+            BrinkCardFormat.Landscape -> Geometry(1280, 720)
+        } }
+    }
     class Planes(val y: ByteArray, val u: ByteArray, val v: ByteArray)
     /** ARGB → planar YUV 4:2:0, BT.601 limited range. Pure, so it is unit-tested. */
     fun yuv(pixels: IntArray, width: Int, height: Int): Planes {
@@ -154,15 +167,19 @@ internal object BrinkClipVideo {
     }
     fun frameCount(durationMs: Long): Int = ((durationMs.coerceIn(1, 10 * 60_000L) * FPS + 999) / 1000).toInt().coerceIn(1, 5 * 60 * FPS + FPS)
     /** Filled bar width in pixels for [frame] of [frames]. */
-    fun filled(frame: Int, frames: Int): Int = if (frames <= 1) SIZE - 2 * BAR_MARGIN
-        else ((SIZE - 2 * BAR_MARGIN).toLong() * frame / (frames - 1)).toInt()
+    fun filled(frame: Int, frames: Int, geometry: Geometry = Geometry()): Int = if (frames <= 1) geometry.width - 2 * geometry.margin
+        else ((geometry.width - 2 * geometry.margin).toLong() * frame.coerceIn(0, frames - 1) / (frames - 1)).toInt()
 
-    /** Draws the grey bar track onto a square [card] and returns its pixels for [yuv]. */
-    fun base(card: Bitmap): IntArray {
-        val frame = Bitmap.createScaledBitmap(card, SIZE, SIZE, true).copy(Bitmap.Config.ARGB_8888, true)
-        android.graphics.Canvas(frame).drawRect(BAR_MARGIN.toFloat(), BAR_TOP.toFloat(), (SIZE - BAR_MARGIN).toFloat(), (BAR_TOP + BAR_HEIGHT).toFloat(),
-            android.graphics.Paint().apply { color = 0xFF4A4A4A.toInt() })
-        return IntArray(SIZE * SIZE).also { frame.getPixels(it, 0, SIZE, 0, 0, SIZE, SIZE); frame.recycle() }
+    /** One bounded mutable frame, reused for every encoded progress step. */
+    fun base(card: Bitmap, geometry: Geometry = Geometry()): IntArray {
+        val frame = Bitmap.createBitmap(geometry.width, geometry.height, Bitmap.Config.ARGB_8888)
+        try {
+            val canvas = android.graphics.Canvas(frame)
+            canvas.drawBitmap(card, null, android.graphics.Rect(0, 0, geometry.width, geometry.height), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+            canvas.drawRect(geometry.margin.toFloat(), geometry.barTop.toFloat(), (geometry.width - geometry.margin).toFloat(), (geometry.barTop + BAR_HEIGHT).toFloat(),
+                android.graphics.Paint().apply { color = 0xFF4A4A4A.toInt() })
+            return IntArray(geometry.width * geometry.height).also { frame.getPixels(it, 0, geometry.width, 0, 0, geometry.width, geometry.height) }
+        } finally { frame.recycle() }
     }
 
     private fun write(plane: android.media.Image.Plane, data: ByteArray, width: Int, height: Int) {
@@ -173,7 +190,9 @@ internal object BrinkClipVideo {
         }
     }
 
-    fun export(planes: Planes, audio: File, durationMs: Long, output: File, checkActive: () -> Unit) {
+    fun export(planes: Planes, audio: File, durationMs: Long, output: File, geometry: Geometry = Geometry(), checkActive: () -> Unit) {
+        val width = geometry.width; val height = geometry.height
+        require(planes.y.size == width * height && planes.u.size == width * height / 4 && planes.v.size == width * height / 4)
         val audioSource = MediaExtractor()
         var encoder: MediaCodec? = null; var muxer: MediaMuxer? = null
         try {
@@ -182,7 +201,7 @@ internal object BrinkClipVideo {
             audioSource.selectTrack(audioTrackIndex)
             val audioFormat = audioSource.getTrackFormat(audioTrackIndex)
             val codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC).also { encoder = it }
-            codec.configure(MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, SIZE, SIZE).apply {
+            codec.configure(MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
                 setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatYUV420Flexible)
                 setInteger(MediaFormat.KEY_BIT_RATE, 600_000); setInteger(MediaFormat.KEY_FRAME_RATE, FPS)
                 setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 2)
@@ -200,11 +219,11 @@ internal object BrinkClipVideo {
                     else {
                         val image = codec.getInputImage(index) ?: error("This phone can't make video clips. Share audio instead.")
                         val planesOut = image.planes
-                        write(planesOut[0], planes.y, SIZE, SIZE); write(planesOut[1], planes.u, SIZE / 2, SIZE / 2); write(planesOut[2], planes.v, SIZE / 2, SIZE / 2)
-                        val y = planesOut[0]; val fill = filled(frame, frames)
-                        for (row in BAR_TOP until BAR_TOP + BAR_HEIGHT) for (col in BAR_MARGIN until BAR_MARGIN + fill)
+                        write(planesOut[0], planes.y, width, height); write(planesOut[1], planes.u, width / 2, height / 2); write(planesOut[2], planes.v, width / 2, height / 2)
+                        val y = planesOut[0]; val fill = filled(frame, frames, geometry)
+                        for (row in geometry.barTop until geometry.barTop + BAR_HEIGHT) for (col in geometry.margin until geometry.margin + fill)
                             y.buffer.put(row * y.rowStride + col * y.pixelStride, 235.toByte())
-                        codec.queueInputBuffer(index, 0, SIZE * SIZE * 3 / 2, frame * 1_000_000L / FPS, 0)
+                        codec.queueInputBuffer(index, 0, width * height * 3 / 2, frame * 1_000_000L / FPS, 0)
                         frame++
                     }
                 }

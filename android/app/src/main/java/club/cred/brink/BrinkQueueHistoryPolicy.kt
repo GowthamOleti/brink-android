@@ -16,6 +16,12 @@ internal object BrinkQueueHistoryPolicy {
         ids.all { it.isNotBlank() && it.length <= MAX_ID_CHARS } &&
         ids.sumOf { it.length.toLong() } <= MAX_TOTAL_CHARS && ids.distinct().size == ids.size
 
+    fun missing(saved: List<String>, pending: Collection<String>, current: String?): List<String> {
+        val seen = pending.toHashSet()
+        current?.let(seen::add)
+        return saved.filter(seen::add)
+    }
+
     fun digest(ids: List<String>): String {
         val digest = MessageDigest.getInstance("SHA-256")
         ids.forEach { id ->
@@ -48,6 +54,8 @@ internal data class BrinkQueueHistoryIdsPage(val generation: String, val header:
 internal data class BrinkQueueHistorySnapshot(val generation: String, val header: BrinkQueueHistoryHeader, val pendingIds: List<String>)
 internal data class BrinkQueueHistoryResolved(val generation: String, val header: BrinkQueueHistoryHeader,
     val restoreEpoch: Long, val pendingIds: List<String>, val missingIdsCount: Int)
+
+internal enum class BrinkQueueHistoryAction { Replace, AddMissing }
 
 internal sealed interface BrinkQueueHistoryCapture {
     data class Saved(val header: BrinkQueueHistoryHeader) : BrinkQueueHistoryCapture

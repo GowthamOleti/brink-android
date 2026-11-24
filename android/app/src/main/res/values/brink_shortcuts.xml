@@ -1,8 +1,9 @@
 <resources>
-<string name="brink_shortcut_resume">Resume listening</string>
-<string name="brink_shortcut_player">Open player</string>
-<string name="brink_shortcut_up_next">Up Next</string>
-<string name="brink_shortcut_search">Search</string>
-<string name="brink_shortcut_downloads">Downloads</string>
-<string name="brink_shortcut_show">Podcast show</string>
+<!-- Aliases resolve against the selected locale of the shared UI resources. -->
+<string name="brink_shortcut_resume" translatable="false">@string/brink_ui_resume_listening</string>
+<string name="brink_shortcut_player" translatable="false">@string/brink_ui_open_player</string>
+<string name="brink_shortcut_up_next" translatable="false">@string/brink_ui_up_next_f9730e</string>
+<string name="brink_shortcut_search" translatable="false">@string/brink_ui_search_49c266</string>
+<string name="brink_shortcut_downloads" translatable="false">@string/brink_ui_downloads_d5fdc1</string>
+<string name="brink_shortcut_show" translatable="false">@string/brink_ui_podcast_show</string>
 </resources>

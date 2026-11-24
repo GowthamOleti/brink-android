@@ -31,13 +31,18 @@ internal object BrinkInboxPolicy {
         return episodes.filter { it.publishedAt > 0 && it.publishedAt >= start && it.publishedAt < end }
     }
 
-    fun carousel(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>, priorityShows: Set<String> = emptySet()): List<Episode> {
-        val eligible = episodes.asSequence().filter { it.id !in completed && (resumes[it.id]?.positionMs ?: 0) == 0L }
-        if (priorityShows.isEmpty()) return eligible.distinctBy { it.showId }.take(8).toList()
-        return (eligible.filter { it.showId in priorityShows }.distinctBy { it.showId }.take(8) +
-            eligible.filter { it.showId !in priorityShows }.distinctBy { it.showId }.take(8))
-            .distinctBy { it.showId }.take(8).toList()
+    /** Up to six unstarted releases from the last seven days, newest first across followed shows. */
+    fun carousel(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
+        nowMs: Long = System.currentTimeMillis(), archived: Set<String> = emptySet()): List<Episode> {
+        val cutoff = (nowMs - NEW_RELEASE_WINDOW_MS).coerceAtLeast(1L)
+        return episodes.asSequence()
+            .filter { it.publishedAt in cutoff..nowMs }
+            .filter { it.id !in completed && it.id !in archived && (resumes[it.id]?.positionMs ?: 0) == 0L }
+            .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id })
+            .take(6).toList()
     }
+
+    internal const val NEW_RELEASE_WINDOW_MS = 7L * 24 * 60 * 60 * 1000
 
     fun continueListening(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
         currentId: String?, currentPositionMs: Long): List<Episode> {

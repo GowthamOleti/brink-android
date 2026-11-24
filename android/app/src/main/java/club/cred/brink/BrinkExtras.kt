@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.coroutines.CancellationException
@@ -56,7 +58,7 @@ fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBackup: () -> Unit
     val account by accounts.state.collectAsStateWithLifecycle()
     var signOut by rememberSaveable { mutableStateOf(false) }
     // Google's name fills an unnamed profile; a name the listener chose is never replaced.
-    val signIn = rememberBrinkGoogleSignIn { google -> if (profile.displayName.isBlank() && google.firstName.isNotBlank()) extras.updateName(google.firstName) }
+    val signIn = rememberBrinkGoogleSignIn("profile") { google -> if (profile.displayName.isBlank() && google.firstName.isNotBlank()) extras.updateName(google.firstName) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp,
         top = LocalBrinkPageTopInset.current + 24.dp, bottom = LocalBrinkPageBottomInset.current + 24.dp)) {
         // Pocket Casts profile: avatar and name, a three-figure stats strip, then library shortcuts and refresh.
@@ -77,13 +79,21 @@ fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBackup: () -> Unit
                 }
                 Text(shownName.ifBlank { "Brink Listener" }, style = MaterialTheme.typography.headlineSmallEmphasized)
                 google?.let { Text(it.email, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                TextButton(onClick = { haptic(false); name = shownName; editing = true }, enabled = enabled) { Text("Edit name") }
-                if (google == null && account.available) BrinkGoogleSignInButton(enabled = enabled && !account.busy, onClick = signIn)
+                TextButton(onClick = { haptic(false); name = shownName; editing = true }, enabled = enabled) { Text(stringResource(R.string.brink_ui_edit_name_308b88)) }
+                if (google == null) BrinkGoogleSignInButton(enabled = enabled && !account.busy, onClick = signIn)
                 account.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
         item {
             val stats by produceState<BrinkListeningStats?>(null, state.totalListeningMs / 600_000) { value = runCatching { model.listeningStats() }.getOrNull() }
+            if (state.totalListeningMs > 0) {
+                Column(Modifier.fillMaxWidth().padding(bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(stringResource(R.string.brink_design_listening_time), style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(brinkDuration(state.totalListeningMs), style = MaterialTheme.typography.displaySmallEmphasized)
+                }
+            }
             BrinkProfileStatsStrip(state.followed.count { it != "local-files" }, stats?.let { BrinkListeningStatsPolicy.daysListened(it) } ?: 0, stats?.savedMs ?: 0) { statsOpen = true }
         }
         item {
@@ -99,34 +109,34 @@ fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBackup: () -> Unit
             }
         }
         item { BrinkRefreshSection(state, model) }
-        item { BrinkSettingsSection("Interests", "Choose topics to personalize discovery") {
-            BrinkSettingsAction("Your topics", profile.topics.sorted().joinToString().ifBlank { "Choose your interests" }, Icons.Default.Interests, enabled) { topicsOpen = !topicsOpen }
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_interests_756aae), stringResource(R.string.brink_ui_choose_topics_to_personalize_discovery_6393b7)) {
+            BrinkSettingsAction(stringResource(R.string.brink_ui_your_topics_04f8da), profile.topics.sorted().joinToString().ifBlank { "Choose your interests" }, Icons.Default.Interests, enabled) { topicsOpen = !topicsOpen }
             if (topicsOpen) FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 brinkTopics.forEach { topic -> BrinkSelectionChip(selected = topic in profile.topics,
                     enabled = enabled, onClick = { haptic(false); extras.setTopics(toggle(profile.topics, topic)) }, label = { Text(topic) }) }
             }
         } }
-        item { BrinkSettingsSection("App") {
-            BrinkSettingsAction("Settings", "Playback, downloads and preferences", Icons.Default.Settings, enabled, onSettings)
-            BrinkSettingsAction("Personalize again", "Repeat the welcome and topic setup", Icons.Default.AutoAwesome, enabled) { extras.resetOnboarding() }
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_app_0d04bf)) {
+            BrinkSettingsAction(stringResource(R.string.brink_ui_settings_74a883), stringResource(R.string.brink_ui_playback_downloads_and_preferences_8bee09), Icons.Default.Settings, enabled, onSettings)
+            BrinkSettingsAction(stringResource(R.string.brink_ui_personalize_again_a06941), stringResource(R.string.brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8), Icons.Default.AutoAwesome, enabled) { extras.resetOnboarding() }
             account.account?.let { google ->
-                BrinkSettingsAction("Sign out", "Signed in as ${google.email}", Icons.AutoMirrored.Filled.Logout, enabled && !account.busy) { signOut = true }
+                BrinkSettingsAction(stringResource(R.string.brink_ui_sign_out_48f0d3), "Signed in as ${google.email}", Icons.AutoMirrored.Filled.Logout, enabled && !account.busy) { signOut = true }
             }
         } }
         item {
-            Text("Your library works offline. Connect Google Drive in Library Backup to save a recovery copy for another Android phone.",
+            Text(stringResource(R.string.brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
-    if (signOut) AlertDialog(onDismissRequest = { signOut = false }, title = { Text("Sign out of Google?") },
-        text = { Text("Automatic Drive backups will stop on this phone. Your library here and your backups in Google Drive are kept.") },
-        confirmButton = { TextButton(onClick = { haptic(true); signOut = false; accounts.signOut() }) { Text("Sign out") } },
-        dismissButton = { TextButton(onClick = { signOut = false }) { Text("Cancel") } })
-    if (editing) AlertDialog(onDismissRequest = { editing = false }, title = { Text("Your name") },
-        text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text("Name") }) },
-        confirmButton = { TextButton(enabled = enabled, onClick = { haptic(true); extras.updateName(name); editing = false }) { Text("Save") } },
-        dismissButton = { TextButton(onClick = { editing = false }) { Text("Cancel") } })
+    if (signOut) BrinkAlertDialog(onDismissRequest = { signOut = false }, title = { Text(stringResource(R.string.brink_ui_sign_out_of_google_c2f02a)) },
+        text = { Text(stringResource(R.string.brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff)) },
+        confirmButton = { TextButton(onClick = { haptic(true); signOut = false; accounts.signOut() }) { Text(stringResource(R.string.brink_ui_sign_out_48f0d3)) } },
+        dismissButton = { TextButton(onClick = { signOut = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    if (editing) BrinkAlertDialog(onDismissRequest = { editing = false }, title = { Text(stringResource(R.string.brink_ui_your_name_2c6b2e)) },
+        text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }) },
+        confirmButton = { TextButton(enabled = enabled, onClick = { haptic(true); extras.updateName(name); editing = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
+        dismissButton = { TextButton(onClick = { editing = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 @Composable
@@ -218,7 +228,7 @@ private fun BrinkRefreshSection(state: BrinkState, model: BrinkViewModel) {
         }, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         FilledTonalButton(onClick = model::refreshLibrary, enabled = !state.refreshing && state.loaded && !state.restoring,
             shapes = ButtonDefaults.shapes()) {
-            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text("Refresh now")
+            Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_refresh_now_148677))
         }
     }
 }

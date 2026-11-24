@@ -1,9 +1,12 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -13,6 +16,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -26,16 +30,21 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -43,14 +52,18 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 
-private const val OnboardingSteps = 3
+private const val OnboardingSteps = 4
+private const val StepAccount = 0
+private const val StepName = 1
+private const val StepInterests = 2
+private const val StepReady = 3
 
 /**
- * Three short steps: welcome (optional Google sign-in and name), interests, ready. Content scrolls on
- * short phones while the primary action stays pinned above the navigation bar and keyboard.
+ * Four short steps: Google sign-in (optional), name, interests, ready. Content scrolls on short phones
+ * while the primary action stays pinned above the navigation bar and keyboard.
  */
 @Composable
-fun OnboardingScreen(onComplete: () -> Unit, onRestore: () -> Unit) {
+fun OnboardingScreen(onComplete: () -> Unit, onRestore: () -> Unit, chartShows: List<Show>, loadChart: () -> Unit) {
     val extras: BrinkExtrasViewModel = viewModel(key = "brink-extras")
     val state by extras.state.collectAsStateWithLifecycle()
     val accounts: BrinkAccountViewModel = viewModel()
@@ -58,46 +71,68 @@ fun OnboardingScreen(onComplete: () -> Unit, onRestore: () -> Unit) {
     val haptic = LocalBrinkHaptic.current
     val focus = LocalFocusManager.current
     // Saved across rotation and process death; "Personalize again" starts from the current profile.
-    var step by rememberSaveable { mutableIntStateOf(0) }
+    var step by rememberSaveable { mutableIntStateOf(StepAccount) }
     var name by rememberSaveable { mutableStateOf(state.displayName) }
     var topics by rememberSaveable { mutableStateOf(brinkTopics.filter { it in state.topics }) }
-    val signIn = rememberBrinkGoogleSignIn { google -> if (name.isBlank()) name = google.firstName.take(60) }
     fun go(to: Int) { focus.clearFocus(); step = to.coerceIn(0, OnboardingSteps - 1) }
+    // Owned here, outside the animated pages, so Google's result always finds a live receiver.
+    val signIn = rememberBrinkGoogleSignIn("onboarding") { google ->
+        if (name.isBlank()) name = google.firstName.take(60)
+        if (step == StepAccount) go(StepName)
+    }
     BackHandler(enabled = step > 0) { haptic(false); go(step - 1) }
 
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Column(Modifier.fillMaxSize()) {
-        OnboardingTopBar(step, onBack = { haptic(false); go(step - 1) })
-        AnimatedContent(step, Modifier.weight(1f).fillMaxWidth(), label = "Onboarding step", transitionSpec = {
-            // A short shared-axis nudge: forward moves content toward the start edge, back reverses it.
-            val sign = (if (targetState > initialState) 1 else -1) * (if (rtl) -1 else 1)
-            (slideInHorizontally(spatial) { sign * it / 5 } + fadeIn(effects)) togetherWith
-                (slideOutHorizontally(spatial) { -sign * it / 5 } + fadeOut(effects))
-        }) { page ->
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                when (page) {
-                    0 -> WelcomeStep(name, { name = it.take(60) }, account, signIn, onDone = { focus.clearFocus() })
-                    1 -> InterestsStep(name, topics) { topic -> topics = brinkTopics.filter { it in toggle(topics.toSet(), topic) } }
-                    else -> ReadyStep(name, signedIn = account.account != null)
-                }
-            }
-        }
-        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            when (step) {
-                0 -> {
-                    PrimaryAction("Continue", Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth()) { go(1) }
-                    TextButton(onClick = { haptic(false); focus.clearFocus(); onRestore() }, shapes = ButtonDefaults.shapes()) {
-                        Text("Already use Brink? Restore your library")
+    val welcome = step == StepAccount
+    val decoration = rememberBrinkDeviceProfile().decorativeEffects
+    val colors = if (welcome) remember { monochromeColors(true).copy(background = Color.Black, surface = Color.Black) }
+        else MaterialTheme.colorScheme
+    LaunchedEffect(welcome, decoration) { if (welcome && decoration && chartShows.isEmpty()) loadChart() }
+    BrinkSystemBars(colors.background)
+    MaterialTheme(colorScheme = colors) {
+        Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                if (welcome && decoration) BrinkWelcomeCoverWall(chartShows)
+                Column(Modifier.safeDrawingPadding().brinkReadableWidth(BrinkLayout.ONBOARDING_MAX)) {
+                    if (!welcome) OnboardingTopBar(step, onBack = { haptic(false); go(step - 1) })
+                    AnimatedContent(step, Modifier.weight(1f).fillMaxWidth(), label = "Onboarding step", transitionSpec = {
+                        // A short shared-axis nudge: forward moves content toward the start edge, back reverses it.
+                        val sign = (if (targetState > initialState) 1 else -1) * (if (rtl) -1 else 1)
+                        (slideInHorizontally(spatial) { sign * it / 5 } + fadeIn(effects)) togetherWith
+                            (slideOutHorizontally(spatial) { -sign * it / 5 } + fadeOut(effects))
+                    }) { page ->
+                        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            when (page) {
+                                StepAccount -> AccountStep(account, onRestore = { haptic(false); onRestore() })
+                                StepName -> NameStep(name, { name = it.take(60) }, onDone = { go(StepInterests) })
+                                StepInterests -> InterestsStep(name, topics) { topic -> topics = brinkTopics.filter { it in toggle(topics.toSet(), topic) } }
+                                else -> ReadyStep(name, signedIn = account.account != null)
+                            }
+                        }
                     }
-                }
-                1 -> PrimaryAction(if (topics.isEmpty()) "Skip for now" else "Continue", Icons.AutoMirrored.Filled.ArrowForward,
-                    Modifier.fillMaxWidth()) { go(2) }
-                else -> PrimaryAction("Start listening", Icons.Default.Headphones, Modifier.fillMaxWidth(), enabled = !state.loading) {
-                    haptic(true); extras.completeOnboarding(name, topics.toSet()); onComplete()
+                    Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        when (step) {
+                            StepAccount -> if (account.account != null) {
+                                PrimaryAction(stringResource(R.string.brink_ui_continue_31fbef), Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth()) { go(StepName) }
+                            } else {
+                                BrinkGoogleSignInButton(Modifier.fillMaxWidth(), label = if (account.busy) "Signing in…" else "Continue with Google",
+                                    enabled = !account.busy, minHeight = 56.dp, onClick = signIn)
+                                TextButton(onClick = { haptic(false); go(StepName) }, enabled = !account.busy, shapes = ButtonDefaults.shapes()) {
+                                    Text(stringResource(R.string.brink_ui_not_now_a0e63d))
+                                }
+                            }
+                            StepName -> PrimaryAction(stringResource(R.string.brink_ui_continue_31fbef), Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth()) { go(StepInterests) }
+                            StepInterests -> PrimaryAction(if (topics.isEmpty()) "Skip for now" else "Continue", Icons.AutoMirrored.Filled.ArrowForward,
+                                Modifier.fillMaxWidth()) { go(StepReady) }
+                            else -> PrimaryAction(stringResource(R.string.brink_ui_start_listening_4c1510), Icons.Default.Headphones, Modifier.fillMaxWidth(), enabled = !state.loading) {
+                                haptic(true); extras.completeOnboarding(name, topics.toSet()); onComplete()
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -110,7 +145,7 @@ private fun OnboardingTopBar(step: Int, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         // A fixed slot keeps the progress bar from shifting when Back appears.
         Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-            if (step > 0) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+            if (step > 0) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.brink_ui_back_76900f)) }
         }
         LinearWavyProgressIndicator(progress = { progress }, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
         Text("${step + 1} of $OnboardingSteps", style = MaterialTheme.typography.labelLarge,
@@ -119,22 +154,37 @@ private fun OnboardingTopBar(step: Int, onBack: () -> Unit) {
 }
 
 @Composable
-private fun WelcomeStep(name: String, onName: (String) -> Unit, account: AccountState, signIn: () -> Unit, onDone: () -> Unit) {
+private fun AccountStep(account: AccountState, onRestore: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    OnboardingHero(Icons.Default.Podcasts, BrinkShapes.StatusBadge)
-    OnboardingHeading("Welcome to Brink", "Make room for curiosity. Follow shows, line up your next listen and keep everything offline.")
-    val google = account.account
-    if (google != null) SignedInAccount(google)
-    else if (account.available) {
-        BrinkGoogleSignInButton(Modifier.fillMaxWidth(), label = if (account.busy) "Signing in…" else "Continue with Google",
-            enabled = !account.busy, onClick = signIn)
-        Text("Optional. Personalizes your profile and makes Google Drive backup a single step.",
-            style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
+    val top = (LocalConfiguration.current.screenHeightDp * .23f).dp.coerceIn(40.dp, 190.dp)
+    Column(Modifier.fillMaxWidth().padding(top = top), horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(Modifier.size(84.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFF202020)), contentAlignment = Alignment.Center) {
+            Image(painterResource(R.drawable.ic_launcher_foreground), contentDescription = null, Modifier.fillMaxSize())
+        }
+        Text(stringResource(R.string.brink_design_welcome), Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = TextAlign.Center, color = scheme.onSurface)
+        Text(stringResource(R.string.brink_design_welcome_detail), style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center, color = scheme.onSurfaceVariant)
+        account.account?.let { SignedInAccount(it) }
+        account.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.error, textAlign = TextAlign.Center) }
+        Text(stringResource(R.string.brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825),
+            style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
+        TextButton(onClick = onRestore, shapes = ButtonDefaults.shapes(), contentPadding = PaddingValues(horizontal = 0.dp)) {
+            Text(stringResource(R.string.brink_ui_already_use_brink_restore_your_library_bfdea5))
+        }
     }
-    account.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.error) }
-    OutlinedTextField(value = name, onValueChange = onName, label = { Text("What should we call you?") }, singleLine = true,
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { onDone() }), modifier = Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun NameStep(name: String, onName: (String) -> Unit, onDone: () -> Unit) {
+    val field = remember { FocusRequester() }
+    // Open the keyboard only when there is nothing to confirm; a Google name is ready to accept as is.
+    LaunchedEffect(Unit) { if (name.isBlank()) runCatching { field.requestFocus() } }
+    OnboardingHeading("What should we call you?", "It appears on your profile, only on this phone.")
+    OutlinedTextField(value = name, onValueChange = onName, label = { Text(stringResource(R.string.brink_ui_your_name_2c6b2e)) }, singleLine = true,
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next),
+        keyboardActions = KeyboardActions(onNext = { onDone() }), modifier = Modifier.fillMaxWidth().focusRequester(field))
 }
 
 @Composable
@@ -205,7 +255,7 @@ private fun SignedInAccount(google: BrinkGoogleAccount) {
                 Text(google.name.ifBlank { "Signed in" }, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(google.email, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Icon(Icons.Default.CheckCircle, contentDescription = "Signed in with Google", tint = scheme.primary)
+            Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.brink_ui_signed_in_with_google_e324eb), tint = scheme.primary)
         }
     }
 }

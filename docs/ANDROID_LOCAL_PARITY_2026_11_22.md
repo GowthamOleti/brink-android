@@ -1,0 +1,5 @@
+# November 22 Android parity slices
+
+- Long unspaced publisher transcripts render as bounded paragraphs with their original cue timestamps. Search still operates within individual displayed paragraphs.
+- The Chapters sheet offers a manual action with Undo for explicitly labeled inline publisher ad chapters. It is not automatic Smart Skip or ad inference. Playback policy requires a matching local transport, current item and seek identity, compatible duration, and a following content chapter. It rejects Cast and chapter-sleep conflicts.
+- `BrinkLocalSyncReplica` is an internal, dormant merge and outbox boundary for likes, progress and completion. No UI, production transport, account setup, app-library writes or migration are wired. The internal SQLite adapter saves changed rows and their outbox state in one account-partitioned transaction, and rejects stale handles using a commit revision. It is not instantiated by the shipping app. Production sync still requires an authenticated adapter, deletion/retention policy, and integration with existing mutation policy.

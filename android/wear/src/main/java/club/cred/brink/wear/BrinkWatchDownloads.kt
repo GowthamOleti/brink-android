@@ -14,6 +14,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import club.cred.brink.wear.protocol.BrinkRemoteEpisode
+import club.cred.brink.wear.protocol.BrinkWearText
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -26,8 +27,8 @@ import kotlin.coroutines.resume
 object BrinkWatchDownloads {
     private const val WORK = "brink-watch-downloads"
 
-    fun save(context: Context, episode: BrinkRemoteEpisode): BrinkWatchStoragePolicy.Admission {
-        val admission = BrinkWatchApplication.library(context).add(episode, System.currentTimeMillis())
+    fun save(context: Context, episode: BrinkRemoteEpisode, positionMs: Long = 0, phoneTransfer: Boolean = false): BrinkWatchStoragePolicy.Admission {
+        val admission = BrinkWatchApplication.library(context).add(episode, System.currentTimeMillis(), positionMs, phoneTransfer)
         if (admission == BrinkWatchStoragePolicy.Admission.Added) schedule(context)
         return admission
     }
@@ -40,7 +41,7 @@ object BrinkWatchDownloads {
     /** One serial worker drains the queue, so the watch never runs several large transfers at once. */
     fun schedule(context: Context) {
         val request = OneTimeWorkRequestBuilder<BrinkWatchDownloadWorker>()
-            .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).setRequiresStorageNotLow(true).build())
+            .setConstraints(Constraints.Builder().setRequiresStorageNotLow(true).build())
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(WORK, ExistingWorkPolicy.APPEND_OR_REPLACE, request)
@@ -73,12 +74,47 @@ class BrinkWatchDownloadWorker(context: Context, params: WorkerParameters) : Cor
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         while (!isStopped) {
             val next = library.pending().firstOrNull() ?: return@withContext Result.success()
+            val privateResult = if (next.phoneTransfer) try {
+                val client = BrinkWatchPeerClient(applicationContext)
+                client.phone()?.let { node -> BrinkWatchPrivateTransfer(library).run(next) { request -> client.call(node, request) } }
+                    ?: BrinkWatchPrivateResult.Unavailable
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+              catch (_: Exception) { BrinkWatchPrivateResult.Finished(BrinkWatchTransferOutcome.Failed("Reconnect your phone to resume the copy")) }
+                else BrinkWatchPrivateResult.Unavailable
+            when (privateResult) {
+                BrinkWatchPrivateResult.Continue -> { BrinkWatchDownloads.schedule(applicationContext); return@withContext Result.success() }
+                is BrinkWatchPrivateResult.Finished -> {
+                    if (privateResult.outcome is BrinkWatchTransferOutcome.Complete) {
+                        if (publish(next, privateResult.outcome.bytes)) BrinkWatchSync.schedule(applicationContext)
+                        continue
+                    }
+                    if (privateResult.outcome == BrinkWatchTransferOutcome.Stopped) { library.partFileFor(next).delete(); continue }
+                    val text = BrinkWatchDownloadPolicy.failureText(privateResult.outcome).orEmpty()
+                    if (BrinkWatchDownloadPolicy.retryable(privateResult.outcome, runAttemptCount)) {
+                        library.updateDownload(next) { it.copy(state = BrinkWatchDownloadState.Queued, failure = text) }
+                        return@withContext Result.retry()
+                    }
+                    library.updateDownload(next) { it.copy(state = BrinkWatchDownloadState.Failed, failure = text) }; continue
+                }
+                BrinkWatchPrivateResult.Unavailable -> {
+                    if (!BrinkWearText.isHttpsUrl(next.audioUrl)) {
+                        library.updateDownload(next) { it.copy(state = if (runAttemptCount < 4) BrinkWatchDownloadState.Queued else BrinkWatchDownloadState.Failed,
+                            failure = "Keep the phone connected and download this episode on the phone first") }
+                        return@withContext if (runAttemptCount < 4) Result.retry() else Result.success()
+                    }
+                    // A private part is never appended to an independently fetched publisher enclosure.
+                    if (next.transferDigest.isNotEmpty()) {
+                        library.partFileFor(next).delete()
+                        library.updateDownload(next) { it.copy(transferDigest = "", transferSize = 0, downloadedBytes = 0) }
+                    }
+                }
+            }
             val handle = BrinkWatchNetwork.highBandwidth(applicationContext, BrinkWatchDownloadPolicy.NETWORK_TIMEOUT_MS)
             if (handle == null) {
                 // Wear routes small traffic over the phone's Bluetooth proxy; podcast audio waits for Wi-Fi or LTE.
-                library.update(next.id) { it.copy(state = BrinkWatchDownloadState.Queued, failure = "Waiting for Wi-Fi") }
+                library.updateDownload(next) { it.copy(state = BrinkWatchDownloadState.Queued, failure = "Waiting for Wi-Fi") }
                 return@withContext if (runAttemptCount + 1 < BrinkWatchDownloadPolicy.MAX_ATTEMPTS) Result.retry() else {
-                    library.update(next.id) { it.copy(state = BrinkWatchDownloadState.Failed, failure = "Connect your watch to Wi-Fi and retry") }
+                    library.updateDownload(next) { it.copy(state = BrinkWatchDownloadState.Failed, failure = "Connect your watch to Wi-Fi and retry") }
                     Result.success()
                 }
             }
@@ -86,40 +122,40 @@ class BrinkWatchDownloadWorker(context: Context, params: WorkerParameters) : Cor
                 catch (_: IOException) { BrinkWatchTransferOutcome.Failed("Connection lost") }
             when (outcome) {
                 is BrinkWatchTransferOutcome.Complete -> {
-                    val audio = library.audioFile(next.id)
-                    if (library.find(next.id) == null) { library.partFile(next.id).delete(); continue }
-                    if (!library.partFile(next.id).renameTo(audio)) {
-                        library.update(next.id) { it.copy(state = BrinkWatchDownloadState.Failed, failure = "Could not save the file") }
-                        continue
-                    }
-                    library.update(next.id) { it.copy(state = BrinkWatchDownloadState.Ready, downloadedBytes = outcome.bytes, totalBytes = outcome.bytes, failure = "") }
+                    if (publish(next, outcome.bytes)) BrinkWatchSync.schedule(applicationContext)
                 }
                 BrinkWatchTransferOutcome.Stopped -> {
-                    if (library.find(next.id) == null) { library.partFile(next.id).delete(); continue }
+                    if (library.find(next.id) == null) { library.partFileFor(next).delete(); continue }
                     return@withContext Result.retry()
                 }
                 else -> {
                     val text = BrinkWatchDownloadPolicy.failureText(outcome).orEmpty()
                     if (BrinkWatchDownloadPolicy.retryable(outcome, runAttemptCount)) {
-                        library.update(next.id) { it.copy(state = BrinkWatchDownloadState.Queued, failure = text) }
+                        library.updateDownload(next) { it.copy(state = BrinkWatchDownloadState.Queued, failure = text) }
                         return@withContext Result.retry()
                     }
-                    library.update(next.id) { it.copy(state = BrinkWatchDownloadState.Failed, failure = text) }
+                    library.updateDownload(next) { it.copy(state = BrinkWatchDownloadState.Failed, failure = text) }
                 }
             }
         }
         Result.retry()
     }
 
+    private fun publish(episode: BrinkWatchEpisode, bytes: Long): Boolean {
+        val saved = library.publishDownloaded(episode, bytes)
+        if (!saved) library.updateDownload(episode) { if (it.replica == episode.replica) it.copy(state = BrinkWatchDownloadState.Failed, failure = "Could not save the file") else it }
+        return saved
+    }
+
     private fun download(episode: BrinkWatchEpisode, network: Network): BrinkWatchTransferOutcome {
-        library.update(episode.id) { it.copy(state = BrinkWatchDownloadState.Downloading, failure = "") }
-        val directory = library.partFile(episode.id).parentFile
+        library.updateDownload(episode) { it.copy(state = BrinkWatchDownloadState.Downloading, failure = "") }
+        val directory = library.partFileFor(episode).parentFile
         val transfer = BrinkWatchTransfer(
-            stopped = { isStopped || library.find(episode.id) == null },
+            stopped = { isStopped || library.find(episode.id)?.replica != episode.replica },
             hasSpace = { incoming -> BrinkWatchStoragePolicy.allows(incoming, library.savedBytes(episode.id), directory?.usableSpace ?: 0) },
-            progress = { done, total -> library.update(episode.id) { it.copy(downloadedBytes = done, totalBytes = total) } },
+            progress = { done, total -> library.updateDownload(episode) { if (it.replica == episode.replica) it.copy(downloadedBytes = done, totalBytes = total) else it } },
         )
-        return transfer.run(library.partFile(episode.id)) { from -> open(network, episode.audioUrl, from) }
+        return transfer.run(library.partFileFor(episode)) { from -> open(network, episode.audioUrl, from) }
     }
 
     private fun open(network: Network, url: String, fromByte: Long): BrinkWatchResponse {

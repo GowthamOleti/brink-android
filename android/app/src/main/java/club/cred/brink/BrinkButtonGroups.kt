@@ -18,6 +18,7 @@ internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modi
     lastMenu: @Composable () -> Unit = {}) {
     val sources = remember(actions.size) { List(actions.size) { MutableInteractionSource() } }
     val tint = MaterialTheme.colorScheme.secondaryContainer
+    val labelContext = androidx.compose.ui.platform.LocalContext.current
     ButtonGroup(modifier = modifier.width((actions.size * 56).dp),
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
         horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -40,11 +41,11 @@ internal fun BrinkIconActionGroup(actions: List<BrinkIconAction>, modifier: Modi
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer),
                         shapes = IconButtonDefaults.shapes(shape = shape, pressedShape = pressedShape), interactionSource = sources[index],
                         modifier = Modifier.fillMaxWidth().height(48.dp)
-                            .then(if (frosted) Modifier.brinkFrostedSurface(shape, tint) else Modifier)) { Icon(action.icon, action.label) }
+                            .then(if (frosted) Modifier.brinkFrostedSurface(shape, tint) else Modifier)) { Icon(action.icon, brinkUiLabel(labelContext, action.label)) }
                     if (index == actions.lastIndex) lastMenu()
                 }
             }, menuContent = { state ->
-                DropdownMenuItem(text = { Text(action.label) }, enabled = action.enabled,
+                DropdownMenuItem(text = { Text(brinkUiLabel(labelContext, action.label)) }, enabled = action.enabled,
                     onClick = { state.dismiss(); action.onClick() })
             })
         }

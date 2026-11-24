@@ -51,6 +51,17 @@ class BrinkTranscriptPresentationTest {
         assertTrue(doc.paragraphs.all { it.phrases.joinToString(" ") { phrase -> phrase.text }.length <= 600 })
         assertEquals(text, doc.paragraphs.flatMap { it.phrases }.joinToString(" ") { it.text })
     }
+    @Test fun unspacedPublisherTextIsBoundedAndRetainsItsOriginalCue() {
+        val text = "あ".repeat(599) + "𠮷" + "日本語".repeat(430)
+        val doc = BrinkTranscriptPresentation.build(listOf(TranscriptCue(1100, 9000, text), TranscriptCue(9000, 9200, "अबअगला")))
+        val fragments = doc.paragraphs.flatMap { it.phrases }.filter { it.cueIndex == 0 }
+        assertTrue(fragments.size > 1)
+        assertTrue(fragments.all { it.text.length <= 600 && !it.text.last().isHighSurrogate() && !it.text.first().isLowSurrogate() && it.startMs == 1100L })
+        assertEquals(text, fragments.joinToString("") { it.text })
+        assertEquals(0, doc.activeCueAt(8999))
+        assertEquals(1, doc.activeCueAt(9000))
+        assertEquals(0, doc.paragraphForCue(0))
+    }
     @Test fun phraseCharacterRangesMatchBlogTextIncludingInterCueSpaces() {
         val doc = BrinkTranscriptPresentation.build(listOf(TranscriptCue(0, 1000, "One two"), TranscriptCue(1000, 2000, "Three four")))
         val paragraph = doc.paragraphs.single()

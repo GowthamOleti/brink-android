@@ -43,23 +43,23 @@ Already implemented (do not rebuild): see "Already implemented" in the handoff p
 | N14 | Show archived episodes by default | **Implemented B3** (global default + per-show chip) | `showArchivedDefault` |
 | N15 | Suggested folders (auto-group followed shows) | **Implemented B3** (on-device, by shared category; upstream uses a server) | `podcasts/view/folders/SuggestedFolders*` |
 | N16 | Auto-archive "include starred" and inactive-show rules | Already implemented (Retention: include liked, archive inactive) | `autoArchiveIncludesStarred`, `autoArchiveInactive` |
-| P20 | Show website, podroll (`podcast:podroll`) and network links | **Implemented B3** (website, funding, podroll entries with feed URLs; networks need a directory service) | `PodcastFragment.kt` |
+| P20 | Show website, podroll (`podcast:podroll`) and network links | **Implemented B3** (website, funding, podroll and publisher-network entries with feed URLs; GUID-only networks need a resolver) | `PodcastFragment.kt` |
 | L11 | Episode artwork vs show artwork, per screen | **Implemented B3** (Home, player, Up Next, lists) | `artworkConfiguration` |
 | L12 | Refresh all artwork | **Implemented B3** | `AppearanceSettingsPage.kt` |
 | L13 | Dark mode / follow system, alternate app icons | **Implemented B7**: monochrome System/Light/Dark theme; Settings → Appearance → App icon switches between four launcher aliases (Brink, Black, White, Graphite) | `AndroidManifest.xml` activity-aliases, `BrinkAppIcons` |
 | L14 | Widget dynamic colour, dark Up Next | **Implemented B7**: dark Up Next; opt-in "Wallpaper colours for widgets" (Android 12+, off by default so the baseline stays monochrome) | `BrinkWidgetColors`, `BrinkPlayerWidgetProvider` |
-| L15 | Translations and adaptive tablet/foldable layouts | **Partial B7**: tablet/landscape layouts (readable list column, centred player and floating chrome; Library grid adapts by cell size). Translations not done: about 1,700 inline English strings need extracting to resources first | `BrinkLayout` in `BrinkApp.kt` |
+| L15 | Translations and adaptive tablet/foldable layouts | **Partial B7 + 10 November**: tablet/landscape layouts; per-app language selection; 603 extracted UI strings plus shell labels and 19 partial translated locale variants. Brink-specific and dynamic copy retains English fallback | `BrinkLayout` in `BrinkApp.kt` |
 
 ### Batch 4 — storage, data and files
 | ID | Feature | Status | Upstream evidence |
 |---|---|---|---|
 | L01 | Choose download storage (internal/SD) and move downloads | **Implemented B7**: new downloads go to the chosen volume; "Move existing downloads" downloads each saved episode again into the new location (DownloadManager owns file paths), in bounded pages, skipping Up Next and the playing episode | `BrinkDownloads.relocate` |
-| L03 | Background refresh on/off and "notify on refresh" | **Implemented B4** (background refresh switch; refresh-progress notification not adopted: it needs a data-sync foreground service) | `backgroundRefreshPodcasts`, `notifyRefreshPodcast` |
+| L03 | Background refresh on/off and "notify on refresh" | **Implemented B4** (background refresh switch and opt-in ordinary silent refresh-progress notification; no foreground-service requirement) | `backgroundRefreshPodcasts`, `notifyRefreshPodcast` |
 | L04 | Warn before streaming on mobile data | **Implemented B4** (Stream / Download / Cancel) | `warnOnMeteredNetwork` |
 | L06 | OPML import from URL | **Implemented B4** | `OnboardingImportOpmlUrl.kt` |
 | N17 | "Import from another app" guided migration (Apple Podcasts, Castbox, Spotify-style OPML guidance) | **Implemented B4** (instructions for 9 sources, file or link import) | `onboarding/import/OnboardingImportFrom.kt` |
 | L08 | Local file rename, custom artwork, file sort | **Implemented B4** (rename, artwork ≤5 MB copied privately, 6 sorts, delete) | `cloud/AddFilePage.kt`, `cloudSortOrder` |
-| N18 | Delete local file after playing | **Implemented B4** (while Brink is open) | `deleteLocalFileAfterPlaying` |
+| N18 | Delete local file after playing | **Implemented B4 + 10 November** (background maintenance; protected private-file cleanup in 32-preview pages) | `deleteLocalFileAfterPlaying` |
 | L10 | Video podcasts, PiP, audio-only toggle | **Implemented B4** (session video surface, picture-in-picture with auto-enter on Android 12+, play video as audio) | `player/view/video/*`, `audioOnly` |
 
 ### Batch 5 — transcripts, bookmarks and sharing
@@ -67,11 +67,11 @@ Already implemented (do not rebuild): see "Already implemented" in the handoff p
 |---|---|---|---|
 | D05 | Share transcript passage; passage to bookmark | **Implemented B5** (active paragraph; system selection keeps copy/share of any text) | `TranscriptViewModel.kt` |
 | D06 | Edit transcript excerpt on a bookmark | **Implemented B5** | `BookmarkTranscriptEditPage.kt` |
-| D07 | Bookmark sort per context (player / show / profile / episode) | **Implemented B5** (Bookmarks screen and episode sheet remembered separately; Brink has no show-page bookmark list) | `*BookmarksSortType` |
+| D07 | Bookmark sort per context (player / show / profile / episode) | **Implemented B5 + 10 November**: player, episode details, show and Library bookmark browsers have four independent portable sorts; old combined sort migrates additively | `*BookmarksSortType` |
 | N19 | Bookmark deep-link actions (add / rename / delete / show from notification) | **Implemented B5** (headphone bookmark notification: Add a note, Delete; Bookmarks launch target) | `AddBookmarkDeepLink`, `ChangeBookmarkTitleDeepLink`, `DeleteBookmarkDeepLink` |
 | D08 | Timestamped share links and inbound app links | **Implemented B5** (`brink://episode` with feed, guid/audio, start and end; publisher link with media-fragment time; inbound links open the episode with Play from, never autoplay; verified HTTPS links still need a Brink domain) | Custom scheme works locally; verified HTTPS links need a Brink domain |
 | D09 | Visual share cards (show, episode) | **Implemented B5** (square, story, landscape PNG via FileProvider) | `reimagine/*` |
-| D10 | Clip editor with audio/video export and aspect ratios | **Implemented B7**: range editor, preview, audio (.m4a), video (.mp4: square card with progress bar, H.264 720×720 at 2 fps + AAC), link and card exports | `BrinkClipVideo` |
+| D10 | Clip editor with audio/video export and aspect ratios | **Implemented B7**: range editor, preview, audio (.m4a), video (.mp4: square 720×720, story 720×1280 or landscape 1280×720 card with progress bar, H.264 at 2 fps + AAC), link and card exports | `BrinkClipVideo` |
 | N20 | QR code for share links | **Implemented B5** (ZXing core, Apache 2.0; host test decodes the code) | `modules/services/qr` |
 
 ### Batch 6 — stats, integrations and companion surfaces
@@ -81,11 +81,11 @@ Already implemented (do not rebuild): see "Already implemented" in the handoff p
 | A04 | Yearly listening recap, computed on-device | **Implemented B6** (hours, days, episodes, top shows, biggest day; story card share) | `endofyear/*` |
 | N21 | Google Engage SDK "Continue listening" clusters | **Implemented B6** (publishes up to 5 in-progress episodes; appears only after Google enrols the app) | `modules/features/engage/*` |
 | N22 | In-app review prompt (Play In-App Review) | **Implemented B6** (after 5 finished episodes and 7 days, at most every 120 days; Rate Brink in About) | `modules/features/appreview/*` |
-| A10 | Tasker plugin (play, pause, queue, sleep timer and more) | **Implemented B6** (play, pause, toggle, skip, sleep 15/30/60, cancel sleep; no library-changing actions) | `modules/features/taskerplugin` |
+| A10 | Tasker plugin (play, pause, queue, sleep timer and more) | **Implemented B6** (play, pause, toggle, skip, sleep 15/30/60, cancel sleep, next episode, mark played, like/unlike, cycle speed, bookmark and end playback) | `modules/features/taskerplugin` |
 | N23 | Voice assistant / play-from-search intent | Already implemented (MEDIA_PLAY_FROM_SEARCH and Android Auto voice) | `PlayFromSearchDeepLink`, `AssistantDeepLink` |
 | A05 | Google Cast using the Default Media Receiver | **Implemented B8**: Media3 `CastPlayer` wraps the local ExoPlayer and moves Up Next and the position to and from the Cast device. Session, notification, persistence and widgets keep one player. A Cast button sits in the player top bar. Silence trim and boost are phone-only | `BrinkCast.kt` |
-| A07 | Dedicated Android Automotive build | **Implemented (build)** — `:automotive` module on the shared MediaLibraryService/browse tree, `automotiveApp` media descriptor, no launcher, parked-only `APPLICATION_PREFERENCES` settings (follow podcasts, playback, downloads, licences), no sign-in. Car acceptance, in-browse empty-library hint and API<33 notification gating pending (docs/ANDROID_TV_AUTOMOTIVE_2026_11_09.md) | `automotive/*` |
-| A06 | Wear OS app | **Partial W1** (phone remote: now playing, play/pause, skip, read-only Up Next; up to 5 saved episodes downloaded over Wi-Fi/LTE and played on the watch; no library/auth handoff or progress write-back until a sync channel exists) | `wear/*`, `account/watchsync/WatchSync.kt` — see `docs/ANDROID_WEAR_OS_2026_11_09.md` |
+| A07 | Dedicated Android Automotive build | **Implemented (build)** — `:automotive` module on the shared MediaLibraryService/browse tree, `automotiveApp` media descriptor, no launcher, parked-only `APPLICATION_PREFERENCES` settings (follow podcasts, playback, downloads, licences), no sign-in. Empty-library setup resolution and all-API ordinary notification gating implemented 10 November. Car acceptance pending (docs/ANDROID_TV_AUTOMOTIVE_2026_11_09.md) | `automotive/*` |
+| A06 | Wear OS app | **Partial W2, 10 November**: phone remote and actionable Up Next; paired-phone paged podcasts/folders/playlists/liked/downloads/history browser; five offline watch episodes; speed, trim, boost, sleep and volume; Tile/complication; explicit position handoff to phone. Automatic conflict-resolving sync for saved watch episodes and private-download copying are implemented with host tests; complete library replication and hardware acceptance remain open (see `docs/ANDROID_PAIRED_WATCH_2026_11_10.md`) | `wear/*`, `account/watchsync/WatchSync.kt` — see `docs/ANDROID_WEAR_OS_2026_11_09.md` |
 | A08 | Android TV app | **Implemented (build)** — `:tv` module: leanback launcher + banner, Compose for TV library, search, show, episode and now playing on the shared service and BrinkViewModel; Cast inert on TV. TV acceptance pending | `tv/*` |
 
 ### Sweep 2 additions (upstream screen inventory, 9 Nov)
@@ -101,7 +101,7 @@ Already implemented (do not rebuild): see "Already implemented" in the handoff p
 | N32 | Per-playlist automatic download limit | **Implemented B4** (first 5/10/20/40/100 or all matching) | `playlists/DownloadLimitPage.kt` | 4 |
 | N33 | Storage usage and manual cleanup (delete played / unplayed / in-progress downloads, include starred) | **Implemented B4** (usage, free space, cleanup with include-liked, clear stream/artwork caches) | `settings/ManualCleanupPage.kt`, `StorageSettingsPage.kt` | 4 |
 | N34 | Playback-issue help sheet and Help & feedback with log export | **Implemented B7**: player "Help" next to Retry, Settings → Help & feedback with tips and a diagnostics file (version, device, settings, this app's recent log with URLs removed; no podcasts or history) | `BrinkHelp.kt` | 6 |
-| N35 | Smart playlist media-type rule (audio / video) | **Implemented B4** (video inferred from media URL) | `playlists/smart/MediaTypeRulePage.kt` | 4 |
+| N35 | Smart playlist media-type rule (audio / video) | **Implemented B4 + 10 November** (declared enclosure MIME takes precedence over URL-extension inference) | `playlists/smart/MediaTypeRulePage.kt` | 4 |
 | — | Blogs (follow blogs read aloud) | Source-present, rollout unverified | `profile/blogs/*` | — |
 
 ## 2. Needs a Brink backend or third-party agreement
@@ -113,14 +113,18 @@ Already implemented (do not rebuild): see "Already implemented" in the handoff p
 | D01 | Global episode search | **Implemented B8**: Apple's public episode search (no key, no backend) adds "Episodes from all podcasts" under library results. Tapping one opens it through the publisher feed, like a share link | `BrinkRemoteEpisodes`, `BrinkRepository.searchEpisodes` |
 | D02 | Curated lists, networks, staff picks, trending, recommendations, onboarding interests (N24) | Editorial/recommendation service |
 | D03 | Read and submit show ratings | Ratings service |
-| D11 | Share and receive curated podcast lists | Hosted list pages |
-| N25 | Daily reminders / recommendations notifications | Recommendation source |
+| D11 | Share and receive curated podcast lists | **Backend-free portable version implemented 10 November**: selected/folder OPML sharing, incoming content-URI preview and import. Hosted/editorial list pages remain service dependent. |
+| N25 | Daily reminders / recommendations notifications | **Local daily reminder implemented 10 November**, with time/permission/settings controls. Editorial recommendations still need a source. |
 | — | Episode Chat, generated chapters, generated transcripts, fingerprint timing | LLM/ASR service; upstream feature-flagged |
 | A09 | Sonos | **Partial B8**: "Play on Sonos" over the local network. SSDP discovery and UPnP AVTransport send the publisher HTTPS audio plus metadata and position; play/pause, ±seek, and stop-and-continue-on-phone. Plain sockets reach private LAN IPs only on port 1400, so app cleartext stays off. The official Sonos-app integration (SMAPI) still needs the Sonos partner programme and a Brink service | `BrinkSonos.kt` |
 | A11 | Web / desktop player | Sync service + separate client |
 
 ## 3. Out of scope as Pocket Casts business features
 Plus/Patron billing and upsells, ads, referrals and promo codes, win-back offers, marketing opt-in banners, What's New dot, crash-report/analytics toggles (only relevant if Brink adds telemetry). Free-tier gating does not apply: Brink keeps every feature available.
+
+## 10 November continuation
+
+Several additional groups are implemented and host-tested: publisher network/MIME, clip formats, background file cleanup, portable list sharing, complete bounded OPML imports, language resources, missing settings, Tasker actions, Automotive setup and Wear controls/browsing/handoff/surfaces. Full implementation and validation receipt: [ANDROID_ON_DEVICE_PARITY_2026_11_10.md](ANDROID_ON_DEVICE_PARITY_2026_11_10.md). The two explicit paired-watch sync/transfer gaps do not inherently require a backend; do not misclassify them as service dependencies.
 
 ## Recommended order
 Batches 1 → 2 → 3 → 4 → 5 → 6, one validated packet at a time, following the handoff's verification receipt (host tests, lint, debug APK, release AAB, Pixel install). Cast, Wear OS and TV are separate projects inside batch 6. Section 2 starts only after a backend decision.

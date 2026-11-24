@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0. Adapted from Automattic/pocket-casts-android 154161cf16c31208406043d6fcf6c0188cb13bc8. Pocket Casts contributors. Modifications copyright (c) 2026 Gowtham Oleti. Exact adapted source is bundled with the app. -->
+<resources>
+    <string name="brink_ui_about_4efca0" formatted="false">Σχετικά</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Ενέργειες</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Προσαρμογή υπολειπόμενου χρόνου</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Προηγμένα</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Όλα</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Όλα τα podcasts</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Εμφάνιση</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Αρχειοθέτηση</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Αρχειοθέτηση αδρανών επεισοδίων</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Αρχειοθέτηση παιγμένων επεισοδίων</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Αυτόματη αρχειοθέτηση</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Αυτόματη λήψη</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Αυτόματη αναπαραγωγή</string>
+    <string name="brink_ui_back_76900f" formatted="false">Πίσω</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Σήματα</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Ήχος επιβεβαίωσης σελιδοδείκτη</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Σελιδοδείκτες</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Ακύρωση</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Κεφάλαια</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Επίλεξε φάκελο</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Επίλεξε podcasts</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Εκκαθάριση όλων</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Εκκαθάριση Επόμενο</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Κλείσιμο παίκτη</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Συνέχεια</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Συνέχεια ακρόασης</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Δημιουργία αποκόμματος</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Διαγραφή</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Διαγραφή φακέλου</string>
+    <string name="brink_ui_done_11a676" formatted="false">Έγινε</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Λήψη</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Λήψεις</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Διάρκεια</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Όριο επεισοδίων</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Σύνδεσμος επεισοδίου</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Επεισόδια</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Επιδιόρθωση λήψεων</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Όνομα φακέλου</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Φάκελοι</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Ακολούθησε</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Ομαδοποίηση επεισοδίων</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Χειριστήρια ακουστικών</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Εισαγωγή</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Εισαγωγή podcasts</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Σε εξέλιξη</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Έξυπνη συνέχιση αναπαραγωγής</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Κράτα την οθόνη ενεργή</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Διάταξη</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Διαχείριση λήψεων</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Επισήμανση ως παιγμένο</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Επισήμανση ως παιγμένο</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Επισήμανση ως μη αναπαραγμένο</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Περισσότερες ενέργειες</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Περισσότερα</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Μετακίνηση</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Όνομα</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Νέα επεισόδια</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Νέος φάκελος</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Επόμενο επεισόδιο</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Κανένα</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Όχι τώρα</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Ειδοποιήσεις</string>
+    <string name="brink_ui_play_436e61" formatted="false">Αναπαραγωγή</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Αναπαραγωγή επεισοδίου</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Παίξε τελευταίο</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Παίξε επόμενο</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Αναπαραγωγή πάνω από τις ειδοποιήσεις</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Αναπαραγωγή</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Ταχύτητα αναπαραγωγής</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Παιγμένο</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Πρόγραμμα αναπαραγωγής</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Προεπισκόπηση</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Απόρρητο</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Πολιτική απορρήτου</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Ανανέωση τώρα</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Αφαίρεση από το Επόμενο</string>
+    <string name="brink_ui_retry_942087" formatted="false">Επανάληψη</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Αποθήκευση</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Επιλογή</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Ρυθμίσεις</string>
+    <string name="brink_ui_share_29887a" formatted="false">Κοινοποίηση</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Κοινοποίηση επεισοδίου</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Εμφάνιση αρχειοθετημένων</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Αποσύνδεση</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Αναδρομή</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Μετάβαση εμπρός</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Ταξινόμηση επεισοδίων</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Αποθηκευτικός χώρος</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Ροή</string>
+    <string name="brink_ui_support_be9194" formatted="false">Υποστήριξη</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Θέμα</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Σήμερα</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Μεταγραφή</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Αποαρχειοθέτηση</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Δεν έχει παιχτεί</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Σάρωση σε Επόμενο</string>
+    <string name="brink_ui_following_344b42" formatted="false">Ακολουθώ</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Ιστορία</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Αρχική</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Βιβλιοθήκη</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Παύση</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Προφίλ</string>
+    <string name="brink_ui_search_49c266" formatted="false">Αναζήτηση</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Επόμενο</string>
+</resources>

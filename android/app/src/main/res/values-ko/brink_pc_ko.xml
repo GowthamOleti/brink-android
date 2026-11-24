@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0. Adapted from Automattic/pocket-casts-android 154161cf16c31208406043d6fcf6c0188cb13bc8. Pocket Casts contributors. Modifications copyright (c) 2026 Gowtham Oleti. Exact adapted source is bundled with the app. -->
+<resources>
+    <string name="brink_ui_about_4efca0" formatted="false">소개</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">작업</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">재생목록에 추가</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">남은 시간 조정</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">고급</string>
+    <string name="brink_ui_all_a52ace" formatted="false">모두</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">모든 팟캐스트</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">디자인</string>
+    <string name="brink_ui_archive_66f480" formatted="false">아카이빙</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">에피소드를 아카이빙할까요?</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">비활성 에피소드 아카이빙</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">재생한 에피소드 아카이빙</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">자동 아카이빙</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">자동 다운로드</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">자동 재생</string>
+    <string name="brink_ui_back_76900f" formatted="false">뒤로</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">배지</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">북마크 확인 소리</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">북마크</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">취소</string>
+    <string name="brink_ui_chapters_983137" formatted="false">챕터</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">폴더 선택</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">팟캐스트 선택</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">지우기</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">모두 지우기</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">다음 차례 지우기</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">플레이어 닫기</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">검색 닫기</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">계속</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">계속 듣기</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">클립 만들기</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">사용자 정의 순서</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">삭제</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">폴더 삭제</string>
+    <string name="brink_ui_done_11a676" formatted="false">완료</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">다운로드</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">다운로드</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">지속시간</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">에피소드 상세 정보</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">에피소드 한도</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">에피소드 링크</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">에피소드를 사용할 수 없음</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">에피소드</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">다운로드 문제 해결하기</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">폴더 이름</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">폴더</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">팔로우하기</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">에피소드 그룹화</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">헤드폰 제어 기능</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">가져오기</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">팟캐스트 가져오기</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">진행 중</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">지능형 재생 재개</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">활성 상태로 화면 유지</string>
+    <string name="brink_ui_layout_a51190" formatted="false">레이아웃</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">다운로드 관리</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">재생됨으로 표시</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">재생됨 표시</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">재생 안 됨 표시</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">추가 작업</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">더 보기</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">이동</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">이름</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">새 에피소드</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">새 폴더</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">새 재생목록</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">다음 에피소드</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">결과 없음</string>
+    <string name="brink_ui_none_dc937b" formatted="false">없음</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">지금 안 함</string>
+    <string name="brink_ui_notifications_788011" formatted="false">알림</string>
+    <string name="brink_ui_older_03281c" formatted="false">이전</string>
+    <string name="brink_ui_play_436e61" formatted="false">재생</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">에피소드 재생</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">마지막 재생</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">다음 재생</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">연속 재생 알림</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">재생</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">재생 속도</string>
+    <string name="brink_ui_played_900b1e" formatted="false">재생됨</string>
+    <string name="brink_ui_player_64aee8" formatted="false">플레이어</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">재생목록 이름</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">재생목록</string>
+    <string name="brink_ui_preview_324b13" formatted="false">미리보기</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">개인정보</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">개인정보 취급방침</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR 코드</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">최근 검색 항목</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">지금 새로 고침</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">다음 차례에서 제거</string>
+    <string name="brink_ui_retry_942087" formatted="false">다시 시도</string>
+    <string name="brink_ui_save_1509f5" formatted="false">저장</string>
+    <string name="brink_ui_select_2a7802" formatted="false">선택</string>
+    <string name="brink_ui_settings_74a883" formatted="false">설정</string>
+    <string name="brink_ui_share_29887a" formatted="false">공유</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">에피소드 공유</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">아카이빙됨 표시</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">로그아웃</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">뒤로 건너뛰기</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">앞으로 건너뛰기</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">스마트 재생목록</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">에피소드 정렬</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">저장 공간</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">스트리밍</string>
+    <string name="brink_ui_support_be9194" formatted="false">지원</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">테마</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">제목</string>
+    <string name="brink_ui_today_2b065c" formatted="false">오늘</string>
+    <string name="brink_ui_transcript_721164" formatted="false">대본</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">아카이빙 취소</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">재생 안 됨</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">다음 차례 살짝 밀기</string>
+    <string name="brink_ui_website_b5a229" formatted="false">웹사이트</string>
+    <string name="brink_ui_following_344b42" formatted="false">팔로우 중</string>
+    <string name="brink_ui_history_0e7696" formatted="false">역사</string>
+    <string name="brink_ui_home_3a7869" formatted="false">홈</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">라이브러리</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">일시 중지</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">프로필</string>
+    <string name="brink_ui_search_49c266" formatted="false">검색</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">다음 차례</string>
+</resources>

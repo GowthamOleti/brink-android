@@ -7,7 +7,8 @@ import androidx.media3.session.SessionCommand
 internal object BrinkQueueHistoryCommands {
     const val RESTORE = "club.cred.brink.queueHistory.RESTORE"
     val restore = SessionCommand(RESTORE, Bundle.EMPTY)
-    fun arguments(value: BrinkQueueHistoryResolved) = Bundle().apply {
+    fun arguments(value: BrinkQueueHistoryResolved, action: BrinkQueueHistoryAction) = Bundle().apply {
         putString("entry", value.header.id); putString("generation", value.generation); putLong("epoch", value.restoreEpoch)
+        putString("action", action.name)
     }
 }

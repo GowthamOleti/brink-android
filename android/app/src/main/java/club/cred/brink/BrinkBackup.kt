@@ -69,9 +69,9 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 text(show, "title", "show title", 20_000)
                 for (key in listOf("publisher", "category", "description", "feedUrl", "artworkUrl", "link", "fundingUrl")) text(show, key, key, if (key == "description") 500_000 else 20_000, false)
                 for (key in listOf("link", "fundingUrl")) if (show.optString(key).isNotEmpty() && BrinkShowLinksPolicy.web(show.optString(key)).isEmpty()) fail(key, "must be an https link")
-                if (show.has("podroll")) {
-                    val rows = show.opt("podroll") as? JSONArray ?: fail("podroll", "must be a list")
-                    if (rows.length() > BrinkShowLinksPolicy.MAX_PODROLL || BrinkShowLinksPolicy.podroll(rows).size != rows.length()) fail("podroll", "has invalid recommendations")
+                for (key in listOf("podroll", "publisherFeeds")) if (show.has(key)) {
+                    val rows = show.opt(key) as? JSONArray ?: fail(key, "must be a list")
+                    if (rows.length() > BrinkShowLinksPolicy.MAX_PODROLL || BrinkShowLinksPolicy.podroll(rows).size != rows.length()) fail(key, "has invalid recommendations")
                 }
                 remote(show.optString("feedUrl"), "feed URL", true)
                 remote(show.optString("artworkUrl"), "show artwork", true)
@@ -100,6 +100,8 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                         fail("season number", "must be a positive integer")
                     number(episode, "publishedAt", "publication date", required = false)
                     if (episode.has("artwork")) number(episode, "artwork", "episode artwork", Int.MAX_VALUE.toLong())
+                    val mime = text(episode, "mimeType", "media type", 100, false)
+                    if (mime.isNotEmpty() && BrinkMediaTypePolicy.normalize(mime) != mime) fail("mimeType", "must be a supported audio/video media type")
                     for (key in listOf("artworkUrl", "feedUrl", "link", "chaptersUrl")) remote(text(episode, key, key, 20_000, false), key, true)
                     strings(array(episode, "transcripts", "transcripts", 100, false), "transcripts", 20_000).forEach { remote(it, "transcript URL") }
                     val chapters = array(episode, "chapters", "chapters", 10_000, false)

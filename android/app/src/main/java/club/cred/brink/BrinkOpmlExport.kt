@@ -54,7 +54,7 @@ internal object BrinkOpmlExport {
                 Subscription(header.optString("title"), header.optString("feedUrl"))
             }
             val count = file.bufferedWriter(Charsets.UTF_8).use { output ->
-                write(output, subscriptions, ::checkSnapshot)
+                write(output, subscriptions, checkActive = ::checkSnapshot)
             }.also { checkSnapshot() }
             task.ensureActive()
             app.contentResolver.openOutputStream(destination, "wt")?.use { output ->
@@ -75,11 +75,14 @@ internal object BrinkOpmlExport {
     }
 
     /** Pure streaming writer. Owns neither the Writer nor the subscription sequence. */
-    internal fun write(output: Writer, subscriptions: Sequence<Subscription>, checkActive: () -> Unit = {}): Int {
+    internal fun write(output: Writer, subscriptions: Sequence<Subscription>, title: String = "Brink subscriptions", checkActive: () -> Unit = {}): Int {
         val seen = HashSet<String>()
         var characters = 0
         checkActive()
-        output.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<opml version=\"2.0\">\n<head><title>Brink subscriptions</title></head>\n<body>\n")
+        require(title.isNotBlank() && title.length <= 200)
+        output.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<opml version=\"2.0\">\n<head><title>")
+        attribute(output, title, checkActive)
+        output.write("</title></head>\n<body>\n")
         subscriptions.forEach { subscription ->
             checkActive()
             val feed = subscription.feedUrl.trim()

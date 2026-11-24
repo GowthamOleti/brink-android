@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.SystemClock
@@ -59,8 +61,8 @@ internal fun BrinkBedtimeSheet(timer: BrinkSleepTimerState, settings: BrinkSleep
             secondaryContainer = container, onSecondaryContainer = androidx.compose.ui.graphics.Color.White)
     }
     MaterialTheme(colorScheme = darkColors) {
-    BrinkPlaybackModalSheet("Bedtime", onDismiss) { dismiss ->
-        if (timer.active) item { BrinkSettingsSection("Current timer", "Playback stops automatically when this timer finishes.") {
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_bedtime_57f8d3), onDismiss) { dismiss ->
+        if (timer.active) item { BrinkSettingsSection(stringResource(R.string.brink_ui_current_timer_9f9a34), stringResource(R.string.brink_ui_playback_stops_automatically_when_this_timer_finis_86567d)) {
             Column(Modifier.padding(16.dp)) {
             Text(when (timer.mode) {
                 BrinkSleepMode.Time -> timestamp((remaining + 999) / 1000 * 1000)
@@ -70,7 +72,7 @@ internal fun BrinkBedtimeSheet(timer: BrinkSleepTimerState, settings: BrinkSleep
             }, style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp))
             if (timer.mode == BrinkSleepMode.Time) {
-                Text("Audio fades gently during the final five seconds.", style = MaterialTheme.typography.bodySmall,
+                Text(stringResource(R.string.brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 BrinkBedtimeActionGroup(listOf(
                     BedtimeAction("+1 minute", enabled) { feedback(BrinkHaptic.Selection); onAddMinutes(1) },
@@ -86,10 +88,10 @@ internal fun BrinkBedtimeSheet(timer: BrinkSleepTimerState, settings: BrinkSleep
                 BedtimeAction("Cancel timer", enabled) { feedback(BrinkHaptic.ToggleOff); onCancel(); dismiss() },
             ), Modifier.padding(top = 16.dp))
             }
-            BrinkSettingsSwitch("Change timer", "Choose a new duration or ending", showSetup, enabled) { showSetup = it }
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_change_timer_0a3f68), stringResource(R.string.brink_ui_choose_a_new_duration_or_ending_5c0d38), showSetup, enabled) { showSetup = it }
         } }
         if (!timer.active || showSetup) {
-            item { BrinkSettingsSection("Duration", "Choose a preset or set a custom countdown.") {
+            item { BrinkSettingsSection(stringResource(R.string.brink_ui_duration_4fc52a), stringResource(R.string.brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8)) {
                 BrinkBedtimeActionGroup(listOf(15, 30, 60).map { minutes ->
                     BedtimeAction(if (minutes == 60) "1 hour" else "$minutes min", canStart) { startMinutes(minutes, dismiss) }
                 }, Modifier.padding(16.dp))
@@ -103,7 +105,7 @@ internal fun BrinkBedtimeSheet(timer: BrinkSleepTimerState, settings: BrinkSleep
                         onSettingsChange { it.copy(customMinutes = customMinutes) }
                     }, onStart = { onSettingsChange { it.copy(customMinutes = customMinutes) }; startMinutes(customMinutes, dismiss) })
             } }
-            item { BrinkSettingsSection("Episode & chapter endings", "Stop at a natural break instead of a set time.") {
+            item { BrinkSettingsSection(stringResource(R.string.brink_ui_episode_chapter_endings_c43780), stringResource(R.string.brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a)) {
                 BrinkBedtimeStepper("End of episodes", "In $episodes ${if (episodes == 1) "episode" else "episodes"}",
                     canStart, episodes > 1, episodes < 240,
                     onDecrease = { episodes--; onSettingsChange { it.copy(episodeCount = episodes) } },
@@ -120,9 +122,9 @@ internal fun BrinkBedtimeSheet(timer: BrinkSleepTimerState, settings: BrinkSleep
                     modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             } }
         }
-        item { BrinkSettingsSection("Restart options", "Choose how Bedtime starts again.") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_restart_options_b11f88), stringResource(R.string.brink_ui_choose_how_bedtime_starts_again_5167d2)) {
             if (!timer.active && timer.lastMode != BrinkSleepMode.Off) {
-                BrinkSettingsAction("Restart previous timer", "Use your last Bedtime timer", Icons.Default.RestartAlt, canStart) {
+                BrinkSettingsAction(stringResource(R.string.brink_ui_restart_previous_timer_b640e5), stringResource(R.string.brink_ui_use_your_last_bedtime_timer_f8b96a), Icons.Default.RestartAlt, canStart) {
                     feedback(BrinkHaptic.Confirm); onRestart(); dismiss()
                 }
             }
@@ -131,7 +133,7 @@ internal fun BrinkBedtimeSheet(timer: BrinkSleepTimerState, settings: BrinkSleep
             BrinkPlaybackSwitch("Shake to restart", if (hasShakeSensor) "Reset an active countdown to its original duration by shaking your phone."
                 else "Shake restart is unavailable on this device.", settings.shakeToRestart,
                 enabled && (hasShakeSensor || settings.shakeToRestart)) { value -> onSettingsChange { it.copy(shakeToRestart = value) } }
-            if (!enabled) Text("Bedtime controls are unavailable while your library is loading or restoring.",
+            if (!enabled) Text(stringResource(R.string.brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a),
                 modifier = Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } }
     }
@@ -174,9 +176,9 @@ private fun BrinkBedtimeActionGroup(actions: List<BedtimeAction>, modifier: Modi
                     shapes = ButtonDefaults.shapes(shape = shape, pressedShape = shape),
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).animateWidth(sources[index], 4.dp),
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 12.dp)) {
-                    Text(action.label, textAlign = TextAlign.Center)
+                    Text(brinkUiLabel(action.label), textAlign = TextAlign.Center)
                 }
-            }, menuContent = { menu -> DropdownMenuItem(text = { Text(action.label) }, enabled = action.enabled,
+            }, menuContent = { menu -> DropdownMenuItem(text = { Text(brinkUiLabel(action.label)) }, enabled = action.enabled,
                 onClick = { menu.dismiss(); action.onClick() }) })
         }
     }

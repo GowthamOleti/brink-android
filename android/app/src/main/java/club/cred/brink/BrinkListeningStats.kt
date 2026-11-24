@@ -233,15 +233,33 @@ internal class BrinkListeningStatsRecorder(private val context: Context, private
     private val buffer = ArrayList<BrinkStatsDelta>()
     private var lastFlush = SystemClock.elapsedRealtime()
     private var closed = false
+    private var collecting = false
+    private val preferences = BrinkStorage.preferences(context, "brink-native")
+    private val settingsListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == null || key == BrinkLibrarySettingsStore.KEY) readCollectionSetting()
+    }
+    private fun readCollectionSetting() {
+        BrinkPersistenceExecutor.submit { BrinkLibrarySettingsStore(context).snapshot().collectDetailedStats }.whenComplete { value, error ->
+            if (error == null) handler.post {
+                if (!closed && collecting != value) {
+                    collecting = value == true; sampleWall = 0; sampleId = null
+                    buffer.clear(); pendingSkip = 0; pendingAutoSkip = 0; autoSkipNext = false
+                    handler.removeCallbacks(tick)
+                    if (collecting && player.isPlaying) handler.postDelayed(tick, 5_000)
+                }
+            }
+        }
+    }
     // The sampler runs only while audio is playing; a paused player costs nothing.
-    private val tick = object : Runnable { override fun run() { if (!closed && player.isPlaying) { sample(); handler.postDelayed(this, 5_000) } } }
-    init { player.addListener(this); if (player.isPlaying) handler.postDelayed(tick, 5_000) }
+    private val tick = object : Runnable { override fun run() { if (!closed && collecting && player.isPlaying) { sample(); handler.postDelayed(this, 5_000) } } }
+    init { preferences.registerOnSharedPreferenceChangeListener(settingsListener); readCollectionSetting(); player.addListener(this); if (player.isPlaying) handler.postDelayed(tick, 5_000) }
 
     /** The service calls this right before seeking past an intro or outro. */
     fun markAutoSkip() { autoSkipNext = true }
 
     private fun showId() = player.currentMediaItem?.mediaMetadata?.extras?.getString("brink.showId")
     private fun sample(boundary: Boolean = false) {
+        if (!collecting) { sampleWall = 0; sampleId = null; pendingSkip = 0; pendingAutoSkip = 0; return }
         val now = SystemClock.elapsedRealtime()
         val id = player.currentMediaItem?.mediaId
         val position = player.currentPosition.coerceAtLeast(0)
@@ -263,7 +281,7 @@ internal class BrinkListeningStatsRecorder(private val context: Context, private
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         sample(boundary = !isPlaying)
         handler.removeCallbacks(tick)
-        if (isPlaying && !closed) handler.postDelayed(tick, 5_000)
+        if (isPlaying && !closed && collecting) handler.postDelayed(tick, 5_000)
     }
     override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
         if (reason == Player.DISCONTINUITY_REASON_SEEK && oldPosition.mediaItemIndex == newPosition.mediaItemIndex) {
@@ -277,7 +295,7 @@ internal class BrinkListeningStatsRecorder(private val context: Context, private
     }
     override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) { sampleWall = 0; sampleId = null }
     fun release() {
-        closed = true; handler.removeCallbacks(tick); player.removeListener(this)
+        closed = true; preferences.unregisterOnSharedPreferenceChangeListener(settingsListener); handler.removeCallbacks(tick); player.removeListener(this)
         sample(boundary = true); if (buffer.isNotEmpty()) flush()
     }
 }

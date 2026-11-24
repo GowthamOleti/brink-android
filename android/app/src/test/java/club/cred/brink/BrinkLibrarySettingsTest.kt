@@ -8,6 +8,24 @@ import java.io.File
 import java.util.Locale
 
 class BrinkLibrarySettingsTest {
+    @Test fun smallLibraryPresentationUsesFollowCountAndExcludesImportedAudio() {
+        val shows = listOf("one", "two", "three", "four")
+        for (count in 0..shows.size) {
+            val followed = shows.take(count).toSet()
+            assertEquals(count in 1..3, BrinkLibraryPolicy.hasFewFollowedShows(followed))
+            assertEquals(count in 1..3, BrinkLibraryPolicy.hasFewFollowedShows(followed + "local-files"))
+        }
+    }
+
+    @Test fun hidingPlayedShowsKeepsNewFeedsAndFindsUnplayedEpisodesBeyondThePreviewWindow() {
+        assertFalse(BrinkLibraryPolicy.hasOnlyPlayedEpisodes(emptySequence(), emptySet(), emptySet()))
+        assertTrue(BrinkLibraryPolicy.hasOnlyPlayedEpisodes(sequenceOf("played", "archived"), setOf("played"), setOf("archived")))
+        val completed = (0 until 130).map { "e$it" }.toSet()
+        assertFalse(BrinkLibraryPolicy.hasOnlyPlayedEpisodes((0..130).asSequence().map { "e$it" }, completed, emptySet()))
+        var inspected = 0
+        assertFalse(BrinkLibraryPolicy.hasOnlyPlayedEpisodes(generateSequence(0) { it + 1 }.map { "e$it" }, emptySet(), emptySet()) { inspected++ })
+        assertEquals(1, inspected)
+    }
     private fun episode(id: String, show: String, date: Long) = Episode(id, show, id, show, "", "https://example.com/$id.mp3", 60, "", 0, publishedAt = date)
     private fun show(id: String, title: String, category: String = "", vararg episodes: Episode) = Show(id, title, "", category, "", 0, episodes.toList(), "https://example.com/$id")
 
@@ -31,6 +49,17 @@ class BrinkLibrarySettingsTest {
         assertEquals("gb", BrinkLibrarySettings(region = "gb").storefront(Locale.US))
         assertEquals("us", BrinkLibrarySettings().storefront(Locale.US))
         assertEquals("in", BrinkLibrarySettings().storefront(Locale.ENGLISH))
+    }
+
+    @Test fun showBookmarkSortIsIndependentPortableAndAdditiveForExistingBackups() {
+        val settings = BrinkLibrarySettings(bookmarkSortLibrary = BrinkBookmarkSort.Oldest,
+            bookmarkSortEpisode = BrinkBookmarkSort.Timestamp, bookmarkSortShow = BrinkBookmarkSort.Newest)
+        assertEquals(settings, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(settings)))
+        val old = BrinkLibrarySettingsCodec.encode(settings).apply { remove("bookmarkSortShow") }
+        assertEquals(BrinkBookmarkSort.Newest, BrinkLibrarySettingsCodec.decode(old).bookmarkSortShow)
+        for (invalid in listOf("Unknown", 4, JSONObject.NULL)) {
+            assertTrue(runCatching { BrinkLibrarySettingsCodec.decode(JSONObject().put("bookmarkSortShow", invalid)) }.isFailure)
+        }
     }
 
     @Test fun factsAndBadgesUseTheEpisodeWindow() {

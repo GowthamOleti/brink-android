@@ -119,6 +119,8 @@ internal object BrinkReviewPrompt {
 /** Tasker / Locale plugin actions. Playback controls only: nothing that deletes, archives or edits the library. */
 internal enum class BrinkTaskerAction(val label: String) {
     Play("Play"), Pause("Pause"), Toggle("Play or pause"), SkipForward("Skip forward"), SkipBack("Skip back"),
+    NextEpisode("Next episode"), MarkPlayed("Mark current episode as played"), Like("Like or unlike current episode"),
+    Speed("Cycle playback speed"), Bookmark("Bookmark current position"), EndPlayback("End current playback"),
     Sleep15("Sleep timer: 15 minutes"), Sleep30("Sleep timer: 30 minutes"), Sleep60("Sleep timer: 60 minutes"), CancelSleep("Cancel sleep timer");
     companion object {
         const val EXTRA_BUNDLE = "com.twofortyfouram.locale.intent.extra.BUNDLE"
@@ -148,7 +150,7 @@ class BrinkTaskerEditActivity : ComponentActivity() {
                                 setResult(RESULT_OK, Intent().putExtra(BrinkTaskerAction.EXTRA_BUNDLE, BrinkTaskerAction.bundle(action))
                                     .putExtra(BrinkTaskerAction.EXTRA_BLURB, action.label))
                                 finish()
-                            }, content = { Text(action.label) })
+                            }, content = { Text(brinkUiLabel(action.label)) })
                         }
                     }
                 }
@@ -159,31 +161,62 @@ class BrinkTaskerEditActivity : ComponentActivity() {
 
 /** Tasker fires this; playback commands go through the shared media session like widget buttons. */
 class BrinkTaskerFireReceiver : BroadcastReceiver() {
+    companion object { private val connections = BrinkWidgetCommandGate(2) }
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != BrinkTaskerAction.FIRE) return
         val action = BrinkTaskerAction.parse(intent.getBundleExtra(BrinkTaskerAction.EXTRA_BUNDLE)) ?: return
         val app = context.applicationContext
         if (BrinkStorage.restoring) return
-        val pending = goAsync()
+        val epoch = BrinkStorage.restoreEpoch()
+        val lease = connections.acquire() ?: return
+        val pending = try { goAsync() } catch (_: Exception) { lease.close(); return }
         when (action) {
             BrinkTaskerAction.Sleep15, BrinkTaskerAction.Sleep30, BrinkTaskerAction.Sleep60, BrinkTaskerAction.CancelSleep -> {
-                BrinkPersistenceExecutor.mutate(app, BrinkStorage.restoreEpoch()) {
+                BrinkPersistenceExecutor.mutate(app, epoch) {
                     when (action) {
                         BrinkTaskerAction.Sleep15 -> BrinkSleepStore.startMinutes(app, 15)
                         BrinkTaskerAction.Sleep30 -> BrinkSleepStore.startMinutes(app, 30)
                         BrinkTaskerAction.Sleep60 -> BrinkSleepStore.startMinutes(app, 60)
                         else -> BrinkSleepStore.cancel(app)
                     }
-                }.whenComplete { _, _ -> pending.finish() }
+                }.whenComplete { _, _ -> lease.close(); pending.finish() }
                 return
             }
             else -> Unit
         }
         val future = runCatching { MediaController.Builder(app, SessionToken(app, ComponentName(app, BrinkPlaybackService::class.java))).buildAsync() }
-            .getOrElse { pending.finish(); return }
+            .getOrElse { lease.close(); pending.finish(); return }
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        var closed = false
+        var timeout: Runnable? = null
+        fun finish() {
+            if (closed) return
+            closed = true; timeout?.let(main::removeCallbacks)
+            MediaController.releaseFuture(future); lease.close(); pending.finish()
+        }
+        timeout = Runnable { finish() }.also { main.postDelayed(it, 8_000) }
         future.addListener({
+            if (closed) return@addListener
             try {
                 val player = future.get()
+                if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) { finish(); return@addListener }
+                val media = when (action) {
+                    BrinkTaskerAction.NextEpisode -> BrinkMediaAction.NextEpisode
+                    BrinkTaskerAction.MarkPlayed -> BrinkMediaAction.MarkPlayed
+                    BrinkTaskerAction.Like -> BrinkMediaAction.Like
+                    BrinkTaskerAction.Speed -> BrinkMediaAction.Speed
+                    else -> null
+                }
+                val sent = when {
+                    media != null -> player.sendCustomCommand(BrinkMediaActionCommands.command(media), Bundle.EMPTY)
+                    action == BrinkTaskerAction.Bookmark -> player.currentMediaItem?.mediaId?.let { id ->
+                        player.sendCustomCommand(BrinkEpisodeCommands.command, BrinkEpisodeCommands.args(BrinkEpisodeCommand.Bookmark, id, epoch))
+                    }
+                    action == BrinkTaskerAction.EndPlayback -> player.sendCustomCommand(BrinkEpisodeCommands.command,
+                        BrinkEpisodeCommands.args(BrinkEpisodeCommand.EndPlayback, null, epoch))
+                    else -> null
+                }
+                if (sent != null) { sent.addListener({ finish() }, ContextCompat.getMainExecutor(app)); return@addListener }
                 when (action) {
                     BrinkTaskerAction.Play -> { if (player.playbackState == Player.STATE_IDLE) player.prepare(); player.play() }
                     BrinkTaskerAction.Pause -> player.pause()
@@ -192,10 +225,8 @@ class BrinkTaskerFireReceiver : BroadcastReceiver() {
                     BrinkTaskerAction.SkipBack -> player.seekBack()
                     else -> Unit
                 }
-            } catch (_: Exception) { } finally {
-                // Give the session a moment to receive the command before releasing the controller.
-                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ MediaController.releaseFuture(future); pending.finish() }, 1_500)
-            }
+                main.postDelayed({ finish() }, 1_500)
+            } catch (_: Exception) { finish() }
         }, ContextCompat.getMainExecutor(app))
     }
 }

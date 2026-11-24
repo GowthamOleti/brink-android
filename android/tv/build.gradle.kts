@@ -29,13 +29,7 @@ android {
         targetSdk = 36
         versionCode = 20_000_000 + phoneVersionCode
         versionName = "$phoneVersionName-tv"
-        // Shared phone code reads BuildConfig.GOOGLE_WEB_CLIENT_ID (Drive sign-in). Mirrors :app.
-        val googleWebClientId = providers.gradleProperty("brink.googleWebClientId")
-            .orElse(providers.environmentVariable("BRINK_GOOGLE_WEB_CLIENT_ID")).orElse("").get().trim()
-        require(googleWebClientId.isEmpty() || googleWebClientId.matches(Regex("[0-9]+-[a-z0-9]+\\.apps\\.googleusercontent\\.com"))) {
-            "brink.googleWebClientId must be a Web OAuth client ID ending in .apps.googleusercontent.com"
-        }
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
+
     }
 
     sourceSets {
@@ -66,7 +60,7 @@ android {
         }
     }
 
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true }
 
     lint {
         // Shared phone sources are linted by :app. Here, focus on TV manifest/quality checks.
@@ -79,9 +73,6 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:22.0.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     // Keep in step with :app's dependencies: the shared sources compile against all of them.
-    implementation("androidx.credentials:credentials:1.6.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
-    implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
     implementation("com.google.zxing:core:3.5.3")
     implementation("com.google.android.play:review-ktx:2.0.2")
@@ -93,6 +84,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.window)
     implementation("dev.chrisbanes.haze:haze-blur:2.1.0")
     implementation(libs.androidx.compose.icons)
     implementation(libs.androidx.lifecycle.compose)
@@ -136,8 +128,12 @@ abstract class BundlePocketCastsUiSources : DefaultTask() {
 }
 val bundlePocketCastsUiSources = tasks.register<BundlePocketCastsUiSources>("bundlePocketCastsUiSources") {
     sourceFiles.from(fileTree("../app/src/main/java/club/cred/brink/thirdparty") { include("*.kt") })
+    sourceFiles.from(fileTree("../app/src/main/res") { include("values*/brink_pc_*.xml") })
     outputDirectory.set(layout.buildDirectory.dir("generated/pocketcasts-ui-assets"))
 }
 androidComponents.onVariants { variant ->
     variant.sources.assets?.addGeneratedSourceDirectory(bundlePocketCastsUiSources, BundlePocketCastsUiSources::outputDirectory)
 }
+
+// All distribution targets use the same externally supplied upload identity.
+apply(from = rootProject.file("gradle/brink-release-signing.gradle"))

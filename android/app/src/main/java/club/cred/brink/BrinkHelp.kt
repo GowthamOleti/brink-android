@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.app.DownloadManager
 import android.content.Context
 import android.os.Build
@@ -64,22 +66,22 @@ internal object BrinkDiagnostics {
 /** Shared by Settings → Help & feedback and the player's "Having trouble?" link. */
 @Composable
 internal fun BrinkHelpContent(state: BrinkState, model: BrinkViewModel) {
-    BrinkSettingsSection("Playback problems", state.playbackError ?: "No playback error right now") {
+    BrinkSettingsSection(stringResource(R.string.brink_ui_playback_problems_6c25a4), state.playbackError ?: "No playback error right now") {
         BrinkDiagnostics.tips(state.playbackError).forEach { tip ->
             ListItem(content = { Text(tip, style = MaterialTheme.typography.bodyMedium) }, leadingContent = { Icon(Icons.Default.TipsAndUpdates, null) },
                 colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
         }
-        if (state.playbackError != null) BrinkSettingsAction("Retry playback", "", Icons.Default.Refresh, state.connected) { model.retryPlayback() }
+        if (state.playbackError != null) BrinkSettingsAction(stringResource(R.string.brink_ui_retry_playback_090c88), "", Icons.Default.Refresh, state.connected) { model.retryPlayback() }
     }
-    BrinkSettingsSection("Feedback") {
-        BrinkSettingsAction("Share diagnostics", "App version, device, settings and recent app log. No podcasts or listening history.",
+    BrinkSettingsSection(stringResource(R.string.brink_ui_feedback_aac77d)) {
+        BrinkSettingsAction(stringResource(R.string.brink_ui_share_diagnostics_f6f1db), stringResource(R.string.brink_ui_app_version_device_settings_and_recent_app_log_no__9be322),
             Icons.Default.BugReport, !state.sharing) { model.shareDiagnostics() }
         val context = androidx.compose.ui.platform.LocalContext.current
-        BrinkSettingsAction("Help on the web", "Guides and contact details", Icons.Default.HelpOutline) { openBrinkLink(context, "https://www.gowthamoleti.com/brink") }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_help_on_the_web_4b56e1), stringResource(R.string.brink_ui_guides_and_contact_details_4d5b94), Icons.Default.HelpOutline) { openBrinkLink(context, "https://www.gowthamoleti.com/brink") }
     }
 }
 
 @Composable
 internal fun BrinkPlaybackHelpSheet(state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
-    BrinkPlaybackModalSheet("Having trouble?", onDismiss) { _ -> item { BrinkHelpContent(state, model) } }
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_having_trouble_446322), onDismiss) { _ -> item { BrinkHelpContent(state, model) } }
 }

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0. Adapted from Automattic/pocket-casts-android 154161cf16c31208406043d6fcf6c0188cb13bc8. Pocket Casts contributors. Modifications copyright (c) 2026 Gowtham Oleti. Exact adapted source is bundled with the app. -->
+<resources>
+    <string name="brink_ui_about_4efca0" formatted="false">Acerca de</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Acciones</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Añadir a playlist</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Ajustar tiempo restante</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Avanzado</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Todo</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Todos los podcasts</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Apariencia</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Archivo</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">¿Archivar episodio?</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Archivar episodios inactivos</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archivar episodios reproducidos</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Archivar automáticamente</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Descargar automáticamente</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Reproducción automática</string>
+    <string name="brink_ui_back_76900f" formatted="false">Volver</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Insignias</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Sonido de confirmación para marcadores</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Marcadores</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Cancelar</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Capítulos</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Elegir carpeta</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Elegir podcasts</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Borrar</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Ver todo</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Borrar A continuación</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Cerrar reproductor</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Cerrar búsqueda</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Continuar</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Seguir escuchando</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Crear clip</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Orden personalizado</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Eliminar</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Eliminar carpeta</string>
+    <string name="brink_ui_done_11a676" formatted="false">Listo</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Descargar</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Descargas</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Duración</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Información del episodio</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Límite de episodio</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Enlace del episodio</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Episodio no disponible</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Episodios</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Solucionar descargas</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Nombre de la carpeta</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Carpetas</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Seguir</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Agrupar episodios</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Controles de los auriculares</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Importar</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Importar pódcasts</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">En progreso</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Reanudación inteligente de la reproducción</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Mantener la pantalla activa</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Diseño</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Gestionar descargas</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Marcar como reproducido</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Marcar como reproducido</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Marcar como no reproducido</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Más acciones</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Más</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Mover</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Nombre</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nuevos episodios</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Nueva carpeta</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Nueva playlist</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Siguiente episodio</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Sin resultados</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Ninguno</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ahora no</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Avisos</string>
+    <string name="brink_ui_older_03281c" formatted="false">Más antiguos</string>
+    <string name="brink_ui_play_436e61" formatted="false">Reproducir</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Reproducir episodio</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Reproducir último</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Reproducir siguiente</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Reproducir por encima de las notificaciones</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Reproducción</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Velocidad de reproducción</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Reproducido</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Reproductor</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Nombre de la playlist</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Playlists</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Vista previa</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Privacidad</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Política de privacidad</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">Código QR</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Búsquedas recientes</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Actualizar ahora</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Eliminar de A continuación</string>
+    <string name="brink_ui_retry_942087" formatted="false">Reintentar</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Guardar</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Seleccionar</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Ajustes</string>
+    <string name="brink_ui_share_29887a" formatted="false">Compartir</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Compartir episodio</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Mostrar elementos archivados</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Cerrar sesión</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Saltar atrás</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Saltar adelante</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Playlists inteligentes</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Ordenar episodios</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Almacenamiento</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Emitir</string>
+    <string name="brink_ui_support_be9194" formatted="false">Ayuda</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Título</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Hoy</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transcripción</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Desarchivar</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">No se ha reproducido</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Deslizar A Continuación</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Web</string>
+    <string name="brink_ui_following_344b42" formatted="false">Siguiendo</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Historia</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Inicio</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Biblioteca</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Pausa</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Perfil</string>
+    <string name="brink_ui_search_49c266" formatted="false">Buscar</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">A continuación</string>
+</resources>

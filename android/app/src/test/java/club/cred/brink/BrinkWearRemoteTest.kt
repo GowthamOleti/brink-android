@@ -37,6 +37,12 @@ class BrinkWearRemoteTest {
         assertEquals("", state.current!!.audioUrl)
         assertTrue(state.upNext.none { it.downloadable })
     }
+    @Test fun longCanonicalIdsCannotTurnIntoDownloadableOrPlayablePrefixCollisions() {
+        val long = "e".repeat(BrinkWearProtocol.MAX_ID + 1)
+        val state = BrinkWearRemoteMapping.state(widget.copy(episodeId = long), 1f, episode(long), listOf(episode(long + "q")), 1)
+        assertTrue(state.upNext.isEmpty())
+        assertEquals("", state.current!!.audioUrl)
+    }
 
     @Test fun missingPreviewFallsBackToLiveMetadataAndBadSpeedIsClamped() {
         val state = BrinkWearRemoteMapping.state(widget, Float.NaN, null, emptyList(), -4)
@@ -76,7 +82,7 @@ class BrinkWearRemoteTest {
         assertEquals(emptyList<String>(), BrinkWearRemoteMapping.pendingIds(null, null))
     }
 
-    @Test fun manifestRegistersOnlyTheVersionedWearMessagePath() {
+    @Test fun manifestRegistersSeparateVersionedMessageAndRequestPaths() {
         val manifest = generateSequence(File(System.getProperty("user.dir")).absoluteFile) { it.parentFile }
             .flatMap { root -> sequenceOf(File(root, "src/main/AndroidManifest.xml"), File(root, "app/src/main/AndroidManifest.xml")) }
             .first { it.isFile }
@@ -85,12 +91,20 @@ class BrinkWearRemoteTest {
         val services = document.getElementsByTagName("service")
         val service = (0 until services.length).map { services.item(it) as org.w3c.dom.Element }
             .single { it.getAttributeNS(ns, "name") == ".BrinkWearRemoteService" }
-        val actions = service.getElementsByTagName("action")
-        assertEquals(listOf("com.google.android.gms.wearable.MESSAGE_RECEIVED"),
-            (0 until actions.length).map { (actions.item(it) as org.w3c.dom.Element).getAttributeNS(ns, "name") })
-        val data = service.getElementsByTagName("data").item(0) as org.w3c.dom.Element
-        assertEquals("wear", data.getAttributeNS(ns, "scheme"))
-        assertEquals("/brink/wear/v1/", data.getAttributeNS(ns, "pathPrefix"))
+        val filters = service.getElementsByTagName("intent-filter")
+        assertEquals(2, filters.length)
+        val routes = (0 until filters.length).associate { index ->
+            val filter = filters.item(index) as org.w3c.dom.Element
+            assertEquals(1, filter.getElementsByTagName("action").length)
+            assertEquals(1, filter.getElementsByTagName("data").length)
+            val action = filter.getElementsByTagName("action").item(0) as org.w3c.dom.Element
+            val data = filter.getElementsByTagName("data").item(0) as org.w3c.dom.Element
+            assertEquals("wear", data.getAttributeNS(ns, "scheme"))
+            assertEquals("*", data.getAttributeNS(ns, "host"))
+            action.getAttributeNS(ns, "name") to data.getAttributeNS(ns, "pathPrefix")
+        }
+        assertEquals(mapOf("com.google.android.gms.wearable.MESSAGE_RECEIVED" to "/brink/wear/v1/",
+            "com.google.android.gms.wearable.REQUEST_RECEIVED" to "/brink/wear/v2/"), routes)
         assertTrue(BrinkWearProtocol.STATE_REQUEST_PATH.startsWith("/brink/wear/v1/") && BrinkWearProtocol.COMMAND_PATH.startsWith("/brink/wear/v1/"))
     }
 }

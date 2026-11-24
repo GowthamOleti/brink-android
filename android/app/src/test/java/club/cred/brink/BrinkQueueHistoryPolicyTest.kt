@@ -4,6 +4,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkQueueHistoryPolicyTest {
+    @Test fun addingMissingPreservesSnapshotOrderAndSkipsTheCurrentAndQueuedEpisodes() {
+        val saved = listOf("saved-first", "already-queued", "playing", "saved-second", "saved-first")
+        val waiting = listOf("already-queued", "keep-this")
+        assertEquals(listOf("already-queued", "keep-this", "saved-first", "saved-second"),
+            waiting + BrinkQueueHistoryPolicy.missing(saved, waiting, "playing"))
+        assertTrue(BrinkQueueHistoryPolicy.missing(listOf("playing", "already-queued"), waiting, "playing").isEmpty())
+    }
     @Test fun preservesOrderAndEveryIdBeyondTheOldHundredItemBoundary() {
         val ids = (0..150).map { "episode-$it" }
         val pages = BrinkQueueHistoryPolicy.pages(ids)

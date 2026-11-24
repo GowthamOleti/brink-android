@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -90,9 +92,9 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Text("$offline available offline", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     Box {
-                        ActionIcon(Icons.Default.MoreVert, "Manage downloads", enabled = !state.bulkWorking && !state.restoring) { menu = true }
+                        ActionIcon(Icons.Default.MoreVert, stringResource(R.string.brink_ui_manage_downloads_db077d), enabled = !state.bulkWorking && !state.restoring) { menu = true }
                         DropdownMenu(menu, { menu = false }) {
-                            DropdownMenuItem(text = { Text("Fix downloads") }, enabled = state.loaded && !state.restoring && !state.loadFailed,
+                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_fix_downloads_81b6c2)) }, enabled = state.loaded && !state.restoring && !state.loadFailed,
                                 onClick = { feedback(BrinkHaptic.Selection); menu = false; repair = true })
                             BrinkDownloadManagementAction.entries.forEach { action ->
                                 DropdownMenuItem(text = { Text(brinkDownloadManagementLabel(action)) }, enabled = state.downloads.isNotEmpty(),
@@ -100,7 +102,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                             }
                         }
                     }
-                    if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() }, enabled = entries.isNotEmpty() && !state.bulkWorking) { Text("Select") }
+                    if (!selection.active) TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() }, enabled = entries.isNotEmpty() && !state.bulkWorking) { Text(stringResource(R.string.brink_ui_select_2a7802)) }
                 }
                 Text("${Formatter.formatShortFileSize(context, storedBytes)} on this device · Android keeps downloading when Brink is closed.",
                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -127,12 +129,12 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                         supportingContent = if (loadingEpisode) null else ({ Text(if (currentEpisodeRead?.failed == true)
                             "Episode details could not load. Try again." else "Episode information is unavailable in this library.") }),
                         leadingContent = { if (loadingEpisode) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) else Icon(Icons.Default.Download, null) },
-                        trailingContent = if (currentEpisodeRead?.failed == true) ({ ActionIcon(Icons.Default.Refresh, "Retry episode details") { metadataAttempt++ } }) else null)
+                        trailingContent = if (currentEpisodeRead?.failed == true) ({ ActionIcon(Icons.Default.Refresh, stringResource(R.string.brink_ui_retry_episode_details_615b04)) { metadataAttempt++ } }) else null)
                 }
                 Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Text(presentation.label, style = MaterialTheme.typography.labelLarge)
+                            Text(brinkUiLabel(presentation.label), style = MaterialTheme.typography.labelLarge)
                             Text(if (download.recoveredFile) "Recovered local copy" else if (download.automatic) "Automatic download" else "Saved by you", style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (presentation.detail.isNotBlank()) Text(presentation.detail, style = MaterialTheme.typography.bodySmall,
@@ -147,7 +149,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                         } else ActionIcon(if (presentation.phase.cancellable) Icons.Default.Close else Icons.Default.DeleteOutline,
                             if (presentation.phase.cancellable) "Cancel download" else "Remove offline copy") { model.removeDownload(download.episodeId) }
                     }
-                    if (download.status == android.app.DownloadManager.STATUS_PAUSED && download.reason == android.app.DownloadManager.PAUSED_QUEUED_FOR_WIFI && episode != null) TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.downloadNow(episode) }) { Text("Download now · allow mobile data") }
+                    if (download.status == android.app.DownloadManager.STATUS_PAUSED && download.reason == android.app.DownloadManager.PAUSED_QUEUED_FOR_WIFI && episode != null) TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.downloadNow(episode) }) { Text(stringResource(R.string.brink_ui_download_now_allow_mobile_data_9cfc8a)) }
                     if (presentation.phase == PocketDownloadPhase.Downloading) {
                         presentation.progress?.let { progress -> LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
                             ?: LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -176,7 +178,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 (state.resumes[download.episodeId]?.positionMs ?: 0) > 0)
         }
         val bytes = candidates.sumOf { it.bytes.coerceAtLeast(0) }
-        AlertDialog(onDismissRequest = { management = null }, title = { Text("${brinkDownloadManagementLabel(action)}?") },
+        BrinkAlertDialog(onDismissRequest = { management = null }, title = { Text("${brinkDownloadManagementLabel(action)}?") },
             text = { Text("${candidates.size} downloads · ${Formatter.formatShortFileSize(context, bytes)} recorded on this device. " +
                 when (action) {
                     BrinkDownloadManagementAction.RetryFailed -> "Retries use your download network settings."
@@ -187,7 +189,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
             confirmButton = { TextButton(enabled = candidates.isNotEmpty() && !state.bulkWorking && !state.restoring, onClick = {
                 feedback(BrinkHaptic.Confirm); management = null; model.manageDownloads(action)
             }) { Text(brinkDownloadManagementLabel(action)) } },
-            dismissButton = { TextButton(onClick = { management = null }) { Text("Cancel") } })
+            dismissButton = { TextButton(onClick = { management = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared controls have translations; new Brink copy intentionally falls back to English. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="brink_ui_app_language_b8352b" formatted="false">App language</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Device language</string>
+    <string name="brink_ui_following_344b42" formatted="false">Following</string>
+    <string name="brink_ui_history_0e7696" formatted="false">History</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Home</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">New releases</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Pause</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profile</string>
+    <string name="brink_ui_search_49c266" formatted="false">Search</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
+    <string name="brink_ui_resume_listening" formatted="false">Resume listening</string>
+    <string name="brink_ui_open_player" formatted="false">Open player</string>
+    <string name="brink_ui_podcast_show" formatted="false">Podcast show</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Compact player</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Playback controls</string>
+    <string name="brink_ui_widget_description" formatted="false">Resume your podcast, pause, or skip without opening Brink.</string>
+    <string name="brink_publisher_ad_skip">Skip publisher-marked ad</string>
+    <string name="brink_publisher_ad_undo">Undo ad skip</string>
+    <string name="brink_player_prioritize_more_actions">Prioritize More actions</string>
+    <string name="brink_player_prioritize_more_actions_hint">Choose which shortcuts appear first in More.</string>
+    <string name="brink_library_your_podcasts">Your podcasts</string>
+    <string name="brink_library_liked">Liked</string>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="one">%d followed show</item>
+        <item quantity="other">%d followed shows</item>
+    </plurals>
+    <string name="brink_home_filter_releases">Filter releases</string>
+    <string name="brink_home_filter_yesterday">Yesterday</string>
+    <string name="brink_home_filter_this_week">This week</string>
+    <string name="brink_home_filter_priority">Priority</string>
+    <string name="brink_queue_open_inbox">Open Inbox</string>
+    <string name="brink_player_episode_notes">Episode notes</string>
+    <string name="brink_adaptive_close_sheet">Close sheet</string>
+</resources>

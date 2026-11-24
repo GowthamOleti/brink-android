@@ -85,6 +85,12 @@ class BrinkProgress(context: Context) {
         write(transform(current().snapshot), checkpoint = false)
     }
 
+    /** Paired checkpoints write changed rows and completion only, never a whole-library JSON mirror. */
+    internal fun applyPaired(id: String, position: Long, elapsed: Long, completed: Boolean, now: Long) = BrinkStorage.transaction(app) {
+        write(BrinkProgressPolicy.paired(current().snapshot, id, position, elapsed, completed, now),
+            checkpoint = true, mirrorDocument = false)
+    }
+
     private data class Key(val database: Long, val epoch: Long, val revision: Long)
     private class Loaded(val key: Key, val snapshot: ListeningSnapshot) { val revision get() = key.revision }
 
@@ -125,7 +131,7 @@ class BrinkProgress(context: Context) {
         return remember(snapshot, revision)
     }
 
-    private fun write(next: ListeningSnapshot, checkpoint: Boolean) {
+    private fun write(next: ListeningSnapshot, checkpoint: Boolean, mirrorDocument: Boolean = true) {
         val old = current()
         val revision = old.revision + 1
         BrinkStorage.progressTables(app, write = true) { db ->
@@ -136,7 +142,10 @@ class BrinkProgress(context: Context) {
         val mirror = !checkpoint || next.completed != old.snapshot.completed ||
             next.history.firstOrNull()?.episodeId != old.snapshot.history.firstOrNull()?.episodeId ||
             now - lastMirrorAt >= MIRROR_INTERVAL_MS
-        if (mirror) writeDocument(next, revision)
+        if (mirrorDocument && mirror) writeDocument(next, revision)
+        else if (next.completed != old.snapshot.completed) {
+            check(prefs.edit().putStringSet("completed", next.completed).commit()) { "Listening completion could not be saved" }
+        }
         remember(next, revision)
     }
 

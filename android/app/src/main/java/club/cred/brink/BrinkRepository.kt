@@ -18,6 +18,7 @@ class BrinkRepository(context: Context) {
     private val directoryCache = BrinkDirectoryCache<List<Show>>()
     private val episodeSearchCache = BrinkDirectoryCache<List<BrinkRemoteEpisode>>()
     private fun encoded(value: String) = URLEncoder.encode(value, "UTF-8")
+    internal fun normalizedFeedUrl(raw: String): String = https(raw)
     private fun https(raw: String): String {
         val uri = URI(raw.trim())
         require(uri.scheme.equals("https", true) || uri.scheme.equals("http", true)) { "Enter an HTTP or HTTPS feed URL" }
@@ -164,6 +165,10 @@ class BrinkRepository(context: Context) {
     /** Pocket Casts "Import OPML from URL": bounded download, then the same OPML parser as file import. */
     suspend fun opmlFeeds(url: String): List<String> = cancellablePublisherRequest { register ->
         BrinkFeedParser.parseOpml(fetch(url, register))
+    }
+    internal suspend fun newFeed(url: String): Show {
+        val normalized = https(url)
+        return refresh(Show("feed-" + BrinkFeedParser.stableId(normalized), "Podcast", "", "Podcast", "", R.drawable.brink_podcast_placeholder, emptyList(), normalized))
     }
     suspend fun addFeed(url: String): Show = withContext(Dispatchers.IO) {
         val normalized = https(url)

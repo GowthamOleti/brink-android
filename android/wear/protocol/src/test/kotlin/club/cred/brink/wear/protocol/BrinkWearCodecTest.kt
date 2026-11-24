@@ -15,6 +15,51 @@ class BrinkWearCodecTest {
         upNext = List(BrinkWearProtocol.MAX_UP_NEXT) { episode(it + 1) }, upNextTotal = 42, offline = true,
     )
 
+    @Test fun queuedEpisodeRequestsAndResultsAreStrictAndDoNotChangeV1TransportFrames() {
+        val request = BrinkWearPlayEpisode("queued", "current")
+        val bytes = BrinkWearCodec.encodePlayEpisode(request)
+        assertEquals(request, BrinkWearCodec.decodePlayEpisode(bytes))
+        assertTrue(runCatching { BrinkWearCodec.decodePlayEpisode(bytes + byteArrayOf(1)) }.isFailure)
+        assertTrue(runCatching { BrinkWearCodec.decodePlayEpisode(bytes.copyOf(bytes.size - 1)) }.isFailure)
+        assertTrue(runCatching { BrinkWearPlayEpisode("", "current") }.isFailure)
+        assertTrue(runCatching { BrinkWearPlayEpisode("x".repeat(513), "current") }.isFailure)
+        val result = BrinkWearResult(false, "Queue changed")
+        assertEquals(result, BrinkWearCodec.decodeResult(BrinkWearCodec.encodeResult(result)))
+        assertTrue(BrinkWearCodec.isStateRequest(BrinkWearCodec.encodeStateRequest()))
+    }
+
+    @Test fun handoffRejectsOutOfRangeOrMalformedPositions() {
+        val handoff = BrinkWearHandoff("saved", 123_000)
+        val bytes = BrinkWearCodec.encodeHandoff(handoff)
+        assertEquals(handoff, BrinkWearCodec.decodeHandoff(bytes))
+        listOf(bytes + byteArrayOf(0), bytes.copyOf(bytes.size - 1), BrinkWearCodec.encodeCommand(BrinkRemoteCommand.Play)).forEach {
+            assertTrue(runCatching { BrinkWearCodec.decodeHandoff(it) }.isFailure)
+        }
+        assertTrue(runCatching { BrinkWearHandoff("saved", -1) }.isFailure)
+        assertTrue(runCatching { BrinkWearHandoff("saved", 360_000_001) }.isFailure)
+        assertTrue(runCatching { BrinkWearHandoff("saved\n", 0) }.isFailure)
+    }
+
+    @Test fun browsePagesAreCorrelatedBoundedAndStrict() {
+        val request = BrinkWearBrowseRequest(42, BrinkWearProtocol.BROWSE_ROOT, 4)
+        assertEquals(request, BrinkWearCodec.decodeBrowseRequest(BrinkWearCodec.encodeBrowseRequest(request)))
+        val page = BrinkWearBrowsePage(request, listOf(BrinkWearBrowseEntry("folder", "Podcasts"), BrinkWearBrowseEntry(episode = episode(1))), 8)
+        val bytes = BrinkWearCodec.encodeBrowsePage(page)
+        assertEquals(page, BrinkWearCodec.decodeBrowsePage(bytes))
+        listOf(bytes + byteArrayOf(0), bytes.copyOf(bytes.size - 1), BrinkWearCodec.encodeStateRequest()).forEach {
+            assertTrue(runCatching { BrinkWearCodec.decodeBrowsePage(it) }.isFailure)
+        }
+        assertTrue(runCatching { BrinkWearBrowseRequest(1, "root", -1) }.isFailure)
+        assertTrue(runCatching { BrinkWearBrowseRequest(1, "root", 51) }.isFailure)
+        assertTrue(runCatching { BrinkWearBrowsePage(request, page.entries, 4) }.isFailure)
+        assertTrue(runCatching { BrinkWearBrowseEntry("folder", episode = episode(1)) }.isFailure)
+        assertTrue(runCatching { BrinkWearBrowsePage(request, List(5) { BrinkWearBrowseEntry("folder", "Title") }) }.isFailure)
+        val heavy = episode(1).copy(id = "界".repeat(512), title = "界".repeat(200), showTitle = "界".repeat(160),
+            audioUrl = "https://a.example/" + "界".repeat(2000))
+        val worst = BrinkWearBrowsePage(BrinkWearBrowseRequest(1, "界".repeat(1024)), List(4) { BrinkWearBrowseEntry(episode = heavy) })
+        assertTrue(BrinkWearCodec.encodeBrowsePage(worst).size < BrinkWearProtocol.MAX_PAYLOAD_BYTES)
+    }
+
     @Test fun stateRoundTripsExactly() {
         assertEquals(full, BrinkWearCodec.decodeState(BrinkWearCodec.encodeState(full)))
         assertEquals(BrinkRemoteState.EMPTY, BrinkWearCodec.decodeState(BrinkWearCodec.encodeState(BrinkRemoteState.EMPTY)))

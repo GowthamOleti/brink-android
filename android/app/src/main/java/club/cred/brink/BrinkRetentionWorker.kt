@@ -33,7 +33,7 @@ internal object BrinkRetentionMaintenance {
                     // Inactivity rules are time-based and covered by the hourly periodic run.
                     if ((family == "brink-progress" && (key == "completed" || key == null)) ||
                         (family == BrinkArchiveStore.FAMILY && key in setOf("settings", "shows")) ||
-                        (family == "brink-native" && key in setOf("followed", "liked", "bookmarksRevision"))) requestRun(app)
+                        (family == "brink-native" && key in setOf("followed", "liked", "bookmarksRevision", "librarySettings"))) requestRun(app)
                 }
                 listeners.add(listener)
                 BrinkStorage.preferences(app, family).registerOnSharedPreferenceChangeListener(listener)
@@ -45,7 +45,8 @@ internal object BrinkRetentionMaintenance {
     private fun enabled(context: Context): Boolean {
         val store = BrinkArchiveStore(context)
         val settings = store.settings()
-        return settings.played != BrinkArchivePlayed.Never || settings.inactive != BrinkArchiveInactive.Never ||
+        return BrinkLibrarySettingsStore(context).snapshot().deleteFileAfterPlaying ||
+            settings.played != BrinkArchivePlayed.Never || settings.inactive != BrinkArchiveInactive.Never ||
             store.showSettings().values.any { (it.played != null && it.played != BrinkArchivePlayed.Never) ||
                 (it.inactive != null && it.inactive != BrinkArchiveInactive.Never) || it.episodeLimit > 0 }
     }
@@ -198,7 +199,8 @@ internal object BrinkRetentionMaintenance {
             }
         }
         check(prefs.edit().putInt("deleteCursor", pending.second).commit())
-        return page.nextOffset < page.total || limitMore || archivedCount > 0
+        val filesMore = BrinkLocalFileCleanup.runOnce(context, progress.completed, protected)
+        return page.nextOffset < page.total || limitMore || archivedCount > 0 || filesMore
     }
 }
 

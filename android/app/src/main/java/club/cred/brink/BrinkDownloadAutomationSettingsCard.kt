@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -15,38 +17,38 @@ internal fun BrinkDownloadAutomationSettingsCard(settings: BrinkDownloadAutomati
     playlists: List<Pair<String, String>> = emptyList()) {
     val feedback = LocalBrinkFeedback.current
     var choosingPlaylists by remember { mutableStateOf(false) }
-    Text("Offline listening", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.brink_ui_offline_listening_5f59e9), style = MaterialTheme.typography.titleLarge)
     Card {
-        ListItem(headlineContent = { Text("Automatic downloads") }, supportingContent = { Text("Allow background download rules") }, trailingContent = {
+        ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_automatic_downloads_349326)) }, supportingContent = { Text(stringResource(R.string.brink_ui_allow_background_download_rules_27ad66)) }, trailingContent = {
             Switch(settings.enabled, { value -> feedback(BrinkHaptic.Selection); update { it.copy(enabled = value) } })
         })
-        ListItem(headlineContent = { Text("Download latest episode when following") },
-            supportingContent = { Text("Save the newest episode when you follow a show") }, trailingContent = {
+        ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_download_latest_episode_when_following_d07cf2)) },
+            supportingContent = { Text(stringResource(R.string.brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef)) }, trailingContent = {
                 Switch(settings.autoDownloadOnFollow, { value -> feedback(BrinkHaptic.Selection); update { it.copy(autoDownloadOnFollow = value) } })
             })
-        ListItem(headlineContent = { Text("Only while charging") }, supportingContent = { Text("Applies to automatic downloads") }, trailingContent = {
+        ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_only_while_charging_06587d)) }, supportingContent = { Text(stringResource(R.string.brink_ui_applies_to_automatic_downloads_0d13d8)) }, trailingContent = {
             Switch(settings.onlyWhenCharging, { value -> feedback(BrinkHaptic.Selection); update { it.copy(onlyWhenCharging = value) } })
         })
-        ListItem(headlineContent = { Text("Download Up Next automatically") },
-            supportingContent = { Text("Save queued episodes for offline listening") },
+        ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_download_up_next_automatically_dc62a6)) },
+            supportingContent = { Text(stringResource(R.string.brink_ui_save_queued_episodes_for_offline_listening_a4bf1e)) },
             trailingContent = { Switch(settings.autoDownloadUpNext, { value ->
                 feedback(if (value) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff)
                 update { it.copy(autoDownloadUpNext = value) }
             }) })
-        ListItem(headlineContent = { Text("Automatic downloads on Wi-Fi only") },
-            supportingContent = { Text("Manual downloads use the mobile-data setting above") },
+        ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_automatic_downloads_on_wi_fi_only_459215)) },
+            supportingContent = { Text(stringResource(R.string.brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c)) },
             trailingContent = { Switch(settings.wifiOnly, { value ->
                 feedback(if (value) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff)
                 update { it.copy(wifiOnly = value) }
             }) })
-        ListItem(headlineContent = { Text("Clean up played automatic downloads") },
-            supportingContent = { Text("After 24 hours. Keeps manual downloads, likes, bookmarks and episodes in Up Next.") },
+        ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_clean_up_played_automatic_downloads_f20b74)) },
+            supportingContent = { Text(stringResource(R.string.brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928)) },
             trailingContent = { Switch(settings.cleanupPlayed, { value ->
                 feedback(if (value) BrinkHaptic.ToggleOn else BrinkHaptic.ToggleOff)
                 update { it.copy(cleanupPlayed = value) }
             }) })
-        ListItem(headlineContent = { Text("Automatic download limit per show") },
-            supportingContent = { Text("Choose shows from their show settings. Existing downloads are kept when this limit changes.") })
+        ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_automatic_download_limit_per_show_1c884b)) },
+            supportingContent = { Text(stringResource(R.string.brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96)) })
         androidx.compose.foundation.lazy.LazyRow(Modifier.fillMaxWidth().padding(bottom = 16.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(5) { index ->
                 val limit = listOf(1, 2, 3, 5, 10)[index]
@@ -69,6 +71,6 @@ internal fun BrinkDownloadAutomationSettingsCard(settings: BrinkDownloadAutomati
             }
         }
     }
-    Text("Automatic work waits for adequate battery and storage. Android may delay it. Streaming cache is temporary; use Download for a saved offline copy.",
+    Text(stringResource(R.string.brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }

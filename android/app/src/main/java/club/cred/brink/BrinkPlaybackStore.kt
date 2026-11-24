@@ -73,6 +73,7 @@ internal fun episodeMediaItem(context: Context, episode: Episode, localUri: Stri
     // Keep the publisher/imported URI as the durable identity. A download may finish or disappear
     // after this item is queued; BrinkMediaSourceResolver selects the current copy at open time.
     MediaItem.Builder().setMediaId(episode.id).setUri(episode.audio).setCustomCacheKey(episode.id)
+        .apply { BrinkMediaTypePolicy.normalize(episode.mimeType).takeIf { it.isNotEmpty() }?.let(::setMimeType) }
         .setMediaMetadata(MediaMetadata.Builder().setTitle(episode.title).setArtist(episode.showTitle)
             .setExtras(android.os.Bundle().apply { putString("brink.showId", episode.showId) })
             .setArtworkUri(Uri.parse(episode.artworkUrl.ifBlank { "android.resource://${context.packageName}/${episode.artwork}" }))

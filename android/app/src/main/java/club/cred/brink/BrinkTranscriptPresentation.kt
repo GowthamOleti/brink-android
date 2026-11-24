@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import java.text.BreakIterator
+import java.util.Locale
 import java.util.TreeSet
 
 /** A phrase retains the publisher's cue timing; splitting prose never invents word timestamps. */
@@ -44,6 +46,7 @@ internal class BrinkTranscriptDocument(
 /** Off-main presentation work, once per cue list. Playback ticks only binary-search the index. */
 internal object BrinkTranscriptPresentation {
     private val paragraphs = Regex("\\n\\s*\\n")
+    private const val MAX_PARAGRAPH_CHARS = 600
     private val words = Regex("\\S+")
     private data class Edge(val time: Long, val cue: Int, val starts: Boolean)
     private data class Interval(val start: Long, var end: Long, val cue: Int)
@@ -75,13 +78,13 @@ internal object BrinkTranscriptPresentation {
             sections.forEachIndexed { sectionIndex, section ->
                 checkActive()
                 if (sectionIndex > 0) flush()
-                val fragments = proseChunks(section)
+                val fragments = proseChunks(section, checkActive)
                 fragments.forEachIndexed { fragmentIndex, text ->
-                    if (fragmentIndex > 0 || characters + text.length > 600) flush()
+                    if (fragmentIndex > 0 || characters + text.length > MAX_PARAGRAPH_CHARS) flush()
                     if (text.isNotBlank()) {
                         phraseBuffer += BrinkTranscriptPhrase(index, cue.startMs.takeIf { timed }, text)
                         characters += text.length + 1
-                        if (characters >= 340 && text.last() in ".!?") flush()
+                        if (characters >= 340 && text.last() in ".!?。！？।॥") flush()
                     }
                 }
                 if (sectionIndex < sections.lastIndex) flush()
@@ -112,16 +115,36 @@ internal object BrinkTranscriptPresentation {
             LongArray(intervals.size) { intervals[it].end }, IntArray(intervals.size) { intervals[it].cue }, paragraphForCue)
     }
 
-    private fun proseChunks(raw: String): List<String> {
+    private fun proseChunks(raw: String, checkActive: () -> Unit): List<String> {
         val result = ArrayList<String>()
         val chunk = StringBuilder()
         for (match in words.findAll(raw)) {
-            val word = match.value
-            if (chunk.isNotEmpty() && chunk.length + word.length + 1 > 600) {
+            checkActive()
+            val start = match.range.first
+            val end = match.range.last + 1
+            val length = end - start
+            if (chunk.isNotEmpty() && chunk.length + length + 1 > MAX_PARAGRAPH_CHARS) {
                 result += chunk.toString(); chunk.setLength(0)
             }
-            if (chunk.isNotEmpty()) chunk.append(' ')
-            chunk.append(word)
+            if (length > MAX_PARAGRAPH_CHARS) {
+                // A publisher can supply unspaced CJK prose as a single cue. Bound the lazy
+                // paragraph even then, without fabricating timing or bisecting a surrogate.
+                val boundaries = BreakIterator.getCharacterInstance(Locale.ROOT).apply { setText(raw) }
+                var offset = start
+                while (offset < end) {
+                    checkActive()
+                    val limit = minOf(end, offset + MAX_PARAGRAPH_CHARS)
+                    val boundary = if (limit == end) end else boundaries.preceding(limit + 1)
+                    var next = if (boundary > offset) boundary else limit
+                    // A single pathological grapheme may exceed the limit. Still avoid splitting UTF-16.
+                    if (next < end && Character.isLowSurrogate(raw[next])) next--
+                    result += raw.substring(offset, next)
+                    offset = next
+                }
+            } else {
+                if (chunk.isNotEmpty()) chunk.append(' ')
+                chunk.append(raw, start, end)
+            }
         }
         if (chunk.isNotEmpty()) result += chunk.toString()
         return result

@@ -122,6 +122,7 @@ internal fun <T> PocketPodcastGrid(podcasts: List<T>, key: (T) -> Any,
     header: @Composable () -> Unit,
     contentPadding: PaddingValues = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
     minCellSize: androidx.compose.ui.unit.Dp = 96.dp,
+    footer: (@Composable () -> Unit)? = null,
     item: @Composable (T) -> Unit) {
     LazyVerticalGrid(columns = GridCells.Adaptive(minSize = minCellSize),
         contentPadding = contentPadding,
@@ -129,6 +130,7 @@ internal fun <T> PocketPodcastGrid(podcasts: List<T>, key: (T) -> Any,
         modifier = Modifier.fillMaxSize()) {
         item(span = { GridItemSpan(maxLineSpan) }) { header() }
         items(items = podcasts, key = key) { podcast -> item(podcast) }
+        if (footer != null) item(span = { GridItemSpan(maxLineSpan) }) { footer() }
     }
 }
 

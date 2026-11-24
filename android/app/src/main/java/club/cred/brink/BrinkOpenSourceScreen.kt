@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -32,8 +34,8 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
         "ZXing (Apache 2.0)" to "licenses/zxing/LICENSE.txt", "ZXing notices" to "licenses/zxing/NOTICE.txt") + sources }
     LaunchedEffect(Unit) {
         sources = withContext(Dispatchers.IO) {
-            context.assets.list("licenses/pocketcasts/sources").orEmpty().filter { it.endsWith(".kt.txt") }.sorted().map {
-                it.removeSuffix(".kt.txt") to "licenses/pocketcasts/sources/$it"
+            context.assets.list("licenses/pocketcasts/sources").orEmpty().filter { it.endsWith(".kt.txt") || it.endsWith(".xml.txt") }.sorted().map {
+                it.removeSuffix(".txt").removeSuffix(".kt") to "licenses/pocketcasts/sources/$it"
             }
         }
     }
@@ -57,15 +59,15 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
         catch (_: Exception) { error = "This license document could not be loaded." }
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = LocalBrinkPageTopInset.current + 16.dp, bottom = LocalBrinkPageBottomInset.current + 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { TextButton(onClick = { feedback(BrinkHaptic.Press); onBack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null); Text("Back to Settings") } }
-        item { Text("Open source licenses", style = MaterialTheme.typography.headlineSmall) }
-        item { Text("Licences and notices for open-source software included in Brink. Included source files are available below.") }
+        item { TextButton(onClick = { feedback(BrinkHaptic.Press); onBack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null); Text(stringResource(R.string.brink_ui_back_to_settings_ea37ec)) } }
+        item { Text(stringResource(R.string.brink_ui_open_source_licenses_1a1b83), style = MaterialTheme.typography.headlineSmall) }
+        item { Text(stringResource(R.string.brink_ui_licences_and_notices_for_open_source_software_incl_88d6da)) }
         item {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 files.forEachIndexed { index, file -> BrinkSelectionChip(selected = selected == index, onClick = { selected = index }, label = { Text(file.first) }) }
             }
         }
-        item { OutlinedButton(onClick = { feedback(BrinkHaptic.Press); export.launch(files[selected].second.substringAfterLast('/')) }, enabled = document != null) { Text("Save a copy") } }
+        item { OutlinedButton(onClick = { feedback(BrinkHaptic.Press); export.launch(files[selected].second.substringAfterLast('/')) }, enabled = document != null) { Text(stringResource(R.string.brink_ui_save_a_copy_2c2a76)) } }
         error?.let { item { Text(it, color = MaterialTheme.colorScheme.error) } }
         item {
             if (document == null && error == null) CircularProgressIndicator()

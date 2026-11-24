@@ -17,25 +17,29 @@ internal object BrinkMediaActionCommands {
 }
 
 /** Own-UID episode commands used by new-episode notifications and the mini-player menu. */
-internal enum class BrinkEpisodeCommand { Play, PlayNext, PlayLast, Archive, EndPlayback }
+internal enum class BrinkEpisodeCommand { Play, PlayNext, PlayLast, Archive, EndPlayback, Bookmark, PlayFrom }
 
 internal object BrinkEpisodeCommands {
     const val ACTION = "club.cred.brink.episode.COMMAND"
     val command = SessionCommand(ACTION, Bundle.EMPTY)
-    data class Request(val command: BrinkEpisodeCommand, val episodeId: String?, val epoch: Long)
-    fun args(command: BrinkEpisodeCommand, episodeId: String?, epoch: Long) = Bundle().apply {
+    data class Request(val command: BrinkEpisodeCommand, val episodeId: String?, val epoch: Long, val positionMs: Long? = null)
+    fun args(command: BrinkEpisodeCommand, episodeId: String?, epoch: Long, positionMs: Long? = null) = Bundle().apply {
+        require((command == BrinkEpisodeCommand.PlayFrom) == (positionMs != null))
+        positionMs?.let { require(it in 0..360_000_000L); putLong("position", it) }
         putString("command", command.name); putLong("epoch", epoch); if (episodeId != null) putString("id", episodeId)
     }
     fun parse(args: Bundle): Request? = runCatching {
         val keys = args.keySet()
-        if (!keys.containsAll(setOf("command", "epoch")) || !(keys - setOf("command", "epoch", "id")).isEmpty()) return null
+        if (!keys.containsAll(setOf("command", "epoch")) || !(keys - setOf("command", "epoch", "id", "position")).isEmpty()) return null
         val command = BrinkEpisodeCommand.valueOf(args.get("command") as? String ?: return null)
         val epoch = args.get("epoch") as? Long ?: return null
         val id = args.get("id") as String?
         if (epoch < 0) return null
         if (command == BrinkEpisodeCommand.EndPlayback) { if (id != null) return null }
         else if (id == null || id.isBlank() || id.length > 4096) return null
-        Request(command, id, epoch)
+        val position = if (command == BrinkEpisodeCommand.PlayFrom) (args.get("position") as? Long)?.takeIf { it in 0..360_000_000L } ?: return null
+            else { if (args.containsKey("position")) return null; null }
+        Request(command, id, epoch, position)
     }.getOrNull()
 }
 

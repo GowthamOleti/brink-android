@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -24,12 +26,12 @@ internal fun TranscriptPanel(episode: Episode, state: BrinkState, model: BrinkVi
             state.transcriptLoading -> item { BrinkLoadingIndicator() }
             state.transcriptError != null -> item {
                 Text(state.transcriptError)
-                PrimaryAction("Retry", Icons.Default.Refresh) { model.loadTranscript(episode) }
+                PrimaryAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
             }
-            state.transcript.isEmpty() -> item { EmptyCollection("No publisher transcript", "This publisher does not provide a transcript in its feed. You can still read the episode notes.", Icons.Default.Subtitles) }
+            state.transcript.isEmpty() -> item { EmptyCollection(stringResource(R.string.brink_ui_no_publisher_transcript_652bd2), stringResource(R.string.brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041), Icons.Default.Subtitles) }
             else -> {
-                item { OutlinedTextField(value = query, onValueChange = { query = it }, label = { Text("Find in transcript") }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
-                if (matches.isEmpty()) item { Text("No matching text") }
+                item { OutlinedTextField(value = query, onValueChange = { query = it }, label = { Text(stringResource(R.string.brink_ui_find_in_transcript_8e56ce)) }, leadingIcon = { Icon(Icons.Default.Search, null) }, singleLine = true, modifier = Modifier.fillMaxWidth()) }
+                if (matches.isEmpty()) item { Text(stringResource(R.string.brink_ui_no_matching_text_37256f)) }
                 itemsIndexed(matches, key = { index, cue -> "${cue.startMs}-$index" }) { _, cue ->
                     val active by remember(cue, live) { derivedStateOf { live.value >= cue.startMs && live.value < cue.endMs } }
                     Card(onClick = { haptic(false); model.seek(cue.startMs) }, modifier = Modifier.fillMaxWidth(),
@@ -52,8 +54,8 @@ internal fun ChaptersPanel(episode: Episode, state: BrinkState, model: BrinkView
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         when {
             state.chaptersLoading -> item { BrinkLoadingIndicator() }
-            state.chaptersError != null -> item { Text(state.chaptersError); PrimaryAction("Retry", Icons.Default.Refresh) { model.loadChapters(episode) } }
-            state.chapters.isEmpty() -> item { EmptyCollection("No chapters provided", "This publisher has not included chapter markers for this episode.", Icons.Default.Segment) }
+            state.chaptersError != null -> item { Text(state.chaptersError); PrimaryAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadChapters(episode) } }
+            state.chapters.isEmpty() -> item { EmptyCollection(stringResource(R.string.brink_ui_no_chapters_provided_1d1580), stringResource(R.string.brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f), Icons.Default.Segment) }
             else -> itemsIndexed(state.chapters, key = { index, chapter -> "${chapter.startMs}-$index" }) { _, chapter ->
                 Card(onClick = { haptic(false); model.seek(chapter.startMs) }, modifier = Modifier.fillMaxWidth()) {
                     ListItem(headlineContent = { Text(chapter.title) }, supportingContent = { Text(timestamp(chapter.startMs)) }, leadingContent = { Icon(Icons.Default.PlayArrow, null) })

@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -21,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextAlign
 import java.util.Locale
 import kotlin.math.roundToInt
-import kotlinx.coroutines.launch
 
 /** Presentation-only draft; applying never reads whichever episode happens to be current later. */
 private data class PlaybackSheetDraft(
@@ -97,7 +98,7 @@ internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: S
         draft = if (draft.useShow) draft.copy(showSpeed = normalized) else draft.copy(global = draft.global.copy(speed = normalized))
     }
     MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
-    BrinkPlaybackModalSheet("Playback settings", onDismiss, floatingActions = { dismiss ->
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_playback_settings_b62622), onDismiss, floatingActions = { dismiss ->
         BrinkPlaybackApplyToolbar(canEdit, onCancel = dismiss, onApply = {
                     if (!committing) {
                         committing = true
@@ -113,23 +114,23 @@ internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: S
         })
     }) { _ ->
         if (showId != null) item {
-            BrinkSettingsSection("Apply changes to", "Speed and audio effects can be customized for each podcast.") {
+            BrinkSettingsSection(stringResource(R.string.brink_ui_apply_changes_to_f76a83), stringResource(R.string.brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         BrinkSelectionChip(selected = !draft.useShow, onClick = { draft = draft.copy(useShow = false) },
-                            enabled = canEdit, label = { Text("All podcasts") }, modifier = Modifier.heightIn(min = 48.dp))
+                            enabled = canEdit, label = { Text(stringResource(R.string.brink_ui_all_podcasts_e9ac2c)) }, modifier = Modifier.heightIn(min = 48.dp))
                         BrinkSelectionChip(selected = draft.useShow, onClick = { draft = draft.copy(useShow = true) },
-                            enabled = canEdit, label = { Text("This show") }, modifier = Modifier.heightIn(min = 48.dp))
+                            enabled = canEdit, label = { Text(stringResource(R.string.brink_ui_this_show_f6a43d)) }, modifier = Modifier.heightIn(min = 48.dp))
                     }
                     Text(if (draft.useShow) showTitle ?: "This show" else "Defaults for podcasts without custom settings",
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
-        item { BrinkSettingsSection("Playback speed", if (draft.useShow) "For this podcast" else "Default for all podcasts") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_playback_speed_afec2b), if (draft.useShow) "For this podcast" else "Default for all podcasts") {
             BrinkSettingsSpeed(speed, canEdit, ::changeSpeed)
         } }
-        item { BrinkSettingsSection("Audio effects", "Shorten pauses and make quieter voices easier to hear.") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_audio_effects_6f8bfb), stringResource(R.string.brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2)) {
             BrinkPlaybackChoice("Trim silence", trim, BrinkTrimMode.entries, ::brinkTrimModeLabel, canEdit) { choice ->
                 draft = if (draft.useShow) draft.copy(showTrim = choice) else draft.copy(global = draft.global.copy(trimMode = choice))
             }
@@ -137,7 +138,7 @@ internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: S
                 draft = if (draft.useShow) draft.copy(showBoost = value) else draft.copy(global = draft.global.copy(volumeBoost = value))
             }
         } }
-        item { BrinkSettingsSection("Skip buttons", "Choose how far the player jumps backward and forward.") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_skip_buttons_28df8f), stringResource(R.string.brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5)) {
             val intervals = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120)
             if (draft.useShow) BrinkPlaybackSwitch("Use app skip intervals", "Use the defaults set in All podcasts", !draft.customSkip, canEdit) { useDefaults ->
                 draft = draft.copy(customSkip = !useDefaults, skipBack = if (useDefaults) 30 else draft.global.skipBackSeconds,
@@ -153,13 +154,13 @@ internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: S
                 draft = if (draft.useShow) draft.copy(skipForward = it, customSkip = true) else draft.copy(global = draft.global.copy(skipForwardSeconds = it))
             }
         } }
-        if (showId != null) item { BrinkSettingsSection("Intro, outro & resume", "Always applies to ${showTitle ?: "this podcast"}, regardless of the scope selected above.") {
+        if (showId != null) item { BrinkSettingsSection(stringResource(R.string.brink_ui_intro_outro_resume_a4226b), "Always applies to ${showTitle ?: "this podcast"}, regardless of the scope selected above.") {
             val endings = listOf(0, 15, 30, 45, 60, 90, 120, 180, 300, 600)
             BrinkPlaybackChoice("Skip intro", draft.skipIntro, endings, { if (it == 0) "Off" else "$it seconds" }, canEdit) { draft = draft.copy(skipIntro = it) }
             BrinkPlaybackChoice("Skip outro", draft.skipOutro, endings, { if (it == 0) "Off" else "$it seconds" }, canEdit) { draft = draft.copy(skipOutro = it) }
             BrinkPlaybackSwitch("Resume rewind", "Rewind 5 seconds after a pause longer than 30 seconds", draft.resumeRewind, canEdit) { draft = draft.copy(resumeRewind = it) }
         } }
-        item { BrinkSettingsSection("Headphone controls", "Previous and next commands apply to every podcast, including Bluetooth devices.") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_headphone_controls_47293c), stringResource(R.string.brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede)) {
             BrinkPlaybackChoice("Previous action", draft.global.headphonePrevious, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, canEdit) {
                 draft = draft.copy(global = draft.global.copy(headphonePrevious = it))
             }
@@ -172,7 +173,7 @@ internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: S
                 }
         } }
         if (!enabled) item {
-            Text("Playback settings are unavailable while your library is loading or restoring.",
+            Text(stringResource(R.string.brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -183,21 +184,12 @@ internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: S
 internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
     floatingActions: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
     content: LazyListScope.(dismiss: () -> Unit) -> Unit) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val scope = rememberCoroutineScope()
-    var closing by remember { mutableStateOf(false) }
-    val dismiss: () -> Unit = {
-        if (!closing) {
-            closing = true
-            scope.launch { sheetState.hide(); onDismiss() }
-        }
-    }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow, tonalElevation = BrinkElevation.level1) {
-        Column(Modifier.fillMaxWidth().fillMaxHeight(.88f)) {
+    val folded = LocalBrinkFoldingFeature.current != null
+    BrinkSheet(onDismiss) { dismiss ->
+        Column(Modifier.fillMaxWidth().fillMaxHeight(if (folded) 1f else .88f)) {
             Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.gutter), verticalAlignment = Alignment.CenterVertically) {
                 Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-                FilledTonalIconButton(onClick = dismiss, enabled = !closing, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, "Close $title") }
+                FilledTonalIconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, "Close $title") }
             }
             val density = LocalDensity.current
             var actionsHeight by remember(density, floatingActions != null) {
@@ -248,17 +240,17 @@ private fun BrinkPlaybackApplyToolbar(enabled: Boolean, onCancel: () -> Unit, on
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                     modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[0], 4.dp)) {
-                    Icon(Icons.Default.Close, null); Spacer(Modifier.width(8.dp)); Text("Cancel")
+                    Icon(Icons.Default.Close, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_cancel_19766e))
                 }
-            }, menuContent = { menu -> DropdownMenuItem(text = { Text("Cancel") }, onClick = { menu.dismiss(); onCancel() }) })
+            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_cancel_19766e)) }, onClick = { menu.dismiss(); onCancel() }) })
             customItem(buttonGroupContent = {
                 Button(onClick = onApply, enabled = enabled, interactionSource = sources[1],
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
                     modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[1], 4.dp)) {
-                    Icon(Icons.Default.Check, null); Spacer(Modifier.width(8.dp)); Text("Apply")
+                    Icon(Icons.Default.Check, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_apply_31e392))
                 }
-            }, menuContent = { menu -> DropdownMenuItem(text = { Text("Apply") }, enabled = enabled,
+            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_apply_31e392)) }, enabled = enabled,
                 onClick = { menu.dismiss(); onApply() }) })
         }
     }

@@ -94,7 +94,7 @@ internal object BrinkBookmarkNotifications {
     private const val TAG = "brink-bookmark"
     fun show(context: Context, bookmark: Bookmark, episodeTitle: String?) {
         val app = context.applicationContext
-        if (!androidx.core.app.NotificationManagerCompat.from(app).areNotificationsEnabled()) return
+        if (!BrinkLocalNotifications.allowed(app)) return
         val manager = app.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(android.app.NotificationChannel(CHANNEL, "Bookmarks", NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(app, 0x4253, BrinkLauncherShortcuts.intent(app, BrinkShortcutTarget.Bookmarks),

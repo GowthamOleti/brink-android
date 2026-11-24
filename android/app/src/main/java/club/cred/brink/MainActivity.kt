@@ -9,18 +9,25 @@ import android.util.Rational
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.window.layout.FoldingFeature
+import androidx.window.layout.WindowInfoTracker
 
 class MainActivity : ComponentActivity() {
     private var pendingLaunch by mutableStateOf<BrinkShortcutRequest?>(null)
+    private var pendingImport by mutableStateOf<android.net.Uri?>(null)
     private var pictureInPicture by mutableStateOf(false)
     private val model: BrinkViewModel by viewModels()
     private data class VideoWindow(val eligible: Boolean, val width: Int, val height: Int)
@@ -34,22 +41,42 @@ class MainActivity : ComponentActivity() {
         }
         if (Build.VERSION.SDK_INT >= 31) setAutoEnterEnabled(window.eligible)
     }.build()
+    override fun attachBaseContext(newBase: android.content.Context) { super.attachBaseContext(BrinkAppLanguages.wrap(newBase)) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         pendingLaunch = if (savedInstanceState == null) BrinkExternalLaunchIntents.parse(intent)
             else BrinkLaunchRequestState.restore(savedInstanceState)
+        pendingImport = if (savedInstanceState == null) BrinkIncomingPodcastLists.parse(intent)
+            else savedInstanceState.getString("brink.pendingOpml")?.let(android.net.Uri::parse)?.takeIf { it.scheme == "content" }
         enableEdgeToEdge()
         if (Build.VERSION.SDK_INT >= 31) lifecycleScope.launch {
             model.state.map { videoWindow() }.distinctUntilChanged().collect { setPictureInPictureParams(pipParams(it)) }
         }
-        setContent { BrinkApp(model, pendingLaunch, pictureInPicture) { consumed ->
-            if (pendingLaunch?.token == consumed) pendingLaunch = null
-        } }
+        setContent {
+            val state by model.state.collectAsStateWithLifecycle()
+            val foldFlow = remember {
+                WindowInfoTracker.getOrCreate(this@MainActivity).windowLayoutInfo(this@MainActivity).map { info ->
+                    info.displayFeatures.filterIsInstance<FoldingFeature>().firstOrNull {
+                        it.isSeparating || it.occlusionType == FoldingFeature.OcclusionType.FULL
+                    }
+                }.catch { emit(null) }.distinctUntilChanged()
+            }
+            val fold by foldFlow.collectAsStateWithLifecycle(initialValue = null)
+            CompositionLocalProvider(LocalBrinkFoldingFeature provides fold) {
+                BrinkApp(model, pendingLaunch, pictureInPicture) { consumed ->
+                    if (pendingLaunch?.token == consumed) pendingLaunch = null
+                }
+                pendingImport?.let { uri -> androidx.compose.material3.MaterialTheme(colorScheme = monochromeColors(androidx.compose.foundation.isSystemInDarkTheme())) {
+                    BrinkIncomingPodcastList(uri, state, model) { pendingImport = null }
+                } }
+            }
+        }
     }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         pendingLaunch = BrinkExternalLaunchIntents.parse(intent)
+        pendingImport = BrinkIncomingPodcastLists.parse(intent)
     }
     /** Pocket Casts video PiP: leaving the app while a video plays keeps it in a small window. */
     override fun onUserLeaveHint() {
@@ -66,6 +93,7 @@ class MainActivity : ComponentActivity() {
         pictureInPicture = isInPictureInPictureMode
     }
     override fun onSaveInstanceState(outState: Bundle) {
+        pendingImport?.let { outState.putString("brink.pendingOpml", it.toString()) }
         BrinkLaunchRequestState.save(this, outState, pendingLaunch)
         super.onSaveInstanceState(outState)
     }

@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,7 +23,7 @@ private data class SavedCollectionPage(val title: String, val episodes: List<Epi
 @Composable
 internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model: BrinkViewModel,
     play: (Episode) -> Unit, show: (String) -> Unit) {
-    if (title !in setOf("History", "Liked", "Files")) { EmptyCollection("Nothing here yet", "Choose a collection from Library."); return }
+    if (title !in setOf("History", "Liked", "Files")) { EmptyCollection(stringResource(R.string.brink_ui_nothing_here_yet_49abaf), stringResource(R.string.brink_ui_choose_a_collection_from_library_ff305d)); return }
     var limit by rememberSaveable(title) { mutableIntStateOf(50) }
     val historyIds = remember(state.history) { state.history.map { it.episodeId } }
     val relevantHistory = if (title == "History") historyIds else emptyList()
@@ -58,19 +60,19 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                 Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
                     if (title == "Files") Box {
-                        TextButton(onClick = { sortMenu = true }) { Text(filesSort.label) }
+                        TextButton(onClick = { sortMenu = true }) { Text(brinkUiLabel(filesSort.label)) }
                         DropdownMenu(sortMenu, { sortMenu = false }) {
-                            BrinkFilesSort.entries.forEach { option -> DropdownMenuItem(text = { Text(option.label) },
+                            BrinkFilesSort.entries.forEach { option -> DropdownMenuItem(text = { Text(brinkUiLabel(option.label)) },
                                 onClick = { sortMenu = false; model.updateLibrarySettings { it.copy(filesSort = option) } },
                                 trailingIcon = { if (option == filesSort) Icon(Icons.Default.Check, null) }) }
                         }
                     }
-                    if (!selection.active) TextButton(onClick = { selection.start() }, enabled = episodes.isNotEmpty() && !state.bulkWorking) { Text("Select") }
+                    if (!selection.active) TextButton(onClick = { selection.start() }, enabled = episodes.isNotEmpty() && !state.bulkWorking) { Text(stringResource(R.string.brink_ui_select_2a7802)) }
                 }
             }
-            if (title == "Files") item { PrimaryAction("Import audio", Icons.Default.AudioFile, Modifier.padding(horizontal = 24.dp)) { show("__import_audio__") } }
+            if (title == "Files") item { PrimaryAction(stringResource(R.string.brink_ui_import_audio_77fd62), Icons.Default.AudioFile, Modifier.padding(horizontal = 24.dp)) { show("__import_audio__") } }
             if (ready == null) item { Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() } }
-            else if (episodes.isEmpty()) item { EmptyCollection("Nothing here yet", "Your saved episodes will appear here.") }
+            else if (episodes.isEmpty()) item { EmptyCollection(stringResource(R.string.brink_ui_nothing_here_yet_49abaf), stringResource(R.string.brink_ui_your_saved_episodes_will_appear_here_2493c4)) }
             items(episodes, key = { it.id }) { episode ->
                 EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) }, { model.enqueue(episode) },
                     { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)

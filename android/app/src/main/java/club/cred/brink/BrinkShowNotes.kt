@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -35,8 +37,8 @@ internal fun BrinkShowNotes(episode: Episode, onSeek: (Long) -> Unit) {
         when (val ready = detail) {
             NotesDetailState.Loading -> CircularProgressIndicator()
             NotesDetailState.Failed -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                Text("Episode notes could not load. Your saved library is unchanged.")
-                TextButton(onClick = { attempt++ }) { Text("Retry") }
+                Text(stringResource(R.string.brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2))
+                TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }
             is NotesDetailState.Ready -> key(ready.episode.id, ready.episode.notesHtml, ready.episode.description) { EpisodeNotes(ready.episode, onSeek) }
         }
@@ -53,7 +55,7 @@ private sealed interface NotesDetailState {
 private fun EpisodeNotes(episode: Episode, onSeek: (Long) -> Unit) {
     val html = episode.notesHtml.ifBlank { episode.description }
     if (html.isBlank()) {
-        Text("The publisher has not included episode notes.", style = MaterialTheme.typography.bodyLarge,
+        Text(stringResource(R.string.brink_ui_the_publisher_has_not_included_episode_notes_3c193b), style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         return
     }

@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -79,7 +81,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
                 }
                 AnimatedVisibility(!followed, enter = fadeIn(effects) + expandHorizontally(spatial, Alignment.Start),
                     exit = fadeOut(effects) + shrinkHorizontally(spatial, Alignment.Start)) {
-                    Row { Spacer(Modifier.width(8.dp)); Text("Follow", maxLines = 1, softWrap = false) }
+                    Row { Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_follow_641d1e), maxLines = 1, softWrap = false) }
                 }
             }
             if (composeFollowed) followedActions.forEachIndexed { index, action ->
@@ -92,7 +94,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
                             shape = if (last) ButtonGroupDefaults.connectedTrailingButtonShape else MaterialTheme.shapes.small,
                             pressedShape = if (last) ButtonGroupDefaults.connectedTrailingButtonPressShape else MaterialTheme.shapes.small),
                         modifier = Modifier.fillMaxSize()) {
-                        Icon(action.icon, action.label)
+                        Icon(action.icon, brinkUiLabel(action.label))
                     }
                 }
             }
@@ -100,7 +102,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
                 FilledTonalIconButton(onClick = playLatest, enabled = canPlay, modifier = Modifier.fillMaxSize(),
                     shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
-                    Icon(Icons.Default.PlayArrow, "Play latest")
+                    Icon(Icons.Default.PlayArrow, stringResource(R.string.brink_ui_play_latest_146143))
                 }
             }
         }
@@ -129,60 +131,60 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
     fun update(transform: (BrinkShowPreferences) -> BrinkShowPreferences) { model.updateShowPreferences(show.id, transform) }
     // The caller passes the two fields this sheet reads; a second whole-state collector here
     // recomposed the sheet on every emission.
-    BrinkPlaybackModalSheet("Show settings", onDismiss) { dismiss ->
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_show_settings_1be61d), onDismiss) { dismiss ->
         item {
             Text(show.title, style = MaterialTheme.typography.titleLarge)
-            Text("Changes apply to this podcast", style = MaterialTheme.typography.bodyMedium,
+            Text(stringResource(R.string.brink_ui_changes_apply_to_this_podcast_7930c8), style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp, bottom = 24.dp))
         }
-        item { BrinkSettingsSection("Notifications") {
-            BrinkSettingsSwitch("New episodes", "Get an alert when this show releases an episode", preferences.notifications, enabled, notifications)
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_notifications_788011)) {
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_new_episodes_de4d2c), stringResource(R.string.brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d), preferences.notifications, enabled, notifications)
         } }
-        item { BrinkSettingsSection("Downloads", "Save new releases automatically. Existing episodes stay as they are.") {
-            BrinkSettingsSwitch("Download new episodes", "Uses your automatic download network and battery settings", preferences.autoDownload, enabled) { value -> update { it.copy(autoDownload = value) } }
-            BrinkSettingsChoice("Episode limit", preferences.autoDownloadLimit, listOf<Int?>(null, 1, 2, 3, 5, 10),
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_downloads_d5fdc1), stringResource(R.string.brink_ui_save_new_releases_automatically_existing_episodes__24cb2f)) {
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_download_new_episodes_648c76), stringResource(R.string.brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c), preferences.autoDownload, enabled) { value -> update { it.copy(autoDownload = value) } }
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_episode_limit_a8e22c), preferences.autoDownloadLimit, listOf<Int?>(null, 1, 2, 3, 5, 10),
                 { if (it == null) "Use app default" else "$it episodes" }, enabled) { value -> update { it.copy(autoDownloadLimit = value) } }
         } }
-        item { BrinkSettingsSection("Retention", "Use app defaults or choose rules for this show.") {
-            BrinkSettingsChoice("Archive played episodes", retention.played, listOf<BrinkArchivePlayed?>(null) + BrinkArchivePlayed.entries,
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_retention_3b1f58), stringResource(R.string.brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7)) {
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_archive_played_episodes_1f3ea4), retention.played, listOf<BrinkArchivePlayed?>(null) + BrinkArchivePlayed.entries,
                 { it?.let(::brinkPlayedRetentionLabel) ?: "Use app default" }, enabled) { value -> model.updateShowRetention(show.id) { it.copy(played = value) } }
-            BrinkSettingsChoice("Archive inactive episodes", retention.inactive, listOf<BrinkArchiveInactive?>(null) + BrinkArchiveInactive.entries,
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_archive_inactive_episodes_0140ff), retention.inactive, listOf<BrinkArchiveInactive?>(null) + BrinkArchiveInactive.entries,
                 { it?.let(::brinkInactiveRetentionLabel) ?: "Use app default" }, enabled) { value -> model.updateShowRetention(show.id) { it.copy(inactive = value) } }
-            BrinkSettingsChoice("Keep latest episodes", retention.episodeLimit, listOf(0, 1, 2, 5, 10),
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_keep_latest_episodes_b7ae15), retention.episodeLimit, listOf(0, 1, 2, 5, 10),
                 { if (it == 0) "No limit" else "$it episodes" }, enabled) { value -> model.updateShowRetention(show.id) { it.copy(episodeLimit = value) } }
         }
-            Text("Automatic archive keeps the current episode, Up Next and bookmarks. Restored episodes are protected from the episode limit.",
+            Text(stringResource(R.string.brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471),
                 modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 24.dp), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        item { BrinkSettingsSection("Playback", "Speed and audio effects") {
-            BrinkSettingsSwitch("Custom playback", "Use different speed and effects for this podcast", preferences.customPlayback, enabled) { value -> update { it.copy(customPlayback = value) } }
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_playback_2db1db), stringResource(R.string.brink_ui_speed_and_audio_effects_bf0598)) {
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_custom_playback_9b4675), stringResource(R.string.brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2), preferences.customPlayback, enabled) { value -> update { it.copy(customPlayback = value) } }
             if (preferences.customPlayback) {
                 BrinkSettingsSpeed(preferences.speed, enabled) { value -> update { it.copy(speed = value) } }
-                BrinkSettingsChoice("Trim silence", preferences.effectiveTrimMode, BrinkTrimMode.entries, ::brinkTrimModeLabel, enabled) { value ->
+                BrinkSettingsChoice(stringResource(R.string.brink_ui_trim_silence_f521df), preferences.effectiveTrimMode, BrinkTrimMode.entries, ::brinkTrimModeLabel, enabled) { value ->
                     update { it.copy(trimMode = value, skipSilence = value != BrinkTrimMode.Off) }
                 }
-                BrinkSettingsSwitch("Voice boost", "Make quiet voices easier to hear", preferences.volumeBoost, enabled) { value -> update { it.copy(volumeBoost = value) } }
+                BrinkSettingsSwitch(stringResource(R.string.brink_ui_voice_boost_331120), stringResource(R.string.brink_ui_make_quiet_voices_easier_to_hear_a4672f), preferences.volumeBoost, enabled) { value -> update { it.copy(volumeBoost = value) } }
             }
         } }
-        item { BrinkSettingsSection("Skip controls") {
-            BrinkSettingsSwitch("Custom skip intervals", "Choose intervals for this podcast", preferences.hasCustomSkipIntervals, enabled) { value ->
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_skip_controls_ce3e0c)) {
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_custom_skip_intervals_4117e2), stringResource(R.string.brink_ui_choose_intervals_for_this_podcast_1b5d96), preferences.hasCustomSkipIntervals, enabled) { value ->
                 update { it.copy(customSkipIntervals = value, skipBackSeconds = if (value) global.skipBackSeconds else 30,
                     skipForwardSeconds = if (value) global.skipForwardSeconds else 30) }
             }
             val intervals = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120)
-            BrinkSettingsChoice("Skip back", if (preferences.hasCustomSkipIntervals) preferences.skipBackSeconds else global.skipBackSeconds, intervals,
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_skip_back_2876c1), if (preferences.hasCustomSkipIntervals) preferences.skipBackSeconds else global.skipBackSeconds, intervals,
                 { "$it seconds" }, enabled && preferences.hasCustomSkipIntervals) { value -> update { it.copy(skipBackSeconds = value, customSkipIntervals = true) } }
-            BrinkSettingsChoice("Skip forward", if (preferences.hasCustomSkipIntervals) preferences.skipForwardSeconds else global.skipForwardSeconds, intervals,
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_skip_forward_328404), if (preferences.hasCustomSkipIntervals) preferences.skipForwardSeconds else global.skipForwardSeconds, intervals,
                 { "$it seconds" }, enabled && preferences.hasCustomSkipIntervals) { value -> update { it.copy(skipForwardSeconds = value, customSkipIntervals = true) } }
             val endings = listOf(0, 15, 30, 45, 60, 90, 120, 180, 300, 600)
-            BrinkSettingsChoice("Skip intro", preferences.skipIntroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }, enabled) { value -> update { it.copy(skipIntroSeconds = value) } }
-            BrinkSettingsChoice("Skip outro", preferences.skipOutroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }, enabled) { value -> update { it.copy(skipOutroSeconds = value) } }
-            BrinkSettingsSwitch("Resume rewind", "Rewind 5 seconds after a pause longer than 30 seconds", preferences.resumeRewind, enabled) { value -> update { it.copy(resumeRewind = value) } }
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_skip_intro_5ee6bb), preferences.skipIntroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }, enabled) { value -> update { it.copy(skipIntroSeconds = value) } }
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_skip_outro_dda00e), preferences.skipOutroSeconds, endings, { if (it == 0) "Off" else "$it seconds" }, enabled) { value -> update { it.copy(skipOutroSeconds = value) } }
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_resume_rewind_9a0b3f), stringResource(R.string.brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382), preferences.resumeRewind, enabled) { value -> update { it.copy(resumeRewind = value) } }
         } }
         item { BrinkShowDisplaySettingsSection(model, displayVersion, enabled, show.id, preferences.sortOrder) }
         item { BrinkShowAutoQueueSettingsSection(show.id, model, autoQueueVersion, enabled && followed) }
-        if (smartPlaylists.isNotEmpty()) item { BrinkSettingsSection("Smart playlists", "Choose which smart playlists include episodes from this show.") {
+        if (smartPlaylists.isNotEmpty()) item { BrinkSettingsSection(stringResource(R.string.brink_ui_smart_playlists_0acc0e), stringResource(R.string.brink_ui_choose_which_smart_playlists_include_episodes_from_30722d)) {
             smartPlaylists.forEach { playlist ->
                 val membership = BrinkSmartPlaylistMembership.of(playlist.rules, show.id)
                 BrinkSettingsSwitch(playlist.name, when (membership) {
@@ -195,8 +197,8 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
                 }
             }
         } }
-        item { BrinkSettingsSection("Display") {
-            BrinkSettingsSwitch("Priority show", "Prefer this podcast in the Home carousel", preferences.priority, enabled) { value -> update { it.copy(priority = value) } }
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_display_34e108)) {
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_priority_show_cf2e34), stringResource(R.string.brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a), preferences.priority, enabled) { value -> update { it.copy(priority = value) } }
         } }
         item {
             val pinScope = rememberCoroutineScope()
@@ -210,10 +212,10 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
                     Toast.makeText(context, if (accepted) "Confirm the show shortcut on your Home screen." else "Your launcher couldn't add this shortcut.", Toast.LENGTH_SHORT).show()
                 }
             }, enabled = enabled && !pinning, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
-                Icon(Icons.Default.AddToHomeScreen, null); Spacer(Modifier.width(8.dp)); Text("Add show to Home screen")
+                Icon(Icons.Default.AddToHomeScreen, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_add_show_to_home_screen_32f21a))
             }
             Spacer(Modifier.height(8.dp))
-            Button(onClick = dismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) { Text("Done") }
+            Button(onClick = dismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_done_11a676)) }
         }
     }
 }

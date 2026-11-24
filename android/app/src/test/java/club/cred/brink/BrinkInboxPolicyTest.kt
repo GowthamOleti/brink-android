@@ -20,17 +20,44 @@ class BrinkInboxPolicyTest {
         assertTrue(BrinkInboxPolicy.followedEpisodes(shows, emptySet()).isEmpty())
     }
 
-    @Test fun carouselIsForwardLookingAndKeepsOneLatestEligibleEpisodePerShow() {
-        val episodes = listOf(episode("started", "one", 40), episode("done", "two", 30), episode("new", "one", 20), episode("older", "one", 10), episode("other", "three", 5))
-        val result = BrinkInboxPolicy.carousel(episodes, mapOf("started" to entry("started", 100, 1)), setOf("done"))
-        assertEquals(listOf("new", "other"), result.map { it.id })
+    @Test fun carouselOnlyShowsFreshUnstartedLatestReleasesInDateOrder() {
+        val now = 1_800_000_000_000L
+        val episodes = listOf(episode("older", "one", now - 10), episode("new", "one", now - 1),
+            episode("done", "two", now - 2), episode("started", "three", now - 3),
+            episode("backlog", "three", now - 4), episode("other", "four", now - 5))
+        val result = BrinkInboxPolicy.carousel(episodes, mapOf("started" to entry("started", 100, 1)), setOf("done"), now)
+        assertEquals(listOf("new", "backlog", "other", "older"), result.map { it.id })
     }
 
-    @Test fun priorityShowsLeadCarouselWithoutResurrectingPlayedOrStartedEpisodes() {
-        val episodes = listOf(episode("new", "regular", 30), episode("started", "priority", 20), episode("priority", "priority", 10))
-        val result = BrinkInboxPolicy.carousel(episodes, mapOf("started" to entry("started", 100, 1)), emptySet(), setOf("priority"))
-        assertEquals(listOf("priority", "new"), result.map { it.id })
-        assertEquals(listOf("new"), BrinkInboxPolicy.carousel(episodes, mapOf("started" to entry("started", 100, 1)), setOf("priority"), setOf("priority")).map { it.id })
+    @Test fun carouselRejectsOldUnknownAndFutureReleasesAndDoesNotPad() {
+        val now = 1_800_000_000_000L
+        val cutoff = now - BrinkInboxPolicy.NEW_RELEASE_WINDOW_MS
+        val episodes = listOf(episode("old", "one", cutoff - 1), episode("unknown", "two", 0),
+            episode("future", "three", now + 1), episode("boundary", "four", cutoff))
+        assertEquals(listOf("boundary"), BrinkInboxPolicy.carousel(episodes, emptyMap(), emptySet(), now).map { it.id })
+        assertTrue(BrinkInboxPolicy.carousel(episodes, emptyMap(), setOf("boundary"), now).isEmpty())
+    }
+
+    @Test fun carouselIsBoundedAndDateTiesAreStable() {
+        val now = 1_800_000_000_000L
+        val episodes = (0..30).map { episode("%02d".format(it), "show-$it", now) }.reversed()
+        assertEquals((0..5).map { "%02d".format(it) }, BrinkInboxPolicy.carousel(episodes, emptyMap(), emptySet(), now).map { it.id })
+    }
+
+    @Test fun homeCarouselTakesNewestSixFromFollowedShowsAfterExclusions() {
+        val now = 1_800_000_000_000L
+        val firstFeed = (1..10).map { episode("daily-$it", "daily", now - it) }.reversed()
+        val secondFeed = listOf(episode("weekly", "weekly", now - 5))
+        val otherFeed = listOf(episode("unfollowed", "other", now))
+        val shows = listOf(
+            Show("daily", "Daily", "", "", "", 0, firstFeed),
+            Show("weekly", "Weekly", "", "", "", 0, secondFeed),
+            Show("other", "Other", "", "", "", 0, otherFeed),
+        )
+        val releases = BrinkInboxPolicy.followedEpisodes(shows, setOf("daily", "weekly"))
+        val hero = BrinkInboxPolicy.carousel(releases, mapOf("daily-2" to entry("daily-2", 100, 1)),
+            setOf("daily-4"), now, archived = setOf("daily-1"))
+        assertEquals(listOf("daily-3", "daily-5", "weekly", "daily-6", "daily-7", "daily-8"), hero.map { it.id })
     }
 
     @Test fun continueListeningUsesDurableResumeBankAndKeepsCurrentFirst() {

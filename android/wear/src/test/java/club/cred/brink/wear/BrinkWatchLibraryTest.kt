@@ -71,6 +71,20 @@ class BrinkWatchLibraryTest {
         assertEquals("", library.find("a")!!.failure)
         assertEquals(BrinkWatchDownloadState.Queued, library.find("a")!!.state)
     }
+    @Test fun phoneResumeIsSavedOnceAndReplayingClearsCompletion() {
+        val dir = directory()
+        val library = BrinkWatchLibrary(dir)
+        library.add(remote("a"), 1, 42_000)
+        assertEquals(42_000L, BrinkWatchLibrary(dir).find("a")!!.resumeMs)
+        library.add(remote("a"), 2, 99_000)
+        assertEquals(42_000L, library.find("a")!!.resumeMs)
+        library.add(remote("b"), 3, Long.MAX_VALUE)
+        assertEquals(1_800_000L, library.find("b")!!.resumeMs)
+        library.markCompleted("a"); library.beginPlayback("a")
+        assertFalse(library.find("a")!!.completed)
+        library.savePosition("a", 8_000)
+        assertEquals(8_000L, BrinkWatchLibrary(dir).find("a")!!.resumeMs)
+    }
 
     @Test fun codecRejectsTamperedInput() {
         val bytes = BrinkWatchLibraryCodec.encode(listOf(BrinkWatchEpisode("a", "t", "s", 1, "https://x.example/a.mp3")))

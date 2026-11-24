@@ -19,8 +19,18 @@ object BrinkWearProtocol {
     const val STATE_REQUEST_PATH = "/brink/wear/v1/state-request"
     const val STATE_PATH = "/brink/wear/v1/state"
     const val COMMAND_PATH = "/brink/wear/v1/command"
+    const val PLAY_EPISODE_PATH = "/brink/wear/v1/play-episode"
+    const val HANDOFF_PATH = "/brink/wear/v1/handoff"
+    const val RESULT_PATH = "/brink/wear/v1/result"
+    const val BROWSE_REQUEST_PATH = "/brink/wear/v1/browse-request"
+    const val BROWSE_PAGE_PATH = "/brink/wear/v1/browse-page"
     /** Declared by the phone app (res/values/wear.xml) so the watch only talks to nodes running Brink. */
     const val PHONE_CAPABILITY = "brink_phone_remote"
+    const val PHONE_ACTIONS_CAPABILITY = "brink_phone_actions_v1"
+    const val PHONE_BROWSE_CAPABILITY = "brink_phone_browse_v1"
+    const val BROWSE_ROOT = "brink:auto:v1:root"
+    const val MAX_BROWSE_NODE = 1024
+    const val BROWSE_PAGE_SIZE = 4
     /** Declared by the watch app so the phone can tell whether a Brink watch is reachable. */
     const val WATCH_CAPABILITY = "brink_watch"
 
@@ -37,6 +47,11 @@ object BrinkWearProtocol {
     internal const val KIND_STATE = 1
     internal const val KIND_COMMAND = 2
     internal const val KIND_STATE_REQUEST = 3
+    internal const val KIND_PLAY_EPISODE = 4
+    internal const val KIND_RESULT = 5
+    internal const val KIND_HANDOFF = 6
+    internal const val KIND_BROWSE_REQUEST = 7
+    internal const val KIND_BROWSE_PAGE = 8
 }
 
 enum class BrinkRemotePhase(internal val wire: Int) {
@@ -113,8 +128,76 @@ object BrinkWearText {
 
 class BrinkWearProtocolException(message: String) : IOException(message)
 
+data class BrinkWearPlayEpisode(val episodeId: String, val expectedCurrentId: String) {
+    init { require(listOf(episodeId, expectedCurrentId).all { it.isNotBlank() && it.length <= BrinkWearProtocol.MAX_ID && it.none(Char::isISOControl) }) }
+}
+data class BrinkWearHandoff(val episodeId: String, val positionMs: Long) {
+    init { require(episodeId.isNotBlank() && episodeId.length <= BrinkWearProtocol.MAX_ID && episodeId.none(Char::isISOControl) && positionMs in 0..360_000_000L) }
+}
+data class BrinkWearResult(val success: Boolean, val message: String = "")
+
+data class BrinkWearBrowseRequest(val requestId: Int, val parentId: String, val offset: Int = 0) {
+    init { require(requestId >= 0 && parentId.isNotBlank() && parentId.length <= BrinkWearProtocol.MAX_BROWSE_NODE &&
+        parentId.none(Char::isISOControl) && offset in 0..50) }
+}
+/** Exactly one folder or playable episode. No artwork, rich descriptions or local file paths. */
+data class BrinkWearBrowseEntry(val folderId: String = "", val title: String = "", val episode: BrinkRemoteEpisode? = null) {
+    init {
+        require(if (episode == null) folderId.isNotBlank() && folderId.length <= BrinkWearProtocol.MAX_BROWSE_NODE && folderId.none(Char::isISOControl)
+            else folderId.isEmpty() && episode.id.isNotBlank() && episode.id.length <= BrinkWearProtocol.MAX_ID && episode.id.none(Char::isISOControl))
+    }
+}
+data class BrinkWearBrowsePage(val request: BrinkWearBrowseRequest, val entries: List<BrinkWearBrowseEntry>,
+    val nextOffset: Int = -1, val error: String = "") {
+    init { require(entries.size <= BrinkWearProtocol.BROWSE_PAGE_SIZE && (nextOffset == -1 || nextOffset in (request.offset + 1)..50)) }
+}
+
 /** Strict, versioned binary codec. Decoding rejects unknown kinds/enums, oversized fields and trailing bytes. */
 object BrinkWearCodec {
+    fun encodeBrowseRequest(request: BrinkWearBrowseRequest): ByteArray = frame(BrinkWearProtocol.KIND_BROWSE_REQUEST) { browseRequest(request) }
+    fun decodeBrowseRequest(bytes: ByteArray): BrinkWearBrowseRequest = read(bytes, BrinkWearProtocol.KIND_BROWSE_REQUEST) { browseRequest() }
+    fun encodeBrowsePage(page: BrinkWearBrowsePage): ByteArray = frame(BrinkWearProtocol.KIND_BROWSE_PAGE) {
+        browseRequest(page.request); writeInt(page.nextOffset); text(page.error, 200); writeByte(page.entries.size)
+        page.entries.forEach { entry ->
+            writeBoolean(entry.episode != null)
+            if (entry.episode != null) episode(entry.episode)
+            else { text(entry.folderId, BrinkWearProtocol.MAX_BROWSE_NODE); text(entry.title, BrinkWearProtocol.MAX_TITLE) }
+        }
+    }
+    fun decodeBrowsePage(bytes: ByteArray): BrinkWearBrowsePage = read(bytes, BrinkWearProtocol.KIND_BROWSE_PAGE) {
+        val request = browseRequest(); val next = readInt(); val error = text(200); val count = readUnsignedByte()
+        if (count > BrinkWearProtocol.BROWSE_PAGE_SIZE) throw BrinkWearProtocolException("Browse page too large")
+        try {
+            BrinkWearBrowsePage(request, List(count) {
+                if (readBoolean()) BrinkWearBrowseEntry(episode = episode())
+                else BrinkWearBrowseEntry(text(BrinkWearProtocol.MAX_BROWSE_NODE), text(BrinkWearProtocol.MAX_TITLE))
+            }, next, error)
+        } catch (_: IllegalArgumentException) { throw BrinkWearProtocolException("Invalid browse page") }
+    }
+    private fun DataOutputStream.browseRequest(request: BrinkWearBrowseRequest) {
+        writeInt(request.requestId); text(request.parentId, BrinkWearProtocol.MAX_BROWSE_NODE); writeInt(request.offset)
+    }
+    private fun DataInputStream.browseRequest(): BrinkWearBrowseRequest = try {
+        BrinkWearBrowseRequest(readInt(), text(BrinkWearProtocol.MAX_BROWSE_NODE), readInt())
+    } catch (_: IllegalArgumentException) { throw BrinkWearProtocolException("Invalid browse request") }
+    fun encodeHandoff(request: BrinkWearHandoff): ByteArray = frame(BrinkWearProtocol.KIND_HANDOFF) {
+        text(request.episodeId, BrinkWearProtocol.MAX_ID); writeLong(request.positionMs)
+    }
+    fun decodeHandoff(bytes: ByteArray): BrinkWearHandoff = read(bytes, BrinkWearProtocol.KIND_HANDOFF) {
+        try { BrinkWearHandoff(text(BrinkWearProtocol.MAX_ID), readLong()) }
+        catch (_: IllegalArgumentException) { throw BrinkWearProtocolException("Invalid handoff") }
+    }
+    fun encodePlayEpisode(request: BrinkWearPlayEpisode): ByteArray = frame(BrinkWearProtocol.KIND_PLAY_EPISODE) {
+        text(request.episodeId, BrinkWearProtocol.MAX_ID); text(request.expectedCurrentId, BrinkWearProtocol.MAX_ID)
+    }
+    fun decodePlayEpisode(bytes: ByteArray): BrinkWearPlayEpisode = read(bytes, BrinkWearProtocol.KIND_PLAY_EPISODE) {
+        try { BrinkWearPlayEpisode(text(BrinkWearProtocol.MAX_ID), text(BrinkWearProtocol.MAX_ID)) }
+        catch (_: IllegalArgumentException) { throw BrinkWearProtocolException("Invalid episode request") }
+    }
+    fun encodeResult(result: BrinkWearResult): ByteArray = frame(BrinkWearProtocol.KIND_RESULT) {
+        writeBoolean(result.success); text(result.message, 200)
+    }
+    fun decodeResult(bytes: ByteArray): BrinkWearResult = read(bytes, BrinkWearProtocol.KIND_RESULT) { BrinkWearResult(readBoolean(), text(200)) }
     fun encodeStateRequest(): ByteArray = frame(BrinkWearProtocol.KIND_STATE_REQUEST) {}
 
     fun isStateRequest(bytes: ByteArray): Boolean = try {

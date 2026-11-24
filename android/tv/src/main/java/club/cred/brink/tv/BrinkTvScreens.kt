@@ -42,14 +42,16 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import club.cred.brink.BrinkAutoPlaySource
+import club.cred.brink.BrinkArtworkSurface
 import club.cred.brink.BrinkCatalogStore
 import club.cred.brink.BrinkRepository
 import club.cred.brink.BrinkState
 import club.cred.brink.BrinkViewModel
 import club.cred.brink.Episode
 import club.cred.brink.Show
+import club.cred.brink.brinkEpisodeArtwork
+import club.cred.brink.rememberArtworkColors
 import club.cred.brink.rememberBrinkShowEpisodes
-import club.cred.brink.rememberPlayerColors
 import club.cred.brink.rememberShowColors
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
@@ -400,7 +402,7 @@ private fun ReadableText(paragraphs: List<String>?, modifier: Modifier = Modifie
 @Composable
 private fun TvNowPlaying(model: BrinkViewModel, state: BrinkState, navigate: (TvRoute) -> Unit) {
     val episode = state.current ?: return TvMessage("Nothing is playing. Choose an episode from your podcasts.")
-    val colors = rememberPlayerColors(episode)
+    val colors = rememberArtworkColors(episode.artwork, brinkEpisodeArtwork(episode, BrinkArtworkSurface.Player))
     ArtworkTheme(colors) {
         val focus = rememberInitialFocus(episode.id)
         val back = state.playbackSettings.skipBackSeconds

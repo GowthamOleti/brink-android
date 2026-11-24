@@ -263,6 +263,27 @@ internal object BrinkCatalogStore {
         if (published != oldRoot) cached = null
     }
 
+    /** Remove a bounded batch of private files while preserving every other show and episode body. */
+    internal fun removeLocalEpisodes(context: Context, ids: Set<String>) = BrinkStorage.transaction(context) {
+        require(ids.size <= 32)
+        if (ids.isEmpty() || !containsShow(context, "local-files")) return@transaction
+        val source = document(context, showKey("local-files"))
+        val slot = source.getString("slot")
+        replace(context) { writer ->
+            showIds(context).forEach { id ->
+                if (id != "local-files") writer.keepShow(id)
+                else {
+                    val target = writer.beginShow(slot)
+                    episodeIds(context, id).forEach { episodeId ->
+                        if (episodeId !in ids) target.keepEpisode(episodeId)
+                    }
+                    // Keep an empty Files collection as a valid catalogue node; no user data is synthesized.
+                    target.finish(source.getJSONObject("header"))
+                }
+            }
+        }
+    }
+
     /** Streaming import/copy API. The whole replacement rolls back with its outer transaction. */
     fun replace(context: Context, action: (ReplacementWriter) -> Unit) = BrinkStorage.transaction(context) {
         val writer = ReplacementWriter(context)

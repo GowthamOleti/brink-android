@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
@@ -46,18 +48,18 @@ internal fun BrinkShowDisplaySettingsSection(model: BrinkViewModel, version: Lon
         if (current == null || failure) {
             Text(if (failure) "Display settings could not load. Reopen settings to try again." else "Loading display settings…")
         } else {
-            if (showId == null) BrinkSettingsSwitch("Apply to existing podcasts", "Also reset custom episode list settings when changing a default",
+            if (showId == null) BrinkSettingsSwitch(stringResource(R.string.brink_ui_apply_to_existing_podcasts_2d6c96), stringResource(R.string.brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93),
                 applyToExisting, enabled) { applyToExisting = it }
-            else BrinkSettingsSwitch("Use app defaults", "Inherit the default sort order and grouping", current.inherits, enabled) { inherit ->
+            else BrinkSettingsSwitch(stringResource(R.string.brink_ui_use_app_defaults_0f89d7), stringResource(R.string.brink_ui_inherit_the_default_sort_order_and_grouping_afcf58), current.inherits, enabled) { inherit ->
                 draft = current.copy(inherits = inherit)
                 model.updateShowDisplay(showId, if (inherit) null else current.settings)
             }
-            BrinkSettingsChoice("Sort episodes", current.settings.sort, BrinkShowEpisodeSort.entries, ::brinkShowSortLabel, enabled) { sort ->
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_sort_episodes_53f86c), current.settings.sort, BrinkShowEpisodeSort.entries, ::brinkShowSortLabel, enabled) { sort ->
                 val settings = current.settings.copy(sort = sort)
                 draft = BrinkShowDisplayStore.Effective(settings, showId == null)
                 model.updateShowDisplaySort(showId, sort, applyToExisting, legacyOrder)
             }
-            BrinkSettingsChoice("Group episodes", current.settings.grouping, BrinkShowEpisodeGrouping.entries, ::brinkShowGroupingLabel, enabled) { grouping ->
+            BrinkSettingsChoice(stringResource(R.string.brink_ui_group_episodes_8c107f), current.settings.grouping, BrinkShowEpisodeGrouping.entries, ::brinkShowGroupingLabel, enabled) { grouping ->
                 val settings = current.settings.copy(grouping = grouping)
                 draft = BrinkShowDisplayStore.Effective(settings, showId == null)
                 model.updateShowDisplayGrouping(showId, grouping, applyToExisting, legacyOrder)

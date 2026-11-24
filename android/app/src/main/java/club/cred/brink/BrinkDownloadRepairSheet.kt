@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -51,11 +53,11 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
             finally { pending = false }
         }
     }
-    BrinkPlaybackModalSheet("Fix downloads", onDismiss) {
-        item { Text("Finds completed podcast files and restores their offline links. Audio is kept on this device; nothing is downloaded or deleted.",
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_fix_downloads_81b6c2), onDismiss) {
+        item { Text(stringResource(R.string.brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647),
             modifier = Modifier.padding(bottom = 16.dp), style = MaterialTheme.typography.bodyMedium) }
         val current = session
-        item { BrinkSettingsSection("File check") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_file_check_78d6ed)) {
             Text(when (current?.status) {
                 null -> "Ready to check"
                 BrinkDownloadRepairStatus.Running -> if (current.total == 0) "Preparing file inventory…" else "Checking saved episodes…"
@@ -68,7 +70,7 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
                 if (current.total > 0) LinearProgressIndicator(progress = { current.offset.toFloat() / current.total },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
                 else LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 16.dp))
-                Text("You can close this sheet while the check continues.", Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
             }
             if (current != null) {
                 RepairCount("Episode records checked", current.offset)
@@ -80,7 +82,7 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
             }
         } }
         if ((current?.counts?.unverified ?: 0) > 0) item {
-            Text("Some files could not be verified as complete. They were kept unchanged.", Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.bodySmall)
+            Text(stringResource(R.string.brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c), Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.bodySmall)
         }
         failure?.let { message -> item { Text(message, Modifier.padding(vertical = 16.dp)) } }
         item {

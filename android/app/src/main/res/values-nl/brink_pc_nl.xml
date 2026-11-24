@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MPL-2.0. Adapted from Automattic/pocket-casts-android 154161cf16c31208406043d6fcf6c0188cb13bc8. Pocket Casts contributors. Modifications copyright (c) 2026 Gowtham Oleti. Exact adapted source is bundled with the app. -->
+<resources>
+    <string name="brink_ui_about_4efca0" formatted="false">Over</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Acties</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Toevoegen aan playlist</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Resterende tijd aanpassen</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Geavanceerd</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Alles</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Alle podcasts</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Weergave</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Archiveren</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Aflevering archiveren?</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Inactieve afleveringen archiveren</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Afgespeelde afleveringen archiveren</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Automatisch archiveren</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Automatisch downloaden</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Automatisch afspelen</string>
+    <string name="brink_ui_back_76900f" formatted="false">Terug</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Badges</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Bevestigingsgeluid bladwijzer</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Bladwijzers</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Annuleer </string>
+    <string name="brink_ui_chapters_983137" formatted="false">Hoofdstukken</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Kies map</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Podcasts kiezen</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Wissen</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Alles wissen</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Hierna wissen</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Speler sluiten</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Zoeken sluiten</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Doorgaan</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Doorgaan met luisteren</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Clip maken</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Aangepaste volgorde</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Verwijderen</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Map verwijderen</string>
+    <string name="brink_ui_done_11a676" formatted="false">Klaar</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Downloaden</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Downloads</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Duur</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Informatie over aflevering</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Afleveringlimiet</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Link aflevering</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Aflevering niet beschikbaar</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Afleveringen</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Downloads herstellen</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Mapnaam</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Mappen</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Volgen</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Afleveringen groeperen</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Koptelefoonbediening</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Importeren</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Podcasts importeren</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Aan het beluisteren</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligent hervatten van afspelen</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Scherm geactiveerd houden</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Lay-out</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Downloads beheren</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Markeren als afgespeeld</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Afgespeeld markeren</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Markeren als niet-afgespeeld</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Meer acties</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Meer</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Verplaats</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Naam</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nieuwe afleveringen</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Nieuwe map</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Nieuwe playlist</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Nieuwe aflevering</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Geen resultaten</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Geen</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Niet nu</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Meldingen</string>
+    <string name="brink_ui_older_03281c" formatted="false">Ouder</string>
+    <string name="brink_ui_play_436e61" formatted="false">Afspelen</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Aflevering afspelen</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Als laatste afspelen</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Als eerstvolgende afspelen</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Over meldingen afspelen</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Afspelen</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Afspeelsnelheid</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Afgespeeld</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Speler</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Naam van playlist</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Playlists</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Voorbeeld</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Privacy</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Privacybeleid</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR-code</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Recente zoekopdrachten</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Nu vernieuwen</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Verwijderen uit Hierna</string>
+    <string name="brink_ui_retry_942087" formatted="false">Opnieuw proberen</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Opslaan</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Selecteren</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Instellingen</string>
+    <string name="brink_ui_share_29887a" formatted="false">Delen</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Aflevering delen</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Gearchiveerde tonen</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Afmelden</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Terugspoelen</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Doorspoelen</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Intelligente playlists</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Afleveringen sorteren</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Opslag</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Streamen</string>
+    <string name="brink_ui_support_be9194" formatted="false">Ondersteuning</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Thema</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Titel</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Vandaag</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transcriptie</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Dearchiveren</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Niet-afgespeeld</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Swipe in Hierna</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Website</string>
+    <string name="brink_ui_following_344b42" formatted="false">Volgend</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Geschiedenis</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Home</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Bibliotheek</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Pauzeren</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profiel</string>
+    <string name="brink_ui_search_49c266" formatted="false">Zoeken</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Hierna</string>
+</resources>

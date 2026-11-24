@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
@@ -11,34 +13,40 @@ import androidx.compose.runtime.setValue
 internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewModel, enabled: Boolean,
     parts: Set<String> = setOf("appearance", "library")) {
     val settings = state.librarySettings
-    if ("appearance" in parts) BrinkSettingsSection("Appearance", "Brink stays black, white and grey; artwork supplies the colour.") {
-        BrinkSettingsChoice("Theme", settings.theme, BrinkThemeMode.entries, { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
-        BrinkSettingsSwitch("Dark Up Next", "Always show Up Next in dark colours", settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
+    if ("appearance" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_appearance_3907fa), stringResource(R.string.brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f)) {
+        BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries, { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
+        val languageContext = androidx.compose.ui.platform.LocalContext.current
+        var language by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppLanguages.current(languageContext)) }
+        BrinkSettingsChoice("App language", language, BrinkAppLanguages.tags, BrinkAppLanguages::label, enabled) { value ->
+            language = value; BrinkAppLanguages.apply(languageContext, value)
+        }
+        androidx.compose.material3.Text("Shared controls are translated. Some Brink descriptions remain in English.", style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399), stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5), settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
         BrinkArtworkSurface.entries.forEach { surface ->
-            BrinkSettingsSwitch("Episode artwork: ${surface.label}", "Turn off to show the podcast's artwork instead",
+            BrinkSettingsSwitch("Episode artwork: ${surface.label}", stringResource(R.string.brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006),
                 surface in settings.episodeArtwork, enabled) { on ->
                 model.updateLibrarySettings { it.copy(episodeArtwork = if (on) it.episodeArtwork + surface else it.episodeArtwork - surface) }
             }
         }
-        BrinkSettingsAction("Refresh all artwork", "Download podcast and episode artwork again", Icons.Default.Refresh, enabled) { model.refreshArtwork() }
+        BrinkSettingsAction(stringResource(R.string.brink_ui_refresh_all_artwork_d6b982), stringResource(R.string.brink_ui_download_podcast_and_episode_artwork_again_329756), Icons.Default.Refresh, enabled) { model.refreshArtwork() }
         val context = androidx.compose.ui.platform.LocalContext.current
         var icon by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppIcons.current(context)) }
         if (android.os.Build.VERSION.SDK_INT >= 31) {
             var widgetColors by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkWidgetColors.enabled(context)) }
-            BrinkSettingsSwitch("Wallpaper colours for widgets", "Tint Brink's home-screen widgets with your wallpaper colours", widgetColors, enabled) { value ->
+            BrinkSettingsSwitch(stringResource(R.string.brink_ui_wallpaper_colours_for_widgets_585c30), stringResource(R.string.brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97), widgetColors, enabled) { value ->
                 widgetColors = value; BrinkWidgetColors.set(context, value); BrinkPlayerWidgets.refresh(context)
             }
         }
-        BrinkSettingsChoice("App icon", icon, BrinkAppIcon.entries, { it.label }, enabled) { value ->
+        BrinkSettingsChoice(stringResource(R.string.brink_ui_app_icon_56244b), icon, BrinkAppIcon.entries, { it.label }, enabled) { value ->
             BrinkAppIcons.apply(context, value); icon = value
             model.message("Your launcher may take a moment to show the new icon")
         }
     }
-    if ("library" in parts) BrinkSettingsSection("Library") {
-        BrinkSettingsSwitch("Show archived episodes", "Include archived episodes in each show's Episodes list by default", settings.showArchived, enabled) { value ->
+    if ("library" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_library_dc20b3)) {
+        BrinkSettingsSwitch(stringResource(R.string.brink_ui_show_archived_episodes_3ddea7), stringResource(R.string.brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b), settings.showArchived, enabled) { value ->
             model.updateLibrarySettings { it.copy(showArchived = value) }
         }
-        BrinkSettingsChoice("Discover and search region", settings.region, listOf("") + BrinkRegions.codes, BrinkRegions::label, enabled) { value ->
+        BrinkSettingsChoice(stringResource(R.string.brink_ui_discover_and_search_region_7c735e), settings.region, listOf("") + BrinkRegions.codes, BrinkRegions::label, enabled) { value ->
             model.updateLibrarySettings { it.copy(region = value) }
         }
     }

@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.*
@@ -33,10 +35,73 @@ import club.cred.brink.thirdparty.PocketCastsQueueScroll
 import kotlinx.coroutines.isActive
 
 private data class QueueEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false)
+private data class QueueDurationsRead(val epoch: Long, val ids: Set<String>, val rows: List<BrinkQueueDuration>)
+
+@Composable
+private fun rememberQueueListeningEstimate(state: BrinkState, epoch: Long, readable: Boolean): BrinkQueueListeningEstimate {
+    val context = LocalContext.current.applicationContext
+    val ids = state.queueSet
+    val durations by produceState<QueueDurationsRead?>(null, epoch, readable, ids, state.shows) {
+        value = null
+        if (!readable || ids.isEmpty()) return@produceState
+        try {
+            value = withContext(Dispatchers.IO) {
+                val task = currentCoroutineContext()
+                val rows = buildList {
+                    for (batch in ids.asSequence().take(BrinkQueueHistoryPolicy.MAX_IDS).chunked(32)) {
+                        BrinkStorage.transaction(context) {
+                            task.ensureActive()
+                            check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
+                            for (id in batch) BrinkCatalogStore.preview(context, id)?.let { episode ->
+                                val duration = BrinkQueueListeningTime.duration(episode.durationSeconds)
+                                if (duration > 0) add(BrinkQueueDuration(id, episode.showId, duration))
+                            }
+                        }
+                    }
+                }
+                QueueDurationsRead(epoch, ids, rows)
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { value = null }
+    }
+    val read = durations?.takeIf { readable && it.epoch == epoch && it.ids == ids }
+    val globalSpeed = state.playbackSettings.speed
+    val estimate by produceState(BrinkQueueListeningEstimate(), read, state.resumes, state.completed,
+        globalSpeed, state.showPreferences) {
+        value = if (read == null) BrinkQueueListeningEstimate() else withContext(Dispatchers.Default) {
+            BrinkQueueListeningTime.estimate(read.rows, state.resumes, state.completed, globalSpeed, state.showPreferences)
+        }
+    }
+    return if (read == null) BrinkQueueListeningEstimate() else estimate
+}
+
+@Composable
+private fun BrinkQueueTimeSummary(state: BrinkState, pending: BrinkQueueListeningEstimate) {
+    val livePosition = LocalBrinkPlaybackPosition.current
+    val currentDuration = if (state.current == null) 0L else state.durationMs.takeIf { it > 0 }
+        ?: BrinkQueueListeningTime.duration(state.current.durationSeconds)
+    val label = remember(livePosition, pending, currentDuration, state.speed) {
+        derivedStateOf {
+            val current = BrinkPlaybackTimeDisplay.remaining(livePosition.value, currentDuration, state.speed, adjust = true)
+            val total = pending.remainingMs + current.coerceAtMost(Long.MAX_VALUE - pending.remainingMs)
+            brinkDuration(total)
+        }
+    }.value
+    val count = state.queue.size + if (state.current == null) 0 else 1
+    val known = pending.knownEpisodes + if (currentDuration > 0) 1 else 0
+    val episodeCount = androidx.compose.ui.res.pluralStringResource(R.plurals.brink_queue_episodes, count, count)
+    val summary = when {
+        known == 0 -> episodeCount
+        known < count -> stringResource(R.string.brink_queue_time_known, episodeCount, label)
+        else -> stringResource(R.string.brink_queue_time_left, episodeCount, label)
+    }
+    Text(summary, style = MaterialTheme.typography.bodySmall)
+}
 
 /** Drag previews are local; dropping commits exactly one pending-timeline move. */
 @Composable
-internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, openEpisode: (String) -> Unit) {
+internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, openEpisode: (String) -> Unit,
+    openInbox: (() -> Unit)? = null) {
     val context = LocalContext.current.applicationContext
     var sortVisible by rememberSaveable { mutableStateOf(false) }
     var visibleCount by rememberSaveable { mutableIntStateOf(50) }
@@ -58,6 +123,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     val wantedIds = remember(renderedIds) { renderedIds.toSet() }
     val epoch = BrinkStorage.restoreEpoch()
     val readable = state.loaded && !state.restoring && !state.loadFailed
+    val listeningEstimate = rememberQueueListeningEstimate(state, epoch, readable)
     val metadata by produceState<QueueEpisodeRead?>(null, wantedIds, epoch, readable, state.shows, metadataAttempt) {
         if (!readable) { value = null; return@produceState }
         try {
@@ -128,15 +194,24 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
         contentPadding = PaddingValues(top = if (selection.active) 0.dp else LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current + 32.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)) {
         state.current?.let { current ->
-            item(key = "playing-heading") { SectionHeading("Now playing") }
-            item(key = "now-playing") { EpisodeRow(current, state, { play(current) }, { show(current.showId) }, {},
-                { model.like(current.id) }, { model.requestPlaylist(current.id) }, model) }
+            item(key = "playing-heading") { SectionHeading(stringResource(R.string.brink_ui_now_playing_0906bc)) }
+            item(key = "now-playing") {
+                val livePosition = LocalBrinkPlaybackPosition.current
+                val duration = state.durationMs.takeIf { it > 0 } ?: BrinkQueueListeningTime.duration(current.durationSeconds)
+                val speed = state.speed
+                val time by remember(livePosition, duration, speed) { derivedStateOf {
+                    brinkDuration(BrinkPlaybackTimeDisplay.remaining(livePosition.value, duration, speed, adjust = true))
+                } }
+                EpisodeRow(current, state, { play(current) }, { show(current.showId) }, {},
+                    { model.like(current.id) }, { model.requestPlaylist(current.id) }, model,
+                    durationLabel = if (duration > 0) stringResource(R.string.brink_queue_row_time_left, time) else null)
+            }
         }
         item(key = "queue-heading") {
             Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("Up next", style = MaterialTheme.typography.titleLarge)
-                    Text("${order.size} episodes · Hold an episode to reorder", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.brink_design_waiting), style = MaterialTheme.typography.titleLargeEmphasized)
+                    BrinkQueueTimeSummary(state, listeningEstimate)
                 }
                 if (!selection.active) BrinkIconActionGroup(listOf(
                     BrinkIconAction(if (state.playbackSettings.upNextShuffle) Icons.Default.ShuffleOn else Icons.Default.Shuffle,
@@ -221,7 +296,12 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                         },
                         content = { Text(episode.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                         overlineContent = { Text(episode.showTitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        supportingContent = { Text("${episode.durationSeconds / 60} min") },
+                        supportingContent = {
+                            val duration = BrinkQueueListeningTime.remaining(
+                                BrinkQueueDuration(episode.id, episode.showId, BrinkQueueListeningTime.duration(episode.durationSeconds)),
+                                state.resumes, state.completed, state.playbackSettings.speed, state.showPreferences)
+                            if (duration != null) Text(stringResource(R.string.brink_queue_row_time_left, brinkDuration(duration)))
+                        },
                         leadingContent = {
                             Cover(episode.artwork, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.UpNext), size = 48.dp,
                                 onClick = { show(episode.showId) })
@@ -231,11 +311,11 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                                     Icon(Icons.Default.MoreVert, "More options for ${episode.title}")
                                 }
                                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                                    DropdownMenuItem(text = { Text("Play episode") }, enabled = readable && state.connected && !state.bulkWorking,
+                                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_episode_b717b4)) }, enabled = readable && state.connected && !state.bulkWorking,
                                         onClick = { menu = false; feedback(BrinkHaptic.Press); play(episode) })
-                                    DropdownMenuItem(text = { Text("Episode details") }, enabled = readable,
+                                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_episode_details_8476bd)) }, enabled = readable,
                                         onClick = { menu = false; feedback(BrinkHaptic.Press); openEpisode(episode.id) })
-                                    DropdownMenuItem(text = { Text("Remove from Up Next") }, leadingIcon = { Icon(Icons.Default.Close, null) },
+                                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_from_up_next_357fcf)) }, leadingIcon = { Icon(Icons.Default.Close, null) },
                                         onClick = { menu = false; feedback(BrinkHaptic.Confirm); model.removeQueued(episode.id) })
                                 }
                             }
@@ -251,28 +331,39 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 Text("Load more · ${renderedIds.size} of ${order.size}")
             }
         }
-        if (order.isEmpty()) item(key = "empty-queue") { EmptyCollection("Your queue is clear", "Add episodes to Up Next from their menus.") }
+        if (order.isEmpty()) item(key = "empty-queue") {
+            val browse = openInbox?.takeIf { readable && BrinkLibraryPolicy.hasFewFollowedShows(state.followed) }
+            EmptyCollection(stringResource(R.string.brink_ui_your_queue_is_clear_d574a1),
+                stringResource(R.string.brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc),
+                action = if (browse == null) null else ({
+                    PrimaryAction(stringResource(R.string.brink_queue_open_inbox), Icons.Default.Podcasts) {
+                        feedback(BrinkHaptic.Press)
+                        browse()
+                    }
+                }))
+        }
     }
     }
-    if (sortVisible) BrinkPlaybackModalSheet("Up Next order", { sortVisible = false }) { dismiss ->
-        item { Text("Reorders waiting episodes while keeping the current episode and playback state. Equal or unknown values keep their queue order.",
+    if (sortVisible) BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_up_next_order_53c42f), { sortVisible = false }) { dismiss ->
+        item { Text(stringResource(R.string.brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48),
             Modifier.padding(bottom = 24.dp), style = MaterialTheme.typography.bodyMedium) }
-        item { BrinkSettingsSection("Queue order", "Duration orders account for time already listened.") {
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_queue_order_9da795), stringResource(R.string.brink_ui_duration_orders_account_for_time_already_listened_ba1a95)) {
             BrinkQueueSort.entries.forEach { mode -> BrinkSettingsAction(mode.label, "", Icons.Default.Sort,
                 readable && !state.bulkWorking && order.size > 1) { feedback(BrinkHaptic.Confirm); model.sortQueue(mode); dismiss() } }
         } }
-        item { BrinkSettingsSection("Clear", "Remove every waiting episode. The playing episode stays, and queue history keeps a copy.") {
-            BrinkSettingsAction("Clear Up Next", "${order.size} episodes", Icons.Default.ClearAll,
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_clear_83b12c), stringResource(R.string.brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad)) {
+            BrinkSettingsAction(stringResource(R.string.brink_ui_clear_up_next_c7598e), "${order.size} episodes", Icons.Default.ClearAll,
                 readable && !state.bulkWorking && order.isNotEmpty()) { feedback(BrinkHaptic.Press); dismiss(); clearConfirm = true }
         } }
-        item { BrinkSettingsSection("Save", "Keep a copy of the current episode and Up Next as a playlist. Up Next itself does not change.") {
-            BrinkSettingsAction("Save as playlist", "${order.size + if (state.current != null) 1 else 0} episodes", Icons.Default.PlaylistAdd,
+        item { BrinkSettingsSection(stringResource(R.string.brink_ui_save_1509f5), stringResource(R.string.brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090)) {
+            BrinkSettingsAction(stringResource(R.string.brink_ui_save_as_playlist_c9d4c2), "${order.size + if (state.current != null) 1 else 0} episodes", Icons.Default.PlaylistAdd,
                 readable && !state.bulkWorking && (order.isNotEmpty() || state.current != null)) { feedback(BrinkHaptic.Confirm); model.saveUpNextAsPlaylist(); dismiss() }
         } }
     }
     if (clearConfirm) BrinkClearQueueDialog(order.size, onConfirm = { clearConfirm = false; feedback(BrinkHaptic.Confirm); model.clearQueue() },
         onDismiss = { clearConfirm = false })
-    if (historyVisible) BrinkQueueHistorySheet(enabled = state.loaded && !state.restoring && !state.loadFailed,
+    if (historyVisible) BrinkQueueHistorySheet(enabled = readable && state.connected && !state.bulkWorking,
+        pending = state.queueSet, currentId = state.current?.id,
         onRestore = model::restoreQueueHistory, onDismiss = { historyVisible = false })
 }
 
@@ -288,8 +379,8 @@ internal object BrinkQueueDragPolicy {
 
 @Composable
 internal fun BrinkClearQueueDialog(count: Int, onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(onDismissRequest = onDismiss, title = { Text("Clear Up Next?") },
+    BrinkAlertDialog(onDismissRequest = onDismiss, title = { Text(stringResource(R.string.brink_ui_clear_up_next_d4dec0)) },
         text = { Text("Remove $count waiting episodes. The playing episode keeps playing, and you can restore the list from queue history.") },
-        confirmButton = { TextButton(onClick = onConfirm) { Text("Clear") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } })
+        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

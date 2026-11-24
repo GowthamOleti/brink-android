@@ -9,7 +9,7 @@ enum class BrinkLibraryLayout(val label: String) { LargeGrid("Large grid"), Smal
 enum class BrinkLibrarySort(val label: String) {
     Name("Name"), LatestRelease("Latest release"), RecentlyPlayed("Recently played"), DateFollowed("Date followed"), Custom("Custom order")
 }
-/** Bookmark orders, remembered separately for the Bookmarks screen and each episode's bookmark sheet. */
+/** Bookmark orders, remembered separately in the library, show and episode contexts. */
 enum class BrinkBookmarkSort(val label: String) { Newest("Newest saved"), Oldest("Oldest saved"), Timestamp("Episode position") }
 enum class BrinkLibraryBadge(val label: String) { Off("Off"), Count("Unplayed count"), Latest("New episode dot") }
 enum class BrinkThemeMode(val label: String) { System("Follow system"), Light("Light"), Dark("Dark") }
@@ -17,6 +17,10 @@ enum class BrinkThemeMode(val label: String) { System("Follow system"), Light("L
 enum class BrinkFilesSort(val label: String) { Newest("Newest added"), Oldest("Oldest added"), TitleAscending("Title A–Z"), TitleDescending("Title Z–A"), Shortest("Shortest"), Longest("Longest") }
 /** Where episode artwork may replace the show's artwork (Pocket Casts artwork configuration). */
 enum class BrinkArtworkSurface(val label: String) { Home("Home"), Player("Player and mini-player"), UpNext("Up Next"), Lists("Episode lists and pages") }
+
+data class BrinkReminderSettings(val enabled: Boolean = false, val hour: Int = 8, val minute: Int = 0) {
+    fun validated() = apply { require(hour in 0..23 && minute in 0..59) { "Invalid listening reminder time" } }
+}
 
 /**
  * Library, appearance and region choices. [customOrder] and [followedAt] hold show IDs only and are
@@ -44,8 +48,17 @@ data class BrinkLibrarySettings(
     val bookmarkSortEpisode: BrinkBookmarkSort = BrinkBookmarkSort.Timestamp,
     /** Optional folder colour index into [BrinkFolderColors.palette]; absent folders stay monochrome. */
     val folderColors: Map<String, Int> = emptyMap(),
+    val bookmarkSortShow: BrinkBookmarkSort = BrinkBookmarkSort.Newest,
+    val bookmarkSortPlayer: BrinkBookmarkSort = BrinkBookmarkSort.Timestamp,
+    val notifyRefresh: Boolean = false,
+    val reminder: BrinkReminderSettings = BrinkReminderSettings(),
+    val hidePlayedPodcasts: Boolean = false,
+    val addImportedFilesToQueue: Boolean = false,
+    val collectDetailedStats: Boolean = true,
+    val carShowPlayed: Boolean = false,
 ) {
     fun validated(): BrinkLibrarySettings = apply {
+        reminder.validated()
         require(customOrder.size <= MAX_SHOWS && customOrder.distinct().size == customOrder.size && customOrder.all(::validId)) { "Invalid custom order" }
         require(folderSorts.size <= MAX_SHOWS && folderSorts.keys.all(::validId)) { "Invalid folder sorts" }
         require(followedAt.size <= MAX_SHOWS && followedAt.keys.all(::validId) && followedAt.values.all { it >= 0 }) { "Invalid follow dates" }
@@ -72,6 +85,12 @@ internal object BrinkLibrarySettingsCodec {
         .put("theme", value.theme.name).put("darkUpNext", value.darkUpNext).put("region", value.region)
         .put("backgroundRefresh", value.backgroundRefresh).put("filesSort", value.filesSort.name).put("deleteFileAfterPlaying", value.deleteFileAfterPlaying)
         .put("bookmarkSortLibrary", value.bookmarkSortLibrary.name).put("bookmarkSortEpisode", value.bookmarkSortEpisode.name)
+        .put("bookmarkSortShow", value.bookmarkSortShow.name)
+        .put("bookmarkSortPlayer", value.bookmarkSortPlayer.name)
+        .put("notifyRefresh", value.notifyRefresh)
+        .put("hidePlayedPodcasts", value.hidePlayedPodcasts).put("addImportedFilesToQueue", value.addImportedFilesToQueue)
+        .put("collectDetailedStats", value.collectDetailedStats).put("carShowPlayed", value.carShowPlayed)
+        .put("reminder", JSONObject().put("enabled", value.reminder.enabled).put("hour", value.reminder.hour).put("minute", value.reminder.minute))
         .put("folderColors", JSONObject().apply { value.folderColors.toSortedMap().forEach { (id, index) -> put(id, index) } })
 
     /** Strict for backups; unknown enum names and malformed rows are rejected rather than guessed. */
@@ -88,6 +107,13 @@ internal object BrinkLibrarySettingsCodec {
         val followed = obj("followedAt").let { rows -> rows.keys().asSequence().filter(knownShow).associateWith {
             (rows.get(it) as? Number)?.toLong()?.takeIf { at -> at >= 0 } ?: throw IllegalArgumentException("Invalid follow date") } }
         val artwork = if (!json.has("episodeArtwork")) BrinkArtworkSurface.entries.toSet() else array("episodeArtwork").map(BrinkArtworkSurface::valueOf).toSet()
+        val reminder = obj("reminder").let { row ->
+            fun integer(key: String, fallback: Int): Int = if (!row.has(key)) fallback else (row.opt(key) as? Number)?.let {
+                it.toInt().takeIf { value -> value.toDouble() == it.toDouble() }
+            } ?: throw IllegalArgumentException("Invalid reminder $key")
+            BrinkReminderSettings(if (!row.has("enabled")) false else row.opt("enabled") as? Boolean ?: throw IllegalArgumentException("Invalid reminder switch"),
+                integer("hour", 8), integer("minute", 0)).validated()
+        }
         return BrinkLibrarySettings(BrinkLibraryLayout.valueOf(text("layout", BrinkLibraryLayout.SmallGrid.name)),
             BrinkLibrarySort.valueOf(text("sort", BrinkLibrarySort.Name.name)), BrinkLibraryBadge.valueOf(text("badge", BrinkLibraryBadge.Off.name)),
             array("customOrder").filter(knownShow).distinct(), sorts, followed, flag("showArchived", false), artwork,
@@ -96,7 +122,11 @@ internal object BrinkLibrarySettingsCodec {
             flag("deleteFileAfterPlaying", false), BrinkBookmarkSort.valueOf(text("bookmarkSortLibrary", BrinkBookmarkSort.Newest.name)),
             BrinkBookmarkSort.valueOf(text("bookmarkSortEpisode", BrinkBookmarkSort.Timestamp.name)),
             obj("folderColors").let { rows -> rows.keys().asSequence().associateWith { id ->
-                (rows.get(id) as? Number)?.toInt()?.takeIf { it in BrinkFolderColors.palette.indices } ?: throw IllegalArgumentException("Invalid folder colour") } }).validated()
+                (rows.get(id) as? Number)?.toInt()?.takeIf { it in BrinkFolderColors.palette.indices } ?: throw IllegalArgumentException("Invalid folder colour") } },
+            BrinkBookmarkSort.valueOf(text("bookmarkSortShow", BrinkBookmarkSort.Newest.name)),
+            BrinkBookmarkSort.valueOf(text("bookmarkSortPlayer", text("bookmarkSortEpisode", BrinkBookmarkSort.Timestamp.name))),
+            flag("notifyRefresh", false), reminder, flag("hidePlayedPodcasts", false), flag("addImportedFilesToQueue", false),
+            flag("collectDetailedStats", true), flag("carShowPlayed", false)).validated()
     }
 }
 
@@ -115,6 +145,18 @@ internal class BrinkLibrarySettingsStore(context: Context) {
 internal data class BrinkLibraryShowFacts(val latestRelease: Long, val lastPlayed: Long, val unplayed: Int, val newestUnplayed: Boolean)
 
 internal object BrinkLibraryPolicy {
+    fun hasFewFollowedShows(followed: Set<String>): Boolean =
+        (followed.size - if ("local-files" in followed) 1 else 0) in 1..3
+
+    /** Empty/new feeds stay visible. Inspect saved IDs, including episodes beyond the UI preview window. */
+    fun hasOnlyPlayedEpisodes(ids: Sequence<String>, completed: Set<String>, archived: Set<String>, checkCurrent: () -> Unit = {}): Boolean {
+        var found = false
+        for (id in ids) {
+            checkCurrent(); found = true
+            if (id !in completed && id !in archived) return false
+        }
+        return found
+    }
     /** Facts come from the bounded in-memory episode window and listening history only. */
     fun facts(show: Show, completed: Set<String>, archived: Set<String>, lastPlayedByEpisode: Map<String, Long>): BrinkLibraryShowFacts {
         var latest = 0L; var played = 0L; var unplayed = 0

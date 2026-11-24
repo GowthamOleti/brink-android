@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -22,8 +24,8 @@ import java.util.Date
 
 /** Reads only bounded history metadata/IDs on IO. Root owns the eventual playback mutation. */
 @Composable
-internal fun BrinkQueueHistorySheet(enabled: Boolean = true,
-    onRestore: (BrinkQueueHistoryResolved) -> Unit, onDismiss: () -> Unit) {
+internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, currentId: String?,
+    onRestore: (BrinkQueueHistoryResolved, BrinkQueueHistoryAction) -> Unit, onDismiss: () -> Unit) {
     val context = LocalContext.current.applicationContext
     val locale = LocalConfiguration.current.locales[0]
     val feedback = LocalBrinkFeedback.current
@@ -37,6 +39,7 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean = true,
     var loading by remember { mutableStateOf(true) }
     var failure by remember { mutableStateOf(false) }
     var confirmClear by remember { mutableStateOf(false) }
+    var confirmReplace by remember { mutableStateOf<BrinkQueueHistoryResolved?>(null) }
     var busy by remember { mutableStateOf(false) }
     LaunchedEffect(context, revision, offset, selected?.id) {
         loading = true; failure = false; resolved = null; previewTitles = emptyList()
@@ -64,23 +67,23 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean = true,
         catch (_: Exception) { failure = true }
         finally { loading = false }
     }
-    BrinkPlaybackModalSheet("Queue history", onDismiss) { dismiss ->
-        item {
-            Text("Snapshots saved before queue changes. Restoring replaces Up Next while keeping the current episode and its playback state.",
+    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_queue_history_4a7178), onDismiss) { dismiss ->
+        if (selected == null) item {
+            Text(stringResource(R.string.brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 24.dp))
         }
         val choice = selected
         if (choice != null) item {
             FilledTonalIconButton(onClick = { selected = null }, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back to queue history")
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_to_queue_history_a5c1dc))
             }
         }
         when {
             loading -> item { CircularProgressIndicator(Modifier.padding(24.dp)) }
             failure -> item {
-                Text("Queue history could not load. Your current queue is unchanged.", style = MaterialTheme.typography.bodyMedium)
-                TextButton(onClick = { revision++ }) { Text("Retry") }
+                Text(stringResource(R.string.brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf), style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = { revision++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }
             choice != null -> {
                 val ready = resolved
@@ -95,10 +98,27 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean = true,
                         if (ready.pendingIds.size > previewTitles.size) Text("Preview of the first ${previewTitles.size} episodes",
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
                     } }
+                    val canAdd = ready.pendingIds.any { it !in pending && it != currentId }
                     item {
-                        Button(onClick = { feedback(BrinkHaptic.Confirm); onRestore(ready); dismiss() }, shapes = ButtonDefaults.shapes(),
-                            enabled = enabled && !busy && (ready.pendingIds.isNotEmpty() || ready.header.count == 0), modifier = Modifier.fillMaxWidth()) {
-                            Icon(Icons.Default.Restore, null); Spacer(Modifier.width(8.dp)); Text("Restore queue")
+                        val canReplace = enabled && !busy && (ready.pendingIds.isNotEmpty() || ready.header.count == 0)
+                        val add = { feedback(BrinkHaptic.Confirm); onRestore(ready, BrinkQueueHistoryAction.AddMissing); dismiss() }
+                        val replace = { confirmReplace = ready }
+                        if (canAdd) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Button(onClick = add, enabled = enabled && !busy, modifier = Modifier.weight(1f),
+                                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
+                                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
+                                Text(stringResource(R.string.brink_queue_history_add_missing))
+                            }
+                            FilledTonalButton(onClick = replace, enabled = canReplace, modifier = Modifier.weight(1f),
+                                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                                    pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
+                                Text(stringResource(R.string.brink_queue_history_replace))
+                            }
+                        } else FilledTonalButton(onClick = replace, shapes = ButtonDefaults.shapes(), enabled = canReplace,
+                            modifier = Modifier.fillMaxWidth()) {
+                            Icon(Icons.Default.Restore, null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.brink_queue_history_replace))
                         }
                     }
                 }
@@ -106,28 +126,45 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean = true,
             else -> {
                 val currentPage = page
                 if (currentPage?.entries.isNullOrEmpty()) item {
-                    Text("No queue changes saved yet", style = MaterialTheme.typography.titleMedium)
-                    Text("Your previous queue appears here after removing, clearing, sorting or replacing episodes.",
+                    Text(stringResource(R.string.brink_ui_no_queue_changes_saved_yet_e2e739), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67),
                         style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
-                    item { BrinkSettingsSection("Recent changes") {
-                        currentPage!!.entries.forEach { header ->
-                            val date = remember(header.createdAt, locale) { DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, locale).format(Date(header.createdAt)) }
-                            BrinkSettingsAction(header.label, "${header.count} episodes · $date", Icons.Default.Restore) { selected = header }
-                        }
-                    } }
+                    val days = DateFormat.getDateInstance(DateFormat.LONG, locale)
+                    val times = DateFormat.getTimeInstance(DateFormat.SHORT, locale)
+                    currentPage!!.entries.groupBy { days.format(Date(it.createdAt)) }.forEach { (day, entries) ->
+                        item(key = "history:$day") { BrinkSettingsSection(day) {
+                            entries.forEach { header ->
+                                val time = remember(header.createdAt, locale) { times.format(Date(header.createdAt)) }
+                                val count = androidx.compose.ui.res.pluralStringResource(R.plurals.brink_queue_episodes, header.count, header.count)
+                                BrinkSettingsAction(header.label, "$count · $time", Icons.Default.Restore) { selected = header }
+                            }
+                        } }
+                    }
                     item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        TextButton(onClick = { offset = (offset - 8).coerceAtLeast(0) }, enabled = offset > 0) { Text("Newer") }
-                        TextButton(onClick = { currentPage?.nextOffset?.let { offset = it } }, enabled = currentPage?.nextOffset != null) { Text("Older") }
+                        TextButton(onClick = { offset = (offset - 8).coerceAtLeast(0) }, enabled = offset > 0) { Text(stringResource(R.string.brink_ui_newer_718c45)) }
+                        TextButton(onClick = { currentPage?.nextOffset?.let { offset = it } }, enabled = currentPage?.nextOffset != null) { Text(stringResource(R.string.brink_ui_older_03281c)) }
                     } }
-                    item { BrinkSettingsAction("Clear queue history", "Only removes saved snapshots; your current queue stays unchanged.",
+                    item { BrinkSettingsAction(stringResource(R.string.brink_ui_clear_queue_history_1702de), stringResource(R.string.brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254),
                         Icons.Default.DeleteOutline, enabled && !busy) { confirmClear = true } }
                 }
             }
         }
     }
-    if (confirmClear) AlertDialog(onDismissRequest = { confirmClear = false }, title = { Text("Clear queue history?") },
-        text = { Text("Your current playback, Up Next, downloads and listening history stay unchanged.") },
+    confirmReplace?.let { ready ->
+        BrinkAlertDialog(onDismissRequest = { confirmReplace = null },
+            title = { Text(stringResource(R.string.brink_queue_history_replace_title)) },
+            text = { Text(stringResource(R.string.brink_queue_history_replace_description)) },
+            confirmButton = { TextButton(enabled = enabled && !busy, onClick = {
+                confirmReplace = null
+                feedback(BrinkHaptic.Confirm)
+                onRestore(ready, BrinkQueueHistoryAction.Replace)
+                onDismiss()
+            }) { Text(stringResource(R.string.brink_queue_history_replace)) } },
+            dismissButton = { TextButton(onClick = { confirmReplace = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+    }
+    if (confirmClear) BrinkAlertDialog(onDismissRequest = { confirmClear = false }, title = { Text(stringResource(R.string.brink_ui_clear_queue_history_dc8880)) },
+        text = { Text(stringResource(R.string.brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c)) },
         confirmButton = { TextButton(enabled = enabled && !busy, onClick = {
             confirmClear = false
             val generation = page?.generation ?: return@TextButton
@@ -142,5 +179,5 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean = true,
                 catch (_: Exception) { failure = true }
                 finally { busy = false }
             }
-        }) { Text("Clear history") } }, dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Cancel") } })
+        }) { Text(stringResource(R.string.brink_ui_clear_history_496121)) } }, dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

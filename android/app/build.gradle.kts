@@ -18,15 +18,6 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
-        // Sign in with Google needs the project's *Web* OAuth client ID as the token audience.
-        // There is no Brink backend: the ID token never leaves the phone. Supply the ID via
-        // ~/.gradle/gradle.properties (brink.googleWebClientId=...) or BRINK_GOOGLE_WEB_CLIENT_ID.
-        val googleWebClientId = providers.gradleProperty("brink.googleWebClientId")
-            .orElse(providers.environmentVariable("BRINK_GOOGLE_WEB_CLIENT_ID")).orElse("").get().trim()
-        require(googleWebClientId.isEmpty() || googleWebClientId.matches(Regex("[0-9]+-[a-z0-9]+\\.apps\\.googleusercontent\\.com"))) {
-            "brink.googleWebClientId must be a Web OAuth client ID ending in .apps.googleusercontent.com"
-        }
-        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$googleWebClientId\"")
     }
 
     buildTypes {
@@ -52,7 +43,7 @@ android {
         }
     }
 
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true }
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
@@ -69,10 +60,6 @@ android {
 dependencies {
     implementation("com.google.android.gms:play-services-auth:22.0.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
-    // Sign in with Google through Credential Manager; identity only, Drive access stays a separate grant.
-    implementation("androidx.credentials:credentials:1.6.0")
-    implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
-    implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
     // QR codes for share links (encoder only; Apache 2.0, notice in assets/licenses/zxing).
     implementation("com.google.zxing:core:3.5.3")
@@ -86,6 +73,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.window)
     implementation("dev.chrisbanes.haze:haze-blur:2.1.0")
     implementation(libs.androidx.compose.icons)
     implementation(libs.androidx.lifecycle.compose)
@@ -132,8 +120,12 @@ abstract class BundlePocketCastsUiSources : DefaultTask() {
 }
 val bundlePocketCastsUiSources = tasks.register<BundlePocketCastsUiSources>("bundlePocketCastsUiSources") {
     sourceFiles.from(fileTree("src/main/java/club/cred/brink/thirdparty") { include("*.kt") })
+    sourceFiles.from(fileTree("src/main/res") { include("values*/brink_pc_*.xml") })
     outputDirectory.set(layout.buildDirectory.dir("generated/pocketcasts-ui-assets"))
 }
 androidComponents.onVariants { variant ->
     variant.sources.assets?.addGeneratedSourceDirectory(bundlePocketCastsUiSources, BundlePocketCastsUiSources::outputDirectory)
 }
+
+// All distribution targets use the same externally supplied upload identity.
+apply(from = rootProject.file("gradle/brink-release-signing.gradle"))

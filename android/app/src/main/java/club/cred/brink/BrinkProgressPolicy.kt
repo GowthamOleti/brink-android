@@ -42,6 +42,17 @@ internal object BrinkProgressPolicy {
         )
     }
 
+    /** A paired device's status edit must not fabricate a listening session or wall-clock time. */
+    fun paired(snapshot: ListeningSnapshot, id: String, position: Long, elapsed: Long, completed: Boolean, now: Long): ListeningSnapshot {
+        val base = snapshot.copy(completed = snapshot.completed - id)
+        if (elapsed > 0) return record(base, id, position, elapsed, completed, now)
+        val old = snapshot.resumes[id]
+        val entry = ListeningEntry(id, position.coerceAtLeast(0), old?.listenedMs ?: 0, old?.lastPlayedAt ?: 0)
+        return base.copy(resumes = base.resumes + (id to entry),
+            history = base.history.map { if (it.episodeId == id) entry else it },
+            completed = if (completed) base.completed + id else base.completed)
+    }
+
     /** Bulk status edits never fabricate listening sessions or add unplayed items to history. */
     fun markManyCompleted(snapshot: ListeningSnapshot, ids: Set<String>, completed: Boolean): ListeningSnapshot {
         if (completed) return snapshot.copy(completed = snapshot.completed + ids)

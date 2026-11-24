@@ -1,0 +1,174 @@
+{
+  "repository": "https://github.com/Automattic/pocket-casts-android",
+  "revision": "154161cf16c31208406043d6fcf6c0188cb13bc8",
+  "license": "MPL-2.0",
+  "files": {
+    "android/app/src/main/java/club/cred/brink/BrinkApp.kt": 19,
+    "android/app/src/main/java/club/cred/brink/BrinkAppearanceSettings.kt": 15,
+    "android/app/src/main/java/club/cred/brink/BrinkArchiveEpisodeAction.kt": 11,
+    "android/app/src/main/java/club/cred/brink/BrinkArchiveSettingsSheet.kt": 7,
+    "android/app/src/main/java/club/cred/brink/BrinkAutoQueuePresentation.kt": 13,
+    "android/app/src/main/java/club/cred/brink/BrinkBedtimeSheet.kt": 15,
+    "android/app/src/main/java/club/cred/brink/BrinkBookmarksScreen.kt": 17,
+    "android/app/src/main/java/club/cred/brink/BrinkBulkActions.kt": 19,
+    "android/app/src/main/java/club/cred/brink/BrinkComponents.kt": 10,
+    "android/app/src/main/java/club/cred/brink/BrinkDownloadAutomationSettingsCard.kt": 16,
+    "android/app/src/main/java/club/cred/brink/BrinkDownloadRepairSheet.kt": 5,
+    "android/app/src/main/java/club/cred/brink/BrinkDownloadsScreen.kt": 6,
+    "android/app/src/main/java/club/cred/brink/BrinkDriveScreen.kt": 24,
+    "android/app/src/main/java/club/cred/brink/BrinkEpisodeDestination.kt": 10,
+    "android/app/src/main/java/club/cred/brink/BrinkExtras.kt": 20,
+    "android/app/src/main/java/club/cred/brink/BrinkFoldersUI.kt": 5,
+    "android/app/src/main/java/club/cred/brink/BrinkHelp.kt": 8,
+    "android/app/src/main/java/club/cred/brink/BrinkHomeScreenSettings.kt": 10,
+    "android/app/src/main/java/club/cred/brink/BrinkInboxHome.kt": 12,
+    "android/app/src/main/java/club/cred/brink/BrinkLibraryScreen.kt": 20,
+    "android/app/src/main/java/club/cred/brink/BrinkNotificationSettings.kt": 29,
+    "android/app/src/main/java/club/cred/brink/BrinkOnboarding.kt": 9,
+    "android/app/src/main/java/club/cred/brink/BrinkOpenSourceScreen.kt": 4,
+    "android/app/src/main/java/club/cred/brink/BrinkPlaybackSettingsSheet.kt": 18,
+    "android/app/src/main/java/club/cred/brink/BrinkPlayer.kt": 11,
+    "android/app/src/main/java/club/cred/brink/BrinkPlayerBookmarks.kt": 5,
+    "android/app/src/main/java/club/cred/brink/BrinkPlayerChapters.kt": 5,
+    "android/app/src/main/java/club/cred/brink/BrinkPlayerControls.kt": 1,
+    "android/app/src/main/java/club/cred/brink/BrinkPlayerMenuAnchor.kt": 7,
+    "android/app/src/main/java/club/cred/brink/BrinkPlayerTranscript.kt": 11,
+    "android/app/src/main/java/club/cred/brink/BrinkPlaylists.kt": 25,
+    "android/app/src/main/java/club/cred/brink/BrinkPodcastLists.kt": 10,
+    "android/app/src/main/java/club/cred/brink/BrinkQueueHistorySheet.kt": 17,
+    "android/app/src/main/java/club/cred/brink/BrinkSavedEpisodeCollection.kt": 6,
+    "android/app/src/main/java/club/cred/brink/BrinkScreens.kt": 124,
+    "android/app/src/main/java/club/cred/brink/BrinkSettingsComponents.kt": 2,
+    "android/app/src/main/java/club/cred/brink/BrinkShareUi.kt": 22,
+    "android/app/src/main/java/club/cred/brink/BrinkShowDisplaySettingsSection.kt": 6,
+    "android/app/src/main/java/club/cred/brink/BrinkShowNotes.kt": 3,
+    "android/app/src/main/java/club/cred/brink/BrinkShowPageActions.kt": 11,
+    "android/app/src/main/java/club/cred/brink/BrinkShowSettings.kt": 41,
+    "android/app/src/main/java/club/cred/brink/BrinkSmartPlaylistEditor.kt": 19,
+    "android/app/src/main/java/club/cred/brink/BrinkStatsScreen.kt": 17,
+    "android/app/src/main/java/club/cred/brink/BrinkStorageSettings.kt": 46,
+    "android/app/src/main/java/club/cred/brink/BrinkToolbars.kt": 1,
+    "android/app/src/main/java/club/cred/brink/BrinkTranscript.kt": 8,
+    "android/app/src/main/java/club/cred/brink/BrinkUpNext.kt": 20
+  },
+  "unique_strings": 613,
+  "call_sites": 740,
+  "translated": [
+    {
+      "covered_file": "android/app/src/main/res/values-ar/brink_pc_ar.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-ar/strings.xml",
+      "upstream_sha256": "28a17a5624c04492aa409494f1a1bf9504535ac7dc809eb171ecc403584bd4a6",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-ca/brink_pc_ca.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-ca/strings.xml",
+      "upstream_sha256": "6811477006103843fec766c4d9c3cc910056f8556c941dba4b37772e09162fbd",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-de/brink_pc_de.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-de/strings.xml",
+      "upstream_sha256": "951355941f7d7f681b36692f43ff9863bbcb092df9f85e34524fe13cca25d304",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-el/brink_pc_el.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-el/strings.xml",
+      "upstream_sha256": "bf236a63b2ea342699ac0d16b544832d70efe059e726c1fff85c27bafea2e310",
+      "strings": 104
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-en-rGB/brink_pc_en_rgb.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-en-rGB/strings.xml",
+      "upstream_sha256": "f121ad16d85694a27334224733bc92eb4d787df291f44550fed94db329f55004",
+      "strings": 93
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-es-rMX/brink_pc_es_rmx.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-es-rMX/strings.xml",
+      "upstream_sha256": "aef7c8686f0168b51f98b82079858afc4f20cf089c175d104e79c314e23eb4d7",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-es/brink_pc_es.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-es/strings.xml",
+      "upstream_sha256": "aef7c8686f0168b51f98b82079858afc4f20cf089c175d104e79c314e23eb4d7",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-fr-rCA/brink_pc_fr_rca.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-fr-rCA/strings.xml",
+      "upstream_sha256": "180fd8456160f378ea73972b405581f431827ddd222a5217f274b920edc19543",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-fr/brink_pc_fr.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-fr/strings.xml",
+      "upstream_sha256": "180fd8456160f378ea73972b405581f431827ddd222a5217f274b920edc19543",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-it/brink_pc_it.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-it/strings.xml",
+      "upstream_sha256": "44f714576f1ec8e21e2c74d40fafe6e0bb2eedc6b8f2f36bdc78ada140932384",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-ja/brink_pc_ja.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-ja/strings.xml",
+      "upstream_sha256": "8fb2eb54ddd4c52094b0b2413369510780b4a6d9f327c259a03c3990ef87e4a5",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-ko/brink_pc_ko.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-ko/strings.xml",
+      "upstream_sha256": "47812465ef8551733a8bcdb8855c638f9fcabbbe1ca52ca8465437e04d3a6842",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-nb/brink_pc_nb.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-nb/strings.xml",
+      "upstream_sha256": "d724438c88dd5fc51233bf57c0d37e427752ffadd2ea6030e97d3866aa4feb8c",
+      "strings": 93
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-nl/brink_pc_nl.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-nl/strings.xml",
+      "upstream_sha256": "01f35bb876a92d2851e850ba4bb3f893dc180099ce31cb09eaac5db030551ec7",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-pt-rBR/brink_pc_pt_rbr.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-pt-rBR/strings.xml",
+      "upstream_sha256": "8ff61ad3c1fb0af44c232a240aea155ca92d384c869efa101e02af895cd1cc7d",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-ru/brink_pc_ru.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-ru/strings.xml",
+      "upstream_sha256": "85e4523c32d7dd40929899492f96b60bbdd6d13e497bbc7bd487ad5c8475fb51",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-sv/brink_pc_sv.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-sv/strings.xml",
+      "upstream_sha256": "17cdf1983feeac0f753225e3821f8ad6e6f32f1472f3efc843509b6360bee6f9",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-zh-rTW/brink_pc_zh_rtw.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-zh-rTW/strings.xml",
+      "upstream_sha256": "37be7b18a5d4b03ad6298d8501a2c3317f5bb3aee36088832f0fd8b0662dcbfd",
+      "strings": 121
+    },
+    {
+      "covered_file": "android/app/src/main/res/values-zh/brink_pc_zh.xml",
+      "upstream_path": "modules/services/localization/src/main/res/values-zh/strings.xml",
+      "upstream_sha256": "7b1e99ebcb8a72f0e1caced0b83b40fda476c08d2f80de83278a923e4bf68c34",
+      "strings": 121
+    }
+  ],
+  "matched_english": 113,
+  "notes": "603 direct UI strings plus shell labels extracted; shared translations adapted from the pinned source. New Brink-specific copy retains English fallback. Home and Library translations added locally."
+}

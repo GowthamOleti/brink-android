@@ -41,6 +41,9 @@ android {
 dependencies {
     implementation(project(":wear:protocol"))
     implementation(libs.play.services.wearable)
+    implementation("androidx.wear.tiles:tiles:1.6.2")
+    implementation("androidx.wear.protolayout:protolayout:1.4.2")
+    implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
     implementation(libs.androidx.core.ktx)
@@ -55,3 +58,6 @@ dependencies {
     implementation(libs.androidx.media3.session)
     testImplementation("junit:junit:4.13.2")
 }
+
+// All distribution targets use the same externally supplied upload identity.
+apply(from = rootProject.file("gradle/brink-release-signing.gradle"))

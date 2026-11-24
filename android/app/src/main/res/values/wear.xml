@@ -3,5 +3,8 @@
     <!-- Advertised to the Brink watch app through the Wear Data Layer capability API. -->
     <string-array name="android_wear_capabilities" translatable="false" tools:ignore="UnusedResources">
         <item>brink_phone_remote</item>
+        <item>brink_phone_actions_v1</item>
+        <item>brink_phone_browse_v1</item>
+        <item>brink_phone_peer_v2</item>
     </string-array>
 </resources>
