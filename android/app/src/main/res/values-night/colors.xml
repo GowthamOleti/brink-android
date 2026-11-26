@@ -1,0 +1,4 @@
+<resources>
+    <!-- Launch window and Android 12+ splash in dark mode: the dark page colour, not a white flash. -->
+    <color name="brink_background">#FF101010</color>
+</resources>

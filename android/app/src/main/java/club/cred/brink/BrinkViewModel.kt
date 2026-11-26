@@ -1327,7 +1327,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try {
                 val value = BrinkPersistenceExecutor.submit { librarySettingsStore.snapshot() }.awaitDurably()
-                if (epoch == BrinkStorage.restoreEpoch() && ticket == librarySettingsEdits) mutableState.update { it.copy(librarySettings = value) }
+                if (epoch == BrinkStorage.restoreEpoch() && ticket == librarySettingsEdits) {
+                    mutableState.update { it.copy(librarySettings = value) }
+                    BrinkNightMode.apply(getApplication(), value.theme)
+                }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { /* Defaults stay in use; the next edit rewrites the record. */ }
         }
@@ -1341,6 +1344,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         librarySettingsEdits++
         mutableState.update { it.copy(librarySettings = value) }
         val write = enqueueMutation { librarySettingsStore.save(transform(librarySettingsStore.snapshot())) }
+        // With the write queued: a theme change can recreate the activity (the ViewModel survives).
+        if (value.theme != state.librarySettings.theme) BrinkNightMode.apply(getApplication(), value.theme)
         viewModelScope.launch {
             try { write.awaitDurably(); readLibrarySettings() } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { readLibrarySettings() }
