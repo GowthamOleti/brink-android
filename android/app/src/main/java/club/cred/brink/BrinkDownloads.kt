@@ -5,6 +5,11 @@ import android.content.Context
 import android.net.Uri
 import android.os.Environment
 import org.json.JSONObject
+import java.io.File
+import java.io.IOException
+import java.net.URI
+import java.nio.file.Files
+import java.nio.file.LinkOption
 import java.security.MessageDigest
 
 /** Downloads are owned by Android and continue after the activity is closed. */
@@ -22,9 +27,13 @@ class BrinkDownloads(private val context: Context) {
         private val OWNED_PHASES = setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING,
             DownloadManager.STATUS_PAUSED, DownloadManager.STATUS_SUCCESSFUL)
     }
-    private val manager = context.getSystemService(DownloadManager::class.java)
+    private val manager = context.applicationContext.getSystemService(DownloadManager::class.java)
     private val prefs = BrinkStorage.preferences(context, "brink-downloads")
+    private val enqueuePrefs = context.getSharedPreferences("brink-download-enqueue", Context.MODE_PRIVATE)
+    private val journal = BrinkDownloadEnqueueJournal(enqueuePrefs, manager)
     private val ownerToken: String
+    private val legacy: BrinkLegacyDownloadRecovery
+    @Volatile private var lookupIndex: Pair<String, JSONObject>? = null
     private val copySnapshotLock = Any()
     private var copyCheckCursor = 0
     private var copySnapshotMarker: String? = null
@@ -36,24 +45,32 @@ class BrinkDownloads(private val context: Context) {
         // System backup transfers the library database, but DownloadManager IDs belong to one
         // installation. The owner token lives in the already-excluded device-only preferences.
         val device = context.getSharedPreferences("brink-downloads", Context.MODE_PRIVATE)
-        val owner = device.getString("installation", null) ?: java.util.UUID.randomUUID().toString().also {
-            check(device.edit().putString("installation", it).commit()) { "Download ownership could not be saved" }
+        val owner = synchronized(operationLock) {
+            device.getString("installation", null) ?: java.util.UUID.randomUUID().toString().also {
+                check(device.edit().putString("installation", it).commit()) { "Download ownership could not be saved" }
+            }
         }
         ownerToken = owner
+        legacy = BrinkLegacyDownloadRecovery(context, enqueuePrefs, manager, owner)
         BrinkStorage.transaction(context) {
             val previous = BrinkStorage.read(context, "download-owner")
             if (previous != null && previous != owner) {
                 check(prefs.edit().remove("ids").remove("automatic").remove("pending").remove("sources").commit())
                 BrinkDownloadCopyStore.clearForOwnerChange(context)
             }
-            BrinkStorage.write(context, "download-owner", owner)
+            if (previous != owner) BrinkStorage.write(context, "download-owner", owner)
         }
     }
 
-    private fun ids(): Map<String, Long> = runCatching {
-        val json = JSONObject(prefs.getString("ids", "{}")!!)
-        json.keys().asSequence().associateWith { json.getLong(it) }
-    }.getOrDefault(emptyMap())
+    @Volatile private var ownedIds: Pair<String, Map<String, Long>>? = null
+    private fun ids(): Map<String, Long> {
+        val raw = prefs.getString("ids", "{}").orEmpty()
+        ownedIds?.takeIf { it.first === raw }?.let { return it.second }
+        return runCatching {
+            val json = JSONObject(raw)
+            json.keys().asSequence().associateWith { json.getLong(it) }
+        }.getOrDefault(emptyMap()).also { ownedIds = raw to it }
+    }
 
     fun snapshot(): Map<String, OfflineDownload> {
         val automatic = automaticIds()
@@ -63,15 +80,25 @@ class BrinkDownloads(private val context: Context) {
             OfflineDownload(id, -1L, DownloadManager.STATUS_PENDING, automatic = pending.getJSONObject(id).optBoolean("automatic"), pendingSlot = true)
         }
     }
+
+    /** Only the already-known, live platform transfers need periodic progress reads. */
+    fun activeUpdates(active: Map<String, OfflineDownload>): Map<String, OfflineDownload> {
+        val owned = ids()
+        val requested = active.mapNotNull { (id, download) ->
+            owned[id]?.takeIf { it == download.downloadId }?.let { id to it }
+        }.toMap()
+        return snapshot(requested).mapValues { (id, value) -> value.copy(automatic = active.getValue(id).automatic) }
+    }
     internal fun hasPending(): Boolean = pendingRecords().length() > 0
+    internal fun hasInterruptedTransfer(): Boolean = journal.hasEntries()
     private fun pendingRecords() = JSONObject(prefs.getString("pending", "{}")!!)
     private fun sources() = JSONObject(prefs.getString("sources", "{}")!!)
     private fun source(episode: Episode, automatic: Boolean, unmeteredOnly: Boolean, expectedBytes: Long): JSONObject = JSONObject()
         .put("id", episode.id).put("showId", episode.showId).put("title", episode.title.take(512))
-        .put("showTitle", episode.showTitle.take(512)).put("audio", episode.audio).put("automatic", automatic)
+        .put("showTitle", episode.showTitle.take(512)).put("audio", episode.audio).put("mimeType", episode.mimeType).put("automatic", automatic)
         .put("unmeteredOnly", unmeteredOnly).put("expectedBytes", expectedBytes).put("requestedAt", System.currentTimeMillis())
     private fun episode(value: JSONObject) = Episode(value.getString("id"), value.getString("showId"), value.getString("title"),
-        value.getString("showTitle"), "", value.getString("audio"), 0, "", 0)
+        value.getString("showTitle"), "", value.getString("audio"), 0, "", 0, mimeType = value.optString("mimeType"))
     internal fun activeCount(): Int {
         val owned = ids().filterValues { it >= 0 }
         if (owned.isEmpty()) return 0
@@ -88,9 +115,19 @@ class BrinkDownloads(private val context: Context) {
 
     /** Playback needs one current copy, not a status/file scan of the entire download library. */
     fun lookup(episodeId: String): OfflineDownload? {
-        val id = ids()[episodeId] ?: return pendingRecords().optJSONObject(episodeId)?.let {
+        return lookupOwned(episodeId) ?: pendingRecords().optJSONObject(episodeId)?.let {
             OfflineDownload(episodeId, -1L, DownloadManager.STATUS_PENDING, automatic = it.optBoolean("automatic"), pendingSlot = true)
         }
+    }
+    internal fun completedCopy(episodeId: String): OfflineDownload? =
+        lookupOwned(episodeId)?.takeIf { it.status == DownloadManager.STATUS_SUCCESSFUL }
+
+    private fun lookupOwned(episodeId: String): OfflineDownload? {
+        val raw = prefs.getString("ids", "{}").orEmpty()
+        val rows = lookupIndex?.takeIf { it.first === raw }?.second ?: runCatching { JSONObject(raw) }.getOrNull()
+            ?.also { lookupIndex = raw to it } ?: return null
+        if (!rows.has(episodeId)) return null
+        val id = rows.optLong(episodeId, Long.MIN_VALUE).takeUnless { it == Long.MIN_VALUE } ?: return null
         return snapshot(mapOf(episodeId to id))[episodeId]
     }
 
@@ -120,6 +157,13 @@ class BrinkDownloads(private val context: Context) {
                 val done = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR)).coerceAtLeast(0)
                 val total = cursor.getLong(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_TOTAL_SIZE_BYTES))
                 var reason = cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_REASON))
+                val mediaColumn = cursor.getColumnIndex(DownloadManager.COLUMN_MEDIA_TYPE)
+                if (status == DownloadManager.STATUS_SUCCESSFUL && mediaColumn >= 0 &&
+                    BrinkDownloadRedirects.isErrorPage(cursor.getString(mediaColumn))) {
+                    found[id] = OfflineDownload(episode, id, DownloadManager.STATUS_FAILED,
+                        reason = DownloadManager.ERROR_UNHANDLED_HTTP_CODE)
+                    continue
+                }
                 var uri = if (status == DownloadManager.STATUS_SUCCESSFUL) manager.getUriForDownloadedFile(id)?.toString() else null
                 val localColumn = cursor.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI)
                 // Only successful rows have a meaningful completed-file location. getString
@@ -158,12 +202,188 @@ class BrinkDownloads(private val context: Context) {
     /** Broadcasts can capture only this installation's known completed transfer. */
     internal fun captureCompleted(downloadId: Long) = BrinkStorage.transaction(context) { synchronized(operationLock) {
         val id = ids().entries.firstOrNull { it.value == downloadId && downloadId > 0 }?.key ?: return@synchronized
-        val row = BrinkDownloadRepairInventory.queryFresh(context, listOf(downloadId))[downloadId] ?: return@synchronized
-        val file = BrinkDownloadCopyStore.evidence(context, id) ?: return@synchronized
-        val proof = BrinkDownloadReconciliationPolicy.Row(row.id, row.status, row.localUri, row.done, row.total)
+        captureCompleted(id, downloadId)
+    } }
+
+    private fun captureCompleted(id: String, downloadId: Long) {
+        val row = BrinkDownloadRepairInventory.queryFresh(context, listOf(downloadId))[downloadId] ?: return
+        val proof = downloadProof(id, row)
+        val path = BrinkDownloadCopyStore.fileForUri(context, id, proof.localUri) ?: return
+        val file = BrinkDownloadCopyStore.evidence(context, id, path) ?: return
         if (BrinkDownloadReconciliationPolicy.decide(id, file.fileUri, proof, null, file) is BrinkDownloadReconciliationPolicy.Decision.Healthy)
             checkNotNull(BrinkDownloadCopyStore.recordCompleted(context, id, downloadId, file, ownerToken))
+    }
+
+    /** Returns false when Android cannot prove whether an earlier request was accepted. */
+    internal fun recoverInterruptedTransfers(): Boolean {
+        if (!journal.hasEntries()) return true
+        return BrinkStorage.transaction(context) { synchronized(operationLock) {
+            if (BrinkStorage.restoring) return@synchronized false
+            val interrupted = try { journal.interrupted() } catch (_: RuntimeException) { null } ?: return@synchronized false
+            if (interrupted.isEmpty()) return@synchronized true
+            val owned = ids()
+            val replacements = interrupted.filter { (attempt, transfer) ->
+                transfer != null && owned[attempt.source.getString("id")] != transfer.id
+            }
+            if (replacements.any { (attempt, transfer) ->
+                val episodeId = attempt.source.getString("id")
+                owned.any { (id, downloadId) -> id != episodeId && downloadId == transfer?.id } ||
+                    lookupOwned(episodeId)?.status in OWNED_PHASES
+            }) return@synchronized false
+            for ((attempt, transfer) in interrupted) {
+                if (transfer == null) continue
+                val source = attempt.source
+                val episodeId = source.getString("id")
+                if (owned[episodeId] != transfer.id) {
+                    val savedSources = sources().apply { put(episodeId, source) }
+                    val pending = pendingRecords().apply { remove(episodeId) }
+                    recordTransfer(source, transfer.id, savedSources, pending)
+                }
+                if (transfer.status == DownloadManager.STATUS_SUCCESSFUL) captureCompleted(episodeId, transfer.id)
+                if (transfer.status == DownloadManager.STATUS_FAILED) {
+                    redirectPlan(transfer.id)?.let { plan -> BrinkStorage.onCommit {
+                        BrinkPersistenceExecutor.submit { BrinkDownloadRedirectWorker.schedule(context.applicationContext, plan) }
+                    } }
+                }
+            }
+            journal.settle(interrupted.map { it.attempt })
+            true
+        } }
+    }
+
+    private fun requireRecoveredTransfers() {
+        check(recoverInterruptedTransfers()) { "Android is still checking an earlier download. Try again shortly." }
+    }
+
+    internal fun hasUnscannedLegacyTransfers(): Boolean = legacy.hasUnscannedTransfers()
+
+    internal fun recoverLegacyCompletion(downloadId: Long) = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        if (downloadId <= 0 || BrinkStorage.restoring || !legacy.mayOwn(downloadId) || downloadId in ids().values) return@synchronized
+        val row = BrinkDownloadRepairInventory.queryFresh(context, listOf(downloadId))[downloadId] ?: return@synchronized
+        if (row.status == DownloadManager.STATUS_SUCCESSFUL) legacy.resolve(row)?.let { adoptLegacy(it, row, respectRemoval = true) }
     } }
+
+    /** Discovery runs on the worker. Claim each verified transfer in a short ownership transaction. */
+    internal fun recoverLegacyBatch(epoch: Long) {
+        if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() || !legacy.hasUnscannedTransfers()) return
+        requireRecoveredTransfers()
+        val claimed = ids().values.toHashSet()
+        val page = legacy.nextPage(claimed) ?: return
+        val generation = BrinkStorage.playbackRevision().library
+        val resolved = page.rows.mapNotNull { row -> legacy.resolve(row)?.let { row.id to it } }.toMap()
+        val episodes = resolved.values.distinctBy { it.id }
+        val matches = legacy.matches(episodes, claimed, page.scan.ceiling)
+        val candidates = page.rows.mapNotNull { row ->
+            val episode = resolved[row.id] ?: return@mapNotNull null
+            val match = matches[episode.id]
+            (episode to row).takeIf { match?.ambiguous == false && match.row.id == row.id }
+        }
+        BrinkStorage.transaction(context) { synchronized(operationLock) {
+            if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() || !recoverInterruptedTransfers() ||
+                generation != BrinkStorage.playbackRevision().library) return@synchronized
+            val adopted = claimLegacy(candidates, respectRemoval = true)
+            val unresolved = page.rows.mapTo(mutableSetOf()) { it.id }.apply { removeAll(adopted) }
+            BrinkStorage.onCommit { legacy.commit(page, unresolved) }
+        } }
+    }
+
+    private fun adoptLegacy(episode: Episode, row: BrinkDownloadRepairInventory.Row, respectRemoval: Boolean = false): Boolean =
+        legacy.identifies(episode, row) && row.id in claimLegacy(listOf(episode to row), respectRemoval)
+
+    /** The caller has matched the candidates. Re-read Android and commit changed ownership together. */
+    private fun claimLegacy(candidates: List<Pair<Episode, BrinkDownloadRepairInventory.Row>>, respectRemoval: Boolean): Set<Long> {
+        if (candidates.isEmpty()) return emptySet()
+        val current = ids().toMutableMap()
+        val claimed = current.values.toHashSet()
+        val fresh = BrinkDownloadRepairInventory.queryFresh(context, candidates.map { (_, row) -> row.id })
+        val pending = pendingRecords()
+        val automatic = automaticRecords()
+        val settled = mutableSetOf<Long>()
+        var changed = false
+        for ((episode, candidate) in candidates) {
+            val episodeId = episode.id
+            if (current[episodeId] == candidate.id) { settled += candidate.id; continue }
+            if (candidate.id in claimed || episodeId in current && lookupOwned(episodeId)?.status in OWNED_PHASES) continue
+            if (respectRemoval && isAutoSuppressed(episodeId)) continue
+            val row = fresh[candidate.id] ?: continue
+            if (row.status !in OWNED_PHASES || !legacy.stillIdentifies(episodeId, candidate, row)) continue
+            if (row.status == DownloadManager.STATUS_SUCCESSFUL && !verifyLegacyCopy(episodeId, row)) continue
+            current[episodeId] = row.id
+            claimed += row.id
+            pending.remove(episodeId)
+            // Older requests lack reliable attribution, so keep recovered media out of automatic cleanup.
+            automatic.remove(episodeId)
+            BrinkArchiveStore(context).touchDownload(episodeId)
+            settled += row.id
+            changed = true
+        }
+        if (changed) check(prefs.edit().putString("ids", JSONObject(current).toString()).putString("pending", pending.toString())
+            .putString("automatic", automatic.toString()).commit())
+        if (settled.isNotEmpty()) BrinkStorage.onCommit { legacy.settled(settled) }
+        return settled
+    }
+
+    private fun verifyLegacyCopy(episodeId: String, row: BrinkDownloadRepairInventory.Row): Boolean {
+        val file = legacy.trustedFile(episodeId, row) ?: return false
+        val evidence = BrinkDownloadCopyStore.evidence(context, episodeId, file)
+        if (evidence != null) {
+            val proof = downloadProof(episodeId, row)
+            if (BrinkDownloadReconciliationPolicy.decide(episodeId, evidence.fileUri, proof, null, evidence)
+                !is BrinkDownloadReconciliationPolicy.Decision.Healthy) return false
+            return BrinkDownloadCopyStore.recordCompleted(context, episodeId, row.id, evidence, ownerToken) != null
+        }
+        // Android may add a numeric suffix to an explicit name. Keep the platform ID for these
+        // copies, with the same size and regular-file checks used for exact destination proofs.
+        if (file.name == BrinkDownloadCopyStore.filename(episodeId)) return false
+        return try {
+            val attributes = Files.readAttributes(file.toPath(), java.nio.file.attribute.BasicFileAttributes::class.java, LinkOption.NOFOLLOW_LINKS)
+            attributes.isRegularFile && file.canRead() && attributes.size() > 0 && attributes.size() == row.done &&
+                (row.total <= 0 || row.total == row.done)
+        } catch (_: IOException) { false } catch (_: SecurityException) { false }
+    }
+
+    private fun downloadProof(id: String, row: BrinkDownloadRepairInventory.Row): BrinkDownloadReconciliationPolicy.Row {
+        val uri = BrinkDownloadCopyStore.fileForUri(context, id, row.localUri)?.let { Uri.fromFile(it).toString() } ?: row.localUri
+        return BrinkDownloadReconciliationPolicy.Row(row.id, row.status, uri, row.done, row.total)
+    }
+
+    internal fun redirectPlan(downloadId: Long): BrinkDownloadRedirectPlan? =
+        BrinkStorage.transaction(context) { synchronized(operationLock) {
+            if (downloadId <= 0 || BrinkStorage.restoring) return@synchronized null
+            val episodeId = ids().entries.firstOrNull { it.value == downloadId }?.key ?: return@synchronized null
+            val row = snapshot(mapOf(episodeId to downloadId))[episodeId]
+            if (row?.status != DownloadManager.STATUS_FAILED || row.reason != DownloadManager.ERROR_TOO_MANY_REDIRECTS) return@synchronized null
+            val source = sources().optJSONObject(episodeId) ?: return@synchronized null
+            if (source.optBoolean("redirectRecovered")) return@synchronized null
+            val episode = episode(source)
+            if (!BrinkPublisherVideo.canDownload(episode)) return@synchronized null
+            val automatic = source.optBoolean("automatic")
+            val settings = if (automatic) BrinkDownloadAutomation.settings(context) else null
+            if (settings != null && (!settings.enabled || isAutoSuppressed(episodeId) || BrinkArchiveStore(context).isArchived(episodeId))) {
+                return@synchronized null
+            }
+            val unmeteredOnly = source.optBoolean("unmeteredOnly") || settings?.wifiOnly == true
+            val meteredOverride = source.optBoolean("meteredOverride")
+            BrinkDownloadRedirectPlan(downloadId, episode, automatic, unmeteredOnly,
+                source.optLong("expectedBytes"), meteredOverride, settings?.onlyWhenCharging == true,
+                allowedOverMetered = if (automatic) !unmeteredOnly else meteredOverride || metered())
+        } }
+
+    /** Returns false only when the worker should wait for another transfer slot. */
+    internal fun recoverRedirect(plan: BrinkDownloadRedirectPlan, destination: URI): Boolean =
+        BrinkStorage.transaction(context) { synchronized(operationLock) {
+            if (!recoverInterruptedTransfers()) return@synchronized false
+            if (redirectPlan(plan.downloadId) != plan) return@synchronized true
+            val earlier = legacyMatch(plan.episode)
+            if (earlier != null) return@synchronized !earlier.ambiguous && adoptLegacy(plan.episode, earlier.row)
+            if (activeCount() >= capacity()) return@synchronized false
+            val uri = BrinkDownloadRedirects.secureUri(destination.toASCIIString()) ?: return@synchronized true
+            val updatedSources = sources()
+            updatedSources.getJSONObject(plan.episode.id).put("redirectRecovered", true)
+            enqueueTransfer(updatedSources.getJSONObject(plan.episode.id), Uri.parse(uri.toASCIIString()), plan.downloadId,
+                plan.allowedOverMetered, updatedSources)
+            true
+        } }
     internal fun repairOwnership(episodeIds: List<String>): Map<String, Long?> = BrinkStorage.transaction(context) {
         require(episodeIds.size <= 32)
         val current = ids(); episodeIds.associateWith { current[it] }
@@ -180,15 +400,17 @@ class BrinkDownloads(private val context: Context) {
         for (episode in episodes) {
             checkActive()
             val id = episode.id
-            val expectedFile = BrinkDownloadCopyStore.expectedFile(context, id)
-            val indexed = expectedFile?.absolutePath?.let(inventory::get)
+            val paths = BrinkDownloadCopyStore.expectedFiles(context, id)
+            val indexed = paths.mapNotNull { inventory[it.absolutePath] }
             val ownedRow = current[id]?.let(fresh::get)
-            val row = ownedRow ?: indexed?.let { fresh[it.id] }?.takeIf { it.localUri == indexed.localUri }
-            if (current[id] != expectedOwnership[id] || pending.has(id) || id in durableProtected || id in BrinkDownloadPlaybackProtection.snapshot() || indexed?.hasActive == true ||
-                ownedRow?.status == DownloadManager.STATUS_FAILED || row?.status in ACTIVE_PHASES || current[id] == 0L) { result += BrinkDownloadRepairCounts(skipped = 1); continue }
-            val file = BrinkDownloadCopyStore.evidence(context, id)
+            if (current[id] != expectedOwnership[id] || pending.has(id) || id in durableProtected || id in BrinkDownloadPlaybackProtection.snapshot() || indexed.any { it.hasActive } ||
+                ownedRow?.status == DownloadManager.STATUS_FAILED || ownedRow?.status in ACTIVE_PHASES || current[id] == 0L) { result += BrinkDownloadRepairCounts(skipped = 1); continue }
             val receipt = BrinkDownloadCopyStore.lookup(context, id, owner)
-            val proof = row?.let { BrinkDownloadReconciliationPolicy.Row(it.id, it.status, it.localUri, it.done, it.total) }
+            val freshRows = indexed.mapNotNull { indexedRow -> fresh[indexedRow.id]?.takeIf { it.localUri == indexedRow.localUri } }.distinctBy { it.id }
+            val row = ownedRow ?: freshRows.singleOrNull().takeIf { receipt == null }
+            val proof = row?.let { downloadProof(id, it) }
+            val expectedFile = BrinkDownloadCopyStore.fileForUri(context, id, proof?.localUri ?: receipt?.fileUri)
+            val file = BrinkDownloadCopyStore.evidence(context, id, expectedFile)
             val expectedUri = expectedFile?.let { Uri.fromFile(it).toString() }.orEmpty()
             when (val decision = BrinkDownloadReconciliationPolicy.decide(id, expectedUri, proof, receipt, file)) {
                 is BrinkDownloadReconciliationPolicy.Decision.Healthy -> {
@@ -209,7 +431,7 @@ class BrinkDownloads(private val context: Context) {
                     }
                 }
                 BrinkDownloadReconciliationPolicy.Decision.Missing -> {
-                    if (expectedFile != null && java.nio.file.Files.exists(expectedFile.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
+                    if (paths.any { java.nio.file.Files.exists(it.toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS) })
                         result += BrinkDownloadRepairCounts(unverified = 1)
                     else if (current[id] != null) result += BrinkDownloadRepairCounts(missing = 1)
                 }
@@ -223,7 +445,9 @@ class BrinkDownloads(private val context: Context) {
     } }
 
     fun request(episode: Episode, automatic: Boolean = false, unmeteredOnly: Boolean = false, expectedBytes: Long = 0, meteredOverride: Boolean = false) = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        require(BrinkPublisherVideo.canDownload(episode)) { "This episode is available to stream. HLS downloads aren't supported." }
         require(Uri.parse(episode.audio).let { it.scheme.equals("https", true) && !it.host.isNullOrBlank() && it.userInfo == null }) { "Only HTTPS publisher audio can be downloaded." }
+        requireRecoveredTransfers()
         val ownedId = ids()[episode.id]
         val existing = ownedId?.let { snapshot(mapOf(episode.id to it))[episode.id] }
         if (existing != null && existing.status != DownloadManager.STATUS_FAILED) {
@@ -231,6 +455,14 @@ class BrinkDownloads(private val context: Context) {
             return@synchronized
         }
         if (automatic && (isAutoSuppressed(episode.id) || BrinkArchiveStore(context).isArchived(episode.id))) return@synchronized
+        val earlier = legacyMatch(episode)
+        if (earlier != null) {
+            check(!earlier.ambiguous && adoptLegacy(episode, earlier.row)) {
+                "Android has an earlier download for this episode that Brink could not verify yet."
+            }
+            if (!automatic) BrinkArchiveStore(context).unarchive(listOf(episode.id))
+            return@synchronized
+        }
         val pending = pendingRecords()
         if (pending.has(episode.id)) {
             if (!automatic) { pending.getJSONObject(episode.id).put("automatic", false); check(prefs.edit().putString("pending", pending.toString()).commit()); BrinkArchiveStore(context).unarchive(listOf(episode.id)) }
@@ -254,34 +486,61 @@ class BrinkDownloads(private val context: Context) {
             BrinkPersistenceExecutor.submit { BrinkDownloadAutomation.scheduleQueueDrain(context.applicationContext) }
             return@synchronized
         }
-        existing?.takeIf { it.downloadId >= 0 }?.let { manager.remove(it.downloadId) }
-        BrinkDownloadCopyStore.forget(context, episode.id, ownerToken)
-        val filename = BrinkDownloadCopyStore.filename(episode.id)
+        val allowMetered = if (automatic) !unmeteredOnly else meteredOverride || metered()
+        enqueueTransfer(source, Uri.parse(episode.audio), existing?.downloadId, allowMetered)
+    } }
+
+    private fun legacyMatch(episode: Episode): BrinkLegacyDownloadRecovery.Match? =
+        if (legacy.needsAdmissionCheck()) legacy.matches(listOf(episode), ids().values.toHashSet())[episode.id] else null
+
+    private fun enqueueTransfer(source: JSONObject, transferUri: Uri, previousId: Long?,
+        allowMetered: Boolean, updatedSources: JSONObject? = null) {
+        val episodeId = source.getString("id")
+        val filename = BrinkDownloadCopyStore.filename(episodeId)
         val removable = if (prefs.getString("location", BrinkDownloadLocation.PRIMARY) == BrinkDownloadLocation.REMOVABLE) BrinkDownloadLocation.removableDir(context) else null
-        val id = manager.enqueue(DownloadManager.Request(Uri.parse(episode.audio))
-            .setTitle(episode.title).setDescription(episode.showTitle)
-            .setAllowedOverMetered(if (automatic) !unmeteredOnly else meteredOverride || prefs.getBoolean("metered", true)).setAllowedOverRoaming(false)
+        val directory = removable ?: checkNotNull(context.getExternalFilesDir(Environment.DIRECTORY_PODCASTS)) { "Podcast storage is unavailable" }
+        val request = DownloadManager.Request(transferUri)
+            .setTitle(source.getString("title")).setDescription(source.getString("showTitle"))
+            .addRequestHeader("User-Agent", BrinkDownloadRedirects.USER_AGENT)
+            .setAllowedOverMetered(allowMetered).setAllowedOverRoaming(false)
             .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             // SD card copies live in Brink's own app folder on that card; DownloadManager allows app-specific dirs on any volume.
             .apply { if (removable != null) setDestinationUri(Uri.fromFile(java.io.File(removable, filename)))
-                else setDestinationInExternalFilesDir(context, Environment.DIRECTORY_PODCASTS, filename) })
-        val ownership = automaticRecords()
-        if (automatic) ownership.put(episode.id, JSONObject().put("downloadId", id).put("showId", episode.showId).put("expectedBytes", expectedBytes.coerceAtLeast(0)).put("requestedAt", System.currentTimeMillis()))
-        else ownership.remove(episode.id)
-        try {
-            check(prefs.edit().putString("ids", JSONObject(ids() + (episode.id to id)).toString())
-                .putString("automatic", ownership.toString()).commit())
-        } catch (failure: Throwable) { manager.remove(id); throw failure }
-        if (!automatic) BrinkArchiveStore(context).unarchive(listOf(episode.id))
-        BrinkArchiveStore(context).touchDownload(episode.id)
+                else setDestinationInExternalFilesDir(context, Environment.DIRECTORY_PODCASTS, filename) }
+        previousId?.takeIf { it >= 0 }?.let { manager.remove(it) }
+        BrinkDownloadCopyStore.forget(context, episodeId, ownerToken)
+        val attempt = journal.begin(source, transferUri.toString(), File(directory, filename).absolutePath)
+        val id = manager.enqueue(request)
+        check(id >= 0) { "Android could not enroll the transfer" }
+        journal.accepted(attempt, id) { manager.remove(id) }
+        recordTransfer(source, id, updatedSources)
         BrinkDownloadAutomation.requestRun(context)
-    } }
+    }
 
-    fun remove(episodeId: String) = BrinkStorage.transaction(context) { synchronized(operationLock) {
-        if (lookup(episodeId)?.status == DownloadManager.STATUS_SUCCESSFUL && episodeId in protectedDownloads()) return@synchronized
+    private fun recordTransfer(source: JSONObject, id: Long, updatedSources: JSONObject?, pending: JSONObject? = null) {
+        val episodeId = source.getString("id")
+        val automatic = source.optBoolean("automatic")
+        val ownership = automaticRecords()
+        if (automatic) ownership.put(episodeId, JSONObject().put("downloadId", id).put("showId", source.getString("showId"))
+            .put("expectedBytes", source.optLong("expectedBytes").coerceAtLeast(0)).put("requestedAt", source.optLong("requestedAt")))
+        else ownership.remove(episodeId)
+        check(prefs.edit().putString("ids", JSONObject(ids() + (episodeId to id)).toString())
+            .putString("automatic", ownership.toString())
+            .apply {
+                if (updatedSources != null) putString("sources", updatedSources.toString())
+                if (pending != null) putString("pending", pending.toString())
+            }.commit())
+        if (!automatic) BrinkArchiveStore(context).unarchive(listOf(episodeId))
+        BrinkArchiveStore(context).touchDownload(episodeId)
+    }
+
+    fun remove(episodeId: String): Boolean = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        requireRecoveredTransfers()
+        if (lookup(episodeId)?.status == DownloadManager.STATUS_SUCCESSFUL && episodeId in protectedDownloads()) return@synchronized false
         // A deliberate removal must not be undone by the next automatic queue scan.
         suppressAutomatic(episodeId)
         removeOwned(episodeId)
+        true
     } }
     private fun removeOwned(episodeId: String) {
         val existing = lookup(episodeId)
@@ -323,6 +582,7 @@ class BrinkDownloads(private val context: Context) {
     } }
     internal fun resetAutomaticOwnership() = BrinkStorage.transaction(context) { synchronized(operationLock) {
         check(prefs.edit().remove("automatic").remove("pending").remove("sources").putString("autoGeneration", java.util.UUID.randomUUID().toString()).commit())
+        BrinkStorage.onCommit(legacy::invalidate)
     } }
     private fun promoteManual(episodeId: String) {
         val records = automaticRecords().apply { remove(episodeId) }
@@ -344,36 +604,53 @@ class BrinkDownloads(private val context: Context) {
         return ids + BrinkDownloadPlaybackProtection.snapshot()
     }
     /** Drain only free OS transfer slots. Metadata never retains descriptions, chapters or bodies. */
-    internal fun drainPending(epoch: Long): Int = BrinkStorage.transaction(context) { synchronized(operationLock) {
-        if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@synchronized 0
-        var slots = (capacity() - activeCount()).coerceAtLeast(0)
-        if (slots == 0) return@synchronized 0
-        val queued = pendingRecords()
-        var admitted = 0
-        val config = BrinkDownloadAutomation.settings(context)
-        queued.keys().asSequence().toList().sortedWith(compareBy<String> { queued.getJSONObject(it).optLong("requestedAt") }.thenBy { it }).forEach { id ->
-            if (slots == 0) return@forEach
-            val value = queued.getJSONObject(id)
-            if (value.optBoolean("automatic") && (!config.enabled || !BrinkDownloadConstraints.chargingAllowed(context, config.onlyWhenCharging))) return@forEach
-            if (value.optBoolean("automatic") && (isAutoSuppressed(id) || BrinkArchiveStore(context).isArchived(id))) {
-                queued.remove(id); return@forEach
-            }
-            // Remove the logical queue marker before request; outer SQL transaction rolls back on failure.
-            queued.remove(id); check(prefs.edit().putString("pending", queued.toString()).commit())
-            drainingPending = true
-            try { request(episode(value), value.optBoolean("automatic"), value.optBoolean("unmeteredOnly"), value.optLong("expectedBytes"), value.optBoolean("meteredOverride")) }
-            finally { drainingPending = false }
-            admitted++; slots--
+    internal fun drainPending(epoch: Long): Int {
+        if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return 0
+        requireRecoveredTransfers()
+        val ordered = pendingRecords().let { queued ->
+            queued.keys().asSequence().sortedWith(compareBy<String> { queued.getJSONObject(it).optLong("requestedAt") }.thenBy { it }).toList()
         }
-        check(prefs.edit().putString("pending", queued.toString()).commit())
-        admitted
-    } }
+        if (ordered.isEmpty()) return 0
+        val maximum = capacity()
+        // Newly enqueued transfers may not immediately appear in Android's active query.
+        val availableAtStart = maximum - activeCount()
+        var admitted = 0
+        for (id in ordered) {
+            if (admitted >= availableAtStart) break
+            val enqueued = BrinkStorage.transaction(context) { synchronized(operationLock) {
+                if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() || activeCount() >= maximum) return@synchronized null
+                val queued = pendingRecords()
+                val value = queued.optJSONObject(id) ?: return@synchronized false
+                val automatic = value.optBoolean("automatic")
+                val config = BrinkDownloadAutomation.settings(context)
+                if (automatic && (!config.enabled || !BrinkDownloadConstraints.chargingAllowed(context, config.onlyWhenCharging))) return@synchronized false
+                val transfer = episode(value)
+                val suppressed = automatic && (isAutoSuppressed(id) || BrinkArchiveStore(context).isArchived(id))
+                // A legacy queued manifest is not an offline copy of the media tracks.
+                val cannotDownload = !BrinkPublisherVideo.canDownload(transfer) || !value.has("mimeType") &&
+                    BrinkCatalogStore.preview(context, id)?.let { !BrinkPublisherVideo.canDownload(it) } == true
+                queued.remove(id)
+                check(prefs.edit().putString("pending", queued.toString()).commit())
+                if (suppressed || cannotDownload) return@synchronized false
+                drainingPending = true
+                try {
+                    request(transfer, automatic, value.optBoolean("unmeteredOnly"), value.optLong("expectedBytes"), value.optBoolean("meteredOverride"))
+                } finally { drainingPending = false }
+                true
+            } } ?: break
+            if (enqueued) admitted++
+        }
+        return admitted
+    }
 
     /** Explicit Wi-Fi override is a fresh manual request; Android still enforces Data Saver. */
     fun downloadNow(episode: Episode): Boolean = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        requireRecoveredTransfers()
+        if (!BrinkPublisherVideo.canDownload(episode)) return@synchronized false
         val existing = lookup(episode.id) ?: return@synchronized false
         if (existing.pendingSlot || existing.status != DownloadManager.STATUS_PAUSED || existing.reason != DownloadManager.PAUSED_QUEUED_FOR_WIFI) return@synchronized false
         if (BrinkDownloadConstraints.dataSaverBlocks(context)) return@synchronized false
+        check(legacyMatch(episode) == null) { "Android has an earlier download for this episode that Brink could not verify yet." }
         removeOwned(episode.id)
         request(episode, meteredOverride = true)
         true
@@ -383,6 +660,7 @@ class BrinkDownloads(private val context: Context) {
     fun manage(action: BrinkDownloadManagementAction, limit: Int = 32, epoch: Long = BrinkStorage.restoreEpoch(), keepLiked: Boolean = false): BrinkDownloadManagementResult =
         BrinkStorage.transaction(context) { synchronized(operationLock) {
             if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@synchronized BrinkDownloadManagementResult(0, 0)
+            requireRecoveredTransfers()
             val all = snapshot()
             val ordered = all.keys.sorted()
             val cursorKey = "management:" + action.name
@@ -419,35 +697,112 @@ class BrinkDownloads(private val context: Context) {
             BrinkDownloadAutomation.requestRun(context)
             BrinkDownloadManagementResult(processed, skipped, remaining)
         } }
-    /**
-     * Moves saved downloads to the chosen location (Pocket Casts "move downloads to SD card"). Android's DownloadManager
-     * owns each saved file's path, so a move downloads the episode again into the new folder; the old copy is released
-     * as the new transfer is queued. Bounded pages; Up Next and the current episode are never interrupted.
-     */
-    fun relocate(limit: Int = 16, epoch: Long = BrinkStorage.restoreEpoch()): BrinkDownloadManagementResult =
-        BrinkStorage.transaction(context) { synchronized(operationLock) {
-            if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@synchronized BrinkDownloadManagementResult(0, 0)
-            val target = (if (location() == BrinkDownloadLocation.REMOVABLE) BrinkDownloadLocation.removableDir(context)
-                else context.getExternalFilesDir(Environment.DIRECTORY_PODCASTS)) ?: return@synchronized BrinkDownloadManagementResult(0, 0)
-            val all = snapshot(); val owned = ids(); val automatic = automaticIds()
-            val protected = protectedDownloads() + BrinkDownloadPlaybackProtection.snapshot()
-            val cursorKey = "management:relocate"
-            val eligible = all.filter { (id, item) -> item.status == DownloadManager.STATUS_SUCCESSFUL && (owned[id] ?: -1L) >= 0 &&
-                BrinkDownloadLocation.needsMove(item.localUri, target) }.keys
-            val candidates = BrinkDownloadManagementPolicy.page(eligible, prefs.getString(cursorKey, "").orEmpty(), limit)
-            var processed = 0; var skipped = 0
-            candidates.forEach { id ->
-                if (id in protected) { skipped++; return@forEach }
-                val episode = sources().optJSONObject(id)?.let(::episode) ?: BrinkCatalogStore.preview(context, id)
-                if (episode == null || runCatching { request(episode, automatic = id in automatic) }.isFailure) { skipped++; return@forEach }
-                processed++
+    private data class MoveSource(val receiptId: Long, val platformId: Long?, val evidence: BrinkDownloadFileEvidence)
+
+    private fun completedMoveSource(id: String, row: BrinkDownloadRepairInventory.Row?): MoveSource? {
+        if (row != null) {
+            val proof = downloadProof(id, row)
+            val path = BrinkDownloadCopyStore.fileForUri(context, id, proof.localUri) ?: return null
+            val file = BrinkDownloadCopyStore.evidence(context, id, path) ?: return null
+            return if (BrinkDownloadReconciliationPolicy.decide(id, file.fileUri, proof, null, file)
+                is BrinkDownloadReconciliationPolicy.Decision.Healthy) MoveSource(row.id, row.id, file) else null
+        }
+        val receipt = BrinkDownloadCopyStore.lookup(context, id, ownerToken) ?: return null
+        val path = BrinkDownloadCopyStore.fileForUri(context, id, receipt.fileUri) ?: return null
+        val file = BrinkDownloadCopyStore.evidence(context, id, path) ?: return null
+        return MoveSource(receipt.downloadId, null, file)
+    }
+
+    /** Move only batches of owned copies. Read and copy audio outside the library transaction. */
+    fun relocate(limit: Int = 16, epoch: Long = BrinkStorage.restoreEpoch(), checkActive: () -> Unit = {}): BrinkDownloadManagementResult {
+        require(limit in 1..BrinkDownloadRepairInventory.CHUNK_SIZE)
+        if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring) return BrinkDownloadManagementResult(0, 0)
+        val selected = location()
+        val target = checkNotNull(BrinkDownloadLocation.directory(context, selected)) { "The selected download storage is unavailable" }.canonicalFile
+        val owned = ids()
+        val cursorKey = "management:relocate"
+        val candidates = BrinkDownloadManagementPolicy.page(owned.keys, prefs.getString(cursorKey, "").orEmpty(), limit)
+        val rows = BrinkDownloadRepairInventory.queryFresh(context, candidates.mapNotNull { owned[it]?.takeIf { id -> id > 0 } })
+        var processed = 0
+        var skipped = 0
+        for (id in candidates) {
+            checkActive()
+            if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring) break
+            val owner = owned.getValue(id)
+            val row = rows[owner]
+            val source = completedMoveSource(id, row)
+            if (source == null) {
+                if (row?.status == DownloadManager.STATUS_SUCCESSFUL || owner == -2L) skipped++
+                continue
             }
-            val last = candidates.lastOrNull().orEmpty()
-            val remaining = eligible.count { it > last }
-            check(prefs.edit().putString(cursorKey, if (remaining == 0) "" else last).commit())
-            BrinkDownloadAutomation.requestRun(context)
-            BrinkDownloadManagementResult(processed, skipped, remaining)
-        } }
+            val destination = File(target, BrinkDownloadCopyStore.filename(id))
+            if (source.evidence.canonicalPath == destination.path) continue
+            if (id in protectedDownloads() || !moveCopy(id, owner, source, destination, selected, epoch, checkActive)) skipped++
+            else processed++
+        }
+        val last = candidates.lastOrNull().orEmpty()
+        val remaining = owned.keys.count { it > last }
+        BrinkStorage.transaction(context) {
+            if (!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
+                check(prefs.edit().putString(cursorKey, if (remaining == 0) "" else last).commit())
+        }
+        return BrinkDownloadManagementResult(processed, skipped, remaining)
+    }
+
+    private fun moveCopy(id: String, owner: Long, source: MoveSource, destination: File, location: String, epoch: Long,
+        checkActive: () -> Unit): Boolean {
+        val oldFile = File(source.evidence.canonicalPath)
+        val staged = try { File.createTempFile(".brink-move-", ".part", destination.parentFile) }
+        catch (_: IOException) { return false }
+        catch (_: SecurityException) { return false }
+        try {
+            Files.newInputStream(oldFile.toPath(), LinkOption.NOFOLLOW_LINKS).use { input ->
+                staged.outputStream().use { output ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        checkActive()
+                        val count = input.read(buffer)
+                        if (count < 0) break
+                        output.write(buffer, 0, count)
+                    }
+                    output.fd.sync()
+                }
+            }
+            if (staged.length() != source.evidence.bytes) return false
+            val committed = BrinkStorage.transaction(context) { synchronized(operationLock) {
+                checkActive()
+                if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() || ids()[id] != owner || location != location() ||
+                    id in protectedDownloads() || BrinkDownloadLocation.directory(context, location)?.canonicalFile != destination.parentFile) return@synchronized false
+                val current = if (owner > 0) BrinkDownloadRepairInventory.queryFresh(context, listOf(owner))[owner] else null
+                if (completedMoveSource(id, current) != source) return@synchronized false
+                Files.move(staged.toPath(), destination.toPath())
+                BrinkStorage.onRollback { Files.deleteIfExists(destination.toPath()) }
+                val copied = checkNotNull(BrinkDownloadCopyStore.evidence(context, id, destination))
+                checkNotNull(BrinkDownloadCopyStore.recordCompleted(context, id, source.receiptId, copied, ownerToken))
+                val automatic = automaticRecords()
+                automatic.optJSONObject(id)?.takeIf { it.optLong("downloadId") == owner }?.put("downloadId", -2L)
+                check(prefs.edit().putString("ids", JSONObject(ids() + (id to -2L)).toString())
+                    .putString("automatic", automatic.toString()).commit())
+                true
+            } }
+            if (!committed) return false
+            synchronized(copySnapshotLock) { copySnapshots.remove(id) }
+            // The destination is already usable if Android cannot clean up the old copy.
+            runCatching {
+                BrinkStorage.transaction(context) { synchronized(operationLock) {
+                    val receipt = BrinkDownloadCopyStore.metadata(context, id, ownerToken)
+                    if (ids()[id] == -2L && receipt?.fileUri == Uri.fromFile(destination).toString() &&
+                        BrinkDownloadCopyStore.evidence(context, id, oldFile) == source.evidence) {
+                        if (source.platformId != null) manager.remove(source.platformId)
+                        else oldFile.delete()
+                    }
+                } }
+            }
+            return true
+        } catch (_: IOException) { return false }
+        catch (_: SecurityException) { return false }
+        finally { staged.delete() }
+    }
     fun setMetered(enabled: Boolean) { prefs.edit().putBoolean("metered", enabled).apply() }
     fun location(): String = prefs.getString("location", BrinkDownloadLocation.PRIMARY) ?: BrinkDownloadLocation.PRIMARY
     fun setLocation(value: String) { require(value in BrinkDownloadLocation.values); check(prefs.edit().putString("location", value).commit()) }
@@ -459,17 +814,16 @@ internal object BrinkDownloadLocation {
     const val PRIMARY = "primary"
     const val REMOVABLE = "removable"
     val values = setOf(PRIMARY, REMOVABLE)
-    /** A saved file needs moving when its path is not inside the target folder. Unknown paths are left alone. */
-    fun needsMove(localUri: String?, target: java.io.File): Boolean {
-        val uri = localUri?.let { runCatching { java.net.URI(it) }.getOrNull() } ?: return false
-        if (uri.scheme != "file") return false
-        val path = uri.path ?: return false
-        val root = target.absolutePath.trimEnd('/') + "/"
-        return !path.startsWith(root)
-    }
-    fun removableDir(context: android.content.Context): java.io.File? = runCatching {
-        context.getExternalFilesDirs(Environment.DIRECTORY_PODCASTS).drop(1).firstOrNull { dir ->
-            dir != null && Environment.isExternalStorageRemovable(dir) && Environment.getExternalStorageState(dir) == Environment.MEDIA_MOUNTED
+    fun roots(context: Context): List<java.io.File> = buildList {
+        context.getExternalFilesDir(Environment.DIRECTORY_PODCASTS)?.let(::add)
+        addAll(removableDirs(context))
+    }.distinct()
+    fun directory(context: Context, location: String): File? =
+        if (location == REMOVABLE) removableDir(context) else context.getExternalFilesDir(Environment.DIRECTORY_PODCASTS)
+    fun removableDir(context: Context): java.io.File? = removableDirs(context).firstOrNull()
+    internal fun removableDirs(context: Context): List<java.io.File> = runCatching {
+        context.getExternalFilesDirs(Environment.DIRECTORY_PODCASTS).drop(1).filterNotNull().filter { dir ->
+            Environment.isExternalStorageRemovable(dir) && Environment.getExternalStorageState(dir) == Environment.MEDIA_MOUNTED
         }
-    }.getOrNull()
+    }.getOrDefault(emptyList())
 }

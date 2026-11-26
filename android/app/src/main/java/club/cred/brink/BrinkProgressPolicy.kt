@@ -22,9 +22,7 @@ internal object BrinkProgressPolicy {
     fun record(snapshot: ListeningSnapshot, id: String, position: Long, elapsed: Long,
                completed: Boolean, now: Long): ListeningSnapshot {
         require(id.isNotBlank()) { "An episode ID is required" }
-        val old = snapshot.resumes[id]
-        val listened = plus(old?.listenedMs ?: 0, elapsed.coerceAtLeast(0))
-        val item = ListeningEntry(id, position.coerceAtLeast(0), listened, now.coerceAtLeast(0))
+        val item = recordedEntry(id, snapshot.resumes[id], position, elapsed, now)
         return snapshot.copy(
             history = (listOf(item) + snapshot.history.filter { it.episodeId != id }).take(HISTORY_LIMIT),
             resumes = snapshot.resumes + (id to item),
@@ -33,6 +31,9 @@ internal object BrinkProgressPolicy {
         )
     }
 
+    internal fun recordedEntry(id: String, previous: ListeningEntry?, position: Long, elapsed: Long, now: Long) =
+        ListeningEntry(id, position.coerceAtLeast(0), plus(previous?.listenedMs ?: 0, elapsed.coerceAtLeast(0)), now.coerceAtLeast(0))
+
     fun replay(snapshot: ListeningSnapshot, id: String, now: Long): ListeningSnapshot {
         val item = ListeningEntry(id, 0, snapshot.resumes[id]?.listenedMs ?: 0, now.coerceAtLeast(0))
         return snapshot.copy(
@@ -40,6 +41,13 @@ internal object BrinkProgressPolicy {
             resumes = snapshot.resumes + (id to item),
             completed = snapshot.completed - id,
         )
+    }
+
+    /** Clear only the playhead. History, listened time and played status survive. */
+    fun forgetPosition(snapshot: ListeningSnapshot, id: String): ListeningSnapshot {
+        val entry = snapshot.resumes[id]?.takeIf { it.positionMs > 0 } ?: return snapshot
+        return snapshot.copy(resumes = snapshot.resumes + (id to entry.copy(positionMs = 0)),
+            history = snapshot.history.map { if (it.episodeId == id) it.copy(positionMs = 0) else it })
     }
 
     /** A paired device's status edit must not fabricate a listening session or wall-clock time. */
@@ -109,5 +117,5 @@ internal object BrinkProgressPolicy {
         return value.toLong()
     }
 
-    private fun plus(a: Long, b: Long): Long = if (Long.MAX_VALUE - a < b) Long.MAX_VALUE else a + b
+    internal fun plus(a: Long, b: Long): Long = if (Long.MAX_VALUE - a < b) Long.MAX_VALUE else a + b
 }

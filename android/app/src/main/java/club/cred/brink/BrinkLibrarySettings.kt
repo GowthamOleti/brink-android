@@ -6,13 +6,17 @@ import org.json.JSONObject
 import java.util.Locale
 
 enum class BrinkLibraryLayout(val label: String) { LargeGrid("Large grid"), SmallGrid("Small grid"), List("List") }
+enum class BrinkLibraryPresentation { Folders, Shelf }
 enum class BrinkLibrarySort(val label: String) {
     Name("Name"), LatestRelease("Latest release"), RecentlyPlayed("Recently played"), DateFollowed("Date followed"), Custom("Custom order")
 }
 /** Bookmark orders, remembered separately in the library, show and episode contexts. */
 enum class BrinkBookmarkSort(val label: String) { Newest("Newest saved"), Oldest("Oldest saved"), Timestamp("Episode position") }
-enum class BrinkLibraryBadge(val label: String) { Off("Off"), Count("Unplayed count"), Latest("New episode dot") }
+enum class BrinkLibraryBadge(val label: String) {
+    Off("Off"), Count("Unplayed count"), Unfinished("Unfinished episodes"), Latest("New episode dot")
+}
 enum class BrinkThemeMode(val label: String) { System("Follow system"), Light("Light"), Dark("Dark") }
+enum class BrinkBottomPlayerStyle { Strip, Classic }
 /** Files sort orders (Pocket Casts cloudSortOrder). */
 enum class BrinkFilesSort(val label: String) { Newest("Newest added"), Oldest("Oldest added"), TitleAscending("Title A–Z"), TitleDescending("Title Z–A"), Shortest("Shortest"), Longest("Longest") }
 /** Where episode artwork may replace the show's artwork (Pocket Casts artwork configuration). */
@@ -27,9 +31,9 @@ data class BrinkReminderSettings(val enabled: Boolean = false, val hour: Int = 8
  * bounded; this is not read on the playback path.
  */
 data class BrinkLibrarySettings(
-    val layout: BrinkLibraryLayout = BrinkLibraryLayout.SmallGrid,
-    val sort: BrinkLibrarySort = BrinkLibrarySort.Name,
-    val badge: BrinkLibraryBadge = BrinkLibraryBadge.Off,
+    val layout: BrinkLibraryLayout = BrinkLibraryLayout.LargeGrid,
+    val sort: BrinkLibrarySort = BrinkLibrarySort.LatestRelease,
+    val badge: BrinkLibraryBadge = BrinkLibraryBadge.Unfinished,
     val customOrder: List<String> = emptyList(),
     val folderSorts: Map<String, BrinkLibrarySort> = emptyMap(),
     val followedAt: Map<String, Long> = emptyMap(),
@@ -56,9 +60,13 @@ data class BrinkLibrarySettings(
     val addImportedFilesToQueue: Boolean = false,
     val collectDetailedStats: Boolean = true,
     val carShowPlayed: Boolean = false,
+    val inbox: BrinkInboxSettings = BrinkInboxSettings(),
+    val presentation: BrinkLibraryPresentation = BrinkLibraryPresentation.Folders,
+    val bottomPlayerStyle: BrinkBottomPlayerStyle = BrinkBottomPlayerStyle.Strip,
 ) {
     fun validated(): BrinkLibrarySettings = apply {
         reminder.validated()
+        inbox.validated()
         require(customOrder.size <= MAX_SHOWS && customOrder.distinct().size == customOrder.size && customOrder.all(::validId)) { "Invalid custom order" }
         require(folderSorts.size <= MAX_SHOWS && folderSorts.keys.all(::validId)) { "Invalid folder sorts" }
         require(followedAt.size <= MAX_SHOWS && followedAt.keys.all(::validId) && followedAt.values.all { it >= 0 }) { "Invalid follow dates" }
@@ -78,6 +86,8 @@ data class BrinkLibrarySettings(
 internal object BrinkLibrarySettingsCodec {
     fun encode(value: BrinkLibrarySettings): JSONObject = JSONObject().put("version", 1)
         .put("layout", value.layout.name).put("sort", value.sort.name).put("badge", value.badge.name)
+        .put("presentation", value.presentation.name)
+        .put("bottomPlayerStyle", value.bottomPlayerStyle.name)
         .put("customOrder", JSONArray(value.customOrder))
         .put("folderSorts", JSONObject().apply { value.folderSorts.toSortedMap().forEach { (id, sort) -> put(id, sort.name) } })
         .put("followedAt", JSONObject().apply { value.followedAt.toSortedMap().forEach { (id, at) -> put(id, at) } })
@@ -90,6 +100,7 @@ internal object BrinkLibrarySettingsCodec {
         .put("notifyRefresh", value.notifyRefresh)
         .put("hidePlayedPodcasts", value.hidePlayedPodcasts).put("addImportedFilesToQueue", value.addImportedFilesToQueue)
         .put("collectDetailedStats", value.collectDetailedStats).put("carShowPlayed", value.carShowPlayed)
+        .put("inbox", BrinkInboxSettingsCodec.encode(value.inbox))
         .put("reminder", JSONObject().put("enabled", value.reminder.enabled).put("hour", value.reminder.hour).put("minute", value.reminder.minute))
         .put("folderColors", JSONObject().apply { value.folderColors.toSortedMap().forEach { (id, index) -> put(id, index) } })
 
@@ -114,8 +125,8 @@ internal object BrinkLibrarySettingsCodec {
             BrinkReminderSettings(if (!row.has("enabled")) false else row.opt("enabled") as? Boolean ?: throw IllegalArgumentException("Invalid reminder switch"),
                 integer("hour", 8), integer("minute", 0)).validated()
         }
-        return BrinkLibrarySettings(BrinkLibraryLayout.valueOf(text("layout", BrinkLibraryLayout.SmallGrid.name)),
-            BrinkLibrarySort.valueOf(text("sort", BrinkLibrarySort.Name.name)), BrinkLibraryBadge.valueOf(text("badge", BrinkLibraryBadge.Off.name)),
+        return BrinkLibrarySettings(BrinkLibraryLayout.valueOf(text("layout", BrinkLibraryLayout.LargeGrid.name)),
+            BrinkLibrarySort.valueOf(text("sort", BrinkLibrarySort.LatestRelease.name)), BrinkLibraryBadge.valueOf(text("badge", BrinkLibraryBadge.Unfinished.name)),
             array("customOrder").filter(knownShow).distinct(), sorts, followed, flag("showArchived", false), artwork,
             BrinkThemeMode.valueOf(text("theme", BrinkThemeMode.System.name)), flag("darkUpNext", false), text("region", ""),
             flag("backgroundRefresh", true), BrinkFilesSort.valueOf(text("filesSort", BrinkFilesSort.Newest.name)),
@@ -126,7 +137,9 @@ internal object BrinkLibrarySettingsCodec {
             BrinkBookmarkSort.valueOf(text("bookmarkSortShow", BrinkBookmarkSort.Newest.name)),
             BrinkBookmarkSort.valueOf(text("bookmarkSortPlayer", text("bookmarkSortEpisode", BrinkBookmarkSort.Timestamp.name))),
             flag("notifyRefresh", false), reminder, flag("hidePlayedPodcasts", false), flag("addImportedFilesToQueue", false),
-            flag("collectDetailedStats", true), flag("carShowPlayed", false)).validated()
+            flag("collectDetailedStats", true), flag("carShowPlayed", false), BrinkInboxSettingsCodec.decode(obj("inbox")),
+            BrinkLibraryPresentation.valueOf(text("presentation", BrinkLibraryPresentation.Folders.name)),
+            BrinkBottomPlayerStyle.valueOf(text("bottomPlayerStyle", BrinkBottomPlayerStyle.Strip.name))).validated()
     }
 }
 
@@ -142,7 +155,9 @@ internal class BrinkLibrarySettingsStore(context: Context) {
     companion object { const val KEY = "librarySettings" }
 }
 
-internal data class BrinkLibraryShowFacts(val latestRelease: Long, val lastPlayed: Long, val unplayed: Int, val newestUnplayed: Boolean)
+internal data class BrinkLibraryShowFacts(
+    val latestRelease: Long, val lastPlayed: Long, val unplayed: Int, val newestUnplayed: Boolean, val unfinished: Int = 0,
+)
 
 internal object BrinkLibraryPolicy {
     fun hasFewFollowedShows(followed: Set<String>): Boolean =
@@ -157,24 +172,34 @@ internal object BrinkLibraryPolicy {
         }
         return found
     }
-    /** Facts come from the bounded in-memory episode window and listening history only. */
-    fun facts(show: Show, completed: Set<String>, archived: Set<String>, lastPlayedByEpisode: Map<String, Long>): BrinkLibraryShowFacts {
-        var latest = 0L; var played = 0L; var unplayed = 0
-        var newest: Episode? = null
-        for (episode in show.episodes) {
-            if (episode.publishedAt > latest) latest = episode.publishedAt
-            lastPlayedByEpisode[episode.id]?.let { if (it > played) played = it }
-            if (episode.id !in completed && episode.id !in archived) unplayed++
-            if (newest == null || episode.publishedAt > newest.publishedAt) newest = episode
+    fun facts(show: Show, completed: Set<String>, archived: Set<String>, lastPlayedByEpisode: Map<String, Long>,
+        resumes: Map<String, ListeningEntry> = emptyMap()): BrinkLibraryShowFacts =
+        facts(show.episodes.asSequence().map { it.id to it.publishedAt }, completed, archived, lastPlayedByEpisode, resumes)
+
+    fun facts(rows: Sequence<Pair<String, Long>>, completed: Set<String>, archived: Set<String>, lastPlayedByEpisode: Map<String, Long>,
+        resumes: Map<String, ListeningEntry>): BrinkLibraryShowFacts {
+        var latest = 0L; var played = 0L; var unplayed = 0; var unfinished = 0
+        var newestId: String? = null
+        var newestDate = Long.MIN_VALUE
+        for ((id, published) in rows) {
+            if (published > latest) latest = published
+            lastPlayedByEpisode[id]?.let { if (it > played) played = it }
+            if (id !in completed && id !in archived) {
+                unplayed++
+                if ((resumes[id]?.positionMs ?: 0L) > 0) unfinished++
+            }
+            if (newestId == null || published > newestDate) { newestId = id; newestDate = published }
         }
-        val newestUnplayed = newest != null && newest.id !in completed && newest.id !in archived
-        return BrinkLibraryShowFacts(latest, played, unplayed, newestUnplayed)
+        val newestUnplayed = newestId != null && newestId !in completed && newestId !in archived
+        return BrinkLibraryShowFacts(latest, played, unplayed, newestUnplayed, unfinished)
     }
     fun badge(type: BrinkLibraryBadge, facts: BrinkLibraryShowFacts): String? = when (type) {
         BrinkLibraryBadge.Off -> null
-        BrinkLibraryBadge.Count -> facts.unplayed.takeIf { it > 0 }?.let { if (it > 99) "99+" else it.toString() }
+        BrinkLibraryBadge.Count -> badgeCount(facts.unplayed)
+        BrinkLibraryBadge.Unfinished -> badgeCount(facts.unfinished)
         BrinkLibraryBadge.Latest -> "".takeIf { facts.newestUnplayed }
     }
+    private fun badgeCount(count: Int): String? = count.takeIf { it > 0 }?.let { if (it > 99) "99+" else it.toString() }
     fun sort(shows: List<Show>, sort: BrinkLibrarySort, settings: BrinkLibrarySettings, facts: (Show) -> BrinkLibraryShowFacts): List<Show> {
         val byName = compareBy<Show> { it.title.lowercase(Locale.ROOT) }.thenBy { it.id }
         return when (sort) {
@@ -193,7 +218,8 @@ internal object BrinkLibraryPolicy {
     fun customOrder(settings: BrinkLibrarySettings, followedInOrder: List<String>): List<String> {
         val known = followedInOrder.toSet()
         val kept = settings.customOrder.filter { it in known }
-        return kept + followedInOrder.filterNot { it in kept.toSet() }
+        val keptIds = kept.toHashSet()
+        return kept + followedInOrder.filterNot(keptIds::contains)
     }
     /** Local suggested folders: categories shared by at least two unfiled followed shows. */
     fun suggestedFolders(shows: List<Show>, followed: Set<String>, folders: List<BrinkFolder>): List<Pair<String, List<String>>> {

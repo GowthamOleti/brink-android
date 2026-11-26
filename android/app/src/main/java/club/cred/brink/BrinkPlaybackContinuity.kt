@@ -261,6 +261,10 @@ internal object BrinkWholeEpisodeCache {
             androidx.work.WorkManager.getInstance(app).enqueueUniqueWork(WORK, androidx.work.ExistingWorkPolicy.REPLACE, work)
         }
     }
+    fun cancel(context: Context) {
+        val app = context.applicationContext
+        BrinkPersistenceExecutor.submit { androidx.work.WorkManager.getInstance(app).cancelUniqueWork(WORK) }
+    }
 }
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])

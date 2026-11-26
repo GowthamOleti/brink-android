@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -52,7 +53,7 @@ import club.cred.brink.Show
 import club.cred.brink.brinkEpisodeArtwork
 import club.cred.brink.rememberArtworkColors
 import club.cred.brink.rememberBrinkShowEpisodes
-import club.cred.brink.rememberShowColors
+import club.cred.brink.rememberEdgeArtworkTheme
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -136,10 +137,11 @@ private fun TvStreamWarning(model: BrinkViewModel, warning: club.cred.brink.Brin
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             TvAction("Stream", {
-                model.play(warning.episode, warning.positionMs, warning.source, allowMetered = true)
-                navigate(TvRoute.NowPlaying)
+                if (model.confirmStreamWarning(warning)) navigate(TvRoute.NowPlaying)
             }, Modifier.focusRequester(focus), primary = true)
-            TvAction("Download", { model.dismissStreamWarning(); model.download(warning.episode) })
+            if (club.cred.brink.BrinkPublisherVideo.canDownload(warning.episode)) {
+                TvAction("Download", { model.dismissStreamWarning(); model.download(warning.episode) })
+            }
             TvAction("Cancel", { model.dismissStreamWarning() })
         }
     }
@@ -259,9 +261,11 @@ private fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, nav
         onDispose { model.closeShowExcept() }
     }
     val show = state.shows.find { it.id == resolved } ?: return TvMessage("This podcast is unavailable.")
-    val colors = rememberShowColors(show.artwork, show.artworkUrl)
+    val colors = rememberEdgeArtworkTheme(show.artwork, show.artworkUrl).colors
     ArtworkTheme(colors) {
-        val episodes = rememberBrinkShowEpisodes(show, "Episodes", state, model)
+        val listState = rememberLazyListState()
+        val episodes = rememberBrinkShowEpisodes(show, "Episodes", state, model, listState, firstEpisodeRow = 1, includeGroupHeaders = false)
+        val index = episodes.index
         val focus = rememberInitialFocus()
         Row(Modifier.fillMaxSize().padding(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
             horizontalArrangement = Arrangement.spacedBy(40.dp)) {
@@ -276,17 +280,19 @@ private fun TvShow(model: BrinkViewModel, state: BrinkState, showId: String, nav
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
                 state.showLoadErrors[show.id]?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             }
-            LazyColumn(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp),
+            LazyColumn(Modifier.weight(1f).fillMaxHeight(), state = listState, verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(vertical = 8.dp, horizontal = 8.dp)) {
                 item { Text(if (episodes.total > 0) "${episodes.total} episodes" else "Episodes", style = MaterialTheme.typography.titleLarge) }
-                items(episodes.episodes, key = { it.id }) { episode ->
-                    EpisodeTile(episode, state) { navigate(TvRoute.EpisodeDetails(episode.id, episode, BrinkAutoPlaySource.Show(show.id))) }
+                if (index != null) items(episodes.visibleCount, key = index::idAt) { position ->
+                    val episode = episodes.previewAt(position)
+                    if (episode == null) Spacer(Modifier.fillMaxWidth().height(80.dp))
+                    else EpisodeTile(episode, state) { navigate(TvRoute.EpisodeDetails(episode.id, episode, BrinkAutoPlaySource.Show(show.id))) }
                 }
                 when {
                     episodes.error != null -> item { TvAction("Retry", episodes.retry) }
                     episodes.loading -> item { PhoneProgress(color = MaterialTheme.colorScheme.onSurface) }
                     episodes.hasMore -> item { TvAction("Load more episodes", episodes.more) }
-                    episodes.episodes.isEmpty() -> item { Text("No episodes yet.", style = MaterialTheme.typography.bodyLarge) }
+                    episodes.visibleCount == 0 -> item { Text("No episodes yet.", style = MaterialTheme.typography.bodyLarge) }
                 }
             }
         }

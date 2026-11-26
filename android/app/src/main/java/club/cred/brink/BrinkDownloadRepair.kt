@@ -134,8 +134,9 @@ internal object BrinkDownloadRepair {
                         ?: return@withContext ListenableWorker.Result.success()
                     val page = BrinkCatalogStore.previewPage(app, captured.offset, 32)
                     val ownership = downloads.repairOwnership(page.episodes.map { it.id })
-                    val paths = page.episodes.mapNotNull { BrinkDownloadCopyStore.expectedFile(app, it.id)?.absolutePath }
-                    val inventoryRows = inventory.lookup(paths)
+                    val paths = page.episodes.flatMap { episode -> BrinkDownloadCopyStore.expectedFiles(app, episode.id).map { it.absolutePath } }
+                    val inventoryRows = paths.chunked(BrinkDownloadRepairInventory.CHUNK_SIZE).flatMap { inventory.lookup(it).entries }
+                        .associate { it.key to it.value }
                     val fresh = (inventoryRows.values.map { it.id } + ownership.values.filterNotNull().filter { it > 0 }).distinct()
                         .chunked(32).flatMap { BrinkDownloadRepairInventory.queryFresh(app, it).entries }.associate { it.key to it.value }
                     val write = BrinkPersistenceExecutor.submit {

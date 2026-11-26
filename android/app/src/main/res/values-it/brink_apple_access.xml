@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Accedi con Apple</string>
+    <string name="brink_apple_access_title">Brink+ da iPhone</string>
+    <string name="brink_apple_access_detail">Usa lo stesso Apple Account con cui accedi a Brink su iPhone.</string>
+    <string name="brink_apple_access_active">Brink+ ripristinato</string>
+    <string name="brink_apple_access_no_purchase">Nessun acquisto Brink+ collegato. Su iPhone, apri il profilo e scegli «Use Brink+ on Android». Poi verifica l’accesso qui.</string>
+    <string name="brink_apple_access_check">Verifica l’accesso a Brink+</string>
+    <string name="brink_apple_access_checking">Verifica di Brink+…</string>
+    <string name="brink_apple_access_sign_out">Disconnetti l’account Apple da Brink</string>
+    <string name="brink_apple_sign_in_waiting">Completa l’accesso con Apple nel browser e torna a Brink.</string>
+    <string name="brink_apple_sign_in_retry">L’accesso con Apple non è stato completato. Riprova.</string>
+    <string name="brink_apple_sign_in_unavailable">L’accesso con Apple non è disponibile al momento. Riprova.</string>
+    <string name="brink_apple_sign_in_expired">La sessione Brink è scaduta. Accedi di nuovo con Apple.</string>
+    <string name="brink_apple_access_unavailable">Brink non ha potuto verificare l’acquisto. Riprova quando sei online.</string>
+    <string name="brink_iphone_backup_reading">Lettura del backup di iPhone…</string>
+    <string name="brink_iphone_backup_import">Importa backup di iPhone</string>
+    <string name="brink_iphone_backup_detail">Scegli il file .brinkbackup esportato da Brink su iPhone.</string>
+    <string name="brink_iphone_backup_confirm">Importare questa libreria di iPhone?</string>
+    <string name="brink_iphone_backup_summary">Contenuto del backup — programmi: %1$d, episodi: %2$d, playlist: %3$d, segnalibri: %4$d. Gli elementi importati saranno aggiunti alla tua libreria. Puoi scaricare di nuovo i file audio.</string>
+</resources>

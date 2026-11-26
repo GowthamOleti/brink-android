@@ -92,6 +92,7 @@ internal object BrinkBackupJson {
     /** JsonReader.nextString otherwise accumulates an unbounded malformed token before validation. */
     private class TokenGuardReader(private val source: Reader) : Reader() {
         private var quoted = false; private var escaped = false; private var token = 0
+        private var depth = 0
         override fun read(buffer: CharArray, offset: Int, length: Int): Int {
             val count = source.read(buffer, offset, length)
             if (count > 0) for (index in offset until offset + count) {
@@ -101,7 +102,14 @@ internal object BrinkBackupJson {
                     require(token <= 3_000_000) { "A backup text field is too large to restore safely" }
                     if (escaped) escaped = false else if (char == '\\') escaped = true else if (char == '"') { quoted = false; token = 0 }
                 } else if (char == '"') { quoted = true; token = 0 }
-                else if (char.isWhitespace() || char in ",:{}[]") token = 0
+                else if (char.isWhitespace() || char in ",:{}[]") {
+                    token = 0
+                    if (char == '{' || char == '[') {
+                        require(++depth <= 64) { "Backup JSON is nested too deeply" }
+                    } else if (char == '}' || char == ']') {
+                        depth--
+                    }
+                }
                 else { token++; require(token <= 128) { "Invalid backup number or literal" } }
             }
             return count

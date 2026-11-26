@@ -1,0 +1,86 @@
+package club.cred.brink
+
+import org.junit.Assert.*
+import org.junit.Test
+import java.io.File
+import kotlinx.coroutines.CancellationException
+
+class BrinkOnboardingPolicyTest {
+    private val policy = BrinkOnboardingPolicy
+
+    @Test fun firstRunIncludesImportAndReplayStartsAtTopics() {
+        assertEquals(BrinkOnboardingPage.Welcome, policy.firstPage(replay = false))
+        assertEquals(BrinkOnboardingPage.Topics, policy.firstPage(replay = true))
+        assertEquals(BrinkOnboardingPage.Import, policy.back(BrinkOnboardingPage.Topics, replay = false))
+        assertEquals(BrinkOnboardingPage.Intro, policy.back(BrinkOnboardingPage.Import, replay = false))
+        assertNull(policy.back(BrinkOnboardingPage.Topics, replay = true))
+        assertEquals(BrinkOnboardingPage.Topics, policy.back(BrinkOnboardingPage.Suggestions, replay = true))
+    }
+
+    @Test fun catalogUsesFeaturedOrderAndCuratedNicheCharts() {
+        assertEquals(listOf("Tech", "Design", "Product", "True Crime"), policy.topics.take(4).map { it.name })
+        assertEquals(19, policy.topics.map { it.name }.toSet().size)
+        val crypto = policy.topics.first { it.name == "Crypto" }
+        assertEquals(listOf(1499409058, 1123922160, 1434060078, 1482455669), crypto.pinned)
+        assertEquals(listOf(1412), crypto.genres)
+    }
+
+    @Test fun importedFollowsIncludeExistingSubscriptionsAndRejectOnlyFailedBatch() {
+        assertTrue(policy.imported(BrinkSubscriptionImportProgress(added = 1, failed = 2)))
+        assertTrue(policy.imported(BrinkSubscriptionImportProgress(alreadyFollowed = 1)))
+        assertFalse(policy.imported(BrinkSubscriptionImportProgress(total = 2, processed = 2, failed = 2)))
+    }
+
+    @Test fun completionCountsDistinctPicksAndOffersAnExitWhenCatalogCannotReachThree() {
+        val followed = setOf("https://a.example/rss")
+        val second = show("https://b.example/rss")
+        val third = show("https://c.example/rss")
+        assertEquals(1, policy.remaining(followed, listOf(second.feedUrl, second.feedUrl, followed.single())))
+        assertEquals(0, policy.remaining(followed, listOf(second.feedUrl, third.feedUrl)))
+        assertFalse(policy.canContinueWithCurrentLibrary(loading = true, followed, listOf(second), emptyList()))
+        assertTrue(policy.canContinueWithCurrentLibrary(loading = false, followed, listOf(second, second), emptyList()))
+        assertFalse(policy.canContinueWithCurrentLibrary(loading = false, followed, listOf(second, third), emptyList()))
+        assertFalse(policy.canContinueWithCurrentLibrary(loading = false, followed, listOf(second), listOf(third.feedUrl)))
+    }
+
+    @Test fun firstRunMergesRestoredTopicsWhileReplayUpdatesOnlyCurrentCatalogChoices() {
+        val saved = setOf("True Crime", "History")
+        assertEquals(saved, policy.mergeTopics(saved, emptyList(), replay = false))
+        assertEquals(saved + "Gaming", policy.mergeTopics(saved, listOf("Gaming"), replay = false))
+        assertEquals(setOf("History", "Gaming"), policy.mergeTopics(saved, listOf("Gaming"), replay = true))
+    }
+
+    @Test fun candidateShelfIsBoundedAndDoesNotRetainRichPayloads() {
+        val first = show("https://a.example/rss").copy(description = "Long description", episodes = listOf(
+            Episode("id", "show", "An episode", "A show", "Body", "audio", 12, "Date", 1)))
+        val candidates = policy.candidates(sequenceOf(show(""), first, first, show("https://b.example/rss"),
+            show("https://c.example/rss")), limit = 2)
+        assertEquals(listOf(first.feedUrl, "https://b.example/rss"), candidates.map { it.feedUrl })
+        assertTrue(candidates.all { it.description.isEmpty() && it.episodes.isEmpty() })
+    }
+
+    @Test fun opmlReviewUsesSourceTitlesWithoutChangingTheSharedFeedList() {
+        val file = File.createTempFile("onboarding-opml", ".opml")
+        try {
+            file.writeText("""
+                <opml version="2.0"><body>
+                    <outline text="A shared folder">
+                        <outline text="A &amp; B" xmlUrl="https://a.example/rss"/>
+                        <outline title="Second show" text="Fallback" xmlUrl="https://b.example/rss"/>
+                        <outline text="Duplicate" xmlUrl="https://a.example/rss"/>
+                    </outline>
+                </body></opml>
+            """.trimIndent())
+            val titles = mutableMapOf<String, String>()
+            val urls = BrinkImportFiles.opml(file) { url, title -> titles[url] = title }
+            assertEquals(BrinkImportFiles.opml(file), urls)
+            assertEquals(mapOf("https://a.example/rss" to "A & B", "https://b.example/rss" to "Second show"), titles)
+            val cancelled = runCatching { BrinkImportFiles.opml(file, checkActive = { throw CancellationException("Stopped") }) }
+            assertTrue(cancelled.exceptionOrNull() is CancellationException)
+        } finally {
+            file.delete()
+        }
+    }
+
+    private fun show(url: String) = Show(url, "A podcast", "A publisher", "Podcast", "", 1, emptyList(), url)
+}

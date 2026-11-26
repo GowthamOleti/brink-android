@@ -7,6 +7,7 @@ import java.util.concurrent.ExecutorService
 import java.util.concurrent.RejectedExecutionException
 
 internal data class PlaybackProgressUpdate(val episodeId: String, val positionMs: Long, val elapsedMs: Long)
+internal data class PlaybackPositionUpdate(val episodeId: String, val positionMs: Long)
 internal data class PlaybackRestorePlan(val items: List<MediaItem>, val positionMs: Long, val revision: PlaybackStorageRevision, val restoreEpoch: Long)
 
 /** The service captures player values on main; this single owner performs all durable work in order. */
@@ -15,25 +16,13 @@ internal class BrinkPlaybackPersistence(context: Context,
     private val app = context.applicationContext
     private val progress by lazy { BrinkProgress(app) }
     private val playback by lazy { BrinkPlaybackStore(app) }
-    private data class CachedListening(val snapshot: ListeningSnapshot, val revision: PlaybackStorageRevision, val epoch: Long)
-    @Volatile private var cached = CachedListening(ListeningSnapshot(emptyList(), emptySet(), 0), PlaybackStorageRevision(-1, -1, -1), -1)
+    private val playbackItems by lazy { BrinkPlaybackMediaItems(app) }
+    fun isCompleted(id: String): Boolean = runCatching { id in progress.completedIds() }.getOrDefault(false)
+    fun committedPosition(id: String): Long = progress.committedPosition(id)
 
-    fun isCompleted(id: String): Boolean {
-        val value = cached
-        val revision = BrinkStorage.playbackRevision()
-        return value.epoch == BrinkStorage.restoreEpoch() && value.revision.progress == revision.progress && id in value.snapshot.completed
-    }
-
-    fun refreshProgress(): CompletableFuture<Unit> = enqueue { refreshListening() }
-    private fun refreshListening() {
-        val current = BrinkStorage.playbackRevision()
-        if (cached.epoch == BrinkStorage.restoreEpoch() && cached.revision.progress == current.progress) return
-        BrinkStorage.transaction(app) {
-            cached = CachedListening(progress.snapshot(), BrinkStorage.playbackRevision(), BrinkStorage.restoreEpoch())
-        }
-    }
-
-    fun restorePlan(includeDetachedQueue: Boolean = false, drainAutoQueue: Boolean = false, canDrain: () -> Boolean = { true }): CompletableFuture<PlaybackRestorePlan?> = enqueue {
+    fun restorePlan(includeDetachedQueue: Boolean = false, drainAutoQueue: Boolean = false, allowVideo: Boolean = true,
+        canDrain: () -> Boolean = { true }): CompletableFuture<PlaybackRestorePlan?> = enqueue {
+        progress.revision()
         // Legacy initialization can itself create a playback record. Retry until the returned
         // plan is tied to one committed library/session generation.
         if (drainAutoQueue) {
@@ -49,16 +38,15 @@ internal class BrinkPlaybackPersistence(context: Context,
             val before = BrinkStorage.playbackRevision()
             val plan = BrinkStorage.transaction(app) {
                 val saved = playback.snapshot()
-                val listening = progress.snapshot()
-                cached = CachedListening(listening, before, BrinkStorage.restoreEpoch())
                 val currentId = saved.currentId ?: (if (includeDetachedQueue) saved.queue.firstOrNull() else null) ?: return@transaction null
                 val ids = listOf(currentId) + saved.queue.filterNot { it == currentId }
                 // Cold external controls resolve the saved timeline only, never the whole catalogue.
-                val items = ids.map { id -> episodeMediaItem(app, requireNotNull(BrinkCatalogStore.preview(app, id)) {
+                val items = ids.map { id -> playbackItems.create(requireNotNull(BrinkCatalogStore.preview(app, id)) {
                     "Saved playback contains an unavailable library item"
-                }) }
+                }, allowVideo) }
                 PlaybackRestorePlan(items,
-                    if (currentId in listening.completed) 0L else if (saved.currentId == null) BrinkProgressPolicy.position(listening, currentId) else saved.positionMs, before, BrinkStorage.restoreEpoch())
+                    if (saved.currentId == null) progress.position(currentId)
+                    else if (currentId in progress.completedIds()) 0L else saved.positionMs, before, BrinkStorage.restoreEpoch())
             }
             if (before == BrinkStorage.playbackRevision()) return@enqueue plan
         }
@@ -67,40 +55,43 @@ internal class BrinkPlaybackPersistence(context: Context,
 
     private var lastShortcutCurrent: String? = null
     fun checkpoint(epoch: Long, update: PlaybackProgressUpdate?, snapshot: PlaybackSnapshot?,
-        autoQueue: PlaybackAutoQueueReceipt? = null): CompletableFuture<Boolean> {
+        autoQueue: PlaybackAutoQueueReceipt? = null, position: PlaybackPositionUpdate? = null,
+        publishProgress: Boolean = false): CompletableFuture<Boolean> {
         // Copy caller-owned collections now, never read a mutable service token set on the writer.
         val captured = snapshot?.copy(queue = snapshot.queue.toList())
         val receipt = autoQueue?.copy(tokens = autoQueue.tokens.toList())
         require(receipt == null || captured != null) { "Queue acknowledgement requires its matching snapshot" }
+        require(position == null || captured == null) { "A timeline save already includes its playhead" }
         return enqueue {
-        val result = mutate(epoch, receipt) {
-            // Periodic position saves touch progress rows only; see BrinkProgress for the document mirror.
-            update?.let { progress.record(it.episodeId, it.positionMs, it.elapsedMs, checkpoint = true) }
-            captured?.let { saveSnapshot(it, receipt, epoch) }
-        }
-        if (result && snapshot != null && snapshot.currentId != lastShortcutCurrent) {
-            lastShortcutCurrent = snapshot.currentId
-            BrinkLauncherShortcuts.refresh(app)
-        }
-        result
+            val result = mutate(epoch, receipt) {
+                position?.let { check(playback.savePosition(it.episodeId, it.positionMs)) { "Playback timeline must be saved before its playhead" } }
+                update?.let { progress.record(it.episodeId, it.positionMs, it.elapsedMs, checkpoint = true, publishCheckpoint = publishProgress) }
+                captured?.let { saveSnapshot(it, receipt, epoch) }
+            }
+            if (result && captured != null) refreshShortcut(captured.currentId)
+            result
         }
     }
 
     fun advance(epoch: Long, previousId: String, previousDurationMs: Long, elapsedMs: Long,
-        nextId: String?, queue: List<String>, autoQueue: PlaybackAutoQueueReceipt? = null): CompletableFuture<Long?> {
-        val pending = queue.toList()
+        snapshot: PlaybackSnapshot, autoQueue: PlaybackAutoQueueReceipt? = null): CompletableFuture<Boolean> {
+        val next = snapshot.copy(queue = snapshot.queue.toList())
         val receipt = autoQueue?.copy(tokens = autoQueue.tokens.toList())
         return enqueue {
-            var position: Long? = null
-            mutate(epoch, receipt) {
-                position = nextId?.let(progress::position) ?: 0L
-                val next = PlaybackSnapshot(nextId, pending, requireNotNull(position))
+            val result = mutate(epoch, receipt) {
                 playback.advance(previousId, previousDurationMs, elapsedMs, next)
                 // Same outer transaction as completion/replay, position and queue advancement.
                 if (receipt != null) saveSnapshot(next, receipt, epoch)
             }
-            position
+            if (result) refreshShortcut(next.currentId)
+            result
         }
+    }
+
+    private fun refreshShortcut(currentId: String?) {
+        if (currentId == lastShortcutCurrent) return
+        lastShortcutCurrent = currentId
+        BrinkLauncherShortcuts.refresh(app)
     }
 
     fun drainAutoQueueCold(epoch: Long, expectedPlaybackRevision: Long, isCurrent: () -> Boolean): CompletableFuture<BrinkAutoQueueStore.ColdResult?> = enqueue {
@@ -124,15 +115,15 @@ internal class BrinkPlaybackPersistence(context: Context,
     }
 
     fun replay(epoch: Long, id: String): CompletableFuture<Boolean> = enqueue { mutate(epoch) { progress.replay(id) } }
-    fun complete(epoch: Long, id: String, positionMs: Long): CompletableFuture<Boolean> = enqueue {
-        mutate(epoch) { progress.record(id, positionMs, 0, completed = true) }
+    fun complete(epoch: Long, id: String, positionMs: Long, elapsedMs: Long = 0): CompletableFuture<Boolean> = enqueue {
+        mutate(epoch) { progress.record(id, positionMs, elapsedMs, completed = true) }
     }
     fun clearSleepTimer(epoch: Long): CompletableFuture<Boolean> = enqueue {
         mutate(epoch) { BrinkStorage.preferences(app, "brink-native").edit().remove("sleepUntil").commit() }
     }
 
     private fun mutate(epoch: Long, receipt: PlaybackAutoQueueReceipt? = null, action: () -> Unit): Boolean {
-        val applied = BrinkStorage.transaction(app) {
+        return BrinkStorage.transaction(app) {
             // Check inside the transaction: a replacement library may have committed while this
             // command waited behind another writer. Older checkpoints must never overwrite it.
             if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@transaction false
@@ -141,8 +132,6 @@ internal class BrinkPlaybackPersistence(context: Context,
             action()
             true
         }
-        if (applied) refreshListening()
-        return applied
     }
 
     private fun <T> enqueue(action: () -> T): CompletableFuture<T> {

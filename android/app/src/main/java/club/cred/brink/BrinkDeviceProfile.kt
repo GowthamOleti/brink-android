@@ -11,6 +11,7 @@ internal data class BrinkDeviceProfile(val constrained: Boolean, val imageCacheB
     val decorativeEffects: Boolean get() = !constrained
 
     companion object {
+        @Volatile private var cached: BrinkDeviceProfile? = null
         /** Phones sold as 4 GB report a little under 4 GiB of total RAM; 4.5 GiB leaves headroom. */
         internal const val CONSTRAINED_TOTAL_RAM_BYTES = 4_608L * 1024 * 1024
 
@@ -25,9 +26,14 @@ internal data class BrinkDeviceProfile(val constrained: Boolean, val imageCacheB
         }
 
         fun from(context: Context): BrinkDeviceProfile {
+            cached?.let { return it }
             val manager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
             val memory = ActivityManager.MemoryInfo().also(manager::getMemoryInfo)
-            return forMemory(manager.isLowRamDevice, manager.memoryClass, memory.totalMem)
+            return forMemory(manager.isLowRamDevice, manager.memoryClass, memory.totalMem).also { cached = it }
+        }
+
+        internal fun clearForTests() {
+            cached = null
         }
     }
 }

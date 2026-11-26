@@ -138,6 +138,22 @@ class BrinkProgressTableTest {
         assertEquals(mine, BrinkProgress(context).snapshot())
     }
 
+    @Test fun removingAResumeSurvivesReloadAndKeepsListeningHistory() {
+        val progress = BrinkProgress(context)
+        progress.record("unfinished", 40_000, 12_000)
+        progress.record("other", 20_000, 20_000)
+        val before = progress.snapshot()
+        progress.forgetPosition("unfinished")
+        reopen()
+        val after = BrinkProgress(context).snapshot()
+        assertEquals(0L, BrinkProgressPolicy.position(after, "unfinished"))
+        assertEquals(before.totalMs, after.totalMs)
+        assertEquals(before.completed, after.completed)
+        assertEquals(before.resumes["other"], after.resumes["other"])
+        assertEquals(before.history.map { it.episodeId }, after.history.map { it.episodeId })
+        assertEquals(before.resumes["unfinished"]?.listenedMs, after.resumes["unfinished"]?.listenedMs)
+    }
+
     @Test fun exportMatchesTheOldDocumentShape() {
         val progress = BrinkProgress(context)
         progress.record("a", 1_000, 1_000)

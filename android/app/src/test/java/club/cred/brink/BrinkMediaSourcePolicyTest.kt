@@ -28,4 +28,8 @@ class BrinkMediaSourcePolicyTest {
         val imported = "file:///private/imported.audio"
         assertEquals(imported, BrinkMediaSourcePolicy.resolve(imported, "episode", copy()) { error("Imported audio must not query downloads") })
     }
+    @Test fun hlsManifestNeverUsesTheProgressiveDownload() {
+        val manifest = "https://example.com/manifest.m3u8?token=abc"
+        assertEquals(manifest, BrinkMediaSourcePolicy.resolve(manifest, "episode", copy()) { error("Wrong transport") })
+    }
 }

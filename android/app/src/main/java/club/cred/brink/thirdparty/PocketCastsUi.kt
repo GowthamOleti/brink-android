@@ -84,7 +84,8 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
     artwork: @Composable () -> Unit, trailing: @Composable () -> Unit,
     onClick: () -> Unit, active: Boolean = false, inQueue: Boolean = false,
     downloaded: Boolean = false, completed: Boolean = false, enabled: Boolean = true,
-    onLongClick: (() -> Unit)? = null, selected: Boolean = false) {
+    onLongClick: (() -> Unit)? = null, selected: Boolean = false, statusLines: Int = 1,
+    footer: (@Composable () -> Unit)? = null) {
     Column(Modifier.fillMaxWidth()
         .background(when {
             selected -> MaterialTheme.colorScheme.secondaryContainer
@@ -99,9 +100,9 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
             supportingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     if (inQueue) Icon(Icons.AutoMirrored.Filled.QueueMusic, "In Up Next", Modifier.size(16.dp))
-                    if (downloaded) Icon(Icons.Default.DownloadDone, "Downloaded", Modifier.size(16.dp))
+                    if (downloaded) Icon(Icons.Default.Check, "Downloaded", Modifier.size(16.dp))
                     if (completed) Icon(Icons.Default.CheckCircle, "Played", Modifier.size(16.dp))
-                    Text(status, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(status, maxLines = statusLines, overflow = TextOverflow.Ellipsis)
                 }
             },
             leadingContent = { Box(Modifier.size(56.dp)) { artwork() } },
@@ -112,7 +113,8 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
                 overlineContentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
                 supportingContentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant),
         )
-        HorizontalDivider(Modifier.padding(start = 88.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
+        if (footer != null) footer()
+        else HorizontalDivider(Modifier.padding(start = 88.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
     }
 }
 
@@ -163,7 +165,7 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
     compact: Boolean = false, inset: Boolean = true, enabled: Boolean = true, modifier: Modifier = Modifier,
     skipForwardSeconds: Int = 30,
     onOpen: () -> Unit, onPlayPause: () -> Unit, onSkipForward: () -> Unit, onQueue: () -> Unit,
-    onLongPress: (() -> Unit)? = null) {
+    onLongPress: (() -> Unit)? = null, zoomAnchor: Modifier = Modifier) {
     val tint = MaterialTheme.colorScheme.surfaceContainerHigh
     HorizontalFloatingToolbar(expanded = true,
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(
@@ -171,6 +173,7 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
         contentPadding = PaddingValues(0.dp), expandedShadowElevation = 0.dp,
         modifier = modifier.fillMaxWidth().then(if (inset) Modifier.padding(horizontal = 16.dp, vertical = 4.dp) else Modifier)
             .height(64.dp)
+            .then(zoomAnchor)
             .shadow(6.dp, FloatingToolbarDefaults.ContainerShape, clip = false)
             .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, tint)
             .combinedClickable(enabled = enabled, role = Role.Button, onClick = onOpen,

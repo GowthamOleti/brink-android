@@ -15,13 +15,14 @@ class BrinkCatalogCodecTest {
         episodes, "https://example.com/feed", "https://example.com/show.jpg")
 
     @Test fun separateHeaderAndEpisodeRoundtripEveryFieldWithoutRewritingStableIds() {
-        val original = show(listOf(episode()))
+        val original = show(listOf(episode())).copy(genres = listOf("Technology", "Business"))
         val header = BrinkCatalogCodec.header(original)
         assertFalse(header.has("episodes"))
         val record = BrinkCatalogCodec.episode(original.episodes.single())
-        val decoded = BrinkCatalogCodec.show(header, listOf(BrinkCatalogCodec.episode(record, header)))
+        val decoded = BrinkCatalogCodec.show(header, listOf(BrinkCatalogCodec.episode(record)))
         assertEquals(original, decoded)
         assertEquals("opaque:guid|😀", decoded.episodes.single().guid)
+        assertTrue(BrinkCatalogCodec.show(header.apply { remove("genres") }, emptyList()).genres.isEmpty())
     }
     @Test fun aLargeCatalogSerializesAsBoundedIndependentRecordsNotOneHugeJsonArray() {
         val notes = "a".repeat(24_000)
@@ -34,7 +35,7 @@ class BrinkCatalogCodecTest {
             val fragment = BrinkCatalogCodec.episode(item).toString()
             totalEncoded += fragment.length
             largestRecord = maxOf(largestRecord, fragment.length)
-            assertEquals(item, BrinkCatalogCodec.episode(JSONObject(fragment), BrinkCatalogCodec.header(original)))
+            assertEquals(item, BrinkCatalogCodec.episode(JSONObject(fragment)))
         }
         assertTrue("Fixture must reproduce a >20 MB aggregate", totalEncoded > 20_000_000)
         assertTrue("Each serialized frame must remain one episode", largestRecord < 30_000)
@@ -53,7 +54,7 @@ class BrinkCatalogCodecTest {
     @Test fun legacyTextIsNotSilentlyTruncatedDuringStructuredMigration() {
         val oversizedLegacy = "x".repeat(200_010)
         val item = episode(notes = oversizedLegacy)
-        assertEquals(oversizedLegacy, BrinkCatalogCodec.episode(BrinkCatalogCodec.episode(item), BrinkCatalogCodec.header(show(listOf(item)))).notesHtml)
+        assertEquals(oversizedLegacy, BrinkCatalogCodec.episode(BrinkCatalogCodec.episode(item)).notesHtml)
     }
     @Test fun onlyNewPublisherTextIsCappedWithoutSplittingSupplementaryUnicode() {
         assertEquals("a", BrinkRepository.boundedPublisherText("a😀b", 2))
@@ -63,22 +64,20 @@ class BrinkCatalogCodecTest {
         assertSame(unchanged, BrinkRepository.boundedPublisherText(unchanged, 20_000))
     }
     @Test fun missingRequiredEpisodeIdentityStillFailsInsteadOfSynthesizingNewHistoryIds() {
-        val header = BrinkCatalogCodec.header(show(emptyList()))
         val invalid = BrinkCatalogCodec.episode(episode()).apply { remove("showId") }
-        assertTrue(runCatching { BrinkCatalogCodec.episode(invalid, header) }.isFailure)
+        assertTrue(runCatching { BrinkCatalogCodec.episode(invalid) }.isFailure)
     }
     @Test fun browsePreviewsOmitRichPayloadsWithoutChangingTheFullRecord() {
         val original = episode(notes = "<p>" + "rich notes ".repeat(20_000) + "</p>").copy(description = "body ".repeat(1000))
         val raw = BrinkCatalogCodec.episode(original).put("unknownFutureRichBody", "x".repeat(100_000))
-        val header = BrinkCatalogCodec.header(show(listOf(original)))
         val preview = BrinkCatalogCodec.preview(raw)
         assertTrue(preview.getString("description").length <= 500)
         assertEquals("", preview.getString("notesHtml")); assertEquals(0, preview.getJSONArray("chapters").length())
         assertFalse(preview.has("unknownFutureRichBody"))
-        val browse = BrinkCatalogCodec.episode(preview, header, detailsLoaded = false)
+        val browse = BrinkCatalogCodec.episode(preview, detailsLoaded = false)
         assertFalse(browse.detailsLoaded); assertEquals(original.id, browse.id); assertEquals(original.audio, browse.audio)
         assertEquals(original.transcriptUrls, browse.transcriptUrls)
-        assertEquals(original, BrinkCatalogCodec.episode(raw, header))
+        assertEquals(original, BrinkCatalogCodec.episode(raw))
         val ui = BrinkCatalogCodec.uiEpisode(original)
         assertFalse(ui.detailsLoaded); assertSame(ui, BrinkCatalogCodec.uiEpisode(ui))
         assertEquals("", ui.notesHtml); assertTrue(ui.chapters.isEmpty())
@@ -88,7 +87,7 @@ class BrinkCatalogCodecTest {
         val original = show(listOf(episode()))
         val header = BrinkCatalogCodec.header(original).put("artwork", R.drawable.vergecast)
         val row = BrinkCatalogCodec.episode(original.episodes.single()).put("artwork", R.drawable.vergecast)
-        val repaired = BrinkCatalogCodec.show(header, listOf(BrinkCatalogCodec.episode(row, header)))
+        val repaired = BrinkCatalogCodec.show(header, listOf(BrinkCatalogCodec.episode(row)))
         assertEquals(original, repaired)
     }
     @Test fun seededArtworkComesFromOwnerNotBuildSpecificResourceIntegers() {

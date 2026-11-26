@@ -73,8 +73,10 @@ private fun EpisodeNotes(episode: Episode, onSeek: (Long) -> Unit) {
         } }
         val notes by produceState<AnnotatedString?>(null, html) {
             value = withContext(Dispatchers.Default) {
-                AnnotatedString.fromHtml(PocketCastsShowNotes.convertTimesToLinks(html),
+                val annotated = AnnotatedString.fromHtml(PocketCastsShowNotes.convertTimesToLinks(html),
                     linkStyles = TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline)), linkInteractionListener = listener)
+                val first = annotated.text.indexOfFirst { !it.isWhitespace() }
+                if (first < 0) AnnotatedString("") else annotated.subSequence(first, annotated.text.indexOfLast { !it.isWhitespace() } + 1)
             }
         }
         if (notes == null) CircularProgressIndicator()

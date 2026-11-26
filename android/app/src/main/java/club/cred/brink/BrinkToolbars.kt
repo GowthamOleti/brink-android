@@ -68,7 +68,7 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(MaterialTheme.colorScheme.surfaceContainer)),
         expandedShadowElevation = 0.dp,
         contentPadding = PaddingValues(BrinkSpacing.small)) {
-        brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
+        brinkNavigationDestinations.take(BRINK_PROFILE_TAB).forEachIndexed { index, (label, icon) ->
             val displayLabel = brinkNavigationLabel(label)
             val capsule = RoundedCornerShape(percent = 50)
             IconToggleButton(checked = selected == index, onCheckedChange = { onSelect(index) }, enabled = enabled,
@@ -91,7 +91,7 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
 @Composable
 internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, onSelect: (Int) -> Unit, enabled: Boolean) {
     val feedback = LocalBrinkFeedback.current
-    val destinations = brinkNavigationDestinations
+    val destinations = brinkNavigationDestinations.take(BRINK_PROFILE_TAB)
     val destination = destinations.getOrElse(selected) { destinations.first() }
     HorizontalFloatingToolbar(expanded = true, modifier = Modifier.size(48.dp)
         .shadow(BrinkElevation.level3, FloatingToolbarDefaults.ContainerShape, clip = false)
@@ -108,25 +108,15 @@ internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, 
 }
 
 @Composable
-internal fun BrinkEpisodeToolbar(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit) {
-    HorizontalFloatingToolbar(expanded = true,
-        modifier = Modifier.fillMaxWidth().padding(BrinkSpacing.large)
-            .shadow(BrinkElevation.level3, FloatingToolbarDefaults.ContainerShape, clip = false)
-            .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, MaterialTheme.colorScheme.surfaceContainer),
-        colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(MaterialTheme.colorScheme.surfaceContainer)),
-        expandedShadowElevation = 0.dp, contentPadding = PaddingValues(BrinkSpacing.medium)) {
-        BrinkEpisodeButtons(episode, state, model, play)
-    }
-}
-
-@Composable
 internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit,
-    playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp) {
+    playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp,
+    showDownload: Boolean = true) {
     val feedback = LocalBrinkFeedback.current
     val sources = remember { List(3) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
     val active = state.current?.id == episode.id && state.playing
     val queued = episode.id in state.queueSet
     val download = state.downloads[episode.id]
+    val downloaded = download?.status == DownloadManager.STATUS_SUCCESSFUL
     val downloading = download?.status in listOf(DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED)
     val playAction = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() }
     val queueAction = { feedback(BrinkHaptic.Confirm); if (!queued) model.enqueue(episode) }
@@ -152,15 +142,19 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_queue_34b25c)) }, enabled = state.connected && !queued,
             onClick = { menu.dismiss(); queueAction() }) })
-        customItem(buttonGroupContent = {
+        if (showDownload && BrinkPublisherVideo.canDownload(episode)) customItem(buttonGroupContent = {
             FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://"),
                 shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape, pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[2],
                 modifier = Modifier.size(height).animateWidth(sources[2], 4.dp)) {
                 if (downloading) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-                else Icon(if (download?.status == DownloadManager.STATUS_SUCCESSFUL) Icons.Default.DownloadDone else Icons.Default.Download,
-                    if (download?.status == DownloadManager.STATUS_SUCCESSFUL) "Remove download" else "Download episode")
+                else Icon(if (downloaded) Icons.Default.Check else Icons.Default.Download,
+                    if (downloaded) "Downloaded. Remove download" else "Download episode")
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (downloading) "Cancel download" else "Download") },
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(when {
+            downloading -> "Cancel download"
+            downloaded -> "Remove download"
+            else -> "Download"
+        }) }, leadingIcon = if (downloaded) ({ Icon(Icons.Default.Check, null) }) else null,
             enabled = episode.audio.startsWith("https://"), onClick = { menu.dismiss(); downloadAction() }) })
     }
 }

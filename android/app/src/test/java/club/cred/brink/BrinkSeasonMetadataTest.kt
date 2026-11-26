@@ -45,10 +45,9 @@ class BrinkSeasonMetadataTest {
     @Test fun fullAndPreviewCodecsKeepSeasonWithoutLoadingRichBodies() {
         val original = parsed(rss("<i:season>7</i:season>")).copy(notesHtml = "<p>Private rich notes</p>")
         val encoded = BrinkCatalogCodec.episode(original)
-        val header = BrinkCatalogCodec.header(show)
         assertEquals(7, encoded.getInt("seasonNumber"))
-        assertEquals(7, BrinkCatalogCodec.episode(encoded, header).seasonNumber)
-        val preview = BrinkCatalogCodec.episode(BrinkCatalogCodec.preview(encoded), header, detailsLoaded = false)
+        assertEquals(7, BrinkCatalogCodec.episode(encoded).seasonNumber)
+        val preview = BrinkCatalogCodec.episode(BrinkCatalogCodec.preview(encoded), detailsLoaded = false)
         assertEquals(7, preview.seasonNumber)
         assertFalse(preview.detailsLoaded)
         assertEquals("", preview.notesHtml)
@@ -57,14 +56,13 @@ class BrinkSeasonMetadataTest {
 
     @Test fun legacyRowsAndNullMetadataDoNotNeedAMigration() {
         val row = BrinkCatalogCodec.episode(parsed(rss("")))
-        val header = BrinkCatalogCodec.header(show)
         assertFalse(row.has("seasonNumber"))
-        assertNull(BrinkCatalogCodec.episode(row, header).seasonNumber)
+        assertNull(BrinkCatalogCodec.episode(row).seasonNumber)
         row.put("seasonNumber", JSONObject.NULL)
-        assertNull(BrinkCatalogCodec.episode(row, header, detailsLoaded = false).seasonNumber)
+        assertNull(BrinkCatalogCodec.episode(row, detailsLoaded = false).seasonNumber)
         for (invalid in listOf<Any>(0, -3, 1.5, "3", 2147483648L)) {
             row.put("seasonNumber", invalid)
-            assertNull(BrinkCatalogCodec.episode(row, header).seasonNumber)
+            assertNull(BrinkCatalogCodec.episode(row).seasonNumber)
         }
     }
 

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New onboarding copy uses the default locale until translated. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="brink_onboarding_step_progress">%1$d of %2$d</string>
+    <string name="brink_onboarding_google">Continue with Google</string>
+    <string name="brink_onboarding_signing_in">Signing in…</string>
+    <string name="brink_onboarding_guest">Continue as guest</string>
+    <string name="brink_onboarding_intro_title">Podcasts, all in one place.</string>
+    <string name="brink_onboarding_intro_detail">Brink helps you listen better, save important moments with notes, and discover what to play next based on your interests.</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_profile">Open Pocket Casts and tap Profile.</string>
+    <string name="brink_onboarding_pocket_settings">Tap the Settings gear.</string>
+    <string name="brink_onboarding_pocket_opml">Tap Import &amp; Export OPML.</string>
+    <string name="brink_onboarding_pocket_save">Export and save the OPML file to your device.</string>
+    <string name="brink_onboarding_import_title">Bring your shows to Brink</string>
+    <string name="brink_onboarding_import_detail">Import a subscriptions file to follow the podcasts you already listen to.</string>
+    <string name="brink_onboarding_choose">Choose an OPML file</string>
+    <string name="brink_onboarding_import_skip">I’ll pick new shows</string>
+    <string name="brink_onboarding_return_to_picks">Back to podcast picks</string>
+    <string name="brink_onboarding_review">Review subscriptions</string>
+    <string name="brink_onboarding_choose_different">Choose a different file</string>
+    <string name="brink_onboarding_reading">Reading subscriptions…</string>
+    <string name="brink_onboarding_importing">Importing podcasts…</string>
+    <string name="brink_onboarding_import_progress">%1$d of %2$d checked</string>
+    <string name="brink_onboarding_import_summary">%1$d followed · %2$d already followed · %3$d unavailable</string>
+    <string name="brink_onboarding_topics">Pick what you love</string>
+    <string name="brink_onboarding_topics_detail">Tap the topics that sound like you. Brink keeps learning as you listen.</string>
+    <string name="brink_onboarding_suggestions">Pick podcasts to follow</string>
+    <string name="brink_onboarding_suggestions_detail">Follow a few shows to get started. Your feed grows around them.</string>
+    <string name="brink_onboarding_import_action">Import</string>
+    <string name="brink_onboarding_search">Search podcasts</string>
+    <string name="brink_onboarding_clear_search">Clear search</string>
+    <string name="brink_onboarding_search_empty">No podcasts found. Try another search.</string>
+    <string name="brink_onboarding_results">Search results</string>
+    <string name="brink_onboarding_top_chart">Top in %1$s</string>
+    <string name="brink_onboarding_retry">Try again</string>
+    <string name="brink_onboarding_see_all">See all</string>
+    <string name="brink_onboarding_following">Following</string>
+    <string name="brink_onboarding_continue_empty">Continue without following</string>
+    <string name="brink_onboarding_continue_library">Continue with current library</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink couldn’t find enough shows. Reconnect to try again.</string>
+    <string name="brink_onboarding_saving">Saving your picks…</string>
+    <string name="brink_onboarding_setup">Setting up your podcasts</string>
+    <string name="brink_onboarding_start">Start listening</string>
+    <string name="brink_onboarding_no_feeds_saved">Some podcasts couldn’t be followed. Try again or choose other shows.</string>
+    <string name="brink_onboarding_replay_detail">Choose your interests and find new podcasts to follow.</string>
+    <string name="brink_onboarding_error">Something went wrong. Try again.</string>
+    <string name="brink_onboarding_cancel">Cancel</string>
+    <string name="brink_onboarding_dismiss">Dismiss</string>
+    <string name="brink_onboarding_done">Done</string>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="one">Review the %d podcast found in this file.</item>
+        <item quantity="other">Review the %d podcasts found in this file.</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="one">Import %d podcast</item>
+        <item quantity="other">Import %d podcasts</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="one">Pick %d more topic</item>
+        <item quantity="other">Pick %d more topics</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="one">Follow %d more podcast</item>
+        <item quantity="other">Follow %d more podcasts</item>
+    </plurals>
+</resources>

@@ -20,7 +20,6 @@ internal object BrinkYouTubeCatalog {
     private val playlistId = Regex("(?:PL|UU|OLAK5uy_)[A-Za-z0-9_-]{8,100}")
     private val videoId = Regex("[A-Za-z0-9_-]{11}")
     private val handle = Regex("@[\\p{L}\\p{N}_.-]{3,50}")
-    private val showId = Regex("[a-z0-9][a-z0-9-]{0,95}")
 
     data class Video(val id: String, val title: String, val durationMs: Long = 0) {
         val url: String get() = "https://www.youtube.com/watch?v=$id"
@@ -73,65 +72,6 @@ internal object BrinkYouTubeCatalog {
         return uploadsPayload(request("youtube_uploads" to id), id)
     }
 
-    /** Resolve by public directory membership, then an exact publisher identity in a revision-bound page. */
-    suspend fun companion(episode: Episode): Video? {
-        val feed = urlKey(episode.feedUrl) ?: return null
-        val directory = request()
-        require(catalogEnvelope(directory, "directory", Instant.now()))
-        check(!directory.optBoolean("disabled")) { "Video catalog unavailable" }
-        val shows = directory.getJSONArray("shows")
-        val show = (0 until shows.length()).asSequence().map(shows::getJSONObject)
-            .filter { it.optBoolean("enabled") && matchesFeed(it, feed) }.singleOrNull() ?: return null
-        val id = show.getString("show_id").also { require(showId.matches(it)) }
-        val revision = directory.getString("revision")
-        val seen = mutableSetOf<String>()
-        val matches = mutableSetOf<Video>()
-        var cursor: String? = null
-        repeat(8) {
-            val query = listOfNotNull("show_id" to id, cursor?.let { "cursor" to it })
-            val page = request(*query.toTypedArray())
-            require(page.optString("revision") == revision)
-            companionPayload(page, episode, id, Instant.now())?.let(matches::add)
-            val next = page.text("next_cursor") ?: return matches.singleOrNull()
-            require(next.length <= 256 && seen.add(next))
-            cursor = next
-        }
-        return matches.singleOrNull()
-    }
-
-    fun companionPayload(json: JSONObject, episode: Episode, id: String, now: Instant): Video? {
-        val feed = urlKey(episode.feedUrl) ?: return null
-        require(catalogEnvelope(json, "episodes", now) && json.optString("show_id") == id)
-        val shows = json.getJSONArray("shows")
-        require(shows.length() == 1)
-        val show = shows.getJSONObject(0)
-        require(show.optString("show_id") == id && show.optBoolean("enabled") && matchesFeed(show, feed))
-        val boundFeed = urlKey(json.optString("feed_url"))
-        require(boundFeed != null && matchesFeed(show, boundFeed))
-        val guid = episode.guid.takeIf { it.isNotBlank() && it != episode.id && it != episode.audio }
-        val audio = urlKey(episode.audio)
-        val videos = json.getJSONArray("videos")
-        val matches = (0 until videos.length()).mapNotNull { index ->
-            val row = videos.optJSONObject(index) ?: return@mapNotNull null
-            if (!row.optBoolean("enabled") || row.optString("episode_kind") != "full" || row.optString("show_id") != id ||
-                row.optString("embed_status") != "unknown" || row.optJSONObject("time_alignment")?.optString("kind") != "unknown" ||
-                urlKey(row.optString("feed_url"))?.let { matchesFeed(show, it) } != true) return@mapNotNull null
-            val expectedGuid = row.text("episode_guid")
-            val expectedAudio = row.text("audio_url")?.let { urlKey(it) ?: return@mapNotNull null }
-            if (guid != null && expectedGuid != null && guid != expectedGuid) return@mapNotNull null
-            if (audio != null && expectedAudio != null && audio != expectedAudio) return@mapNotNull null
-            if ((guid == null || guid != expectedGuid) && (audio == null || audio != expectedAudio)) return@mapNotNull null
-            val video = row.optString("youtube_video_id").takeIf(videoId::matches) ?: return@mapNotNull null
-            Video(video, row.text("title")?.take(300) ?: episode.title)
-        }
-        require(matches.map(Video::id).distinct().size <= 1)
-        return matches.firstOrNull()
-    }
-
-    private fun catalogEnvelope(json: JSONObject, kind: String, now: Instant): Boolean =
-        json.optInt("schema_version") == 2 && json.optString("response_kind") == kind &&
-            json.optString("coverage") == "verified_mappings_only" && json.text("revision") != null && fresh(json, now)
-
     private fun JSONObject.text(key: String): String? = (opt(key) as? String)?.takeIf(String::isNotBlank)
 
     private fun fresh(json: JSONObject, now: Instant): Boolean {
@@ -140,26 +80,9 @@ internal object BrinkYouTubeCatalog {
         return !time.isAfter(now.plusSeconds(300)) && Duration.between(time, now) < Duration.ofDays(29)
     }
 
-    private fun matchesFeed(show: JSONObject, feed: String): Boolean {
-        if (urlKey(show.optString("feed_url")) == feed) return true
-        val aliases = show.optJSONArray("feed_aliases") ?: return false
-        return (0 until aliases.length()).any { urlKey(aliases.optString(it)) == feed }
-    }
-
-    private fun urlKey(raw: String): String? {
-        val url = runCatching { URI(raw) }.getOrNull() ?: return null
-        val scheme = url.scheme?.lowercase(Locale.ROOT)
-        val host = url.host?.lowercase(Locale.ROOT) ?: return null
-        if (scheme !in setOf("http", "https") || url.rawUserInfo != null) return null
-        val port = url.port.takeIf { it >= 0 && !(scheme == "http" && it == 80) && !(scheme == "https" && it == 443) }
-        val authority = if (port == null) host else "$host:$port"
-        return "$scheme://$authority${url.rawPath.orEmpty()}${url.rawQuery?.let { "?$it" }.orEmpty()}".removeSuffix("/")
-    }
-
     private suspend fun request(vararg parameters: Pair<String, String>): JSONObject = withContext(Dispatchers.IO) {
         val query = parameters.joinToString("&") { (key, value) -> "$key=${URLEncoder.encode(value, "UTF-8")}" }
-        val endpoint = if (query.isEmpty()) ENDPOINT else "$ENDPOINT?$query"
-        val connection = URI(endpoint).toURL().openConnection() as HttpURLConnection
+        val connection = URI("$ENDPOINT?$query").toURL().openConnection() as HttpURLConnection
         try {
             connection.instanceFollowRedirects = false
             connection.connectTimeout = 5_000

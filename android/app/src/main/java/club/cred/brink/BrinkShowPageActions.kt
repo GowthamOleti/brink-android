@@ -11,32 +11,55 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 
 /** Show-wide actions live beside the page title, separate from per-episode selection. */
 @Composable
-internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkViewModel) {
+internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkViewModel, hasEpisodes: Boolean, play: (Episode) -> Unit) {
     var menu by remember(show.id) { mutableStateOf(false) }
     var confirmation by rememberSaveable(show.id) { mutableStateOf<String?>(null) }
     val feedback = LocalBrinkFeedback.current
     val enabled = state.loaded && !state.bulkWorking && !state.restoring && !state.loadFailed
-    val hasEpisodes = show.episodes.isNotEmpty()
+    val scope = rememberCoroutineScope()
     // Keyed on download ids only: the downloads map is replaced every 2s while any transfer runs.
-    val downloadable = remember(show.episodes, state.completed, state.archived, state.downloads.keys) {
-        BrinkShowDownloadAllPolicy.candidates(show.episodes, state.completed, state.archived, state.downloads.keys)
+    val needsDownloadCandidates = confirmation == "download"
+    val downloadable by produceState<List<String>?>(null, needsDownloadCandidates, show.id, state.catalogVersion, state.completed, state.archived, state.downloads.keys) {
+        value = null
+        if (!needsDownloadCandidates) return@produceState
+        try {
+            value = model.readCatalog { app, check ->
+                BrinkShowDownloadAllPolicy.candidates(BrinkCatalogStore.browsePreviews(app, show.id, check),
+                    state.completed, state.archived, state.downloads.keys)
+            }
+        } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+        catch (_: Exception) { value = emptyList() }
     }
     BrinkIconActionGroup(listOf(
-        BrinkIconAction(Icons.Default.DoneAll, "Mark all as listened", enabled && hasEpisodes) {
-            feedback(BrinkHaptic.Press); confirmation = "listened"
+        BrinkIconAction(Icons.Default.PlayArrow, stringResource(R.string.brink_ui_play_latest_146143),
+            state.connected && enabled && hasEpisodes) {
+            feedback(BrinkHaptic.Press)
+            scope.launch {
+                try {
+                    model.readCatalog { app, check ->
+                        val keys = BrinkCatalogStore.browseKeys(app, show.id, check)
+                        val id = brinkLatestPublishedEpisodeId(keys)
+                        id?.let { BrinkCatalogStore.preview(app, it) }
+                    }?.let(play)
+                } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+                catch (_: Exception) { model.message("The latest episode could not be loaded.") }
+            }
         },
         BrinkIconAction(Icons.Default.MoreVert, "More show actions", enabled) {
             feedback(BrinkHaptic.Press); menu = true
         }
     ), Modifier.padding(end = 12.dp)) {
         DropdownMenu(menu, onDismissRequest = { menu = false }) {
+            DropdownMenuItem(text = { Text(brinkUiLabel("Mark all as listened")) }, enabled = enabled && hasEpisodes,
+                leadingIcon = { Icon(Icons.Default.DoneAll, null) }, onClick = { menu = false; confirmation = "listened" })
             DropdownMenuItem(text = { Text(state.folders.firstOrNull { show.id in it.showIds }?.let { "Folder: ${it.name}" } ?: "Add to folder…") },
                 enabled = enabled && show.id in state.followed, leadingIcon = { Icon(Icons.Default.Folder, null) },
                 onClick = { menu = false; confirmation = "folder" })
-            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_download_all_0e1635)) }, enabled = enabled && downloadable.isNotEmpty(),
+            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_download_all_0e1635)) }, enabled = enabled && hasEpisodes,
                 leadingIcon = { Icon(Icons.Default.Download, null) }, onClick = { menu = false; confirmation = "download" })
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_archive_all_played_episodes_133e87)) }, enabled = enabled && hasEpisodes,
                 leadingIcon = { Icon(Icons.Default.Archive, null) }, onClick = { menu = false; confirmation = "archive" })
@@ -81,13 +104,18 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
         return
     }
     if (confirmation == "download") {
+        val candidates = downloadable
         BrinkAlertDialog(onDismissRequest = { confirmation = null },
-            title = { Text("Download ${downloadable.size} episodes?") },
-            text = { Text("Save the newest ${downloadable.size} unplayed episodes of ${show.title} for offline listening" +
-                (if (downloadable.size == BrinkShowDownloadAllPolicy.MAX) ", the most Brink downloads at once" else "") +
-                ". Downloads follow your mobile-data setting.") },
-            confirmButton = { TextButton(enabled = enabled && downloadable.isNotEmpty(), onClick = {
-                feedback(BrinkHaptic.Confirm); confirmation = null; model.bulkEpisodes(downloadable, BrinkBulkAction.Download)
+            title = { Text(if (candidates.isNullOrEmpty()) brinkUiLabel("Download episodes") else "Download ${candidates.size} episodes?") },
+            text = { Text(when {
+                candidates == null -> "Finding unplayed episodes…"
+                candidates.isEmpty() -> "No unplayed episodes are available to download."
+                else -> "Save the newest ${candidates.size} unplayed episodes of ${show.title} for offline listening" +
+                    (if (candidates.size == BrinkShowDownloadAllPolicy.MAX) ", the most Brink downloads at once" else "") +
+                    ". Downloads follow your mobile-data setting."
+            }) },
+            confirmButton = { TextButton(enabled = enabled && !candidates.isNullOrEmpty(), onClick = {
+                feedback(BrinkHaptic.Confirm); confirmation = null; model.bulkEpisodes(candidates.orEmpty(), BrinkBulkAction.Download)
             }) { Text(stringResource(R.string.brink_ui_download_d6eafe)) } },
             dismissButton = { TextButton(onClick = { confirmation = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
         return
@@ -107,10 +135,25 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
     }
 }
 
+/** Use stored order for equal or unknown dates. A backfilled episode can otherwise lead the saved list. */
+internal fun brinkLatestPublishedEpisodeId(keys: Sequence<BrinkEpisodeBrowseKey>): String? =
+    keys.maxByOrNull { it.publishedAt.coerceAtLeast(0) }?.id
+
 /** Whole-show download stays within the shared 100-episode bulk bound used on low-memory phones. */
 internal object BrinkShowDownloadAllPolicy {
     const val MAX = 100
     fun candidates(episodes: List<Episode>, completed: Set<String>, archived: Set<String>, downloaded: Set<String>): List<String> =
-        episodes.asSequence().filter { it.id !in completed && it.id !in archived && it.id !in downloaded && it.audio.startsWith("https://", true) }
-            .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }).map { it.id }.distinct().take(MAX).toList()
+        candidates(episodes.asSequence().sortedByDescending { it.publishedAt }.distinctBy { it.id }, completed, archived, downloaded)
+
+    fun candidates(episodes: Sequence<Episode>, completed: Set<String>, archived: Set<String>, downloaded: Set<String>): List<String> {
+        val order = compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }
+        val best = java.util.PriorityQueue(MAX + 1, order.reversed())
+        for (episode in episodes.filter { it.id !in completed && it.id !in archived && it.id !in downloaded &&
+            it.audio.startsWith("https://", true) && BrinkPublisherVideo.canDownload(it) }
+        ) {
+            best.add(episode)
+            if (best.size > MAX) best.poll()
+        }
+        return best.sortedWith(order).map { it.id }
+    }
 }

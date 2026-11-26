@@ -32,7 +32,8 @@ import kotlinx.coroutines.launch
 
 /** The show owns these preferences; opening another show never changes their identity. */
 @Composable
-internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit) {
+internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkViewModel) {
+    if (show.id == "local-files") return
     val context = LocalContext.current
     val feedback = LocalBrinkFeedback.current
     val preferences = state.showPreferences[show.id] ?: BrinkShowPreferences()
@@ -49,17 +50,13 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     }
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntSize>()
-    // One group morphs between [Follow | Play] and [Following | Alerts | Settings | Priority]. Every width derives from a
-    // single progress value so the row keeps the same 48dp height and total width as BrinkIconActionGroup throughout.
+    // Follow shares its entry slot with the connected group after subscription.
     val transition = updateTransition(followed, label = "Show follow controls")
     val progress by transition.animateFloat({ MaterialTheme.motionScheme.defaultSpatialSpec<Float>() }, label = "Follow morph") { if (it) 1f else 0f }
     val p = progress.coerceIn(0f, 1f)
     val gap = 2.dp
     val unit = (FollowGroupWidth - gap * 3) / 4
-    val canPlay = state.connected && show.episodes.isNotEmpty()
-    val playLatest = { feedback(BrinkHaptic.Press); show.episodes.firstOrNull()?.let(play); Unit }
     val toggleFollow = { feedback(BrinkHaptic.Confirm); model.follow(show.id) }
-    val composePlay = !transition.currentState || !transition.targetState
     val composeFollowed = transition.currentState || transition.targetState
     val followedActions = listOf(
         BrinkIconAction(if (preferences.notifications) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
@@ -69,12 +66,12 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
             if (preferences.priority) "Remove priority" else "Make this a priority show") { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) })
     // A plain Row with connected shapes: ButtonGroup's overflow measuring rejects slots whose widths animate.
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Row(Modifier.width(FollowGroupWidth).height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
             FilledTonalButton(onClick = toggleFollow,
-                modifier = Modifier.width(lerp(unit * 3 + gap * 2, unit, p)).fillMaxHeight(),
+                modifier = Modifier.width(lerp(144.dp, unit, p)).fillMaxHeight(),
                 contentPadding = PaddingValues(horizontal = 12.dp),
-                shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
-                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape)) {
+                shapes = if (composeFollowed) ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
+                    pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape) else ButtonDefaults.shapes()) {
                 Crossfade(followed, animationSpec = effects, label = "Follow icon") { isFollowed ->
                     Icon(if (isFollowed) Icons.Default.Check else Icons.Default.Add,
                         if (isFollowed) "Following. Unfollow ${show.title}" else null)
@@ -98,13 +95,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
                     }
                 }
             }
-            if (composePlay) FollowMorphSlot(width = (unit + gap) * (1f - p), gap = gap * (1f - p), alpha = (1f - p * 1.6f).coerceIn(0f, 1f)) {
-                FilledTonalIconButton(onClick = playLatest, enabled = canPlay, modifier = Modifier.fillMaxSize(),
-                    shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
-                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
-                    Icon(Icons.Default.PlayArrow, stringResource(R.string.brink_ui_play_latest_146143))
-                }
-            }
+
         }
     }
     if (settings) BrinkShowSettingsSheet(show, preferences, state.playbackSettings, state.showRetention[show.id] ?: BrinkRetentionOverrides(), model, notifications,
@@ -131,6 +122,10 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
     fun update(transform: (BrinkShowPreferences) -> BrinkShowPreferences) { model.updateShowPreferences(show.id, transform) }
     // The caller passes the two fields this sheet reads; a second whole-state collector here
     // recomposed the sheet on every emission.
+    val dark = LocalBrinkDarkTheme.current
+    val colors = remember(dark) { monochromeColors(dark) }
+    MaterialTheme(colorScheme = colors) {
+    CompositionLocalProvider(LocalBrinkSettingsAccents provides true) {
     BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_show_settings_1be61d), onDismiss) { dismiss ->
         item {
             Text(show.title, style = MaterialTheme.typography.titleLarge)
@@ -217,5 +212,7 @@ private fun BrinkShowSettingsSheet(show: Show, preferences: BrinkShowPreferences
             Spacer(Modifier.height(8.dp))
             Button(onClick = dismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_ui_done_11a676)) }
         }
+    }
+    }
     }
 }

@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.luminance
 
 internal data class BrinkArtworkSwatch(val background: Color, val accent: Color, val stroke: Color, val source: Color? = null,
     val showEdges: BrinkArtworkEdgeSample.Edges? = null, val playerEdges: BrinkArtworkEdgeSample.Edges? = null,
-    val playerAmbient: Color? = null)
+    val playerAmbient: Color? = null, val dominant: Color? = null, val aspectRatio: Float = 1f)
 
 /** Resolve one artwork family once at image sampling time, not on animation frames. */
 internal object BrinkArtworkTones {
@@ -18,7 +18,7 @@ internal object BrinkArtworkTones {
     }
     fun ink(surface: Color): Color = if (surface.luminance() > .179f) Color.Black else Color.White
 
-    private fun hue(color: Color): Float {
+    fun hue(color: Color): Float {
         val high = maxOf(color.red, color.green, color.blue)
         val delta = high - minOf(color.red, color.green, color.blue)
         if (delta < .04f) return 0f
@@ -57,13 +57,13 @@ internal object BrinkArtworkTones {
         return result
     }
     fun showBackground(swatch: BrinkArtworkSwatch): Color = swatch.source ?: swatch.background
-    fun carouselBackground(swatch: BrinkArtworkSwatch): Color = lerp(swatch.background, Color.Black, .04f)
-    fun actionFill(surface: Color, candidate: Color): Color {
-        if (contrast(surface, candidate) >= 3f) return candidate
+    fun dominantBackground(swatch: BrinkArtworkSwatch): Color = swatch.dominant ?: showBackground(swatch)
+    fun actionFill(surface: Color, candidate: Color, minimumContrast: Float = 3f): Color {
+        if (contrast(surface, candidate) >= minimumContrast) return candidate
         val target = ink(surface)
         for (step in 1..20) {
             val fill = lerp(candidate, target, step / 20f)
-            if (contrast(surface, fill) >= 3f) return fill
+            if (contrast(surface, fill) >= minimumContrast) return fill
         }
         return target
     }

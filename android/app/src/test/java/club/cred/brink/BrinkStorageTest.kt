@@ -35,6 +35,15 @@ class BrinkStorageTest {
         context.deleteDatabase("brink-library.db")
     }
 
+    @Test fun smallAndMultiChunkRecordsKeepTheirExactText() {
+        val text = "a".repeat(99_999) + "😀" + "b".repeat(100_005)
+        BrinkStorage.write(context, "catalog-v3/test-small", "😀")
+        BrinkStorage.write(context, "catalog-v3/test-large", text)
+        assertEquals("😀", BrinkStorage.read(context, "catalog-v3/test-small"))
+        assertEquals(text, BrinkStorage.read(context, "catalog-v3/test-large"))
+        assertNull(BrinkStorage.read(context, "catalog-v3/test-missing"))
+    }
+
     @Test fun migratesTypedPreferencesAndCatalogWithoutDestroyingLegacyInputs() {
         val legacy = context.getSharedPreferences("brink-native", Context.MODE_PRIVATE)
         assertTrue(legacy.edit().putString("name", "Listener").putBoolean("haptics", false)

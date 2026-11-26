@@ -96,7 +96,8 @@ class BrinkAutoQueuePlaybackPersistenceTest {
     @Test fun automaticAdvanceAcknowledgesWithMatchingNextQueueAndCompletion() {
         offer("B", 200); offer("C", 300); val captured = receipt()
         io { BrinkProgress(context).record("B", 789, 0) }
-        assertEquals(789L, writer.advance(BrinkStorage.restoreEpoch(), "A", 600_000, 1000, "B", listOf("C"), captured).get(5, TimeUnit.SECONDS))
+        val next = PlaybackSnapshot("B", listOf("C"), writer.committedPosition("B"))
+        assertTrue(writer.advance(BrinkStorage.restoreEpoch(), "A", 600_000, 1000, next, captured).get(5, TimeUnit.SECONDS))
         val saved = io { BrinkPlaybackStore(context).snapshot() }
         assertEquals(PlaybackSnapshot("B", listOf("C"), 789), saved)
         assertTrue(io { "A" in BrinkProgress(context).snapshot().completed })

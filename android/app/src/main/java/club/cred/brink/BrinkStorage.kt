@@ -7,6 +7,8 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import android.os.Handler
 import android.os.Looper
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -18,22 +20,37 @@ import java.util.concurrent.ConcurrentHashMap
  * Legacy preferences/files are retained so migration never destroys its input. */
 internal data class PlaybackStorageRevision(val library: Long = 0, val playback: Long = 0, val progress: Long = 0)
 
+internal data class BrinkLibraryUiRevision(
+    val catalog: Long = 0,
+    val playback: Long = 0,
+    val progress: Long = 0,
+    val bookmarks: Long = 0,
+    val archive: Long = 0,
+    val settings: Long = 0,
+    val downloads: Long = 0,
+)
+
 internal object BrinkStorage {
     private val lock = Any()
     private var helper: SQLiteOpenHelper? = null
+    @Volatile private var openDatabase: SQLiteDatabase? = null
     private val preferences = ConcurrentHashMap<String, StoredPreferences>()
     private val changes = linkedMapOf<String, MutableSet<String>>()
     private val writtenRecords = linkedSetOf<String>()
     private val originalPreferenceDocuments = mutableMapOf<String, String?>()
+    private val rollbackActions = mutableListOf<() -> Unit>()
+    private val commitActions = mutableListOf<() -> Unit>()
     /** Decoded preference documents for the current outer transaction only. Getters inside a
      * transaction otherwise re-read and re-parse the whole record on every call. */
     private val transactionDocuments = mutableMapOf<String, Map<String, Any>>()
     private var transactionActive = false
-    private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "download-owner", "catalog-format")
+    private val reservedRecords = setOf("catalog", "catalog-last-good", "catalog-damaged", "pre-restore", "playback", "playback-position", "download-owner", "catalog-format")
     private fun reservedRecord(name: String): Boolean = name in reservedRecords || name.startsWith("catalog-v3/") || name.startsWith("collections-v1/") || name.startsWith("archive-v1/")
     private fun catalogRecord(name: String): Boolean = name == "catalog" || name.startsWith("catalog-v3/")
     @Volatile private var revision = PlaybackStorageRevision()
     fun playbackRevision(): PlaybackStorageRevision = revision
+    private val mutableUiRevision = MutableStateFlow(BrinkLibraryUiRevision())
+    val uiRevision = mutableUiRevision.asStateFlow()
     private data class RestoreGate(val epoch: Long = 0, val active: Boolean = false)
     private val restoreGateLock = Any()
     @Volatile private var restoreGate = RestoreGate()
@@ -46,6 +63,7 @@ internal object BrinkStorage {
         } }
 
     private fun database(context: Context): SQLiteDatabase {
+        openDatabase?.let { return it }
         if (helper == null) {
             val app = context.applicationContext
             helper = object : SQLiteOpenHelper(app, "brink-library.db", null, 1) {
@@ -66,6 +84,11 @@ internal object BrinkStorage {
                     super.onOpen(db)
                     db.execSQL("CREATE TABLE IF NOT EXISTS recovery_records (name TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)")
                     db.execSQL("CREATE TABLE IF NOT EXISTS recovery_swap (name TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL)")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS episode_browse_keys (name TEXT PRIMARY KEY NOT NULL, id TEXT NOT NULL, title TEXT NOT NULL, published INTEGER NOT NULL, duration INTEGER NOT NULL, season INTEGER, audio TEXT NOT NULL, guid TEXT NOT NULL)")
+                    for ((event, row) in listOf("INSERT" to "NEW", "UPDATE OF value" to "NEW", "DELETE" to "OLD")) {
+                        db.execSQL("CREATE TRIGGER IF NOT EXISTS episode_browse_${event.substringBefore(' ')} AFTER $event ON records " +
+                            "WHEN $row.name LIKE 'catalog-v3/preview/%' BEGIN DELETE FROM episode_browse_keys WHERE name = $row.name; END")
+                    }
                     BrinkProgressTable.create(db)
                 }
                 override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
@@ -74,7 +97,7 @@ internal object BrinkStorage {
             }.apply { setWriteAheadLoggingEnabled(true) }
             databaseGeneration++
         }
-        return checkNotNull(helper).writableDatabase
+        return checkNotNull(helper).writableDatabase.also { openDatabase = it }
     }
     private fun put(db: SQLiteDatabase, name: String, value: String) {
         // A previously unopened preference family may be acquired after its first write in an
@@ -92,32 +115,108 @@ internal object BrinkStorage {
     /** Changes whenever the database is reopened (tests, restores that replace the file). */
     @Volatile var databaseGeneration = 0L
         private set
-    /** Progress table access for [BrinkProgress]; always inside a transaction. Table writes mark the
-     * progress record written so storage revisions and the playback service see the change. */
-    internal fun <T> progressTables(context: Context, write: Boolean, action: (SQLiteDatabase) -> T): T = transaction(context) {
-        action(database(context)).also { if (write) writtenRecords.add("brink-progress") }
+    /** A row write must not invalidate the decoded legacy preference document. */
+    internal fun <T> progressTables(context: Context, write: Boolean, publish: Boolean = write,
+        action: (SQLiteDatabase) -> T): T = transaction(context) {
+        action(database(context)).also {
+            if (write) writtenRecords.add("progress-rows")
+            if (publish) writtenRecords.add("progress-visible")
+        }
+    }
+    /** An indexed read on the WAL pool. Catalog writers hold the app lock, which this read bypasses. */
+    internal fun readCommittedResume(id: String): Long? = openDatabase?.let { db ->
+        BrinkProgressTable.resume(db, id)?.positionMs ?: 0L
     }
     /** Device-local paired-watch acknowledgements; indexed rows, excluded from portable backups. */
     internal fun <T> wearPeerRows(context: Context, write: Boolean, action: (SQLiteDatabase) -> T): T = transaction(context) {
         action(database(context)).also { if (write) writtenRecords.add("wear-peer-ledger") }
     }
     fun read(context: Context, name: String): String? = synchronized(lock) { readRecord(database(context), name) }
-    private fun readRecord(db: SQLiteDatabase, name: String): String? {
-        val length = db.rawQuery("SELECT length(value) FROM records WHERE name = ?", arrayOf(name)).use {
-            if (!it.moveToFirst()) return null
-            it.getInt(0)
+    internal const val CATALOG_PREVIEW_BATCH_SIZE = 32
+    private const val RECORD_CHUNK = 100_000
+    private const val CATALOG_PREVIEW_PREFIX = "catalog-v3/preview/"
+
+    internal fun catalogBrowseKeys(context: Context, names: List<String>): List<BrinkEpisodeBrowseKey> = transaction(context) {
+        if (names.isEmpty()) return@transaction emptyList()
+        require(names.size <= CATALOG_PREVIEW_BATCH_SIZE)
+        val db = database(context)
+        val found = HashMap<String, BrinkEpisodeBrowseKey>(names.size)
+        db.rawQuery("SELECT name, id, title, published, duration, season, audio, guid FROM episode_browse_keys " +
+            "WHERE name IN (${names.joinToString { "?" }})", names.toTypedArray()).use { rows ->
+            while (rows.moveToNext()) found[rows.getString(0)] = BrinkEpisodeBrowseKey(rows.getString(1), rows.getString(2),
+                rows.getLong(3), rows.getLong(4), if (rows.isNull(5)) null else rows.getInt(5), rows.getString(6), rows.getString(7))
         }
+        val missing = names.filterNot(found::containsKey)
+        if (missing.isNotEmpty()) readCatalogPreviews(context, missing, requireBodies = false) { name, value ->
+            val key = BrinkEpisodeBrowseKey.decode(JSONObject(value))
+            found[name] = key
+            saveCatalogBrowseKey(context, name, key)
+        }
+        names.map { found[it] ?: error("A saved episode preview is missing") }
+    }
+
+    internal fun saveCatalogBrowseKey(context: Context, name: String, key: BrinkEpisodeBrowseKey) {
+        database(context).execSQL("INSERT OR REPLACE INTO episode_browse_keys(name, id, title, published, duration, season, audio, guid) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            arrayOf<Any?>(name, key.id, key.title, key.publishedAt, key.durationSeconds, key.seasonNumber, key.audio, key.guid))
+    }
+
+    internal fun catalogRecentIds(context: Context, slot: String, expected: Int, since: Long,
+        includeUndated: Boolean): List<String>? = transaction(context) {
+        val range = arrayOf("$CATALOG_PREVIEW_PREFIX$slot/", "$CATALOG_PREVIEW_PREFIX${slot}0")
+        val db = database(context)
+        val count = db.rawQuery("SELECT count(*) FROM episode_browse_keys WHERE name >= ? AND name < ?", range).use {
+            check(it.moveToFirst()); it.getInt(0)
+        }
+        if (count != expected) return@transaction null
+        val date = if (includeUndated) "(published <= 0 OR published >= ?)" else "published >= ? AND published > 0"
+        db.rawQuery("SELECT id FROM episode_browse_keys WHERE name >= ? AND name < ? AND $date", range + since.toString()).use { rows ->
+            buildList { while (rows.moveToNext()) add(rows.getString(0)) }
+        }
+    }
+
+    /** Reads one small batch of previews. The optional body check uses only the name index. */
+    internal fun readCatalogPreviews(context: Context, names: List<String>, requireBodies: Boolean,
+        consume: (String, String) -> Unit) = synchronized(lock) {
+        require(names.size in 1..CATALOG_PREVIEW_BATCH_SIZE && names.all { it.startsWith(CATALOG_PREVIEW_PREFIX) })
+        val placeholders = names.joinToString { "?" }
+        val bodyColumn = if (requireBodies) ", EXISTS(SELECT 1 FROM records AS body " +
+            "WHERE body.name = 'catalog-v3/episode/' || substr(preview.name, ${CATALOG_PREVIEW_PREFIX.length + 1}))" else ""
+        val db = database(context)
+        db.rawQuery("SELECT preview.name, length(preview.value), substr(preview.value, 1, $RECORD_CHUNK)$bodyColumn " +
+            "FROM records AS preview WHERE preview.name IN ($placeholders)", names.toTypedArray()).use { rows ->
+            while (rows.moveToNext()) {
+                check(!requireBodies || rows.getInt(3) != 0) { "A saved episode body is missing" }
+                val name = rows.getString(0)
+                val length = rows.getInt(1)
+                val first = rows.getString(2)
+                consume(name, if (length <= RECORD_CHUNK) first else readRecordRemainder(db, name, length, first))
+            }
+        }
+    }
+
+    private fun readRecord(db: SQLiteDatabase, name: String): String? {
+        val (length, first) = db.rawQuery("SELECT length(value), substr(value, 1, $RECORD_CHUNK) FROM records WHERE name = ?", arrayOf(name)).use {
+            if (!it.moveToFirst()) return null
+            val length = it.getInt(0)
+            val first = it.getString(1)
+            if (length <= RECORD_CHUNK) return first
+            length to first
+        }
+        return readRecordRemainder(db, name, length, first)
+    }
+
+    private fun readRecordRemainder(db: SQLiteDatabase, name: String, length: Int, first: String): String {
         // Catalogs/resume banks may exceed Android's CursorWindow size. Read text in bounded
         // SQLite character chunks (not UTF-16 offsets), preserving supplementary Unicode.
-        val result = StringBuilder()
-        var offset = 1
+        val result = StringBuilder(first)
+        var offset = RECORD_CHUNK + 1
         while (offset <= length) {
             db.rawQuery("SELECT substr(value, ?, ?) FROM records WHERE name = ?",
-                arrayOf(offset.toString(), "100000", name)).use {
+                arrayOf(offset.toString(), RECORD_CHUNK.toString(), name)).use {
                 check(it.moveToFirst()) { "Library record disappeared during read" }
                 result.append(it.getString(0))
             }
-            offset += 100_000
+            offset += RECORD_CHUNK
         }
         return result.toString()
     }
@@ -242,8 +341,10 @@ internal object BrinkStorage {
             successful = true
             result
         } finally {
+            var committed = false
             try {
                 db.endTransaction()
+                committed = successful
                 // Publish only committed preference documents. Unrelated catalog writes must not
                 // make UI getters wait for the database or repeatedly decode JSON.
                 // A preference family may have been first acquired inside this transaction.
@@ -251,16 +352,47 @@ internal object BrinkStorage {
                 // A committed family's final decoded document is already known; reuse it instead
                 // of reading and parsing the record again. Rollbacks always re-read.
                 writtenRecords.forEach { preferences[it]?.refreshCommitted(if (successful) transactionDocuments[it] else null) }
-                if (successful) revision = revision.copy(
-                    library = revision.library + if (writtenRecords.any(::catalogRecord)) 1 else 0,
-                    playback = revision.playback + if ("playback" in writtenRecords) 1 else 0,
-                    progress = revision.progress + if ("brink-progress" in writtenRecords) 1 else 0,
-                )
+                if (successful && writtenRecords.isNotEmpty()) publishRevisions()
+                else if (!successful && ("progress-rows" in writtenRecords || "brink-progress" in writtenRecords)) BrinkProgress.clearMemory()
                 val notifications = if (successful) changes.mapValues { it.value.toList() } else emptyMap()
                 changes.clear()
                 notifications.forEach { (name, keys) -> preferences[name]?.notifyChanges(keys) }
-            } finally { changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false }
+            } finally {
+                if (committed) commitActions.forEach { finish -> runCatching(finish) }
+                else rollbackActions.asReversed().forEach { undo -> runCatching(undo) }
+                commitActions.clear()
+                rollbackActions.clear()
+                changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false
+            }
         }
+    }
+    /** Compensate platform mutations when the outer SQLite transaction rolls back. */
+    internal fun onRollback(action: () -> Unit) {
+        check(Thread.holdsLock(lock) && transactionActive)
+        rollbackActions += action
+    }
+    internal fun onCommit(action: () -> Unit) {
+        check(Thread.holdsLock(lock) && transactionActive)
+        commitActions += action
+    }
+    private fun publishRevisions() {
+        val catalogChanged = writtenRecords.any(::catalogRecord)
+        revision = revision.copy(
+            library = revision.library + if (catalogChanged) 1 else 0,
+            playback = revision.playback + if ("playback" in writtenRecords) 1 else 0,
+            progress = revision.progress + if ("progress-rows" in writtenRecords || "brink-progress" in writtenRecords) 1 else 0,
+        )
+        val nativeKeys = changes["brink-native"].orEmpty()
+        val ui = mutableUiRevision.value
+        mutableUiRevision.value = ui.copy(
+            catalog = revision.library,
+            playback = revision.playback,
+            progress = ui.progress + if ("progress-visible" in writtenRecords || "completed" in changes["brink-progress"].orEmpty()) 1 else 0,
+            bookmarks = ui.bookmarks + if ("bookmarksRevision" in nativeKeys) 1 else 0,
+            archive = ui.archive + if (BrinkArchiveStore.FAMILY in writtenRecords) 1 else 0,
+            settings = ui.settings + if (nativeKeys.any { it != "bookmarksRevision" && it != "bookmarks" }) 1 else 0,
+            downloads = ui.downloads + if ("brink-downloads" in writtenRecords) 1 else 0,
+        )
     }
     fun <T> restore(context: Context, action: () -> T): T {
         val previous = restoring
@@ -271,6 +403,11 @@ internal object BrinkStorage {
         require(!reservedRecord(name)) { "This library record is not a preference family" }
         preferences[name]?.let { return it }
         return synchronized(lock) { preferences.getOrPut(name) { StoredPreferences(context.applicationContext, name) } }
+    }
+    /** Read-only view for internal consumers. Preference commits always replace the set. */
+    internal fun stringSet(context: Context, family: String, key: String): Set<String> {
+        val stored = preferences[family] ?: preferences(context, family) as StoredPreferences
+        return stored.stringSet(key).orEmpty()
     }
     /** SQL snapshots preserve large legacy rows and incremental rows without materializing JSON. */
     fun saveRecoveryPoint(context: Context) = transaction(context) {
@@ -322,7 +459,7 @@ internal object BrinkStorage {
         BrinkProgressTable.swapRecovery(db, modern)
         transactionDocuments.clear()
         writtenRecords.addAll(preferences.keys)
-        writtenRecords.addAll(listOf("catalog", "playback", "brink-progress"))
+        writtenRecords.addAll(listOf("catalog", "playback", "brink-progress", "progress-visible"))
         put(db, "pre-restore", "{\"version\":2,\"storage\":\"recovery_records\"}")
         validate()
         preferences.keys.forEach { name ->
@@ -331,7 +468,7 @@ internal object BrinkStorage {
         }
     }
     internal fun closeForTests() = synchronized(lock) {
-        helper?.close(); helper = null; preferences.clear(); changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false; restoreGate = RestoreGate(); revision = PlaybackStorageRevision(); BrinkCatalogStore.clearMemory(); BrinkProgress.clearMemory()
+        openDatabase = null; helper?.close(); helper = null; preferences.clear(); changes.clear(); writtenRecords.clear(); originalPreferenceDocuments.clear(); transactionDocuments.clear(); transactionActive = false; restoreGate = RestoreGate(); revision = PlaybackStorageRevision(); mutableUiRevision.value = BrinkLibraryUiRevision(); BrinkCatalogStore.clearMemory(); BrinkProgress.clearMemory()
     }
     private fun encode(value: Any): JSONObject = when (value) {
         is String -> JSONObject().put("type", "string").put("value", value)
@@ -381,10 +518,10 @@ internal object BrinkStorage {
             if (value is Set<*>) value.toMutableSet() else value
         }.toMutableMap()
         override fun getString(key: String?, defValue: String?): String? = value(key)?.let { it as String } ?: defValue
-        override fun getStringSet(key: String?, defValues: MutableSet<String>?): MutableSet<String>? = value(key)?.let {
-            @Suppress("UNCHECKED_CAST")
-            (it as Set<String>).toMutableSet()
-        } ?: defValues?.toMutableSet()
+        @Suppress("UNCHECKED_CAST")
+        fun stringSet(key: String?): Set<String>? = value(key) as Set<String>?
+        override fun getStringSet(key: String?, defValues: MutableSet<String>?): MutableSet<String>? =
+            stringSet(key)?.toMutableSet() ?: defValues?.toMutableSet()
         override fun getInt(key: String?, defValue: Int): Int = value(key)?.let { it as Int } ?: defValue
         override fun getLong(key: String?, defValue: Long): Long = value(key)?.let { it as Long } ?: defValue
         override fun getFloat(key: String?, defValue: Float): Float = value(key)?.let { it as Float } ?: defValue

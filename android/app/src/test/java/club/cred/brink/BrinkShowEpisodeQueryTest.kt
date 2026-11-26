@@ -104,6 +104,65 @@ class BrinkShowEpisodeQueryTest {
         assertEquals(actual.size, actual.distinct().size)
     }
 
+    @Test fun indexedPagesKeepExactGroupedOrderWithoutRescanning() {
+        val rows = (0 until 420).map { episode("id-$it", date = (it * 73 % 420) + 1L, season = it % 4 + 1) }
+        val request = request(grouping = BrinkShowEpisodeGrouping.Season)
+        val context = BrinkShowEpisodeQueryContext(archived = setOf("id-5", "id-103"))
+        var checks = 0
+        val index = requireNotNull(BrinkShowEpisodeQueries.index(request, rows, context, 11) { checks++ })
+        val afterIndexing = checks
+        var cursor: BrinkShowEpisodeCursor? = null
+        do {
+            val fromIndex = index.page(cursor)
+            val fromScan = BrinkShowEpisodeQueries.page(request, cursor, context, loader(rows))
+            assertEquals(fromScan, fromIndex)
+            cursor = fromIndex.nextCursor
+        } while (cursor != null)
+        assertEquals(afterIndexing, checks)
+    }
+
+    @Test fun compactBrowseIndexPreservesKeysAndFiltersAcrossPages() {
+        val rows = List(135) { n -> episode("row-$n", title = if (n % 7 == 0) "" else "Title ${n % 5}",
+            date = (n % 13).toLong(), duration = (n % 11).toLong(), season = (n % 4).takeIf { it > 0 }) }
+        val context = BrinkShowEpisodeQueryContext(completed = setOf("row-3"), archived = setOf("row-4"),
+            liked = setOf("row-5", "row-127"), inProgress = setOf("row-6"), downloaded = setOf("row-99"))
+        val keys = rows.map { BrinkEpisodeBrowseKey(it.id, it.title, it.publishedAt, it.durationSeconds, it.seasonNumber, it.audio, it.guid) }
+        for (sort in BrinkShowEpisodeSort.entries) for (grouping in BrinkShowEpisodeGrouping.entries) {
+            for (filter in listOf("Episodes", "In progress", "Liked", "Completed", "Archived")) {
+                val request = request(sort, grouping, filter)
+                val full = BrinkShowEpisodeQueries.index(request, rows, context, 1) {}
+                val compact = BrinkShowEpisodeQueries.browseIndex(request, keys.asSequence(), context, 1) {}
+                assertEquals(rows.size, compact.sourceCount)
+                assertEquals(full.count, compact.count)
+                assertEquals(full.rowCount(minOf(full.count, 40)), compact.rowCount(minOf(compact.count, 40)))
+                for (row in 0 until full.rowCount(full.count)) {
+                    assertEquals(full.rowKey(row), compact.rowKey(row))
+                    assertEquals(full.rowLabel(row), compact.rowLabel(row))
+                    full.rowEpisode(row)?.let { assertEquals(it.id, compact.idAt(compact.episodePosition(row))) }
+                }
+            }
+        }
+    }
+
+    @Test fun largeShowAppendsWithStableRowsAndOneHeaderPerSeason() {
+        val rows = (0 until 15_000).map { n -> episode("episode-$n", date = n + 1L, season = n / 73 + 1) }
+        val query = request(grouping = BrinkShowEpisodeGrouping.Season)
+        var visits = 0
+        val ordered = BrinkShowEpisodeQueries.index(query, rows, BrinkShowEpisodeQueryContext(), 1) { visits++ }
+        val checks = visits
+        assertEquals(15_000, ordered.count)
+        assertEquals(41, ordered.rowCount(40))
+        assertEquals(82, ordered.rowCount(80))
+        val originalKeys = (0 until ordered.rowCount(40)).map(ordered::rowKey)
+        val expandedKeys = (0 until ordered.rowCount(80)).map(ordered::rowKey)
+        assertEquals(originalKeys, expandedKeys.take(originalKeys.size))
+        assertEquals("Season 1", ordered.rowLabel(0))
+        assertEquals("Season 2", ordered.rowLabel(74))
+        assertSame(rows[72], ordered.rowEpisode(1))
+        assertSame(rows[145], ordered.rowEpisode(75))
+        assertEquals(checks, visits)
+    }
+
     @Test fun titleAndDurationKeysetPaginationDoNotDependOnPublisherDateOrder() {
         val rows = (0 until 150).map { episode("id-$it", title = "Title ${it % 9}", date = it + 1L, duration = (it % 11).toLong()) }
         for (sort in listOf(BrinkShowEpisodeSort.TitleAscending, BrinkShowEpisodeSort.TitleDescending, BrinkShowEpisodeSort.Shortest, BrinkShowEpisodeSort.Longest)) {

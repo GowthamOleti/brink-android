@@ -17,6 +17,7 @@ internal class BrinkAutoBrowseRepository(context: Context) {
     private val native = BrinkStorage.preferences(app, "brink-native")
     private val collections = BrinkCollectionsStore(app)
     private val archives = BrinkArchiveStore(app)
+    private val playbackItems = BrinkPlaybackMediaItems(app)
     internal data class Node(val kind: String, val id: String = "", val offset: Int = 0, val part: Int = 0)
     companion object {
         const val ROOT = "brink:auto:v1:root"
@@ -70,24 +71,30 @@ internal class BrinkAutoBrowseRepository(context: Context) {
         }
         return BrinkCatalogStore.preview(app, parsed?.id ?: id)?.let { playable(it).buildUpon().setMediaId(id).build() }
     }
-    private fun canonical(episode: Episode, progress: ListeningSnapshot): MediaItem {
+    private fun canonical(episode: Episode, progress: ListeningSnapshot, allowVideo: Boolean = true): MediaItem {
         val metadata = playable(episode, progress).mediaMetadata
-        return episodeMediaItem(app, episode).buildUpon().setMediaMetadata(metadata.buildUpon()
+        val showArtwork = if (BrinkCast.artworkUri(episode.artworkUrl) == null && episode.showId != "local-files") {
+            BrinkCatalogStore.header(app, episode.showId).optString("artworkUrl")
+        } else ""
+        val item = playbackItems.create(episode, allowVideo)
+        return item.buildUpon().setMediaMetadata(metadata.buildUpon()
             .setExtras(android.os.Bundle(metadata.extras).apply {
+                if (item.mediaMetadata.extras?.getBoolean(BrinkPublisherVideo.ITEM_ALTERNATE) == true) putBoolean(BrinkPublisherVideo.ITEM_ALTERNATE, true)
                 putBoolean("brink.archived", archives.isArchived(episode.id))
+                with(BrinkCast) { putArtwork(episode, showArtwork) }
             }).build()).build()
     }
-    fun resolve(ids: List<String>): List<MediaItem> {
+    fun resolve(ids: List<String>, allowVideo: Boolean = true): List<MediaItem> = BrinkStorage.transaction(app) {
         require(ids.size in 1..100 && ids.all { it.isNotBlank() && it.length <= 22_000 } && ids.distinct().size == ids.size)
         val progress = BrinkProgress(app).snapshot()
         val result = ids.map { raw ->
             val parsed = parse(raw)
             val episode = BrinkCatalogStore.preview(app, raw)
                 ?: if (parsed?.kind == "episode") BrinkCatalogStore.preview(app, parsed.id) else null
-            canonical(requireNotNull(episode) { "Unavailable episode" }, progress)
+            canonical(requireNotNull(episode) { "Unavailable episode" }, progress, allowVideo)
         }
         require(result.map { it.mediaId }.distinct().size == result.size)
-        return result
+        result
     }
     /** History restore shares one request-scoped progress snapshot and skips unavailable IDs. */
     internal fun resolveAvailable(ids: List<String>, progress: ListeningSnapshot): List<MediaItem> {
@@ -96,7 +103,7 @@ internal class BrinkAutoBrowseRepository(context: Context) {
     }
     /** Voice first targets followed show headers, so a large unrelated show cannot hide it.
      * Search never refreshes a feed or downloads catalogue bodies while the driver waits. */
-    fun voice(query: String): List<MediaItem> {
+    fun voice(query: String, allowVideo: Boolean = false): List<MediaItem> {
         val term = requireNotNull(Policy.validQuery(query)) { "Enter a podcast or episode name" }
         val followed = native.getStringSet("followed", emptySet()).orEmpty()
         val match = followed.asSequence().take(128).filter { BrinkCatalogStore.containsShow(app, it) }.mapNotNull { id ->
@@ -117,11 +124,11 @@ internal class BrinkAutoBrowseRepository(context: Context) {
                 .filter { it.id !in progress.completed && !archives.isArchived(it.id) }
                 .maxWithOrNull(compareBy<Episode> { it.publishedAt }.thenBy { it.id })
                 ?: throw IllegalArgumentException("No unplayed episode is available in this show's first episode window")
-            return listOf(canonical(episode, progress))
+            return listOf(canonical(episode, progress, allowVideo))
         }
         val episode = search(term).firstOrNull { it.mediaMetadata.isPlayable == true }
             ?: throw IllegalArgumentException("No matching local podcast or episode in this search window")
-        return resolve(listOf(episode.mediaId))
+        return resolve(listOf(episode.mediaId), allowVideo)
     }
     private fun manual(): List<Playlist> {
         val rows = JSONArray(native.getString("playlists", "[]"))

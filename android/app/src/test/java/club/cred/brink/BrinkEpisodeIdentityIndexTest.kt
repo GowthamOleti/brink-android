@@ -137,6 +137,142 @@ class BrinkEpisodeIdentityIndexTest {
         assertTrue(context.cacheDir.listFiles().orEmpty().none { it.name.startsWith("brink-feed-identities-") })
     }
 
+    @Test fun onlyAPublishedFullRefreshCanValidateExistingEpisodeEdits() = runBlocking {
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("saved")))))
+        val xml = """<rss><channel><title>Updated show</title><item><title>New episode title</title><guid>guid-saved</guid><enclosure url="https://example.org/moved.mp3"/></item></channel></rss>"""
+        val repository = BrinkRepository(context)
+        repository.refreshSavedShow("show") { url -> Connection(url, 200, xml) }
+        assertEquals("Episode saved", BrinkCatalogStore.preview(context, "saved")?.title)
+        val unpublished = ArrayList<Connection>()
+        repository.refreshCatalogShow("show", commit = false) { url -> Connection(url, 200, xml).also(unpublished::add) }
+        assertNull(unpublished.single().getRequestProperty("If-None-Match"))
+        assertEquals("Episode saved", BrinkCatalogStore.preview(context, "saved")?.title)
+
+        val published = ArrayList<Connection>()
+        repository.refreshCatalogShow("show") { url -> Connection(url, 200, xml).also(published::add) }
+        assertNull(published.single().getRequestProperty("If-None-Match"))
+        assertEquals("New episode title", BrinkCatalogStore.preview(context, "saved")?.title)
+        assertEquals("https://example.org/moved.mp3", BrinkCatalogStore.preview(context, "saved")?.audio)
+        assertNull(repository.refreshCatalogShow("show") { url -> Connection(url, 304, "").also(published::add) })
+        assertEquals("\"saved-feed\"", published.last().getRequestProperty("If-None-Match"))
+
+        val key = BrinkFeedParser.stableId("show|https://example.org/feed")
+        val prefs = BrinkStorage.preferences(context, "brink-full-feed-validators")
+        val validator = JSONObject(prefs.getString(key, null)!!)
+        assertEquals(BrinkCatalogStore.showEpisodeVersion(context, "show"), validator.getString("idVersion"))
+        assertTrue(prefs.edit().putString(key, validator.put("catalog", "stale fingerprint from an older build").toString()).commit())
+        assertNull(repository.refreshCatalogShow("show") { url -> Connection(url, 304, "").also(published::add) })
+        assertEquals("\"saved-feed\"", published.last().getRequestProperty("If-None-Match"))
+
+        BrinkCatalogStore.upsertShow(context, show(listOf(episode("other"))), retainOlder = false)
+        val refreshed = repository.refreshCatalogShow("show") { url -> Connection(url, 200, xml).also(published::add) }
+        assertNotNull(refreshed)
+        assertNull(published.last().getRequestProperty("If-None-Match"))
+    }
+
+    @Test fun committedFeedKeepsRichDetailsAndRetainedEpisodesWithLateHeaderMetadata() = runBlocking {
+        val older = episode("older").copy(notesHtml = "Keep this body")
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("saved"), older))))
+        val notes = "<p>Notes &amp; more 🎙️</p>".repeat(4_000)
+        val xml = """<rss><channel>
+            <item><title>First match</title><guid>guid-saved</guid><enclosure url="https://example.org/moved.mp3"/>
+              <description><![CDATA[$notes]]></description></item>
+            <item><title>Duplicate</title><guid>guid-saved</guid><enclosure url="https://example.org/duplicate.mp3"/></item>
+            <item><title>Latest</title><guid>new</guid><enclosure url="https://example.org/new.mp3"/>
+              <pubDate>Tue, 10 Nov 2026 12:00:00 GMT</pubDate></item>
+            <title>Final show title</title><image><url>https://example.org/cover.png</url></image>
+            </channel></rss>"""
+        val result = requireNotNull(BrinkRepository(context).refreshCatalogShow("show") { Connection(it, 200, xml) })
+        assertTrue(result.episodes.isEmpty())
+        val previews = BrinkCatalogStore.showPreviewPage(context, "show", 0).episodes
+        assertEquals(listOf("Latest", "First match", "Episode older"), previews.map(Episode::title))
+        assertEquals("Final show title", previews[1].showTitle)
+        assertEquals("https://example.org/cover.png", previews[1].artworkUrl)
+        assertTrue(previews[1].notesHtml.isEmpty())
+        assertEquals(notes, BrinkCatalogStore.episode(context, "saved")?.notesHtml)
+        assertEquals(older.notesHtml, BrinkCatalogStore.episode(context, "older")?.notesHtml)
+        assertTrue(context.cacheDir.listFiles().orEmpty().none { it.name.startsWith("brink-feed-") })
+    }
+
+    @Test fun malformedNewFeedNeverPublishesPartialRowsAndCanBeRetried() = runBlocking {
+        BrinkCatalogStore.save(context, listOf(show()))
+        val repository = BrinkRepository(context)
+        val feed = "https://example.org/new-feed"
+        val start = """<rss><channel><item><guid>new</guid><enclosure url="https://example.org/new.mp3"/></item>"""
+        val id = "feed-" + BrinkFeedParser.stableId(feed)
+        val before = BrinkStorage.playbackRevision().library
+        try {
+            repository.addFeed(feed) { Connection(it, 200, start) }
+            fail("Truncated XML must not publish its staged episodes")
+        } catch (_: IllegalArgumentException) { }
+        assertFalse(BrinkCatalogStore.containsShow(context, id))
+        assertEquals(before, BrinkStorage.playbackRevision().library)
+
+        val result = repository.addFeed(feed) { Connection(it, 200, "$start</channel></rss>") }
+        assertEquals(id, result.id)
+        assertTrue(result.episodes.isEmpty())
+        assertEquals("new", BrinkCatalogStore.showPreviewPage(context, id, 0).episodes.single().guid)
+        assertTrue(context.cacheDir.listFiles().orEmpty().none { it.name.startsWith("brink-feed-") })
+    }
+
+    @Test fun identicalPublisherResponseKeepsTheExistingCatalogRevision() = runBlocking {
+        val xml = """<rss><channel><title>Show</title><item><guid>saved</guid>
+            <enclosure url="https://example.org/saved.mp3"/><description>Full episode notes</description>
+            </item></channel></rss>"""
+        val parsed = BrinkFeedParser.parse(xml, show())
+        BrinkCatalogStore.save(context, listOf(parsed))
+        val before = BrinkStorage.playbackRevision().library
+        BrinkRepository(context).refreshCatalogShow("show") { Connection(it, 200, xml) }
+        assertEquals(before, BrinkStorage.playbackRevision().library)
+    }
+
+    @Test fun automaticDownloadRefreshAppendsNewReleasesOnlyWhileCurrent() = runBlocking {
+        val saved = episode("saved").copy(notesHtml = "Keep saved notes")
+        val rows = listOf(saved) + List(150) { episode("older-$it") }
+        BrinkCatalogStore.save(context, listOf(show(rows)))
+        val xml = """<rss><channel><title>New Show Title</title>
+            <item><title>Edited</title><guid>guid-saved</guid><enclosure url="https://example.org/moved.mp3"/></item>
+            <item><guid>new</guid><enclosure url="https://example.org/new.mp3"/><description>New notes</description></item>
+            </channel></rss>"""
+        val repository = BrinkRepository(context)
+        val calls = ArrayList<Connection>()
+        repository.refreshDownloadFeed("show", { false }) { Connection(it, 200, xml).also(calls::add) }
+        assertEquals(rows.size, BrinkCatalogStore.showPreviewPage(context, "show", 0).total)
+        repository.refreshDownloadFeed("show", { true }) { Connection(it, 200, xml).also(calls::add) }
+        assertNull(calls.last().getRequestProperty("If-None-Match"))
+        val page = BrinkCatalogStore.showPreviewPage(context, "show", 0)
+        assertEquals(rows.size + 1, page.total)
+        assertEquals("new", page.episodes.first().guid)
+        assertEquals("New notes", BrinkCatalogStore.episode(context, page.episodes.first().id)?.notesHtml)
+        assertEquals(saved, BrinkCatalogStore.episode(context, "saved")?.copy(artwork = saved.artwork))
+        assertEquals("older-149", BrinkCatalogStore.showPreviewPage(context, "show", 150).episodes.last().id)
+        assertEquals("Show", BrinkCatalogStore.header(context, "show").getString("title"))
+        repository.refreshDownloadFeed("show", { true }) { Connection(it, 304, "").also(calls::add) }
+        assertEquals("\"saved-feed\"", calls.last().getRequestProperty("If-None-Match"))
+        repository.refreshCatalogShow("show") { Connection(it, 200, xml).also(calls::add) }
+        assertNull(calls.last().getRequestProperty("If-None-Match"))
+        assertEquals("Edited", BrinkCatalogStore.preview(context, "saved")?.title)
+    }
+
+    @Test fun interruptedCatalogPublicationRollsBackStagedRows() {
+        val original = show(listOf(episode("saved"), episode("older")))
+        BrinkCatalogStore.save(context, listOf(original))
+        val before = BrinkStorage.playbackRevision().library
+        BrinkFeedEpisodeSpool.open(temporary).use { staged ->
+            staged.append(episode("saved").copy(title = "Edited", publishedAt = 2))
+            staged.append(episode("new").copy(publishedAt = 1))
+            assertThrows(CancellationException::class.java) {
+                BrinkCatalogStore.upsertFeed(context, original.copy(title = "Edited", episodes = emptyList()), staged) {
+                    if (BrinkCatalogStore.episode(context, "saved")?.title == "Edited") throw CancellationException()
+                }
+            }
+        }
+        assertEquals(before, BrinkStorage.playbackRevision().library)
+        assertEquals("Episode saved", BrinkCatalogStore.episode(context, "saved")?.title)
+        assertNull(BrinkCatalogStore.episode(context, "new"))
+        assertTrue(temporary.listFiles().orEmpty().isEmpty())
+    }
+
     @Test fun priorProcessOrphansAreRemovedWhileConcurrentLiveIndexesRemainUsable() {
         val first = build(listOf(episode("first")))
         try {

@@ -21,10 +21,20 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        BrinkArtworkLoadSignals.observeConnectivity(this)
         BrinkMainThreadMonitor.start(this)
-        // SQLite rolls back any interrupted restore before readers can observe it.
-        BrinkStorage.initialize(this)
-        BrinkPersistenceExecutor.submit { BrinkWearSyncStore.install(this); BrinkAutoQueueAutomation.install(this); BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this); BrinkRetentionMaintenance.install(this); BrinkReminders.install(this); BrinkLauncherShortcuts.install(this); BrinkPlayerWidgets.refresh(this) }
+        BrinkPersistenceExecutor.submit {
+            // SQLite recovers an interrupted transaction when the first worker opens it.
+            BrinkStorage.initialize(this)
+            BrinkWearSyncStore.install(this)
+            BrinkAutoQueueAutomation.install(this)
+            BrinkShowUpdates.install(this)
+            BrinkDownloadAutomation.install(this)
+            BrinkRetentionMaintenance.install(this)
+            BrinkReminders.install(this)
+            BrinkLauncherShortcuts.install(this)
+            BrinkPlayerWidgets.refresh(this)
+        }
     }
 
     override fun onTrimMemory(level: Int) {

@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 
 internal fun LazyListScope.brinkYouTubeDirectory(channels: List<BrinkYouTubeDirectory.Channel>, expanded: Boolean,
-    toggleExpanded: () -> Unit, open: (BrinkYouTubeDirectory.Channel) -> Unit, addLink: () -> Unit) {
+    toggleExpanded: () -> Unit, open: (BrinkYouTubeDirectory.Channel) -> Unit) {
     if (channels.isEmpty()) return
     item(key = "youtube-heading") {
         Row(Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -33,9 +33,6 @@ internal fun LazyListScope.brinkYouTubeDirectory(channels: List<BrinkYouTubeDire
     items(if (expanded) channels else channels.take(4), key = { "youtube:${it.sourceId}" }) { channel ->
         ListItem(onClick = { open(channel) }, content = { Text(channel.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingContent = { Icon(Icons.Default.PlayCircleOutline, null) })
-    }
-    item(key = "youtube-link") {
-        TextButton(onClick = addLink, modifier = Modifier.padding(horizontal = 16.dp)) { Text(stringResource(R.string.brink_youtube_open_link)) }
     }
 }
 
@@ -84,53 +81,6 @@ internal fun BrinkYouTubeUploadsSheet(title: String, source: BrinkYouTubeCatalog
                     content = { Text(video.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                     supportingContent = if (video.durationMs > 0) ({ Text(brinkDuration(video.durationMs)) }) else null,
                     trailingContent = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) })
-            }
-        }
-    }
-}
-
-@Composable
-internal fun BrinkYouTubeCompanionAction(episode: Episode) {
-    if (episode.feedUrl.isBlank() || episode.showId == "local-files") return
-    var open by remember(episode.id) { mutableStateOf(false) }
-    FilledTonalButton(onClick = { open = true }, shapes = ButtonDefaults.shapes()) {
-        Icon(Icons.Default.PlayCircleOutline, null)
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(R.string.brink_youtube_companion))
-    }
-    if (open) BrinkYouTubeCompanionSheet(episode) { open = false }
-}
-
-@Composable
-internal fun BrinkYouTubeCompanionSheet(episode: Episode, onDismiss: () -> Unit) {
-    val context = LocalContext.current
-    var retry by remember(episode.id) { mutableIntStateOf(0) }
-    var video by remember(episode.id) { mutableStateOf<BrinkYouTubeCatalog.Video?>(null) }
-    var loading by remember(episode.id) { mutableStateOf(true) }
-    var failed by remember(episode.id) { mutableStateOf(false) }
-    LaunchedEffect(episode, retry) {
-        loading = true; failed = false; video = null
-        try { video = BrinkYouTubeCatalog.companion(episode) }
-        catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { failed = true }
-        finally { loading = false }
-    }
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_youtube_companion), onDismiss) {
-        item {
-            val result = video
-            when {
-                loading -> BrinkLoadingIndicator()
-                failed -> {
-                    Text(stringResource(R.string.brink_youtube_unavailable))
-                    TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
-                }
-                result == null -> Text(stringResource(R.string.brink_youtube_no_companion))
-                else -> {
-                    Text(result.title, style = MaterialTheme.typography.titleMedium)
-                    FilledTonalButton(onClick = { openBrinkLink(context, result.url) }, shapes = ButtonDefaults.shapes()) {
-                        Text(stringResource(R.string.brink_youtube_open))
-                    }
-                }
             }
         }
     }

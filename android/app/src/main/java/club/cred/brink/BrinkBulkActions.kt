@@ -64,7 +64,7 @@ internal fun rememberBrinkEpisodeSelection(scope: String): BrinkEpisodeSelection
 
 @Composable
 internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: BrinkState,
-    model: BrinkViewModel, shownIds: List<String>) {
+    model: BrinkViewModel, shownIds: List<String>, onInboxArchive: ((List<String>) -> Unit)? = null) {
     if (!selection.active) return
     val feedback = LocalBrinkFeedback.current
     val enabled = !state.bulkWorking && !state.restoring && !state.loadFailed
@@ -79,24 +79,33 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
         model.bulkEpisodes(selection.ids.toList(), action)
     }
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 ActionIcon(Icons.Default.Close, stringResource(R.string.brink_ui_close_selection_737c4e), enabled = enabled) { selection.clear() }
                 Text("${selection.ids.size} selected", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                 if (state.bulkWorking) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
             }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.selectShown(shownIds) }, enabled = enabled && shownIds.isNotEmpty(),
-                    modifier = Modifier.weight(1f)) { Text(stringResource(R.string.brink_ui_select_shown_up_to_100_767dee)) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+                verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.selectShown(shownIds) }, enabled = enabled && shownIds.isNotEmpty(),
+                        contentPadding = PaddingValues(horizontal = BrinkSpacing.small)) {
+                        Text(stringResource(R.string.brink_select_shown))
+                    }
+                }
                 BrinkIconActionGroup(listOf(
                     BrinkIconAction(Icons.Default.PlaylistPlay, "Play selected next", hasSelection && state.connected) { act(BrinkBulkAction.PlayNext) },
-                    BrinkIconAction(Icons.Default.Download, "Download selected", hasSelection) { act(BrinkBulkAction.Download) },
+                    if (onInboxArchive == null) BrinkIconAction(Icons.Default.Download, "Download selected", hasSelection) { act(BrinkBulkAction.Download) }
+                    else BrinkIconAction(Icons.Default.Archive, "Archive selected", hasSelection) { onInboxArchive(selection.ids) },
                     BrinkIconAction(Icons.Default.MoreVert, "More selection actions", hasSelection) { feedback(BrinkHaptic.Press); menu = true },
                 )) {
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_end_of_up_next_3b4447)) }, enabled = state.connected, onClick = { act(BrinkBulkAction.PlayLast) })
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_remove_from_up_next_357fcf)) }, enabled = state.connected, onClick = { act(BrinkBulkAction.RemoveFromQueue) })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_archive_534112)) }, onClick = { menu = false; archiveConfirmation = true })
+                        if (onInboxArchive == null) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_archive_534112)) },
+                            onClick = { menu = false; archiveConfirmation = true })
+                        else DropdownMenuItem(text = { Text("Download") }, onClick = { act(BrinkBulkAction.Download) })
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_unarchive_f56531)) }, onClick = { act(BrinkBulkAction.Unarchive) })
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_mark_played_ec3643)) }, onClick = { act(BrinkBulkAction.MarkPlayed) })
                         DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_mark_unplayed_03a2dc)) }, onClick = { act(BrinkBulkAction.MarkUnplayed) })

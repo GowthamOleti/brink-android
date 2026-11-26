@@ -91,6 +91,7 @@ internal fun BrinkBottomChrome(
     queueCount: Int,
     artwork: @Composable (compact: Boolean) -> Unit,
     playerColors: ColorScheme?,
+    playerZoomAnchor: BrinkPlayerZoomAnchor,
     skipForwardSeconds: Int = 30,
     onOpen: () -> Unit,
     onPlayPause: () -> Unit,
@@ -98,13 +99,19 @@ internal fun BrinkBottomChrome(
     onQueue: () -> Unit,
     modifier: Modifier = Modifier,
     onMore: (() -> Unit)? = null,
+    showNavigation: Boolean = true,
 ) {
-    val compact = state.compact
+    val compact = showNavigation && state.compact
     val transition = updateTransition(compact, label = "Bottom chrome mode")
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
     val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     val movement by transition.animateFloat(transitionSpec = { spatial }, label = "Chrome placement") { if (it) 1f else 0f }
     val fade by transition.animateFloat(transitionSpec = { effects }, label = "Chrome opacity") { if (it) 1f else 0f }
+    val navigation = updateTransition(showNavigation, label = "Show page tabs")
+    val tabsPlacement by navigation.animateFloat(transitionSpec = { spatial }, label = "Tabs placement") { if (it) 0f else 1f }
+    val tabsOpacity by navigation.animateFloat(transitionSpec = { effects }, label = "Tabs opacity") { if (it) 1f else 0f }
+    val reserveTabs = navigation.currentState || navigation.targetState || navigation.isRunning
+    var tabsPixels by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val travel = with(density) { 12.dp.toPx() }
     var expandedPixels by remember(episode != null) { mutableIntStateOf(0) }
@@ -128,10 +135,16 @@ internal fun BrinkBottomChrome(
                     MaterialTheme(colorScheme = playerColors ?: MaterialTheme.colorScheme) {
                         PocketMiniPlayer(title = current.title, subtitle = current.showTitle, playing = playing, buffering = buffering,
                             queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(false) },
+                            modifier = Modifier.graphicsLayer { translationY = if (reserveTabs) tabsPlacement * tabsPixels else 0f },
+                            zoomAnchor = playerZoomAnchor.modifier(),
                             enabled = !compact, onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue, onLongPress = onMore)
                     }
                 }
-                BrinkNavigationToolbar(selected = selectedTab, onSelect = select, enabled = !compact)
+                if (reserveTabs) Box(Modifier.fillMaxWidth().onSizeChanged { tabsPixels = it.height }
+                    .graphicsLayer { translationY = tabsPlacement * tabsPixels; alpha = tabsOpacity.coerceIn(0f, 1f) }
+                    .then(if (!showNavigation) Modifier.clearAndSetSemantics { }.blockChromeInput() else Modifier)) {
+                    BrinkNavigationToolbar(selected = selectedTab, onSelect = select, enabled = showNavigation && !compact)
+                }
             }
         }
         if (transition.currentState || transition.targetState) {
@@ -144,6 +157,7 @@ internal fun BrinkBottomChrome(
                     MaterialTheme(colorScheme = playerColors ?: MaterialTheme.colorScheme) {
                         PocketMiniPlayer(title = current.title, subtitle = current.showTitle, playing = playing, buffering = buffering,
                             queueCount = queueCount, skipForwardSeconds = skipForwardSeconds, artwork = { artwork(true) },
+                            zoomAnchor = playerZoomAnchor.modifier(isCompact = true),
                             compact = true, inset = false, enabled = compact, modifier = Modifier.weight(1f),
                             onOpen = onOpen, onPlayPause = onPlayPause, onSkipForward = onSkipForward, onQueue = onQueue, onLongPress = onMore)
                     }

@@ -18,11 +18,12 @@ class BrinkAutoQueueLimitBehaviourTest {
         assertEquals(listOf("token-n"), merged.handledTokens)
     }
 
-    @Test fun onlyAddToTopDisplacesTheLastEpisodeForPlayNextReleases() {
+    @Test fun onlyAddToTopPreservesAllExistingRowsWhenOwnershipIsUnknown() {
         val merged = BrinkAutoQueuePolicy.merge(batch(command("n", 1), command("m", 2)), listOf("a", "b", "c"), top, context("n", "m"))
-        assertEquals(listOf("n", "m", "a"), merged.pendingIds)
-        assertEquals(listOf("c", "b"), merged.removedIds)
-        assertEquals(3, merged.pendingIds.size)
+        assertEquals(listOf("a", "b", "c"), merged.pendingIds)
+        assertTrue(merged.removedIds.isEmpty())
+        assertTrue(merged.addedIds.isEmpty())
+        assertEquals(listOf("token-n", "token-m"), merged.handledTokens)
     }
 
     @Test fun onlyAddToTopStillSkipsPlayLastWhenFull() {
@@ -38,21 +39,53 @@ class BrinkAutoQueueLimitBehaviourTest {
         assertEquals(listOf("n"), merged.addedIds)
     }
 
-    @Test fun displacementKeepsTheCurrentBatchAnchorAndStopsWhenNothingCanMove() {
+    @Test fun aSavedAnchorDoesNotMakeAnyExistingRowTrimmable() {
         val anchored = BrinkAutoQueuePolicy.merge(batch(command("n", 1)), listOf("a", "x"), BrinkAutoQueueSettings(2, BrinkAutoQueueLimitBehaviour.OnlyAddToTop), context("n", anchor = "x"))
-        assertEquals(listOf("a"), anchored.removedIds)
-        assertEquals(listOf("x", "n"), anchored.pendingIds)
-        val single = BrinkAutoQueueSettings(1, BrinkAutoQueueLimitBehaviour.OnlyAddToTop)
-        val merged = BrinkAutoQueuePolicy.merge(batch(command("n", 1), command("m", 2)), listOf("a"), single, context("n", "m"))
-        assertEquals(listOf("n"), merged.pendingIds)
-        assertEquals(listOf("a"), merged.removedIds)
+        assertTrue(anchored.removedIds.isEmpty())
+        assertEquals(listOf("a", "x"), anchored.pendingIds)
+        assertEquals("x", anchored.nextAnchorId)
     }
 
-    @Test fun producerAdmitsPlayNextBeyondTheCapOnlyForOnlyAddToTop() {
+    @Test fun producerWillNotReserveExistingRowsForReplacement() {
         val pending = listOf("a", "b", "c")
         val next = command("n", 1); val last = command("l", 2, BrinkAutoQueueMode.Last)
-        assertEquals(listOf("token-n"), BrinkAutoQueuePolicy.admit(emptyList(), listOf(next, last), top, pending).accepted.map { it.token })
+        assertEquals(listOf("token-n", "token-l"), BrinkAutoQueuePolicy.admit(emptyList(), listOf(next, last), top, pending).rejectedTokens)
         assertTrue(BrinkAutoQueuePolicy.admit(emptyList(), listOf(next), BrinkAutoQueueSettings(3), pending).accepted.isEmpty())
+    }
+
+    @Test fun producerCanReserveOneReplacementPerProvisionalLastEntry() {
+        val pending = listOf("a", "b")
+        val provisional = command("last", 1, BrinkAutoQueueMode.Last)
+        val next = command("next", 2)
+        val another = command("another", 3)
+        val separate = BrinkAutoQueuePolicy.admit(listOf(provisional), listOf(next, another), top, pending)
+        assertEquals(listOf(next), separate.accepted)
+        assertEquals(listOf(another.token), separate.rejectedTokens)
+
+        val together = BrinkAutoQueuePolicy.admit(emptyList(), listOf(provisional, next, another), top, pending)
+        assertEquals(listOf(provisional, next), together.accepted)
+        val merged = BrinkAutoQueuePolicy.merge(batch(*together.accepted.toTypedArray()), pending, top, context("last", "next"))
+        assertEquals(listOf("next", "a", "b"), merged.pendingIds)
+        assertTrue(merged.removedIds.isEmpty())
+    }
+
+    @Test fun producerDoesNotTreatAnAlreadySavedMailboxEntryAsProvisional() {
+        val pending = listOf("a", "b", "last")
+        val provisional = command("last", 1, BrinkAutoQueueMode.Last)
+        val next = command("next", 2)
+        val admission = BrinkAutoQueuePolicy.admit(listOf(provisional), listOf(next), top, pending)
+        assertTrue(admission.accepted.isEmpty())
+        assertEquals(listOf(next.token), admission.rejectedTokens)
+    }
+
+    @Test fun producerDoesNotReplaceAnAutomaticLastFromAnEarlierDrainBatch() {
+        val batchSize = BrinkAutoQueuePolicy.MAX_BATCH
+        val prior = (1 until batchSize).map { command("early-$it", it.toLong()) } +
+            command("last-in-first-batch", batchSize.toLong(), BrinkAutoQueueMode.Last)
+        val next = command("next-in-second-batch", batchSize + 1L)
+        val admission = BrinkAutoQueuePolicy.admit(prior, listOf(next), top.copy(limit = batchSize), emptyList())
+        assertTrue(admission.accepted.isEmpty())
+        assertEquals(listOf(next.token), admission.rejectedTokens)
     }
 
     @Test fun rulesCodecRoundTripsBehaviourAndOlderRulesStaySafe() {

@@ -131,6 +131,16 @@ class BrinkPlaybackContinuityTest {
         assertEquals(folder, BrinkSmartPlaylistMembership.toggle(folder, "a", true, setOf("a")))
     }
 
+    @Test fun playLatestUsesPublicationDateInsteadOfSavedPosition() {
+        fun key(id: String, date: Long) = BrinkEpisodeBrowseKey(id, "", date, 0, null, "", "")
+
+        assertEquals("latest", brinkLatestPublishedEpisodeId(sequenceOf(
+            key("backfill", 50), key("undated", 0), key("latest", 100), key("older", 90),
+        )))
+        assertEquals("first", brinkLatestPublishedEpisodeId(sequenceOf(key("first", 0), key("second", 0))))
+        assertNull(brinkLatestPublishedEpisodeId(emptySequence()))
+    }
+
     @Test fun downloadAllChoosesNewestUnplayedRemoteEpisodesWithinTheBulkBound() {
         val rows = (1..130).map { episode("e$it", it.toLong()) } + episode("local", 999).copy(audio = "content://file")
         val picked = BrinkShowDownloadAllPolicy.candidates(rows, completed = setOf("e130"), archived = setOf("e129"), downloaded = setOf("e128"))

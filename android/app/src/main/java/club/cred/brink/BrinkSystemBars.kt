@@ -11,16 +11,16 @@ import androidx.core.view.WindowCompat
 
 /** Edge-to-edge windows paint the destination colour beneath transparent system bars. */
 @Composable
-internal fun BrinkSystemBars(background: Color, darkStatusIcons: Boolean? = null) {
+internal fun BrinkSystemBars(background: Color, darkStatusIcons: Boolean? = null, darkNavigationIcons: Boolean? = null) {
     val view = LocalView.current
-    DisposableEffect(view, background, darkStatusIcons) {
+    DisposableEffect(view, background, darkStatusIcons, darkNavigationIcons) {
         var context = view.context
         while (context is ContextWrapper && context !is Activity) context = context.baseContext
         (context as? Activity)?.window?.let { window ->
             val controller = WindowCompat.getInsetsController(window, view)
             val darkIcons = background.luminance() > .179f
             controller.isAppearanceLightStatusBars = darkStatusIcons ?: darkIcons
-            controller.isAppearanceLightNavigationBars = darkIcons
+            controller.isAppearanceLightNavigationBars = darkNavigationIcons ?: darkIcons
         }
         onDispose { }
     }

@@ -52,6 +52,30 @@ internal object BrinkProgressTable {
             }
         }
 
+    fun resume(db: SQLiteDatabase, id: String): ListeningEntry? =
+        db.rawQuery("SELECT position, listened, at FROM $RESUMES WHERE id = ?", arrayOf(id)).use { row ->
+            if (row.moveToFirst()) ListeningEntry(id, row.getLong(0), row.getLong(1), row.getLong(2)) else null
+        }
+
+    fun historyHead(db: SQLiteDatabase): String? =
+        db.rawQuery("SELECT id FROM $HISTORY ORDER BY seq DESC LIMIT 1", null).use {
+            if (it.moveToFirst()) it.getString(0) else null
+        }
+
+    fun record(db: SQLiteDatabase, entry: ListeningEntry, alreadyFirst: Boolean) {
+        upsertResume(db, entry)
+        val id = entry.episodeId
+        if (alreadyFirst) {
+            db.execSQL("UPDATE $HISTORY SET position = ?, listened = ?, at = ? WHERE id = ?",
+                arrayOf<Any>(entry.positionMs, entry.listenedMs, entry.lastPlayedAt, id))
+        } else {
+            db.delete(HISTORY, "id = ?", arrayOf(id))
+            insertHistory(db, nextSeq(db), entry)
+            db.execSQL("DELETE FROM $HISTORY WHERE seq <= (SELECT seq FROM $HISTORY ORDER BY seq DESC LIMIT 1 OFFSET ?)",
+                arrayOf<Any>(BrinkProgressPolicy.HISTORY_LIMIT))
+        }
+    }
+
     /** Replace both tables with [snapshot]; for restores, legacy migration and unusual edits. */
     fun replace(db: SQLiteDatabase, snapshot: ListeningSnapshot) {
         db.delete(RESUMES, null, null)

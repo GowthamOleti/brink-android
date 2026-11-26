@@ -37,6 +37,15 @@ class BrinkWearRemoteTest {
         assertEquals("", state.current!!.audioUrl)
         assertTrue(state.upNext.none { it.downloadable })
     }
+    @Test fun publisherPlaylistsStayPlayableOnPhoneButCannotBeSavedOnWatch() {
+        val hls = episode("now", "https://cdn.example.com/show.m3u8?token=1")
+        val hlsByType = episode("typed", "https://cdn.example.com/manifest").copy(mimeType = "application/vnd.apple.mpegurl")
+        val progressive = episode("mp3").copy(publisherHlsUrl = "https://cdn.example.com/video.m3u8")
+        val state = BrinkWearRemoteMapping.state(widget, 1f, hls, listOf(hlsByType, progressive), 2)
+        assertEquals("now", state.current!!.id)
+        assertEquals("", state.current!!.audioUrl)
+        assertEquals(listOf(false, true), state.upNext.map { it.downloadable })
+    }
     @Test fun longCanonicalIdsCannotTurnIntoDownloadableOrPlayablePrefixCollisions() {
         val long = "e".repeat(BrinkWearProtocol.MAX_ID + 1)
         val state = BrinkWearRemoteMapping.state(widget.copy(episodeId = long), 1f, episode(long), listOf(episode(long + "q")), 1)

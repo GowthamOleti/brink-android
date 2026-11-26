@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.util.Rational
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -30,6 +32,9 @@ class MainActivity : ComponentActivity() {
     private var pendingImport by mutableStateOf<android.net.Uri?>(null)
     private var pictureInPicture by mutableStateOf(false)
     private val model: BrinkViewModel by viewModels()
+    private val supportsPictureInPicture by lazy {
+        packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)
+    }
     private data class VideoWindow(val eligible: Boolean, val width: Int, val height: Int)
     private fun videoWindow() = model.state.value.let { VideoWindow(it.videoVisible && it.playing && !it.playbackSettings.videoAsAudio &&
         it.videoWidth > 0 && it.videoHeight > 0, it.videoWidth, it.videoHeight) }
@@ -49,7 +54,8 @@ class MainActivity : ComponentActivity() {
         pendingImport = if (savedInstanceState == null) BrinkIncomingPodcastLists.parse(intent)
             else savedInstanceState.getString("brink.pendingOpml")?.let(android.net.Uri::parse)?.takeIf { it.scheme == "content" }
         enableEdgeToEdge()
-        if (Build.VERSION.SDK_INT >= 31) lifecycleScope.launch {
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
+        if (Build.VERSION.SDK_INT >= 31 && supportsPictureInPicture) lifecycleScope.launch {
             model.state.map { videoWindow() }.distinctUntilChanged().collect { setPictureInPictureParams(pipParams(it)) }
         }
         setContent {
@@ -78,11 +84,11 @@ class MainActivity : ComponentActivity() {
         pendingLaunch = BrinkExternalLaunchIntents.parse(intent)
         pendingImport = BrinkIncomingPodcastLists.parse(intent)
     }
-    /** Pocket Casts video PiP: leaving the app while a video plays keeps it in a small window. */
+    /** Before Android 12, the activity enters PiP when the user leaves visible video. */
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         val window = videoWindow()
-        if (window.eligible && Build.VERSION.SDK_INT < 31 && packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE))
+        if (window.eligible && Build.VERSION.SDK_INT < 31 && supportsPictureInPicture)
             runCatching { enterPictureInPictureMode(pipParams(window)) }
     }
     override fun onStart() { super.onStart(); BrinkReviewPrompt.maybeAsk(this) }

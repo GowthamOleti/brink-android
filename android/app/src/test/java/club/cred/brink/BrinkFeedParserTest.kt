@@ -31,9 +31,23 @@ class BrinkFeedParserTest {
         assertFalse(episode.description.contains("<b>"))
         assertTrue(episode.description.contains("12:34"))
     }
+    @Test fun plainSummariesPreserveUnclosedMarkupAndEmptyAngleBrackets() {
+        val unclosed = "<".repeat(100_000)
+        assertEquals("Title <> notes $unclosed", BrinkFeedParser.clean("<b>Title</b> <> <i>notes</i> $unclosed"))
+    }
     @Test fun refreshKeepsExistingLibraryIdWhenAudioMatches() {
         val original = BrinkFeedParser.parse(rss, show()).episodes.single().copy(id = "starter-episode")
         assertEquals("starter-episode", BrinkFeedParser.parse(rss, show(listOf(original))).episodes.single().id)
+    }
+    @Test fun onlyShowCategoriesSupplyGenresAndMissingFeedGenresKeepDirectoryGenres() {
+        val categorized = rss.replace("<item>", """
+            <itunes:category text="Society &amp; Culture"><itunes:category text="Documentary"/></itunes:category>
+            <category>documentary</category><category>History</category><category>Podcasts</category>
+            <item><itunes:category text="Episode-only"/>
+        """.trimIndent())
+        val original = show().copy(genres = listOf("Technology"))
+        assertEquals(listOf("Society & Culture", "Documentary", "History"), BrinkFeedParser.parse(categorized, original).genres)
+        assertEquals(listOf("Technology"), BrinkFeedParser.parse(rss, original).genres)
     }
     @Test fun atomEnclosureAndNestedOpmlAreRecognized() {
         val atom = """<feed xmlns="http://www.w3.org/2005/Atom"><title>Atom</title><entry><id>episode-1</id><title>Episode</title><published>2026-10-01T10:00:00Z</published><link rel="enclosure" href="https://example.com/one.mp3"/><summary>Hello</summary></entry></feed>"""

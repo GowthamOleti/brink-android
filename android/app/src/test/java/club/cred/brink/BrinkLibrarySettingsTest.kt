@@ -38,6 +38,8 @@ class BrinkLibrarySettingsTest {
         assertEquals(BrinkLibrarySettings(), BrinkLibrarySettingsCodec.decode(JSONObject()))
         fun rejects(key: String, raw: Any) = assertTrue(key, runCatching { BrinkLibrarySettingsCodec.decode(JSONObject().put(key, raw)) }.isFailure)
         rejects("layout", "Huge")
+        rejects("presentation", "Unknown")
+        rejects("bottomPlayerStyle", "Unknown")
         rejects("region", "USA")
         rejects("showArchived", "yes")
         rejects("customOrder", "a,b")
@@ -45,10 +47,36 @@ class BrinkLibrarySettingsTest {
         rejects("followedAt", JSONObject().put("a", -1))
     }
 
+    @Test fun bottomPlayerDefaultsToTheStripAndPersistsClassic() {
+        assertEquals(BrinkBottomPlayerStyle.Strip, BrinkLibrarySettingsCodec.decode(JSONObject()).bottomPlayerStyle)
+        val classic = BrinkLibrarySettings(bottomPlayerStyle = BrinkBottomPlayerStyle.Classic)
+        assertEquals(classic, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(classic)))
+    }
+
+    @Test fun openingViewPersistsAndExistingLayoutSurvivesWithoutTheNewField() {
+        val settings = BrinkLibrarySettings(layout = BrinkLibraryLayout.List, presentation = BrinkLibraryPresentation.Shelf)
+        val encoded = BrinkLibrarySettingsCodec.encode(settings)
+        assertEquals(settings, BrinkLibrarySettingsCodec.decode(encoded))
+        encoded.remove("presentation")
+        assertEquals(settings.copy(presentation = BrinkLibraryPresentation.Folders), BrinkLibrarySettingsCodec.decode(encoded))
+    }
+
     @Test fun storefrontFallsBackToTheDeviceThenIndia() {
         assertEquals("gb", BrinkLibrarySettings(region = "gb").storefront(Locale.US))
         assertEquals("us", BrinkLibrarySettings().storefront(Locale.US))
         assertEquals("in", BrinkLibrarySettings().storefront(Locale.ENGLISH))
+    }
+
+    @Test fun inboxSettingsRoundTripAndLegacyBackupsUseTheNewDefaults() {
+        val inbox = BrinkInboxSettings(grouping = BrinkInboxGrouping.Show, compact = true, windowDays = 7,
+            hiddenScopes = emptySet(), hiddenShows = setOf("show"), contentFilters = false, sort = BrinkInboxSort.Shortest)
+        val encoded = BrinkLibrarySettingsCodec.encode(BrinkLibrarySettings(inbox = inbox))
+        assertEquals(inbox, BrinkLibrarySettingsCodec.decode(encoded).inbox)
+        encoded.remove("inbox")
+        assertEquals(BrinkInboxSettings(), BrinkLibrarySettingsCodec.decode(encoded).inbox)
+        assertThrows(IllegalArgumentException::class.java) {
+            BrinkInboxSettingsCodec.decode(JSONObject().put("hiddenScopes", JSONArray().put("All")))
+        }
     }
 
     @Test fun showBookmarkSortIsIndependentPortableAndAdditiveForExistingBackups() {
@@ -71,6 +99,10 @@ class BrinkLibrarySettingsTest {
         assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Off, facts))
         assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Latest, facts.copy(newestUnplayed = false)))
         assertEquals("99+", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Count, facts.copy(unplayed = 150)))
+        assertNull(BrinkLibraryPolicy.badge(BrinkLibraryBadge.Unfinished, facts))
+        val resumes = listOf("new", "old").associateWith { ListeningEntry(it, 200, 200, 100) }
+        val started = BrinkLibraryPolicy.facts(s, setOf("old"), emptySet(), emptyMap(), resumes)
+        assertEquals("1", BrinkLibraryPolicy.badge(BrinkLibraryBadge.Unfinished, started))
     }
 
     @Test fun everySortIsDeterministic() {

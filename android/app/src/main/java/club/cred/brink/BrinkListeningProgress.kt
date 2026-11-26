@@ -1,7 +1,12 @@
 package club.cred.brink
 
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
@@ -10,8 +15,10 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 
 /**
  * Live playback position of the current episode. It ticks while playing, so read `.value` only
@@ -37,12 +44,44 @@ internal fun BrinkListeningProgress(positionMs: () -> Long, durationMs: Long, mo
 internal fun EpisodeListeningProgress(episode: Episode, state: BrinkState, modifier: Modifier = Modifier) {
     val current = state.current?.id == episode.id
     val duration = if (current && state.durationMs > 0) state.durationMs else episode.durationSeconds * 1000L
-    if (current && episode.id !in state.completed) {
+    EpisodeListeningProgress(current, episode.id in state.completed, duration,
+        state.resumes[episode.id]?.positionMs ?: 0L, modifier)
+}
+
+@Composable
+internal fun EpisodeListeningProgress(current: Boolean, completed: Boolean, durationMs: Long, resumePositionMs: Long,
+    modifier: Modifier = Modifier) {
+    if (current && !completed) {
         val live = LocalBrinkPlaybackPosition.current
         val started by remember(live) { derivedStateOf { live.value > 0 } }
-        if (started) BrinkListeningProgress({ live.value }, duration, modifier)
+        if (started) BrinkListeningProgress({ live.value }, durationMs, modifier)
         return
     }
-    val position = if (episode.id in state.completed) duration else state.resumes[episode.id]?.positionMs ?: 0L
-    if (position > 0) BrinkListeningProgress(position, duration, modifier)
+    val position = if (completed) durationMs else resumePositionMs
+    if (position > 0) BrinkListeningProgress(position, durationMs, modifier)
+}
+
+@Composable
+internal fun BrinkShowListeningProgress(ui: BrinkEpisodeRowUi, modifier: Modifier = Modifier) {
+    if (ui.completed) return
+    val live = LocalBrinkPlaybackPosition.current
+    val position = remember(live, ui.active, ui.resumePositionMs) {
+        { if (ui.active) live.value else ui.resumePositionMs }
+    }
+    val elapsed by remember(position, ui.durationMs) { derivedStateOf {
+        val played = position()
+        brinkDuration(if (ui.durationMs > 0) minOf(played, ui.durationMs) else played)
+            .takeIf { played > 0 }
+    } }
+    val label = elapsed ?: return
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(if (ui.durationMs > 0) stringResource(R.string.brink_show_listened, label, brinkDuration(ui.durationMs))
+            else stringResource(R.string.brink_show_listened_unknown_duration, label),
+            style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (ui.durationMs > 0) LinearProgressIndicator(
+            progress = { (position().toFloat() / ui.durationMs).coerceIn(0f, 1f) },
+            modifier = Modifier.fillMaxWidth().height(4.dp).semantics { contentDescription = "Episode listening progress" },
+            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .15f), gapSize = 0.dp, drawStopIndicator = {},
+        )
+    }
 }

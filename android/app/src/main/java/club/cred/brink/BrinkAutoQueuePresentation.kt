@@ -33,7 +33,7 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
     val readable = state.loaded && !state.restoring && !state.loadFailed
     var retry by remember { mutableIntStateOf(0) }
     var choosingShows by rememberSaveable { mutableStateOf(false) }
-    val read by produceState<AutoQueuePresentationRead?>(null, version, readable, state.shows, state.followed, retry) {
+    val read by produceState<AutoQueuePresentationRead?>(null, version, readable, state.catalogVersion, state.followed, retry) {
         value = null
         if (!readable) return@produceState
         value = withContext(Dispatchers.IO) {
@@ -72,7 +72,7 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
                     enabled && snapshot.shows.isNotEmpty()) { choosingShows = true }
                 AutoQueueStatus(if (snapshot.settings.limitBehaviour == BrinkAutoQueueLimitBehaviour.StopAdding)
                     "When the limit is reached, new automatic additions are skipped. Manual queue items stay in place."
-                    else "When the limit is reached, Play next releases go to the top and the last episode in Up Next is removed. Play last releases are skipped.")
+                    else "At the limit, Play Next can replace a Play Later release from the same refresh. Episodes already in Up Next stay queued.")
             }
         }
     }

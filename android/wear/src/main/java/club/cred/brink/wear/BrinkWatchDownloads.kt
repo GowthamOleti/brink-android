@@ -56,6 +56,7 @@ object BrinkWatchDownloadPolicy {
     fun failureText(outcome: BrinkWatchTransferOutcome): String? = when (outcome) {
         BrinkWatchTransferOutcome.TooLarge -> "Too large for the watch"
         BrinkWatchTransferOutcome.NoSpace -> "Not enough space on the watch"
+        BrinkWatchTransferOutcome.StreamOnly -> "This episode is only available to stream on your phone"
         is BrinkWatchTransferOutcome.Failed -> outcome.reason
         else -> null
     }
@@ -179,7 +180,8 @@ class BrinkWatchDownloadWorker(context: Context, params: WorkerParameters) : Cor
         val active = connection
         val body = if (active.responseCode in 200..299) active.inputStream else (active.errorStream ?: java.io.ByteArrayInputStream(ByteArray(0)))
         return BrinkWatchResponse(active.responseCode, active.contentLengthLong,
-            BrinkWatchResponse.rangeStart(active.getHeaderField("Content-Range")), body) { active.disconnect() }
+            BrinkWatchResponse.rangeStart(active.getHeaderField("Content-Range")), body,
+            contentType = active.contentType) { active.disconnect() }
     }
 }
 

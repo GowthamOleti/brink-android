@@ -18,7 +18,7 @@ internal val LocalBrinkDarkTheme = staticCompositionLocalOf { false }
 /** Changes after Refresh artwork so visible covers request their images again. */
 internal val LocalBrinkArtworkGeneration = staticCompositionLocalOf { 0 }
 /** Episode artwork, or the show's artwork on surfaces where the listener turned episode artwork off. */
-internal val LocalBrinkEpisodeArtwork = staticCompositionLocalOf<(Episode, BrinkArtworkSurface) -> String> { { episode, _ -> episode.artworkUrl } }
+internal val LocalBrinkEpisodeArtwork = compositionLocalOf<(Episode, BrinkArtworkSurface) -> String> { { episode, _ -> episode.artworkUrl } }
 
 @Composable
 internal fun brinkEpisodeArtwork(episode: Episode, surface: BrinkArtworkSurface): String = LocalBrinkEpisodeArtwork.current(episode, surface)
@@ -55,8 +55,7 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val showArtwork = remember(state.shows) { state.shows.associate { it.id to it.artworkUrl } }
     val artwork = remember(surfaces, showArtwork) { { episode: Episode, surface: BrinkArtworkSurface ->
         if (surface in surfaces) episode.artworkUrl else showArtwork[episode.showId]?.takeIf { it.isNotBlank() } ?: episode.artworkUrl } }
-    // These are static locals: a new instance invalidates every reader below, so the callbacks
-    // must keep one identity and read the latest haptics toggle at call time.
+    // Keep the haptics callbacks stable and read the latest toggle at call time.
     val hapticsEnabled by rememberUpdatedState(state.haptics)
     val platformFeedback = LocalHapticFeedback.current
     val materialFeedback = remember(platformFeedback) { object : HapticFeedback {

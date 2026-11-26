@@ -221,17 +221,19 @@ internal object BrinkListeningStatsStore {
 
 /**
  * Measures listening without touching playback checkpoints: samples every 5 s on the player looper,
- * treats seeks and transitions as boundaries, buffers deltas and writes them every 30 s or on pause.
+ * treats seeks and transitions as boundaries, buffers deltas and writes them every two minutes or on pause.
  */
+@androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
 internal class BrinkListeningStatsRecorder(private val context: Context, private val player: Player, private val handler: Handler) : Player.Listener {
     private var sampleWall = 0L
     private var samplePosition = 0L
     private var sampleId: String? = null
-    private var pendingSkip = 0L
-    private var pendingAutoSkip = 0L
+    private var sampleShowId: String? = null
+    private var sampleSpeed = 1f
     private var autoSkipNext = false
     private val buffer = ArrayList<BrinkStatsDelta>()
     private var lastFlush = SystemClock.elapsedRealtime()
+    private var restoreEpoch = BrinkStorage.restoreEpoch()
     private var closed = false
     private var collecting = false
     private val preferences = BrinkStorage.preferences(context, "brink-native")
@@ -243,9 +245,12 @@ internal class BrinkListeningStatsRecorder(private val context: Context, private
             if (error == null) handler.post {
                 if (!closed && collecting != value) {
                     collecting = value == true; sampleWall = 0; sampleId = null
-                    buffer.clear(); pendingSkip = 0; pendingAutoSkip = 0; autoSkipNext = false
+                    buffer.clear(); autoSkipNext = false
                     handler.removeCallbacks(tick)
-                    if (collecting && player.isPlaying) handler.postDelayed(tick, 5_000)
+                    if (collecting && player.isPlaying) {
+                        beginSample(SystemClock.elapsedRealtime())
+                        handler.postDelayed(tick, 5_000)
+                    }
                 }
             }
         }
@@ -255,28 +260,47 @@ internal class BrinkListeningStatsRecorder(private val context: Context, private
     init { preferences.registerOnSharedPreferenceChangeListener(settingsListener); readCollectionSetting(); player.addListener(this); if (player.isPlaying) handler.postDelayed(tick, 5_000) }
 
     /** The service calls this right before seeking past an intro or outro. */
-    fun markAutoSkip() { autoSkipNext = true }
+    fun markAutoSkip(targetMs: Long) { autoSkipNext = currentLibrary() && targetMs > player.currentPosition }
 
-    private fun showId() = player.currentMediaItem?.mediaMetadata?.extras?.getString("brink.showId")
-    private fun sample(boundary: Boolean = false) {
-        if (!collecting) { sampleWall = 0; sampleId = null; pendingSkip = 0; pendingAutoSkip = 0; return }
+    private fun currentLibrary(): Boolean {
+        val epoch = BrinkStorage.restoreEpoch()
+        if (epoch != restoreEpoch || BrinkStorage.restoring) {
+            restoreEpoch = epoch
+            sampleWall = 0; sampleId = null; autoSkipNext = false
+            buffer.clear()
+        }
+        return !BrinkStorage.restoring
+    }
+
+    private fun beginSample(now: Long, start: Player.PositionInfo? = null) {
+        val item = start?.mediaItem ?: player.currentMediaItem
+        sampleId = item?.mediaId?.takeIf { player.isPlaying }
+        sampleWall = if (sampleId != null) now else 0L
+        samplePosition = (start?.positionMs ?: player.currentPosition).coerceAtLeast(0)
+        sampleShowId = item?.mediaMetadata?.extras?.getString("brink.showId")
+        sampleSpeed = player.playbackParameters.speed
+    }
+
+    private fun sample(boundary: Boolean = false, end: Player.PositionInfo? = null, next: Player.PositionInfo? = null) {
+        if (!collecting || !currentLibrary()) { sampleWall = 0; sampleId = null; return }
         val now = SystemClock.elapsedRealtime()
-        val id = player.currentMediaItem?.mediaId
-        val position = player.currentPosition.coerceAtLeast(0)
-        if (sampleWall > 0 && id != null && id == sampleId) {
+        val id = if (end != null) end.mediaItem?.mediaId ?: sampleId else player.currentMediaItem?.mediaId
+        val position = (end?.positionMs ?: player.currentPosition).coerceAtLeast(0)
+        if (sampleWall > 0 && id != null && id == sampleId && (player.isPlaying || boundary)) {
             val wall = (now - sampleWall).coerceIn(0, 15_000)
             val media = (position - samplePosition).coerceAtLeast(0)
-            if (wall > 0 || pendingSkip > 0 || pendingAutoSkip > 0) buffer += BrinkStatsDelta(showId(), id, if (player.isPlaying || boundary) wall else 0,
-                if (player.isPlaying || boundary) media else 0, player.playbackParameters.speed, pendingSkip, pendingAutoSkip, System.currentTimeMillis())
+            if (wall > 0) buffer += BrinkStatsDelta(sampleShowId, id, wall, media, sampleSpeed, atMs = System.currentTimeMillis())
         }
-        pendingSkip = 0; pendingAutoSkip = 0
-        if (player.isPlaying && id != null) { sampleWall = now; samplePosition = position; sampleId = id } else { sampleWall = 0; sampleId = null }
-        // Coalesced: one write every two minutes while playing, or when playback stops.
+        beginSample(now, next)
+        flushWhenDue(now)
+    }
+    private fun flushWhenDue(now: Long) {
         if (buffer.isNotEmpty() && (now - lastFlush >= 120_000 || !player.isPlaying)) flush()
     }
     private fun flush() {
+        if (!currentLibrary()) return
         val batch = buffer.toList(); buffer.clear(); lastFlush = SystemClock.elapsedRealtime()
-        BrinkPersistenceExecutor.mutate(context, BrinkStorage.restoreEpoch()) { BrinkListeningStatsStore.add(context, batch) }
+        BrinkPersistenceExecutor.mutate(context, restoreEpoch) { BrinkListeningStatsStore.add(context, batch) }
     }
     override fun onIsPlayingChanged(isPlaying: Boolean) {
         sample(boundary = !isPlaying)
@@ -284,16 +308,21 @@ internal class BrinkListeningStatsRecorder(private val context: Context, private
         if (isPlaying && !closed && collecting) handler.postDelayed(tick, 5_000)
     }
     override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
-        if (reason == Player.DISCONTINUITY_REASON_SEEK && oldPosition.mediaItemIndex == newPosition.mediaItemIndex) {
-            // Close the interval before the jump so the seek itself never counts as trimmed silence.
-            val jump = newPosition.positionMs - oldPosition.positionMs
-            sample(boundary = true)
-            if (jump > 0) { if (autoSkipNext) pendingAutoSkip += jump else pendingSkip += jump }
-            if (player.isPlaying) { sampleWall = SystemClock.elapsedRealtime(); samplePosition = newPosition.positionMs; sampleId = player.currentMediaItem?.mediaId }
-        } else if (reason != Player.DISCONTINUITY_REASON_SKIP) sample(boundary = true)
+        if (!currentLibrary()) return
+        if (reason != Player.DISCONTINUITY_REASON_SKIP) sample(boundary = true, end = oldPosition, next = newPosition)
+        val jump = newPosition.positionMs - oldPosition.positionMs
+        if (collecting && reason == Player.DISCONTINUITY_REASON_SEEK && jump > 0 &&
+            oldPosition.mediaItemIndex == newPosition.mediaItemIndex && oldPosition.mediaItem?.mediaId == newPosition.mediaItem?.mediaId) {
+            val item = newPosition.mediaItem ?: player.currentMediaItem
+            buffer += BrinkStatsDelta(item?.mediaMetadata?.extras?.getString("brink.showId"), item?.mediaId,
+                wallMs = 0, mediaMs = 0, speed = player.playbackParameters.speed,
+                skippedMs = if (autoSkipNext) 0 else jump, autoSkippedMs = if (autoSkipNext) jump else 0,
+                atMs = System.currentTimeMillis())
+            flushWhenDue(SystemClock.elapsedRealtime())
+        }
         autoSkipNext = false
     }
-    override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) { sampleWall = 0; sampleId = null }
+    override fun onPlaybackParametersChanged(playbackParameters: androidx.media3.common.PlaybackParameters) { sample() }
     fun release() {
         closed = true; preferences.unregisterOnSharedPreferenceChangeListener(settingsListener); handler.removeCallbacks(tick); player.removeListener(this)
         sample(boundary = true); if (buffer.isNotEmpty()) flush()

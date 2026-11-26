@@ -1,9 +1,5 @@
 package club.cred.brink
 
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import java.text.Normalizer
 import java.util.Locale
 import java.util.concurrent.atomic.AtomicReference
@@ -125,7 +121,8 @@ internal object BrinkSearchPolicy {
     private fun withoutArticle(value: String): String = value.removePrefix("the ")
 
     fun results(query: String, category: String, catalog: List<Show>, followed: Set<String>,
-        remote: List<Show>, discoveries: List<Show>, checkActive: () -> Unit = {}): BrinkSearchResults {
+        remote: List<Show>, discoveries: List<Show>, episodeSource: (() -> Sequence<Episode>)? = null,
+        checkActive: () -> Unit = {}): BrinkSearchResults {
         val normalized = normalizedText(query)
         val genre = normalizedText(category)
         fun accepts(value: String) = category == "All" || value.contains(genre)
@@ -137,7 +134,7 @@ internal object BrinkSearchPolicy {
             return BrinkSearchResults(rows, emptyList())
         }
         val includeEpisodes = normalized.codePointCount(0, normalized.length) >= 2 || normalized.codePoints().anyMatch { it > 127 }
-        val local = index(catalog, includeEpisodes, checkActive)
+        val local = index(catalog, includeEpisodes && episodeSource == null, checkActive)
         val tokens = normalizedTokens(normalized)
         val ranked = local.shows.asSequence().filter { accepts(it.category) }
             .map { checkActive(); it to showScore(it, normalized, tokens) }.filter { it.second > 0 }
@@ -152,7 +149,17 @@ internal object BrinkSearchPolicy {
             withoutArticle(normalizedText(show.title)) == exactName
         }
         val shows = named + other
-        val episodes = (if (includeEpisodes) local.episodes.asSequence() else emptySequence()).filter { accepts(it.category) }.mapNotNull { entry ->
+        val episodeEntries = when {
+            !includeEpisodes -> emptySequence()
+            episodeSource == null -> local.episodes.asSequence()
+            else -> episodeSource().mapNotNull { episode ->
+                checkActive()
+                val genreKey = local.slots[episode.showId]?.entry?.category.orEmpty()
+                if (!accepts(genreKey)) null else EpisodeEntry(episode, normalizedText(episode.title),
+                    normalizedText(episode.showTitle), normalizedText(episode.description), genreKey)
+            }
+        }
+        val episodes = episodeEntries.filter { accepts(it.category) }.mapNotNull { entry ->
             checkActive()
             val titlePhrase = entry.title.contains(normalized)
             val showPhrase = entry.showTitle.contains(normalized)
@@ -169,13 +176,6 @@ internal object BrinkSearchPolicy {
 }
 
 internal data class BrinkSearchResults(val shows: List<Show> = emptyList(), val episodes: List<Episode> = emptyList())
-
-/** Invoke from produceState/LaunchedEffect, keyed by inputs rather than playback-position ticks. */
-internal suspend fun deriveBrinkSearchResults(query: String, category: String, catalog: List<Show>, followed: Set<String>,
-    remote: List<Show>, discoveries: List<Show>): BrinkSearchResults = withContext(Dispatchers.Default) {
-    val context = currentCoroutineContext()
-    BrinkSearchPolicy.results(query, category, catalog, followed, remote, discoveries) { context.ensureActive() }
-}
 
 /** Same-query retries cannot accept an old A→B→A response. Main-thread callers own this gate. */
 internal class BrinkSearchRequestGate {

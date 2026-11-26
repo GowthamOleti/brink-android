@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -26,7 +27,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import club.cred.brink.BrinkState
 import club.cred.brink.BrinkTheme
 import club.cred.brink.BrinkTrimMode
@@ -35,6 +38,7 @@ import club.cred.brink.Show
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
@@ -47,10 +51,12 @@ import kotlinx.coroutines.withContext
  * through the same ordered persistence and backup-validated stores as the phone app.
  */
 class BrinkCarSettingsActivity : ComponentActivity() {
+    private val model: BrinkViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
         setContent {
-            val model: BrinkViewModel = viewModel()
             val state by model.state.collectAsStateWithLifecycle()
             val playbackPosition = model.playbackPosition.collectAsStateWithLifecycle()
             BrinkTheme(state, playbackPosition) { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { CarSettings(model, state) } }

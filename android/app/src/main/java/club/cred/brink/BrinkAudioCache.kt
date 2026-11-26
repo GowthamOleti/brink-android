@@ -49,6 +49,8 @@ internal object BrinkAudioCache {
             opened
         } catch (_: Exception) { unavailable = true; null }
     }
+    /** Called by the service on IO so the cache index can open before a listener presses Play. */
+    fun warm(context: Context) { runCatching { obtain(context.applicationContext) } }
     /** Bytes held by the temporary stream cache; call off the main thread. */
     fun usage(context: Context): Long = runCatching { obtain(context.applicationContext)?.cacheSpace ?: 0L }.getOrDefault(0L)
     /** Removes every cached resource not currently locked by playback; returns false when something was kept. */

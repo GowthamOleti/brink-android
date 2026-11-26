@@ -29,7 +29,8 @@ internal object BrinkWearRemoteMapping {
     fun episode(value: Episode): BrinkRemoteEpisode = BrinkRemoteEpisode(
         value.id, value.title, value.showTitle,
         value.durationSeconds.coerceIn(0, Long.MAX_VALUE / 1000) * 1000,
-        value.audio.takeIf { value.id.length <= BrinkWearProtocol.MAX_ID && value.id.none(Char::isISOControl) && BrinkWearText.isHttpsUrl(it) }.orEmpty(),
+        value.audio.takeIf { value.id.length <= BrinkWearProtocol.MAX_ID && value.id.none(Char::isISOControl) &&
+            BrinkPublisherVideo.canDownload(value) && BrinkWearText.isHttpsUrl(it) }.orEmpty(),
     )
 
     /**

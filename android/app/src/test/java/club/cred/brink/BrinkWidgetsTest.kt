@@ -60,6 +60,21 @@ class BrinkWidgetsTest {
         val stale = BrinkWidgetLiveState("other", "Wrong episode", restoreEpoch = BrinkStorage.restoreEpoch() - 1)
         assertEquals("episode", BrinkWidgetStateReader.read(context, stale).episodeId)
     }
+    @Test fun shutdownFreezesTheFinalPlayerPositionInsteadOfAnOldProjection() {
+        val initial = BrinkWidgetLiveState("episode", "Episode", positionMs = 12_000, durationMs = 120_000,
+            playbackState = Player.STATE_READY, playWhenReady = true)
+        try {
+            BrinkPlayerWidgets.publish(context, initial)
+            BrinkPlayerWidgets.serviceStopped(context, initial.copy(positionMs = 93_000))
+            val stopped = requireNotNull(BrinkPlayerWidgets.liveSnapshot())
+            assertEquals(93_000L, stopped.positionMs)
+            assertFalse(stopped.isPlaying)
+            assertFalse(stopped.playWhenReady)
+        } finally {
+            BrinkPlayerWidgets.restoring(context, true)
+            BrinkPlayerWidgets.restoring(context, false)
+        }
+    }
     @Test fun bufferingAndErrorRemainDistinctAndTransportStaysAvailableOffline() {
         assertEquals(BrinkWidgetPhase.Buffering, BrinkWidgetStateReader.phase("episode", Player.STATE_BUFFERING, true, false, false))
         assertEquals(BrinkWidgetPhase.Paused, BrinkWidgetStateReader.phase("episode", Player.STATE_READY, false, false, false))

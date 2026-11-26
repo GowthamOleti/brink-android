@@ -13,7 +13,21 @@ data class Show(
     /** Publisher website, Podcasting 2.0 funding link and podroll recommendations (feed-URL entries only). */
     val link: String = "", val fundingUrl: String = "", val podroll: List<BrinkPodrollItem> = emptyList(),
     val publisherFeeds: List<BrinkPodrollItem> = emptyList(),
+    val genres: List<String> = emptyList(),
 )
+
+internal object BrinkShowGenres {
+    const val MAX_COUNT = 12
+    const val MAX_LENGTH = 80
+
+    fun label(raw: String): String? = raw.trim().takeIf {
+        it.isNotEmpty() && it.length <= MAX_LENGTH && !it.equals("Podcast", true) && !it.equals("Podcasts", true)
+    }
+
+    fun fromJson(rows: JSONArray?): List<String> = (0 until minOf(rows?.length() ?: 0, MAX_COUNT * 2)).asSequence()
+        .mapNotNull { (rows?.opt(it) as? String)?.let(::label) }
+        .distinctBy { it.lowercase(Locale.ROOT) }.take(MAX_COUNT).toList()
+}
 
 data class BrinkPodrollItem(val feedUrl: String, val title: String = "")
 
@@ -27,6 +41,7 @@ data class Episode(
     val chaptersUrl: String = "", val notesHtml: String = "", val detailsLoaded: Boolean = true,
     val seasonNumber: Int? = null,
     val mimeType: String = "",
+    val publisherHlsUrl: String? = null,
 )
 
 data class TranscriptCue(val startMs: Long, val endMs: Long, val text: String)

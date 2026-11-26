@@ -2,13 +2,25 @@ package club.cred.brink
 
 import android.app.Application
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.Player
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSystemClock
+import java.lang.reflect.Proxy
+import java.time.Duration
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], application = Application::class, manifest = Config.NONE)
@@ -22,6 +34,45 @@ class BrinkStatsIntegrationsTest {
         assertEquals(0L to 0L, BrinkListeningStatsPolicy.split(10_000, 8_000, .8f))
         assertEquals(0L to 0L, BrinkListeningStatsPolicy.split(10_000, 10_200, 1f)) // jitter
         assertEquals(0L to 40_000L, BrinkListeningStatsPolicy.split(10_000, 500_000, 1f)) // capped
+    }
+
+    @Test fun forwardSeeksMeasureOldMediaPositionAndCountOnlyAsSkipsEvenWhilePaused() {
+        val context = RuntimeEnvironment.getApplication()
+        BrinkListeningStatsStore.reset(context)
+        val item = MediaItem.Builder().setMediaId("seek-stats").build()
+        var playing = true
+        var position = 0L
+        val player = Proxy.newProxyInstance(Player::class.java.classLoader, arrayOf(Player::class.java)) { _, method, _ ->
+            when (method.name) {
+                "getCurrentMediaItem" -> item
+                "getCurrentPosition" -> position
+                "getPlaybackParameters" -> PlaybackParameters.DEFAULT
+                "isPlaying" -> playing
+                else -> null
+            }
+        } as Player
+        fun info(at: Long) = Player.PositionInfo(null, 0, item, null, 0, at, at, C.INDEX_UNSET, C.INDEX_UNSET)
+        fun drainWriter() = BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
+        val recorder = BrinkListeningStatsRecorder(context, player, Handler(Looper.getMainLooper()))
+        try {
+            drainWriter()
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            ShadowSystemClock.advanceBy(Duration.ofSeconds(2))
+            position = 42_000
+            recorder.onPositionDiscontinuity(info(2_000), info(position), Player.DISCONTINUITY_REASON_SEEK)
+            playing = false
+            recorder.onIsPlayingChanged(false)
+            position = 47_000
+            recorder.onPositionDiscontinuity(info(42_000), info(position), Player.DISCONTINUITY_REASON_SEEK)
+            drainWriter()
+            val stats = BrinkListeningStatsStore.read(context)
+            assertEquals(2_000L, stats.listenedMs)
+            assertEquals(0L, stats.trimSavedMs)
+            assertEquals(45_000L, stats.skippedMs)
+        } finally {
+            recorder.release()
+            drainWriter()
+        }
     }
 
     @Test fun deltasAccumulateDailyYearlyAndDistinctEpisodes() {

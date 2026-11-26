@@ -65,4 +65,19 @@ class BrinkOrganizationBackupTest {
         assertTrue(BrinkAutoQueueStore.state(context).modes.isEmpty())
         assertEquals(100, BrinkAutoQueueStore.settings(context).limit)
     }
+
+    @Test fun portableBackupOmitsPreferencesForTheLocalFilesShow() = io {
+        val saved = Show("s", "Show", "", "", "", 0, emptyList(), "https://example.com/feed")
+        val local = Show("local-files", "Your files", "", "", "", 0, emptyList())
+        BrinkCatalogStore.save(context, listOf(saved, local))
+        val preferences = BrinkShowPreferencesStore(context)
+        preferences.save(local.id, BrinkShowPreferences(priority = true))
+        preferences.save(saved.id, BrinkShowPreferences(priority = true))
+
+        BrinkBackupSnapshot.persisted(context).use { prepared ->
+            assertFalse(prepared.containsShow(local.id))
+            assertEquals(setOf(saved.id), BrinkShowPreferencesStore.decodeMap(prepared.metadata.getJSONObject("showPreferences")).keys)
+        }
+        assertTrue(preferences.get(local.id).priority)
+    }
 }

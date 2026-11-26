@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Apple로 로그인</string>
+    <string name="brink_apple_access_title">iPhone의 Brink+</string>
+    <string name="brink_apple_access_detail">iPhone에서 Brink에 로그인할 때 사용하는 것과 동일한 Apple 계정을 사용하세요.</string>
+    <string name="brink_apple_access_active">Brink+가 복원되었습니다</string>
+    <string name="brink_apple_access_no_purchase">연결된 Brink+ 구매가 없습니다. iPhone에서 프로필을 열고 ‘Use Brink+ on Android’를 선택한 다음 여기에서 이용 권한을 확인하세요.</string>
+    <string name="brink_apple_access_check">Brink+ 이용 권한 확인</string>
+    <string name="brink_apple_access_checking">Brink+ 확인 중…</string>
+    <string name="brink_apple_access_sign_out">Brink에서 Apple 계정 로그아웃</string>
+    <string name="brink_apple_sign_in_waiting">브라우저에서 Apple 로그인을 완료한 다음 Brink로 돌아오세요.</string>
+    <string name="brink_apple_sign_in_retry">Apple로 로그인하지 못했습니다. 다시 시도하세요.</string>
+    <string name="brink_apple_sign_in_unavailable">현재 Apple로 로그인할 수 없습니다. 다시 시도하세요.</string>
+    <string name="brink_apple_sign_in_expired">Brink 로그인 세션이 만료되었습니다. Apple로 다시 로그인하세요.</string>
+    <string name="brink_apple_access_unavailable">Brink에서 구매 내역을 확인할 수 없습니다. 인터넷에 연결한 후 다시 시도하세요.</string>
+    <string name="brink_iphone_backup_reading">iPhone 백업 읽는 중…</string>
+    <string name="brink_iphone_backup_import">iPhone 백업 가져오기</string>
+    <string name="brink_iphone_backup_detail">iPhone의 Brink에서 내보낸 .brinkbackup 파일을 선택하세요.</string>
+    <string name="brink_iphone_backup_confirm">이 iPhone 보관함을 가져올까요?</string>
+    <string name="brink_iphone_backup_summary">백업 내용: 프로그램 %1$d개, 에피소드 %2$d개, 재생목록 %3$d개, 북마크 %4$d개. 가져온 항목이 기존 보관함에 추가됩니다. 오디오 파일은 다시 다운로드할 수 있습니다.</string>
+</resources>

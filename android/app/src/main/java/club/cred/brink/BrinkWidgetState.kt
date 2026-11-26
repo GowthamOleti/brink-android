@@ -4,7 +4,6 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import androidx.media3.common.Player
-import org.json.JSONObject
 
 internal data class BrinkWidgetLiveState(
     val episodeId: String? = null, val title: String = "", val showTitle: String = "",
@@ -45,9 +44,8 @@ internal object BrinkWidgetStateReader {
     fun read(context: Context, live: BrinkWidgetLiveState?, forceRestoring: Boolean = false): BrinkWidgetState = BrinkStorage.transaction(context) {
         if (forceRestoring || BrinkStorage.restoring) return@transaction BrinkWidgetState(title = "Brink", showTitle = "", phase = BrinkWidgetPhase.Restoring)
         val current = live?.takeIf { it.restoreEpoch == BrinkStorage.restoreEpoch() }
-        val saved = if (current == null) BrinkStorage.read(context, "playback")?.let(::JSONObject) else null
-        val savedId = saved?.optString("current")?.takeUnless { it.isBlank() || it == "null" }
-            ?: saved?.optJSONArray("queue")?.optString(0)?.takeIf { it.isNotBlank() }
+        val saved = if (current == null) BrinkPlaybackStore(context).existingSnapshot() else null
+        val savedId = saved?.currentId ?: saved?.queue?.firstOrNull()
         val id = current?.episodeId ?: savedId
         val preview = id?.let { BrinkCatalogStore.preview(context, it) }
         if (id == null || preview == null && current?.title.isNullOrBlank()) return@transaction BrinkWidgetState()
@@ -59,7 +57,7 @@ internal object BrinkWidgetStateReader {
         BrinkWidgetState(id, (current?.title?.ifBlank { null } ?: preview?.title.orEmpty()).take(200),
             (current?.showTitle?.ifBlank { null } ?: preview?.showTitle.orEmpty()).take(160),
             current?.artworkUrl?.ifBlank { null } ?: preview?.artworkUrl.orEmpty(), current?.artworkRes?.takeIf { it != 0 } ?: preview?.artwork ?: 0,
-            (current?.positionMs ?: saved?.optLong("position", 0) ?: 0).coerceAtLeast(0),
+            (current?.positionMs ?: saved?.positionMs ?: 0).coerceAtLeast(0),
             (current?.durationMs?.takeIf { it > 0 } ?: preview?.durationSeconds?.let { it.coerceIn(0, Long.MAX_VALUE / 1000) * 1000 } ?: 0).coerceAtLeast(0),
             phase(id, current?.playbackState ?: Player.STATE_IDLE, current?.playWhenReady == true, current?.error == true, false), offline)
     }

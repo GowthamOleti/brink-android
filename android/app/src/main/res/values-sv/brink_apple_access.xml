@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Logga in med Apple</string>
+    <string name="brink_apple_access_title">Brink+ från iPhone</string>
+    <string name="brink_apple_access_detail">Använd samma Apple-konto som du loggar in med i Brink på iPhone.</string>
+    <string name="brink_apple_access_active">Brink+ har återställts</string>
+    <string name="brink_apple_access_no_purchase">Inget Brink+-köp är kopplat. Öppna din profil på iPhone och välj ”Use Brink+ on Android”. Kontrollera sedan åtkomsten här.</string>
+    <string name="brink_apple_access_check">Kontrollera åtkomsten till Brink+</string>
+    <string name="brink_apple_access_checking">Kontrollerar Brink+ …</string>
+    <string name="brink_apple_access_sign_out">Logga ut från Apple i Brink</string>
+    <string name="brink_apple_sign_in_waiting">Slutför Apple-inloggningen i webbläsaren och gå tillbaka till Brink.</string>
+    <string name="brink_apple_sign_in_retry">Inloggningen med Apple slutfördes inte. Försök igen.</string>
+    <string name="brink_apple_sign_in_unavailable">Inloggningen med Apple är inte tillgänglig just nu. Försök igen.</string>
+    <string name="brink_apple_sign_in_expired">Din Brink-session har löpt ut. Logga in med Apple igen.</string>
+    <string name="brink_apple_access_unavailable">Brink kunde inte kontrollera köpet. Försök igen när du är ansluten till internet.</string>
+    <string name="brink_iphone_backup_reading">Läser iPhone-säkerhetskopian …</string>
+    <string name="brink_iphone_backup_import">Importera iPhone-säkerhetskopia</string>
+    <string name="brink_iphone_backup_detail">Välj .brinkbackup-filen som du exporterade från Brink på iPhone.</string>
+    <string name="brink_iphone_backup_confirm">Importera det här iPhone-biblioteket?</string>
+    <string name="brink_iphone_backup_summary">I säkerhetskopian – poddar: %1$d, avsnitt: %2$d, spellistor: %3$d, bokmärken: %4$d. Importerade objekt läggs till i biblioteket. Ljudfilerna kan hämtas igen.</string>
+</resources>
