@@ -47,6 +47,9 @@ android {
     }
 
     buildFeatures { compose = true }
+    // The 3.9 MB variable font must stay uncompressed so Android maps it from the APK. Deflated, every
+    // process that renders text (the app, and the launcher for widgets) inflates a private copy into RAM.
+    androidResources { noCompress += "ttf" }
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
