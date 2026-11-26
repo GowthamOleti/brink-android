@@ -116,6 +116,8 @@ private fun BrinkFeaturedSearchShow(show: Show, followed: Boolean, onOpen: () ->
 private enum class SearchResultsFilter { All, Shows, Episodes }
 
 private data class BrinkSearchPresentation(val query: String? = null, val category: String = "", val results: BrinkSearchResults = BrinkSearchResults())
+/** Typing pause before a local library scan; fast typists never scan intermediate queries. */
+private const val SEARCH_DEBOUNCE_MS = 200L
 
 @Composable
 internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
@@ -142,6 +144,8 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
     LaunchedEffect(query) { model.searchRemote(query) }
     val remote = state.searchShows.takeIf { state.searchQuery == BrinkSearchPolicy.requestKey(query) }.orEmpty()
     val derived by produceState(BrinkSearchPresentation(), query, category, state.shows, state.catalogVersion, state.restoring, state.followed, remote, state.discoveryShows) {
+        // Each keystroke restarts this producer; waiting first means only the settled query scans the library.
+        if (query.isNotBlank() && value.query != query) kotlinx.coroutines.delay(SEARCH_DEBOUNCE_MS)
         try {
             val results = model.readCatalog { app, check ->
                 BrinkSearchPolicy.results(query, category, state.shows, state.followed, remote, state.discoveryShows,
@@ -262,7 +266,7 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
                 Text(stringResource(R.string.brink_youtube_open_link))
             }
         }
-        if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${episodes.size} results") }
+        if (activeFilter != SearchResultsFilter.Shows && episodes.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_episodes_83f972), "${derived.results.episodeMatches} results") }
         if (activeFilter != SearchResultsFilter.Shows) items(episodes, key = { it.id }) { episode ->
             EpisodeRow(episode, state, { playResult(episode) }, { openShow(episode.showId) }, { model.enqueue(episode) }, { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model)
         }

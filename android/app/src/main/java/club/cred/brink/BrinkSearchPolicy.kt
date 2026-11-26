@@ -159,23 +159,38 @@ internal object BrinkSearchPolicy {
                     normalizedText(episode.showTitle), normalizedText(episode.description), genreKey)
             }
         }
-        val episodes = episodeEntries.filter { accepts(it.category) }.mapNotNull { entry ->
+        // Two letters are a substring of nearly every description; only titles match that early.
+        val matchDescriptions = normalized.codePointCount(0, normalized.length) >= DESCRIPTION_MATCH_MIN_LENGTH
+        // Keep only the best EPISODE_RESULT_LIMIT matches (same order as a stable full sort) so memory
+        // stays bounded however large the library or short the query; count every match for the heading.
+        val order = compareByDescending<RankedEpisode> { it.score }.thenByDescending { it.episode.publishedAt }.thenBy { it.index }
+        val kept = java.util.PriorityQueue(EPISODE_RESULT_LIMIT + 1, order.reversed())
+        var matches = 0
+        episodeEntries.filter { accepts(it.category) }.forEachIndexed { index, entry ->
             checkActive()
             val titlePhrase = entry.title.contains(normalized)
             val showPhrase = entry.showTitle.contains(normalized)
-            val descriptionPhrase = entry.description.contains(normalized)
+            val descriptionPhrase = matchDescriptions && entry.description.contains(normalized)
             val allTokens = tokens.isNotEmpty() && tokens.all(entry::containsWord)
-            if (!titlePhrase && !showPhrase && !descriptionPhrase && !allTokens) return@mapNotNull null
+            if (!titlePhrase && !showPhrase && !descriptionPhrase && !allTokens) return@forEachIndexed
             val score = (if (entry.title == normalized) 1000 else 0) + (if (entry.title.startsWith(normalized)) 650 else 0) +
                 (if (titlePhrase) 400 else 0) + (if (showPhrase) 180 else 0) + (if (descriptionPhrase) 60 else 0)
-            entry.episode to score
-        }.sortedWith(compareByDescending<Pair<Episode, Int>> { it.second }.thenByDescending { it.first.publishedAt })
-            .map { it.first }.distinctBy { it.id }.toList()
-        return BrinkSearchResults(shows, episodes)
+            matches++
+            kept.add(RankedEpisode(entry.episode, score, index))
+            if (kept.size > EPISODE_RESULT_LIMIT) kept.poll()
+        }
+        val episodes = kept.sortedWith(order).map { it.episode }.distinctBy { it.id }
+        return BrinkSearchResults(shows, episodes, episodeMatches = maxOf(matches, episodes.size))
     }
+
+    private class RankedEpisode(val episode: Episode, val score: Int, val index: Int)
+    internal const val EPISODE_RESULT_LIMIT = 200
+    internal const val DESCRIPTION_MATCH_MIN_LENGTH = 3
 }
 
-internal data class BrinkSearchResults(val shows: List<Show> = emptyList(), val episodes: List<Episode> = emptyList())
+internal data class BrinkSearchResults(val shows: List<Show> = emptyList(), val episodes: List<Episode> = emptyList(),
+    /** Every local match, including those beyond the bounded [episodes] list. */
+    val episodeMatches: Int = episodes.size)
 
 /** Same-query retries cannot accept an old A→B→A response. Main-thread callers own this gate. */
 internal class BrinkSearchRequestGate {
