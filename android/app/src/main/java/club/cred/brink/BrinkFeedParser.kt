@@ -94,9 +94,19 @@ object BrinkFeedParser {
     fun parse(reader: Reader, original: Show): Show = parse(reader, original, null)
     fun parse(xml: String, original: Show, existingIdLookup: ((String, String, String) -> String?)?): Show =
         parse(StringReader(xml), original, existingIdLookup)
-    fun parse(reader: Reader, original: Show, existingIdLookup: ((String, String, String) -> String?)?): Show {
+    fun parse(reader: Reader, original: Show, existingIdLookup: ((String, String, String) -> String?)?): Show =
+        parse(reader, original, existingIdLookup) { true }
+
+    /**
+     * [retainBody] false drops an entry's description and notes as it is parsed, so metadata-only
+     * callers never hold a whole feed's bodies (up to 700k characters per entry) in memory.
+     */
+    internal fun parse(reader: Reader, original: Show, existingIdLookup: ((String, String, String) -> String?)?,
+        retainBody: (Episode) -> Boolean): Show {
         val episodes = ArrayList<Episode>()
-        val header = parseEpisodes(reader, original, existingIdLookup) { episodes.add(it) }
+        val header = parseEpisodes(reader, original, existingIdLookup) {
+            episodes.add(if (retainBody(it)) it else it.copy(description = "", notesHtml = ""))
+        }
         return header.copy(episodes = episodes.distinctBy(Episode::id).sortedByDescending(Episode::publishedAt).map { episode ->
             episode.copy(showTitle = header.title, artworkUrl = episode.artworkUrl.ifBlank { header.artworkUrl })
         })

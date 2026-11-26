@@ -63,6 +63,7 @@ class BrinkRepository(context: Context) {
         response: FeedResponse = FeedResponse.Legacy,
         catalogVersion: String? = null,
         publish: ((Show, BrinkFeedEpisodeSpool, (String?) -> Unit) -> Unit)? = null,
+        retainBody: ((Episode) -> Boolean)? = null,
     ): Show {
         var target = https(raw)
         val validators = when (response) {
@@ -114,7 +115,7 @@ class BrinkRepository(context: Context) {
                     stage.use { spool ->
                         val parsed = connection.inputStream.use { input ->
                             BrinkBoundedFeedInputStream(input).reader(charset).use { reader ->
-                                if (spool == null) BrinkFeedParser.parse(reader, original, existingIdLookup)
+                                if (spool == null) BrinkFeedParser.parse(reader, original, existingIdLookup, retainBody ?: { true })
                                 else BrinkFeedParser.parseEpisodes(reader, original, existingIdLookup) { episode ->
                                     checkCurrent()
                                     spool.append(boundedEpisode(episode))
@@ -240,6 +241,10 @@ class BrinkRepository(context: Context) {
             }
         }
         val identity = lazy { BrinkEpisodeIdentityIndex.buildSaved(app, showId, includeRecent = false, checkActive = ::checkCurrent) }
+        // Metadata-only automation (release alerts, auto-queue) appends only unsaved entries, so an entry
+        // matching a saved ID never needs its body. Dropping those keeps hourly workers, which share the
+        // process with playback, from holding a whole feed's text in memory.
+        val savedMatches = if (includeRecent) HashSet<String>() else null
         var boundedRefresh: Show? = null
         val publish: ((Show, BrinkFeedEpisodeSpool, (String?) -> Unit) -> Unit)? = if (!commitCatalog) null else { show, spool, remember ->
             val bounded = boundedShow(show)
@@ -261,7 +266,10 @@ class BrinkRepository(context: Context) {
                 catalogFingerprint = {
                     savedFeedFingerprints.get(key) ?: identity.value.fingerprint().also { savedFeedFingerprints.put(key, it) }
                 },
-                existingIdLookup = { raw, normalized, guid -> identity.value.existingId(raw, normalized, guid) },
+                existingIdLookup = { raw, normalized, guid ->
+                    identity.value.existingId(raw, normalized, guid)?.also { savedMatches?.add(it) }
+                },
+                retainBody = savedMatches?.let { saved -> { episode: Episode -> episode.id !in saved } },
                 updatedFingerprint = { ids ->
                     val index = identity.value
                     // A refresh can change the saved ID set only after the caller publishes it.
