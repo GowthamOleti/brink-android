@@ -52,7 +52,13 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val dark = when (state.librarySettings.theme) { BrinkThemeMode.System -> systemDark; BrinkThemeMode.Light -> false; BrinkThemeMode.Dark -> true }
     val colors = remember(dark) { monochromeColors(dark) }
     val surfaces = state.librarySettings.episodeArtwork
-    val showArtwork = remember(state.shows) { state.shows.associate { it.id to it.artworkUrl } }
+    // A library refresh replaces every Show instance but rarely changes artwork. Keep the previous map (and so
+    // the resolver lambda below) when its content is equal: a new lambda invalidates every artwork reader.
+    val lastShowArtwork = remember { arrayOfNulls<Map<String, String>>(1) }
+    val showArtwork = remember(state.shows) {
+        val next = state.shows.associate { it.id to it.artworkUrl }
+        (lastShowArtwork[0]?.takeIf { it == next } ?: next).also { lastShowArtwork[0] = it }
+    }
     val artwork = remember(surfaces, showArtwork) { { episode: Episode, surface: BrinkArtworkSurface ->
         if (surface in surfaces) episode.artworkUrl else showArtwork[episode.showId]?.takeIf { it.isNotBlank() } ?: episode.artworkUrl } }
     // Keep the haptics callbacks stable and read the latest toggle at call time.

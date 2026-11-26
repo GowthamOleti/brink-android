@@ -45,6 +45,22 @@ internal enum class BrinkInboxFacet(val label: String, vararg val terms: String)
 
 /** Home owns a followed-show inbox, independent of Up Next or catalog discovery. */
 internal object BrinkInboxPolicy {
+    /**
+     * Keeps previous instances of unchanged episodes, and the previous list when nothing changed, so a
+     * catalog refresh that republishes identical releases doesn't recompose every Inbox card and hero.
+     */
+    fun reuseUnchanged(previous: List<Episode>?, next: List<Episode>): List<Episode> {
+        if (previous == null) return next
+        val old = HashMap<String, Episode>(previous.size * 2)
+        for (episode in previous) old.putIfAbsent(episode.id, episode)
+        var identical = previous.size == next.size
+        val merged = next.mapIndexed { index, episode ->
+            val kept = old[episode.id]?.takeIf { it == episode } ?: episode
+            if (identical && previous[index] !== kept) identical = false
+            kept
+        }
+        return if (identical) previous else merged
+    }
     private val newest = compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }
 
     fun followedEpisodes(shows: List<Show>, followed: Set<String>, recentSince: Long = Long.MIN_VALUE,

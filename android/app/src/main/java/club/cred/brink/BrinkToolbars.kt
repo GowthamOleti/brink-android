@@ -121,15 +121,25 @@ private fun BrinkDownloadRing(model: BrinkViewModel, episodeId: String, initial:
     else CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
 }
 
+/**
+ * Reads only this episode's facts from [state]. Every list row hosts one of these, and any app state
+ * change recomposes the rows; the connected button group below then skips unless its own facts changed.
+ */
 @Composable
 internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit,
     playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp,
     showDownload: Boolean = true) {
+    BrinkEpisodeButtonsContent(episode, active = state.current?.id == episode.id && state.playing,
+        queued = episode.id in state.queueSet, download = state.downloads[episode.id], connected = state.connected,
+        model = model, play = play, playLabel = playLabel, showQueue = showQueue, height = height, showDownload = showDownload)
+}
+
+@Composable
+private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queued: Boolean, download: OfflineDownload?,
+    connected: Boolean, model: BrinkViewModel, play: () -> Unit, playLabel: String, showQueue: Boolean,
+    height: androidx.compose.ui.unit.Dp, showDownload: Boolean) {
     val feedback = LocalBrinkFeedback.current
     val sources = remember { List(3) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
-    val active = state.current?.id == episode.id && state.playing
-    val queued = episode.id in state.queueSet
-    val download = state.downloads[episode.id]
     val downloaded = download?.status == DownloadManager.STATUS_SUCCESSFUL
     val downloading = download?.status in BrinkDownloads.ACTIVE_PHASES
     val transferring = download?.status == DownloadManager.STATUS_RUNNING
@@ -142,20 +152,20 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
     ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
         horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
         customItem(buttonGroupContent = {
-            Button(onClick = playAction, enabled = state.connected, shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape, pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
+            Button(onClick = playAction, enabled = connected, shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape, pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                 interactionSource = sources[0], modifier = Modifier.weight(1f).height(height).animateWidth(sources[0], 4.dp)) {
                 Icon(if (active) Icons.Default.Pause else Icons.Default.PlayArrow, null)
                 Spacer(Modifier.width(8.dp)); Text(if (active) "Pause" else playLabel, maxLines = 1)
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (active) "Pause" else playLabel) },
-            enabled = state.connected, onClick = { menu.dismiss(); playAction() }) })
+            enabled = connected, onClick = { menu.dismiss(); playAction() }) })
         if (showQueue) customItem(buttonGroupContent = {
-            FilledTonalIconButton(onClick = queueAction, enabled = state.connected && !queued,
+            FilledTonalIconButton(onClick = queueAction, enabled = connected && !queued,
                 shapes = IconButtonDefaults.shapes(shape = MaterialTheme.shapes.small, pressedShape = MaterialTheme.shapes.small), interactionSource = sources[1],
                 modifier = Modifier.size(height).animateWidth(sources[1], 4.dp)) {
                 Icon(if (queued) Icons.Default.PlaylistAddCheck else Icons.Default.PlaylistAdd, if (queued) "Already in queue" else "Add to queue")
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_queue_34b25c)) }, enabled = state.connected && !queued,
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_queue_34b25c)) }, enabled = connected && !queued,
             onClick = { menu.dismiss(); queueAction() }) })
         if (showDownload && BrinkPublisherVideo.canDownload(episode)) customItem(buttonGroupContent = {
             FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://"),

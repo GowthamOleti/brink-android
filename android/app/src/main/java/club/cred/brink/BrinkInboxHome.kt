@@ -79,9 +79,11 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         try {
             val start = today.minusDays(13).atStartOfDay(zone).toInstant().toEpochMilli()
             val recent = model.recentShowPreviews(state.shows, state.followed, start, includeUndated = true)
+            val previous = releaseSnapshot
             releaseSnapshot = withContext(Dispatchers.Default) {
                 val job = currentCoroutineContext()
-                BrinkInboxPolicy.followedEpisodes(recent, state.followed, start) { job.ensureActive() }
+                BrinkInboxPolicy.reuseUnchanged(previous,
+                    BrinkInboxPolicy.followedEpisodes(recent, state.followed, start) { job.ensureActive() })
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* Keep the last snapshot while a new catalog version is published. */ }
