@@ -57,6 +57,7 @@ class BrinkDownloadRepairIntegrationTest {
     }
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
+        drainBrinkPersistence()
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-downloads", "brink-native", "brink-progress", "brink-extras").forEach {
             context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit()
@@ -74,7 +75,7 @@ class BrinkDownloadRepairIntegrationTest {
     @After fun cleanup() {
         BrinkDeviceProfile.clearForTests()
         BrinkDownloadPlaybackProtection.update(emptySet()); BrinkStorage.restoring = false
-        files.forEach { it.delete() }; files.clear(); BrinkStorage.closeForTests()
+        files.forEach { it.delete() }; files.clear(); drainBrinkPersistence(); BrinkStorage.closeForTests()
     }
     private fun assertNoOsMutation() {
         assertEquals(0, RecordingDownloadManager.enqueued); assertTrue(RecordingDownloadManager.removed.isEmpty())

@@ -24,6 +24,7 @@ class BrinkStorageTest {
 
     @Before fun setUp() {
         context = RuntimeEnvironment.getApplication()
+        drainBrinkPersistence()
         BrinkStorage.closeForTests()
         context.deleteDatabase("brink-library.db")
         families.forEach { context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit() }
@@ -31,6 +32,7 @@ class BrinkStorageTest {
     }
 
     @After fun tearDown() {
+        drainBrinkPersistence()
         BrinkStorage.closeForTests()
         context.deleteDatabase("brink-library.db")
     }

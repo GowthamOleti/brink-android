@@ -18,13 +18,14 @@ class BrinkDownloadsStateTest {
     private lateinit var context: Context
     @Before fun setUp() {
         context = RuntimeEnvironment.getApplication()
+        drainBrinkPersistence()
         BrinkStorage.closeForTests()
         context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-extras", "brink-downloads").forEach {
             context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit()
         }
     }
-    @After fun tearDown() { BrinkStorage.closeForTests() }
+    @After fun tearDown() { drainBrinkPersistence(); BrinkStorage.closeForTests() }
 
     @Test fun missingSystemDownloadRemainsVisibleAsFailedWithoutErasingItsOwnedId() {
         val downloads = BrinkDownloads(context)
