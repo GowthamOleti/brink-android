@@ -21,7 +21,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // Watches are the weakest hardware Brink ships to; Compose without R8 starts and scrolls
+            // noticeably slower. Manifest components and library consumer rules cover what must be kept.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
         }
     }
