@@ -41,6 +41,13 @@ class BrinkPlaybackService : MediaLibraryService() {
     private var persistenceReady = false
     private val playbackInitialized = CompletableDeferred<Boolean>()
     @Volatile private var closing = false
+    private val sourceKinds = BrinkPlaybackSourceKinds()
+    /** Main thread. Re-applied when the item changes or its source opens (a preloaded next item opens early). */
+    private fun applyWakeMode() {
+        if (closing) return
+        val local = localEngine ?: return
+        local.setWakeMode(sourceKinds.wakeMode(local.currentMediaItem?.mediaId))
+    }
     private var lastId = ""
     private var lastPosition = 0L
     private var lastDuration = 0L
@@ -1242,7 +1249,9 @@ class BrinkPlaybackService : MediaLibraryService() {
         super.onCreate()
         val constrained = BrinkDeviceProfile.from(this).constrained
         val local = ExoPlayer.Builder(this, renderers)
-            .setMediaSourceFactory(BrinkMediaSourceResolver.factory(this, downloadSources))
+            .setMediaSourceFactory(BrinkMediaSourceResolver.factory(this, downloadSources) { id, isLocal ->
+                sourceKinds.record(id, isLocal); handler.post(::applyWakeMode)
+            })
             .setLoadControl(brinkPlaybackLoadControl(constrained))
             .build().apply {
             if (constrained) trackSelectionParameters = trackSelectionParameters.buildUpon()
@@ -1250,7 +1259,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
             setHandleAudioBecomingNoisy(true)
-            setWakeMode(C.WAKE_MODE_LOCAL)
+            setWakeMode(C.WAKE_MODE_NETWORK)
             setPlaybackSpeed(preferences.getFloat("speed", 1f))
         }
         localEngine = local
@@ -1363,6 +1372,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             }
             override fun onMediaItemTransition(mediaItem: androidx.media3.common.MediaItem?, reason: Int) {
                 autoPlayJob?.cancel(); autoPlayJob = null
+                applyWakeMode()
                 loadChapterSkips()
                 publishDownloadProtection()
                 sleepTimer?.onTransition(mediaItem?.mediaId, reason)
