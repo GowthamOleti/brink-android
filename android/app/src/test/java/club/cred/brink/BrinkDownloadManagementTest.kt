@@ -16,19 +16,26 @@ import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowDownloadManager
 import java.net.URI
+import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], application = Application::class, manifest = Config.NONE)
 class BrinkDownloadManagementTest {
     private lateinit var context: Context
     private fun episode(id: String) = Episode(id, "show", id, "Show", "not retained", "https://example.invalid/$id.mp3", 60, "", 0)
+    // Download requests queue BrinkDownloadAutomation.requestRun on the process-wide persistence thread. Its
+    // reconcile builds BrinkDownloads with the test's Application. If it outlives the test, it reopens the shared
+    // library database and wipes the next test's ownership with a stale installation token. Drain it at both
+    // edges before resetting storage.
+    private fun drainPersistence() { BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS) }
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
+        drainPersistence()
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-downloads").forEach { context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit() }
         BrinkDownloadPlaybackProtection.update(emptySet())
     }
-    @After fun teardown() { BrinkDownloadPlaybackProtection.update(emptySet()); BrinkStorage.closeForTests() }
+    @After fun teardown() { BrinkDownloadPlaybackProtection.update(emptySet()); drainPersistence(); BrinkStorage.closeForTests() }
     private fun status(downloads: BrinkDownloads, id: String, status: Int) {
         val row = downloads.lookup(id)!!
         val request = Shadows.shadowOf(context.getSystemService(DownloadManager::class.java)).getRequest(row.downloadId)
