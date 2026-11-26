@@ -299,9 +299,11 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 onValueChange = { value ->
                                     seekState.value = value
                                     val position = value * duration
+                                    val step = brinkSeekTickStep(value, chapterBreaks)
+                                    // The first event is the drag start; a tick on it would cut that haptic short.
                                     if (seekPosition == null) feedback(BrinkHaptic.DragStart)
-                                    val step = (position / 5000).toLong()
-                                    if (lastSeekStep != step) { feedback(BrinkHaptic.SliderTick); lastSeekStep = step }
+                                    else if (lastSeekStep != step) feedback(BrinkHaptic.SliderTick)
+                                    lastSeekStep = step
                                     seekPosition = position
                                 }, onValueChangeFinished = {
                                     seekPosition?.let { model.seek(it.toLong()) }; seekPosition = null; lastSeekStep = null

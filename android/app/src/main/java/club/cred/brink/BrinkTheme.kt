@@ -58,9 +58,12 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     // Keep the haptics callbacks stable and read the latest toggle at call time.
     val hapticsEnabled by rememberUpdatedState(state.haptics)
     val platformFeedback = LocalHapticFeedback.current
-    val materialFeedback = remember(platformFeedback) { object : HapticFeedback {
+    val materialFeedback = remember(platformFeedback, view) { object : HapticFeedback {
         override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
-            if (hapticsEnabled) platformFeedback.performHapticFeedback(hapticFeedbackType)
+            if (!hapticsEnabled) return
+            // Material's own long-press, toggle and slider haptics take the same basic-motor path as Brink's.
+            if (BrinkHapticMotor.of(view.context).rich) platformFeedback.performHapticFeedback(hapticFeedbackType)
+            else view.brinkFeedback(brinkHapticFor(hapticFeedbackType))
         }
     } }
     val feedback: (BrinkHaptic) -> Unit = remember(view) { { event -> if (hapticsEnabled) view.brinkFeedback(event) } }
