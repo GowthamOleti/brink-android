@@ -15,6 +15,9 @@ import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -107,6 +110,17 @@ internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, 
     }
 }
 
+/** Determinate ring fed by live byte progress; indeterminate only while bytes flow with an unknown size. */
+@Composable
+private fun BrinkDownloadRing(model: BrinkViewModel, episodeId: String, initial: Float) {
+    val live by remember(model, episodeId) {
+        model.downloadProgress.map { downloads -> downloads[episodeId]?.takeIf { it.totalBytes > 0 }?.progress ?: -1f }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = if (initial > 0f) initial else -1f)
+    if (live >= 0f) CircularProgressIndicator(progress = { live.coerceIn(0f, 1f) }, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+    else CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+}
+
 @Composable
 internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit,
     playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp,
@@ -117,7 +131,8 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
     val queued = episode.id in state.queueSet
     val download = state.downloads[episode.id]
     val downloaded = download?.status == DownloadManager.STATUS_SUCCESSFUL
-    val downloading = download?.status in listOf(DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED)
+    val downloading = download?.status in BrinkDownloads.ACTIVE_PHASES
+    val transferring = download?.status == DownloadManager.STATUS_RUNNING
     val playAction = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() }
     val queueAction = { feedback(BrinkHaptic.Confirm); if (!queued) model.enqueue(episode) }
     val downloadAction = {
@@ -146,7 +161,10 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
             FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://"),
                 shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape, pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[2],
                 modifier = Modifier.size(height).animateWidth(sources[2], 4.dp)) {
-                if (downloading) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                // Only a running transfer animates. Queued and paused-for-Wi-Fi downloads can wait for hours,
+                // and an endless spinner on every visible row keeps a weak GPU redrawing at 60 fps.
+                if (transferring) BrinkDownloadRing(model, episode.id, download?.progress ?: 0f)
+                else if (downloading) Icon(Icons.Default.Schedule, "Download queued. Cancel download")
                 else Icon(if (downloaded) Icons.Default.Check else Icons.Default.Download,
                     if (downloaded) "Downloaded. Remove download" else "Download episode")
             }
