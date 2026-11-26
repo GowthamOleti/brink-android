@@ -26,6 +26,9 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         BrinkPersistenceExecutor.submit {
             // SQLite recovers an interrupted transaction when the first worker opens it.
             BrinkStorage.initialize(this)
+            // Before any worker can start a long feed write: the playback service reads these on the
+            // main thread, and opening one waits on the app lock (ANR risk on slow eMMC).
+            BrinkStorage.warmPreferences(this, PLAYBACK_PREFERENCE_FAMILIES)
             BrinkWearSyncStore.install(this)
             BrinkAutoQueueAutomation.install(this)
             BrinkShowUpdates.install(this)
@@ -35,6 +38,12 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
             BrinkLauncherShortcuts.install(this)
             BrinkPlayerWidgets.refresh(this)
         }
+    }
+
+    internal companion object {
+        /** Storage families the playback service and its session callbacks read on the main thread. */
+        val PLAYBACK_PREFERENCE_FAMILIES = listOf("brink-native", "brink-progress", BrinkChapterSkipStore.FAMILY,
+            BrinkArchiveStore.FAMILY, "brink-downloads")
     }
 
     override fun onTrimMemory(level: Int) {

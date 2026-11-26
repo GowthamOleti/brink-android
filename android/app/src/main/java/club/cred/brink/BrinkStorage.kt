@@ -404,6 +404,13 @@ internal object BrinkStorage {
         preferences[name]?.let { return it }
         return synchronized(lock) { preferences.getOrPut(name) { StoredPreferences(context.applicationContext, name) } }
     }
+    /**
+     * Opens families off the main thread. Opening decodes the whole document under the app lock, which
+     * a feed publish can hold for seconds; once open, reads use the lock-free committed snapshot.
+     */
+    fun warmPreferences(context: Context, names: List<String>) {
+        for (name in names) if (!preferences.containsKey(name)) runCatching { preferences(context, name) }
+    }
     /** Read-only view for internal consumers. Preference commits always replace the set. */
     internal fun stringSet(context: Context, family: String, key: String): Set<String> {
         val stored = preferences[family] ?: preferences(context, family) as StoredPreferences
