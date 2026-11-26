@@ -256,8 +256,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     LazyColumn(Modifier.weight(1f), state = list,
         contentPadding = listPadding,
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-        if (onBack != null) item(key = "queue-toolbar") { BrinkDetailTopBar(brinkUiLabel("Up Next"), onBack) }
-        if (isRoot && !selection.active) item(key = "queue-page-header") {
+        if (onBack != null) item(key = "queue-toolbar", contentType = "queue-toolbar") { BrinkDetailTopBar(brinkUiLabel("Up Next"), onBack) }
+        if (isRoot && !selection.active) item(key = "queue-page-header", contentType = "queue-page-header") {
             BrinkPageHeader(brinkUiLabel("Up Next"), onProfile = openProfile, inlineActionsMinWidth = 344.dp) {
                 val actions = buildList {
                     if (order.isNotEmpty() && !search.isActive) add(BrinkIconAction(Icons.Default.Sort, "Sort Up Next",
@@ -291,15 +291,15 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 }
             }
         }
-        if (isRoot && searchOpen && !selection.active) item(key = "queue-search") {
+        if (isRoot && searchOpen && !selection.active) item(key = "queue-search", contentType = "queue-search") {
             BrinkPageSearchField(searchText, stringResource(R.string.brink_queue_search_hint)) { searchText = it.take(160) }
         }
         state.current.takeUnless { isRoot }?.let { current ->
-            item(key = "playing-heading") {
+            item(key = "playing-heading", contentType = "playing-heading") {
                 Text(stringResource(R.string.brink_ui_now_playing_0906bc), Modifier.padding(horizontal = pageGutter).semantics { heading() },
                     style = MaterialTheme.typography.titleLargeEmphasized)
             }
-            item(key = "now-playing") {
+            item(key = "now-playing", contentType = "now-playing") {
                 val livePosition = LocalBrinkPlaybackPosition.current
                 val duration = state.durationMs.takeIf { it > 0 } ?: BrinkQueueListeningTime.duration(current.durationSeconds)
                 val speed = state.speed
@@ -311,7 +311,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     durationLabel = if (duration > 0) stringResource(R.string.brink_queue_row_time_left, time) else null)
             }
         }
-        if (isRoot && order.isNotEmpty()) item(key = "queue-summary") {
+        if (isRoot && order.isNotEmpty()) item(key = "queue-summary", contentType = "queue-summary") {
             when {
                 !search.isActive -> BrinkQueueTimeSummary(state, listeningEstimate, includeCurrent = false)
                 readySearch == null -> Text(stringResource(R.string.brink_queue_searching), style = MaterialTheme.typography.bodySmall)
@@ -319,7 +319,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                     style = MaterialTheme.typography.bodySmall)
             }
         }
-        if (!isRoot) item(key = "queue-heading") {
+        if (!isRoot) item(key = "queue-heading", contentType = "queue-heading") {
             BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = pageGutter)) {
                 val stackActions = !selection.active && (maxWidth < 384.dp || LocalDensity.current.fontScale >= 1.4f)
                 val title: @Composable (Modifier) -> Unit = { modifier ->
@@ -349,7 +349,9 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 }
             }
         }
-        items(renderedIds, key = { "queue:$it" }) { id ->
+        items(renderedIds, key = { "queue:$it" },
+            // Placeholder, selection and draggable rows are different trees; reuse each only for its own kind.
+            contentType = { id -> if (episodes[id] == null) "queue-placeholder" else if (selection.active && !isRoot) "queue-select" else "queue-row" }) { id ->
             val episode = episodes[id]
             if (episode == null) {
                 val loading = readyMetadata == null || id !in readyMetadata.requested
@@ -480,20 +482,20 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
             }
             }
         }
-        if (visibleCount < filtered.size) item(key = "queue-more") {
+        if (visibleCount < filtered.size) item(key = "queue-more", contentType = "queue-more") {
             TextButton(onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + 50).coerceAtMost(filtered.size) },
                 modifier = Modifier.fillMaxWidth()) {
                 Text("Load more · ${renderedIds.size} of ${filtered.size}")
             }
         }
-        if (search.isActive && readySearch != null && filtered.isEmpty() && order.isNotEmpty()) item(key = "queue-no-matches") {
+        if (search.isActive && readySearch != null && filtered.isEmpty() && order.isNotEmpty()) item(key = "queue-no-matches", contentType = "queue-no-matches") {
             if (readySearch.failed) EmptyCollection(stringResource(R.string.brink_queue_search_failed), "", Icons.Default.Search) {
                 TextButton(onClick = { metadataAttempt++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             } else EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), "", Icons.Default.Search) {
                 TextButton(onClick = { searchText = "" }) { Text(stringResource(R.string.brink_ui_clear_search_3b7ea5)) }
             }
         }
-        if (order.isEmpty()) item(key = "empty-queue") {
+        if (order.isEmpty()) item(key = "empty-queue", contentType = "empty-queue") {
             val browse = openInbox?.takeIf { readable }
             val modifier = if (isRoot) Modifier.fillParentMaxHeight(.60f) else Modifier
             Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
