@@ -41,7 +41,7 @@ internal class BrinkPlaybackPersistence(context: Context,
                 val currentId = saved.currentId ?: (if (includeDetachedQueue) saved.queue.firstOrNull() else null) ?: return@transaction null
                 val ids = listOf(currentId) + saved.queue.filterNot { it == currentId }
                 // Cold external controls resolve the saved timeline only, never the whole catalogue.
-                val items = ids.map { id -> playbackItems.create(requireNotNull(BrinkCatalogStore.preview(app, id)) {
+                val items = BrinkCatalogStore.previews(app, ids).map { episode -> playbackItems.create(requireNotNull(episode) {
                     "Saved playback contains an unavailable library item"
                 }, allowVideo) }
                 PlaybackRestorePlan(items,

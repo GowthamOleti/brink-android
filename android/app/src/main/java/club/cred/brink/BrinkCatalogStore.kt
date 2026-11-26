@@ -262,6 +262,25 @@ internal object BrinkCatalogStore {
         BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)), detailsLoaded = false)
     }
 
+    /**
+     * [preview] for many IDs in one read transaction, parsing each show's record once instead of once
+     * per episode. A cold Bluetooth resume resolves the whole Up Next queue inside the foreground-service
+     * start window; only each show's slot and ID version are kept, never its header text.
+     */
+    fun previews(context: Context, ids: List<String>): List<Episode?> = BrinkStorage.transaction(context) {
+        val shows = HashMap<String, Pair<String, String>?>()
+        ids.map { id ->
+            val raw = BrinkStorage.read(context, indexKey(id)) ?: return@map null
+            val index = JSONObject(raw)
+            if (index.getString("id") != id) return@map null
+            val showId = index.getString("showId")
+            val show = if (shows.containsKey(showId)) shows[showId] else (if (!containsShow(context, showId)) null
+                else document(context, showKey(showId)).let { it.getString("idVersion") to it.getString("slot") }).also { shows[showId] = it }
+            if (show == null || index.getString("idVersion") != show.first || index.getString("slot") != show.second) return@map null
+            BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)), detailsLoaded = false)
+        }
+    }
+
     /** Download filenames and the catalog's episode index use the same SHA-256 of the episode ID. */
     internal fun previewForDownloadHash(context: Context, hash: String): Episode? = BrinkStorage.transaction(context) {
         val key = "${PREFIX}index/$hash"
