@@ -4,8 +4,10 @@ import android.content.Context
 import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.MimeTypes
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.UUID
 
 internal data class PlaybackSnapshot(val currentId: String? = null, val queue: List<String> = emptyList(), val positionMs: Long = 0) {
     fun json(): JSONObject = JSONObject().put("version", 1).put("current", currentId ?: JSONObject.NULL)
@@ -34,18 +36,49 @@ internal data class PlaybackSnapshot(val currentId: String? = null, val queue: L
 /** The service owns active-session writes. UI may edit only a detached queue before first playback. */
 internal class BrinkPlaybackStore(context: Context) {
     private val app = context.applicationContext
+    internal fun existingSnapshot(): PlaybackSnapshot? = BrinkStorage.transaction(app) {
+        val document = BrinkStorage.read(app, "playback")?.let(::JSONObject) ?: return@transaction null
+        val saved = PlaybackSnapshot.decode(document)
+        val generation = document.optString("positionGeneration")
+        if (generation.isEmpty()) return@transaction saved
+        val position = readPosition()?.takeIf { it.optString("generation") == generation && it.optString("current") == saved.currentId }
+        saved.copy(positionMs = position?.optLong("position", saved.positionMs)?.coerceAtLeast(0) ?: saved.positionMs)
+    }
     fun snapshot(): PlaybackSnapshot = BrinkStorage.transaction(app) {
-        BrinkStorage.read(app, "playback")?.let { return@transaction PlaybackSnapshot.decode(JSONObject(it)) }
+        existingSnapshot()?.let { return@transaction it }
         val preferences = BrinkStorage.preferences(app, "brink-native")
         val queue = JSONArray(preferences.getString("queue", "[]")).let { rows -> List(rows.length()) { rows.getString(it) } }
-        val known = BrinkRepository(app).cachedShows().flatMap { it.episodes }.map { it.id }.toSet()
-        PlaybackSnapshot.legacy(queue, BrinkProgress(app).snapshot(), known).also(::save)
+        BrinkRepository(app).cachedHeaders()
+        val progress = BrinkProgress(app).snapshot()
+        fun known(id: String) = BrinkCatalogStore.containsEpisode(app, id, excludeLocalFiles = false)
+        val current = progress.history.firstOrNull { it.episodeId !in progress.completed && known(it.episodeId) }
+        PlaybackSnapshot(current?.episodeId, queue.distinct().filter { it != current?.episodeId && known(it) },
+            current?.positionMs ?: 0).also(::save)
     }
-    fun save(snapshot: PlaybackSnapshot) { BrinkStorage.write(app, "playback", snapshot.json().toString()) }
+    fun save(snapshot: PlaybackSnapshot) = BrinkStorage.transaction(app) {
+        val document = snapshot.json()
+        snapshot.currentId?.let { id ->
+            val generation = UUID.randomUUID().toString()
+            document.put("positionGeneration", generation)
+            writePosition(JSONObject().put("generation", generation).put("current", id).put("position", snapshot.positionMs))
+        }
+        BrinkStorage.write(app, "playback", document.toString())
+    }
+
+    /** The ordered service writer has already saved the timeline for this episode. */
+    fun savePosition(id: String, position: Long): Boolean = BrinkStorage.transaction(app) {
+        val document = readPosition()?.takeIf { it.optString("current") == id } ?: return@transaction false
+        if (document.optLong("position", -1) != position) writePosition(document.put("position", position))
+        true
+    }
+
+    private fun readPosition(): JSONObject? = BrinkStorage.read(app, "playback-position")?.let(::JSONObject)
+    private fun writePosition(document: JSONObject) = BrinkStorage.write(app, "playback-position", document.toString())
     fun advance(previousId: String, previousDuration: Long, elapsed: Long, next: PlaybackSnapshot) = BrinkStorage.transaction(app) {
         if (previousId.isNotEmpty()) BrinkProgress(app).record(previousId, previousDuration, elapsed, completed = true)
         next.currentId?.let { id ->
-            if (id in BrinkProgress(app).snapshot().completed) BrinkProgress(app).replay(id)
+            val progress = BrinkProgress(app)
+            if (id in progress.completedIds()) progress.replay(id)
         }
         save(next)
     }
@@ -67,14 +100,40 @@ internal class BrinkPlaybackStore(context: Context) {
     }
 }
 
-@Suppress("UNUSED_PARAMETER")
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
-internal fun episodeMediaItem(context: Context, episode: Episode, localUri: String? = null): MediaItem =
-    // Keep the publisher/imported URI as the durable identity. A download may finish or disappear
-    // after this item is queued; BrinkMediaSourceResolver selects the current copy at open time.
-    MediaItem.Builder().setMediaId(episode.id).setUri(episode.audio).setCustomCacheKey(episode.id)
-        .apply { BrinkMediaTypePolicy.normalize(episode.mimeType).takeIf { it.isNotEmpty() }?.let(::setMimeType) }
+internal fun episodeMediaItem(context: Context, episode: Episode, localUri: String? = null,
+    preferPublisherVideo: Boolean = true): MediaItem {
+    val alternate = BrinkPublisherVideo.alternate(episode, preferPublisherVideo, !localUri.isNullOrBlank())
+    val hls = alternate != null || BrinkPublisherVideo.isHls(episode.audio, episode.mimeType)
+    // The stable episode ID still drives queue, progress and bookmarks when the transport changes.
+    return MediaItem.Builder().setMediaId(episode.id).setUri(alternate ?: episode.audio)
+        .apply {
+            if (hls) setMimeType(MimeTypes.APPLICATION_M3U8)
+            else {
+                setCustomCacheKey(episode.id)
+                BrinkMediaTypePolicy.normalize(episode.mimeType).takeIf { it.isNotEmpty() }?.let(::setMimeType)
+            }
+        }
         .setMediaMetadata(MediaMetadata.Builder().setTitle(episode.title).setArtist(episode.showTitle)
-            .setExtras(android.os.Bundle().apply { putString("brink.showId", episode.showId) })
+            .setExtras(android.os.Bundle().apply {
+                putString("brink.showId", episode.showId)
+                if (alternate != null) putBoolean(BrinkPublisherVideo.ITEM_ALTERNATE, true)
+                with(BrinkCast) { putArtwork(episode) }
+            })
             .setArtworkUri(Uri.parse(episode.artworkUrl.ifBlank { "android.resource://${context.packageName}/${episode.artwork}" }))
             .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE).build()).build()
+}
+
+/** Canonical transport selection belongs to the storage executor, including native offline copies. */
+internal class BrinkPlaybackMediaItems(context: Context, private val downloads: Lazy<BrinkDownloads> = lazy { BrinkDownloads(context.applicationContext) }) {
+    private val app = context.applicationContext
+    private val preferences by lazy { BrinkStorage.preferences(app, "brink-native") }
+
+    fun create(episode: Episode, allowVideo: Boolean = true): MediaItem {
+        if (episode.publisherHlsUrl == null) return episodeMediaItem(app, episode)
+        val preferVideo = allowVideo && !preferences.getBoolean("videoAsAudio", false)
+        val offline = if (BrinkPublisherVideo.alternate(episode, preferVideo, hasOfflineCopy = false) != null)
+            runCatching { downloads.value.completedCopy(episode.id)?.localUri }.getOrNull() else null
+        return episodeMediaItem(app, episode, offline, preferVideo)
+    }
+}

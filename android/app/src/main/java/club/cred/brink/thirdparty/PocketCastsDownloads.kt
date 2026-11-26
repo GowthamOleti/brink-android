@@ -39,7 +39,8 @@ internal fun presentDownload(download: OfflineDownload): PocketDownloadPresentat
         DownloadManager.ERROR_INSUFFICIENT_SPACE -> "Free some device storage, then retry."
         DownloadManager.ERROR_DEVICE_NOT_FOUND -> "Download storage is unavailable. Reconnect it, then retry."
         DownloadManager.ERROR_FILE_ERROR, DownloadManager.ERROR_FILE_ALREADY_EXISTS -> "The offline file could not be saved. Retry the download."
-        DownloadManager.ERROR_UNHANDLED_HTTP_CODE, DownloadManager.ERROR_HTTP_DATA_ERROR, DownloadManager.ERROR_TOO_MANY_REDIRECTS -> "The publisher could not provide the audio. Try again later."
+        DownloadManager.ERROR_TOO_MANY_REDIRECTS -> "The publisher’s link redirected too many times."
+        DownloadManager.ERROR_UNHANDLED_HTTP_CODE, DownloadManager.ERROR_HTTP_DATA_ERROR -> "The publisher couldn’t provide the audio."
         else -> "Check your connection and retry."
     })
 }

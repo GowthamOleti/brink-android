@@ -103,23 +103,26 @@ class BrinkStorageTransactionMemoTest {
         assertTrue("a" in reopened.completed)
     }
 
-    @Test fun deferralOnlyHoldsAPositionMoveOfTheLeadingPlayingEntry() {
-        val a = ListeningEntry("a", 1_000, 1_000, 10)
-        val b = ListeningEntry("b", 5_000, 5_000, 5)
-        val shown = ListeningSnapshot(listOf(a, b), setOf("c"), 6_000)
-        val moved = shown.copy(history = listOf(a.copy(positionMs = 3_000, lastPlayedAt = 12), b), totalMs = 8_000,
-            resumes = mapOf("a" to a.copy(positionMs = 3_000, lastPlayedAt = 12), "b" to b))
-        fun defer(next: ListeningSnapshot, playing: String = "a", base: ListeningSnapshot = shown) =
-            BrinkProgressDeferral.onlyPlayingEntryMoved(base.history, base.resumes, base.completed, next, playing)
-        assertTrue(defer(moved))
-        assertFalse(defer(moved.copy(completed = setOf("c", "a"))))
-        assertFalse(defer(moved.copy(resumes = moved.resumes + ("b" to b.copy(positionMs = 1)))))
-        assertFalse(defer(moved.copy(resumes = moved.resumes + ("d" to b.copy(episodeId = "d")))))
-        assertFalse(defer(moved, playing = "b"))
-        // A newly started or newly resumed episode must reach history/in-progress lists immediately.
-        val fresh = ListeningSnapshot(listOf(b), emptySet(), 5_000)
-        assertFalse(defer(BrinkProgressPolicy.record(fresh, "a", 1_000, 1_000, false, 20), base = fresh))
-        val behind = ListeningSnapshot(listOf(b, a), emptySet(), 6_000)
-        assertFalse(defer(BrinkProgressPolicy.record(behind, "a", 2_000, 1_000, false, 20), base = behind))
+    @Test fun onlyVisibleProgressChangesPublishAfterCommit() {
+        val progress = BrinkProgress(context)
+        progress.record("b", 5_000, 5_000)
+        progress.record("a", 1_000, 1_000)
+        val shown = BrinkStorage.uiRevision.value.progress
+        progress.record("a", 3_000, 2_000, checkpoint = true)
+        assertEquals(shown, BrinkStorage.uiRevision.value.progress)
+        assertEquals(3_000, progress.position("a"))
+        runCatching {
+            BrinkStorage.transaction(context) {
+                progress.record("a", 9_000, 1_000, checkpoint = true, publishCheckpoint = true)
+                error("Roll back")
+            }
+        }
+        assertEquals(shown, BrinkStorage.uiRevision.value.progress)
+        assertEquals(3_000, progress.position("a"))
+        progress.record("a", 3_000, 0, checkpoint = true, publishCheckpoint = true)
+        assertEquals(shown + 1, BrinkStorage.uiRevision.value.progress)
+        progress.record("a", 0, 0, checkpoint = true)
+        progress.record("b", 6_000, 1_000, checkpoint = true)
+        assertEquals(shown + 3, BrinkStorage.uiRevision.value.progress)
     }
 }

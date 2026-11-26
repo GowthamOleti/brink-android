@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Mit Apple anmelden</string>
+    <string name="brink_apple_access_title">Brink+ vom iPhone</string>
+    <string name="brink_apple_access_detail">Verwende denselben Apple Account, mit dem du dich auf dem iPhone bei Brink anmeldest.</string>
+    <string name="brink_apple_access_active">Brink+ wurde wiederhergestellt</string>
+    <string name="brink_apple_access_no_purchase">Kein Brink+-Kauf verknüpft. Öffne auf dem iPhone dein Profil und wähle „Use Brink+ on Android“. Prüfe anschließend hier deinen Zugriff.</string>
+    <string name="brink_apple_access_check">Brink+-Zugriff prüfen</string>
+    <string name="brink_apple_access_checking">Brink+ wird geprüft …</string>
+    <string name="brink_apple_access_sign_out">Apple-Anmeldung in Brink abmelden</string>
+    <string name="brink_apple_sign_in_waiting">Schließe die Anmeldung mit Apple im Browser ab und kehre dann zu Brink zurück.</string>
+    <string name="brink_apple_sign_in_retry">Die Anmeldung mit Apple wurde nicht abgeschlossen. Versuche es erneut.</string>
+    <string name="brink_apple_sign_in_unavailable">Die Anmeldung mit Apple ist gerade nicht verfügbar. Versuche es erneut.</string>
+    <string name="brink_apple_sign_in_expired">Deine Brink-Anmeldung ist abgelaufen. Melde dich erneut mit Apple an.</string>
+    <string name="brink_apple_access_unavailable">Brink konnte deinen Kauf nicht prüfen. Versuche es erneut, sobald du online bist.</string>
+    <string name="brink_iphone_backup_reading">iPhone-Sicherung wird gelesen …</string>
+    <string name="brink_iphone_backup_import">iPhone-Sicherung importieren</string>
+    <string name="brink_iphone_backup_detail">Wähle die .brinkbackup-Datei, die du in Brink auf dem iPhone exportiert hast.</string>
+    <string name="brink_iphone_backup_confirm">Diese iPhone-Mediathek importieren?</string>
+    <string name="brink_iphone_backup_summary">Inhalt der Sicherung – Sendungen: %1$d, Folgen: %2$d, Wiedergabelisten: %3$d, Lesezeichen: %4$d. Importierte Einträge werden deiner Mediathek hinzugefügt. Audiodateien kannst du erneut herunterladen.</string>
+</resources>

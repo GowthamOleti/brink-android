@@ -7,14 +7,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -58,12 +55,16 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
         catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { error = "This license document could not be loaded." }
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = LocalBrinkPageTopInset.current + 16.dp, bottom = LocalBrinkPageBottomInset.current + 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { TextButton(onClick = { feedback(BrinkHaptic.Press); onBack() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null); Text(stringResource(R.string.brink_ui_back_to_settings_ea37ec)) } }
-        item { Text(stringResource(R.string.brink_ui_open_source_licenses_1a1b83), style = MaterialTheme.typography.headlineSmall) }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+        item {
+            BrinkPageHeader(stringResource(R.string.brink_ui_open_source_licenses_1a1b83),
+                onBack = { feedback(BrinkHaptic.Press); onBack() })
+        }
         item { Text(stringResource(R.string.brink_ui_licences_and_notices_for_open_source_software_incl_88d6da)) }
         item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
                 files.forEachIndexed { index, file -> BrinkSelectionChip(selected = selected == index, onClick = { selected = index }, label = { Text(file.first) }) }
             }
         }

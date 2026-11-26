@@ -19,10 +19,14 @@ enum class BrinkSmartSort { Newest, Oldest, Shortest, Longest, TitleAscending, T
 enum class BrinkSmartMediaType { Any, Audio, Video }
 internal object BrinkMediaTypePolicy {
     private val videoExtensions = setOf("mp4", "m4v", "mov", "webm", "mkv", "3gp")
-    fun normalize(raw: String): String = raw.substringBefore(';').trim().lowercase(java.util.Locale.ROOT).takeIf {
-        it.length <= 100 && it.matches(Regex("(?:audio|video)/[a-z0-9!#$&^_.+\\-]+|application/ogg"))
-    }.orEmpty()
+    private val mediaType = Regex("(?:audio|video)/[a-z0-9!#$&^_.+\\-]+|application/ogg")
+    fun normalize(raw: String): String {
+        val type = raw.substringBefore(';').trim().lowercase(java.util.Locale.ROOT)
+        if (BrinkPublisherVideo.isHlsType(type)) return BrinkPublisherVideo.HLS_TYPE
+        return type.takeIf { it.length <= 100 && mediaType.matches(it) }.orEmpty()
+    }
     fun isVideo(episode: Episode): Boolean = when {
+        episode.publisherHlsUrl != null || BrinkPublisherVideo.isHls(episode.audio, episode.mimeType) -> true
         episode.mimeType.startsWith("video/") -> true
         episode.mimeType.startsWith("audio/") || episode.mimeType == "application/ogg" -> false
         else -> android.net.Uri.parse(episode.audio).lastPathSegment.orEmpty()

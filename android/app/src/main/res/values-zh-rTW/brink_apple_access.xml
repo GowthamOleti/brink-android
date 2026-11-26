@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">使用 Apple 登入</string>
+    <string name="brink_apple_access_title">來自 iPhone 的 Brink+</string>
+    <string name="brink_apple_access_detail">請使用在 iPhone 上登入 Brink 時所用的同一 Apple 帳號。</string>
+    <string name="brink_apple_access_active">已恢復 Brink+</string>
+    <string name="brink_apple_access_no_purchase">沒有連結的 Brink+ 購買項目。請在 iPhone 上開啟個人檔案並選擇「Use Brink+ on Android」，然後在此檢查使用權限。</string>
+    <string name="brink_apple_access_check">檢查 Brink+ 使用權限</string>
+    <string name="brink_apple_access_checking">正在檢查 Brink+…</string>
+    <string name="brink_apple_access_sign_out">在 Brink 中登出 Apple 帳號</string>
+    <string name="brink_apple_sign_in_waiting">請在瀏覽器中完成 Apple 登入，然後返回 Brink。</string>
+    <string name="brink_apple_sign_in_retry">無法完成 Apple 登入，請再試一次。</string>
+    <string name="brink_apple_sign_in_unavailable">目前無法使用 Apple 登入，請再試一次。</string>
+    <string name="brink_apple_sign_in_expired">Brink 登入已過期，請重新使用 Apple 登入。</string>
+    <string name="brink_apple_access_unavailable">Brink 無法驗證購買項目，請在連線後再試一次。</string>
+    <string name="brink_iphone_backup_reading">正在讀取 iPhone 備份…</string>
+    <string name="brink_iphone_backup_import">匯入 iPhone 備份</string>
+    <string name="brink_iphone_backup_detail">請選擇從 iPhone 上的 Brink 匯出的 .brinkbackup 檔案。</string>
+    <string name="brink_iphone_backup_confirm">要匯入此 iPhone 資料庫嗎？</string>
+    <string name="brink_iphone_backup_summary">備份包含 %1$d 個節目、%2$d 集單集、%3$d 個播放列表和 %4$d 個書籤。匯入的項目將加入目前的資料庫。你可以重新下載音訊檔案。</string>
+</resources>

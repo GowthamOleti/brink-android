@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Appleでサインイン</string>
+    <string name="brink_apple_access_title">iPhoneのBrink+</string>
+    <string name="brink_apple_access_detail">iPhoneでBrinkにサインインするときと同じApple Accountを使用してください。</string>
+    <string name="brink_apple_access_active">Brink+を復元しました</string>
+    <string name="brink_apple_access_no_purchase">リンク済みのBrink+の購入が見つかりません。iPhoneでプロフィールを開き、「Use Brink+ on Android」を選んでから、ここで利用状況を確認してください。</string>
+    <string name="brink_apple_access_check">Brink+の利用状況を確認</string>
+    <string name="brink_apple_access_checking">Brink+を確認中…</string>
+    <string name="brink_apple_access_sign_out">BrinkでApple Accountからサインアウト</string>
+    <string name="brink_apple_sign_in_waiting">ブラウザでAppleでのサインインを完了してから、Brinkに戻ってください。</string>
+    <string name="brink_apple_sign_in_retry">Appleでのサインインを完了できませんでした。もう一度お試しください。</string>
+    <string name="brink_apple_sign_in_unavailable">現在、Appleでのサインインを利用できません。もう一度お試しください。</string>
+    <string name="brink_apple_sign_in_expired">Brinkのセッションの有効期限が切れました。Appleで再度サインインしてください。</string>
+    <string name="brink_apple_access_unavailable">購入を確認できませんでした。インターネットに接続してから再度お試しください。</string>
+    <string name="brink_iphone_backup_reading">iPhoneのバックアップを読み込み中…</string>
+    <string name="brink_iphone_backup_import">iPhoneのバックアップを読み込む</string>
+    <string name="brink_iphone_backup_detail">iPhoneのBrinkから書き出した.brinkbackupファイルを選択してください。</string>
+    <string name="brink_iphone_backup_confirm">このiPhoneのライブラリを読み込みますか？</string>
+    <string name="brink_iphone_backup_summary">バックアップの内容：番組%1$d件、エピソード%2$d件、プレイリスト%3$d件、ブックマーク%4$d件。読み込んだ項目は現在のライブラリに追加されます。音声ファイルは再ダウンロードできます。</string>
+</resources>

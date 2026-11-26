@@ -15,6 +15,7 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowDownloadManager
+import java.net.URI
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], application = Application::class, manifest = Config.NONE)
@@ -23,15 +24,29 @@ class BrinkDownloadManagementTest {
     private fun episode(id: String) = Episode(id, "show", id, "Show", "not retained", "https://example.invalid/$id.mp3", 60, "", 0)
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
+        drainBrinkPersistence()
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-downloads").forEach { context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit() }
         BrinkDownloadPlaybackProtection.update(emptySet())
     }
-    @After fun teardown() { BrinkDownloadPlaybackProtection.update(emptySet()); BrinkStorage.closeForTests() }
+    @After fun teardown() { BrinkDownloadPlaybackProtection.update(emptySet()); drainBrinkPersistence(); BrinkStorage.closeForTests() }
     private fun status(downloads: BrinkDownloads, id: String, status: Int) {
         val row = downloads.lookup(id)!!
         val request = Shadows.shadowOf(context.getSystemService(DownloadManager::class.java)).getRequest(row.downloadId)
         Shadow.extract<ShadowDownloadManager.ShadowRequest>(request).setStatus(status)
+    }
+    @Test fun playbackLookupObservesRemovedAndReplacedDownloadOwnership() {
+        val playback = BrinkDownloads(context)
+        val writer = BrinkDownloads(context)
+        val episode = episode("a")
+        assertNull(playback.completedCopy(episode.id))
+        writer.request(episode)
+        val first = requireNotNull(playback.lookup(episode.id)).downloadId
+        assertNull(playback.completedCopy(episode.id))
+        writer.remove(episode.id)
+        assertNull(playback.lookup(episode.id))
+        writer.request(episode)
+        assertNotEquals(first, requireNotNull(playback.lookup(episode.id)).downloadId)
     }
     @Test fun manualTransfersWaitInBoundedQueueAndCompletionFreesOnlyOneSlot() {
         val downloads = BrinkDownloads(context)
@@ -46,7 +61,7 @@ class BrinkDownloadManagementTest {
         assertFalse(BrinkStorage.preferences(context, "brink-downloads").getString("pending", "")!!.contains("not retained"))
     }
     @Test
-    @Config(shadows = [WaitingWifiDownloads::class])
+    @Config(shadows = [ReportedDownloadReasons::class])
     fun explicitWifiOverrideTakesItsFreedSlotAheadOfYoungerWaitingRequests() {
         val downloads = BrinkDownloads(context)
         downloads.request(episode("first"), automatic = true, unmeteredOnly = true)
@@ -67,17 +82,53 @@ class BrinkDownloadManagementTest {
         assertTrue(Shadow.extract<ShadowDownloadManager.ShadowRequest>(request).allowedOverMetered)
     }
 
+    @Test
+    @Config(shadows = [ReportedDownloadReasons::class])
+    fun redirectRecoveryReplacesTheOwnedTransferOnceAndKeepsThePublisherSource() {
+        val downloads = BrinkDownloads(context)
+        val episode = episode("redirect")
+        // Real DownloadManager IDs are positive. The shadow allocates 0 for its first row.
+        downloads.request(episode("seed"))
+        downloads.remove("seed")
+        downloads.setMetered(false)
+        downloads.request(episode)
+        status(downloads, episode.id, DownloadManager.STATUS_FAILED)
+        val first = requireNotNull(downloads.lookup(episode.id)).downloadId
+        val plan = requireNotNull(downloads.redirectPlan(first))
+        assertEquals(episode.audio, plan.episode.audio)
+        assertFalse(plan.allowedOverMetered)
+        val cdn = URI("https://cdn.example.invalid/episode.mp3?token=temporary")
+        assertTrue(downloads.recoverRedirect(plan, cdn))
+        val retry = requireNotNull(downloads.lookup(episode.id)).downloadId
+        assertNotEquals(first, retry)
+        val manager = Shadows.shadowOf(context.getSystemService(DownloadManager::class.java))
+        val request = Shadow.extract<ShadowDownloadManager.ShadowRequest>(manager.getRequest(retry))
+        assertEquals(cdn.toString(), request.uri.toString())
+        assertFalse(request.allowedOverMetered)
+        status(downloads, episode.id, DownloadManager.STATUS_FAILED)
+        assertNull(downloads.redirectPlan(retry))
+        assertTrue(downloads.recoverRedirect(plan, cdn))
+        assertEquals(retry, downloads.lookup(episode.id)?.downloadId)
+        val saved = BrinkStorage.preferences(context, "brink-downloads").getString("sources", "{}").orEmpty()
+        assertEquals(episode.audio, JSONObject(saved).getJSONObject(episode.id).getString("audio"))
+        assertFalse(saved.contains("token=temporary"))
+    }
+
     /** Robolectric's stock DownloadManager shadow omits the reason column value. */
     @org.robolectric.annotation.Implements(DownloadManager::class)
-    class WaitingWifiDownloads : ShadowDownloadManager() {
+    class ReportedDownloadReasons : ShadowDownloadManager() {
         @org.robolectric.annotation.Implementation
         override fun query(query: DownloadManager.Query): android.database.Cursor? {
             val cursor = super.query(query) ?: return null
             return object : android.database.CursorWrapper(cursor) {
-                override fun getInt(columnIndex: Int): Int =
-                    if (columnIndex == getColumnIndex(DownloadManager.COLUMN_REASON) &&
-                        super.getInt(getColumnIndex(DownloadManager.COLUMN_STATUS)) == DownloadManager.STATUS_PAUSED)
-                        DownloadManager.PAUSED_QUEUED_FOR_WIFI else super.getInt(columnIndex)
+                override fun getInt(columnIndex: Int): Int {
+                    if (columnIndex != getColumnIndex(DownloadManager.COLUMN_REASON)) return super.getInt(columnIndex)
+                    return when (super.getInt(getColumnIndex(DownloadManager.COLUMN_STATUS))) {
+                        DownloadManager.STATUS_PAUSED -> DownloadManager.PAUSED_QUEUED_FOR_WIFI
+                        DownloadManager.STATUS_FAILED -> DownloadManager.ERROR_TOO_MANY_REDIRECTS
+                        else -> super.getInt(columnIndex)
+                    }
+                }
             }
         }
     }

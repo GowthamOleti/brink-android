@@ -4,7 +4,6 @@ import androidx.compose.ui.res.stringResource
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -19,21 +18,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-
-/** Episode page share actions; the same sheet serves the player's Share shortcut. */
-@Composable
-internal fun BrinkEpisodeShareRow(episode: Episode, state: BrinkState, model: BrinkViewModel) {
-    var sheet by rememberSaveable(episode.id) { mutableStateOf(false) }
-    val feedback = LocalBrinkFeedback.current
-    if (!(episode.link.startsWith("https://") || episode.audio.startsWith("https://") || episode.feedUrl.startsWith("https://"))) return
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        item { BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); model.shareEpisode(episode, null) }, label = { Text(stringResource(R.string.brink_ui_share_29887a)) },
-            leadingIcon = { Icon(Icons.Default.Share, null, Modifier.size(18.dp)) }) }
-        item { BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); sheet = true }, label = { Text(stringResource(R.string.brink_ui_card_qr_or_clip_b12b4f)) },
-            leadingIcon = { Icon(Icons.Default.IosShare, null, Modifier.size(18.dp)) }) }
-    }
-    if (sheet) BrinkShareSheet(episode, state, model) { sheet = false }
-}
 
 @Composable
 internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {

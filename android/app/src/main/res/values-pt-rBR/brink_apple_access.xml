@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Iniciar sessão com a Apple</string>
+    <string name="brink_apple_access_title">Brink+ do iPhone</string>
+    <string name="brink_apple_access_detail">Use a mesma Conta Apple que você usa para entrar no Brink no iPhone.</string>
+    <string name="brink_apple_access_active">Brink+ restaurado</string>
+    <string name="brink_apple_access_no_purchase">Nenhuma compra do Brink+ vinculada. No iPhone, abra o perfil e selecione “Use Brink+ on Android”. Depois, verifique o acesso aqui.</string>
+    <string name="brink_apple_access_check">Verificar acesso ao Brink+</string>
+    <string name="brink_apple_access_checking">Verificando o Brink+…</string>
+    <string name="brink_apple_access_sign_out">Sair da Conta Apple no Brink</string>
+    <string name="brink_apple_sign_in_waiting">Conclua o início de sessão com a Apple no navegador e volte ao Brink.</string>
+    <string name="brink_apple_sign_in_retry">O início de sessão com a Apple não foi concluído. Tente novamente.</string>
+    <string name="brink_apple_sign_in_unavailable">O início de sessão com a Apple está indisponível no momento. Tente novamente.</string>
+    <string name="brink_apple_sign_in_expired">Sua sessão do Brink expirou. Inicie sessão com a Apple novamente.</string>
+    <string name="brink_apple_access_unavailable">O Brink não conseguiu verificar sua compra. Tente novamente quando estiver com conexão.</string>
+    <string name="brink_iphone_backup_reading">Lendo o backup do iPhone…</string>
+    <string name="brink_iphone_backup_import">Importar backup do iPhone</string>
+    <string name="brink_iphone_backup_detail">Selecione o arquivo .brinkbackup que você exportou do Brink no iPhone.</string>
+    <string name="brink_iphone_backup_confirm">Importar esta biblioteca do iPhone?</string>
+    <string name="brink_iphone_backup_summary">Conteúdo do backup — programas: %1$d, episódios: %2$d, playlists: %3$d, marcadores: %4$d. Os itens importados serão adicionados à sua biblioteca. Você pode baixar os arquivos de áudio novamente.</string>
+</resources>

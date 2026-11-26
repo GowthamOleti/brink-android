@@ -73,6 +73,22 @@ class BrinkWatchTransferTest {
         assertEquals(BrinkWatchTransferOutcome.Failed("Server returned 404"), transfer().run(part()) { full(code = 404) })
     }
 
+    @Test fun rejectsPlaylistsEvenWhenTheServerReportsAnOpaqueMimeType() {
+        val manifest = "#EXTM3U\n#EXT-X-VERSION:3\n".toByteArray()
+        val fromScratch = part()
+        val typed = part()
+        val resumed = part().also { it.writeBytes(manifest) }
+        assertEquals(BrinkWatchTransferOutcome.StreamOnly, transfer().run(fromScratch) {
+            BrinkWatchResponse(200, manifest.size.toLong(), -1, ByteArrayInputStream(manifest), "application/octet-stream")
+        })
+        assertEquals(BrinkWatchTransferOutcome.StreamOnly, transfer().run(typed) {
+            BrinkWatchResponse(200, audio.size.toLong(), -1, ByteArrayInputStream(audio), "application/vnd.apple.mpegurl; charset=UTF-8")
+        })
+        assertEquals(BrinkWatchTransferOutcome.StreamOnly, transfer().run(resumed) { ranged(it) })
+        assertFalse(fromScratch.exists() || typed.exists() || resumed.exists())
+        assertFalse(BrinkWatchDownloadPolicy.retryable(BrinkWatchTransferOutcome.StreamOnly, 0))
+    }
+
     @Test fun parsesContentRange() {
         assertEquals(100L, BrinkWatchResponse.rangeStart("bytes 100-199/1000"))
         assertEquals(0L, BrinkWatchResponse.rangeStart("bytes 0-9/*"))

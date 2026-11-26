@@ -20,8 +20,6 @@
     <string name="brink_youtube_open">Open in YouTube</string>
     <string name="brink_youtube_unavailable">The video catalog is unavailable right now.</string>
     <string name="brink_youtube_empty">No verified videos are available for this source.</string>
-    <string name="brink_youtube_companion">Find companion video</string>
-    <string name="brink_youtube_no_companion">There’s no verified companion match in the current catalog.</string>
     <string name="brink_preview_show">Preview show</string>
     <string name="brink_open_show">Open show</string>
     <string name="brink_card_cover">Cover</string>

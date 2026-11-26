@@ -8,11 +8,133 @@ import java.util.Locale
 
 internal data class InboxDayGroup(val id: String, val label: String, val episodes: List<Episode>)
 
+internal enum class BrinkInboxRefinement(val label: String) {
+    All("All"), Unplayed("Unplayed"), Starred("Starred")
+}
+
+internal enum class BrinkInboxFacet(val label: String, vararg val terms: String) {
+    Short("Under 30 min"), Long("30 min+"),
+    TrueCrime("True Crime", "true crime"),
+    Technology("Technology", "tech"),
+    Business("Business", "business", "entrepreneur", "invest", "market"),
+    Science("Science", "science"),
+    History("History", "history"),
+    Comedy("Comedy", "comedy", "humor", "humour"),
+    News("News", "news", "politic"),
+    Sport("Sport", "sport", "football", "cricket"),
+    Health("Health & Fitness", "fitness", "nutrition", "health", "medicine", "mental"),
+    Music("Music", "music"),
+    Ideas("Ideas & Interviews", "interview", "philosoph", "education", "self-improvement", "learning"),
+    Culture("Culture & Arts", "society", "culture", "arts", "film", "book", "design");
+
+    fun matches(episode: Episode, genres: Map<String, BrinkInboxFacet>): Boolean = when (this) {
+        Short -> episode.durationSeconds in 1 until 1_800L
+        Long -> episode.durationSeconds >= 1_800L
+        else -> genres[episode.showId] == this
+    }
+
+    companion object {
+        fun forShow(show: Show): BrinkInboxFacet? =
+            show.genres.ifEmpty { listOf(show.category) }
+                .firstNotNullOfOrNull { raw ->
+                    val genre = raw.lowercase(Locale.ROOT)
+                    entries.firstOrNull { it.terms.any(genre::contains) }
+                }
+    }
+}
+
 /** Home owns a followed-show inbox, independent of Up Next or catalog discovery. */
 internal object BrinkInboxPolicy {
-    fun followedEpisodes(shows: List<Show>, followed: Set<String>): List<Episode> = shows
-        .filter { it.id in followed }.flatMap { it.episodes }.distinctBy { it.id }
-        .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id })
+    /**
+     * Keeps previous instances of unchanged episodes, and the previous list when nothing changed, so a
+     * catalog refresh that republishes identical releases doesn't recompose every Inbox card and hero.
+     */
+    fun reuseUnchanged(previous: List<Episode>?, next: List<Episode>): List<Episode> {
+        if (previous == null) return next
+        val old = HashMap<String, Episode>(previous.size * 2)
+        for (episode in previous) old.putIfAbsent(episode.id, episode)
+        var identical = previous.size == next.size
+        val merged = next.mapIndexed { index, episode ->
+            val kept = old[episode.id]?.takeIf { it == episode } ?: episode
+            if (identical && previous[index] !== kept) identical = false
+            kept
+        }
+        return if (identical) previous else merged
+    }
+    private val newest = compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }
+
+    fun followedEpisodes(shows: List<Show>, followed: Set<String>, recentSince: Long = Long.MIN_VALUE,
+        checkActive: () -> Unit = {}): List<Episode> = shows
+        .asSequence().filter { it.id in followed && it.id != "local-files" }
+        .flatMap { it.episodes.asSequence() }
+        .filter { episode -> checkActive(); episode.publishedAt <= 0 || episode.publishedAt >= recentSince }
+        .distinctBy { it.id }.sortedWith(newest).toList()
+
+    fun window(episodes: List<Episode>, days: Int, today: LocalDate, zone: ZoneId): List<Episode> {
+        val start = today.minusDays(days - 1L).atStartOfDay(zone).toInstant().toEpochMilli()
+        return episodes.filter { it.publishedAt >= start || (days == 14 && it.publishedAt <= 0) }
+    }
+
+    fun available(episodes: List<Episode>, settings: BrinkInboxSettings, archived: Set<String>,
+        completed: Set<String>, queue: Set<String>, resumes: Map<String, ListeningEntry>, currentId: String?): List<Episode> =
+        episodes.filter { episode ->
+            val id = episode.id
+            episode.showId !in settings.hiddenShows && id !in archived && (!settings.hidePlayed || id !in completed) &&
+                (id == currentId || (id !in queue && (id in completed || (resumes[id]?.positionMs ?: 0L) == 0L)))
+        }
+
+    /** Offer length only when both buckets are populated and at most six genres. */
+    fun facets(episodes: List<Episode>, genres: Map<String, BrinkInboxFacet>): Map<BrinkInboxFacet, Int> {
+        val counts = mutableMapOf<BrinkInboxFacet, Int>()
+        for (episode in episodes) {
+            val length = when {
+                BrinkInboxFacet.Short.matches(episode, genres) -> BrinkInboxFacet.Short
+                BrinkInboxFacet.Long.matches(episode, genres) -> BrinkInboxFacet.Long
+                else -> null
+            }
+            length?.let { counts.merge(it, 1, Int::plus) }
+            genres[episode.showId]?.let { counts.merge(it, 1, Int::plus) }
+        }
+        val result = linkedMapOf<BrinkInboxFacet, Int>()
+        val short = counts.remove(BrinkInboxFacet.Short)
+        val long = counts.remove(BrinkInboxFacet.Long)
+        if (short != null && long != null) {
+            result[BrinkInboxFacet.Short] = short
+            result[BrinkInboxFacet.Long] = long
+        }
+        if (counts.size > 1) counts.entries
+            .sortedWith(compareByDescending<Map.Entry<BrinkInboxFacet, Int>> { it.value }.thenBy { it.key.name })
+            .take(6).forEach { result[it.key] = it.value }
+        return result
+    }
+
+    fun refine(episodes: List<Episode>, refinement: BrinkInboxRefinement, facet: BrinkInboxFacet?,
+        genres: Map<String, BrinkInboxFacet>, completed: Set<String>, liked: Set<String>,
+        resumes: Map<String, ListeningEntry>, sort: BrinkInboxSort): List<Episode> {
+        val comparator = when (sort) {
+            BrinkInboxSort.Newest -> newest
+            BrinkInboxSort.Oldest -> compareBy<Episode> { it.publishedAt <= 0 }.thenBy { it.publishedAt }.thenBy { it.id }
+            BrinkInboxSort.Shortest -> compareBy<Episode> { it.durationSeconds <= 0 }.thenBy { it.durationSeconds }.thenBy { it.id }
+            BrinkInboxSort.Longest -> compareByDescending<Episode> { it.durationSeconds }.thenBy { it.id }
+        }
+        return episodes.asSequence().filter { facet == null || facet.matches(it, genres) }.filter {
+            when (refinement) {
+                BrinkInboxRefinement.All -> true
+                BrinkInboxRefinement.Unplayed -> it.id !in completed &&
+                    (resumes[it.id]?.positionMs ?: 0L) <= it.durationSeconds.coerceAtLeast(0) * 5.0
+                BrinkInboxRefinement.Starred -> it.id in liked
+            }
+        }.let { if (sort == BrinkInboxSort.Newest) it else it.sortedWith(comparator) }.toList()
+    }
+
+    fun displayGroups(episodes: List<Episode>, grouping: BrinkInboxGrouping, today: LocalDate,
+        zone: ZoneId, locale: Locale): List<InboxDayGroup> = when (grouping) {
+        BrinkInboxGrouping.Flat -> listOf(InboxDayGroup("flat", "", episodes))
+        BrinkInboxGrouping.Show -> episodes.groupBy { it.showId }.entries
+            .sortedWith(compareByDescending<Map.Entry<String, List<Episode>>> { group -> group.value.maxOf { it.publishedAt } }.thenBy { it.key })
+            .map { (id, rows) -> InboxDayGroup(id, rows.first().showTitle, rows) }
+        BrinkInboxGrouping.Day -> dayGroups(episodes, today, zone, locale)
+    }
 
     /** Calendar dates use the device zone (including DST); week starts follow its locale. */
     fun filter(episodes: List<Episode>, selected: String, priorityShows: Set<String>, today: LocalDate,
@@ -44,23 +166,41 @@ internal object BrinkInboxPolicy {
 
     internal const val NEW_RELEASE_WINDOW_MS = 7L * 24 * 60 * 60 * 1000
 
-    fun continueListening(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
-        currentId: String?, currentPositionMs: Long): List<Episode> {
-        return continueListening(episodes.associateBy { it.id }, resumes, completed, currentId, currentPositionMs)
-    }
+    const val CONTINUE_RAIL_LIMIT = 8
 
-    fun continueListening(byId: Map<String, Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
-        currentId: String?, currentPositionMs: Long): List<Episode> {
-        val current = currentId?.takeIf { currentPositionMs > 0 && it !in completed && it in byId }
-        val ids = listOfNotNull(current) + resumes.values.filter { it.positionMs > 0 && it.episodeId !in completed }
-            .sortedByDescending { it.lastPlayedAt }.map { it.episodeId }
-        return ids.distinct().mapNotNull(byId::get).take(8)
+    fun continueListening(resumes: Map<String, ListeningEntry>, completed: Set<String>, archived: Set<String>,
+        currentId: String?, catalog: Map<String, Episode>, limit: Int? = null, checkActive: () -> Unit = {}): List<Episode> =
+        continueListening(resumes, completed, archived, currentId, limit, catalog::get, checkActive)
+
+    fun continueListening(resumes: Map<String, ListeningEntry>, completed: Set<String>, archived: Set<String>,
+        currentId: String?, limit: Int?, preview: (String) -> Episode?, checkActive: () -> Unit): List<Episode> {
+        require(limit == null || limit > 0)
+        val newest = compareByDescending<ListeningEntry> { it.lastPlayedAt }.thenBy { it.episodeId }
+        val eligible = resumes.values.asSequence().filter { entry ->
+            checkActive()
+            val id = entry.episodeId
+            entry.positionMs > 0 && id != currentId && id !in completed && id !in archived
+        }
+        if (limit == null) return eligible.sortedWith(newest).mapNotNull { checkActive(); preview(it.episodeId) }.toList()
+        val ranked = compareBy<Pair<ListeningEntry, Episode>, ListeningEntry>(newest) { it.first }
+        val top = java.util.PriorityQueue(limit, ranked.reversed())
+        for (entry in eligible) {
+            if (top.size == limit && newest.compare(entry, checkNotNull(top.peek()).first) >= 0) continue
+            val episode = preview(entry.episodeId) ?: continue
+            if (top.size == limit) top.poll()
+            top.add(entry to episode)
+        }
+        return top.sortedWith(ranked).map { it.second }
     }
 
     fun groups(episodes: List<Episode>, today: LocalDate, zone: ZoneId, locale: Locale = Locale.getDefault()): List<InboxDayGroup> {
+        return dayGroups(episodes.sortedWith(newest), today, zone, locale)
+    }
+
+    private fun dayGroups(episodes: List<Episode>, today: LocalDate, zone: ZoneId, locale: Locale): List<InboxDayGroup> {
         val dated = linkedMapOf<LocalDate, MutableList<Episode>>()
         val earlier = mutableListOf<Episode>()
-        episodes.sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }).forEach { episode ->
+        episodes.forEach { episode ->
             val date = episode.publishedAt.takeIf { it > 0 }?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
             if (date == null) earlier += episode else dated.getOrPut(date) { mutableListOf() } += episode
         }

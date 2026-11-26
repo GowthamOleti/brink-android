@@ -44,8 +44,8 @@ class BrinkOnDeviceParityTest {
         assertEquals("video/mp4", BrinkMediaTypePolicy.normalize(" Video/MP4; codecs=avc1 "))
         assertEquals("", BrinkMediaTypePolicy.normalize("text/html"))
         val raw = BrinkCatalogCodec.episode(video)
-        assertEquals("video/mp4", BrinkCatalogCodec.episode(raw, JSONObject()).mimeType)
-        val preview = BrinkCatalogCodec.episode(BrinkCatalogCodec.preview(raw), JSONObject(), false)
+        assertEquals("video/mp4", BrinkCatalogCodec.episode(raw).mimeType)
+        val preview = BrinkCatalogCodec.episode(BrinkCatalogCodec.preview(raw), detailsLoaded = false)
         assertEquals("video/mp4", preview.mimeType); assertFalse(preview.detailsLoaded)
     }
 

@@ -19,20 +19,35 @@ import java.security.MessageDigest
 /** New-episode notification buttons. Explicit immutable broadcasts to a non-exported receiver. */
 internal object BrinkEpisodeNotificationActions {
     private const val ACTION = "club.cred.brink.NEW_EPISODE_ACTION"
+    private const val EPISODE = "club.cred.brink.releaseEpisode"
     private fun digest(value: String) = MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8))
         .joinToString("") { "%02x".format(it.toInt() and 255) }
-    fun add(builder: NotificationCompat.Builder, context: Context, actions: List<BrinkNewEpisodeAction>, episodeId: String, tag: String) {
+    internal fun available(actions: List<BrinkNewEpisodeAction>, episode: Episode): List<BrinkNewEpisodeAction> =
+        actions.filter { it != BrinkNewEpisodeAction.Download ||
+            episode.audio.startsWith("https://", ignoreCase = true) && BrinkPublisherVideo.canDownload(episode) }
+            .take(BrinkNewEpisodeAction.MAX)
+
+    fun add(builder: NotificationCompat.Builder, context: Context, actions: List<BrinkNewEpisodeAction>, episode: Episode, tag: String) {
+        val episodeId = episode.id
         if (!BrinkEpisodeLaunchIntents.validId(episodeId)) return
-        actions.take(BrinkNewEpisodeAction.MAX).forEach { action ->
+        val episodeKey = digest(episodeId)
+        builder.addExtras(android.os.Bundle().apply { putString(EPISODE, episodeKey) })
+        available(actions, episode).forEach { action ->
             val intent = Intent(context, BrinkEpisodeNotificationActionReceiver::class.java).setAction(ACTION)
                 // Distinct data keeps each episode/action PendingIntent separate; it carries no raw ID.
-                .setData(Uri.parse("brink-notification://action/${action.name}/${digest(episodeId)}"))
+                .setData(Uri.parse("brink-notification://action/${action.name}/$episodeKey"))
                 .putExtra("action", action.name).putExtra("id", episodeId).putExtra("tag", tag)
             val pending = PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             builder.addAction(NotificationCompat.Action.Builder(null, action.label, pending).build())
         }
     }
     data class Request(val action: BrinkNewEpisodeAction, val episodeId: String, val tag: String)
+    fun dismiss(context: Context, request: Request) {
+        val manager = context.getSystemService(NotificationManager::class.java) ?: return
+        val notice = manager.activeNotifications.firstOrNull { it.tag == request.tag && it.id == 0 } ?: return
+        val latest = notice.notification.extras.getString(EPISODE)
+        if (latest == null || latest == digest(request.episodeId)) manager.cancel(request.tag, 0)
+    }
     fun parse(intent: Intent): Request? = runCatching {
         if (intent.action != ACTION) return null
         val action = BrinkNewEpisodeAction.valueOf(intent.getStringExtra("action") ?: return null)
@@ -46,16 +61,19 @@ class BrinkEpisodeNotificationActionReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val request = BrinkEpisodeNotificationActions.parse(intent) ?: return
         val app = context.applicationContext
-        app.getSystemService(NotificationManager::class.java).cancel(request.tag, 0)
         if (BrinkStorage.restoring) return
+        fun dismiss() = BrinkEpisodeNotificationActions.dismiss(app, request)
         val epoch = BrinkStorage.restoreEpoch()
         val pending = goAsync()
         if (request.action == BrinkNewEpisodeAction.Download) {
             BrinkPersistenceExecutor.mutate(app, epoch) {
                 val episode = BrinkCatalogStore.preview(app, request.episodeId) ?: return@mutate false
-                if (!episode.audio.startsWith("https://", true)) return@mutate false
+                if (BrinkEpisodeNotificationActions.available(listOf(request.action), episode).isEmpty()) return@mutate false
                 BrinkArchiveStore(app).unarchive(listOf(request.episodeId)); BrinkDownloads(app).request(episode); true
-            }.whenComplete { _, _ -> pending.finish() }
+            }.whenComplete { accepted, failure ->
+                try { if (accepted == true && failure == null) dismiss() }
+                finally { pending.finish() }
+            }
             return
         }
         val command = when (request.action) {
@@ -69,18 +87,29 @@ class BrinkEpisodeNotificationActionReceiver : BroadcastReceiver() {
             MediaController.Builder(app, SessionToken(app, ComponentName(app, BrinkPlaybackService::class.java))).buildAsync()
         } catch (_: Exception) { pending.finish(); return }
         var finished = false
-        fun finish() { if (!finished) { finished = true; MediaController.releaseFuture(future); pending.finish() } }
-        main.postDelayed({ finish() }, 8_000)
+        var timeout: Runnable? = null
+        var sent: com.google.common.util.concurrent.ListenableFuture<SessionResult>? = null
+        fun finish() {
+            if (finished) return
+            finished = true
+            timeout?.let(main::removeCallbacks)
+            sent?.cancel(false)
+            try { MediaController.releaseFuture(future) } finally { pending.finish() }
+        }
+        timeout = Runnable { finish() }.also { main.postDelayed(it, 8_000) }
         future.addListener({
             if (finished) return@addListener
             try {
                 val controller = future.get()
-                val sent = controller.sendCustomCommand(BrinkEpisodeCommands.command, BrinkEpisodeCommands.args(command, request.episodeId, epoch))
-                sent.addListener({
-                    val ok = runCatching { sent.get().resultCode == SessionResult.RESULT_SUCCESS }.getOrDefault(false)
-                    if (!ok) android.widget.Toast.makeText(app, runCatching { sent.get().extras.getString("message") }.getOrNull()
-                        ?: "Brink couldn't do that. Open the app and try again.", android.widget.Toast.LENGTH_SHORT).show()
-                    finish()
+                val commandResult = controller.sendCustomCommand(BrinkEpisodeCommands.command, BrinkEpisodeCommands.args(command, request.episodeId, epoch))
+                sent = commandResult
+                commandResult.addListener({
+                    if (!finished) try {
+                        val reply = runCatching { commandResult.get() }.getOrNull()
+                        if (reply?.resultCode == SessionResult.RESULT_SUCCESS) dismiss()
+                        else android.widget.Toast.makeText(app, reply?.extras?.getString("message")
+                            ?: "Brink couldn't do that. Open the app and try again.", android.widget.Toast.LENGTH_SHORT).show()
+                    } finally { finish() }
                 }, ContextCompat.getMainExecutor(app))
             } catch (_: Exception) { finish() }
         }, ContextCompat.getMainExecutor(app))

@@ -73,19 +73,24 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                 else -> Unit
             }
         }
-        val offset = state.offset.takeIf { !it.isNaN() } ?: 0f
+        val side by remember(state) {
+            derivedStateOf {
+                val offset = state.offset
+                when { offset > 0f -> 1; offset < 0f -> -1; else -> 0 }
+            }
+        }
+        val full by remember(state) { derivedStateOf { kotlin.math.abs(state.offset) > width * .6f } }
         Box(Modifier.fillMaxWidth().onSizeChanged { width = it.width.toFloat() }.semantics {
             customActions = (leading + trailing).map { action ->
                 CustomAccessibilityAction(action.label) { feedback(BrinkHaptic.Confirm); action.run(); true }
             }
         }) {
             // Tray buttons sit behind the row; leading actions on the start edge, trailing on the end.
-            val showingLeading = offset > 0f
+            val showingLeading = side > 0
             val actions = if (showingLeading) leading else trailing
-            if (offset != 0f && actions.isNotEmpty()) Row(Modifier.matchParentSize()
+            if (side != 0 && actions.isNotEmpty()) Row(Modifier.matchParentSize()
                 .background(if (showingLeading) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh),
                 horizontalArrangement = if (showingLeading) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                val full = kotlin.math.abs(offset) > width * .6f
                 (if (full) actions.take(1) else actions).forEach { action ->
                     val ink = if (showingLeading) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
                     TextButton(onClick = { run(action) }, modifier = Modifier.width(84.dp).fillMaxHeight(),
@@ -98,7 +103,10 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                 }
             }
             Box(Modifier.fillMaxWidth()
-                .offset { IntOffset((if (rtl) -offset else offset).roundToInt(), 0) }
+                .offset {
+                    val offset = state.offset.takeUnless(Float::isNaN) ?: 0f
+                    IntOffset((if (rtl) -offset else offset).roundToInt(), 0)
+                }
                 .anchoredDraggable(state = state, reverseDirection = rtl, orientation = Orientation.Horizontal,
                     flingBehavior = AnchoredDraggableDefaults.flingBehavior(state, positionalThreshold = { distance -> distance * .5f }))
                 .background(MaterialTheme.colorScheme.surface)) { content() }

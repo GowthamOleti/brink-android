@@ -20,7 +20,7 @@ import kotlin.coroutines.resumeWithException
 internal class BrinkAutoLibraryCallback(
     private val context: Context,
     private val scope: CoroutineScope,
-    private val restorePlan: () -> CompletableFuture<PlaybackRestorePlan?>,
+    private val restorePlan: (allowVideo: Boolean) -> CompletableFuture<PlaybackRestorePlan?>,
     private val intentVersion: () -> Long,
     private val closing: () -> Boolean,
     private val restoreQueueHistory: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
@@ -34,7 +34,7 @@ internal class BrinkAutoLibraryCallback(
     private val repository by lazy { BrinkAutoBrowseRepository(context) }
     @Volatile var generation: Long = 0
         private set
-    private val subscriptions = linkedSetOf<String>()
+    private val subscriptions = linkedMapOf<MediaSession.ControllerInfo, MutableSet<String>>()
     private fun <T> background(action: () -> T): ListenableFuture<T> {
         val result = SettableFuture.create<T>()
         val job = scope.launch {
@@ -45,12 +45,19 @@ internal class BrinkAutoLibraryCallback(
         result.addListener({ if (result.isCancelled) job.cancel() }, { it.run() })
         return result
     }
-    override fun onConnectAsync(session: MediaSession, controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> = background {
-        if (BrinkAutoControllerPolicy.allowed(context, controller)) MediaSession.ConnectionResult.accept(
+    override fun onConnectAsync(session: MediaSession, controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> {
+        val own = controller.uid == android.os.Process.myUid()
+        if (own) return Futures.immediateFuture(acceptedConnection(own = true))
+        return background {
+            if (BrinkAutoControllerPolicy.allowed(context, controller)) acceptedConnection(own = false)
+            else MediaSession.ConnectionResult.reject()
+        }
+    }
+    private fun acceptedConnection(own: Boolean): MediaSession.ConnectionResult = MediaSession.ConnectionResult.accept(
             MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().apply {
                 // Current-episode media actions for every accepted controller (notification, system UI, car).
                 if (mediaAction != null) BrinkMediaActionCommands.all.forEach(::add)
-                if (controller.uid == android.os.Process.myUid()) {
+                if (own) {
                     if (episodeCommand != null) add(BrinkEpisodeCommands.command)
                     if (wearSync != null) add(BrinkWearSyncCommands.command)
                     if (publisherAd != null) add(BrinkPublisherAdCommands.command)
@@ -59,8 +66,6 @@ internal class BrinkAutoLibraryCallback(
                     if (playerMenu != null) { add(BrinkPlayerMenuCommands.open); add(BrinkPlayerMenuCommands.execute) }
                 }
             }.build(), MediaSession.ConnectionResult.DEFAULT_PLAYER_COMMANDS)
-        else MediaSession.ConnectionResult.reject()
-    }
     override fun onCustomCommand(session: MediaSession, controller: MediaSession.ControllerInfo,
         customCommand: SessionCommand, args: Bundle): ListenableFuture<SessionResult> {
         BrinkMediaActionCommands.parse(customCommand.customAction)?.let { action ->
@@ -100,7 +105,8 @@ internal class BrinkAutoLibraryCallback(
         parentId: String, page: Int, pageSize: Int, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
         library {
             val setup = if (parentId == BrinkAutoBrowseRepository.ROOT) BrinkCarSetup.error(context) else null
-            if (setup != null) LibraryResult.ofError(setup) else LibraryResult.ofItemList(repository.children(parentId), params)
+            if (setup != null) LibraryResult.ofError(setup)
+            else LibraryResult.ofItemList(brinkBrowserPage(repository.children(parentId), page, pageSize), params)
         }
     override fun onGetItem(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         mediaId: String): ListenableFuture<LibraryResult<MediaItem>> = library {
@@ -108,17 +114,25 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onSubscribe(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         parentId: String, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<Void>> {
-        if (subscriptions.size >= 32 && parentId !in subscriptions) return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_BAD_VALUE))
-        subscriptions.add(parentId)
+        val parents = subscriptions.getOrPut(browser) { linkedSetOf() }
+        if (parents.size >= 32 && parentId !in parents) return Futures.immediateFuture(LibraryResult.ofError(SessionError.ERROR_BAD_VALUE))
+        parents.add(parentId)
         session.notifyChildrenChanged(browser, parentId, Int.MAX_VALUE, params)
         return Futures.immediateFuture(LibraryResult.ofVoid(params))
     }
     override fun onUnsubscribe(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         parentId: String): ListenableFuture<LibraryResult<Void>> {
-        subscriptions.remove(parentId); return Futures.immediateFuture(LibraryResult.ofVoid())
+        subscriptions[browser]?.let { parents ->
+            parents.remove(parentId)
+            if (parents.isEmpty()) subscriptions.remove(browser)
+        }
+        return Futures.immediateFuture(LibraryResult.ofVoid())
+    }
+    override fun onDisconnected(session: MediaSession, controller: MediaSession.ControllerInfo) {
+        subscriptions.remove(controller)
     }
     fun notifyChanged(session: MediaLibraryService.MediaLibrarySession) {
-        subscriptions.forEach { session.notifyChildrenChanged(it, Int.MAX_VALUE, null) }
+        subscriptions.values.flatten().distinct().forEach { session.notifyChildrenChanged(it, Int.MAX_VALUE, null) }
     }
     override fun onSearch(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         query: String, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<Void>> {
@@ -134,13 +148,13 @@ internal class BrinkAutoLibraryCallback(
     }
     override fun onGetSearchResult(session: MediaLibraryService.MediaLibrarySession, browser: MediaSession.ControllerInfo,
         query: String, page: Int, pageSize: Int, params: MediaLibraryService.LibraryParams?): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> =
-        library { LibraryResult.ofItemList(repository.search(query), params) }
+        library { LibraryResult.ofItemList(brinkBrowserPage(repository.search(query), page, pageSize), params) }
     private fun valid(epoch: Long, intent: Long, request: Long): Boolean = request == generation &&
         Policy.canApply(epoch, BrinkStorage.restoreEpoch(), intent, intentVersion(), BrinkStorage.restoring, closing())
     private suspend fun resolved(items: List<MediaItem>, own: Boolean, stillCurrent: () -> Boolean): List<MediaItem> {
         val query = items.firstOrNull()?.requestMetadata?.searchQuery
         if (!query.isNullOrBlank()) return BrinkPersistenceExecutor.submit {
-            repository.voice(query)
+            repository.voice(query, allowVideo = own)
         }.awaitAuto()
         require(own || items.size <= 100)
         require(items.isNotEmpty())
@@ -149,7 +163,7 @@ internal class BrinkAutoLibraryCallback(
         // chunks rather than truncating user data or monopolizing service checkpoints.
         for (chunk in items.chunked(100)) {
             check(stillCurrent()) { "Playback request superseded" }
-            result.addAll(BrinkPersistenceExecutor.submit { repository.resolve(chunk.map { it.mediaId }) }.awaitAuto())
+            result.addAll(BrinkPersistenceExecutor.submit { repository.resolve(chunk.map { it.mediaId }, allowVideo = own) }.awaitAuto())
             yield()
         }
         require(result.map { it.mediaId }.distinct().size == result.size)
@@ -192,32 +206,30 @@ internal class BrinkAutoLibraryCallback(
         scope.launch {
             try {
                 val items = resolved(mediaItems, own) { valid(epoch, intent, request) }
-                val plan = BrinkPersistenceExecutor.submit {
-                    require(startIndex == C.INDEX_UNSET || startIndex in items.indices)
-                    val index = if (startIndex == C.INDEX_UNSET) 0 else startIndex
-                    val position = if (startPositionMs == C.TIME_UNSET) {
-                        val saved = BrinkProgress(context).position(items[index].mediaId)
-                        val showId = items[index].mediaMetadata.extras?.getString("brink.showId")
-                        val intro = BrinkShowPreferencesStore(context).get(showId.orEmpty()).skipIntroSeconds
-                        BrinkShowPlaybackPolicy.initialPosition(saved, intro)
-                    } else startPositionMs.coerceAtLeast(0)
-                    MediaSession.MediaItemsWithStartPosition(items, index, position)
-                }.awaitAuto()
+                require(startIndex == C.INDEX_UNSET || startIndex in items.indices)
+                val index = if (startIndex == C.INDEX_UNSET) 0 else startIndex
+                val position = if (startPositionMs == C.TIME_UNSET) BrinkPersistenceExecutor.submit {
+                    val saved = BrinkProgress(context).position(items[index].mediaId)
+                    val showId = items[index].mediaMetadata.extras?.getString("brink.showId")
+                    val intro = BrinkShowPreferencesStore(context).get(showId.orEmpty()).skipIntroSeconds
+                    BrinkShowPlaybackPolicy.initialPosition(saved, intro)
+                }.awaitAuto() else startPositionMs.coerceAtLeast(0)
                 check(valid(epoch, intent, request)) { "Playback request superseded" }
-                result.set(plan)
+                result.set(MediaSession.MediaItemsWithStartPosition(items, index, position))
             } catch (failure: Exception) { result.setException(failure) }
         }
         return result
     }
     override fun onPlaybackResumption(mediaSession: MediaSession, controller: MediaSession.ControllerInfo,
-        playbackHasBeenResumed: Boolean): ListenableFuture<MediaSession.MediaItemsWithStartPosition> = resume()
-    internal fun resume(): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+        playbackHasBeenResumed: Boolean): ListenableFuture<MediaSession.MediaItemsWithStartPosition> =
+        resume(allowVideo = !mediaSession.isAutomotiveController(controller) && !mediaSession.isAutoCompanionController(controller))
+    internal fun resume(allowVideo: Boolean = true): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
         val request = ++generation
         val epoch = BrinkStorage.restoreEpoch(); val intent = intentVersion()
         val result = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
-        scope.launch {
+        val job = scope.launch {
             try {
-                val plan = requireNotNull(restorePlan().awaitAuto()) { "Nothing to resume" }
+                val plan = requireNotNull(restorePlan(allowVideo).awaitAuto()) { "Nothing to resume" }
                 check(valid(epoch, intent, request) && plan.restoreEpoch == epoch &&
                     plan.revision.playback == BrinkStorage.playbackRevision().playback &&
                     plan.revision.progress == BrinkStorage.playbackRevision().progress) { "Resume request superseded" }
@@ -231,10 +243,20 @@ internal class BrinkAutoLibraryCallback(
                 check(valid(epoch, intent, request) && plan.revision.playback == BrinkStorage.playbackRevision().playback &&
                     plan.revision.progress == BrinkStorage.playbackRevision().progress) { "Resume request superseded" }
                 result.set(MediaSession.MediaItemsWithStartPosition(items, 0, plan.positionMs))
-            } catch (failure: Exception) { result.setException(failure) }
+            } catch (cancelled: CancellationException) { result.cancel(false); throw cancelled }
+            catch (failure: Exception) { result.setException(failure) }
         }
+        result.addListener({ if (result.isCancelled) job.cancel() }, { it.run() })
         return result
     }
+}
+
+/** The car's explicit More nodes remain children and are covered by Media3 pagination too. */
+internal fun <T> brinkBrowserPage(rows: List<T>, page: Int, pageSize: Int): List<T> {
+    require(page >= 0 && pageSize > 0)
+    val start = page.toLong() * pageSize
+    if (start >= rows.size) return emptyList()
+    return rows.subList(start.toInt(), minOf(start + pageSize, rows.size.toLong()).toInt())
 }
 private suspend fun <T> CompletableFuture<T>.awaitAuto(): T = suspendCancellableCoroutine { continuation ->
     whenComplete { value, failure -> if (continuation.isActive) {

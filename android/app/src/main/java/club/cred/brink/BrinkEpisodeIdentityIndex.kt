@@ -42,14 +42,15 @@ internal class BrinkEpisodeIdentityIndex private constructor(
         val row = ContentValues().apply { put("kind", kind); put("identity_key", key); put("ordinal", ordinal); put("episode_id", id) }
         if (database.insertWithOnConflict("identities", null, row, SQLiteDatabase.CONFLICT_IGNORE) != -1L) account(key.length + id.length)
     }
-    private fun append(page: List<Episode>, startOrdinal: Long) {
+    private data class Identity(val id: String, val audio: String, val guid: String)
+
+    private fun append(page: List<Identity>, startOrdinal: Long) {
         require(page.size <= 128) { "Episode identities must be read in bounded pages" }
         check()
         database.beginTransaction()
         try {
             page.forEachIndexed { index, episode ->
                 check()
-                require(episode.showId == original.id) { "Identity belongs to another podcast" }
                 val ordinal = startOrdinal + index
                 addId(episode.id)
                 addKey(0, episode.audio, ordinal, episode.id)
@@ -133,7 +134,8 @@ internal class BrinkEpisodeIdentityIndex private constructor(
                 if (directory != null && workspaceName.matches(directory.name)) directory.deleteRecursively()
             } finally { directory?.let { activeDirectories.remove(it.absolutePath) } }
         }
-        fun buildSaved(context: Context, showId: String, checkActive: () -> Unit = {}): BrinkEpisodeIdentityIndex {
+        fun buildSaved(context: Context, showId: String, includeRecent: Boolean = true,
+            checkActive: () -> Unit = {}): BrinkEpisodeIdentityIndex {
             check(Looper.myLooper() != Looper.getMainLooper()) { "Episode identity indexing must run off main" }
             val app = context.applicationContext
             val epoch = BrinkStorage.restoreEpoch()
@@ -146,24 +148,21 @@ internal class BrinkEpisodeIdentityIndex private constructor(
             }
             current()
             val header = BrinkCatalogStore.header(app, showId)
-            val first = BrinkCatalogStore.showPreviewPage(app, showId, 0, 128)
+            val recent = if (includeRecent) BrinkCatalogStore.showPreviewPage(app, showId, 0, 128).episodes else emptyList()
             current()
-            val original = BrinkCatalogCodec.show(header, first.episodes)
-            val pages = sequence {
-                yield(first.episodes)
-                var offset = first.nextOffset
-                while (offset < first.total) {
-                    current()
-                    val page = BrinkCatalogStore.showPreviewPage(app, showId, offset, 128)
-                    current()
-                    check(page.nextOffset > offset && page.total == first.total) { "Saved podcast pages changed" }
-                    yield(page.episodes); offset = page.nextOffset
-                }
-            }
-            return build(app.cacheDir, original, pages, checkActive, ::current)
+            val original = BrinkCatalogCodec.show(header, recent)
+            val pages = BrinkCatalogStore.browseKeys(app, showId, ::current).map { Identity(it.id, it.audio, it.guid) }.chunked(128)
+            return buildIdentities(app.cacheDir, original, pages, checkActive, ::current, DISK_BYTES, METADATA_CHARS)
         }
         internal fun build(directory: File, original: Show, pages: Sequence<List<Episode>>, checkActive: () -> Unit = {},
-            checkSource: () -> Unit = {}, maxDiskBytes: Long = DISK_BYTES, maxMetadataChars: Int = METADATA_CHARS): BrinkEpisodeIdentityIndex {
+            checkSource: () -> Unit = {}, maxDiskBytes: Long = DISK_BYTES, maxMetadataChars: Int = METADATA_CHARS): BrinkEpisodeIdentityIndex =
+            buildIdentities(directory, original, pages.map { page -> page.map {
+                require(it.showId == original.id) { "Identity belongs to another podcast" }
+                Identity(it.id, it.audio, it.guid)
+            } }, checkActive, checkSource, maxDiskBytes, maxMetadataChars)
+
+        private fun buildIdentities(directory: File, original: Show, pages: Sequence<List<Identity>>, checkActive: () -> Unit,
+            checkSource: () -> Unit, maxDiskBytes: Long, maxMetadataChars: Int): BrinkEpisodeIdentityIndex {
             require(maxDiskBytes in 8192..DISK_BYTES && maxMetadataChars in 1..METADATA_CHARS)
             checkActive(); checkSource()
             val file = File(workspace(directory), "identities.db")

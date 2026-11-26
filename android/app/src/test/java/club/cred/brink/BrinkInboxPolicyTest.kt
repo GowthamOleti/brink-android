@@ -60,19 +60,23 @@ class BrinkInboxPolicyTest {
         assertEquals(listOf("daily-3", "daily-5", "weekly", "daily-6", "daily-7", "daily-8"), hero.map { it.id })
     }
 
-    @Test fun continueListeningUsesDurableResumeBankAndKeepsCurrentFirst() {
+    @Test fun continueListeningUsesDurableResumeBankAndExcludesTheCurrentEpisode() {
         val episodes = (0..510).map { episode("$it") }
         val resumes = episodes.associate { it.id to entry(it.id, 100, it.id.toLong()) }
-        val result = BrinkInboxPolicy.continueListening(episodes, resumes, setOf("510"), "0", 1)
-        assertEquals("0", result.first().id)
+        val catalog = episodes.associateBy(Episode::id)
+        val result = BrinkInboxPolicy.continueListening(resumes, setOf("510"), setOf("508"), "509", catalog,
+            BrinkInboxPolicy.CONTINUE_RAIL_LIMIT)
+        assertEquals("507", result.first().id)
         assertEquals(8, result.size)
-        assertEquals("509", result[1].id)
-        assertFalse(result.any { it.id == "510" })
+        val full = BrinkInboxPolicy.continueListening(resumes, setOf("510"), setOf("508"), "509", catalog)
+        assertEquals(result, full.take(8))
+        assertFalse(full.any { it.id in setOf("508", "509", "510") })
+        assertTrue(full.any { it.id == "0" })
     }
 
     @Test fun missingOrUnstartedResumeEntriesDoNotProducePlaceholderCards() {
         val resumes = mapOf("missing" to entry("missing", 100, 3), "A" to entry("A", 0, 2))
-        assertTrue(BrinkInboxPolicy.continueListening(listOf(episode("A")), resumes, emptySet(), null, 0).isEmpty())
+        assertTrue(BrinkInboxPolicy.continueListening(resumes, emptySet(), emptySet(), null, mapOf("A" to episode("A"))).isEmpty())
     }
 
     @Test fun datesUseDeviceZoneAndUnknownPublicationDatesStayInEarlierReleases() {
@@ -118,6 +122,68 @@ class BrinkInboxPolicyTest {
         val episodes = listOf(episode("regular", "regular"), episode("priority", "priority"))
         assertEquals(listOf("priority"), BrinkInboxPolicy.filter(episodes, "Priority", setOf("priority"),
             LocalDate.of(2026, 11, 9), ZoneId.of("UTC")).map { it.id })
+    }
+
+    @Test fun contentFacetsUseActualLengthAndShowGenreWithinTheCurrentScope() {
+        val short = episode("short", "tech").copy(durationSeconds = 1_799)
+        val long = episode("long", "news").copy(durationSeconds = 1_800)
+        val unknown = episode("unknown", "tech").copy(durationSeconds = 0)
+        val genres = mapOf("tech" to BrinkInboxFacet.Technology, "news" to BrinkInboxFacet.News)
+        val rows = listOf(short, long, unknown)
+        assertEquals(linkedMapOf(BrinkInboxFacet.Short to 1, BrinkInboxFacet.Long to 1,
+            BrinkInboxFacet.Technology to 2, BrinkInboxFacet.News to 1), BrinkInboxPolicy.facets(rows, genres))
+        assertTrue(BrinkInboxPolicy.facets(listOf(short, unknown), genres).isEmpty())
+        val starred = BrinkInboxPolicy.refine(rows, BrinkInboxRefinement.Starred, BrinkInboxFacet.Technology,
+            genres, emptySet(), setOf("long", "unknown"), emptyMap(), BrinkInboxSort.Shortest)
+        assertEquals(listOf("unknown"), starred.map { it.id })
+    }
+
+    @Test fun inboxWindowAndHiddenShowsLeaveTheUnderlyingCatalogUntouched() {
+        val today = LocalDate.of(2026, 11, 26)
+        val zone = ZoneId.of("Asia/Kolkata")
+        val newest = today.atStartOfDay(zone).toInstant().toEpochMilli()
+        val rows = listOf(episode("hidden", "hidden", newest), episode("played", date = newest),
+            episode("queued", date = newest), episode("playing", date = newest), episode("earlier", date = newest - 5 * 86_400_000),
+            episode("old", date = newest - 15 * 86_400_000))
+        val settings = BrinkInboxSettings(windowDays = 7, hidePlayed = true, hiddenShows = setOf("hidden"))
+        val window = BrinkInboxPolicy.window(rows, settings.windowDays, today, zone)
+        val available = BrinkInboxPolicy.available(window, settings, emptySet(), setOf("played"),
+            setOf("queued"), mapOf("playing" to entry("playing", 1_000, 1)), "playing")
+        assertEquals(listOf("playing", "earlier"), available.map { it.id })
+        assertEquals(6, rows.size)
+    }
+
+    @Test fun expectedReleasesUseStableWeekdaysAndKeepReleasedEpisodesSeparate() {
+        val today = LocalDate.of(2026, 11, 26)
+        val zone = ZoneId.of("Asia/Kolkata")
+        fun show(id: String, vararg daysAgo: Long): Show {
+            val episodes = daysAgo.map { day ->
+                episode("$id-$day", id, today.minusDays(day).atTime(8, 0).atZone(zone).toInstant().toEpochMilli())
+            }
+            return Show(id, id, "", "", "", 0, episodes)
+        }
+        val shows = listOf(
+            show("today", 7, 14, 21, 28), show("released", 0, 7, 14, 21),
+            show("tomorrow", 6, 13, 20, 27), show("sparse", 7, 7, 14, 14),
+            show("stale", 21, 28, 35, 42), show("unfollowed", 7, 14, 21, 28),
+        )
+        val now = today.atTime(10, 0).atZone(zone).toInstant()
+        val result = BrinkExpectedReleasePolicy.schedule(shows, shows.map { it.id }.toSet() - "unfollowed", now, zone)
+        assertEquals(listOf("today"), result.expectedToday.map { it.showId })
+        assertEquals(listOf("released-0"), result.releasedToday.map { it.episodeId })
+        assertEquals(listOf("tomorrow"), result.expectedTomorrow.map { it.showId })
+    }
+
+    @Test fun aWeekdayFeedDoesNotPredictAnUnseenWeekend() {
+        val saturday = LocalDate.of(2026, 11, 28)
+        val zone = ZoneId.of("UTC")
+        val episodes = (1L..5L).map { day ->
+            episode("news-$day", "news", saturday.minusDays(day).atStartOfDay(zone).toInstant().toEpochMilli())
+        }
+        val news = Show("news", "News", "", "", "", 0, episodes)
+        val result = BrinkExpectedReleasePolicy.schedule(listOf(news), setOf("news"), saturday.atStartOfDay(zone).toInstant(), zone)
+        assertTrue(result.expectedToday.isEmpty())
+        assertTrue(result.expectedTomorrow.isEmpty())
     }
 
 }

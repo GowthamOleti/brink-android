@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Iniciar sesión con Apple</string>
+    <string name="brink_apple_access_title">Brink+ del iPhone</string>
+    <string name="brink_apple_access_detail">Usa la misma cuenta de Apple que usas para iniciar sesión en Brink en el iPhone.</string>
+    <string name="brink_apple_access_active">Brink+ restaurado</string>
+    <string name="brink_apple_access_no_purchase">No hay ninguna compra de Brink+ vinculada. En el iPhone, abre el perfil y elige «Use Brink+ on Android». Después, comprueba el acceso aquí.</string>
+    <string name="brink_apple_access_check">Comprobar acceso a Brink+</string>
+    <string name="brink_apple_access_checking">Comprobando Brink+…</string>
+    <string name="brink_apple_access_sign_out">Cerrar sesión de Apple en Brink</string>
+    <string name="brink_apple_sign_in_waiting">Termina de iniciar sesión con Apple en el navegador y vuelve a Brink.</string>
+    <string name="brink_apple_sign_in_retry">No se completó el inicio de sesión con Apple. Inténtalo de nuevo.</string>
+    <string name="brink_apple_sign_in_unavailable">El inicio de sesión con Apple no está disponible en este momento. Inténtalo de nuevo.</string>
+    <string name="brink_apple_sign_in_expired">Tu sesión de Brink ha caducado. Vuelve a iniciar sesión con Apple.</string>
+    <string name="brink_apple_access_unavailable">Brink no pudo comprobar tu compra. Inténtalo de nuevo cuando tengas conexión.</string>
+    <string name="brink_iphone_backup_reading">Leyendo la copia de seguridad del iPhone…</string>
+    <string name="brink_iphone_backup_import">Importar copia de seguridad del iPhone</string>
+    <string name="brink_iphone_backup_detail">Elige el archivo .brinkbackup que exportaste desde Brink en el iPhone.</string>
+    <string name="brink_iphone_backup_confirm">¿Importar esta biblioteca del iPhone?</string>
+    <string name="brink_iphone_backup_summary">Contenido de la copia — programas: %1$d, episodios: %2$d, listas: %3$d, marcadores: %4$d. Los elementos importados se añadirán a tu biblioteca. Puedes volver a descargar los archivos de audio.</string>
+</resources>

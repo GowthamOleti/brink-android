@@ -92,6 +92,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.exoplayer.hls)
     implementation("androidx.media3:media3-database:1.11.1")
     implementation(libs.androidx.media3.session)
     // Cast stays inert here (no OPTIONS_PROVIDER meta-data): BrinkCast falls back to the local player.

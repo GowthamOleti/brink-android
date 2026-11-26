@@ -3,18 +3,23 @@ package club.cred.brink
 import android.app.DownloadManager
 import android.content.Context
 import android.net.Uri
+import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
+import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.MediaSource
 import java.util.Locale
 
 /** Pure admission policy: only the requested episode's completed, readable local copy may win. */
 internal object BrinkMediaSourcePolicy {
     fun resolve(original: String, episodeId: String?, copy: OfflineDownload?, readable: (String) -> Boolean): String {
         val scheme = original.substringBefore(':', "").lowercase(Locale.ROOT)
-        if (scheme !in setOf("http", "https") || episodeId.isNullOrBlank() || copy == null || copy.episodeId != episodeId ||
+        if (scheme !in setOf("http", "https") || BrinkPublisherVideo.isHls(original) || episodeId.isNullOrBlank() ||
+            copy == null || copy.episodeId != episodeId ||
             copy.status != DownloadManager.STATUS_SUCCESSFUL) return original
         val local = copy.localUri ?: return original
         if (local.substringBefore(':', "").lowercase(Locale.ROOT) !in setOf("content", "file")) return original
@@ -26,29 +31,52 @@ internal object BrinkMediaSourcePolicy {
 @androidx.annotation.OptIn(markerClass = [UnstableApi::class])
 internal class BrinkMediaSourceResolver(
     private val download: (String) -> OfflineDownload?,
+    /** Episode ID and whether it now plays from a local copy. Loader thread; must be cheap. */
+    private val onResolved: (String, Boolean) -> Unit = { _, _ -> },
     private val readable: (Uri) -> Boolean,
 ) : ResolvingDataSource.Resolver {
     override fun resolveDataSpec(dataSpec: DataSpec): DataSpec {
         val id = dataSpec.key
-        if (id.isNullOrBlank() || dataSpec.uri.scheme?.lowercase() !in setOf("http", "https")) return dataSpec
+        if (id.isNullOrBlank()) return dataSpec
+        if (dataSpec.uri.scheme?.lowercase() !in setOf("http", "https")) { report(id, true); return dataSpec }
+        val url = dataSpec.uri.toString()
+        if (BrinkPublisherVideo.isHls(url)) { report(id, false); return dataSpec }
         val copy = try { download(id) } catch (_: Exception) { null }
-        val resolved = BrinkMediaSourcePolicy.resolve(dataSpec.uri.toString(), id, copy) { location ->
+        val resolved = BrinkMediaSourcePolicy.resolve(url, id, copy) { location ->
             try { readable(Uri.parse(location)) } catch (_: Exception) { false }
         }
+        report(id, resolved != url)
         // withUri preserves byte position/length, request headers, flags and the episode cache key.
-        return if (resolved == dataSpec.uri.toString()) dataSpec else dataSpec.withUri(Uri.parse(resolved))
+        return if (resolved == url) dataSpec else dataSpec.withUri(Uri.parse(resolved))
     }
 
+    private fun report(id: String, local: Boolean) { try { onResolved(id, local) } catch (_: Exception) {} }
+
     companion object {
-        fun factory(context: Context): DefaultMediaSourceFactory {
+        fun factory(context: Context, downloads: Lazy<BrinkDownloads>,
+            onResolved: (String, Boolean) -> Unit = { _, _ -> }): MediaSource.Factory {
             val app = context.applicationContext
-            val downloads by lazy { BrinkDownloads(app) }
             val resolver = BrinkMediaSourceResolver(
-                download = { id -> downloads.lookup(id) },
+                download = { id -> downloads.value.completedCopy(id) },
+                onResolved = onResolved,
                 readable = { uri -> app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { true } ?: false },
             )
-            return DefaultMediaSourceFactory(ResolvingDataSource.Factory(BrinkAudioCache.factory(app, DefaultDataSource.Factory(app)), resolver), BrinkExtractors)
-                .setLoadErrorHandlingPolicy(club.cred.brink.thirdparty.BrinkPocketCastsLoadErrorHandlingPolicy())
+            val upstream = DefaultDataSource.Factory(app)
+            val errorPolicy = club.cred.brink.thirdparty.BrinkPocketCastsLoadErrorHandlingPolicy()
+            val progressive = DefaultMediaSourceFactory(
+                ResolvingDataSource.Factory(BrinkAudioCache.factory(app, upstream), resolver), BrinkExtractors)
+                .setLoadErrorHandlingPolicy(errorPolicy)
+            // Fetch manifests, segment URLs and keys over HTTP without using the progressive cache or local files.
+            val hls = HlsMediaSource.Factory(DefaultHttpDataSource.Factory())
+                .setLoadErrorHandlingPolicy(errorPolicy)
+            return object : MediaSource.Factory by progressive {
+                override fun createMediaSource(mediaItem: MediaItem): MediaSource {
+                    val source = mediaItem.localConfiguration
+                    return if (source != null && BrinkPublisherVideo.isHls(source.uri.toString(), source.mimeType.orEmpty()))
+                        hls.createMediaSource(mediaItem)
+                    else progressive.createMediaSource(mediaItem)
+                }
+            }
         }
     }
 }

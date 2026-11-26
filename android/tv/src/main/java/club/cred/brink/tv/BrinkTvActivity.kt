@@ -5,14 +5,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.activity.viewModels
 import androidx.compose.runtime.*
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import club.cred.brink.BrinkAutoPlaySource
 import club.cred.brink.BrinkExternalLaunchIntents
 import club.cred.brink.BrinkShortcutTarget
 import club.cred.brink.BrinkViewModel
 import club.cred.brink.Episode
+import kotlinx.coroutines.launch
 
 /** One TV back stack entry. Episodes carry only the lightweight preview, never notes bodies. */
 internal sealed interface TvRoute {
@@ -32,12 +36,13 @@ internal sealed interface TvRoute {
  */
 class BrinkTvActivity : ComponentActivity() {
     private var launch by mutableStateOf<TvRoute?>(null)
+    private val model: BrinkViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) launch = route(intent)
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
         setContent {
-            val model: BrinkViewModel = viewModel()
             val state by model.state.collectAsStateWithLifecycle()
             val stack = remember { mutableStateListOf<TvRoute>(TvRoute.Home) }
             val pending = launch

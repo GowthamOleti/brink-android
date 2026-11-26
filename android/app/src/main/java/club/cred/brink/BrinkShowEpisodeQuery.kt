@@ -36,10 +36,172 @@ internal data class BrinkShowEpisodePage(
     val nextCursor: BrinkShowEpisodeCursor?, val sourceGeneration: Long,
 )
 
-/** Exact full-show ordering with <=128 input previews and <=40 retained previews, on a worker. */
+/** The show UI pages over existing previews. Its index owns primitive offsets, not copies of episodes. */
 internal object BrinkShowEpisodeQueries {
-    const val PAGE_SIZE = 40
-    private data class Entry(val episode: Episode, val key: BrinkShowEpisodeKey)
+    const val PAGE_SIZE = BrinkEpisodePaging.PAGE_SIZE
+    internal data class Entry(val episode: Episode, val key: BrinkShowEpisodeKey)
+
+    /** The scroll list can address stable row keys without keeping episode previews in memory. */
+    internal class BrowseIndex(private val rows: List<BrinkShowEpisodeKey>,
+        private val grouping: BrinkShowEpisodeGrouping, val sourceCount: Int, val generation: Long) {
+        private val headers = if (grouping == BrinkShowEpisodeGrouping.None) emptyList() else
+            rows.indices.filter { it == 0 || rows[it].group != rows[it - 1].group }
+        val count: Int get() = rows.size
+        fun idAt(position: Int) = rows[position].id
+        fun rowCount(episodeCount: Int) = episodeCount + lowerBound(headers.size) { headers[it] >= episodeCount }
+        private fun headerAt(row: Int) = lowerBound(headers.size) { headers[it] + it >= row }
+        fun episodePosition(row: Int): Int {
+            val header = headerAt(row)
+            return (row - header).coerceIn(0, count)
+        }
+        fun rowLabel(row: Int): String? {
+            val header = headerAt(row)
+            return if (header < headers.size && headers[header] + header == row) label(grouping, rows[headers[header]].group) else null
+        }
+        fun rowKey(row: Int): String {
+            val header = headerAt(row)
+            return if (header < headers.size && headers[header] + header == row)
+                "group:${grouping.name}:${rows[headers[header]].group}" else "episode:${idAt(row - header)}"
+        }
+    }
+
+    fun browseIndex(request: BrinkShowEpisodeQuery, source: Sequence<BrinkEpisodeBrowseKey>, context: BrinkShowEpisodeQueryContext,
+        generation: Long, checkActive: () -> Unit): BrowseIndex {
+        var sourceCount = 0
+        val (sort, grouping) = request.display
+        val keys = source.mapNotNull { row ->
+            checkActive(); sourceCount++
+            if (!BrinkShowEpisodeFilter.includes(request.filter, row.id, context.completed, context.archived,
+                    context.liked, if (row.id in context.inProgress) 1 else 0)) return@mapNotNull null
+            val number = number(sort, row.publishedAt, row.durationSeconds)
+            val title = if (sort == BrinkShowEpisodeSort.TitleAscending || sort == BrinkShowEpisodeSort.TitleDescending) row.title else ""
+            BrinkShowEpisodeKey(group(row.id, row.seasonNumber, grouping, context), known(sort, number, title), number, title, row.id)
+        }.toMutableList()
+        keys.sortWith { a, b -> checkActive(); compare(a, b, sort) }
+        return BrowseIndex(keys, grouping, sourceCount, generation)
+    }
+
+    internal class Index internal constructor(private val request: BrinkShowEpisodeQuery,
+        private val episodes: List<Episode>, private val order: IntArray, val count: Int,
+        private val groupAt: (Episode) -> Long, private val headerOffsets: IntArray, private val generation: Long) {
+        fun episodeAt(position: Int): Episode = episodes[order[position]]
+
+        private fun keyAt(position: Int): BrinkShowEpisodeKey {
+            val episode = episodeAt(position)
+            return key(episode, request.display.sort, groupAt(episode))
+        }
+
+        fun page(cursor: BrinkShowEpisodeCursor?): BrinkShowEpisodePage {
+            val start = if (cursor == null) 0 else {
+                require(cursor.sourceGeneration == generation && cursor.queryToken == request.queryToken &&
+                    cursor.querySignature == request.signature) { "This show query changed; reload its first page" }
+                val index = lowerBound(count) { compare(keyAt(it), cursor.key, request.display.sort) >= 0 }
+                require(index < count && keyAt(index) == cursor.key) { "The show catalogue changed; reload its first page" }
+                index + 1
+            }
+            val end = minOf(start + PAGE_SIZE, count)
+            val entries = (start until end).map { Entry(episodeAt(it), keyAt(it)) }
+            return result(request, entries, count, end < count, generation)
+        }
+
+        fun rowCount(episodeCount: Int): Int {
+            require(episodeCount in 0..count)
+            return episodeCount + lowerBound(headerOffsets.size) { headerOffsets[it] >= episodeCount }
+        }
+
+        // A header precedes its first episode. Add its ordinal to convert an episode offset to a row offset.
+        private fun headerAtOrAfter(row: Int) = lowerBound(headerOffsets.size) { headerOffsets[it] + it >= row }
+
+        fun rowEpisode(row: Int): Episode? {
+            val header = headerAtOrAfter(row)
+            if (header < headerOffsets.size && headerOffsets[header] + header == row) return null
+            return episodeAt(row - header)
+        }
+
+        fun rowKey(row: Int): String {
+            val header = headerAtOrAfter(row)
+            return if (header < headerOffsets.size && headerOffsets[header] + header == row)
+                "group:${request.display.grouping.name}:${groupAt(episodeAt(headerOffsets[header]))}"
+            else "episode:${episodeAt(row - header).id}"
+        }
+
+        fun rowLabel(row: Int): String? {
+            val header = headerAtOrAfter(row)
+            return if (header < headerOffsets.size && headerOffsets[header] + header == row)
+                label(request.display.grouping, groupAt(episodeAt(headerOffsets[header])))
+            else null
+        }
+    }
+
+    fun index(request: BrinkShowEpisodeQuery, episodes: List<Episode>, context: BrinkShowEpisodeQueryContext,
+        generation: Long, checkActive: () -> Unit): Index {
+        val display = request.display
+        var order = IntArray(if (request.filter == "Episodes") episodes.size else minOf(episodes.size, 256))
+        var count = 0
+        var sorted = true
+        val groupAt: (Episode) -> Long = { group(it, display.grouping, context) }
+        fun compareOffsets(left: Int, right: Int): Int {
+            val a = episodes[left]
+            val b = episodes[right]
+            val grouping = if (display.grouping == BrinkShowEpisodeGrouping.None) 0 else groupAt(a).compareTo(groupAt(b))
+            return if (grouping != 0) grouping else compareEpisodes(a, b, display.sort)
+        }
+        for (offset in episodes.indices) {
+            checkActive()
+            if (!includes(request, episodes[offset], context)) continue
+            if (sorted && count > 0 && compareOffsets(order[count - 1], offset) > 0) sorted = false
+            if (count == order.size) order = order.copyOf(minOf(episodes.size.toLong(), count * 2L).toInt())
+            order[count++] = offset
+        }
+        if (!sorted) {
+            val scratch = IntArray(count)
+            sortOffsets(order, scratch, 0, count, ::compareOffsets, checkActive)
+        }
+        val headers = if (display.grouping == BrinkShowEpisodeGrouping.None || count == 0) IntArray(0) else {
+            var offsets = IntArray(minOf(count, 16))
+            var size = 0
+            var previous = 0L
+            for (position in 0 until count) {
+                checkActive()
+                val group = groupAt(episodes[order[position]])
+                if (position == 0 || group != previous) {
+                    if (size == offsets.size) offsets = offsets.copyOf(minOf(count.toLong(), size * 2L).toInt())
+                    offsets[size++] = position
+                    previous = group
+                }
+            }
+            offsets.copyOf(size)
+        }
+        return Index(request, episodes, order, count, groupAt, headers, generation)
+    }
+
+    private inline fun lowerBound(size: Int, atOrAfter: (Int) -> Boolean): Int {
+        var first = 0
+        var end = size
+        while (first < end) {
+            val middle = first + (end - first) / 2
+            if (atOrAfter(middle)) end = middle else first = middle + 1
+        }
+        return first
+    }
+
+    private fun sortOffsets(order: IntArray, scratch: IntArray, start: Int, end: Int,
+        compare: (Int, Int) -> Int, checkActive: () -> Unit) {
+        if (end - start < 2) return
+        val middle = start + (end - start) / 2
+        sortOffsets(order, scratch, start, middle, compare, checkActive)
+        sortOffsets(order, scratch, middle, end, compare, checkActive)
+        if (compare(order[middle - 1], order[middle]) <= 0) return
+        var left = start
+        var right = middle
+        for (position in start until end) {
+            checkActive()
+            scratch[position] = if (right == end || left < middle && compare(order[left], order[right]) <= 0) {
+                order[left++]
+            } else order[right++]
+        }
+        scratch.copyInto(order, start, start, end)
+    }
 
     fun page(
         request: BrinkShowEpisodeQuery,
@@ -74,11 +236,7 @@ internal object BrinkShowEpisodeQueries {
             require(generation == page.generation && total == page.total) { "The show catalogue changed while loading" }
             for (episode in page.episodes) {
                 checkActive()
-                require(!episode.detailsLoaded && episode.notesHtml.isEmpty() && episode.chapters.isEmpty()) {
-                    "Show browsing requires lightweight previews"
-                }
-                if (!BrinkShowEpisodeFilter.includes(request.filter, episode.id, context.completed, context.archived,
-                        context.liked, if (episode.id in context.inProgress) 1 else 0)) continue
+                if (!includes(request, episode, context)) continue
                 matchingCount++
                 val entry = Entry(episode, key(episode, request.display, context))
                 if (cursor != null && compare(entry.key, cursor.key, request.display.sort) <= 0) continue
@@ -90,15 +248,27 @@ internal object BrinkShowEpisodeQueries {
         } while (offset < requireNotNull(total))
         checkActive()
         val ordered = retained.toList().sortedWith(comparator)
+        return result(request, ordered, matchingCount, afterCursorCount > ordered.size, requireNotNull(generation))
+    }
+
+    private fun includes(request: BrinkShowEpisodeQuery, episode: Episode, context: BrinkShowEpisodeQueryContext): Boolean {
+        require(!episode.detailsLoaded && episode.notesHtml.isEmpty() && episode.chapters.isEmpty()) {
+            "Show browsing requires lightweight previews"
+        }
+        return BrinkShowEpisodeFilter.includes(request.filter, episode.id, context.completed, context.archived,
+            context.liked, if (episode.id in context.inProgress) 1 else 0)
+    }
+
+    private fun result(request: BrinkShowEpisodeQuery, ordered: List<Entry>, matchingCount: Int,
+        hasMore: Boolean, generation: Long): BrinkShowEpisodePage {
         val episodes = ordered.map { it.episode }
         val groups = ordered.groupBy { it.key.group }.map { (group, members) ->
             BrinkShowEpisodeGroup("${request.display.grouping.name}:$group", label(request.display.grouping, group), members.map { it.episode })
         }
-        val sourceGeneration = requireNotNull(generation)
-        val next = ordered.lastOrNull()?.takeIf { afterCursorCount > ordered.size }?.let {
-            BrinkShowEpisodeCursor(sourceGeneration, request.queryToken, it.key, request.signature)
+        val next = ordered.lastOrNull()?.takeIf { hasMore }?.let {
+            BrinkShowEpisodeCursor(generation, request.queryToken, it.key, request.signature)
         }
-        return BrinkShowEpisodePage(episodes, groups, matchingCount, next, sourceGeneration)
+        return BrinkShowEpisodePage(episodes, groups, matchingCount, next, generation)
     }
 
     /**
@@ -144,37 +314,63 @@ internal object BrinkShowEpisodeQueries {
         return (after ?: first)?.first
     }
 
-    private fun key(episode: Episode, display: BrinkShowDisplaySettings, context: BrinkShowEpisodeQueryContext): BrinkShowEpisodeKey {
-        val group = when (display.grouping) {
+    private fun group(episode: Episode, grouping: BrinkShowEpisodeGrouping, context: BrinkShowEpisodeQueryContext): Long =
+        group(episode.id, episode.seasonNumber, grouping, context)
+
+    private fun group(id: String, season: Int?, grouping: BrinkShowEpisodeGrouping, context: BrinkShowEpisodeQueryContext): Long =
+        when (grouping) {
             BrinkShowEpisodeGrouping.None -> 0L
-            BrinkShowEpisodeGrouping.Downloaded -> if (episode.id in context.downloaded) 0L else 1L
-            BrinkShowEpisodeGrouping.Unplayed -> if (episode.id !in context.completed) 0L else 1L
-            BrinkShowEpisodeGrouping.Liked -> if (episode.id in context.liked) 0L else 1L
-            BrinkShowEpisodeGrouping.Season -> episode.seasonNumber?.takeIf { it > 0 }?.toLong() ?: Long.MAX_VALUE
+            BrinkShowEpisodeGrouping.Downloaded -> if (id in context.downloaded) 0L else 1L
+            BrinkShowEpisodeGrouping.Unplayed -> if (id !in context.completed) 0L else 1L
+            BrinkShowEpisodeGrouping.Liked -> if (id in context.liked) 0L else 1L
+            BrinkShowEpisodeGrouping.Season -> season?.takeIf { it > 0 }?.toLong() ?: Long.MAX_VALUE
         }
-        val number = when (display.sort) {
-            BrinkShowEpisodeSort.Newest, BrinkShowEpisodeSort.Oldest -> episode.publishedAt
-            BrinkShowEpisodeSort.Shortest, BrinkShowEpisodeSort.Longest -> episode.durationSeconds
+    private fun number(episode: Episode, sort: BrinkShowEpisodeSort): Long =
+        number(sort, episode.publishedAt, episode.durationSeconds)
+
+    private fun number(sort: BrinkShowEpisodeSort, publishedAt: Long, duration: Long): Long =
+        when (sort) {
+            BrinkShowEpisodeSort.Newest, BrinkShowEpisodeSort.Oldest -> publishedAt
+            BrinkShowEpisodeSort.Shortest, BrinkShowEpisodeSort.Longest -> duration
             else -> 0L
         }
-        val known = when (display.sort) {
-            BrinkShowEpisodeSort.TitleAscending, BrinkShowEpisodeSort.TitleDescending -> episode.title.isNotBlank()
-            else -> number > 0
-        }
-        return BrinkShowEpisodeKey(group, known, number, episode.title, episode.id)
+
+    private fun known(sort: BrinkShowEpisodeSort, number: Long, title: String): Boolean = when (sort) {
+        BrinkShowEpisodeSort.TitleAscending, BrinkShowEpisodeSort.TitleDescending -> title.isNotBlank()
+        else -> number > 0
+    }
+
+    private fun key(episode: Episode, display: BrinkShowDisplaySettings, context: BrinkShowEpisodeQueryContext): BrinkShowEpisodeKey =
+        key(episode, display.sort, group(episode, display.grouping, context))
+
+    private fun key(episode: Episode, sort: BrinkShowEpisodeSort, group: Long): BrinkShowEpisodeKey {
+        val number = number(episode, sort)
+        return BrinkShowEpisodeKey(group, known(sort, number, episode.title), number, episode.title, episode.id)
+    }
+
+    private fun compareEpisodes(a: Episode, b: Episode, sort: BrinkShowEpisodeSort): Int {
+        val aNumber = number(a, sort)
+        val bNumber = number(b, sort)
+        return compareOrder(sort, known(sort, aNumber, a.title), known(sort, bNumber, b.title),
+            aNumber, bNumber, a.title, b.title, a.id, b.id)
     }
 
     private fun compare(a: BrinkShowEpisodeKey, b: BrinkShowEpisodeKey, sort: BrinkShowEpisodeSort): Int {
         val grouping = a.group.compareTo(b.group)
         if (grouping != 0) return grouping
-        if (a.known != b.known) return if (a.known) -1 else 1
-        val order = if (!a.known) 0 else when (sort) {
-            BrinkShowEpisodeSort.Newest, BrinkShowEpisodeSort.Longest -> b.number.compareTo(a.number)
-            BrinkShowEpisodeSort.Oldest, BrinkShowEpisodeSort.Shortest -> a.number.compareTo(b.number)
-            BrinkShowEpisodeSort.TitleAscending -> a.title.compareTo(b.title, ignoreCase = true)
-            BrinkShowEpisodeSort.TitleDescending -> b.title.compareTo(a.title, ignoreCase = true)
+        return compareOrder(sort, a.known, b.known, a.number, b.number, a.title, b.title, a.id, b.id)
+    }
+
+    private fun compareOrder(sort: BrinkShowEpisodeSort, aKnown: Boolean, bKnown: Boolean,
+        aNumber: Long, bNumber: Long, aTitle: String, bTitle: String, aId: String, bId: String): Int {
+        if (aKnown != bKnown) return if (aKnown) -1 else 1
+        val order = if (!aKnown) 0 else when (sort) {
+            BrinkShowEpisodeSort.Newest, BrinkShowEpisodeSort.Longest -> bNumber.compareTo(aNumber)
+            BrinkShowEpisodeSort.Oldest, BrinkShowEpisodeSort.Shortest -> aNumber.compareTo(bNumber)
+            BrinkShowEpisodeSort.TitleAscending -> aTitle.compareTo(bTitle, ignoreCase = true)
+            BrinkShowEpisodeSort.TitleDescending -> bTitle.compareTo(aTitle, ignoreCase = true)
         }
-        return if (order != 0) order else a.id.compareTo(b.id)
+        return if (order != 0) order else aId.compareTo(bId)
     }
 
     private fun label(grouping: BrinkShowEpisodeGrouping, group: Long): String? = when (grouping) {

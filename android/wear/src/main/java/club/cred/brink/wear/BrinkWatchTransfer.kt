@@ -1,6 +1,9 @@
 package club.cred.brink.wear
 
+import java.io.BufferedInputStream
 import java.io.Closeable
+import java.io.DataInputStream
+import java.io.EOFException
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
@@ -13,6 +16,7 @@ class BrinkWatchResponse(
     /** First byte of a 206 body parsed from Content-Range, or -1. */
     val rangeStart: Long,
     val body: InputStream,
+    val contentType: String? = null,
     private val onClose: () -> Unit = {},
 ) : Closeable {
     override fun close() { try { body.close() } finally { onClose() } }
@@ -31,6 +35,7 @@ sealed interface BrinkWatchTransferOutcome {
     data object TooLarge : BrinkWatchTransferOutcome
     data object NoSpace : BrinkWatchTransferOutcome
     data object Stopped : BrinkWatchTransferOutcome
+    data object StreamOnly : BrinkWatchTransferOutcome
     /** Retryable: HTTP status, mismatched range or a body shorter than announced. */
     data class Failed(val reason: String) : BrinkWatchTransferOutcome
 }
@@ -65,6 +70,12 @@ class BrinkWatchTransfer(
         val total = if (response.contentLength >= 0) start + response.contentLength else -1L
         if (total > maxBytes) { part.delete(); return BrinkWatchTransferOutcome.TooLarge }
         if (!hasSpace(if (total >= 0) total - start else SPACE_CHECK_BYTES)) return BrinkWatchTransferOutcome.NoSpace
+        val body = BufferedInputStream(response.body)
+        if (response.contentType.orEmpty().substringBefore(';').trim().lowercase(java.util.Locale.ROOT) in PLAYLIST_TYPES ||
+            (if (append) part.inputStream().buffered().use(::hasPlaylistHeader) else hasPlaylistHeader(body))) {
+            part.delete()
+            return BrinkWatchTransferOutcome.StreamOnly
+        }
         var written = 0L
         var reported = 0L
         var reportedAt = 0L
@@ -73,7 +84,7 @@ class BrinkWatchTransfer(
             val buffer = ByteArray(BUFFER)
             while (true) {
                 if (stopped()) return BrinkWatchTransferOutcome.Stopped
-                val read = response.body.read(buffer)
+                val read = body.read(buffer)
                 if (read < 0) break
                 written += read
                 if (start + written > maxBytes) { out.close(); part.delete(); return BrinkWatchTransferOutcome.TooLarge }
@@ -97,7 +108,20 @@ class BrinkWatchTransfer(
         return BrinkWatchTransferOutcome.Complete(size)
     }
 
+    private fun hasPlaylistHeader(input: BufferedInputStream): Boolean {
+        val prefix = ByteArray(PLAYLIST_HEADER.size)
+        input.mark(prefix.size)
+        return try {
+            DataInputStream(input).readFully(prefix)
+            prefix.contentEquals(PLAYLIST_HEADER)
+        } catch (_: EOFException) { false }
+        finally { input.reset() }
+    }
+
     private companion object {
+        val PLAYLIST_HEADER = "#EXTM3U".toByteArray(Charsets.US_ASCII)
+        val PLAYLIST_TYPES = setOf("application/vnd.apple.mpegurl", "application/x-mpegurl", "application/mpegurl",
+            "audio/mpegurl", "audio/x-mpegurl", "vnd.apple.mpegurl")
         const val BUFFER = 32 * 1024
         const val PROGRESS_BYTES = 512L * 1024
         const val PROGRESS_MS = 1_000L

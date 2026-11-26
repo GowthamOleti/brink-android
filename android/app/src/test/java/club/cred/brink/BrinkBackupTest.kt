@@ -81,4 +81,17 @@ class BrinkBackupTest {
         assertTrue(runCatching { validate(data) }.isFailure)
     }
 
+    @Test fun portableBackupValidatesEachPublisherVideoTransport() {
+        val data = fixture()
+        val episode = data.getJSONArray("catalog").getJSONObject(0).getJSONArray("episodes").getJSONObject(0)
+        episode.put("mimeType", "application/x-mpegurl").put("publisherHlsUrl", "https://video.example.com/stream")
+        validate(data)
+        episode.put("mimeType", "audio/mpegurl")
+        validate(data)
+        for (url in listOf("http://video.example.com/stream", "file:///private/manifest", "https://user@video.example.com/stream")) {
+            episode.put("publisherHlsUrl", url)
+            assertTrue(url, runCatching { validate(data) }.isFailure)
+        }
+    }
+
 }

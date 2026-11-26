@@ -22,18 +22,49 @@ class BrinkProgress(context: Context) {
     private val app = context.applicationContext
     private val prefs = BrinkStorage.preferences(app, "brink-progress")
 
-    /** Latest committed or in-flight revision; cheap enough for the UI's change polling. */
-    fun revision(): Long = lastRevision.takeIf { it >= 0 } ?: BrinkStorage.transaction(app) { current().revision }
+    fun revision(): Long = BrinkStorage.transaction(app) { currentMeta().revision }
 
     fun snapshot(): ListeningSnapshot = BrinkStorage.transaction(app) { current().snapshot }
 
-    fun position(id: String): Long = BrinkProgressPolicy.position(snapshot(), id)
+    internal fun completedIds(): Set<String> = BrinkStorage.stringSet(app, "brink-progress", "completed")
+
+    fun position(id: String): Long = BrinkStorage.transaction(app) {
+        currentMeta()
+        if (id in completedIds()) 0L
+        else BrinkStorage.progressTables(app, write = false) { BrinkProgressTable.resume(it, id)?.positionMs ?: 0 }
+    }
+
+    /** Playback startup adopts legacy rows before an automatic transition needs a WAL read. */
+    internal fun committedPosition(id: String): Long {
+        if (!tablesAuthoritative()) return position(id)
+        if (id in completedIds()) return 0L
+        val saved = BrinkStorage.readCommittedResume(id) ?: return position(id)
+        return if (id in completedIds()) 0L else saved
+    }
 
     /** [checkpoint] marks the playback service's periodic position save: rows only, no document rewrite. */
-    fun record(id: String, position: Long, elapsed: Long, completed: Boolean = false, checkpoint: Boolean = false) {
+    fun record(id: String, position: Long, elapsed: Long, completed: Boolean = false, checkpoint: Boolean = false,
+        publishCheckpoint: Boolean = false) {
         if (id.isBlank()) return
         BrinkStorage.transaction(app) {
-            write(BrinkProgressPolicy.record(current().snapshot, id, position, elapsed, completed, System.currentTimeMillis()), checkpoint)
+            val meta = currentMeta()
+            val (previous, first) = BrinkStorage.progressTables(app, write = false) { db ->
+                BrinkProgressTable.resume(db, id) to (BrinkProgressTable.historyHead(db) == id)
+            }
+            val entry = BrinkProgressPolicy.recordedEntry(id, previous, position, elapsed, System.currentTimeMillis())
+            val next = BrinkProgressTable.Meta(meta.revision + 1, BrinkProgressPolicy.plus(meta.totalMs, elapsed.coerceAtLeast(0)))
+            val statusChanged = completed && id !in completedIds()
+            val crossesZero = ((previous?.positionMs ?: 0L) > 0L) != (entry.positionMs > 0L)
+            val publish = !checkpoint || publishCheckpoint || !first || statusChanged || crossesZero
+            cached = null
+            BrinkStorage.progressTables(app, write = true, publish = publish) { db ->
+                BrinkProgressTable.record(db, entry, first)
+                BrinkProgressTable.setMeta(db, next)
+            }
+            if (statusChanged) check(prefs.edit().putStringSet("completed", completedIds() + id).commit()) { "Listening completion could not be saved" }
+            if (!checkpoint || statusChanged || !first || SystemClock.elapsedRealtime() - lastMirrorAt >= MIRROR_INTERVAL_MS) {
+                writeDocument(current().snapshot, next.revision)
+            }
         }
     }
 
@@ -66,6 +97,12 @@ class BrinkProgress(context: Context) {
         update { BrinkProgressPolicy.replay(it, id, System.currentTimeMillis()) }
     }
 
+    internal fun forgetPosition(id: String) = BrinkStorage.transaction(app) {
+        val old = current().snapshot
+        val updated = BrinkProgressPolicy.forgetPosition(old, id)
+        if (updated !== old) write(updated, checkpoint = true, mirrorDocument = false)
+    }
+
     /** Clearing the recent-history display must not erase independent saved positions. */
     fun clearHistory() { update { it.copy(history = emptyList(), totalMs = 0) } }
 
@@ -85,6 +122,13 @@ class BrinkProgress(context: Context) {
         write(transform(current().snapshot), checkpoint = false)
     }
 
+    /** The table is authoritative. Importing a library must not serialize all of its resume rows. */
+    internal fun fillFromIphone(transform: (ListeningSnapshot) -> ListeningSnapshot) = BrinkStorage.transaction(app) {
+        val previous = current().snapshot
+        val imported = transform(previous)
+        if (imported != previous) write(imported, checkpoint = false, mirrorDocument = false)
+    }
+
     /** Paired checkpoints write changed rows and completion only, never a whole-library JSON mirror. */
     internal fun applyPaired(id: String, position: Long, elapsed: Long, completed: Boolean, now: Long) = BrinkStorage.transaction(app) {
         write(BrinkProgressPolicy.paired(current().snapshot, id, position, elapsed, completed, now),
@@ -95,16 +139,21 @@ class BrinkProgress(context: Context) {
     private class Loaded(val key: Key, val snapshot: ListeningSnapshot) { val revision get() = key.revision }
 
     /** Inside a transaction: the authoritative snapshot, migrating a table-less document first. */
-    private fun current(): Loaded {
+    private fun currentMeta(): BrinkProgressTable.Meta {
         if (!tablesAuthoritative()) importDocument()
-        val meta = BrinkStorage.progressTables(app, write = false) { BrinkProgressTable.meta(it) } ?: return importDocument()
+        return BrinkStorage.progressTables(app, write = false) { BrinkProgressTable.meta(it) }
+            ?: importDocument().let { BrinkProgressTable.Meta(it.revision, it.snapshot.totalMs) }
+    }
+
+    private fun current(): Loaded {
+        val meta = currentMeta()
         val key = Key(BrinkStorage.databaseGeneration, BrinkStorage.restoreEpoch(), meta.revision)
         cached?.takeIf { it.key == key }?.let { return it }
         val snapshot = BrinkStorage.progressTables(app, write = false) { db ->
-            ListeningSnapshot(BrinkProgressTable.history(db), prefs.getStringSet("completed", emptySet()).orEmpty().toSet(), meta.totalMs,
+            ListeningSnapshot(BrinkProgressTable.history(db), completedIds(), meta.totalMs,
                 BrinkProgressTable.resumes(db))
         }
-        return Loaded(key, snapshot).also { cached = it; lastRevision = key.revision }
+        return Loaded(key, snapshot).also { cached = it }
     }
 
     private fun tablesAuthoritative(): Boolean =
@@ -162,14 +211,13 @@ class BrinkProgress(context: Context) {
     /** The rows now hold exactly [snapshot]; a rollback changes the meta revision, so this cannot go stale. */
     private fun remember(snapshot: ListeningSnapshot, revision: Long): Loaded =
         Loaded(Key(BrinkStorage.databaseGeneration, BrinkStorage.restoreEpoch(), revision),
-            snapshot.copy(history = snapshot.history.take(BrinkProgressPolicy.HISTORY_LIMIT))).also { cached = it; lastRevision = revision }
+            snapshot.copy(history = snapshot.history.take(BrinkProgressPolicy.HISTORY_LIMIT))).also { cached = it }
 
     internal companion object {
         const val MIRROR_INTERVAL_MS = 60_000L
         /** Process-wide: every BrinkProgress instance reads the same rows. */
         @Volatile private var cached: Loaded? = null
-        @Volatile private var lastRevision = -1L
         @Volatile private var lastMirrorAt = Long.MIN_VALUE / 2
-        internal fun clearMemory() { cached = null; lastRevision = -1; lastMirrorAt = Long.MIN_VALUE / 2 }
+        internal fun clearMemory() { cached = null; lastMirrorAt = Long.MIN_VALUE / 2 }
     }
 }

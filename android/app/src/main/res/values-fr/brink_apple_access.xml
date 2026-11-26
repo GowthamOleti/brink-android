@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Se connecter avec Apple</string>
+    <string name="brink_apple_access_title">Brink+ depuis l’iPhone</string>
+    <string name="brink_apple_access_detail">Utilisez le même compte Apple que pour vous connecter à Brink sur iPhone.</string>
+    <string name="brink_apple_access_active">Brink+ restauré</string>
+    <string name="brink_apple_access_no_purchase">Aucun achat Brink+ associé. Sur iPhone, ouvrez votre profil et choisissez « Use Brink+ on Android ». Vérifiez ensuite votre accès ici.</string>
+    <string name="brink_apple_access_check">Vérifier l’accès à Brink+</string>
+    <string name="brink_apple_access_checking">Vérification de Brink+…</string>
+    <string name="brink_apple_access_sign_out">Déconnecter le compte Apple de Brink</string>
+    <string name="brink_apple_sign_in_waiting">Terminez la connexion avec Apple dans votre navigateur, puis revenez dans Brink.</string>
+    <string name="brink_apple_sign_in_retry">La connexion avec Apple n’a pas abouti. Réessayez.</string>
+    <string name="brink_apple_sign_in_unavailable">La connexion avec Apple est temporairement indisponible. Réessayez.</string>
+    <string name="brink_apple_sign_in_expired">Votre session Brink a expiré. Reconnectez-vous avec Apple.</string>
+    <string name="brink_apple_access_unavailable">Brink n’a pas pu vérifier votre achat. Réessayez lorsque vous êtes en ligne.</string>
+    <string name="brink_iphone_backup_reading">Lecture de la sauvegarde iPhone…</string>
+    <string name="brink_iphone_backup_import">Importer une sauvegarde iPhone</string>
+    <string name="brink_iphone_backup_detail">Choisissez le fichier .brinkbackup exporté depuis Brink sur iPhone.</string>
+    <string name="brink_iphone_backup_confirm">Importer cette bibliothèque iPhone ?</string>
+    <string name="brink_iphone_backup_summary">Contenu de la sauvegarde — émissions : %1$d, épisodes : %2$d, listes : %3$d, signets : %4$d. Les éléments importés seront ajoutés à votre bibliothèque. Vous pourrez retélécharger les fichiers audio.</string>
+</resources>

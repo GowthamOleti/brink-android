@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import com.google.android.gms.cast.MediaMetadata as CastMetadata
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -42,6 +43,63 @@ class BrinkAutoCallbackTest {
     @After fun teardown() {
         scope.cancel(); BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS); BrinkStorage.closeForTests()
     }
+
+    @Test fun castUsesPublisherArtworkInsteadOfThePhoneOnlyBrowseUri() {
+        val artwork = "https://cdn.example.invalid/cover.jpg"
+        val episode = Episode("cast", "show", "Episode", "Show", "", "https://example.invalid/cast.mp3", 60, "", R.drawable.vergecast)
+        BrinkCatalogStore.save(context, listOf(Show("show", "Show", "", "", "", R.drawable.vergecast, listOf(episode), artworkUrl = artwork)))
+        val canonical = BrinkAutoBrowseRepository(context).resolve(listOf(episode.id)).single()
+        assertEquals("content", canonical.mediaMetadata.artworkUri?.scheme)
+        val converter = BrinkCastItemConverter()
+        val castItem = converter.toMediaQueueItem(canonical)
+        val castMedia = requireNotNull(castItem.media)
+        assertEquals(artwork, castMedia.metadata?.images?.firstOrNull()?.url.toString())
+        val castMetadata = requireNotNull(castMedia.metadata)
+        assertEquals(CastMetadata.MEDIA_TYPE_MUSIC_TRACK, castMetadata.mediaType)
+        assertEquals(episode.title, castMetadata.getString(CastMetadata.KEY_TITLE))
+        assertEquals(episode.showTitle, castMetadata.getString(CastMetadata.KEY_ARTIST))
+        assertFalse(castMetadata.containsKey(CastMetadata.KEY_ALBUM_TITLE))
+        assertFalse(castMetadata.containsKey(CastMetadata.KEY_SUBTITLE))
+        assertEquals("audio/mpeg", castMedia.contentType)
+        assertEquals(episode.id, converter.toMediaItem(castItem).mediaId)
+        assertNull(BrinkCast.artworkUri("content://club.cred.brink/artwork/cover"))
+    }
+    @Test fun canonicalPlaybackResolvesPublisherVideoAndRespectsAudioOnlyClients() {
+        val video = "https://example.invalid/manifest"
+        val episode = BrinkCatalogStore.preview(context, "a")!!.copy(publisherHlsUrl = video, detailsLoaded = true)
+        BrinkCatalogStore.save(context, listOf(Show("show", "Show", "", "", "", R.drawable.vergecast, listOf(episode))))
+        val repository = BrinkAutoBrowseRepository(context)
+        val videoItem = repository.resolve(listOf(episode.id)).single()
+        assertEquals(video, videoItem.localConfiguration?.uri.toString())
+        assertTrue(videoItem.mediaMetadata.extras?.getBoolean(BrinkPublisherVideo.ITEM_ALTERNATE) == true)
+        assertEquals(episode.audio, repository.resolve(listOf(episode.id), allowVideo = false).single().localConfiguration?.uri.toString())
+        BrinkStorage.preferences(context, "brink-native").edit().putBoolean("videoAsAudio", true).commit()
+        assertEquals(episode.audio, repository.resolve(listOf(episode.id)).single().localConfiguration?.uri.toString())
+    }
+    @Test fun voiceEpisodeAndColdResumeBothHonorTheAudioOnlyRequest() {
+        val video = "https://example.invalid/manifest.m3u8"
+        val episode = BrinkCatalogStore.preview(context, "a")!!.copy(title = "Distinct episode title", publisherHlsUrl = video, detailsLoaded = true)
+        BrinkCatalogStore.save(context, listOf(Show("show", "Show", "", "", "", R.drawable.vergecast, listOf(episode))))
+        BrinkStorage.preferences(context, "brink-native").edit().putStringSet("followed", setOf("show")).commit()
+        val repository = BrinkAutoBrowseRepository(context)
+        assertEquals(episode.audio, repository.voice(episode.title).single().localConfiguration?.uri.toString())
+        assertEquals(video, repository.voice(episode.title, allowVideo = true).single().localConfiguration?.uri.toString())
+
+        BrinkPlaybackStore(context).save(PlaybackSnapshot(episode.id, positionMs = 12_000))
+        val writer = BrinkPlaybackPersistence(context)
+        val callback = BrinkAutoLibraryCallback(context, scope, { allowVideo -> writer.restorePlan(allowVideo = allowVideo) }, { intent }, { false })
+        val result = callback.resume(allowVideo = false).get(5, TimeUnit.SECONDS)
+        assertEquals(12_000L, result.startPositionMs)
+        assertEquals(episode.audio, result.mediaItems.single().localConfiguration?.uri.toString())
+    }
+    @Test fun browserPagesAreDisjointAndKeepTheMoreChild() {
+        val rows = listOf("first", "second", "third", "more")
+        assertEquals(listOf("first", "second"), brinkBrowserPage(rows, 0, 2))
+        assertEquals(listOf("third", "more"), brinkBrowserPage(rows, 1, 2))
+        assertEquals(rows, brinkBrowserPage(rows, 0, Int.MAX_VALUE))
+        assertTrue(brinkBrowserPage(rows, Int.MAX_VALUE, Int.MAX_VALUE).isEmpty())
+        assertThrows(IllegalArgumentException::class.java) { brinkBrowserPage(rows, 0, 0) }
+    }
     private fun plan() = PlaybackRestorePlan(listOf(episodeMediaItem(context, BrinkCatalogStore.preview(context, "a")!!)),
         12_000, BrinkStorage.playbackRevision(), BrinkStorage.restoreEpoch())
     @Test fun lateColdResumeCannotReplaceAnExplicitSetThatArrivedDuringItsIo() {
@@ -67,8 +125,11 @@ class BrinkAutoCallbackTest {
         BrinkCatalogStore.save(context, listOf(Show("show", "Show", "", "", "", R.drawable.vergecast, episodes)))
         val callback = BrinkAutoLibraryCallback(context, scope, { CompletableFuture.completedFuture(null) }, { intent }, { false })
         val items = episodes.map { media(it.id) }
-        val selected = callback.setItems(items, 0, 0, own = true).get(5, TimeUnit.SECONDS)
+        val selected = callback.setItems(items, 150, 77_000, own = true).get(5, TimeUnit.SECONDS)
         assertEquals(episodes.map { it.id }, selected.mediaItems.map { it.mediaId })
+        assertEquals(150, selected.startIndex)
+        assertEquals(77_000L, selected.startPositionMs)
+        assertEquals(episodes[150].audio, selected.mediaItems[150].localConfiguration!!.uri.toString())
         assertThrows(ExecutionException::class.java) { callback.setItems(items, 0, 0).get(5, TimeUnit.SECONDS) }
     }
     @Test fun queueAdditionsDoNotCancelEachOtherAndSanitizedSetRestoresSavedResume() {

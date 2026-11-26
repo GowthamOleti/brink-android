@@ -18,7 +18,7 @@ internal val LocalBrinkDarkTheme = staticCompositionLocalOf { false }
 /** Changes after Refresh artwork so visible covers request their images again. */
 internal val LocalBrinkArtworkGeneration = staticCompositionLocalOf { 0 }
 /** Episode artwork, or the show's artwork on surfaces where the listener turned episode artwork off. */
-internal val LocalBrinkEpisodeArtwork = staticCompositionLocalOf<(Episode, BrinkArtworkSurface) -> String> { { episode, _ -> episode.artworkUrl } }
+internal val LocalBrinkEpisodeArtwork = compositionLocalOf<(Episode, BrinkArtworkSurface) -> String> { { episode, _ -> episode.artworkUrl } }
 
 @Composable
 internal fun brinkEpisodeArtwork(episode: Episode, surface: BrinkArtworkSurface): String = LocalBrinkEpisodeArtwork.current(episode, surface)
@@ -52,16 +52,24 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val dark = when (state.librarySettings.theme) { BrinkThemeMode.System -> systemDark; BrinkThemeMode.Light -> false; BrinkThemeMode.Dark -> true }
     val colors = remember(dark) { monochromeColors(dark) }
     val surfaces = state.librarySettings.episodeArtwork
-    val showArtwork = remember(state.shows) { state.shows.associate { it.id to it.artworkUrl } }
+    // A library refresh replaces every Show instance but rarely changes artwork. Keep the previous map (and so
+    // the resolver lambda below) when its content is equal: a new lambda invalidates every artwork reader.
+    val lastShowArtwork = remember { arrayOfNulls<Map<String, String>>(1) }
+    val showArtwork = remember(state.shows) {
+        val next = state.shows.associate { it.id to it.artworkUrl }
+        (lastShowArtwork[0]?.takeIf { it == next } ?: next).also { lastShowArtwork[0] = it }
+    }
     val artwork = remember(surfaces, showArtwork) { { episode: Episode, surface: BrinkArtworkSurface ->
         if (surface in surfaces) episode.artworkUrl else showArtwork[episode.showId]?.takeIf { it.isNotBlank() } ?: episode.artworkUrl } }
-    // These are static locals: a new instance invalidates every reader below, so the callbacks
-    // must keep one identity and read the latest haptics toggle at call time.
+    // Keep the haptics callbacks stable and read the latest toggle at call time.
     val hapticsEnabled by rememberUpdatedState(state.haptics)
     val platformFeedback = LocalHapticFeedback.current
-    val materialFeedback = remember(platformFeedback) { object : HapticFeedback {
+    val materialFeedback = remember(platformFeedback, view) { object : HapticFeedback {
         override fun performHapticFeedback(hapticFeedbackType: HapticFeedbackType) {
-            if (hapticsEnabled) platformFeedback.performHapticFeedback(hapticFeedbackType)
+            if (!hapticsEnabled) return
+            // Material's own long-press, toggle and slider haptics take the same basic-motor path as Brink's.
+            if (BrinkHapticMotor.of(view.context).rich) platformFeedback.performHapticFeedback(hapticFeedbackType)
+            else view.brinkFeedback(brinkHapticFor(hapticFeedbackType))
         }
     } }
     val feedback: (BrinkHaptic) -> Unit = remember(view) { { event -> if (hapticsEnabled) view.brinkFeedback(event) } }

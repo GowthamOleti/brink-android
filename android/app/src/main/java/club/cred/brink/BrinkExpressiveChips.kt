@@ -6,16 +6,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /** Expressive action and selection buttons retain full pill shapes in every state. */
 @Composable
 internal fun BrinkActionPill(onClick: () -> Unit, label: @Composable () -> Unit, modifier: Modifier = Modifier,
-    enabled: Boolean = true, leadingIcon: (@Composable () -> Unit)? = null, trailingIcon: (@Composable () -> Unit)? = null) {
+    enabled: Boolean = true, containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    leadingIcon: (@Composable () -> Unit)? = null, trailingIcon: (@Composable () -> Unit)? = null) {
     val feedback = LocalBrinkFeedback.current
     FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); onClick() }, enabled = enabled,
-        colors = ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = BrinkArtworkTones.ink(MaterialTheme.colorScheme.secondaryContainer)),
+        colors = ButtonDefaults.filledTonalButtonColors(containerColor = containerColor,
+            contentColor = BrinkArtworkTones.ink(containerColor)),
         shapes = ButtonDefaults.shapes(), modifier = modifier.heightIn(min = 40.dp), contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)) {
         leadingIcon?.let { it(); Spacer(Modifier.width(8.dp)) }
         label()

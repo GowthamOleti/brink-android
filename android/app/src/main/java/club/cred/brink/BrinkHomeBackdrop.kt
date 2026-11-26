@@ -15,7 +15,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
@@ -33,8 +32,8 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     private val weights = mutableStateMapOf<String, () -> Float>()
     private var paletteRevision by mutableIntStateOf(0)
     private val itemSizes = HashMap<Int, Int>()
-    var darkStatusIcons by mutableStateOf(BrinkHomeBackdropPolicy.darkInk(initialCanvas))
-        private set
+    internal var statusColor by mutableStateOf(initialCanvas)
+    val darkStatusIcons by derivedStateOf { BrinkHomeBackdropPolicy.darkInk(statusColor) }
 
     fun attach(listState: LazyListState) {
         if (list !== listState) { itemSizes.clear(); list = listState }
@@ -66,7 +65,6 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
         if (colors[id] != resolved) { colors[id] = resolved; paletteRevision++ }
         if (activeHero == id) targetColor = resolved.takeIf { it.alpha > 0f }
     }
-    internal fun updateContrast(value: Boolean) { if (darkStatusIcons != value) darkStatusIcons = value }
     internal fun scrollOffsetPx(): Float {
         val current = list ?: return 0f
         val index = current.firstVisibleItemIndex
@@ -96,13 +94,12 @@ internal fun BrinkHomeBackdrop(state: BrinkHomeBackdropState, darkTheme: Boolean
         val extension = with(density) { 140.dp.toPx() }
         val heightPx = with(density) { max(480.dp.toPx(), maxHeight.toPx() * .75f) + extension }
         val heightDp = with(density) { heightPx.toDp() }
-        // This collector evaluates draw state but publishes only a contrast-threshold change.
+        // Pixel offsets update the top fade in drawing. The system icons observe only the contrast threshold.
         LaunchedEffect(state, darkTheme, canvasColor, heightPx) {
             snapshotFlow {
                 val offset = state.scrollOffsetPx()
-                val color = BrinkHomeBackdropPolicy.topColor(state.blendedColor(), darkTheme, canvasColor, offset, heightPx, extension)
-                BrinkHomeBackdropPolicy.darkInk(color)
-            }.distinctUntilChanged().collect(state::updateContrast)
+                BrinkHomeBackdropPolicy.topColor(state.blendedColor(), darkTheme, canvasColor, offset, heightPx, extension)
+            }.collect { state.statusColor = it }
         }
         // Keep shader and contrast sampling geometry identical in short landscape windows.
         // The outer viewport clips this finite, top-aligned layer to the visible Home page.

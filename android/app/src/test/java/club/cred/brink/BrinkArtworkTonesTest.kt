@@ -39,18 +39,17 @@ class BrinkArtworkTonesTest {
             assertEquals(.32f, (high - low) / high, .005f)
         }
     }
-    @Test fun showKeepsFullArtworkColourWhileCarouselUsesALighterPastel() {
+    @Test fun dominantSurfacesKeepFullArtworkColourWithReadableInk() {
         for (cover in covers) {
             val swatch = BrinkArtworkTones.swatch(cover, emptyList())
-            assertEquals(cover, BrinkArtworkTones.showBackground(swatch))
-            val card = BrinkArtworkTones.carouselBackground(swatch)
-            assertTrue(minOf(card.red, card.green, card.blue) >= .55f)
-            assertTrue(maxOf(card.red, card.green, card.blue) < .95f)
-            assertTrue(BrinkArtworkTones.contrast(card, BrinkArtworkTones.ink(card)) >= 4.5f)
+            val surface = BrinkArtworkTones.showBackground(swatch)
+            assertEquals(cover, surface)
+            assertTrue(BrinkArtworkTones.contrast(surface, BrinkArtworkTones.ink(surface)) >= 4.5f)
         }
-        val fallback = BrinkArtworkTones.carouselBackground(BrinkArtworkTones.neutral)
-        assertTrue(fallback.red in .8f.. .95f)
-        assertEquals(fallback.red, fallback.green, .001f)
+        assertEquals(BrinkArtworkTones.neutral.background, BrinkArtworkTones.showBackground(BrinkArtworkTones.neutral))
+        val whiteCover = BrinkArtworkTones.swatch(Color.Red, emptyList()).copy(dominant = Color.White)
+        assertEquals(Color.White, BrinkArtworkTones.dominantBackground(whiteCover))
+        assertEquals(BrinkArtworkTones.neutral.background, BrinkArtworkTones.dominantBackground(BrinkArtworkTones.neutral))
     }
 
     @Test fun secondaryControlsStayLighterInsteadOfBecomingDarkAccentButtons() {
@@ -66,7 +65,7 @@ class BrinkArtworkTonesTest {
     @Test fun carouselPlayFillAndInkPassContrastAgainstTheActualCard() {
         for (cover in covers + (0 until 360 step 5).map { Color.hsv(it.toFloat(), .8f, .8f) }) {
             val swatch = BrinkArtworkTones.swatch(cover, emptyList())
-            val card = BrinkArtworkTones.carouselBackground(swatch)
+            val card = BrinkArtworkTones.dominantBackground(swatch)
             val fill = BrinkArtworkTones.actionFill(card, swatch.accent)
             assertTrue(BrinkArtworkTones.contrast(card, fill) >= 3f)
             assertTrue(BrinkArtworkTones.contrast(fill, BrinkArtworkTones.ink(fill)) >= 4.5f)

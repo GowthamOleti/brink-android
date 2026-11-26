@@ -31,9 +31,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Brink">
-        <!-- Google Cast: Media3's options provider targets the Default Media Receiver (no Brink receiver app). -->
         <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="androidx.media3.cast.DefaultCastOptionsProvider" />
+            android:value="club.cred.brink.BrinkCastOptionsProvider" />
+        <meta-data android:name="club.cred.brink.CAST_RECEIVER_ID" android:value="${brinkCastReceiverId}" />
 
         <service android:name=".BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter>

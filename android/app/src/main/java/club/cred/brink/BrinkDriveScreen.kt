@@ -11,6 +11,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.CloudUpload
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -25,7 +29,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 @Composable
-internal fun DriveBackupScreen(model: BrinkViewModel, onExport: () -> Unit, onImport: () -> Unit) {
+internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title: String, onExport: () -> Unit, onImport: () -> Unit) {
     val drive: BrinkDriveViewModel = viewModel()
     val state by drive.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -34,6 +38,9 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onExport: () -> Unit, onIm
     val accounts: BrinkAccountViewModel = viewModel()
     val signedIn by accounts.state.collectAsStateWithLifecycle()
     // One flow: sign in, then Drive consent for that same account.
+    val iphoneBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let(model::importIphoneBackup)
+    }
     val signIn = rememberBrinkGoogleSignIn("backup") { drive.authorize(DriveAction.CONNECT, model) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) drive.cancelled()
@@ -46,62 +53,94 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onExport: () -> Unit, onIm
             try { launcher.launch(request) } catch (error: Exception) { drive.failed(error) }
         }
     }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = LocalBrinkPageTopInset.current + 24.dp, bottom = LocalBrinkPageBottomInset.current + 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        item {
-            Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
-                Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    BrinkShapedIcon(Icons.Default.CloudDone, BrinkShapes.StatusBadge,
-                        containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
-                    Text(stringResource(R.string.brink_ui_keep_your_library_with_you_ffffe8), style = MaterialTheme.typography.headlineMedium)
-                    Text(stringResource(R.string.brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909))
-                    Text(state.account ?: signedIn.account?.email ?: "Sign in with Google to get started", style = MaterialTheme.typography.titleMedium)
-                    if (state.account == null) {
-                        if (signedIn.account == null) BrinkGoogleSignInButton(enabled = !state.busy && !signedIn.busy, onClick = signIn)
-                        else Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy && !signedIn.busy, onClick = { drive.authorize(DriveAction.CONNECT, model) }) { Text(stringResource(R.string.brink_ui_connect_google_drive_4406cf)) }
+    LazyColumn(Modifier.fillMaxSize(),
+        contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large, top = 0.dp),
+        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+        item(key = "backup-toolbar") { BrinkDetailTopBar(title, onBack) }
+        item(key = "backup-automatic") {
+            BrinkSettingsSection(stringResource(R.string.brink_ui_back_up_automatically_83f381), bottomSpacing = 0.dp) {
+                val accountLabel = state.account ?: signedIn.account?.email
+                ListItem(headlineContent = { Text(stringResource(R.string.brink_backup_google_drive)) },
+                    supportingContent = accountLabel?.let { { Text(it) } },
+                    leadingContent = { Icon(Icons.Default.CloudDone, null) },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
+                if (state.account == null) {
+                    if (signedIn.account == null) Box(Modifier.padding(BrinkSpacing.large)) {
+                        BrinkGoogleSignInButton(enabled = !state.busy && !signedIn.busy, onClick = signIn)
                     }
-                    signedIn.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+                    else BrinkSettingsAction(stringResource(R.string.brink_ui_connect_google_drive_4406cf), "", Icons.Default.CloudDone,
+                        !state.busy && !signedIn.busy) { drive.authorize(DriveAction.CONNECT, model) }
+                } else {
+                    BrinkSettingsSwitch(stringResource(R.string.brink_ui_back_up_automatically_83f381),
+                        stringResource(R.string.brink_ui_daily_when_android_allows_background_work_fb0f48),
+                        state.automatic, !state.busy, drive::automatic)
+                    BrinkSettingsSwitch(stringResource(R.string.brink_ui_wi_fi_only_ca99bb),
+                        stringResource(R.string.brink_ui_automatic_backups_use_an_unmetered_connection_46cc88),
+                        state.wifiOnly, !state.busy, drive::wifiOnly)
                 }
+                signedIn.message?.let { Text(it, Modifier.padding(BrinkSpacing.large), style = MaterialTheme.typography.bodyMedium) }
             }
         }
-        if (state.busy) item { BrinkLoadingIndicator(); Text(stringResource(R.string.brink_ui_working_with_google_drive_1f08b2)) }
+        if (state.busy) item {
+            Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                BrinkLoadingIndicator()
+                Text(stringResource(R.string.brink_ui_working_with_google_drive_1f08b2))
+            }
+        }
         state.message?.let { item { Text(it, style = MaterialTheme.typography.bodyMedium) } }
         state.problem?.let { item { Text(it, color = MaterialTheme.colorScheme.error) } }
+        item(key = "backup-actions") {
+            BrinkSettingsSection(stringResource(R.string.brink_backup_save_section), bottomSpacing = 0.dp) {
+                if (state.account != null) {
+                    val lastBackup = if (state.lastBackup > 0) {
+                        stringResource(R.string.brink_ui_last_successful_backup_60d18c) + " · " +
+                            backupDate(Instant.ofEpochMilli(state.lastBackup))
+                    } else ""
+                    BrinkSettingsAction(stringResource(R.string.brink_ui_back_up_now_02a284), lastBackup, Icons.Default.CloudUpload,
+                        !state.busy) { drive.authorize(DriveAction.BACKUP, model) }
+                }
+                BrinkSettingsAction(stringResource(R.string.brink_ui_export_backup_file_41bb93), "", Icons.Default.FileDownload,
+                    !state.busy, onExport)
+            }
+        }
+        item(key = "backup-restore") {
+            BrinkSettingsSection(stringResource(R.string.brink_backup_restore_section), bottomSpacing = 0.dp) {
+                BrinkSettingsAction(stringResource(R.string.brink_ui_restore_backup_file_c2b19d), "", Icons.Default.FileUpload,
+                    !state.busy, onImport)
+                BrinkSettingsAction(stringResource(R.string.brink_iphone_backup_import),
+                    stringResource(R.string.brink_iphone_backup_detail), Icons.Default.FileUpload,
+                    !state.busy && !libraryState.restoring && !libraryState.loadFailed) { iphoneBackup.launch(arrayOf("*/*")) }
+                if (libraryState.hasRecovery) BrinkSettingsAction(stringResource(R.string.brink_ui_recover_previous_library_4e7ca9), "",
+                    Icons.Default.Restore, !state.busy && !libraryState.restoring, model::requestPreviousLibrary)
+                if (state.account != null) {
+                    BrinkSettingsAction(stringResource(R.string.brink_ui_restore_from_drive_8c5ef7),
+                        if (state.backups.isEmpty()) stringResource(R.string.brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420) else "",
+                        Icons.Default.CloudDone, !state.busy) { drive.authorize(DriveAction.REFRESH, model) }
+                }
+            }
+        }
         if (state.account != null) {
-            item {
-                Card {
-                    ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_back_up_automatically_83f381)) }, supportingContent = { Text(stringResource(R.string.brink_ui_daily_when_android_allows_background_work_fb0f48)) }, trailingContent = {
-                        Switch(state.automatic, onCheckedChange = drive::automatic, enabled = !state.busy)
-                    })
-                    ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_wi_fi_only_ca99bb)) }, supportingContent = { Text(stringResource(R.string.brink_ui_automatic_backups_use_an_unmetered_connection_46cc88)) }, trailingContent = {
-                        Switch(state.wifiOnly, onCheckedChange = drive::wifiOnly, enabled = !state.busy)
-                    })
-                    if (state.lastBackup > 0) ListItem(headlineContent = { Text(stringResource(R.string.brink_ui_last_successful_backup_60d18c)) }, supportingContent = { Text(backupDate(Instant.ofEpochMilli(state.lastBackup))) })
+            items(state.backups, key = { "drive-backup:${it.id}" }) { backup ->
+                BrinkSettingsAction(backupDate(Instant.parse(backup.createdAt)), "${(backup.bytes + 1023) / 1024} KB",
+                    Icons.Default.Restore, !state.busy) { drive.authorize(DriveAction.RESTORE, model, backup) }
+            }
+            if (state.nextBackupPage != null) item(key = "load-older-drive-backups") {
+                TextButton(enabled = !state.busy, onClick = { drive.authorize(DriveAction.MORE_BACKUPS, model) }) {
+                    Text(stringResource(R.string.brink_ui_older_03281c))
                 }
             }
-            item { Button(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { drive.authorize(DriveAction.BACKUP, model) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_back_up_now_02a284)) } }
-            item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(stringResource(R.string.brink_ui_restore_from_drive_8c5ef7), style = MaterialTheme.typography.titleLarge)
-                    TextButton(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { drive.authorize(DriveAction.REFRESH, model) }) { Text(stringResource(R.string.brink_ui_refresh_0e9161)) }
-                }
-            }
-            if (state.backups.isEmpty()) item { Text(stringResource(R.string.brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420)) }
-            items(state.backups.take(3), key = { it.id }) { backup ->
-                OutlinedCard(onClick = { drive.authorize(DriveAction.RESTORE, model, backup) }, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
-                    ListItem(headlineContent = { Text(backupDate(Instant.parse(backup.createdAt))) }, supportingContent = { Text("${(backup.bytes + 1023) / 1024} KB · Tap to restore") })
-                }
-            }
-            item { TextButton(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { disconnect = true }) { Text(stringResource(R.string.brink_ui_disconnect_google_drive_23dbd7)) } }
         }
-        item { Text(stringResource(R.string.brink_ui_what_is_saved_0396e5), style = MaterialTheme.typography.titleLarge) }
-        item { Text(stringResource(R.string.brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3)) }
-        if (libraryState.hasRecovery) item {
-            OutlinedButton(onClick = model::requestPreviousLibrary, enabled = !state.busy && !libraryState.restoring,
-                modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_recover_previous_library_4e7ca9)) }
+        item(key = "backup-included") {
+            BrinkSettingsSection(stringResource(R.string.brink_ui_what_is_saved_0396e5), bottomSpacing = 0.dp) {
+                Text(stringResource(R.string.brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3),
+                    Modifier.padding(BrinkSpacing.large), style = MaterialTheme.typography.bodyMedium)
+            }
         }
-        item { Text(stringResource(R.string.brink_ui_keep_a_file_copy_8a705d), style = MaterialTheme.typography.titleLarge) }
-        item { OutlinedButton(onClick = onExport, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_export_backup_file_41bb93)) } }
-        item { OutlinedButton(onClick = onImport, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.brink_ui_restore_backup_file_c2b19d)) } }
+        if (state.account != null) item(key = "backup-disconnect") {
+            TextButton(shapes = ButtonDefaults.shapes(), enabled = !state.busy, onClick = { disconnect = true }) {
+                Text(stringResource(R.string.brink_ui_disconnect_google_drive_23dbd7))
+            }
+        }
     }
     if (disconnect) BrinkAlertDialog(onDismissRequest = { disconnect = false }, title = { Text(stringResource(R.string.brink_ui_disconnect_google_drive_ec2573)) },
         text = { Text(stringResource(R.string.brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787)) },

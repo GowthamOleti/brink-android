@@ -50,7 +50,7 @@ internal val brinkNewsSources = listOf(
     BrinkNewsSource("BBC Health", "Health", "https://feeds.bbci.co.uk/news/health/rss.xml"),
     BrinkNewsSource("BBC Entertainment", "Entertainment", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"),
 )
-internal val brinkTopics = listOf("Tech", "AI", "Business", "Science", "World", "Sports", "Health", "Entertainment", "Design", "True Crime", "History", "Comedy")
+internal val brinkTopics = BrinkOnboardingPolicy.topics.map(BrinkOnboardingTopic::name) + listOf("AI", "History", "Comedy")
 internal data class BrinkExtrasState(
     val loaded: Boolean = false, val onboardingComplete: Boolean = false, val displayName: String = "", val topics: Set<String> = emptySet(),
     val articles: List<NewsArticle> = emptyList(), val savedArticles: List<NewsArticle> = emptyList(),
@@ -113,7 +113,8 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    private fun mutate(optimistic: (BrinkExtrasState) -> BrinkExtrasState = { it }, action: (SharedPreferences) -> Unit) {
+    private fun mutate(optimistic: (BrinkExtrasState) -> BrinkExtrasState = { it }, onCommitted: () -> Unit = {},
+        action: (SharedPreferences) -> Unit) {
         val prefs = preferences ?: return
         if (!mutableState.value.loaded || BrinkStorage.restoring || cleared) return
         val ticket = ++mutationGeneration
@@ -123,7 +124,10 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
         mutableState.update { optimistic(it).copy(loading = true, error = null) }
         val result = BrinkPersistenceExecutor.mutate(getApplication(), epoch) { action(prefs) }
         viewModelScope.launch {
-            try { result.awaitDurably() }
+            try {
+                result.awaitDurably()
+                if (epoch == BrinkStorage.restoreEpoch()) onCommitted()
+            }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
                 if (epoch == BrinkStorage.restoreEpoch()) writeError = "Your profile change could not be saved. Please try again."
@@ -137,17 +141,18 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    fun completeOnboarding(name: String, topics: Set<String>) {
+    fun completeOnboarding(name: String, topics: Set<String>, onCommitted: () -> Unit) {
         val cleaned = name.trim().take(60)
         val selected = topics.toSet()
-        mutate(action = { it.edit().putString("displayName", cleaned).putStringSet("topics", selected)
-            .putBoolean("onboardingComplete", true).commit() })
+        mutate(onCommitted = onCommitted) {
+            check(it.edit().putString("displayName", cleaned).putStringSet("topics", selected)
+                .putBoolean("onboardingComplete", true).commit())
+        }
     }
     fun updateName(name: String) {
         val cleaned = name.trim().take(60)
         mutate(optimistic = { it.copy(displayName = cleaned) }) { it.edit().putString("displayName", cleaned).commit() }
     }
-    fun resetOnboarding() { mutate { it.edit().putBoolean("onboardingComplete", false).commit() } }
     internal fun setTopics(topics: Set<String>) {
         val selected = topics.toSet()
         mutate(optimistic = { it.copy(topics = selected) }) { it.edit().putStringSet("topics", selected).commit() }

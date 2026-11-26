@@ -3,6 +3,7 @@
     <cloud-backup>
         <exclude domain="file" path="audio/" />
         <exclude domain="sharedpref" path="brink-downloads.xml" />
+        <exclude domain="sharedpref" path="brink-download-enqueue.xml" />
         <exclude domain="sharedpref" path="brink-drive.xml" />
         <exclude domain="sharedpref" path="brink-account.xml" />
         <exclude domain="database" path="exoplayer_internal.db" />
@@ -11,6 +12,7 @@
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="brink-downloads.xml" />
+        <exclude domain="sharedpref" path="brink-download-enqueue.xml" />
         <exclude domain="sharedpref" path="brink-drive.xml" />
         <exclude domain="sharedpref" path="brink-account.xml" />
         <exclude domain="database" path="exoplayer_internal.db" />

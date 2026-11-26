@@ -4,17 +4,24 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class BrinkSettingsLayoutTest {
-    @Test fun settingsCategoriesFollowPocketCastsOrder() {
-        assertEquals(listOf("General", "Notifications", "Appearance", "Storage & data use", "Auto archive", "Auto download",
-            "Auto add to Up Next", "Headphone controls", "Import & export", "Privacy", "Advanced", "Help & feedback", "About"),
-            BrinkSettingsCategory.entries.map { it.title })
+    @Test fun settingsIndexGroupsPagesByTask() {
+        val groups = BrinkSettingsCategory.groups.map { group -> group.map { it.name } }
+        assertEquals(listOf(
+            listOf("Appearance", "HomeSections", "Notifications"),
+            listOf("Playback", "General", "Headphones"),
+            listOf("UpNext", "AutoAdd", "AutoArchive", "Inbox"),
+            listOf("AutoDownload", "Storage", "ImportExport"),
+            listOf("Privacy", "Advanced"),
+            listOf("Help", "About"),
+        ), groups)
+        assertEquals(BrinkSettingsCategory.entries.toSet(), BrinkSettingsCategory.groups.flatten().toSet())
         assertTrue(BrinkSettingsCategory.entries.all { it.summary.isNotBlank() })
     }
 
     @Test fun profileRowsOpenCollectionsBrinkCanShow() {
-        val supported = setOf("Downloads", "Bookmarks", "Files", "Liked", "History")
+        val supported = setOf("Downloads", "Bookmarks", "Files", "Liked", "History", "Archive")
         assertEquals(BrinkProfileSection.Stats, BrinkProfileSection.entries.first())
         assertTrue(BrinkProfileSection.entries.drop(1).all { it.collection in supported })
-        assertEquals(listOf("Stats", "Downloads", "Files", "Liked", "Bookmarks", "Listening history"), BrinkProfileSection.entries.map { it.title })
+        assertEquals(listOf("Listening stats", "Downloads", "Files", "Liked", "Bookmarks", "Listening history", "Archive"), BrinkProfileSection.entries.map { it.title })
     }
 }

@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Log in met Apple</string>
+    <string name="brink_apple_access_title">Brink+ vanaf je iPhone</string>
+    <string name="brink_apple_access_detail">Gebruik dezelfde Apple Account waarmee je op je iPhone bij Brink inlogt.</string>
+    <string name="brink_apple_access_active">Brink+ hersteld</string>
+    <string name="brink_apple_access_no_purchase">Er is geen Brink+-aankoop gekoppeld. Open je profiel op je iPhone en kies ‘Use Brink+ on Android’. Controleer daarna hier je toegang.</string>
+    <string name="brink_apple_access_check">Toegang tot Brink+ controleren</string>
+    <string name="brink_apple_access_checking">Brink+ controleren…</string>
+    <string name="brink_apple_access_sign_out">Uitloggen bij Apple in Brink</string>
+    <string name="brink_apple_sign_in_waiting">Rond het inloggen met Apple af in je browser en ga terug naar Brink.</string>
+    <string name="brink_apple_sign_in_retry">Inloggen met Apple is niet voltooid. Probeer het opnieuw.</string>
+    <string name="brink_apple_sign_in_unavailable">Inloggen met Apple is momenteel niet beschikbaar. Probeer het opnieuw.</string>
+    <string name="brink_apple_sign_in_expired">Je Brink-sessie is verlopen. Log opnieuw in met Apple.</string>
+    <string name="brink_apple_access_unavailable">Brink kon je aankoop niet controleren. Probeer het opnieuw wanneer je online bent.</string>
+    <string name="brink_iphone_backup_reading">iPhone-reservekopie lezen…</string>
+    <string name="brink_iphone_backup_import">iPhone-reservekopie importeren</string>
+    <string name="brink_iphone_backup_detail">Kies het .brinkbackup-bestand dat je vanuit Brink op je iPhone hebt geëxporteerd.</string>
+    <string name="brink_iphone_backup_confirm">Deze iPhone-bibliotheek importeren?</string>
+    <string name="brink_iphone_backup_summary">Inhoud van de reservekopie – podcasts: %1$d, afleveringen: %2$d, afspeellijsten: %3$d, bladwijzers: %4$d. Geïmporteerde items worden aan je bibliotheek toegevoegd. Je kunt audiobestanden opnieuw downloaden.</string>
+</resources>

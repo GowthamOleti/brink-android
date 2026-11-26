@@ -29,16 +29,26 @@ internal class BrinkTranscriptDocument(
     private val cueParagraphs: IntArray,
 ) {
     val timed: Boolean get() = starts.isNotEmpty()
+    fun nextCueChangeAfter(positionMs: Long): Long? {
+        val next = upperBound(positionMs)
+        val priorEnd = ends.getOrNull(next - 1)?.takeIf { it > positionMs }
+        return priorEnd ?: starts.getOrNull(next)
+    }
+
     /** End-exclusive timing; overlapping cues prefer the most recently started publisher cue. */
     fun activeCueAt(positionMs: Long): Int {
         if (positionMs < 0 || starts.isEmpty()) return -1
+        val candidate = upperBound(positionMs) - 1
+        return if (candidate >= 0 && positionMs < ends[candidate]) activeCues[candidate] else -1
+    }
+
+    private fun upperBound(positionMs: Long): Int {
         var low = 0; var high = starts.size
         while (low < high) {
             val middle = (low + high) ushr 1
             if (starts[middle] <= positionMs) low = middle + 1 else high = middle
         }
-        val candidate = low - 1
-        return if (candidate >= 0 && positionMs < ends[candidate]) activeCues[candidate] else -1
+        return low
     }
     fun paragraphForCue(cue: Int): Int = cueParagraphs.getOrNull(cue) ?: -1
 }

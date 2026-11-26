@@ -38,6 +38,22 @@ Before testing account access:
 4. Register the production Play App Signing SHA-1 before distributing a Play build. Release signing accepts an externally supplied upload keystore; see the production setup guide. No production key is configured on this machine. Keep Android clients for the same app in the intended Google Cloud project so users can recover their app data across builds.
 5. Complete required consent/publication review for the chosen distribution audience. Brink’s testing profile and debug Android client are now configured in project `future-mystery-447509-g1`, with Drive enabled. See [current Google production setup](../docs/ANDROID_GOOGLE_PRODUCTION_SETUP.md) for the public client identifiers, signing configuration and remaining release blockers.
 
+### Brink+ and iPhone library migration
+
+During onboarding, choose **Sign in with Apple** to check Brink+ with the Apple
+Account you use to sign in to Brink on iPhone. If access has yet to be linked,
+open **Profile → Use Brink+ on Android** on iPhone, then check access on Android.
+The same account controls are available in Android Profile → Account.
+
+To bring over a library, export it from **Library Backup** in Brink on iPhone.
+Choose **Import iPhone backup** during Android onboarding or in Library Backup,
+select the `.brinkbackup` file, and confirm the preview. The import adds followed
+shows, likes, Up Next, folders, manual playlists, bookmarks, played history and
+resume positions, and fills unset playback speed and skip preferences. Existing
+Android episode IDs and saved progress are preserved. Downloads can be fetched
+again. Smart playlist rules, platform-specific settings, and imported audio
+files require separate setup. OPML is still available for subscriptions alone.
+
 ### Sign in with Google
 
 Sign-in is the first onboarding page and is optional. It is also on Profile and Library Backup. Brink has no backend, so sign-in uses the same on-device `AuthorizationClient` as Drive. It requests `openid email profile` with Google's account chooser. Then it reads the name, email and avatar from Google's userinfo endpoint. The access token is discarded. Only the profile is kept, on this phone and excluded from Android system backup. Drive consent is asked for separately, for the signed-in account, when backup is connected. Signing in with a different account than the connected Drive account is refused. Signing out forgets the account, stops automatic backups and revokes Brink's Google grant. The local library and Drive snapshots are kept.

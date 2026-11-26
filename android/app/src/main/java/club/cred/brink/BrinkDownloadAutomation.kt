@@ -103,12 +103,14 @@ internal object BrinkDownloadAutomation {
                 val editor = prefs(app).edit()
                 prefs(app).all.keys.filter { it.startsWith("baseline:") || it.startsWith("completed:") || it == "followEvents" }.forEach(editor::remove)
                 check(editor.commit())
+                scheduleQueueDrain(app, successor = true)
                 requestRun(app)
             }
             Unit
         }.also { BrinkShowPreferencesEvents.addRestoreListener(it) }
         reconcile(app, immediate = false)
-        if (BrinkDownloads(app).hasPending()) scheduleQueueDrain(app)
+        val downloads = BrinkDownloads(app)
+        if (!downloads.recoverInterruptedTransfers() || downloads.hasPending() || downloads.hasUnscannedLegacyTransfers()) scheduleQueueDrain(app)
     }
     private var showListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     private val RUN_KEYS = setOf("followed", "queue", "cleanup", "wifiOnly", "perShowLimit", "enabled", "onlyWhenCharging",
@@ -176,6 +178,24 @@ internal object BrinkDownloadAutomation {
     private fun completed(context: Context): Set<String> = BrinkStorage.preferences(context, "brink-progress")
         .getStringSet("completed", emptySet()).orEmpty()
 
+    /** A show can contain a long or unsorted archive. Keep only the newest eligible IDs for this run. */
+    internal fun releaseCandidates(context: Context, showId: String, dates: LongRange, limit: Int,
+        completed: Set<String>, downloaded: Set<String>, disabled: (String) -> Boolean, checkCurrent: () -> Unit): List<Episode> {
+        val count = limit.coerceIn(0, 10)
+        if (count == 0 || dates.isEmpty()) return emptyList()
+        val newest = ArrayList<BrinkEpisodeBrowseKey>(count)
+        for (row in BrinkCatalogStore.browseKeys(context, showId, checkCurrent)) {
+            if (row.publishedAt !in dates || row.id in completed || row.id in downloaded) continue
+            if (newest.size == count && row.publishedAt <= newest.last().publishedAt) continue
+            if (disabled(row.id)) continue
+            val later = newest.indexOfFirst { it.publishedAt < row.publishedAt }
+            if (newest.size == count) newest.removeAt(count - 1)
+            newest.add(if (later < 0) newest.size else later, row)
+        }
+        checkCurrent()
+        return BrinkCatalogStore.previews(context, showId, newest.map(BrinkEpisodeBrowseKey::id)).also { checkCurrent() }
+    }
+
     suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!running.compareAndSet(false, true)) return@withContext ListenableWorker.Result.success()
         try { runOnce(context.applicationContext) } finally {
@@ -204,6 +224,7 @@ internal object BrinkDownloadAutomation {
     private suspend fun runOnce(context: Context): ListenableWorker.Result {
         val epoch = BrinkStorage.restoreEpoch()
         val downloads = BrinkDownloads(context)
+        if (!BrinkPersistenceExecutor.submit { downloads.recoverInterruptedTransfers() }.get()) return ListenableWorker.Result.retry()
         val config = BrinkPersistenceExecutor.submit { settings(context) }.get()
         BrinkPersistenceExecutor.mutate(context, epoch) {
             if (!settings(context).cleanupPlayed) return@mutate
@@ -232,7 +253,7 @@ internal object BrinkDownloadAutomation {
             prefs(context).all.keys.filter { it.startsWith("completed:") && it !in validCompletionKeys }.forEach(editor::remove)
             check(editor.commit())
         }.get()
-        BrinkPersistenceExecutor.mutate(context, epoch) { downloads.drainPending(epoch) }.get()
+        BrinkPersistenceExecutor.submit { downloads.drainPending(epoch) }.get()
         if (!config.enabled || !BrinkDownloadConstraints.chargingAllowed(context, config.onlyWhenCharging)) return ListenableWorker.Result.success()
         val networkAllowed = try {
             val manager = context.getSystemService(android.net.ConnectivityManager::class.java)
@@ -252,7 +273,7 @@ internal object BrinkDownloadAutomation {
         var remainingProbes = 10
         suspend fun enqueue(episode: Episode, fromQueue: Boolean, fromPlaylist: String? = null, fromFollow: Boolean = false): Boolean {
             if (remainingProbes <= 0) return false
-            if (!episode.audio.startsWith("https://", ignoreCase = true)) return false
+            if (!episode.audio.startsWith("https://", ignoreCase = true) || !BrinkPublisherVideo.canDownload(episode)) return false
             val excluded = BrinkPersistenceExecutor.submit { episode.id in downloads.snapshot() || episode.id in completed(context) ||
                 downloads.isAutoSuppressed(episode.id) || BrinkArchiveStore(context).isArchived(episode.id) }.get()
             if (excluded) return false
@@ -353,24 +374,26 @@ internal object BrinkDownloadAutomation {
         }.get().orEmpty()
         val repository = BrinkRepository(context)
         for (showId in selected) {
-            kotlin.coroutines.coroutineContext.ensureActive()
-            val before = BrinkPersistenceExecutor.submit {
-                if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() || showId !in activeShows(context)) null
-                else BrinkCatalogStore.show(context, showId)
-            }.get() ?: continue
+            val task = kotlin.coroutines.coroutineContext
+            task.ensureActive()
+            fun canRefresh(): Boolean = !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() &&
+                prefs(context).getBoolean("enabled", true) &&
+                showId in BrinkStorage.stringSet(context, "brink-native", "followed") &&
+                BrinkShowPreferencesStore(context).get(showId).autoDownload
+            if (!canRefresh()) continue
             try {
-                val fetched = repository.refresh(before)
-                val candidates = BrinkPersistenceExecutor.mutate(context, epoch) {
-                    if (showId !in activeShows(context)) return@mutate emptyList<Episode>()
-                    if (fetched !== before) BrinkCatalogStore.addReleases(context, fetched)
-                    val since = prefs(context).getLong(baselineKey(showId), System.currentTimeMillis())
-                    val now = System.currentTimeMillis()
-                    val newIds = fetched.episodes.asSequence().filter { it.publishedAt in since..now }.map { it.id }.toSet()
-                    val sorted = fetched.episodes.sortedByDescending { it.publishedAt }
-                    val ids = PocketCastsAutoDownloadPolicy.candidates(sorted.asSequence().map { it.id }, newIds, completed(context),
-                        downloads.snapshot().keys, { downloads.isAutoSuppressed(it) || BrinkArchiveStore(context).isArchived(it) }, remainingProbes)
-                    ids.mapNotNull { id -> sorted.firstOrNull { it.id == id } }
-                }.get().orEmpty()
+                repository.refreshDownloadFeed(showId, ::canRefresh)
+                if (!canRefresh()) continue
+                val revision = BrinkStorage.playbackRevision().library
+                val now = System.currentTimeMillis()
+                val since = prefs(context).getLong(baselineKey(showId), now)
+                val archive = BrinkArchiveStore(context)
+                val candidates = releaseCandidates(context, showId, since..now, remainingProbes,
+                    BrinkStorage.stringSet(context, "brink-progress", "completed"), downloads.snapshot().keys,
+                    { downloads.isAutoSuppressed(it) || archive.isArchived(it) }) {
+                    task.ensureActive()
+                    check(epoch == BrinkStorage.restoreEpoch() && revision == BrinkStorage.playbackRevision().library)
+                }
                 for (episode in candidates) { kotlin.coroutines.coroutineContext.ensureActive(); if (enqueue(episode, fromQueue = false)) remaining--; if (remaining <= 0) break }
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (_: Exception) { /* One failed feed does not prevent other opted-in feeds. */ }
@@ -391,14 +414,17 @@ class BrinkDownloadQueueWorker(context: Context, parameters: WorkerParameters) :
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         val epoch = BrinkStorage.restoreEpoch()
         try {
-            BrinkPersistenceExecutor.mutate(applicationContext, epoch) { BrinkDownloads(applicationContext).drainPending(epoch) }.get()
+            val downloads = BrinkDownloads(applicationContext)
+            downloads.recoverLegacyBatch(epoch)
+            val pending = BrinkPersistenceExecutor.submit {
+                downloads.drainPending(epoch)
+                downloads.hasPending() || downloads.hasInterruptedTransfer() || downloads.hasUnscannedLegacyTransfers()
+            }.get()
+            if (pending && !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
+                BrinkDownloadAutomation.scheduleQueueDrain(applicationContext, successor = true)
             Result.success()
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { Result.retry() }
-        finally {
-            if (!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() && BrinkDownloads(applicationContext).hasPending())
-                BrinkDownloadAutomation.scheduleQueueDrain(applicationContext, successor = true)
-        }
     }
 }
 
@@ -409,8 +435,20 @@ class BrinkDownloadCompletionReceiver : BroadcastReceiver() {
         val id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1)
         val result = goAsync()
         BrinkPersistenceExecutor.submit {
-            try { if (id > 0) BrinkDownloads(context.applicationContext).captureCompleted(id) }
-            finally { BrinkDownloadAutomation.requestRun(context.applicationContext) }
+            try {
+                if (id > 0) {
+                    val downloads = BrinkDownloads(context.applicationContext)
+                    if (downloads.recoverInterruptedTransfers()) {
+                        downloads.recoverLegacyCompletion(id)
+                        val redirect = downloads.redirectPlan(id)
+                        if (redirect != null) BrinkDownloadRedirectWorker.schedule(context.applicationContext, redirect)
+                        else downloads.captureCompleted(id)
+                    } else BrinkDownloadAutomation.scheduleQueueDrain(context.applicationContext)
+                }
+            } finally {
+                BrinkDownloadEvents.publish()
+                BrinkDownloadAutomation.requestRun(context.applicationContext)
+            }
         }.whenComplete { _, _ -> result.finish() }
     }
 }

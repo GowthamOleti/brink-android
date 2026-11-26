@@ -7,13 +7,19 @@ import kotlinx.coroutines.ensureActive
 
 /** One portable format for file exports and Google Drive recovery. No media or credentials. */
 internal object BrinkBackupSnapshot {
+    private data class Snapshot(val metadata: JSONObject, val shows: List<String>, val catalog: Long, val epoch: Long)
+    private class CatalogChanged : IllegalStateException("The library changed while the backup was being prepared. Try again.")
+
     /** Snapshot is queued after accepted UI/service mutations; no caller blocks main. */
     suspend fun afterPendingWrites(context: Context): BrinkPreparedBackup {
         var prepared: BrinkPreparedBackup? = null
         val coroutine = kotlinx.coroutines.currentCoroutineContext()
         try {
             return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                BrinkPersistenceExecutor.submit { persisted(context) { coroutine.ensureActive() } }.get().also { prepared = it }
+                val checkActive = { coroutine.ensureActive() }
+                prepare(context, checkActive) {
+                    BrinkPersistenceExecutor.submit { capture(context, checkActive) }.get()
+                }.also { prepared = it }
             }
         } catch (failure: Throwable) {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO + kotlinx.coroutines.NonCancellable) { prepared?.close() }
@@ -21,52 +27,77 @@ internal object BrinkBackupSnapshot {
         }
     }
 
-    fun persisted(context: Context, checkActive: () -> Unit = {}): BrinkPreparedBackup = BrinkStorage.transaction(context) {
-        check(!BrinkStorage.restoring) { "Wait for the library restore to finish" }
-        // Ensure migration/initial seeding has completed without rebuilding a full JSON tree.
-        BrinkRepository(context).cachedShows()
-        var metadata: JSONObject? = metadata(context)
-        BrinkPreparedBackup.create(context, checkActive) { output ->
-            val fields = requireNotNull(metadata)
-            android.util.JsonWriter(output.writer(Charsets.UTF_8)).use { writer ->
-                writer.beginObject()
-                fields.keys().forEach { key -> writer.name(key); BrinkBackupJson.writeValue(writer, fields.get(key)) }
-                writer.name("catalog").beginArray()
-                BrinkCatalogStore.showIds(context).filter { it != "local-files" }.forEach { id ->
-                    val header = BrinkCatalogStore.header(context, id)
-                    writer.beginObject()
-                    header.keys().forEach { key -> writer.name(key); BrinkBackupJson.writeValue(writer, header.get(key)) }
-                    writer.name("episodes").beginArray()
-                    BrinkCatalogStore.forEachEpisode(context, id) { checkActive(); BrinkBackupJson.writeValue(writer, it) }
-                    writer.endArray().endObject()
+    fun persisted(context: Context, checkActive: () -> Unit = {}): BrinkPreparedBackup =
+        prepare(context, checkActive) { capture(context, checkActive) }
+
+    private fun prepare(context: Context, checkActive: () -> Unit, capture: () -> Snapshot): BrinkPreparedBackup {
+        var attemptsLeft = 3
+        while (true) {
+            try {
+                return BrinkPreparedBackup.create(context, checkActive) { output ->
+                    writeSnapshot(context, output, capture(), checkActive)
                 }
+            } catch (changed: CatalogChanged) {
+                if (--attemptsLeft == 0) throw changed
+            }
+        }
+    }
+
+    private fun capture(context: Context, checkActive: () -> Unit): Snapshot {
+        checkActive()
+        // Ensure migration/initial seeding has completed without rebuilding a full JSON tree.
+        BrinkRepository(context).cachedHeaders()
+        return BrinkStorage.transaction(context) {
+            check(!BrinkStorage.restoring) { "Wait for the library restore to finish" }
+            Snapshot(metadata(context), BrinkCatalogStore.showIds(context).filter { it != "local-files" },
+                BrinkStorage.playbackRevision().library, BrinkStorage.restoreEpoch())
+        }
+    }
+
+    private fun writeSnapshot(context: Context, output: java.io.OutputStream, snapshot: Snapshot, checkActive: () -> Unit) {
+        fun checkCurrent() {
+            checkActive()
+            if (snapshot.catalog != BrinkStorage.playbackRevision().library || snapshot.epoch != BrinkStorage.restoreEpoch()) throw CatalogChanged()
+        }
+        val fields = snapshot.metadata
+        android.util.JsonWriter(output.writer(Charsets.UTF_8)).use { writer ->
+            writer.beginObject()
+            fields.keys().forEach { key -> writer.name(key); BrinkBackupJson.writeValue(writer, fields.get(key)) }
+            writer.name("catalog").beginArray()
+            snapshot.shows.forEach { id ->
+                checkCurrent()
+                val header = try { BrinkCatalogStore.header(context, id) }
+                catch (failure: IllegalStateException) { checkCurrent(); throw failure }
+                writer.beginObject()
+                header.keys().forEach { key -> writer.name(key); BrinkBackupJson.writeValue(writer, header.get(key)) }
+                writer.name("episodes").beginArray()
+                try {
+                    BrinkCatalogStore.forEachEpisode(context, id) { checkCurrent(); BrinkBackupJson.writeValue(writer, it) }
+                } catch (failure: IllegalStateException) { checkCurrent(); throw failure }
                 writer.endArray().endObject()
             }
-            // The write callback has returned before staging starts. Release its captured
-            // preference DOM so the parsed confirmation metadata does not coexist with it.
-            metadata = null
+            writer.endArray().endObject()
         }
+        checkCurrent()
     }
 
     private fun metadata(context: Context): JSONObject {
         val prefs = BrinkStorage.preferences(context, "brink-native")
-        val collections = BrinkCollectionsStore.encode(BrinkCollectionsStore.portable(BrinkCollectionsStore(context).snapshot()) {
-            it != "local-files" && BrinkCatalogStore.containsShow(context, it)
-        })
+        fun portableShow(id: String) = id != "local-files" && BrinkCatalogStore.containsShow(context, id)
+        val collections = BrinkCollectionsStore.encode(BrinkCollectionsStore.portable(BrinkCollectionsStore(context).snapshot(), ::portableShow))
         val playbackSettings = BrinkPlaybackSettingsBackupCodec.encode(BrinkPlaybackSettingsStore(context).snapshot())
         val librarySettings = BrinkLibrarySettingsStore(context).snapshot().let { value ->
-            fun known(id: String) = id != "local-files" && BrinkCatalogStore.containsShow(context, id)
-            BrinkLibrarySettingsCodec.encode(value.copy(customOrder = value.customOrder.filter(::known),
-                followedAt = value.followedAt.filterKeys(::known)))
+            BrinkLibrarySettingsCodec.encode(value.copy(customOrder = value.customOrder.filter(::portableShow),
+                followedAt = value.followedAt.filterKeys(::portableShow)))
         }
         val showDisplay = BrinkShowDisplayStore.export(context)
         val autoQueue = BrinkAutoQueueStore.portableRules(context).let { rules ->
             val decoded = BrinkAutoQueueStore.decodeRules(rules)
-            BrinkAutoQueueStore.encodeRules(decoded.copy(modes = decoded.modes.filterKeys { it != "local-files" && BrinkCatalogStore.containsShow(context, it) }))
+            BrinkAutoQueueStore.encodeRules(decoded.copy(modes = decoded.modes.filterKeys(::portableShow)))
         }
         val archive = BrinkArchiveStore(context).export(
             { BrinkCatalogStore.containsEpisode(context, it) },
-            { it != "local-files" && BrinkCatalogStore.containsShow(context, it) })
+            ::portableShow)
         val validLists = boundedArray(prefs.getString("playlists", "[]")).let { rows ->
             (0 until rows.length()).map { "manual:${rows.getJSONObject(it).getString("id")}" }.toSet()
         } + (0 until collections.getJSONArray("smartPlaylists").length()).map { "smart:${collections.getJSONArray("smartPlaylists").getJSONObject(it).getString("id")}" }
@@ -102,7 +133,7 @@ internal object BrinkBackupSnapshot {
         val current = saved.currentId?.takeIf(::portable)
         return JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", System.currentTimeMillis())
             .put("liked", JSONArray(prefs.getStringSet("liked", emptySet()).orEmpty().filter(::portable)))
-            .put("followed", JSONArray(prefs.getStringSet("followed", emptySet()).orEmpty().filter { it != "local-files" && BrinkCatalogStore.containsShow(context, it) }))
+            .put("followed", JSONArray(prefs.getStringSet("followed", emptySet()).orEmpty().filter(::portableShow)))
             .put("queue", JSONArray(queue)).put("bookmarks", bookmarks).put("playlists", playlists).put("progress", progress)
             .put("playback", PlaybackSnapshot(current, queue.filter { it != current }, if (current != null) saved.positionMs else 0).json())
             .put("haptics", prefs.getBoolean("haptics", true)).put("dynamicColor", prefs.getBoolean("dynamicColor", false))
@@ -111,7 +142,7 @@ internal object BrinkBackupSnapshot {
             .put("archive", archive).put("downloadAutomation", automation)
             .put("playbackSettings", playbackSettings).put("showDisplay", showDisplay).put("autoQueue", autoQueue)
             .put("librarySettings", librarySettings)
-            .put("showPreferences", BrinkShowPreferencesStore.encodeMap(BrinkShowPreferencesStore(context).snapshot().filterKeys { BrinkCatalogStore.containsShow(context, it) }))
+            .put("showPreferences", BrinkShowPreferencesStore.encodeMap(BrinkShowPreferencesStore(context).snapshot().filterKeys(::portableShow)))
             .put("folders", collections.getJSONArray("folders")).put("smartPlaylists", collections.getJSONArray("smartPlaylists"))
             .put("extras", BrinkExtrasBackup.export(context))
     }

@@ -46,7 +46,7 @@ internal object BrinkPlayerWidgets {
     @Volatile private var commandFailed = false
     @Volatile private var app: Context? = null
     private val render = Runnable { gate.consume(); app?.let(::flush) }
-    private val tick = object : Runnable { override fun run() { app?.let(::refresh) } }
+    private val tick = Runnable { app?.let(::updateProgress) }
 
     fun publish(context: Context, liveState: BrinkWidgetLiveState) {
         commandFailed = false
@@ -56,8 +56,10 @@ internal object BrinkPlayerWidgets {
     /** Latest service-published state with its position projected to now; null when no service has published. */
     fun liveSnapshot(): BrinkWidgetLiveState? = live?.let { it.state.copy(positionMs = projectedPosition(it.state, SystemClock.elapsedRealtime() - it.at)) }
     fun actionFailed(context: Context) { commandFailed = true; refresh(context) }
-    fun serviceStopped(context: Context) {
-        live = live?.let { it.copy(state = it.state.copy(playWhenReady = false, isPlaying = false)) }
+    fun serviceStopped(context: Context, finalState: BrinkWidgetLiveState?) {
+        live = (finalState ?: liveSnapshot())?.let {
+            Live(it.copy(playWhenReady = false, isPlaying = false), SystemClock.elapsedRealtime())
+        }
         refresh(context)
     }
     fun restoring(context: Context, active: Boolean) {
@@ -77,6 +79,32 @@ internal object BrinkPlayerWidgets {
         val advance = (elapsed.coerceIn(0, 86_400_000) * value.playbackSpeed.coerceIn(.5f, 5f)).toLong()
         val position = if (Long.MAX_VALUE - value.positionMs.coerceAtLeast(0) < advance) Long.MAX_VALUE else value.positionMs.coerceAtLeast(0) + advance
         return if (value.durationMs > 0) position.coerceAtMost(value.durationMs) else position
+    }
+    private fun updateProgress(context: Context) {
+        val playing = live ?: return
+        val ticket = revision.get()
+        if (!playing.state.isPlaying || blocked || BrinkStorage.restoring || playing.state.durationMs <= 0) return
+        scope.launch {
+            val manager = AppWidgetManager.getInstance(context) ?: return@launch
+            val wide = manager.getAppWidgetIds(ComponentName(context, BrinkWidePlayerWidgetProvider::class.java))
+            if (wide.isEmpty() || ticket != revision.get() || playing.state.restoreEpoch != BrinkStorage.restoreEpoch()) return@launch
+            if (context.getSystemService(android.os.PowerManager::class.java)?.isInteractive == true) {
+                val position = projectedPosition(playing.state, SystemClock.elapsedRealtime() - playing.at)
+                val progress = (position.toDouble() / playing.state.durationMs * 1000).toInt()
+                for (id in wide) {
+                    if (ticket != revision.get() || BrinkStorage.restoring) return@launch
+                    val tall = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 90) >= 160
+                    val layout = if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
+                    val changes = RemoteViews(context.packageName, layout).apply {
+                        setProgressBar(R.id.widget_progress, 1000, progress, false)
+                    }
+                    manager.partiallyUpdateAppWidget(id, changes)
+                }
+            }
+            main.post {
+                if (ticket == revision.get()) main.postDelayed(tick, 15_000)
+            }
+        }
     }
     private fun flush(context: Context) {
         if (!running.compareAndSet(false, true)) return
@@ -108,7 +136,8 @@ internal object BrinkPlayerWidgets {
                         }
                     }
                     completed = ticket
-                    if (latest?.state?.isPlaying == true && !blocked && !BrinkStorage.restoring) main.postDelayed(tick, 15_000)
+                    if (wide.isNotEmpty() && latest?.state?.isPlaying == true && !blocked && !BrinkStorage.restoring)
+                        main.postDelayed(tick, 15_000)
                 } while (completed != revision.get())
             } catch (_: Exception) { completed = revision.get() }
             finally {

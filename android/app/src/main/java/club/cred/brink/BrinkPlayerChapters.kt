@@ -80,7 +80,7 @@ internal fun BrinkPlayerChapterLoader(episode: Episode, state: BrinkState, model
 }
 
 @Composable
-internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier = Modifier) {
+internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: BrinkViewModel, colors: BrinkPlayerControlColors, modifier: Modifier = Modifier) {
     BrinkPlayerChapterLoader(episode, state, model)
     val source = chapterSource(episode, state)
     val duration = chapterDuration(episode, state)
@@ -95,7 +95,7 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         ChapterArrow(previous = true, enabled = state.connected && progress.previous != null,
-            progress = elapsed, chapter = progress.previous) {
+            progress = elapsed, chapter = progress.previous, colors = colors) {
             progress.previous?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
         }
         TextButton(onClick = { feedback(BrinkHaptic.Press); sheet = true }, modifier = Modifier.weight(1f)
@@ -114,7 +114,7 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
             }
         }
         ChapterArrow(previous = false, enabled = state.connected && progress.next != null,
-            progress = elapsed, chapter = progress.next) {
+            progress = elapsed, chapter = progress.next, colors = colors) {
             progress.next?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
         }
     }
@@ -123,14 +123,15 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
 
 @Composable
 private fun ChapterArrow(previous: Boolean, enabled: Boolean, progress: () -> Float,
-    chapter: Chapter?, onClick: () -> Unit) {
+    chapter: Chapter?, colors: BrinkPlayerControlColors, onClick: () -> Unit) {
     Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
         if (!previous) CircularProgressIndicator(progress = progress, modifier = Modifier.fillMaxSize().clearAndSetSemantics { },
-            color = MaterialTheme.colorScheme.primary.copy(alpha = if (enabled) 1f else .38f),
-            trackColor = MaterialTheme.colorScheme.primaryContainer)
+            color = colors.progress.copy(alpha = if (enabled) 1f else .38f),
+            trackColor = colors.track)
         FilledTonalIconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(48.dp)
             .semantics { contentDescription = if (chapter != null) "${if (previous) "Previous" else "Next"} chapter: ${chapter.title}" else "No ${if (previous) "previous" else "next"} chapter" },
-            shapes = IconButtonDefaults.shapes()) {
+            shapes = IconButtonDefaults.shapes(), colors = IconButtonDefaults.filledTonalIconButtonColors(
+                containerColor = colors.secondary.fill, contentColor = colors.secondary.ink)) {
             Icon(if (previous) Icons.AutoMirrored.Filled.ArrowBack else Icons.AutoMirrored.Filled.ArrowForward, null)
         }
     }

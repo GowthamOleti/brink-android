@@ -15,6 +15,11 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
     val settings = state.librarySettings
     if ("appearance" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_appearance_3907fa), stringResource(R.string.brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f)) {
         BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries, { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
+        val stripLabel = stringResource(R.string.brink_player_strip)
+        val classicLabel = stringResource(R.string.brink_player_classic)
+        BrinkSettingsChoice(stringResource(R.string.brink_bottom_player), settings.bottomPlayerStyle, BrinkBottomPlayerStyle.entries, { style ->
+            if (style == BrinkBottomPlayerStyle.Strip) stripLabel else classicLabel
+        }, enabled) { value -> model.updateLibrarySettings { it.copy(bottomPlayerStyle = value) } }
         val languageContext = androidx.compose.ui.platform.LocalContext.current
         var language by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppLanguages.current(languageContext)) }
         BrinkSettingsChoice("App language", language, BrinkAppLanguages.tags, BrinkAppLanguages::label, enabled) { value ->

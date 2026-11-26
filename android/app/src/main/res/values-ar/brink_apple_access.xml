@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">تسجيل الدخول باستخدام Apple</string>
+    <string name="brink_apple_access_title">Brink+ من iPhone</string>
+    <string name="brink_apple_access_detail">استخدم حساب Apple نفسه الذي تستخدمه لتسجيل الدخول إلى Brink على iPhone.</string>
+    <string name="brink_apple_access_active">تمت استعادة Brink+</string>
+    <string name="brink_apple_access_no_purchase">لا توجد عملية شراء مرتبطة بـ Brink+. على iPhone، افتح الملف الشخصي واختر «Use Brink+ on Android». ثم تحقّق من إمكانية الوصول هنا.</string>
+    <string name="brink_apple_access_check">التحقّق من إمكانية الوصول إلى Brink+</string>
+    <string name="brink_apple_access_checking">جارٍ التحقّق من Brink+…</string>
+    <string name="brink_apple_access_sign_out">تسجيل الخروج من حساب Apple في Brink</string>
+    <string name="brink_apple_sign_in_waiting">أكمل تسجيل الدخول باستخدام Apple في متصفحك، ثم ارجع إلى Brink.</string>
+    <string name="brink_apple_sign_in_retry">لم يكتمل تسجيل الدخول باستخدام Apple. يُرجى المحاولة مجددًا.</string>
+    <string name="brink_apple_sign_in_unavailable">تسجيل الدخول باستخدام Apple غير متاح حاليًا. يُرجى المحاولة مجددًا.</string>
+    <string name="brink_apple_sign_in_expired">انتهت صلاحية تسجيل الدخول إلى Brink. سجّل الدخول باستخدام Apple مجددًا.</string>
+    <string name="brink_apple_access_unavailable">تعذّر على Brink التحقّق من عملية الشراء. حاول مجددًا عند الاتصال بالإنترنت.</string>
+    <string name="brink_iphone_backup_reading">جارٍ قراءة نسخة iPhone الاحتياطية…</string>
+    <string name="brink_iphone_backup_import">استيراد نسخة iPhone الاحتياطية</string>
+    <string name="brink_iphone_backup_detail">اختر ملف ‎.brinkbackup الذي صدّرته من Brink على iPhone.</string>
+    <string name="brink_iphone_backup_confirm">هل تريد استيراد مكتبة iPhone هذه؟</string>
+    <string name="brink_iphone_backup_summary">محتوى النسخة الاحتياطية — البرامج: %1$d، الحلقات: %2$d، قوائم التشغيل: %3$d، الإشارات المرجعية: %4$d. ستُضاف العناصر المستوردة إلى مكتبتك الحالية. ويمكن تنزيل الملفات الصوتية مجددًا.</string>
+</resources>

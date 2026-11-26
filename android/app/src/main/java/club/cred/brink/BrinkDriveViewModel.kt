@@ -16,26 +16,52 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
+import java.util.concurrent.atomic.AtomicLong
 
-internal enum class DriveAction { CONNECT, REFRESH, BACKUP, RESTORE }
+internal enum class DriveAction { CONNECT, REFRESH, MORE_BACKUPS, BACKUP, RESTORE }
 internal data class DriveState(
     val account: String? = null, val automatic: Boolean = false, val wifiOnly: Boolean = true,
     val lastBackup: Long = 0, val problem: String? = null, val message: String? = null,
     val busy: Boolean = false, val backups: List<DriveBackup> = emptyList(),
-    val resolution: IntentSenderRequest? = null,
+    val nextBackupPage: String? = null, val resolution: IntentSenderRequest? = null,
 )
 
 internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = BrinkDriveBackup.prefs(application)
     private val mutable = MutableStateFlow(DriveState())
     val state = mutable.asStateFlow()
-    private var pending: DriveAction? = null
-    private var selected: DriveBackup? = null
-    private var library: BrinkViewModel? = null
-    private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> read() }
-    init { prefs.registerOnSharedPreferenceChangeListener(listener); read() }
-    private fun read() { mutable.update { it.copy(account = prefs.getString("account", null), automatic = prefs.getBoolean("automatic", false),
-        wifiOnly = prefs.getBoolean("wifiOnly", true), lastBackup = prefs.getLong("lastBackup", 0), problem = prefs.getString("problem", null)) } }
+    private data class Request(val action: DriveAction, val library: BrinkViewModel, val backup: DriveBackup?,
+        val pageToken: String?, val account: String?, val signedIn: String?, val scopeRevision: Long)
+
+    private var pending: Request? = null
+    private val scopeRevision = AtomicLong()
+    private val googlePrefs = BrinkGoogleAccounts.prefs(application)
+    private val accountListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == null || key == "email") scopeRevision.incrementAndGet()
+    }
+    private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == null || key == "account") scopeRevision.incrementAndGet()
+        read()
+    }
+
+    init {
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        googlePrefs.registerOnSharedPreferenceChangeListener(accountListener)
+        read()
+    }
+
+    private fun read() {
+        val account = prefs.getString("account", null)
+        mutable.update {
+            val same = it.account.equals(account, ignoreCase = true)
+            it.copy(account = account, automatic = prefs.getBoolean("automatic", false),
+                wifiOnly = prefs.getBoolean("wifiOnly", true), lastBackup = prefs.getLong("lastBackup", 0),
+                problem = prefs.getString("problem", null),
+                backups = if (same) it.backups else emptyList(),
+                nextBackupPage = it.nextBackupPage.takeIf { same })
+        }
+    }
+
     fun automatic(enabled: Boolean) {
         prefs.edit().putBoolean("automatic", enabled).apply(); BrinkDriveBackup.schedule(getApplication())
     }
@@ -44,13 +70,16 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
     }
     fun authorize(action: DriveAction, model: BrinkViewModel, backup: DriveBackup? = null) {
         if (mutable.value.busy) return
-        library = model; selected = backup; pending = action
+        val pageToken = if (action == DriveAction.MORE_BACKUPS) mutable.value.nextBackupPage ?: return else null
+        val request = Request(action, model, backup, pageToken, prefs.getString("account", null),
+            BrinkGoogleAccounts.email(getApplication()), scopeRevision.get())
+        pending = request
         mutable.update { it.copy(busy = true, message = null) }
         viewModelScope.launch {
             try {
                 val result = Identity.getAuthorizationClient(getApplication<Application>())
                     // A signed-in listener skips Drive's account picker; their Google account is preselected.
-                    .authorize(BrinkDriveBackup.authorization(mutable.value.account ?: BrinkGoogleAccounts.email(getApplication()))).await()
+                    .authorize(BrinkDriveBackup.authorization(request.account ?: request.signedIn)).await()
                 if (result.hasResolution()) {
                     val intent = result.pendingIntent ?: error("Google authorization could not open")
                     mutable.update { it.copy(resolution = IntentSenderRequest.Builder(intent.intentSender).build()) }
@@ -60,7 +89,7 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
         }
     }
     fun resolutionLaunched() { mutable.update { it.copy(resolution = null) } }
-    fun cancelled() { pending = null; selected = null; library = null; mutable.update { it.copy(busy = false, resolution = null, message = "Google Drive connection cancelled") } }
+    fun cancelled() { pending = null; mutable.update { it.copy(busy = false, resolution = null, message = "Google Drive connection cancelled") } }
     fun authorizationResult(result: AuthorizationResult) {
         viewModelScope.launch {
             try { authorized(result) }
@@ -69,48 +98,78 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
         }
     }
     fun failed(error: Exception) {
-        pending = null; selected = null; library = null
+        pending = null
         val text = if (error is com.google.android.gms.common.api.ApiException) {
             "Google authorization failed (${error.statusCode}). Check the Android OAuth client, signing SHA-1, consent screen, and enabled Drive API."
         } else error.message?.take(220) ?: "Google Drive could not connect. Please retry."
         mutable.update { it.copy(busy = false, resolution = null, message = text) }
     }
     private suspend fun authorized(result: AuthorizationResult) = BrinkDriveBackup.mutex.withLock {
-        val action = pending ?: run { mutable.update { it.copy(busy = false) }; return@withLock }
+        val request = pending ?: run { mutable.update { it.copy(busy = false) }; return@withLock }
         try {
-            val client = BrinkDriveClient(result.accessToken ?: error("Google Drive did not grant access. Please reconnect."))
+            fun checkOwner() {
+                check(request.scopeRevision == scopeRevision.get() &&
+                    request.account.equals(prefs.getString("account", null), ignoreCase = true) &&
+                    request.signedIn.equals(BrinkGoogleAccounts.email(getApplication()), ignoreCase = true)) {
+                    "The Google account changed. Reopen Library Backup and try again."
+                }
+            }
+            checkOwner()
+            val token = result.accessToken ?: error("Google Drive did not grant access. Please reconnect.")
+            val client = BrinkDriveClient(token)
             val email = client.accountEmail()
-            val previous = mutable.value.account
-            check(previous == null || previous.equals(email, ignoreCase = true)) { "Reconnect the selected Google account" }
-            if (previous == null) BrinkGoogleAccounts.email(getApplication())?.let { signedIn ->
+            checkOwner()
+            check(request.account == null || request.account.equals(email, ignoreCase = true)) { "Reconnect the selected Google account" }
+            if (request.account == null) request.signedIn?.let { signedIn ->
                 check(signedIn.equals(email, ignoreCase = true)) { "Connect Google Drive with $signedIn, the account you signed in with" }
             }
-            val backups = client.backups()
-            // Connecting only discovers recovery points. It never overwrites them with an empty library.
-            if (previous == null) prefs.edit().putString("account", email).remove("problem").apply()
-            when (action) {
+            when (request.action) {
                 DriveAction.BACKUP -> {
-                    val model = library ?: error("Reopen Library Backup and retry")
-                    check(!model.state.value.loadFailed && !model.state.value.restoring) { "Wait for your library to be ready before backing up" }
+                    val model = request.library
+                    check(model.state.value.loaded && !model.state.value.loadFailed && !model.state.value.restoring) {
+                        "Wait for your library to be ready before backing up"
+                    }
+                    val writer = BrinkDriveClient(token, BrinkDriveBackup.backupCohort(getApplication()))
                     val prepared = BrinkBackupSnapshot.afterPendingWrites(getApplication())
-                    try { client.upload(prepared) }
+                    val saved = try { checkOwner(); writer.upload(prepared) }
                     finally { withContext(Dispatchers.IO + NonCancellable) { prepared.close() } }
                     prefs.edit().putLong("lastBackup", System.currentTimeMillis()).remove("problem").apply()
-                    mutable.update { it.copy(message = "Library saved to Google Drive", backups = client.backups()) }
+                    val page = try { client.backups() }
+                    catch (cancelled: CancellationException) { throw cancelled }
+                    catch (_: Exception) { null }
+                    mutable.update {
+                        it.copy(message = "Library saved to Google Drive",
+                            backups = (listOf(saved) + (page?.backups ?: it.backups)).distinctBy(DriveBackup::id),
+                            nextBackupPage = page?.nextPageToken)
+                    }
                 }
                 DriveAction.RESTORE -> {
-                    val backup = selected ?: error("Select a backup and retry")
-                    check(backups.any { it.id == backup.id }) { "This backup is no longer available. Refresh and retry." }
-                    val model = library ?: error("Reopen Library Backup and retry")
+                    val backup = request.backup ?: error("Select a backup and retry")
+                    check(mutable.value.backups.any { it == backup }) { "This backup is no longer available. Refresh and retry." }
+                    // The download revalidates this exact listing's size and checksum before staging.
                     val document = client.downloadPrepared(getApplication(), backup)
-                    try { model.previewBackup(document) }
+                    try { checkOwner(); request.library.previewBackup(document) }
                     catch (failure: Throwable) { withContext(Dispatchers.IO + NonCancellable) { document.close() }; throw failure }
-                    mutable.update { it.copy(message = "Review the backup before replacing your library", backups = backups) }
+                    mutable.update { it.copy(message = "Review the backup before replacing your library") }
                 }
-                else -> mutable.update { it.copy(backups = backups, message = if (backups.isEmpty()) "No Brink backup in this Google account yet" else "Google Drive is ready") }
+                DriveAction.MORE_BACKUPS -> {
+                    val page = client.backups(pageToken = request.pageToken)
+                    checkOwner()
+                    mutable.update { it.copy(backups = (it.backups + page.backups).distinctBy(DriveBackup::id),
+                        nextBackupPage = page.nextPageToken.takeUnless { token -> token == request.pageToken }) }
+                }
+                DriveAction.CONNECT, DriveAction.REFRESH -> {
+                    val page = client.backups()
+                    checkOwner()
+                    // Connecting only discovers recovery points. It never uploads an empty library.
+                    if (request.account == null) prefs.edit().putString("account", email).remove("problem").apply()
+                    mutable.update { it.copy(backups = page.backups, nextBackupPage = page.nextPageToken,
+                        message = if (page.backups.isEmpty() && page.nextPageToken == null) "No Brink backup in this Google account yet" else "Google Drive is ready") }
+                }
             }
-        } finally { pending = null; selected = null; library = null; mutable.update { it.copy(busy = false) } }
+        } finally { pending = null; mutable.update { it.copy(busy = false) } }
     }
+
     fun disconnect() {
         val account = mutable.value.account ?: return
         if (mutable.value.busy) return
@@ -128,5 +187,9 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
             catch (error: Exception) { failed(error) }
         }
     }
-    override fun onCleared() { prefs.unregisterOnSharedPreferenceChangeListener(listener); super.onCleared() }
+    override fun onCleared() {
+        googlePrefs.unregisterOnSharedPreferenceChangeListener(accountListener)
+        prefs.unregisterOnSharedPreferenceChangeListener(listener)
+        super.onCleared()
+    }
 }

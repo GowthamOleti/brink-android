@@ -18,6 +18,9 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
+        val castReceiver = providers.gradleProperty("brinkCastReceiverId").orElse("").get().trim()
+        require(castReceiver.isEmpty() || castReceiver.matches(Regex("[0-9A-Fa-f]{8}"))) { "Invalid Brink Cast receiver ID" }
+        manifestPlaceholders["brinkCastReceiverId"] = "receiver:$castReceiver"
     }
 
     buildTypes {
@@ -44,6 +47,9 @@ android {
     }
 
     buildFeatures { compose = true }
+    // The 3.9 MB variable font must stay uncompressed so Android maps it from the APK. Deflated, every
+    // process that renders text (the app, and the launcher for widgets) inflates a private copy into RAM.
+    androidResources { noCompress += "ttf" }
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
@@ -79,9 +85,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.exoplayer.hls)
     implementation("androidx.media3:media3-database:1.11.1")
     implementation(libs.androidx.media3.session)
-    // Google Cast to the Default Media Receiver (no Brink receiver app or backend).
+    // Google Cast supports a registered Brink Web Receiver and Google's standard receiver.
     implementation("androidx.media3:media3-cast:1.11.1")
     // Already pulled in by mediarouter; declared for the Cast picker's AppCompat dialog theme.
     implementation("androidx.appcompat:appcompat:1.7.1")

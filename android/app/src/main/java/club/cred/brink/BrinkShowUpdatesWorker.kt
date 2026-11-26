@@ -22,6 +22,23 @@ import java.util.concurrent.TimeUnit
 
 internal data class BrinkReleaseLedger(val watermark: Long, val seen: List<String>, val saturated: Boolean = false)
 internal object BrinkShowReleasePolicy {
+    fun baseline(episodes: Sequence<BrinkEpisodeBrowseKey>, now: Long): BrinkReleaseLedger {
+        var watermark = 0L
+        var saturated = false
+        val boundary = java.util.TreeSet<String>()
+        for (episode in episodes) {
+            if (episode.publishedAt <= 0 || episode.publishedAt > now || episode.publishedAt < watermark) continue
+            if (episode.publishedAt > watermark) {
+                watermark = episode.publishedAt
+                boundary.clear()
+                saturated = false
+            }
+            boundary.add(episode.id)
+            if (boundary.size > 32) { saturated = true; boundary.pollLast() }
+        }
+        return BrinkReleaseLedger(watermark, boundary.toList(), saturated)
+    }
+
     fun advance(previous: BrinkReleaseLedger?, episodes: List<Episode>, now: Long): Pair<BrinkReleaseLedger, List<Episode>> {
         val published = episodes.filter { it.publishedAt in 1..now }
             .distinctBy { it.id }.sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id })
@@ -89,9 +106,8 @@ internal object BrinkShowUpdates {
         ledgers(context).all.keys.filter { it.startsWith("show:") && it !in validKeys }.forEach(editor::remove)
         check(editor.commit())
         ids.forEach { id ->
-            if (ledger(context, id) == null) {
-                val show = BrinkCatalogStore.show(context, id) ?: return@forEach
-                saveLedger(context, id, BrinkShowReleasePolicy.advance(null, show.episodes, System.currentTimeMillis()).first)
+            if (ledger(context, id) == null && BrinkCatalogStore.containsShow(context, id)) {
+                saveLedger(context, id, BrinkShowReleasePolicy.baseline(BrinkCatalogStore.browseKeys(context, id), System.currentTimeMillis()))
             }
         }
         val manager = WorkManager.getInstance(context)
@@ -153,7 +169,7 @@ internal object BrinkShowUpdates {
                             .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
                             .setContentIntent(intent).setAutoCancel(true)
                         BrinkEpisodeNotificationActions.add(builder, context, BrinkPlaybackSettingsStore(context).snapshot().newEpisodeActions,
-                            release.second.first().id, tag)
+                            release.second.first(), tag)
                         context.getSystemService(NotificationManager::class.java).notify(tag, 0, builder.build())
                     }
                 }.get()

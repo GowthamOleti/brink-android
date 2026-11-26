@@ -1,6 +1,7 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -10,11 +11,22 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.math.abs
 
 internal enum class BrinkPlayerButton {
     Close, Notes, Queue, Output, More,
@@ -40,9 +52,77 @@ internal object BrinkPlayerButtonLayout {
 
 internal data class BrinkPlayerButtonPalette(val fill: Color, val ink: Color)
 
-internal fun brinkPlayerButtonPalette(playAccent: Color, surface: Color): BrinkPlayerButtonPalette {
-    val fill = lerp(surface, playAccent, .32f)
+internal fun brinkPlayerTransportFill(picked: Color): Color {
+    val value = maxOf(picked.red, picked.green, picked.blue)
+    val chroma = value - minOf(picked.red, picked.green, picked.blue)
+    val lifted = (value + .045f).coerceAtMost(1f)
+    if (chroma < .04f) {
+        val lift = lifted - value
+        return Color(picked.red + lift, picked.green + lift, picked.blue + lift, picked.alpha)
+    }
+    val saturation = (chroma / value + .06f).coerceAtMost(1f)
+    return Color.hsv(BrinkArtworkTones.hue(picked), saturation, lifted, picked.alpha)
+}
+
+/** Keep the transport glyph light on dark and mid-tone fills when white has enough contrast. */
+internal fun brinkPlayerPlayInk(fill: Color): Color =
+    if (BrinkArtworkTones.contrast(fill, Color.White) >= 3.5f) Color.White else Color.Black
+
+internal fun brinkPlayerButtonPalette(surface: Color): BrinkPlayerButtonPalette {
+    val brightest = maxOf(surface.red, surface.green, surface.blue)
+    val darkest = minOf(surface.red, surface.green, surface.blue)
+    val chroma = brightest - darkest
+    val saturation = if (chroma < .04f) 0f
+        else (chroma / (1f - abs(brightest + darkest - 1f)) * 1.12f).coerceAtMost(.88f)
+    val hue = BrinkArtworkTones.hue(surface)
+    val luminance = surface.luminance()
+    if (luminance < .12f) {
+        // Dark fills retain the artwork hue and stay within range for white ink.
+        val target = .075f + luminance * .85f
+        val softSaturation = saturation.coerceAtMost(.56f)
+        var lower = 0f
+        var upper = .72f
+        repeat(8) {
+            val tone = (lower + upper) / 2f
+            if (Color.hsl(hue, softSaturation, tone).luminance() <= target) lower = tone else upper = tone
+        }
+        val fill = Color.hsl(hue, softSaturation, lower)
+        return BrinkPlayerButtonPalette(fill, BrinkArtworkTones.ink(fill))
+    }
+    val minimumSeparation = 1.32f
+    val pastel = Color.hsl(hue, saturation, .80f)
+    val lighter = Color.hsl(hue, saturation, .86f)
+    val fill = when {
+        BrinkArtworkTones.contrast(surface, pastel) >= minimumSeparation -> pastel
+        BrinkArtworkTones.contrast(surface, lighter) >= minimumSeparation -> lighter
+        else -> {
+            // Bright artwork can leave no room for a lighter tint. Keep its hue and only deepen the fill as far as needed.
+            val maximumLuminance = ((luminance + .05f) / minimumSeparation - .05f).coerceAtLeast(0f)
+            val softSaturation = saturation.coerceAtMost(.42f)
+            var lightness = .78f
+            var shade = Color.hsl(hue, softSaturation, lightness)
+            while (shade.luminance() > maximumLuminance) {
+                lightness = (lightness - .02f).coerceAtLeast(0f)
+                shade = Color.hsl(hue, softSaturation, lightness)
+            }
+            shade
+        }
+    }
     return BrinkPlayerButtonPalette(fill, BrinkArtworkTones.ink(fill))
+}
+
+internal data class BrinkPlayerControlColors(
+    val secondary: BrinkPlayerButtonPalette,
+    val progress: Color,
+    val track: Color,
+)
+
+internal fun brinkPlayerControlColors(surface: Color, accent: Color): BrinkPlayerControlColors {
+    val secondary = brinkPlayerButtonPalette(surface)
+    val progress = BrinkArtworkTones.actionFill(surface, accent, 4.5f)
+    val mutedTrack = BrinkArtworkTones.actionFill(surface, surface, 1.5f)
+    val track = BrinkArtworkTones.actionFill(progress, mutedTrack)
+    return BrinkPlayerControlColors(secondary, progress, track)
 }
 
 internal data class BrinkTransportSizing(val widthDp: Int, val heightDp: Int, val skipGlyphDp: Int, val playGlyphDp: Int) {
@@ -52,12 +132,18 @@ internal data class BrinkTransportSizing(val widthDp: Int, val heightDp: Int, va
 }
 
 internal fun brinkTransportSizing(compact: Boolean) =
-    if (compact) BrinkTransportSizing(226, 56, 33, 36) else BrinkTransportSizing(276, 70, 35, 44)
+    if (compact) BrinkTransportSizing(252, 62, 36, 42) else BrinkTransportSizing(336, 82, 42, 50)
 
 internal data class BrinkPlayerVerticalSpacing(val artworkTrimDp: Int, val titleGapDp: Int)
 
 internal fun brinkPlayerVerticalSpacing(compact: Boolean, video: Boolean): BrinkPlayerVerticalSpacing =
     BrinkPlayerVerticalSpacing(artworkTrimDp = if (compact || video) 0 else 8, titleGapDp = 8)
+
+internal fun brinkStackedArtworkHeight(widthDp: Float, bodyHeightDp: Float, fontScale: Float, titleInArtwork: Boolean): Float {
+    val clearance = if (titleInArtwork) 120f * fontScale.coerceAtLeast(1f) else BrinkSpacing.large.value
+    val artworkSpace = (bodyHeightDp - clearance).coerceAtLeast(72f)
+    return minOf(widthDp, 500f, artworkSpace)
+}
 
 internal enum class BrinkPlayerGroupPosition { Only, Leading, Middle, Trailing }
 internal fun brinkPlayerGroupPosition(index: Int, count: Int) = when {
@@ -76,8 +162,35 @@ internal fun brinkPlayerGroupShapes(index: Int, count: Int): Pair<androidx.compo
         BrinkPlayerGroupPosition.Trailing -> ButtonGroupDefaults.connectedTrailingButtonShape to ButtonGroupDefaults.connectedTrailingButtonPressShape
     }
 
+/** A medium-stroke rotation arrow with the configured interval centered inside it. */
 @Composable
-internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compact: Boolean = false,
+internal fun BrinkSkipGlyph(seconds: Int, forward: Boolean, size: Dp) {
+    val ink = LocalContentColor.current
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    Box(Modifier.size(size).clearAndSetSemantics {}, contentAlignment = Alignment.Center) {
+        Canvas(Modifier.matchParentSize()) {
+            val unit = this.size.minDimension / 24f
+            val stroke = 1.45f * unit
+            fun point(x: Float, y: Float) = Offset(x * unit, y * unit)
+            scale(scaleX = if (forward) 1f else -1f, scaleY = 1f) {
+                drawArc(ink, startAngle = -90f, sweepAngle = -296f, useCenter = false,
+                    topLeft = point(3.6f, 5f), size = Size(16.8f * unit, 16.8f * unit), style = Stroke(stroke, cap = StrokeCap.Round))
+                val tip = point(16.2f, 5f)
+                drawLine(ink, point(12f, 5f), tip, stroke, StrokeCap.Round)
+                drawLine(ink, point(12.8f, 1.8f), tip, stroke, StrokeCap.Round)
+                drawLine(ink, point(12.8f, 8.2f), tip, stroke, StrokeCap.Round)
+            }
+        }
+        Text(seconds.toString(), Modifier.offset(y = size * .068f), style = MaterialTheme.typography.labelSmall.copy(
+            fontSize = (size.value * (if (seconds >= 100) .27f else .34f) / fontScale).sp,
+            lineHeight = (size.value * .36f / fontScale).sp, letterSpacing = 0.sp, fontWeight = FontWeight.Medium,
+        ), maxLines = 1)
+    }
+}
+
+@Composable
+internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones: BrinkPlayerButtonPalette, playColor: Color, compact: Boolean = false,
+    transportOffset: Dp,
     openEpisodeActions: Boolean, onEpisodeActionsRequestConsumed: () -> Unit,
     scrubber: @Composable () -> Unit,
     shortcuts: @Composable (openSpeed: () -> Unit, openSleep: () -> Unit) -> Unit) {
@@ -87,8 +200,9 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
     var sleepMenu by rememberSaveable { mutableStateOf(false) }
     var effectsShowId by rememberSaveable { mutableStateOf<String?>(null) }
     var effectsShowTitle by rememberSaveable { mutableStateOf<String?>(null) }
-    val tones = brinkPlayerButtonPalette(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.background)
     val secondaryColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tones.fill, contentColor = tones.ink)
+    val playFill = brinkPlayerTransportFill(playColor)
+    val playInk = brinkPlayerPlayInk(playFill)
     val sizing = brinkTransportSizing(compact)
     val labelFor: (BrinkPlayerButton) -> String = { button ->
         when (button) {
@@ -111,7 +225,8 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
         { sleepMenu = true },
     )
     scrubber()
-    Box(Modifier.fillMaxWidth().padding(top = if (compact) 3.dp else 8.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
+        top = (if (compact) BrinkSpacing.small else BrinkSpacing.medium) + transportOffset), contentAlignment = Alignment.Center) {
         ButtonGroup(modifier = Modifier.widthIn(max = sizing.widthDp.dp).fillMaxWidth(),
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
             horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -126,9 +241,8 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
                     Box(Modifier.weight(if (playingButton) sizing.playWeight else 1f).animateWidth(interaction, 4.dp)) {
                         if (playingButton) FilledIconButton(onClick = { perform(button) }, enabled = state.connected,
                             modifier = buttonModifier, interactionSource = interaction, shapes = shapes,
-                            colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.primary,
-                                contentColor = MaterialTheme.colorScheme.onPrimary)) {
-                            if (state.buffering) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.onPrimary, size = if (compact) 28.dp else 36.dp)
+                            colors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk)) {
+                            if (state.buffering) BrinkControlLoadingIndicator(playInk, size = if (compact) 28.dp else 36.dp)
                             else Icon(if (state.playing) Icons.Default.Pause else Icons.Default.PlayArrow, null,
                                 Modifier.size(sizing.playGlyphDp.dp))
                         } else {
@@ -137,15 +251,7 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
                             val skip: @Composable (Modifier) -> Unit = { anchor ->
                                 FilledTonalIconButton(onClick = { perform(button) }, enabled = state.connected,
                                     modifier = buttonModifier.then(anchor), interactionSource = interaction, shapes = shapes, colors = secondaryColors) {
-                                    when (seconds) {
-                                        30 -> Icon(if (forward) Icons.Default.Forward30 else Icons.Default.Replay30, null, Modifier.size(sizing.skipGlyphDp.dp))
-                                        10 -> Icon(if (forward) Icons.Default.Forward10 else Icons.Default.Replay10, null, Modifier.size(sizing.skipGlyphDp.dp))
-                                        5 -> Icon(if (forward) Icons.Default.Forward5 else Icons.Default.Replay5, null, Modifier.size(sizing.skipGlyphDp.dp))
-                                        else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                            Icon(if (forward) Icons.Default.Forward else Icons.Default.Replay, null, Modifier.size((sizing.skipGlyphDp - 10).dp))
-                                            Text("${seconds}s", style = MaterialTheme.typography.labelSmall, maxLines = 1)
-                                        }
-                                    }
+                                    BrinkSkipGlyph(seconds, forward, sizing.skipGlyphDp.dp)
                                 }
                             }
                             if (forward) BrinkPlayerMenuAnchor(state, model, openEpisodeActions, onEpisodeActionsRequestConsumed, skip)
@@ -165,15 +271,18 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, compa
         showPreferences = effectsShowId?.let { state.showPreferences[it] ?: BrinkShowPreferences() },
         enabled = state.loaded && !state.restoring && !state.loadFailed,
         onApply = model::applyPlaybackSettings, onDismiss = { speedMenu = false })
-    if (sleepMenu) {
-        val episode = state.current
-        BrinkBedtimeSheet(timer = state.sleepTimer, settings = state.sleepSettings,
-            hasEpisode = episode != null, hasChapters = episode?.let { hasPlayerChapters(it, state) } == true,
-            chaptersLoading = episode != null && state.chaptersEpisodeId == episode.id && state.chaptersLoading,
-            enabled = state.loaded && !state.restoring && !state.loadFailed,
-            onStartMinutes = model::startSleepMinutes, onStartEpisodes = model::startSleepEpisodes,
-            onStartChapters = model::startSleepChapters, onAddMinutes = model::addSleepMinutes,
-            onRestart = model::restartSleepTimer, onCancel = model::cancelSleepTimer,
-            onSettingsChange = model::updateSleepSettings, onDismiss = { sleepMenu = false })
-    }
+    if (sleepMenu) BrinkPlayerBedtimeSheet(state, model) { sleepMenu = false }
+}
+
+@Composable
+internal fun BrinkPlayerBedtimeSheet(state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
+    val episode = state.current
+    BrinkBedtimeSheet(timer = state.sleepTimer, settings = state.sleepSettings,
+        hasEpisode = episode != null, hasChapters = episode?.let { hasPlayerChapters(it, state) } == true,
+        chaptersLoading = episode != null && state.chaptersEpisodeId == episode.id && state.chaptersLoading,
+        enabled = state.loaded && !state.restoring && !state.loadFailed,
+        onStartMinutes = model::startSleepMinutes, onStartEpisodes = model::startSleepEpisodes,
+        onStartChapters = model::startSleepChapters, onAddMinutes = model::addSleepMinutes,
+        onRestart = model::restartSleepTimer, onCancel = model::cancelSleepTimer,
+        onSettingsChange = model::updateSleepSettings, onDismiss = onDismiss)
 }

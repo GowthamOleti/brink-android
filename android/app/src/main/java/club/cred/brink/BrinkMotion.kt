@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.LocalLayoutDirection
+import kotlin.math.roundToInt
 
 /** Material spatial spring for page movement; system animation scale is honoured by Compose. */
 @Composable
@@ -29,15 +30,20 @@ internal fun BrinkPageTransition(route: String, modifier: Modifier = Modifier, c
         while (recentPages.size > 16) savedPages.removeState(recentPages.removeFirst())
     }
     val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
     AnimatedContent(targetState = destination, modifier = modifier, contentKey = { it.route },
         transitionSpec = {
             val direction = targetState.direction.physicalSign(rtl)
-            (slideInHorizontally(animationSpec = spatial) { it * direction } togetherWith
-                slideOutHorizontally(animationSpec = spatial) { -it * direction })
+            val showTransition = initialState.route.startsWith("show:") || targetState.route.startsWith("show:")
+            val enter = if (showTransition) slideInHorizontally(spatial) { (it * .20f * direction).roundToInt() } + fadeIn(effects)
+                else slideInHorizontally(spatial) { it * direction }
+            val exit = if (showTransition) slideOutHorizontally(spatial) { (-it * .12f * direction).roundToInt() } + fadeOut(effects)
+                else slideOutHorizontally(spatial) { -it * direction }
+            (enter togetherWith exit)
                 .using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
         }, label = "Page navigation") { page ->
         val destination = page.route
-        // Search always enters its input directly; other pages retain filters and scroll position.
+        // Search reopens from its query; other pages retain filters and scroll position.
         if (destination == "tab:3") content(destination)
         else savedPages.SaveableStateProvider(destination) { content(destination) }
     }

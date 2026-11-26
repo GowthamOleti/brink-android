@@ -1,0 +1,83 @@
+# Brink baseline profile (hand-curated).
+#
+# Without app rules, Brink's own Compose UI, ViewModel, storage and playback service run interpreted
+# or JIT-compiled on early launches. On Cortex-A53-class phones that is the largest single cost to
+# cold start and first-scroll smoothness. These rules AOT-compile the startup and everyday paths:
+# launch, Home/Inbox, Up Next, Library, show pages, the player and the playback service.
+#
+# Keep it to hot paths: every compiled class costs install time and storage on low-end phones.
+# Replace or extend with a generated profile (Macrobenchmark BaselineProfileRule on a device) when
+# one is available; generated rules can sit alongside these.
+
+# Process and activity startup
+HSPLclub/cred/brink/BrinkApplication*;->**(**)**
+HSPLclub/cred/brink/MainActivity*;->**(**)**
+HSPLclub/cred/brink/BrinkPersistenceExecutor*;->**(**)**
+HSPLclub/cred/brink/BrinkDeviceProfile*;->**(**)**
+HSPLclub/cred/brink/BrinkAppLanguages*;->**(**)**
+HSPLclub/cred/brink/BrinkArtworkLoadSignals*;->**(**)**
+HSPLclub/cred/brink/BrinkLaunchRequestState*;->**(**)**
+HSPLclub/cred/brink/BrinkExternalLaunchIntents*;->**(**)**
+
+# State, storage and catalog reads behind the first useful frame
+HSPLclub/cred/brink/BrinkViewModel*;->**(**)**
+HSPLclub/cred/brink/BrinkExtrasViewModel*;->**(**)**
+HSPLclub/cred/brink/BrinkState*;->**(**)**
+HSPLclub/cred/brink/BrinkStorage*;->**(**)**
+HSPLclub/cred/brink/BrinkCatalog*;->**(**)**
+HSPLclub/cred/brink/BrinkRepository*;->**(**)**
+HSPLclub/cred/brink/BrinkProgress*;->**(**)**
+HSPLclub/cred/brink/BrinkLibrarySettings*;->**(**)**
+HSPLclub/cred/brink/BrinkShowPreferences*;->**(**)**
+HSPLclub/cred/brink/BrinkDownloads*;->**(**)**
+HSPLclub/cred/brink/Episode*;->**(**)**
+HSPLclub/cred/brink/Show*;->**(**)**
+HSPLclub/cred/brink/OfflineDownload*;->**(**)**
+
+# App shell, theme and shared components
+HSPLclub/cred/brink/BrinkApp*;->**(**)**
+HSPLclub/cred/brink/BrinkAdaptive*;->**(**)**
+HSPLclub/cred/brink/BrinkTheme*;->**(**)**
+HSPLclub/cred/brink/BrinkTypography*;->**(**)**
+HSPLclub/cred/brink/BrinkDesignTokens*;->**(**)**
+HSPLclub/cred/brink/BrinkExpressive*;->**(**)**
+HSPLclub/cred/brink/BrinkComponents*;->**(**)**
+HSPLclub/cred/brink/BrinkToolbars*;->**(**)**
+HSPLclub/cred/brink/BrinkBottomChrome*;->**(**)**
+HSPLclub/cred/brink/BrinkPageHeader*;->**(**)**
+HSPLclub/cred/brink/BrinkPageInsets*;->**(**)**
+HSPLclub/cred/brink/BrinkSystemBars*;->**(**)**
+HSPLclub/cred/brink/BrinkMotion*;->**(**)**
+HSPLclub/cred/brink/BrinkNavDirectionPolicy*;->**(**)**
+HSPLclub/cred/brink/BrinkHaptic*;->**(**)**
+HSPLclub/cred/brink/BrinkSweepHaptics*;->**(**)**
+HSPLclub/cred/brink/BrinkCarouselHaptics*;->**(**)**
+HSPLclub/cred/brink/BrinkUiLabels*;->**(**)**
+
+# Home / Inbox, Up Next, Library, show pages and episode rows
+HSPLclub/cred/brink/BrinkInbox*;->**(**)**
+HSPLclub/cred/brink/BrinkContinueListening*;->**(**)**
+HSPLclub/cred/brink/BrinkHomeBackdrop*;->**(**)**
+HSPLclub/cred/brink/BrinkUpNext*;->**(**)**
+HSPLclub/cred/brink/BrinkLibrary*;->**(**)**
+HSPLclub/cred/brink/BrinkScreens*;->**(**)**
+HSPLclub/cred/brink/BrinkShowHeader*;->**(**)**
+HSPLclub/cred/brink/BrinkShowEpisode*;->**(**)**
+HSPLclub/cred/brink/BrinkEpisodeRowActions*;->**(**)**
+HSPLclub/cred/brink/BrinkEpisodeSwipe*;->**(**)**
+HSPLclub/cred/brink/BrinkListeningProgress*;->**(**)**
+HSPLclub/cred/brink/BrinkArtwork*;->**(**)**
+HSPLclub/cred/brink/BrinkSurfaceArtwork*;->**(**)**
+HSPLclub/cred/brink/BrinkFullScreen*;->**(**)**
+
+# Player and playback service
+HSPLclub/cred/brink/BrinkPlayer*;->**(**)**
+HSPLclub/cred/brink/BrinkPlayback*;->**(**)**
+HSPLclub/cred/brink/BrinkMediaControls*;->**(**)**
+HSPLclub/cred/brink/BrinkMediaSourceResolver*;->**(**)**
+HSPLclub/cred/brink/BrinkAudioCache*;->**(**)**
+HSPLclub/cred/brink/BrinkAutoLibraryCallback*;->**(**)**
+HSPLclub/cred/brink/BrinkChapterPolicy*;->**(**)**
+
+# Compose lambda singletons for the files above
+HSPLclub/cred/brink/ComposableSingletons$Brink*;->**(**)**

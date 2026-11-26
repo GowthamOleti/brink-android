@@ -47,6 +47,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.collectLatest
 
 private data class TranscriptCueBounds(val cue: Int, val paragraph: Int, val top: Float, val bottom: Float)
 private data class TranscriptSearchBounds(val match: BrinkTranscriptMatch, val top: Float, val bottom: Float)
@@ -92,14 +93,23 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
     val matchesByParagraph = remember(found) { found?.matches.orEmpty().groupBy { it.paragraph } }
     var searchBounds by remember(selectedMatch) { mutableStateOf<TranscriptSearchBounds?>(null) }
     val livePosition = LocalBrinkPlaybackPosition.current
-    val position by produceState(model.transcriptPlaybackPosition(episode.id), episode.id, state.playing, livePosition) {
-        value = model.transcriptPlaybackPosition(episode.id)
-        if (state.playing) while (true) {
-            delay(40)
-            value = model.transcriptPlaybackPosition(episode.id)
+    val position by produceState(-1L, ready, episode.id, state.playing, state.speed, livePosition) {
+        val timed = ready?.takeIf { it.timed }
+        if (timed == null) { value = -1L; return@produceState }
+        val speed = state.speed.coerceIn(.5f, 5f)
+        // Clock updates and seeks restart the cue timer, including after buffering.
+        snapshotFlow { livePosition.value }.collectLatest {
+            var current = model.transcriptPlaybackPosition(episode.id)
+            value = current
+            while (state.playing && current >= 0) {
+                val next = timed.nextCueChangeAfter(current) ?: break
+                delay(((next - current) / speed).toLong().coerceAtLeast(16))
+                val observed = model.transcriptPlaybackPosition(episode.id)
+                value = observed
+                if (observed <= current) break
+                current = observed
+            }
         }
-        // Paused: follow seeks through the shared clock without recomposing this screen per tick.
-        else snapshotFlow { livePosition.value }.collect { value = model.transcriptPlaybackPosition(episode.id) }
     }
     val activeCue by remember(ready) { derivedStateOf { ready?.activeCueAt(position) ?: -1 } }
     val activeParagraph = ready?.paragraphForCue(activeCue) ?: -1

@@ -21,10 +21,36 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        BrinkArtworkLoadSignals.observeConnectivity(this)
         BrinkMainThreadMonitor.start(this)
-        // SQLite rolls back any interrupted restore before readers can observe it.
-        BrinkStorage.initialize(this)
-        BrinkPersistenceExecutor.submit { BrinkWearSyncStore.install(this); BrinkAutoQueueAutomation.install(this); BrinkShowUpdates.install(this); BrinkDownloadAutomation.install(this); BrinkRetentionMaintenance.install(this); BrinkReminders.install(this); BrinkLauncherShortcuts.install(this); BrinkPlayerWidgets.refresh(this) }
+        BrinkPersistenceExecutor.submit {
+            // SQLite recovers an interrupted transaction when the first worker opens it.
+            BrinkStorage.initialize(this)
+            // Before any worker can start a long feed write: the playback service reads these on the
+            // main thread, and opening one waits on the app lock (ANR risk on slow eMMC).
+            BrinkStorage.warmPreferences(this, PLAYBACK_PREFERENCE_FAMILIES)
+        }
+        // The persistence queue is strictly FIFO. Reconciles (WorkManager, shortcuts, widgets) can wait a
+        // moment so a cold Bluetooth "play" or widget tap restores playback first, well inside the
+        // foreground-service start window on slow phones. Each install registers its listener and then
+        // reconciles current state, so nothing changed in between is missed.
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ BrinkPersistenceExecutor.submit {
+            BrinkWearSyncStore.install(this)
+            BrinkAutoQueueAutomation.install(this)
+            BrinkShowUpdates.install(this)
+            BrinkDownloadAutomation.install(this)
+            BrinkRetentionMaintenance.install(this)
+            BrinkReminders.install(this)
+            BrinkLauncherShortcuts.install(this)
+            BrinkPlayerWidgets.refresh(this)
+        } }, STARTUP_RECONCILE_DELAY_MS)
+    }
+
+    internal companion object {
+        /** Storage families the playback service and its session callbacks read on the main thread. */
+        val PLAYBACK_PREFERENCE_FAMILIES = listOf("brink-native", "brink-progress", BrinkChapterSkipStore.FAMILY,
+            BrinkArchiveStore.FAMILY, "brink-downloads")
+        const val STARTUP_RECONCILE_DELAY_MS = 1_500L
     }
 
     override fun onTrimMemory(level: Int) {

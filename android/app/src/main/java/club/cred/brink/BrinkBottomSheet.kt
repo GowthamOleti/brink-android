@@ -21,7 +21,7 @@ internal fun BrinkBottomSheet(title: String, onDismiss: () -> Unit,
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit) {
     BrinkSheet(onDismiss, closeOnFold = true) { dismiss ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(horizontal = BrinkSpacing.gutter).padding(bottom = BrinkSpacing.gutter)) {
+            .padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.gutter)) {
             Text(title, style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.padding(bottom = BrinkSpacing.large))
             content(dismiss)
@@ -32,13 +32,14 @@ internal fun BrinkBottomSheet(title: String, onDismiss: () -> Unit,
 /** A centered platform sheet can cross a separating hinge. Use the single-pane page host there. */
 @Composable
 internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevation.level1, closeOnFold: Boolean = false,
+    allowPartialExpansion: Boolean = false,
     content: @Composable ColumnScope.(dismiss: () -> Unit) -> Unit) {
     val color = MaterialTheme.colorScheme.surfaceContainerLow
     if (LocalBrinkFoldingFeature.current != null) {
         BrinkFullScreen(onDismiss = onDismiss) { dismiss ->
             Surface(Modifier.fillMaxSize(), color = color) {
                 Column(Modifier.fillMaxSize().padding(top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current)) {
-                    if (closeOnFold) IconButton(onClick = dismiss, modifier = Modifier.align(Alignment.End).padding(end = 12.dp)) {
+                    if (closeOnFold) IconButton(onClick = dismiss, modifier = Modifier.align(Alignment.End).padding(end = BrinkSpacing.large)) {
                         Icon(Icons.Default.Close, stringResource(R.string.brink_adaptive_close_sheet))
                     }
                     content(dismiss)
@@ -46,7 +47,7 @@ internal fun BrinkSheet(onDismiss: () -> Unit, tonalElevation: Dp = BrinkElevati
             }
         }
     } else {
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = !allowPartialExpansion)
         val scope = rememberCoroutineScope()
         var closing by remember { mutableStateOf(false) }
         val dismiss: () -> Unit = {

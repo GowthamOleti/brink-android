@@ -101,7 +101,11 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                     number(episode, "publishedAt", "publication date", required = false)
                     if (episode.has("artwork")) number(episode, "artwork", "episode artwork", Int.MAX_VALUE.toLong())
                     val mime = text(episode, "mimeType", "media type", 100, false)
-                    if (mime.isNotEmpty() && BrinkMediaTypePolicy.normalize(mime) != mime) fail("mimeType", "must be a supported audio/video media type")
+                    if (mime.isNotEmpty() && BrinkMediaTypePolicy.normalize(mime) != mime && !BrinkPublisherVideo.isHlsType(mime))
+                        fail("mimeType", "must be a supported audio/video media type")
+                    val publisherHlsUrl = text(episode, "publisherHlsUrl", "publisher HLS URL", BrinkPublisherVideo.MAX_URL_LENGTH, false)
+                    if (publisherHlsUrl.isNotEmpty() && BrinkPublisherVideo.httpsUrl(publisherHlsUrl) != publisherHlsUrl)
+                        fail("publisherHlsUrl", "must contain an HTTPS publisher video URL")
                     for (key in listOf("artworkUrl", "feedUrl", "link", "chaptersUrl")) remote(text(episode, key, key, 20_000, false), key, true)
                     strings(array(episode, "transcripts", "transcripts", 100, false), "transcripts", 20_000).forEach { remote(it, "transcript URL") }
                     val chapters = array(episode, "chapters", "chapters", 10_000, false)

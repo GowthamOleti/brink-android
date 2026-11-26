@@ -1,7 +1,6 @@
 package club.cred.brink
 
 import android.content.Context
-import club.cred.brink.thirdparty.PocketCastsUpNextSortEntry
 
 /** Thin ID/number snapshot. Active timeline ownership remains on the service looper. */
 internal data class BrinkQueueSortSnapshot(val mode: BrinkQueueSort, val pending: List<String>, val saved: PlaybackSnapshot,
@@ -23,9 +22,15 @@ internal object BrinkQueueSortStore {
     fun current(snapshot: BrinkQueueSortSnapshot): Boolean = !BrinkStorage.restoring && snapshot.epoch == BrinkStorage.restoreEpoch() &&
         snapshot.libraryRevision == BrinkStorage.playbackRevision().library && snapshot.historySerial == BrinkQueueHistoryStore.invalidationSerial()
 
-    /** Call on IO. Each transaction reads at most32 lightweight previews; no rich records survive. */
+    /** Call on IO. Each transaction reads at most 32 lightweight previews. */
     fun sorted(context: Context, snapshot: BrinkQueueSortSnapshot, checkActive: () -> Unit = {}): List<String> {
-        val keys = ArrayList<PocketCastsUpNextSortEntry>(snapshot.pending.size)
+        if (snapshot.mode == BrinkQueueSort.Shuffle) {
+            return BrinkQueueSortPolicy.shuffled(snapshot.pending) {
+                checkActive()
+                check(current(snapshot)) { "Library changed" }
+            }
+        }
+        val keys = ArrayList<BrinkQueueSortKey>(snapshot.pending.size)
         for (chunk in snapshot.pending.chunked(32)) {
             checkActive(); check(current(snapshot)) { "Library changed" }
             keys.addAll(BrinkStorage.transaction(context) {
@@ -34,7 +39,7 @@ internal object BrinkQueueSortStore {
                 }
             })
         }
-        return BrinkQueueSortPolicy.sorted(keys, snapshot.mode) { checkActive(); check(current(snapshot)) { "Library changed" } }
+        return BrinkQueueSortPolicy.sorted(keys, snapshot.mode, context.resources.configuration.locales[0]) { checkActive(); check(current(snapshot)) { "Library changed" } }
     }
     /** Returns whether undo was saved. Detached reorder and history share this SQL commit. */
     fun commit(context: Context, snapshot: BrinkQueueSortSnapshot, sorted: List<String>, canCommit: () -> Boolean,
@@ -47,7 +52,8 @@ internal object BrinkQueueSortStore {
             check(snapshot.pending.all { BrinkProgressPolicy.position(latest, it) == snapshot.positions[it] }) { "Listening progress changed" }
         }
         if (sorted == snapshot.pending) return@transaction true
-        val history = BrinkQueueHistoryStore.capture(context, "Before sorting queue", snapshot.pending, snapshot.epoch)
+        val label = if (snapshot.mode == BrinkQueueSort.Shuffle) "Before shuffling queue" else "Before sorting queue"
+        val history = BrinkQueueHistoryStore.capture(context, label, snapshot.pending, snapshot.epoch)
         if (snapshot.detached) BrinkPlaybackStore(context).save(snapshot.saved.copy(queue = sorted))
         checkActive(); check(current(snapshot) && canCommit()) { "Queue changed" }
         history != BrinkQueueHistoryCapture.Failed && history != BrinkQueueHistoryCapture.TooLarge

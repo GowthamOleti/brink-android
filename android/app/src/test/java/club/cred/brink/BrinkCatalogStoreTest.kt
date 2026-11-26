@@ -45,6 +45,152 @@ class BrinkCatalogStoreTest {
         assertEquals(full.description, selected.description); assertEquals(full.notesHtml, selected.notesHtml)
     }
 
+    @Test fun headersKeepPreviewsOnDiskAndShowPagesHydrateOnlyTheirRequestedIds() {
+        val archive = List(150) { index -> episode("episode-$index").copy(publishedAt = index + 1L) }
+        BrinkCatalogStore.save(context, listOf(show(archive)))
+        val headers = BrinkRepository(context).cachedHeaders()
+        assertEquals(listOf("show"), headers.map { it.id })
+        assertTrue(headers.single().episodes.isEmpty())
+        val keys = BrinkCatalogStore.browseKeys(context, "show")
+        val query = BrinkShowEpisodeQuery("Episodes", BrinkShowDisplaySettings(), "test")
+        val index = BrinkShowEpisodeQueries.browseIndex(query, keys, BrinkShowEpisodeQueryContext(), 0) {}
+        assertEquals(150, index.count)
+        val firstIds = List(40, index::idAt)
+        val nextIds = List(40) { index.idAt(it + 40) }
+        assertEquals(archive.takeLast(40).asReversed().map { it.id }, firstIds)
+        assertEquals(archive.subList(70, 110).asReversed().map { it.id }, nextIds)
+        assertEquals(firstIds, BrinkCatalogStore.previews(context, "show", firstIds).map { it.id })
+        assertEquals(nextIds, BrinkCatalogStore.previews(context, "show", nextIds).map { it.id })
+        assertEquals(archive.takeLast(10).map { it.id }.toSet(),
+            BrinkCatalogStore.recentPreviews(context, "show", 141, includeUndated = false) {}.map { it.id }.toSet())
+        assertEquals(archive.first().notesHtml, BrinkCatalogStore.episode(context, archive.first().id)!!.notesHtml)
+    }
+
+    @Test fun automaticDownloadsFindRecentEligibleRowsAcrossUnsortedArchivePages() {
+        val archive = List(300) { index -> episode("episode-$index").copy(publishedAt = index.toLong()) }
+        val ties = listOf(episode("first-tie"), episode("second-tie")).map { it.copy(publishedAt = 285) }
+        BrinkCatalogStore.save(context, listOf(show(ties + archive)))
+        var checkpoints = 0
+        val candidates = BrinkDownloadAutomation.releaseCandidates(context, "show", 280L..290L, 3,
+            setOf("episode-290"), setOf("episode-289"), { it == "episode-288" || it == "episode-287" || it == "episode-286" }) {
+            checkpoints++
+        }
+        assertEquals(listOf("first-tie", "second-tie", "episode-285"), candidates.map(Episode::id))
+        assertTrue(candidates.none(Episode::detailsLoaded))
+        assertTrue(checkpoints > 10)
+    }
+
+    @Test fun browseKeysBackfillExistingCatalogAndFollowRefreshAndRecovery() {
+        val old = episode("old").copy(publishedAt = 5)
+        val latest = episode("latest").copy(publishedAt = 10)
+        BrinkCatalogStore.save(context, listOf(show(listOf(latest, old))))
+        context.openOrCreateDatabase("brink-library.db", Context.MODE_PRIVATE, null).use { db ->
+            assertEquals(2, db.delete("episode_browse_keys", null, null))
+        }
+        val revision = BrinkStorage.playbackRevision().library
+        assertEquals(listOf(latest.id), BrinkCatalogStore.recentPreviews(context, "show", 8, false) {}.map { it.id })
+        assertEquals(revision, BrinkStorage.playbackRevision().library)
+        BrinkStorage.saveRecoveryPoint(context)
+
+        val edited = latest.copy(title = "Edited title", publishedAt = 20, seasonNumber = 3, notesHtml = "Edited notes")
+        BrinkCatalogStore.upsertShow(context, show(listOf(edited)))
+        assertEquals(listOf(latest.id, old.id), BrinkCatalogStore.episodeIds(context, "show").toList())
+        assertEquals(old.notesHtml, BrinkCatalogStore.episode(context, old.id)!!.notesHtml)
+        val revised = BrinkCatalogStore.browseKeys(context, "show").first()
+        assertEquals(edited.title, revised.title)
+        assertEquals(edited.seasonNumber, revised.seasonNumber)
+        assertEquals(listOf(edited.id), BrinkCatalogStore.recentPreviews(context, "show", 15, false) {}.map { it.id })
+
+        BrinkStorage.recoverPreviousLibrary(context) { assertEquals(latest.title, BrinkCatalogStore.browseKeys(context, "show").first().title) }
+        assertTrue(BrinkCatalogStore.recentPreviews(context, "show", 15, false) {}.isEmpty())
+        assertEquals(latest.notesHtml, BrinkCatalogStore.episode(context, latest.id)!!.notesHtml)
+    }
+
+    @Test fun deepPreviewPagesSeekAcrossIdPagesAndShowsWithoutRescanningHeaders() {
+        val smallShows = List(72) { index ->
+            val id = "small-$index"
+            show(listOf(episode("early-$index").copy(showId = id))).copy(id = id)
+        }
+        val largeShow = show(List(130) { index -> episode("deep-$index") })
+        val empty = show(emptyList()).copy(id = "empty")
+        val last = show(listOf(episode("last").copy(showId = "last-show"))).copy(id = "last-show")
+        BrinkCatalogStore.save(context, smallShows + listOf(largeShow, empty, last))
+        val expectedOrder = largeShow.episodes.map(Episode::id)
+        assertEquals(expectedOrder, BrinkCatalogStore.load(context)!!.first { it.id == largeShow.id }.episodes.map(Episode::id))
+        assertEquals(expectedOrder, BrinkCatalogStore.show(context, largeShow.id)!!.episodes.map(Episode::id))
+
+        val first = BrinkCatalogStore.previewPage(context, -1, 1)
+        assertEquals(listOf("early-0"), first.episodes.map(Episode::id))
+        assertEquals(203, first.total)
+        assertEquals(75, BrinkCatalogStore.lastPreviewDirectoryHeaderReads)
+
+        val acrossIdPages = BrinkCatalogStore.previewPage(context, 72 + 127, 3)
+        assertEquals(listOf("deep-127", "deep-128", "deep-129"), acrossIdPages.episodes.map(Episode::id))
+        assertEquals(202, acrossIdPages.nextOffset)
+        assertEquals(0, BrinkCatalogStore.lastPreviewDirectoryHeaderReads)
+
+        val acrossShows = BrinkCatalogStore.previewPage(context, 201, 128)
+        assertEquals(listOf("deep-129", "last"), acrossShows.episodes.map(Episode::id))
+        assertEquals(acrossShows.total, acrossShows.nextOffset)
+        assertEquals(0, BrinkCatalogStore.lastPreviewDirectoryHeaderReads)
+        assertTrue(BrinkCatalogStore.previewPage(context, Int.MAX_VALUE).episodes.isEmpty())
+    }
+
+    @Test fun batchedPreviewsPreserveOversizedLegacyTextAndCheckFullBodyPresenceAtStartup() {
+        val title = "a".repeat(99_999) + "😀" + "b".repeat(120_000)
+        val oversized = episode("oversized").copy(title = title)
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("first"), oversized))))
+        val loaded = BrinkCatalogStore.load(context)!!.single().episodes
+        assertEquals(title, loaded[1].title)
+        assertFalse(loaded[1].detailsLoaded)
+
+        context.openOrCreateDatabase("brink-library.db", Context.MODE_PRIVATE, null).use { db ->
+            assertEquals(2, db.delete("records", "name LIKE 'catalog-v3/episode/%'", null))
+        }
+        BrinkCatalogStore.clearMemory()
+        assertEquals(listOf("first", "oversized"), BrinkCatalogStore.showPreviewPage(context, "show", 0).episodes.map(Episode::id))
+        val failure = assertThrows(IllegalStateException::class.java) { BrinkCatalogStore.load(context) }
+        assertEquals("A saved episode body is missing", failure.message)
+    }
+
+    @Test fun previewDirectoryTracksCommitRollbackAndRecoveryGenerations() {
+        fun assertPage(vararg expected: String) {
+            val page = BrinkCatalogStore.previewPage(context, 0)
+            assertEquals(expected.toList(), page.episodes.map(Episode::id))
+            assertEquals(expected.size, page.total)
+        }
+
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("before")))))
+        assertPage("before")
+        BrinkStorage.saveRecoveryPoint(context)
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("after"), episode("added")))))
+        assertPage("after", "added")
+        assertEquals(1, BrinkCatalogStore.lastPreviewDirectoryHeaderReads)
+
+        assertTrue(runCatching {
+            BrinkStorage.transaction(context) {
+                BrinkCatalogStore.save(context, listOf(show(listOf(episode("staged")))))
+                assertPage("staged")
+                error("Forced rollback")
+            }
+        }.isFailure)
+        assertPage("after", "added")
+        BrinkStorage.recoverPreviousLibrary(context) { assertPage("before") }
+        assertPage("before")
+    }
+
+    @Test fun malformedEmptyIdPageFailsInsteadOfRetryingTheSameOffset() {
+        BrinkCatalogStore.save(context, listOf(show(listOf(episode("saved")))))
+        val slot = context.openOrCreateDatabase("brink-library.db", Context.MODE_PRIVATE, null).use { db ->
+            db.rawQuery("SELECT value FROM records WHERE name LIKE 'catalog-v3/show/%'", null).use { row ->
+                check(row.moveToFirst())
+                JSONObject(row.getString(0)).getString("slot")
+            }
+        }
+        BrinkStorage.write(context, "catalog-v3/ids/$slot/0", "[]")
+        assertThrows(IllegalStateException::class.java) { BrinkCatalogStore.previewPage(context, 0) }
+    }
+
     @Test fun targetedReleaseMergePreservesCurrentHeadersOtherShowsAndEveryOldEpisodeBody() {
         val old = episode("old", "<p>Full original notes</p>")
         val other = show(listOf(episode("other-episode").copy(showId = "other"))).copy(id = "other", title = "Other show")

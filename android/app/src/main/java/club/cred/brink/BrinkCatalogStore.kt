@@ -12,10 +12,19 @@ import java.math.BigDecimal
 import java.security.MessageDigest
 import java.util.UUID
 
-/** Incremental catalog: metadata and ordered ID pages are separate from individual episode bodies.
- * All startup consumers share one lightweight immutable preview graph. Full bodies are read only
- * for a selected episode or a streaming backup frame. Legacy input rows/files remain untouched. */
+/** Incremental catalog: startup reads headers and screens fetch previews in pages. Full bodies are
+ * read for episode details or streaming backup frames. Legacy input rows and files stay intact. */
 internal data class BrinkEpisodePreviewPage(val episodes: List<Episode>, val nextOffset: Int, val total: Int, val generation: Long)
+
+internal data class BrinkEpisodeBrowseKey(val id: String, val title: String, val publishedAt: Long,
+    val durationSeconds: Long, val seasonNumber: Int?, val audio: String, val guid: String) {
+    companion object {
+        fun decode(row: JSONObject) = BrinkEpisodeBrowseKey(row.getString("id"), row.getString("title"),
+            row.optLong("publishedAt"), row.optLong("duration"), (row.opt("seasonNumber") as? Number)?.let { value ->
+                value.toInt().takeIf { it > 0 && it.toDouble() == value.toDouble() }
+            }, row.getString("audio"), row.optString("guid"))
+    }
+}
 
 internal object BrinkCatalogStore {
     private const val PREFIX = "catalog-v3/"
@@ -23,11 +32,18 @@ internal object BrinkCatalogStore {
     private const val PAGE_SIZE = 128
     private data class Cached(val path: String, val root: String, val shows: WeakReference<List<Show>>)
     private data class CachedIds(val path: String, val root: String, val ids: List<String>, val members: Set<String>)
+    private data class PreviewWindow(val slot: String, val endOffset: Int)
+    private data class PreviewDirectory(val path: String, val root: String, val windows: List<PreviewWindow>) {
+        val total: Int get() = windows.lastOrNull()?.endOffset ?: 0
+    }
     @Volatile private var cachedIds: CachedIds? = null
     @Volatile private var cached: Cached? = null
+    @Volatile private var previewDirectory: PreviewDirectory? = null
+    @Volatile internal var lastPreviewDirectoryHeaderReads: Int = 0
+        private set
     @Volatile var lastSaveWrittenRows: Int = 0
         private set
-    fun clearMemory() { cached = null; cachedIds = null }
+    fun clearMemory() { cached = null; cachedIds = null; previewDirectory = null }
     private fun path(context: Context) = context.getDatabasePath("brink-library.db").absolutePath
     private fun hex(bytes: ByteArray): String {
         val digits = "0123456789abcdef"
@@ -41,6 +57,8 @@ internal object BrinkCatalogStore {
     private fun previewKey(slot: String, id: String) = PREFIX + "preview/" + slot + "/" + digest(id)
     private fun indexKey(id: String) = PREFIX + "index/" + digest(id)
     private fun idsKey(slot: String, page: Int) = PREFIX + "ids/" + slot + "/" + page
+    private fun idPage(context: Context, slot: String, page: Int): JSONArray =
+        JSONArray(BrinkStorage.read(context, idsKey(slot, page)) ?: error("A saved episode page is missing"))
     private fun document(context: Context, key: String): JSONObject =
         JSONObject(BrinkStorage.read(context, key) ?: error("A saved catalog record is missing"))
     private fun root(context: Context): JSONObject = document(context, ROOT).also { require(it.getInt("version") == 3) { "Unsupported catalog version" } }
@@ -65,34 +83,114 @@ internal object BrinkCatalogStore {
         showIds(context)
         return id in requireNotNull(cachedIds).members
     }
+    internal fun isPresent(context: Context): Boolean = BrinkStorage.hasRecord(context, ROOT)
     fun header(context: Context, showId: String): JSONObject = document(context, showKey(showId)).getJSONObject("header")
+    fun browseKeys(context: Context, showId: String, checkCurrent: () -> Unit = {}): Sequence<BrinkEpisodeBrowseKey> = sequence {
+        checkCurrent()
+        val stored = document(context, showKey(showId))
+        val slot = stored.getString("slot")
+        for (page in 0 until pages(stored, "episodePages")) {
+            checkCurrent()
+            val ids = idPage(context, slot, page)
+            for (offset in 0 until ids.length() step BrinkStorage.CATALOG_PREVIEW_BATCH_SIZE) {
+                checkCurrent()
+                val count = minOf(BrinkStorage.CATALOG_PREVIEW_BATCH_SIZE, ids.length() - offset)
+                yieldAll(BrinkStorage.catalogBrowseKeys(context, List(count) { previewKey(slot, ids.getString(offset + it)) }))
+            }
+        }
+        checkCurrent()
+    }
+
+    fun previews(context: Context, showId: String, ids: List<String>): List<Episode> = BrinkStorage.transaction(context) {
+        if (ids.isEmpty()) return@transaction emptyList()
+        require(ids.size <= PAGE_SIZE)
+        val slot = document(context, showKey(showId)).getString("slot")
+        buildList {
+            for (batch in ids.chunked(BrinkStorage.CATALOG_PREVIEW_BATCH_SIZE)) {
+                val names = batch.map { previewKey(slot, it) }
+                val decoded = HashMap<String, Episode>(names.size)
+                BrinkStorage.readCatalogPreviews(context, names, requireBodies = false) { name, value ->
+                    decoded[name] = BrinkCatalogCodec.episode(JSONObject(value), detailsLoaded = false)
+                }
+                names.forEach { add(decoded[it] ?: error("A saved episode preview is missing")) }
+            }
+        }
+    }
+
+    fun recentPreviews(context: Context, showId: String, since: Long, includeUndated: Boolean,
+        checkCurrent: () -> Unit): List<Episode> {
+        checkCurrent()
+        val stored = document(context, showKey(showId))
+        val slot = stored.getString("slot")
+        val count = stored.getInt("episodeCount")
+        val ids = BrinkStorage.catalogRecentIds(context, slot, count, since, includeUndated)
+            ?: browseKeys(context, showId, checkCurrent).filter {
+                (includeUndated && it.publishedAt <= 0) || it.publishedAt >= since && it.publishedAt > 0
+            }.map { it.id }.toList()
+        return ids.chunked(PAGE_SIZE).flatMap { batch ->
+            checkCurrent()
+            previews(context, showId, batch)
+        }.also { checkCurrent() }
+    }
+
+    /** Visits the catalog in short transactions for search and other explicitly opened collections. */
+    fun browsePreviews(context: Context, showId: String? = null, checkCurrent: () -> Unit = {}): Sequence<Episode> = sequence {
+        var offset = 0
+        do {
+            checkCurrent()
+            val page = if (showId == null) previewPage(context, offset) else showPreviewPage(context, showId, offset)
+            checkCurrent()
+            yieldAll(page.episodes)
+            check(page.nextOffset > offset || offset == page.total)
+            offset = page.nextOffset
+        } while (offset < page.total)
+        checkCurrent()
+    }
     fun episodeIds(context: Context, showId: String): Sequence<String> = sequence {
         val stored = document(context, showKey(showId))
         val slot = stored.getString("slot")
         repeat(pages(stored, "episodePages")) { page ->
-            val ids = JSONArray(BrinkStorage.read(context, idsKey(slot, page)) ?: error("A saved episode page is missing"))
+            val ids = idPage(context, slot, page)
             repeat(ids.length()) { yield(ids.getString(it)) }
         }
     }
-    /** Bounded browse records for maintenance; skip directly to ID pages using stored counts. */
+    /** Bounded browse records across shows. Each committed manifest gets a compact seek directory. */
     fun previewPage(context: Context, offset: Int, limit: Int = 128): BrinkEpisodePreviewPage = BrinkStorage.transaction(context) {
         require(limit in 1..128)
-        if (!BrinkStorage.hasRecord(context, ROOT)) return@transaction BrinkEpisodePreviewPage(emptyList(), 0, 0, BrinkStorage.playbackRevision().library)
-        val shows = showIds(context)
-        val total = shows.sumOf { document(context, showKey(it)).getInt("episodeCount").toLong().also { count -> require(count >= 0) } }
-            .also { require(it <= Int.MAX_VALUE) }.toInt()
+        lastPreviewDirectoryHeaderReads = 0
+        val generation = BrinkStorage.playbackRevision().library
+        val manifest = BrinkStorage.read(context, ROOT) ?: return@transaction BrinkEpisodePreviewPage(emptyList(), 0, 0, generation)
+        val databasePath = path(context)
+        val directory = previewDirectory?.takeIf { it.path == databasePath && it.root == manifest } ?: run {
+            val ids = showIds(context)
+            var end = 0L
+            val windows = buildList {
+                for (id in ids) {
+                    val stored = document(context, showKey(id))
+                    val count = stored.getInt("episodeCount").also { require(it >= 0) }
+                    if (count == 0) continue
+                    end += count
+                    require(end <= Int.MAX_VALUE)
+                    add(PreviewWindow(stored.getString("slot"), end.toInt()))
+                }
+            }
+            lastPreviewDirectoryHeaderReads = ids.size
+            PreviewDirectory(databasePath, manifest, windows).also { previewDirectory = it }
+        }
+        val total = directory.total
         val start = offset.coerceIn(0, total)
-        var skip = start
+        if (start == total) return@transaction BrinkEpisodePreviewPage(emptyList(), start, total, generation)
+        val match = directory.windows.binarySearchBy(start + 1) { it.endOffset }
+        val first = if (match >= 0) match else -match - 1
         val result = ArrayList<Episode>(limit)
-        for (showId in shows) {
-            val stored = document(context, showKey(showId))
-            val count = stored.getInt("episodeCount")
-            if (skip >= count) { skip -= count; continue }
-            appendPreviews(context, stored, skip, limit - result.size, result)
-            skip = 0
+        for (index in first until directory.windows.size) {
+            val window = directory.windows[index]
+            val showStart = if (index == 0) 0 else directory.windows[index - 1].endOffset
+            appendPreviews(context, window.slot, window.endOffset - showStart, (start - showStart).coerceAtLeast(0),
+                limit - result.size, result)
             if (result.size == limit) break
         }
-        BrinkEpisodePreviewPage(result, start + result.size, total, BrinkStorage.playbackRevision().library)
+        BrinkEpisodePreviewPage(result, start + result.size, total, generation)
     }
     fun showPreviewPage(context: Context, showId: String, offset: Int, limit: Int = 128): BrinkEpisodePreviewPage = BrinkStorage.transaction(context) {
         require(limit in 1..128)
@@ -101,28 +199,49 @@ internal object BrinkCatalogStore {
         val total = stored.getInt("episodeCount").also { require(it >= 0) }
         val start = offset.coerceIn(0, total)
         val result = ArrayList<Episode>(limit)
-        appendPreviews(context, stored, start, limit, result)
+        appendPreviews(context, stored.getString("slot"), total, start, limit, result)
         BrinkEpisodePreviewPage(result, start + result.size, total, BrinkStorage.playbackRevision().library)
     }
     fun showEpisodeVersion(context: Context, showId: String): String = BrinkStorage.transaction(context) {
         if (!BrinkStorage.hasRecord(context, showKey(showId))) "" else document(context, showKey(showId)).getString("idVersion")
     }
-    private fun appendPreviews(context: Context, stored: JSONObject, offset: Int, limit: Int, result: MutableList<Episode>) {
-        if (limit <= 0) return
-        val slot = stored.getString("slot")
-        val header = stored.getJSONObject("header")
-        val end = minOf(stored.getInt("episodeCount").toLong(), offset.toLong() + limit).toInt()
+    private fun appendPreviews(context: Context, slot: String, total: Int, offset: Int, limit: Int, result: MutableList<Episode>) {
+        val end = minOf(total.toLong(), offset.toLong() + limit).toInt()
         var at = offset
         while (at < end) {
-            val ids = JSONArray(BrinkStorage.read(context, idsKey(slot, at / PAGE_SIZE)) ?: error("A saved episode page is missing"))
-            while (at < end && at % PAGE_SIZE < ids.length()) {
-                val id = ids.getString(at % PAGE_SIZE)
-                result.add(BrinkCatalogCodec.episode(document(context, previewKey(slot, id)), header, detailsLoaded = false))
-                at++
-                if (at % PAGE_SIZE == 0) break
-            }
-            check(at >= end || at % PAGE_SIZE == 0) { "A saved episode page is incomplete" }
+            val start = at % PAGE_SIZE
+            val stop = start + minOf(end - at, PAGE_SIZE - start)
+            val ids = idPage(context, slot, at / PAGE_SIZE)
+            check(stop <= ids.length()) { "A saved episode page is incomplete" }
+            appendPreviewRows(context, slot, ids, start, stop, result, requireBodies = false)
+            at += stop - start
         }
+    }
+
+    private fun appendPreviewRows(context: Context, slot: String, ids: JSONArray, start: Int, end: Int,
+        result: MutableList<Episode>, requireBodies: Boolean) {
+        val batchSize = BrinkStorage.CATALOG_PREVIEW_BATCH_SIZE
+        for (offset in start until end step batchSize) {
+            val count = minOf(batchSize, end - offset)
+            val names = List(count) { previewKey(slot, ids.getString(offset + it)) }
+            val decoded = HashMap<String, Episode>(count)
+            BrinkStorage.readCatalogPreviews(context, names, requireBodies) { name, value ->
+                decoded[name] = BrinkCatalogCodec.episode(JSONObject(value), detailsLoaded = false)
+            }
+            // The ID page owns the episode order. SQLite may return matches in key order.
+            for (name in names) result.add(decoded[name] ?: error("A saved catalog record is missing"))
+        }
+    }
+
+    private fun readShow(context: Context, stored: JSONObject, requireBodies: Boolean): Show {
+        val slot = stored.getString("slot")
+        val episodes = buildList {
+            repeat(pages(stored, "episodePages")) { page ->
+                val ids = idPage(context, slot, page)
+                appendPreviewRows(context, slot, ids, 0, ids.length(), this, requireBodies)
+            }
+        }
+        return BrinkCatalogCodec.show(stored.getJSONObject("header"), episodes)
     }
 
     fun forEachEpisode(context: Context, showId: String, action: (JSONObject) -> Unit) {
@@ -140,17 +259,44 @@ internal object BrinkCatalogStore {
         reference(context, id)?.let { !excludeLocalFiles || it.getString("showId") != "local-files" } ?: false
     fun preview(context: Context, id: String): Episode? = BrinkStorage.transaction(context) {
         val index = reference(context, id) ?: return@transaction null
-        BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)),
-            header(context, index.getString("showId")), detailsLoaded = false)
+        BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)), detailsLoaded = false)
+    }
+
+    /**
+     * [preview] for many IDs in one read transaction, parsing each show's record once instead of once
+     * per episode. A cold Bluetooth resume resolves the whole Up Next queue inside the foreground-service
+     * start window; only each show's slot and ID version are kept, never its header text.
+     */
+    fun previews(context: Context, ids: List<String>): List<Episode?> = BrinkStorage.transaction(context) {
+        val shows = HashMap<String, Pair<String, String>?>()
+        ids.map { id ->
+            val raw = BrinkStorage.read(context, indexKey(id)) ?: return@map null
+            val index = JSONObject(raw)
+            if (index.getString("id") != id) return@map null
+            val showId = index.getString("showId")
+            val show = if (shows.containsKey(showId)) shows[showId] else (if (!containsShow(context, showId)) null
+                else document(context, showKey(showId)).let { it.getString("idVersion") to it.getString("slot") }).also { shows[showId] = it }
+            if (show == null || index.getString("idVersion") != show.first || index.getString("slot") != show.second) return@map null
+            BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)), detailsLoaded = false)
+        }
+    }
+
+    /** Download filenames and the catalog's episode index use the same SHA-256 of the episode ID. */
+    internal fun previewForDownloadHash(context: Context, hash: String): Episode? = BrinkStorage.transaction(context) {
+        val key = "${PREFIX}index/$hash"
+        val index = BrinkStorage.read(context, key) ?: return@transaction null
+        val id = JSONObject(index).getString("id")
+        if (indexKey(id) != key) return@transaction null
+        preview(context, id)
     }
 
     fun episode(context: Context, id: String): Episode? = BrinkStorage.transaction(context) {
         val index = reference(context, id) ?: return@transaction null
         val body = document(context, episodeKey(index.getString("slot"), id))
-        BrinkCatalogCodec.episode(body, header(context, index.getString("showId")), detailsLoaded = true)
+        BrinkCatalogCodec.episode(body)
     }
 
-    fun load(context: Context): List<Show>? = BrinkStorage.transaction(context) {
+    private fun ensureCatalog(context: Context): Boolean {
         if (!BrinkStorage.hasRecord(context, ROOT)) {
             check(!BrinkStorage.hasRecord(context, "catalog-format") && !BrinkStorage.hasCatalogRecords(context)) {
                 "The saved catalog manifest is missing. Its records have been kept for recovery."
@@ -160,7 +306,7 @@ internal object BrinkCatalogStore {
                     { BrinkStorage.recordReader(context, "catalog") }, { BrinkStorage.recordReader(context, "catalog-last-good") })
                 BrinkStorage.hasRecord(context, "catalog-last-good") -> listOf({ BrinkStorage.recordReader(context, "catalog-last-good") })
                 File(context.filesDir, "catalog-v2.json").exists() -> listOf({ File(context.filesDir, "catalog-v2.json").bufferedReader() })
-                else -> return@transaction null
+                else -> return false
             }
             var failure: Exception? = null
             var migrated = false
@@ -179,53 +325,120 @@ internal object BrinkCatalogStore {
             }
             check(migrated) { "Your saved catalog could not be read. Its original records have been kept for recovery. ${failure?.javaClass?.simpleName.orEmpty()}" }
         }
+        return true
+    }
+
+    fun headers(context: Context): List<Show>? = BrinkStorage.transaction(context) {
+        if (!ensureCatalog(context)) return@transaction null
+        showIds(context).map { BrinkCatalogCodec.show(header(context, it), emptyList()) }
+    }
+
+    fun load(context: Context): List<Show>? = BrinkStorage.transaction(context) {
+        if (!ensureCatalog(context)) return@transaction null
         val rawRoot = BrinkStorage.read(context, ROOT) ?: error("Catalog publication is missing")
         cached?.takeIf { it.path == path(context) && it.root == rawRoot }?.shows?.get()?.let { return@transaction it }
-        val shows = showIds(context).map { id ->
-            val stored = document(context, showKey(id))
-            val metadata = stored.getJSONObject("header")
-            val slot = stored.getString("slot")
-            val episodes = episodeIds(context, id).map { episodeId ->
-                check(BrinkStorage.hasRecord(context, episodeKey(slot, episodeId))) { "A saved episode body is missing" }
-                val preview = document(context, previewKey(slot, episodeId))
-                BrinkCatalogCodec.episode(preview, metadata, detailsLoaded = false)
-            }.toList()
-            BrinkCatalogCodec.show(metadata, episodes)
-        }
+        val shows = showIds(context).map { id -> readShow(context, document(context, showKey(id)), requireBodies = true) }
         cached = Cached(path(context), rawRoot, WeakReference(shows))
         shows
     }
 
-    /** Background refresh reads only one show's bounded browse records. */
+    /** For callers that edit all previews of a single show, such as local-file management. */
     fun show(context: Context, id: String): Show? = BrinkStorage.transaction(context) {
-        if (!BrinkStorage.hasRecord(context, showKey(id))) return@transaction null
-        val stored = document(context, showKey(id))
-        val header = stored.getJSONObject("header")
-        val slot = stored.getString("slot")
-        BrinkCatalogCodec.show(header, episodeIds(context, id).map {
-            BrinkCatalogCodec.episode(document(context, previewKey(slot, it)), header, detailsLoaded = false)
-        }.toList())
+        val stored = BrinkStorage.read(context, showKey(id)) ?: return@transaction null
+        readShow(context, JSONObject(stored), requireBodies = false)
     }
 
     /** Merge new publisher IDs into the latest committed show without rewriting other shows or old bodies. */
-    fun addReleases(context: Context, incoming: Show) = BrinkStorage.transaction(context) {
-        val stored = document(context, showKey(incoming.id))
-        val ids = episodeIds(context, incoming.id).toList()
-        val known = ids.toHashSet()
-        val additions = incoming.episodes.filter { it.id !in known }
+    fun addReleases(context: Context, incoming: Show) = appendReleases(context, incoming.id,
+        incoming.episodes.map(Episode::id), {}) { target, additions ->
+        incoming.episodes.forEach { if (it.id in additions) target.episode(BrinkCatalogCodec.episode(it)) }
+    }
+
+    fun addFeedReleases(context: Context, header: Show, episodes: BrinkFeedEpisodeSpool, checkCurrent: () -> Unit) =
+        appendReleases(context, header.id, episodes.ids, checkCurrent) { target, additions ->
+            episodes.episodeDates().filter { (id, _) -> id in additions }.sortedByDescending { it.second }.forEach { (id, _) ->
+                checkCurrent()
+                target.episode(episodes.read(id, header))
+            }
+        }
+
+    private fun appendReleases(context: Context, showId: String, incomingIds: Collection<String>, checkCurrent: () -> Unit,
+        append: (ShowWriter, Set<String>) -> Unit) = BrinkStorage.transaction(context) {
+        val additions = incomingIds.toMutableSet()
         if (additions.isEmpty()) return@transaction
+        for (id in episodeIds(context, showId)) {
+            checkCurrent()
+            additions.remove(id)
+            if (additions.isEmpty()) return@transaction
+        }
+        val stored = document(context, showKey(showId))
+        // The writer reuses this slot's pages. Capture only the old IDs before writing into them.
+        val existing = episodeIds(context, showId).onEach { checkCurrent() }.toList()
         val allShows = showIds(context)
         replace(context) { writer ->
             allShows.forEach { id ->
-                if (id != incoming.id) writer.keepShow(id)
+                checkCurrent()
+                if (id != showId) writer.keepShow(id)
                 else {
                     val target = writer.beginShow(stored.getString("slot"))
-                    additions.forEach { target.episode(BrinkCatalogCodec.episode(it)) }
-                    ids.forEach(target::keepEpisode)
+                    append(target, additions)
+                    for (episodeId in existing) {
+                        checkCurrent()
+                        target.keepEpisode(episodeId)
+                    }
                     target.finish(stored.getJSONObject("header"))
                 }
             }
         }
+    }
+
+    /** Updates one fetched show. Older publisher entries are retained by ID without hydrating previews. */
+    fun upsertShow(context: Context, show: Show, retainOlder: Boolean = true) =
+        replaceShow(context, show, show.episodes.isNotEmpty(), retainOlder) { writer, slot ->
+            writeShow(writer, show, slot, retainOlder, context)
+        }
+
+    fun upsertFeed(context: Context, header: Show, episodes: BrinkFeedEpisodeSpool, checkCurrent: () -> Unit) =
+        replaceShow(context, header, episodes.ids.isNotEmpty(), retainOlder = true) { writer, slot ->
+            val target = writer.beginShow(slot)
+            val older = if (slot == null) emptySequence() else browseKeys(context, header.id, checkCurrent)
+                .filter { it.id !in episodes.ids }.map { it.id to it.publishedAt }
+            // Kotlin's stable sort preserves publisher order for tied dates, followed by retained rows.
+            (episodes.episodeDates() + older).sortedByDescending { it.second }.forEach { (id, _) ->
+                checkCurrent()
+                if (id in episodes.ids) target.episode(episodes.read(id, header)) else target.keepEpisode(id)
+            }
+            target.finish(BrinkCatalogCodec.header(header))
+        }
+
+    private fun replaceShow(context: Context, show: Show, hasEpisodes: Boolean, retainOlder: Boolean,
+        write: (ReplacementWriter, String?) -> Unit) = BrinkStorage.transaction(context) {
+        check(ensureCatalog(context))
+        val ids = showIds(context)
+        replace(context) { writer ->
+            for (id in ids) {
+                if (id != show.id) writer.keepShow(id)
+                else if (retainOlder && !hasEpisodes) writer.keepShow(id, BrinkCatalogCodec.header(show))
+                else if (hasEpisodes) write(writer, document(context, showKey(id)).getString("slot"))
+            }
+            if (show.id !in ids && (retainOlder || hasEpisodes)) write(writer, null)
+        }
+    }
+
+    private fun writeShow(writer: ReplacementWriter, show: Show, slot: String?, retainOlder: Boolean, context: Context) {
+        val target = writer.beginShow(slot)
+        val incoming = show.episodes.associateBy { it.id }
+        val ordered = if (slot != null && retainOlder) (show.episodes.asSequence().map { it.id to it.publishedAt } +
+            browseKeys(context, show.id).filter { it.id !in incoming }.map { it.id to it.publishedAt })
+            .sortedByDescending { it.second }.map { it.first }
+        else show.episodes.asSequence().map { it.id }
+        ordered.forEach { id ->
+            val episode = incoming[id]
+            if (episode != null && (episode.detailsLoaded || !BrinkStorage.hasRecord(context, episodeKey(target.slot, id))))
+                target.episode(BrinkCatalogCodec.episode(episode))
+            else target.keepEpisode(id)
+        }
+        target.finish(BrinkCatalogCodec.header(show))
     }
 
     fun save(context: Context, shows: List<Show>) = BrinkStorage.transaction(context) {
@@ -299,9 +512,11 @@ internal object BrinkCatalogStore {
         internal var writtenRows = 0
             private set
         private var openShows = 0
-        internal fun write(name: String, value: String, slot: String? = null) {
-            if (BrinkStorage.writeCatalogRecord(context, name, value)) { changed = true; writtenRows++ }
+        internal fun write(name: String, value: String, slot: String? = null): Boolean {
+            val updated = BrinkStorage.writeCatalogRecord(context, name, value)
+            if (updated) { changed = true; writtenRows++ }
             if (slot == null) BrinkStorage.markCatalogLive(context, name) else BrinkStorage.markCatalogMember(context, slot, name)
+            return updated
         }
         fun beginShow(slot: String? = null): ShowWriter {
             openShows++
@@ -309,6 +524,8 @@ internal object BrinkCatalogStore {
             BrinkStorage.clearCatalogMembership(context, selected)
             return ShowWriter(this, context, selected)
         }
+        fun continueShow(id: String): ShowWriter = beginShow(document(context, showKey(id)).getString("slot"))
+
         private fun addShow(id: String) { require(seenShows.add(id)) { "Duplicate saved show ID" }; shows += id }
         fun keepShow(id: String, replacementHeader: JSONObject? = null) {
             val stored = document(context, showKey(id))
@@ -378,10 +595,12 @@ internal object BrinkCatalogStore {
         }
         fun episode(json: JSONObject) {
             val id = json.getString("id")
-            BrinkCatalogCodec.episode(json, JSONObject(), detailsLoaded = true) // Validate one frame only.
+            BrinkCatalogCodec.episode(json) // Validate one frame only.
             add(id)
             owner.write(episodeKey(slot, id), json.toString(), slot)
-            owner.write(previewKey(slot, id), BrinkCatalogCodec.preview(json).toString(), slot)
+            val name = previewKey(slot, id)
+            if (owner.write(name, BrinkCatalogCodec.preview(json).toString(), slot))
+                BrinkStorage.saveCatalogBrowseKey(context, name, BrinkEpisodeBrowseKey.decode(json))
         }
         internal fun keepEpisode(id: String) {
             add(id)

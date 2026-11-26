@@ -15,6 +15,9 @@ import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -68,7 +71,7 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(MaterialTheme.colorScheme.surfaceContainer)),
         expandedShadowElevation = 0.dp,
         contentPadding = PaddingValues(BrinkSpacing.small)) {
-        brinkNavigationDestinations.forEachIndexed { index, (label, icon) ->
+        brinkNavigationDestinations.take(BRINK_PROFILE_TAB).forEachIndexed { index, (label, icon) ->
             val displayLabel = brinkNavigationLabel(label)
             val capsule = RoundedCornerShape(percent = 50)
             IconToggleButton(checked = selected == index, onCheckedChange = { onSelect(index) }, enabled = enabled,
@@ -91,7 +94,7 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
 @Composable
 internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, onSelect: (Int) -> Unit, enabled: Boolean) {
     val feedback = LocalBrinkFeedback.current
-    val destinations = brinkNavigationDestinations
+    val destinations = brinkNavigationDestinations.take(BRINK_PROFILE_TAB)
     val destination = destinations.getOrElse(selected) { destinations.first() }
     HorizontalFloatingToolbar(expanded = true, modifier = Modifier.size(48.dp)
         .shadow(BrinkElevation.level3, FloatingToolbarDefaults.ContainerShape, clip = false)
@@ -107,27 +110,39 @@ internal fun BrinkCompactNavigationToolbar(selected: Int, onExpand: () -> Unit, 
     }
 }
 
+/** Determinate ring fed by live byte progress; indeterminate only while bytes flow with an unknown size. */
 @Composable
-internal fun BrinkEpisodeToolbar(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit) {
-    HorizontalFloatingToolbar(expanded = true,
-        modifier = Modifier.fillMaxWidth().padding(BrinkSpacing.large)
-            .shadow(BrinkElevation.level3, FloatingToolbarDefaults.ContainerShape, clip = false)
-            .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, MaterialTheme.colorScheme.surfaceContainer),
-        colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(MaterialTheme.colorScheme.surfaceContainer)),
-        expandedShadowElevation = 0.dp, contentPadding = PaddingValues(BrinkSpacing.medium)) {
-        BrinkEpisodeButtons(episode, state, model, play)
-    }
+private fun BrinkDownloadRing(model: BrinkViewModel, episodeId: String, initial: Float) {
+    val live by remember(model, episodeId) {
+        model.downloadProgress.map { downloads -> downloads[episodeId]?.takeIf { it.totalBytes > 0 }?.progress ?: -1f }
+            .distinctUntilChanged()
+    }.collectAsStateWithLifecycle(initialValue = if (initial > 0f) initial else -1f)
+    if (live >= 0f) CircularProgressIndicator(progress = { live.coerceIn(0f, 1f) }, modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+    else CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+}
+
+/**
+ * Reads only this episode's facts from [state]. Every list row hosts one of these, and any app state
+ * change recomposes the rows; the connected button group below then skips unless its own facts changed.
+ */
+@Composable
+internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit,
+    playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp,
+    showDownload: Boolean = true) {
+    BrinkEpisodeButtonsContent(episode, active = state.current?.id == episode.id && state.playing,
+        queued = episode.id in state.queueSet, download = state.downloads[episode.id], connected = state.connected,
+        model = model, play = play, playLabel = playLabel, showQueue = showQueue, height = height, showDownload = showDownload)
 }
 
 @Composable
-internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit,
-    playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp) {
+private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queued: Boolean, download: OfflineDownload?,
+    connected: Boolean, model: BrinkViewModel, play: () -> Unit, playLabel: String, showQueue: Boolean,
+    height: androidx.compose.ui.unit.Dp, showDownload: Boolean) {
     val feedback = LocalBrinkFeedback.current
     val sources = remember { List(3) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
-    val active = state.current?.id == episode.id && state.playing
-    val queued = episode.id in state.queueSet
-    val download = state.downloads[episode.id]
-    val downloading = download?.status in listOf(DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED)
+    val downloaded = download?.status == DownloadManager.STATUS_SUCCESSFUL
+    val downloading = download?.status in BrinkDownloads.ACTIVE_PHASES
+    val transferring = download?.status == DownloadManager.STATUS_RUNNING
     val playAction = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() }
     val queueAction = { feedback(BrinkHaptic.Confirm); if (!queued) model.enqueue(episode) }
     val downloadAction = {
@@ -137,30 +152,37 @@ internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: Bri
     ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
         horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
         customItem(buttonGroupContent = {
-            Button(onClick = playAction, enabled = state.connected, shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape, pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
+            Button(onClick = playAction, enabled = connected, shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape, pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                 interactionSource = sources[0], modifier = Modifier.weight(1f).height(height).animateWidth(sources[0], 4.dp)) {
                 Icon(if (active) Icons.Default.Pause else Icons.Default.PlayArrow, null)
                 Spacer(Modifier.width(8.dp)); Text(if (active) "Pause" else playLabel, maxLines = 1)
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (active) "Pause" else playLabel) },
-            enabled = state.connected, onClick = { menu.dismiss(); playAction() }) })
+            enabled = connected, onClick = { menu.dismiss(); playAction() }) })
         if (showQueue) customItem(buttonGroupContent = {
-            FilledTonalIconButton(onClick = queueAction, enabled = state.connected && !queued,
+            FilledTonalIconButton(onClick = queueAction, enabled = connected && !queued,
                 shapes = IconButtonDefaults.shapes(shape = MaterialTheme.shapes.small, pressedShape = MaterialTheme.shapes.small), interactionSource = sources[1],
                 modifier = Modifier.size(height).animateWidth(sources[1], 4.dp)) {
                 Icon(if (queued) Icons.Default.PlaylistAddCheck else Icons.Default.PlaylistAdd, if (queued) "Already in queue" else "Add to queue")
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_queue_34b25c)) }, enabled = state.connected && !queued,
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_queue_34b25c)) }, enabled = connected && !queued,
             onClick = { menu.dismiss(); queueAction() }) })
-        customItem(buttonGroupContent = {
+        if (showDownload && BrinkPublisherVideo.canDownload(episode)) customItem(buttonGroupContent = {
             FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://"),
                 shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape, pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[2],
                 modifier = Modifier.size(height).animateWidth(sources[2], 4.dp)) {
-                if (downloading) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-                else Icon(if (download?.status == DownloadManager.STATUS_SUCCESSFUL) Icons.Default.DownloadDone else Icons.Default.Download,
-                    if (download?.status == DownloadManager.STATUS_SUCCESSFUL) "Remove download" else "Download episode")
+                // Only a running transfer animates. Queued and paused-for-Wi-Fi downloads can wait for hours,
+                // and an endless spinner on every visible row keeps a weak GPU redrawing at 60 fps.
+                if (transferring) BrinkDownloadRing(model, episode.id, download?.progress ?: 0f)
+                else if (downloading) Icon(Icons.Default.Schedule, "Download queued. Cancel download")
+                else Icon(if (downloaded) Icons.Default.Check else Icons.Default.Download,
+                    if (downloaded) "Downloaded. Remove download" else "Download episode")
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (downloading) "Cancel download" else "Download") },
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(when {
+            downloading -> "Cancel download"
+            downloaded -> "Remove download"
+            else -> "Download"
+        }) }, leadingIcon = if (downloaded) ({ Icon(Icons.Default.Check, null) }) else null,
             enabled = episode.audio.startsWith("https://"), onClick = { menu.dismiss(); downloadAction() }) })
     }
 }

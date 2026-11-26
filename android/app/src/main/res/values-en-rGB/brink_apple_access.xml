@@ -1,0 +1,20 @@
+<resources>
+    <string name="brink_apple_sign_in">Sign in with Apple</string>
+    <string name="brink_apple_access_title">Brink+ from iPhone</string>
+    <string name="brink_apple_access_detail">Use the same Apple Account you use to sign in to Brink on iPhone.</string>
+    <string name="brink_apple_access_active">Brink+ restored</string>
+    <string name="brink_apple_access_no_purchase">No linked Brink+ purchase. On iPhone, open Profile and choose Use Brink+ on Android. Then check access here.</string>
+    <string name="brink_apple_access_check">Check Brink+ access</string>
+    <string name="brink_apple_access_checking">Checking Brink+…</string>
+    <string name="brink_apple_access_sign_out">Sign out of Apple in Brink</string>
+    <string name="brink_apple_sign_in_waiting">Finish signing in with Apple in your browser, then return to Brink.</string>
+    <string name="brink_apple_sign_in_retry">Apple sign-in didn’t finish. Please try again.</string>
+    <string name="brink_apple_sign_in_unavailable">Apple sign-in is unavailable right now. Please try again.</string>
+    <string name="brink_apple_sign_in_expired">Your Brink sign-in has expired. Sign in with Apple again.</string>
+    <string name="brink_apple_access_unavailable">Brink couldn’t check your purchase. Try again when you’re online.</string>
+    <string name="brink_iphone_backup_reading">Reading iPhone backup…</string>
+    <string name="brink_iphone_backup_import">Import iPhone backup</string>
+    <string name="brink_iphone_backup_detail">Choose the .brinkbackup file exported from Brink on iPhone.</string>
+    <string name="brink_iphone_backup_confirm">Import this iPhone library?</string>
+    <string name="brink_iphone_backup_summary">This backup contains %1$d shows, %2$d episodes, %3$d playlists and %4$d bookmarks. Imported items will be added to your current library. Audio files can be downloaded again.</string>
+</resources>

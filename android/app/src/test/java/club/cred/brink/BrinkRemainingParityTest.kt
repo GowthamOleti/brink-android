@@ -15,16 +15,6 @@ class BrinkRemainingParityTest {
         assertEquals(BrinkFolderColors.palette.size, BrinkFolderColors.names.size)
     }
 
-    @Test fun onlyFilesOutsideTheTargetFolderMove() {
-        val target = File("/storage/1234-ABCD/Android/data/club.cred.brink/files/Podcasts")
-        assertTrue(BrinkDownloadLocation.needsMove("file:///storage/emulated/0/Android/data/club.cred.brink/files/Podcasts/a.audio", target))
-        assertFalse(BrinkDownloadLocation.needsMove("file:///storage/1234-ABCD/Android/data/club.cred.brink/files/Podcasts/a.audio", target))
-        // A sibling folder sharing the prefix is not inside the target.
-        assertTrue(BrinkDownloadLocation.needsMove("file:///storage/1234-ABCD/Android/data/club.cred.brink/files/PodcastsOld/a.audio", target))
-        assertFalse(BrinkDownloadLocation.needsMove(null, target))
-        assertFalse(BrinkDownloadLocation.needsMove("content://downloads/all_downloads/12", target))
-    }
-
     @Test fun videoFramesConvertAndTheBarFills() {
         val white = BrinkClipVideo.yuv(IntArray(4) { 0xFFFFFFFF.toInt() }, 2, 2)
         assertEquals(235, white.y[0].toInt() and 0xFF); assertEquals(128, white.u[0].toInt() and 0xFF); assertEquals(128, white.v[0].toInt() and 0xFF)
