@@ -64,6 +64,7 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
                 val darkIcons = background.luminance() > .179f
                 controller.isAppearanceLightStatusBars = statusBarColor?.let { BrinkArtworkTones.ink(it) == Color.Black } ?: darkIcons
                 controller.isAppearanceLightNavigationBars = darkIcons
+                brinkLegacyNavigationScrim(it, background, darkIcons)
             }
             onDispose { }
         }
