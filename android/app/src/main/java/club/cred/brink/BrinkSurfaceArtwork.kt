@@ -41,7 +41,7 @@ internal object BrinkSurfaceArtwork {
         cache.get(key)?.takeIf { now - it.first in 0..300_000 }?.let { return it.second }
         val remote = artUrl.takeIf { it.startsWith("https://", true) || it.startsWith("http://", true) }?.let { url ->
             runCatching {
-                SingletonImageLoader.get(context).diskCache?.openSnapshot(url)?.use { snapshot ->
+                SingletonImageLoader.get(context).diskCache?.let { BrinkArtworkFetcher.openCached(it, url, size) }?.use { snapshot ->
                     val file = snapshot.data.toFile()
                     if (file.length() !in 1..MAX_FILE_BYTES) return@use null
                     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }

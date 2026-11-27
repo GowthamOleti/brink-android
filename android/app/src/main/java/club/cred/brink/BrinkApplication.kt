@@ -6,13 +6,24 @@ import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
+import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import coil3.network.okhttp.asNetworkClient
+import okhttp3.OkHttpClient
 import okio.Path.Companion.toOkioPath
 
 class BrinkApplication : Application(), SingletonImageLoader.Factory {
     override fun attachBaseContext(base: Context) { super.attachBaseContext(BrinkAppLanguages.wrap(base)) }
     override fun newImageLoader(context: Context): ImageLoader {
         val profile = BrinkDeviceProfile.from(context)
+        // One client (and connection pool) for both fetchers, created on the first network fetch. Sized
+        // remote covers go through BrinkArtworkFetcher; unsized requests keep Coil's network fetcher.
+        val client = lazy { OkHttpClient() }
+        val network = OkHttpNetworkFetcherFactory(callFactory = { client.value })
         return ImageLoader.Builder(context)
+            .components {
+                add(BrinkArtworkFetcher.Factory(context, { client.value.asNetworkClient() }, network, profile.constrained))
+                add(network)
+            }
             .memoryCache { MemoryCache.Builder().maxSizeBytes(profile.imageCacheBytes).build() }
             .diskCache { DiskCache.Builder().directory(context.cacheDir.resolve("artwork").toOkioPath())
                 .maxSizeBytes(if (profile.constrained) 32L * 1024 * 1024 else 64L * 1024 * 1024).build() }
