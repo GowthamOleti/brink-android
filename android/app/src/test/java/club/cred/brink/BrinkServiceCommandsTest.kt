@@ -40,4 +40,13 @@ class BrinkServiceCommandsTest {
         assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { putString("command", "Play") }))
         assertEquals(BrinkEpisodeCommand.Bookmark, BrinkEpisodeCommands.parse(BrinkEpisodeCommands.args(BrinkEpisodeCommand.Bookmark, "saved", 8))?.command)
     }
+
+    @Test fun seekCarriesAPositionLikeHandoffAndNothingElseDoes() {
+        val args = BrinkEpisodeCommands.args(BrinkEpisodeCommand.Seek, "restored", 3, 1_800_000)
+        assertEquals(BrinkEpisodeCommands.Request(BrinkEpisodeCommand.Seek, "restored", 3, 1_800_000), BrinkEpisodeCommands.parse(args))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { remove("position") }))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { remove("id") }))
+        assertNull(BrinkEpisodeCommands.parse(Bundle(args).apply { putString("command", "Archive") }))
+        assertThrows(IllegalArgumentException::class.java) { BrinkEpisodeCommands.args(BrinkEpisodeCommand.Seek, "restored", 3) }
+    }
 }

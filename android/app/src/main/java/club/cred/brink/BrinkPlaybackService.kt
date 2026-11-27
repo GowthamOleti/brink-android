@@ -667,7 +667,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                 val initialPosition = if (position != null && seekIntent == seekIntentSerial) {
                     BrinkShowPlaybackPolicy.initialPosition(position, currentShowSettings().skipIntroSeconds).also { target ->
                         statsRecorder?.markAutoSkip(target)
-                        if (target != player.currentPosition) player.seekTo(target)
+                        if (target != player.currentPosition) seekCurrent(player, target)
                     }
                 } else player.currentPosition.coerceAtLeast(0)
                 val snapshot = PlaybackSnapshot(id, pendingQueue(player, id), initialPosition)
@@ -766,6 +766,20 @@ class BrinkPlaybackService : MediaLibraryService() {
                 }).build()).build() }
             player.setMediaItems(items, 0, restored.positionMs)
         }
+    }
+    /**
+     * Media3's CastPlayer is a SimpleBasePlayer, and it ignores a seek while the current item is still an
+     * unprepared placeholder, which is not seekable yet. That was every seek on the episode restored at launch:
+     * the scrubber, skip buttons, the resume rewind after a long pause and a replay from the start. ExoPlayer
+     * keeps such a seek and starts there on prepare, so local playback sends it to the engine directly.
+     */
+    private fun seekCurrent(player: Player, positionMs: Long) {
+        val local = localEngine
+        val placeholder = local != null && player !== local && local.currentMediaItem != null &&
+            !player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM) &&
+            player.deviceInfo.playbackType == androidx.media3.common.DeviceInfo.PLAYBACK_TYPE_LOCAL &&
+            local.currentTimeline.getWindow(local.currentMediaItemIndex, androidx.media3.common.Timeline.Window()).isPlaceholder
+        if (placeholder) local!!.seekTo(positionMs) else player.seekTo(positionMs)
     }
     private fun effectivePlaybackSettings(): BrinkPlaybackSettings = BrinkPlaybackSettingsPolicy.effective(currentShowSettings(), playbackSettings.snapshot())
     private fun applyEffects() {
@@ -1021,6 +1035,14 @@ class BrinkPlaybackService : MediaLibraryService() {
                         check(player.currentMediaItem?.mediaId == id) { "Playback changed" }
                         headphone(BrinkHeadphoneAction.AddBookmark)
                     }
+                    BrinkEpisodeCommand.Seek -> {
+                        // Controllers drop seeks on an unprepared episode; the wrapper hands them to the engine.
+                        check(player.currentMediaItem?.mediaId == id) { "Playback changed" }
+                        val wrapper = session?.player ?: error("Playback unavailable")
+                        val knownDuration = player.currentMediaItem?.mediaMetadata?.extras?.getLong("brink.durationMs", 0) ?: 0L
+                        val target = requireNotNull(request.positionMs)
+                        wrapper.seekTo(if (knownDuration > 0) target.coerceAtMost(knownDuration) else target)
+                    }
                     BrinkEpisodeCommand.EndPlayback -> Unit
                 }
                 checkpoint()
@@ -1077,7 +1099,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                     timeline == timelineSerial && seek == seekIntentSerial && epoch == BrinkStorage.restoreEpoch()) {
                     response.entries.firstOrNull { it.id == currentId && it.status == club.cred.brink.wear.protocol.BrinkPeerStatus.Ok }?.stamp?.let {
                         val target = if (it.completed) 0L else it.positionMs
-                        player.seekTo(target); lastPosition = target; lastTick = SystemClock.elapsedRealtime(); wasPlaying = false
+                        seekCurrent(player, target); lastPosition = target; lastTick = SystemClock.elapsedRealtime(); wasPlaying = false
                     }
                 }
                 result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionResult.RESULT_SUCCESS, android.os.Bundle().apply {
@@ -1214,7 +1236,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             player.currentMediaItem?.mediaId?.let { id ->
                 if (player.playbackState == Player.STATE_ENDED || persistence.isCompleted(id)) {
                     observe(persistence.replay(BrinkStorage.restoreEpoch(), id))
-                    player.seekTo(0)
+                    seekCurrent(player, 0)
                     if (player.playbackState == Player.STATE_IDLE || player.playbackState == Player.STATE_ENDED) player.prepare()
                 }
             }
@@ -1227,7 +1249,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                 resumeAt = minOf(resumeAt, BrinkIntelligentResumption.resumePosition(pauseRecord,
                     player.currentMediaItem?.mediaId, player.currentPosition, System.currentTimeMillis()))
             }
-            if (resumeAt != player.currentPosition) player.seekTo(resumeAt)
+            if (resumeAt != player.currentPosition) seekCurrent(player, resumeAt)
         }
         if (pauseRecord != null) {
             pauseRecord = null
@@ -1306,7 +1328,7 @@ class BrinkPlaybackService : MediaLibraryService() {
             override fun seekToNextMediaItem() { seekToNext() }
             override fun seekToPrevious() { if (carRequest()) seekBack() else headphone(playbackSettings.snapshot().headphonePrevious) }
             override fun seekToPreviousMediaItem() { seekToPrevious() }
-            override fun seekTo(positionMs: Long) { seekIntentSerial++; super.seekTo(positionMs) }
+            override fun seekTo(positionMs: Long) { seekIntentSerial++; seekCurrent(player, positionMs) }
             override fun seekTo(mediaItemIndex: Int, positionMs: Long) { seekIntentSerial++; super.seekTo(mediaItemIndex, positionMs) }
             override fun clearMediaItems() {
                 // Even clearing an already empty player revokes ownership of a pending startup plan.

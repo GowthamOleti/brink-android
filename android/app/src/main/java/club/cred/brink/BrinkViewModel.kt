@@ -1300,7 +1300,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun seek(position: Long) {
         cancelClipPreview()
-        controller?.seekTo(position.coerceIn(0, mutableState.value.durationMs.coerceAtLeast(0)))
+        val player = controller ?: return
+        val target = position.coerceIn(0, mutableState.value.durationMs.coerceAtLeast(0))
+        if (player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM)) { player.seekTo(target); return }
+        // Until an episode is prepared (the one restored at launch waits for play), Media3 reports it as
+        // unseekable and the controller drops seeks: scrubber, skip buttons. The service applies them instead.
+        val id = player.currentMediaItem?.mediaId ?: return
+        if (!player.isSessionCommandAvailable(BrinkEpisodeCommands.command)) return
+        mutablePosition.value = target
+        runCatching { player.sendCustomCommand(BrinkEpisodeCommands.command,
+            BrinkEpisodeCommands.args(BrinkEpisodeCommand.Seek, id, BrinkStorage.restoreEpoch(), target)) }
     }
     fun skip(seconds: Int) { seek(mutablePosition.value + seconds * 1000L) }
     fun setSpeed(speed: Float) {

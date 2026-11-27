@@ -129,7 +129,23 @@ internal object BrinkAutoPlayPolicy {
 /** Resolves the next episode on the persistence worker using only lightweight previews. */
 internal class BrinkAutoPlaySelector(context: Context) {
     private val app = context.applicationContext
-    fun next(source: BrinkAutoPlaySource, currentId: String?, checkActive: () -> Unit): Episode? {
+    /**
+     * Up Next ran out. Continue the list the listener last played from; with no list, or a show that has
+     * left the library, continue the finished episode's own show. A stale show source made autoplay
+     * stop silently for every episode started from Up Next or the Inbox.
+     */
+    fun next(source: BrinkAutoPlaySource, currentId: String?, checkActive: () -> Unit): Episode? =
+        nextFrom(continuationSource(source, currentId), currentId, checkActive)
+
+    internal fun continuationSource(source: BrinkAutoPlaySource, currentId: String?): BrinkAutoPlaySource {
+        val stale = source == BrinkAutoPlaySource.None ||
+            source is BrinkAutoPlaySource.Show && !BrinkCatalogStore.containsShow(app, source.id)
+        if (!stale || currentId == null) return source
+        val show = BrinkCatalogStore.preview(app, currentId)?.showId?.takeIf { BrinkCatalogStore.containsShow(app, it) }
+        return show?.let(BrinkAutoPlaySource::Show) ?: source
+    }
+
+    private fun nextFrom(source: BrinkAutoPlaySource, currentId: String?, checkActive: () -> Unit): Episode? {
         if (source == BrinkAutoPlaySource.None) return null
         val native = BrinkStorage.preferences(app, "brink-native")
         val progress = BrinkProgress(app).snapshot()

@@ -17,14 +17,15 @@ internal object BrinkMediaActionCommands {
 }
 
 /** Own-UID episode commands used by new-episode notifications and the mini-player menu. */
-internal enum class BrinkEpisodeCommand { Play, PlayNext, PlayLast, Archive, EndPlayback, Bookmark, PlayFrom }
+internal enum class BrinkEpisodeCommand { Play, PlayNext, PlayLast, Archive, EndPlayback, Bookmark, PlayFrom, Seek }
 
 internal object BrinkEpisodeCommands {
     const val ACTION = "club.cred.brink.episode.COMMAND"
     val command = SessionCommand(ACTION, Bundle.EMPTY)
     data class Request(val command: BrinkEpisodeCommand, val episodeId: String?, val epoch: Long, val positionMs: Long? = null)
+    private val positioned = setOf(BrinkEpisodeCommand.PlayFrom, BrinkEpisodeCommand.Seek)
     fun args(command: BrinkEpisodeCommand, episodeId: String?, epoch: Long, positionMs: Long? = null) = Bundle().apply {
-        require((command == BrinkEpisodeCommand.PlayFrom) == (positionMs != null))
+        require((command in positioned) == (positionMs != null))
         positionMs?.let { require(it in 0..360_000_000L); putLong("position", it) }
         putString("command", command.name); putLong("epoch", epoch); if (episodeId != null) putString("id", episodeId)
     }
@@ -37,7 +38,7 @@ internal object BrinkEpisodeCommands {
         if (epoch < 0) return null
         if (command == BrinkEpisodeCommand.EndPlayback) { if (id != null) return null }
         else if (id == null || id.isBlank() || id.length > 4096) return null
-        val position = if (command == BrinkEpisodeCommand.PlayFrom) (args.get("position") as? Long)?.takeIf { it in 0..360_000_000L } ?: return null
+        val position = if (command in positioned) (args.get("position") as? Long)?.takeIf { it in 0..360_000_000L } ?: return null
             else { if (args.containsKey("position")) return null; null }
         Request(command, id, epoch, position)
     }.getOrNull()
