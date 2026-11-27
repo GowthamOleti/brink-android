@@ -23,6 +23,8 @@ data class OfflineDownload(
 class BrinkDownloads(private val context: Context) {
     companion object {
         internal val operationLock = Any()
+        /** Source flag: the redirect worker could not resolve the chain or never got a slot. */
+        internal const val REDIRECT_ABANDONED = "redirectAbandoned"
         internal val ACTIVE_PHASES = setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PAUSED)
         private val OWNED_PHASES = setOf(DownloadManager.STATUS_PENDING, DownloadManager.STATUS_RUNNING,
             DownloadManager.STATUS_PAUSED, DownloadManager.STATUS_SUCCESSFUL)
@@ -74,7 +76,7 @@ class BrinkDownloads(private val context: Context) {
 
     fun snapshot(): Map<String, OfflineDownload> {
         val automatic = automaticIds()
-        val owned = snapshot(ids(), strict = false).mapValues { (id, value) -> value.copy(automatic = id in automatic) }
+        val owned = snapshot(ids(), strict = false, display = true).mapValues { (id, value) -> value.copy(automatic = id in automatic) }
         val pending = pendingRecords()
         return owned + pending.keys().asSequence().associateWith { id ->
             OfflineDownload(id, -1L, DownloadManager.STATUS_PENDING, automatic = pending.getJSONObject(id).optBoolean("automatic"), pendingSlot = true)
@@ -87,7 +89,7 @@ class BrinkDownloads(private val context: Context) {
         val requested = active.mapNotNull { (id, download) ->
             owned[id]?.takeIf { it == download.downloadId }?.let { id to it }
         }.toMap()
-        return snapshot(requested).mapValues { (id, value) -> value.copy(automatic = active.getValue(id).automatic) }
+        return snapshot(requested, display = true).mapValues { (id, value) -> value.copy(automatic = active.getValue(id).automatic) }
     }
     internal fun hasPending(): Boolean = pendingRecords().length() > 0
     internal fun hasInterruptedTransfer(): Boolean = journal.hasEntries()
@@ -131,7 +133,8 @@ class BrinkDownloads(private val context: Context) {
         return snapshot(mapOf(episodeId to id))[episodeId]
     }
 
-    private fun snapshot(requested: Map<String, Long>, strict: Boolean = true): Map<String, OfflineDownload> {
+    /** [display] rows are for the UI; download logic (redirect plans, re-requests) needs the platform status. */
+    private fun snapshot(requested: Map<String, Long>, strict: Boolean = true, display: Boolean = false): Map<String, OfflineDownload> {
         if (requested.isEmpty()) {
             if (!strict) synchronized(copySnapshotLock) { copySnapshots.clear() }
             return emptyMap()
@@ -146,6 +149,11 @@ class BrinkDownloads(private val context: Context) {
         }
         val fallback = HashSet<String>()
         val found = mutableMapOf<Long, OfflineDownload>()
+        var redirectSources: JSONObject? = null
+        fun awaitingRedirect(episodeId: String): Boolean {
+            val source = (redirectSources ?: sources().also { redirectSources = it }).optJSONObject(episodeId) ?: return false
+            return !source.optBoolean("redirectRecovered") && !source.optBoolean(REDIRECT_ABANDONED)
+        }
         val osRows = requested.filterValues { it >= 0 }
         val episodeById = osRows.entries.associate { it.value to it.key }
         // One DownloadManager query per poll, not one query for every queued item.
@@ -176,6 +184,11 @@ class BrinkDownloads(private val context: Context) {
                     fallback.add(episode)
                     status = DownloadManager.STATUS_FAILED; reason = DownloadManager.ERROR_FILE_ERROR; uri = null
                 }
+                // Android's download manager stops after 5 redirects and a third of podcast feeds use more.
+                // BrinkDownloadRedirectWorker resolves the chain and starts the transfer again; until it does
+                // or gives up, the episode is still downloading, not failed.
+                if (display && status == DownloadManager.STATUS_FAILED && reason == DownloadManager.ERROR_TOO_MANY_REDIRECTS &&
+                    awaitingRedirect(episode)) status = DownloadManager.STATUS_RUNNING
                 found[id] = OfflineDownload(episode, id, status,
                     if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f, uri, done, reason, total)
             }
@@ -354,7 +367,7 @@ class BrinkDownloads(private val context: Context) {
             val row = snapshot(mapOf(episodeId to downloadId))[episodeId]
             if (row?.status != DownloadManager.STATUS_FAILED || row.reason != DownloadManager.ERROR_TOO_MANY_REDIRECTS) return@synchronized null
             val source = sources().optJSONObject(episodeId) ?: return@synchronized null
-            if (source.optBoolean("redirectRecovered")) return@synchronized null
+            if (source.optBoolean("redirectRecovered") || source.optBoolean(REDIRECT_ABANDONED)) return@synchronized null
             val episode = episode(source)
             if (!BrinkPublisherVideo.canDownload(episode)) return@synchronized null
             val automatic = source.optBoolean("automatic")
@@ -368,6 +381,16 @@ class BrinkDownloads(private val context: Context) {
                 source.optLong("expectedBytes"), meteredOverride, settings?.onlyWhenCharging == true,
                 allowedOverMetered = if (automatic) !unmeteredOnly else meteredOverride || metered())
         } }
+
+    /** The redirect worker gave up: show the row as a real failure the listener can retry. */
+    internal fun abandonRedirect(downloadId: Long): Unit = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        val episodeId = ids().entries.firstOrNull { it.value == downloadId }?.key ?: return@synchronized
+        val updated = sources()
+        val source = updated.optJSONObject(episodeId) ?: return@synchronized
+        if (source.optBoolean("redirectRecovered") || source.optBoolean(REDIRECT_ABANDONED)) return@synchronized
+        source.put(REDIRECT_ABANDONED, true)
+        check(prefs.edit().putString("sources", updated.toString()).commit())
+    } }
 
     /** Returns false only when the worker should wait for another transfer slot. */
     internal fun recoverRedirect(plan: BrinkDownloadRedirectPlan, destination: URI): Boolean =

@@ -1,6 +1,7 @@
 package club.cred.brink
 
 import android.content.Context
+import androidx.work.BackoffPolicy
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
@@ -18,6 +19,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import java.net.HttpURLConnection
 import java.net.URI
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 
 internal object BrinkDownloadEvents {
     private val updates = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
@@ -95,21 +97,31 @@ class BrinkDownloadRedirectWorker(context: Context, parameters: WorkerParameters
         val app = applicationContext
         val id = inputData.getLong("downloadId", -1L)
         val epoch = BrinkStorage.restoreEpoch()
+        val downloads = BrinkDownloads(app)
+        // The row shows as downloading while this worker owns it, so every exit must either finish the
+        // transfer or mark the failure; returning quietly left it failed, or stuck, with no retry.
+        fun giveUp(): Result {
+            runCatching { BrinkPersistenceExecutor.mutate(app, epoch) { downloads.abandonRedirect(id) }.get() }
+            BrinkDownloadEvents.publish()
+            return Result.success()
+        }
         try {
-            val downloads = BrinkDownloads(app)
             val plan = BrinkPersistenceExecutor.mutate(app, epoch) { downloads.redirectPlan(id) }.get()
-                ?: return@withContext Result.success()
+                ?: return@withContext giveUp()
             val network = app.getSystemService(android.net.ConnectivityManager::class.java)
             if (!plan.allowedOverMetered && network.isActiveNetworkMetered ||
                 BrinkDownloadConstraints.dataSaverBlocks(app) || !BrinkDownloadConstraints.chargingAllowed(app, plan.requiresCharging)) {
-                return@withContext if (runAttemptCount < 2) Result.retry() else Result.success()
+                return@withContext if (BrinkDownloadRedirectPolicy.keepWaiting(runAttemptCount)) Result.retry() else giveUp()
             }
-            val destination = BrinkDownloadRedirects.resolve(plan.episode.audio) ?: return@withContext Result.success()
+            val destination = BrinkDownloadRedirects.resolve(plan.episode.audio)
+                ?: return@withContext if (BrinkDownloadRedirectPolicy.retryResolve(runAttemptCount)) Result.retry() else giveUp()
             val finished = BrinkPersistenceExecutor.mutate(app, epoch) { downloads.recoverRedirect(plan, destination) }.get()
             if (finished == true) BrinkDownloadEvents.publish()
-            if (finished == false && runAttemptCount < 2) Result.retry() else Result.success()
+            // Both transfer slots were busy: wait for one instead of failing after two quick retries.
+            if (finished == false) { if (BrinkDownloadRedirectPolicy.keepWaiting(runAttemptCount)) Result.retry() else giveUp() }
+            else Result.success()
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { if (runAttemptCount < 2) Result.retry() else Result.success() }
+        catch (_: Exception) { if (BrinkDownloadRedirectPolicy.retryResolve(runAttemptCount)) Result.retry() else giveUp() }
     }
 
     companion object {
@@ -120,8 +132,21 @@ class BrinkDownloadRedirectWorker(context: Context, parameters: WorkerParameters
                 .build()
             val work = OneTimeWorkRequestBuilder<BrinkDownloadRedirectWorker>()
                 .setInputData(workDataOf("downloadId" to plan.downloadId))
+                .setBackoffCriteria(BackoffPolicy.LINEAR, BrinkDownloadRedirectPolicy.BACKOFF_SECONDS, TimeUnit.SECONDS)
                 .setConstraints(constraints).build()
             WorkManager.getInstance(context).enqueueUniqueWork("brink-download-redirect-${plan.downloadId}", ExistingWorkPolicy.KEEP, work)
         }
     }
+}
+
+/**
+ * Slot waits back off linearly (30 s, 60 s, 90 s...), so a queue of long-redirect episodes waits about
+ * 1.5 hours for busy slots before failing. A chain that cannot be resolved fails after three tries.
+ */
+internal object BrinkDownloadRedirectPolicy {
+    const val BACKOFF_SECONDS = 30L
+    private const val SLOT_WAITS = 20
+    private const val RESOLVE_TRIES = 3
+    fun keepWaiting(runAttemptCount: Int): Boolean = runAttemptCount < SLOT_WAITS
+    fun retryResolve(runAttemptCount: Int): Boolean = runAttemptCount < RESOLVE_TRIES - 1
 }
