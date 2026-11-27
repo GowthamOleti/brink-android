@@ -352,14 +352,20 @@ internal fun BrinkPlayerSettingsSegments(
                 }
             }
         } else SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            // The default secondaryContainer is a grey one step from the sheet's surface, and the check
+            // was removed: no trim level looked selected. Selection uses the speed chips' solid ink.
+            val ink = MaterialTheme.colorScheme.onSurface
+            val colors = SegmentedButtonDefaults.colors(activeContainerColor = ink,
+                activeContentColor = MaterialTheme.colorScheme.surface, activeBorderColor = ink)
             labels.forEachIndexed { index, label ->
                 SegmentedButton(
                     selected = selected == index,
                     onClick = { choose(index) },
                     enabled = enabled(index),
                     shape = SegmentedButtonDefaults.itemShape(index, labels.size),
+                    colors = colors,
                     label = { Text(label, textAlign = TextAlign.Center) },
-                    icon = {},
+                    icon = { SegmentedButtonDefaults.Icon(active = selected == index) },
                 )
             }
         }
