@@ -452,7 +452,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     else -> BrinkLayout.READABLE_MAX
                 }
                 val topFade = if (state.loaded && !destination.startsWith("show:"))
-                    Modifier.brinkPageTopFade(topInset) { activeHomeBackdrop?.statusColor ?: pageColor } else Modifier
+                    Modifier.brinkPageTopFade(topInset, edgeToEdge = destination == "tab:0") {
+                        activeHomeBackdrop?.statusColor ?: pageColor } else Modifier
                 Box(Modifier.fillMaxSize().then(topFade), contentAlignment = Alignment.TopCenter) { Box(Modifier.brinkReadableWidth(maxWidth)) {
                 val openProfile: (() -> Unit)? = if (layout.navigation == BrinkNavigation.Bottom) {
                     { model.cancelEpisodeResolution(); cancelPendingPlayer(); haptic(false); profile = true }

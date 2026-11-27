@@ -61,9 +61,10 @@ private enum class ArtworkSurface { Pastel, ShowEdges, Player, Carousel }
 
 private val artworkColorCache = android.util.LruCache<String, BrinkArtworkSwatch>(64)
 private val artworkSampleLocks = Array(16) { Mutex() }
-internal fun clearBrinkArtworkColors() = artworkColorCache.evictAll()
+internal fun clearBrinkArtworkColors() { artworkColorCache.evictAll(); BrinkArtworkSwatchStore.clear() }
 internal fun cachedBrinkArtworkSwatch(resource: Int, url: String): BrinkArtworkSwatch? {
-    return artworkColorCache.get(BrinkArtworkLoadSignals.key(resource, url))
+    val key = BrinkArtworkLoadSignals.key(resource, url)
+    return artworkColorCache.get(key) ?: BrinkArtworkSwatchStore.peek(key)
 }
 
 @Composable
@@ -83,10 +84,15 @@ private fun rememberArtworkSample(resource: Int, artworkUrl: String, fallbackUrl
         }
     }
     val artwork: Any = artworkUrl.ifBlank { null } ?: resource
-    val dominant by produceState<BrinkArtworkSwatch?>(artworkColorCache.get(sourceKey), sourceKey, fallbackUrl, artworkGeneration, ready.intValue) {
+    // A swatch saved in an earlier session colours the first frame; the producer confirms it.
+    val dominant by produceState(artworkColorCache.get(sourceKey) ?: BrinkArtworkSwatchStore.peek(sourceKey),
+        sourceKey, fallbackUrl, artworkGeneration, ready.intValue) {
         val lock = artworkSampleLocks[sourceKey.hashCode().mod(artworkSampleLocks.size)]
         lock.withLock {
             artworkColorCache.get(sourceKey)?.let { value = it; return@withLock }
+            withContext(Dispatchers.IO) { BrinkArtworkSwatchStore.get(context, sourceKey) }?.let { saved ->
+                artworkColorCache.put(sourceKey, saved); value = saved; return@withLock
+            }
             var cacheable = false
             value = try {
                 withContext(Dispatchers.IO) {
@@ -147,7 +153,10 @@ private fun rememberArtworkSample(resource: Int, artworkUrl: String, fallbackUrl
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { null }
-            if (cacheable) value?.let { artworkColorCache.put(sourceKey, it) }
+            if (cacheable) value?.let {
+                artworkColorCache.put(sourceKey, it)
+                BrinkArtworkSwatchStore.put(context, sourceKey, it)
+            }
         }
     }
     return dominant

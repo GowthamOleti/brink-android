@@ -62,6 +62,51 @@ private data class InboxRows(
     val size = groups.sumOf { it.episodes.size }
 }
 
+/**
+ * The Inbox leaves composition while a show page is open, and its release snapshot, carousel, rows and
+ * Continue listening rail all restarted from empty on return. The list then laid out with only its
+ * header, so the restored scroll position was clamped to the top before the rows arrived. The last
+ * results seed the next visit; each is recomputed at once and replaced when it differs. Dropped when the
+ * UI is hidden or memory is low.
+ */
+private object BrinkInboxMemory : android.content.ComponentCallbacks2 {
+    private data class RowsKey(val scope: BrinkInboxScope, val facet: BrinkInboxFacet?, val refinement: BrinkInboxRefinement,
+        val grouping: BrinkInboxGrouping, val sort: BrinkInboxSort)
+    @Volatile private var followed: Set<String>? = null
+    @Volatile private var releases: List<Episode>? = null
+    @Volatile var hero: List<Episode> = emptyList(); private set
+    @Volatile var window: InboxWindow? = null; private set
+    @Volatile private var rowsKey: RowsKey? = null
+    @Volatile private var rows: InboxRows? = null
+    @Volatile var unfinished: List<Episode>? = null; private set
+    private val installed = java.util.concurrent.atomic.AtomicBoolean()
+
+    fun install(context: android.content.Context) {
+        if (installed.compareAndSet(false, true)) context.applicationContext.registerComponentCallbacks(this)
+    }
+    fun releasesFor(followed: Set<String>): List<Episode>? = releases.takeIf { this.followed == followed }
+    fun rowsFor(scope: BrinkInboxScope, facet: BrinkInboxFacet?, refinement: BrinkInboxRefinement,
+        grouping: BrinkInboxGrouping, sort: BrinkInboxSort): InboxRows? = rows.takeIf { rowsKey == RowsKey(scope, facet, refinement, grouping, sort) }
+    fun keep(followed: Set<String>, releases: List<Episode>?, hero: List<Episode>, window: InboxWindow?, scope: BrinkInboxScope,
+        facet: BrinkInboxFacet?, refinement: BrinkInboxRefinement, grouping: BrinkInboxGrouping, sort: BrinkInboxSort,
+        rows: InboxRows?, unfinished: List<Episode>?) {
+        if (releases != null) { this.followed = followed; this.releases = releases }
+        this.hero = hero
+        if (window != null) this.window = window
+        if (rows != null) { rowsKey = RowsKey(scope, facet, refinement, grouping, sort); this.rows = rows }
+        if (unfinished != null) this.unfinished = unfinished
+    }
+    private fun clear() {
+        followed = null; releases = null; hero = emptyList(); window = null; rowsKey = null; rows = null; unfinished = null
+    }
+    override fun onTrimMemory(level: Int) {
+        @Suppress("DEPRECATION")
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) clear()
+    }
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) = Unit
+    @Deprecated("Deprecated in Java") override fun onLowMemory() = clear()
+}
+
 @Composable
 internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit,
     show: (String) -> Unit, discover: () -> Unit, openEpisode: (String) -> Unit, snackbar: SnackbarHostState,
@@ -74,7 +119,9 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     }
     val zone = ZoneId.systemDefault()
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
-    var releaseSnapshot by remember(state.followed) { mutableStateOf<List<Episode>?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    remember(context) { BrinkInboxMemory.install(context) }
+    var releaseSnapshot by remember(state.followed) { mutableStateOf(BrinkInboxMemory.releasesFor(state.followed)) }
     LaunchedEffect(state.shows, state.catalogVersion, state.restoring, state.followed, today, zone) {
         try {
             val start = today.minusDays(13).atStartOfDay(zone).toInstant().toEpochMilli()
@@ -94,8 +141,9 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         BrinkInboxPolicy.carousel(visible, state.resumes, state.completed, now, state.archived)
     }
     val currentId = state.current?.id
-    val unfinished = rememberBrinkContinueListening(state, model, BrinkInboxPolicy.CONTINUE_RAIL_LIMIT,
-        enabled = settings.showContinueListening).orEmpty()
+    val unfinishedLoaded = rememberBrinkContinueListening(state, model, BrinkInboxPolicy.CONTINUE_RAIL_LIMIT,
+        enabled = settings.showContinueListening, initial = BrinkInboxMemory.unfinished)
+    val unfinished = unfinishedLoaded.orEmpty()
     fun updateSettings(update: (BrinkInboxSettings) -> BrinkInboxSettings) {
         model.updateLibrarySettings { it.copy(inbox = update(it.inbox)) }
     }
@@ -121,7 +169,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             }.toMap()
         }
     }
-    val window by produceState<InboxWindow?>(null, releaseSnapshot, settings.windowDays, settings.hiddenShows,
+    val window by produceState(BrinkInboxMemory.window, releaseSnapshot, settings.windowDays, settings.hiddenShows,
         settings.hidePlayed, state.archived, state.completed, state.queue, state.resumes, currentId, today, zone) {
         val snapshot = releaseSnapshot ?: return@produceState
         value = withContext(Dispatchers.Default) {
@@ -132,7 +180,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         }
     }
     val rows by key(scope, facet, refinement, settings.grouping, settings.sort) {
-        produceState<InboxRows?>(null, window, priorities, genres, settings.contentFilters,
+        produceState(BrinkInboxMemory.rowsFor(scope, facet, refinement, settings.grouping, settings.sort), window, priorities, genres, settings.contentFilters,
             state.completed, state.liked, state.resumes, today, zone, locale) {
             val available = window?.available ?: return@produceState
             value = withContext(Dispatchers.Default) {
@@ -149,6 +197,10 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                 InboxRows(counts, offered, BrinkInboxPolicy.displayGroups(filtered, settings.grouping, today, zone, locale))
             }
         }
+    }
+    SideEffect {
+        BrinkInboxMemory.keep(state.followed, releaseSnapshot, hero, window, scope, facet, refinement,
+            settings.grouping, settings.sort, rows, unfinishedLoaded)
     }
     LaunchedEffect(rows?.facets, facet) {
         rows?.let { if (facet !in it.facets) facet = null }

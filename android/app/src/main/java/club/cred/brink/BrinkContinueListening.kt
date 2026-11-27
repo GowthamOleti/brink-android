@@ -22,9 +22,9 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun rememberBrinkContinueListening(state: BrinkState, model: BrinkViewModel, limit: Int? = null,
-    enabled: Boolean = true): List<Episode>? {
+    enabled: Boolean = true, initial: List<Episode>? = null): List<Episode>? {
     val current = state.current?.id
-    val items by produceState<List<Episode>?>(null, enabled, limit, state.catalogVersion, state.restoring, state.resumes, state.completed, state.archived, current) {
+    val items by produceState(initial, enabled, limit, state.catalogVersion, state.restoring, state.resumes, state.completed, state.archived, current) {
         try {
             value = if (!enabled) emptyList() else model.readCatalog { app, check ->
                 BrinkInboxPolicy.continueListening(state.resumes, state.completed, state.archived, current, limit,

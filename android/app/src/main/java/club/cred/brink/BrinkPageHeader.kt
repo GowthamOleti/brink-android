@@ -44,14 +44,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
+/** Enough tint for status-bar ink over a bright cover, little enough to read as edge-to-edge. */
+private const val EDGE_TO_EDGE_TINT = .62f
+
 /** A short fade over the scrolling content keeps the status icons readable. */
-internal fun Modifier.brinkPageTopFade(inset: Dp, color: () -> Color): Modifier = if (inset <= 0.dp) this else drawWithCache {
-    val fadeStart = (inset - BrinkSpacing.small).coerceAtLeast(0.dp).toPx()
-    val fadeEnd = inset.toPx() + BrinkSpacing.large.toPx()
+internal fun Modifier.brinkPageTopFade(inset: Dp, edgeToEdge: Boolean = false, color: () -> Color): Modifier =
+    if (inset <= 0.dp) this else drawWithCache {
+    // Edge-to-edge pages let the feed show through the status bar: a soft tint behind the clock and
+    // icons that clears by the bar's bottom edge, instead of an opaque band reaching below it.
+    val fadeStart = if (edgeToEdge) 0f else (inset - BrinkSpacing.small).coerceAtLeast(0.dp).toPx()
+    val fadeEnd = if (edgeToEdge) inset.toPx() else inset.toPx() + BrinkSpacing.large.toPx()
     val background = color()
     val tint = lerp(background, BrinkArtworkTones.ink(background), .045f)
     val brush = Brush.verticalGradient(
-        listOf(tint, tint.copy(alpha = 0f)), startY = fadeStart, endY = fadeEnd,
+        listOf(if (edgeToEdge) tint.copy(alpha = EDGE_TO_EDGE_TINT) else tint, tint.copy(alpha = 0f)), startY = fadeStart, endY = fadeEnd,
     )
     val band = Size(size.width, fadeEnd.coerceAtMost(size.height))
     onDrawWithContent {
