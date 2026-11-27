@@ -53,7 +53,8 @@ internal class BrinkMediaSourceResolver(
                 download = { id -> downloads.value.completedCopy(id) },
                 readable = { uri -> app.contentResolver.openAssetFileDescriptor(uri, "r")?.use { true } ?: false },
             )
-            val upstream = DefaultDataSource.Factory(app)
+            // Tracking-redirect ends are remembered beneath the cache: see BrinkRedirectMemo.
+            val upstream = BrinkRedirectMemoDataSource.Factory(app, DefaultDataSource.Factory(app))
             val errorPolicy = club.cred.brink.thirdparty.BrinkPocketCastsLoadErrorHandlingPolicy()
             val progressive = DefaultMediaSourceFactory(
                 ResolvingDataSource.Factory(BrinkAudioCache.factory(app, upstream), resolver), BrinkExtractors)

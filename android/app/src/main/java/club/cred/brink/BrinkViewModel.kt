@@ -276,6 +276,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
                 launch {
+                    // The paused episode is the likeliest next play. Resolving its tracking redirects now
+                    // spares the listener 3-8 sequential hops (often 8-13 s) when they press play.
+                    state.map { s -> s.current?.takeIf { !s.playing && s.downloads[it.id]?.status != DownloadManager.STATUS_SUCCESSFUL }?.audio }
+                        .distinctUntilChanged().collect { audio -> if (audio != null) BrinkRedirectMemo.prewarm(audio) }
+                }
+                launch {
                     state.map { it.playing }.distinctUntilChanged().collectLatest { playing ->
                         updatePlaybackPosition()
                         if (playing) while (isActive) {

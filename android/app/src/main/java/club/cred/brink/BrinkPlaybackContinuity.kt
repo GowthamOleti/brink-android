@@ -292,7 +292,7 @@ class BrinkWholeEpisodeCacheWorker(context: Context, parameters: androidx.work.W
         val app = applicationContext
         if (BrinkDownloads(app).lookup(id)?.status == DownloadManager.STATUS_SUCCESSFUL) return@withContext Result.success()
         val cap = BrinkAudioCachePolicy.budget(BrinkDeviceProfile.from(app).constrained) * 3 / 4
-        val source = BrinkAudioCache.factory(app, androidx.media3.datasource.DefaultDataSource.Factory(app)).createDataSource()
+        val source = BrinkAudioCache.factory(app, BrinkRedirectMemoDataSource.Factory(app, androidx.media3.datasource.DefaultDataSource.Factory(app))).createDataSource()
         val spec = androidx.media3.datasource.DataSpec.Builder().setUri(Uri.parse(url)).setKey(id).build()
         try {
             source.open(spec)
