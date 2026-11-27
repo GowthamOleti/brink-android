@@ -53,6 +53,9 @@ internal object BrinkDownloadAutomation {
     private const val FAMILY = "brink-download-automation"
     private const val PERIODIC = "brink-offline-maintenance"
     private const val IMMEDIATE = "brink-offline-maintenance-now"
+    /** Follow-up for a run that had no usable network; see [scheduleNetworkedRun]. */
+    internal const val NETWORKED = "brink-offline-maintenance-network"
+    internal const val NETWORKED_KEY = "networked"
     private val scheduling = AtomicBoolean()
     private var lastImmediateAt = Long.MIN_VALUE
     private var listener: SharedPreferences.OnSharedPreferenceChangeListener? = null
@@ -146,7 +149,7 @@ internal object BrinkDownloadAutomation {
         check(editor.commit())
         val enabled = (settings.enabled && (shows.isNotEmpty() || settings.autoDownloadUpNext || settings.playlistIds.isNotEmpty() || settings.autoDownloadOnFollow)) || settings.cleanupPlayed || BrinkDownloads(context).hasPending()
         val manager = WorkManager.getInstance(context)
-        if (!enabled) { manager.cancelUniqueWork(PERIODIC); manager.cancelUniqueWork(IMMEDIATE); return }
+        if (!enabled) { manager.cancelUniqueWork(PERIODIC); manager.cancelUniqueWork(IMMEDIATE); manager.cancelUniqueWork(NETWORKED); return }
         // Cleanup also runs offline/under storage pressure. Network admission is rechecked below
         // and DownloadManager keeps its own unmetered constraint once a transfer is enqueued.
         val constraints = Constraints.Builder().setRequiredNetworkType(NetworkType.NOT_REQUIRED)
@@ -164,6 +167,30 @@ internal object BrinkDownloadAutomation {
                     .setInitialDelay(delayMs, TimeUnit.MILLISECONDS).build())
         }
     }
+    /**
+     * Maintenance runs without a network constraint so cleanup works offline. On Android 15+ that also
+     * means no network while the app is in the background: the Pixel 7 still reported a validated
+     * network, yet DNS and connects failed (`blocked=APP_BACKGROUND`), so hourly and completion-triggered
+     * runs never probed or downloaded. Such a run, or one without a usable network, hands the network
+     * part to one follow-up that waits for a network the OS grants to its job: unmetered for Wi-Fi-only
+     * downloads, so mobile data never wakes it.
+     */
+    private fun scheduleNetworkedRun(context: Context, wifiOnly: Boolean, onlyWhenCharging: Boolean) {
+        val constraints = Constraints.Builder().setRequiredNetworkType(networkedRunType(wifiOnly))
+            .setRequiresBatteryNotLow(true).setRequiresCharging(onlyWhenCharging).build()
+        WorkManager.getInstance(context).enqueueUniqueWork(NETWORKED, ExistingWorkPolicy.KEEP,
+            OneTimeWorkRequestBuilder<BrinkDownloadAutomationWorker>().setConstraints(constraints)
+                .setInputData(workDataOf(NETWORKED_KEY to true)).build())
+    }
+    internal fun networkedRunType(wifiOnly: Boolean): NetworkType = if (wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED
+    /**
+     * Below foreground-service importance a job without a network constraint may be firewalled while
+     * connectivity still looks validated. A networked run never hands off again, so Data Saver or a
+     * captive Wi-Fi cannot loop it.
+     */
+    internal fun needsNetworkedRun(networkAllowed: Boolean, networked: Boolean, importance: Int): Boolean =
+        !networked && (!networkAllowed ||
+            importance > android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE)
     private fun protectedIds(context: Context): Set<String> {
         val native = BrinkStorage.preferences(context, "brink-native")
         val playback = BrinkPlaybackStore(context).snapshot()
@@ -196,32 +223,36 @@ internal object BrinkDownloadAutomation {
         return BrinkCatalogStore.previews(context, showId, newest.map(BrinkEpisodeBrowseKey::id)).also { checkCurrent() }
     }
 
-    suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
+    suspend fun run(context: Context, networked: Boolean = false): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!running.compareAndSet(false, true)) return@withContext ListenableWorker.Result.success()
-        try { runOnce(context.applicationContext) } finally {
+        try { runOnce(context.applicationContext, networked) } finally {
             running.set(false)
             if (!BrinkStorage.restoring && BrinkDownloads(context).hasPending()) scheduleQueueDrain(context)
         }
     }
-    private suspend fun automaticDownloadSize(raw: String): Long = cancellablePublisherRequest { register ->
-        var target = java.net.URI(raw)
-        repeat(3) {
-            require(target.scheme.equals("https", true) && target.host != null && target.userInfo == null)
-            val connection = target.toURL().openConnection() as java.net.HttpURLConnection
-            connection.requestMethod = "HEAD"
-            connection.instanceFollowRedirects = false
-            connection.connectTimeout = 4_000; connection.readTimeout = 4_000
-            connection.setRequestProperty("User-Agent", "Brink-Android/1.0")
-            try {
-                register(connection)
-                val code = connection.responseCode
-                if (code in 300..399) target = target.resolve(connection.getHeaderField("Location") ?: error("Missing redirect"))
-                else { require(code in 200..299); return@cancellablePublisherRequest connection.contentLengthLong }
-            } finally { connection.disconnect() }
+    /**
+     * HEAD through the whole publisher redirect chain, as manual downloads resolve it. A 3-hop limit
+     * rejected most tracked feeds (The Daily is 7 hops, iHeart 4), so automatic downloads never started.
+     */
+    private suspend fun automaticDownloadSize(raw: String): Long = kotlinx.coroutines.withTimeoutOrNull(20_000) {
+        cancellablePublisherRequest { register ->
+            BrinkDownloadRedirects.contentLength(raw) { target ->
+                val connection = target.toURL().openConnection() as java.net.HttpURLConnection
+                connection.requestMethod = "HEAD"
+                connection.instanceFollowRedirects = false
+                connection.connectTimeout = 4_000; connection.readTimeout = 4_000
+                connection.setRequestProperty("User-Agent", BrinkDownloadRedirects.USER_AGENT)
+                connection.setRequestProperty("Accept-Encoding", "identity")
+                try {
+                    register(connection)
+                    val status = connection.responseCode
+                    BrinkDownloadRedirects.Response(status, connection.getHeaderField("Location"), connection.contentType) to
+                        connection.contentLengthLong
+                } finally { connection.disconnect() }
+            }
         }
-        -1L
-    }
-    private suspend fun runOnce(context: Context): ListenableWorker.Result {
+    } ?: -1L
+    private suspend fun runOnce(context: Context, networked: Boolean): ListenableWorker.Result {
         val epoch = BrinkStorage.restoreEpoch()
         val downloads = BrinkDownloads(context)
         if (!BrinkPersistenceExecutor.submit { downloads.recoverInterruptedTransfers() }.get()) return ListenableWorker.Result.retry()
@@ -263,6 +294,12 @@ internal object BrinkDownloadAutomation {
                 (!config.wifiOnly || !manager.isActiveNetworkMetered) &&
                 !(manager.isActiveNetworkMetered && manager.restrictBackgroundStatus == android.net.ConnectivityManager.RESTRICT_BACKGROUND_STATUS_ENABLED)
         } catch (_: SecurityException) { false }
+        val importance = android.app.ActivityManager.RunningAppProcessInfo()
+            .also(android.app.ActivityManager::getMyMemoryState).importance
+        if (needsNetworkedRun(networkAllowed, networked, importance)) {
+            scheduleNetworkedRun(context, config.wifiOnly, config.onlyWhenCharging)
+            return ListenableWorker.Result.success()
+        }
         if (!networkAllowed) return ListenableWorker.Result.success()
         val constrained = BrinkDeviceProfile.from(context).constrained
         val maxActive = club.cred.brink.thirdparty.PocketCastsDownloadAdmission.concurrentTransfers(constrained)
@@ -404,7 +441,8 @@ internal object BrinkDownloadAutomation {
 }
 
 class BrinkDownloadAutomationWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
-    override suspend fun doWork(): Result = try { BrinkDownloadAutomation.run(applicationContext) }
+    override suspend fun doWork(): Result = try { BrinkDownloadAutomation.run(applicationContext,
+        networked = inputData.getBoolean(BrinkDownloadAutomation.NETWORKED_KEY, false)) }
     catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
     catch (_: Exception) { Result.retry() }
 }

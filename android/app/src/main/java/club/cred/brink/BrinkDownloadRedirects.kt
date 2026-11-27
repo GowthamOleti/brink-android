@@ -56,6 +56,17 @@ internal object BrinkDownloadRedirects {
         }
     }
 
+    /**
+     * Bytes the file at the end of [raw]'s redirect chain reports, through the same chain [follow] allows
+     * downloads. Tracking prefixes (Podtrac, pscrb.fm, swap.fm…) make 4–7 hops. -1 when the chain is
+     * refused, ends on an error page, or the server sends no length.
+     */
+    fun contentLength(raw: String, head: (URI) -> Pair<Response, Long>): Long {
+        var length = -1L
+        val destination = follow(raw) { target -> head(target).let { (response, bytes) -> length = bytes; response } }
+        return if (destination == null) -1L else length
+    }
+
     fun follow(raw: String, request: (URI) -> Response): URI? {
         val origin = secureUri(raw) ?: return null
         var target = origin
