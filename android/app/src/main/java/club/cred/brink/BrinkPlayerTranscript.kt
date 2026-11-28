@@ -176,7 +176,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                 !matching || state.transcriptLoading -> item {
                     Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        CircularProgressIndicator()
+                        BrinkLoadingIndicator()
                         Text(stringResource(R.string.brink_ui_loading_publisher_transcript_f82755), style = MaterialTheme.typography.bodyMedium)
                     }
                 }
@@ -193,7 +193,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                         else "The publisher's transcript does not contain readable text. You can retry or read the episode notes.", Icons.Default.Subtitles)
                     if (episode.transcriptUrls.isNotEmpty()) TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                 }
-                ready == null -> item { CircularProgressIndicator() }
+                ready == null -> item { BrinkLoadingIndicator() }
                 ready.paragraphs.isEmpty() -> item {
                     EmptyCollection(stringResource(R.string.brink_ui_no_readable_transcript_7a8815), stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8), Icons.Default.Subtitles)
                     TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text(stringResource(R.string.brink_ui_retry_942087)) }

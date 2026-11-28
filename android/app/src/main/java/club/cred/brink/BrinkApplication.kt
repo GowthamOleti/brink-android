@@ -10,8 +10,11 @@ import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.network.okhttp.asNetworkClient
 import okhttp3.OkHttpClient
 import okio.Path.Companion.toOkioPath
+import java.lang.ref.WeakReference
 
 class BrinkApplication : Application(), SingletonImageLoader.Factory {
+    @Volatile private var artworkLoader: WeakReference<ImageLoader>? = null
+
     override fun attachBaseContext(base: Context) { super.attachBaseContext(BrinkAppLanguages.wrap(base)) }
     override fun newImageLoader(context: Context): ImageLoader {
         val profile = BrinkDeviceProfile.from(context)
@@ -27,7 +30,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
             .memoryCache { MemoryCache.Builder().maxSizeBytes(profile.imageCacheBytes).build() }
             .diskCache { DiskCache.Builder().directory(context.cacheDir.resolve("artwork").toOkioPath())
                 .maxSizeBytes(if (profile.constrained) 32L * 1024 * 1024 else 64L * 1024 * 1024).build() }
-            .build()
+            .build().also { artworkLoader = WeakReference(it) }
     }
 
     override fun onCreate() {
@@ -68,6 +71,9 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         super.onTrimMemory(level)
         // The local search index is library-sized and rebuilds on demand; never keep it under pressure.
         @Suppress("DEPRECATION")
-        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) BrinkSearchPolicy.clearIndex()
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+            BrinkSearchPolicy.clearIndex()
+            artworkLoader?.get()?.takeIf { BrinkDeviceProfile.from(this).constrained }?.memoryCache?.clear()
+        }
     }
 }

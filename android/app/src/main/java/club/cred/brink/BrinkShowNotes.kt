@@ -35,7 +35,7 @@ internal fun BrinkShowNotes(episode: Episode, onSeek: (Long) -> Unit) {
             catch (_: Exception) { NotesDetailState.Failed }
         }
         when (val ready = detail) {
-            NotesDetailState.Loading -> CircularProgressIndicator()
+            NotesDetailState.Loading -> BrinkLoadingIndicator()
             NotesDetailState.Failed -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 Text(stringResource(R.string.brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2))
                 TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
@@ -79,7 +79,7 @@ private fun EpisodeNotes(episode: Episode, onSeek: (Long) -> Unit) {
                 if (first < 0) AnnotatedString("") else annotated.subSequence(first, annotated.text.indexOfLast { !it.isWhitespace() } + 1)
             }
         }
-        if (notes == null) CircularProgressIndicator()
+        if (notes == null) BrinkLoadingIndicator()
         else Text(notes!!, style = MaterialTheme.typography.bodyLarge)
     }
 }

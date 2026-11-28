@@ -386,7 +386,10 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
             if (!readingPane && transcriptVisible && transcriptAvailable) BrinkPlayerTranscript(episode, state, model, modifier.padding(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding()))
             else BoxWithConstraints(modifier) {
                 val artworkLimit = if (stacked) brinkStackedArtworkHeight(maxWidth.value, maxHeight.value - spacing.artworkTrimDp,
-                    LocalDensity.current.fontScale, titleInArtwork = !chapterInControls).dp else paneArtworkLimit
+                    LocalDensity.current.fontScale, titleInArtwork = !chapterInControls).dp
+                // Side-by-side panes: leave room for the show label and a two-line title under the artwork.
+                else if (readingPane) minOf(paneArtworkLimit, maxHeight - (96f * LocalDensity.current.fontScale + 56f).dp).coerceAtLeast(100.dp)
+                else paneArtworkLimit
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = insets.calculateTopPadding() + BrinkPlayerButtonLayout.extraArtworkTopSpacing(compact, showVideo).dp,
                 bottom = insets.calculateBottomPadding() + BrinkSpacing.large),
                 horizontalAlignment = Alignment.CenterHorizontally,

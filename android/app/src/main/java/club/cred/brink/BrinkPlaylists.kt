@@ -245,7 +245,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 }
             }
             if (loading || preparingPlayback) item {
-                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.section), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.section), contentAlignment = Alignment.Center) { BrinkLoadingIndicator() }
             }
             if (!loading && rows.isEmpty()) item {
                 EmptyCollection(if (smart != null) "No episodes match yet" else "Ready for a good listen",

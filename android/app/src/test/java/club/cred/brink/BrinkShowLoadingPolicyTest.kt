@@ -43,4 +43,31 @@ class BrinkShowLoadingPolicyTest {
         assertEquals("Updated 0 of 1 shows. 1 has no publisher feed.", BrinkShowLoadingPolicy.refreshSummary(1, 0, 0, 1))
     }
 
+    @Test fun refreshedHeadersKeepUnchangedShowInstancesAndTheListWhenNothingChanged() {
+        val a = Show("a", "A", "", "", "About A", 1, emptyList(), "https://example.com/a")
+        val b = Show("b", "B", "", "", "About B", 1, emptyList(), "https://example.com/b")
+        val previous = listOf(a, b)
+        val decodedAgain = listOf(a.copy(), b.copy())
+        assertSame(previous, BrinkShowLoadingPolicy.reuseUnchanged(previous, decodedAgain))
+
+        val retitled = b.copy(title = "B, updated")
+        val merged = BrinkShowLoadingPolicy.reuseUnchanged(previous, listOf(a.copy(), retitled))
+        assertEquals(listOf(a, retitled), merged)
+        assertSame(a, merged[0])
+        assertSame(retitled, merged[1])
+    }
+    @Test fun reuseFollowsTheNewOrderAndDropsRemovedShows() {
+        val a = Show("a", "A", "", "", "", 1, emptyList())
+        val b = Show("b", "B", "", "", "", 1, emptyList())
+        val c = Show("c", "C", "", "", "", 1, emptyList())
+        val merged = BrinkShowLoadingPolicy.reuseUnchanged(listOf(a, b, c), listOf(c.copy(), a.copy()))
+        assertEquals(listOf(c, a), merged)
+        assertSame(c, merged[0])
+        assertSame(a, merged[1])
+        // A loaded show in state is not equal to its header-only decode, so the fresh header wins.
+        val episode = Episode("e", "a", "Episode", "A", "", "https://example.com/audio", 100, "", 1)
+        val header = a.copy()
+        assertSame(header, BrinkShowLoadingPolicy.reuseUnchanged(listOf(a.copy(episodes = listOf(episode))), listOf(header))[0])
+    }
+
 }

@@ -36,7 +36,8 @@ import androidx.compose.ui.zIndex
 import club.cred.brink.thirdparty.PocketCastsQueueScroll
 import kotlinx.coroutines.isActive
 
-private data class QueueEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false)
+private data class QueueEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false,
+    val catalog: Long = -1)
 private data class QueueSearchRead(val query: String, val epoch: Long, val catalog: Long, val source: List<String>,
     val matches: List<String>, val failed: Boolean = false)
 
@@ -179,19 +180,26 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     val listeningEstimate = rememberQueueListeningEstimate(state, epoch, readable)
     val metadata by produceState<QueueEpisodeRead?>(null, wantedIds, epoch, readable, state.catalogVersion, metadataAttempt) {
         if (!readable) { value = null; return@produceState }
+        // A queue edit (auto-advance, add, remove, Load more) only needs the rows it hasn't read for this
+        // catalogue revision. Re-reading every row replaced every Episode, so each visible card recomposed.
+        val catalog = state.catalogVersion
+        val prior = value?.takeIf { it.epoch == epoch && !it.failed }
+        val reusable = prior?.takeIf { it.catalog == catalog }?.episodes.orEmpty()
+        val previous = prior?.episodes.orEmpty()
         try {
             value = withContext(Dispatchers.IO) {
                 val task = currentCoroutineContext()
                 val found = linkedMapOf<String, Episode>()
                 for (chunk in wantedIds.chunked(32)) BrinkStorage.transaction(context) {
                     for (id in chunk) {
+                        reusable[id]?.let { found[id] = it; continue }
                         val episode = BrinkEpisodeDestinationLookup.load(id, checkCurrent = {
                             task.ensureActive(); check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
                         }, readPreview = { BrinkCatalogStore.preview(context, it) })
-                        if (episode != null) found[id] = episode
+                        if (episode != null) found[id] = previous[id]?.takeIf { it == episode } ?: episode
                     }
                 }
-                QueueEpisodeRead(epoch, wantedIds, found)
+                QueueEpisodeRead(epoch, wantedIds, found, catalog = catalog)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { value = QueueEpisodeRead(epoch, wantedIds, value?.takeIf { it.epoch == epoch }?.episodes.orEmpty(), failed = true) }
@@ -349,13 +357,14 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 }
             }
         }
-        items(renderedIds, key = { "queue:$it" }) { id ->
+        // Placeholders and cards are different layouts; typed slots keep a recycled card a card.
+        items(renderedIds, key = { "queue:$it" }, contentType = { if (episodes[it] != null) "queue-episode" else "queue-placeholder" }) { id ->
             val episode = episodes[id]
             if (episode == null) {
                 val loading = readyMetadata == null || id !in readyMetadata.requested
                 ListItem(content = { Text(if (loading) "Loading episode…" else "Episode unavailable") },
                     supportingContent = if (loading) null else ({ Text(if (readyMetadata?.failed == true) "Details could not load. Try again." else "This saved queue entry is no longer in your library.") }),
-                    leadingContent = { if (loading) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) else Icon(Icons.Default.Podcasts, null) },
+                    leadingContent = { if (loading) BrinkInlineLoadingIndicator() else Icon(Icons.Default.Podcasts, null) },
                     trailingContent = {
                         FilledTonalIconButton(onClick = { if (readyMetadata?.failed == true) metadataAttempt++ else model.removeQueued(id) },
                             shapes = IconButtonDefaults.shapes(), enabled = readable && !state.bulkWorking && !loading) {

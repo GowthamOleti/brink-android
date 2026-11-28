@@ -75,7 +75,9 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
                 Surface(modifier, color = background) {
                     if (spanFold) content(dismiss)
                     else BrinkSafeFoldPane { pane ->
-                        val top = (WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding() - pane.top.dp).coerceAtLeast(0.dp)
+                        // Same top as safeDrawing, without subscribing the page to the keyboard animation.
+                        val top = (WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues()
+                            .calculateTopPadding() - pane.top.dp).coerceAtLeast(0.dp)
                         val bottom = (WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() - pane.bottom.dp).coerceAtLeast(0.dp)
                         CompositionLocalProvider(LocalBrinkPageTopInset provides top, LocalBrinkPageBottomInset provides bottom) {
                             val topFade = if (showTopFade) Modifier.brinkPageTopFade(top) { statusBarColor ?: background } else Modifier

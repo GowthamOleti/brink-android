@@ -64,7 +64,7 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(title, style = MaterialTheme.typography.bodyMedium, maxLines = 2)
                         when {
-                            loading || target == null && !failed -> CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                            loading || target == null && !failed -> BrinkInlineLoadingIndicator()
                             target == null -> {
                                 Text(stringResource(R.string.brink_ui_playback_changed_try_opening_these_actions_again_edebf3))
                                 TextButton(onClick = { attempt++ }, enabled = enabled) { Text(stringResource(R.string.brink_ui_retry_942087)) }

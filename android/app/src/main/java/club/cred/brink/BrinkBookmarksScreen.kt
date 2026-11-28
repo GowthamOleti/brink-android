@@ -138,7 +138,7 @@ internal fun BrinkBookmarksScreen(state: BrinkState, model: BrinkViewModel, play
                 error != null -> Column(Modifier.padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                     Text(error.orEmpty()); TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                 }
-                page == null -> Box(Modifier.fillMaxWidth().padding(BrinkSpacing.gutter), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                page == null -> Box(Modifier.fillMaxWidth().padding(BrinkSpacing.gutter), contentAlignment = Alignment.Center) { BrinkLoadingIndicator() }
                 entries.isEmpty() -> EmptyCollection(stringResource(R.string.brink_ui_no_matching_bookmarks_aaf651),
                     if (query.isNotBlank() || notesOnly) "Try another episode, note, excerpt or filter."
                     else "Save a moment from the player to return to its exact timestamp.", Icons.Default.BookmarkBorder)

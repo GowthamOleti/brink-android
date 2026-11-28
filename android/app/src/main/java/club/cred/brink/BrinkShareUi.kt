@@ -36,7 +36,7 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
                 val link = remember(episode, position) { BrinkShareLinks.link(episode, position.takeIf { it > 0 })?.toString() ?: BrinkShareLinks.publisherLink(episode, position) }
                 val bitmap by produceState<android.graphics.Bitmap?>(null, link) { value = withContext(Dispatchers.Default) { runCatching { BrinkQrCodes.bitmap(link) }.getOrNull() } }
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    bitmap?.let { Image(it.asImageBitmap(), "QR code for ${episode.title}", Modifier.size(260.dp)) } ?: CircularProgressIndicator()
+                    bitmap?.let { Image(it.asImageBitmap(), "QR code for ${episode.title}", Modifier.size(260.dp)) } ?: BrinkLoadingIndicator()
                     Text(if (link.startsWith("brink://")) "Scan with a phone that has Brink to open this episode${if (position > 0) " at ${BrinkShareLinks.clock(position)}" else ""}."
                         else "Scan to open the publisher's episode link.", style = MaterialTheme.typography.bodyMedium)
                     FilledTonalButton(onClick = { model.shareQr(episode, position.takeIf { it > 0 }); dismiss() }, enabled = bitmap != null && !state.sharing,

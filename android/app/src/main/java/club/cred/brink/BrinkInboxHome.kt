@@ -41,7 +41,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.awaitCancellation
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -49,6 +48,10 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.time.Instant
 import java.time.ZoneId
@@ -120,7 +123,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val zone = ZoneId.systemDefault()
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
     val context = androidx.compose.ui.platform.LocalContext.current
-    remember(context) { BrinkInboxMemory.install(context) }
+    LaunchedEffect(context) { BrinkInboxMemory.install(context) }
     var releaseSnapshot by remember(state.followed) { mutableStateOf(BrinkInboxMemory.releasesFor(state.followed)) }
     LaunchedEffect(state.shows, state.catalogVersion, state.restoring, state.followed, today, zone) {
         try {
@@ -136,10 +139,13 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         catch (_: Exception) { /* Keep the last snapshot while a new catalog version is published. */ }
     }
     val releases = releaseSnapshot.orEmpty()
-    val hero = if (smallLibrary) emptyList() else remember(releases, state.resumes, state.completed, state.archived, now, settings.hiddenShows) {
-        val visible = if (settings.hiddenShows.isEmpty()) releases else releases.filterNot { it.showId in settings.hiddenShows }
-        BrinkInboxPolicy.carousel(visible, state.resumes, state.completed, now, state.archived)
+    val rankedHero by produceState(BrinkInboxMemory.hero, smallLibrary, releases, state.resumes, state.completed, state.archived, now, settings.hiddenShows) {
+        value = if (smallLibrary || releases.isEmpty()) emptyList() else withContext(Dispatchers.Default) {
+            val job = currentCoroutineContext()
+            BrinkInboxPolicy.carousel(releases, state.resumes, state.completed, now, state.archived, settings.hiddenShows) { job.ensureActive() }
+        }
     }
+    val hero = if (smallLibrary || releases.isEmpty()) emptyList() else rankedHero
     val currentId = state.current?.id
     val unfinishedLoaded = rememberBrinkContinueListening(state, model, BrinkInboxPolicy.CONTINUE_RAIL_LIMIT,
         enabled = settings.showContinueListening, initial = BrinkInboxMemory.unfinished)
@@ -179,8 +185,11 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                 state.queueSet, state.resumes, currentId))
         }
     }
-    val rows by key(scope, facet, refinement, settings.grouping, settings.sort) {
-        produceState(BrinkInboxMemory.rowsFor(scope, facet, refinement, settings.grouping, settings.sort), window, priorities, genres, settings.contentFilters,
+    // Filter and sort changes keep the current rows until the new ones are ready. Restarting from null
+    // showed a spinner and rebuilt every card (swipe state, buttons, artwork) on each chip tap.
+    val rows by produceState(BrinkInboxMemory.rowsFor(scope, facet, refinement, settings.grouping, settings.sort),
+            scope, facet, refinement, settings.grouping, settings.sort,
+            window, priorities, genres, settings.contentFilters,
             state.completed, state.liked, state.resumes, today, zone, locale) {
             val available = window?.available ?: return@produceState
             value = withContext(Dispatchers.Default) {
@@ -196,10 +205,9 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                     state.completed, state.liked, state.resumes, settings.sort)
                 InboxRows(counts, offered, BrinkInboxPolicy.displayGroups(filtered, settings.grouping, today, zone, locale))
             }
-        }
     }
     SideEffect {
-        BrinkInboxMemory.keep(state.followed, releaseSnapshot, hero, window, scope, facet, refinement,
+        BrinkInboxMemory.keep(state.followed, releaseSnapshot, rankedHero, window, scope, facet, refinement,
             settings.grouping, settings.sort, rows, unfinishedLoaded)
     }
     LaunchedEffect(rows?.facets, facet) {
@@ -273,10 +281,20 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             dismissButton = { TextButton(onClick = { archiveRequest = null }) { Text("Cancel") } })
     }
     val pullState = rememberPullToRefreshState()
+    val feedback = LocalBrinkFeedback.current
+    val expressivePull = !rememberBrinkDeviceProfile().constrained
+    // One tick as the pull arms a refresh. The indicator also settles at the threshold while a refresh
+    // runs; that movement is animated, not dragged, and stays silent.
+    LaunchedEffect(pullState) {
+        snapshotFlow { pullState.distanceFraction >= 1f && !pullState.isAnimating }.distinctUntilChanged()
+            .collect { armed -> if (armed) feedback(BrinkHaptic.Reorder) }
+    }
     PullToRefreshBox(isRefreshing = state.refreshing, onRefresh = { model.refreshLibrary(reportInbox = true) },
         modifier = Modifier.fillMaxSize(), indicator = {
             Box(Modifier.align(Alignment.TopCenter).padding(top = LocalBrinkPageTopInset.current)) {
-                androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator(
+                if (expressivePull) androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.LoadingIndicator(
+                    state = pullState, isRefreshing = state.refreshing, modifier = Modifier.align(Alignment.TopCenter))
+                else androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator(
                     state = pullState, isRefreshing = state.refreshing, modifier = Modifier.align(Alignment.TopCenter))
             }
         }, state = pullState) {
@@ -325,7 +343,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         }
         if (state.followed.isNotEmpty()) item(key = "inbox-filters") {
             val hasShelvesAbove = hero.isNotEmpty() || unfinished.isNotEmpty() || followedShows.isNotEmpty()
-            Box(Modifier.padding(top = if (hasShelvesAbove) BrinkSpacing.gutter else 0.dp, bottom = BrinkSpacing.medium)) {
+            Box(Modifier.padding(top = if (hasShelvesAbove) BrinkSpacing.section else 0.dp, bottom = BrinkSpacing.large)) {
                 BrinkInboxFilterBar(settings, scope, refinement, facet, rows?.counts.orEmpty(), rows?.facets.orEmpty(),
                     selectScope = { selectedScope = it; facet = null },
                     refine = { refinement = it }, selectFacet = { facet = if (facet == it) null else it },
@@ -351,7 +369,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             }
             rowCount == 0 -> item(key = "empty-filter") {
                 Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (state.refreshing) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    if (state.refreshing) BrinkLinearProgress(Modifier.fillMaxWidth())
                     Text(when {
                         state.refreshing -> "Checking your followed shows…"
                         facet != null || refinement != BrinkInboxRefinement.All -> "No episodes match these filters."
@@ -374,7 +392,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
             }
             else -> {
                 visibleGroups.forEachIndexed { index, group ->
-                    if (group.label.isNotEmpty()) item(key = "inbox-group-${group.id}") {
+                    if (group.label.isNotEmpty()) item(key = "inbox-group-${group.id}", contentType = "inbox-group") {
                         val fullGroup = groups[index]
                         val olderCount = if (settings.grouping == BrinkInboxGrouping.Day && settings.sort == BrinkInboxSort.Newest)
                             groups.subList(index, groups.size).sumOf { it.episodes.size } else 0
@@ -383,7 +401,8 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
                             archiveGroup = { model.archiveFromInbox(fullGroup.episodes.map { it.id }) },
                             archiveOlder = { archiveRequest = groups.subList(index, groups.size).flatMap { it.episodes }.map { it.id } })
                     }
-                    items(group.episodes, key = { "inbox-${it.id}" }) { episode ->
+                    // Typed slots: a card scrolling out is reused for the next card, never a heading.
+                    items(group.episodes, key = { "inbox-${it.id}" }, contentType = { "inbox-episode" }) { episode ->
                         val date = releaseDateFormat?.let { format ->
                             if (episode.publishedAt > 0) format.format(Instant.ofEpochMilli(episode.publishedAt))
                             else episode.date.takeIf { it.isNotBlank() }
@@ -421,7 +440,7 @@ private fun InboxHeroRail(hero: List<Episode>, state: BrinkState, model: BrinkVi
                 backdrop?.observeHero(episode.id, weight)
                 onDispose { backdrop?.forgetHero(episode.id, weight) }
             }
-            InboxHero(episode, state, model, Modifier.width(heroWidth), artworkWidth = heroWidth,
+            InboxHero(episode, state, model, Modifier.fillMaxWidth().wrapContentWidth(Alignment.Start).padding(horizontal = 16.dp).width(heroWidth), artworkWidth = heroWidth,
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) })
         } else InboxHeroCarousel(hero, state, model, heroWidth, openEpisode, show, play)
     }
@@ -433,49 +452,25 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
     show: (String) -> Unit, play: (Episode) -> Unit) {
     val carouselState = rememberCarouselState { hero.size }
     val backdrop = LocalBrinkHomeBackdrop.current
+    val feedback = LocalBrinkFeedback.current
+    val scope = rememberCoroutineScope()
     LaunchedEffect(backdrop, carouselState, hero) {
         if (carouselState.currentItem !in hero.indices) carouselState.scrollToItem(hero.lastIndex)
+        var centred = carouselState.currentItem
         snapshotFlow { carouselState.currentItem }.distinctUntilChanged().collect { index ->
             backdrop?.selectHero(hero.getOrNull(index)?.id)
+            // One crisp detent per card reaching the centre. A continuous drag "sweep" re-sent faint
+            // envelopes every 32 ms and cancelled them mid-play, which read as grit, not a click.
+            if (index != centred && carouselState.isScrollInProgress) feedback(BrinkHaptic.Selection)
+            centred = index
         }
     }
-    val carouselHapticsEnabled by rememberUpdatedState(state.haptics)
-    val carouselView = androidx.compose.ui.platform.LocalView.current
-    val carouselSweep = remember(carouselView) { BrinkSweepHaptics(carouselView) }
-    DisposableEffect(carouselSweep, state.haptics) {
-        if (!state.haptics) carouselSweep.stop()
-        onDispose { carouselSweep.stop() }
-    }
-    val carouselDrag = remember { CarouselDragState() }
-    LaunchedEffect(carouselDrag, carouselSweep) {
-        snapshotFlow { carouselDrag.pressed }.collectLatest { pressed ->
-            if (pressed) while (true) {
-                if (android.os.SystemClock.uptimeMillis() - carouselDrag.movedAt > 40) carouselSweep.stop()
-                delay(16)
-            } else carouselSweep.stop()
-        }
-    }
-    val carouselHaptics = remember(carouselState) { BrinkCarouselHaptics() }
+    // A centred hero grows with its carousel. Capping the carousel keeps the lead card at its phone
+    // width on unfolded and tablet windows, so its actions stay above the fold. It starts under the
+    // page heading rather than floating in the middle of the spare width.
     HorizontalCenteredHeroCarousel(
         state = carouselState,
-        modifier = Modifier.fillMaxWidth().pointerInput(carouselDrag, carouselSweep) {
-            try {
-                awaitPointerEventScope {
-                    while (true) {
-                        val event = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
-                        val pointer = event.changes.firstOrNull { it.pressed }
-                        if (pointer == null) {
-                            carouselDrag.pressed = false
-                            carouselSweep.stop()
-                        } else {
-                            carouselDrag.pressed = true
-                            if (pointer.previousPressed && kotlin.math.abs(pointer.position.x - pointer.previousPosition.x) > .25f)
-                                carouselDrag.movedAt = android.os.SystemClock.uptimeMillis()
-                        }
-                    }
-                }
-            } finally { carouselDrag.pressed = false; carouselSweep.stop() }
-        },
+        modifier = Modifier.fillMaxWidth().wrapContentWidth(Alignment.Start).widthIn(max = heroWidth + 160.dp).fillMaxWidth(),
         preferredItemWidth = heroWidth,
         itemSpacing = 8.dp,
         contentPadding = PaddingValues(horizontal = 16.dp),
@@ -488,22 +483,28 @@ private fun InboxHeroCarousel(hero: List<Episode>, state: BrinkState, model: Bri
                 backdrop?.observeHero(episode.id, weight)
                 onDispose { backdrop?.forgetHero(episode.id, weight) }
             }
-            LaunchedEffect(drawInfo, episode.id, carouselHaptics) {
-                snapshotFlow {
-                    val range = (drawInfo.maxSize - drawInfo.minSize).coerceAtLeast(1f)
-                    ((drawInfo.size - drawInfo.minSize) / range).coerceIn(0f, 1f) to (carouselDrag.pressed && android.os.SystemClock.uptimeMillis() - carouselDrag.movedAt <= 40)
-                }.collect { (expansion, scrolling) ->
-                    carouselHaptics.sample(episode.id, expansion, scrolling, android.os.SystemClock.uptimeMillis())
-                        ?.let { if (carouselHapticsEnabled && carouselDrag.pressed && android.os.SystemClock.uptimeMillis() - carouselDrag.movedAt <= 40) carouselSweep.play(it) }
-                }
-            }
             InboxHero(episode, state, model, Modifier.fillMaxWidth().maskClip(RoundedCornerShape(28.dp)),
                 openEpisode = { openEpisode(episode.id) }, openShow = { show(episode.showId) }, play = { play(episode) },
-                front = carouselState.currentItem == index, expansion = weight, artworkWidth = heroWidth)
+                front = carouselState.currentItem == index, expansion = weight, artworkWidth = heroWidth,
+                bringToFront = { scope.launch { carouselState.animateScrollToItem(index) } })
         }
     }
-
 }
+
+/**
+ * A side card is a target, not a set of controls: a tap brings it to the centre instead of pressing
+ * whichever half-revealed button sits under the finger. Only the down and a tap's up are consumed, so
+ * the carousel still scrolls from any card. Accessibility actions are unaffected.
+ */
+private fun Modifier.heroSideCardTap(active: Boolean, onTap: () -> Unit): Modifier =
+    if (!active) this else pointerInput(onTap) {
+        awaitEachGesture {
+            awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial).consume()
+            val up = waitForUpOrCancellation(PointerEventPass.Initial) ?: return@awaitEachGesture
+            up.consume()
+            onTap()
+        }
+    }
 
 internal object BrinkHeroReveal {
     /** The first few pixels absorb mask jitter; text then appears with the widening card. */
@@ -513,7 +514,8 @@ internal object BrinkHeroReveal {
 @Composable
 private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier,
     openEpisode: () -> Unit, openShow: () -> Unit, play: () -> Unit,
-    artworkWidth: androidx.compose.ui.unit.Dp, front: Boolean = true, expansion: () -> Float = { 1f }) {
+    artworkWidth: androidx.compose.ui.unit.Dp, front: Boolean = true, expansion: () -> Float = { 1f },
+    bringToFront: () -> Unit = {}) {
     val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home)
     val artwork = rememberCarouselArtwork(episode.artwork, url)
     val palette = artwork.colors
@@ -526,12 +528,14 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
     SideEffect { backdrop?.publishHeroColor(episode.id, palette.background) }
     val haptic = LocalBrinkHaptic.current
     val visibility by remember(front, expansion) { derivedStateOf { front || BrinkHeroReveal.alpha(expansion()) > 0f } }
-    val canUseActions by remember(front, expansion) { derivedStateOf { front || expansion() >= .60f } }
+    // Stable gesture key: a recomposition must not restart the side-card tap handler mid-press.
+    val latestBringToFront by rememberUpdatedState(bringToFront)
+    val tapToFront = remember { { latestBringToFront() } }
     MaterialTheme(colorScheme = palette) {
         Card(onClick = { haptic(false); openEpisode() }, modifier = modifier.semantics {
             if (!visibility) contentDescription = "${episode.title}, ${episode.showTitle}"
             customActions = listOf(CustomAccessibilityAction("Open ${episode.showTitle}") { openShow(); true })
-        }, shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = palette.background),
+        }.heroSideCardTap(!front, tapToFront), shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = palette.background),
             border = if (front) BorderStroke(1.dp, palette.onSurface.copy(alpha = .12f)) else null) {
             Column(Modifier.fillMaxWidth()) {
                 Cover(episode.artwork, artworkUrl = url, size = artworkWidth,
@@ -541,7 +545,9 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                 Column(Modifier.fillMaxWidth().graphicsLayer { alpha = if (front) 1f else BrinkHeroReveal.alpha(expansion()) }
                     .padding(start = BrinkSpacing.large, end = BrinkSpacing.large, top = BrinkSpacing.medium, bottom = BrinkSpacing.large),
                     verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                    val showLink = if (canUseActions) Modifier.clickable(role = Role.Button) { haptic(false); openShow() } else Modifier
+                    // Composed for every card: rebuilding the actions as a card crossed a size threshold
+                    // composed a button group mid-drag. Side cards fade them and route taps to the centre.
+                    val showLink = Modifier.clickable(role = Role.Button) { haptic(false); openShow() }
                     Text(episode.showTitle.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]), showLink, style = MaterialTheme.typography.labelMedium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, color = palette.onSurfaceVariant)
                     Text(episode.title, style = MaterialTheme.typography.titleLargeEmphasized,
@@ -555,8 +561,7 @@ private fun InboxHero(episode: Episode, state: BrinkState, model: BrinkViewModel
                     }
                     if (released.isNotBlank()) Text(released, style = MaterialTheme.typography.labelMedium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis, color = palette.onSurfaceVariant)
-                    if (canUseActions) BrinkInboxHeroActions(episode, state, model, play, openShow)
-                    else Spacer(Modifier.height(48.dp))
+                    BrinkInboxHeroActions(episode, state, model, play, openShow)
                 }
             }
         }
@@ -743,9 +748,3 @@ internal fun BrinkFeedEpisodeCard(
     }
 }
 
-
-/** Passive pointer observation; never consumes carousel or card gestures. */
-private class CarouselDragState {
-    var pressed by mutableStateOf(false)
-    var movedAt by mutableLongStateOf(0L)
-}

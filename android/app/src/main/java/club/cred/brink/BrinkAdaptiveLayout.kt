@@ -27,6 +27,10 @@ internal data class BrinkShellLayout(
 internal enum class BrinkPlayerLayout { Stacked, CompactLandscape, ReadingPane, Book, Tabletop }
 
 internal object BrinkAdaptivePolicy {
+    /** Measured inside the shell; sidebar and hinge have already consumed their width. */
+    fun settingsTwoPane(contentWidth: Float, contentHeight: Float): Boolean =
+        contentWidth >= 760f && contentHeight >= 420f
+
     fun singlePane(width: Float, height: Float, fold: BrinkFold?, rtl: Boolean): BrinkPaneInsets {
         val split = fold?.split(width, height, rtl) ?: return BrinkPaneInsets()
         val first = split.first >= split.second

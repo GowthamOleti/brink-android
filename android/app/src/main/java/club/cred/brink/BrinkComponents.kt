@@ -56,6 +56,24 @@ internal fun BrinkLoadingIndicator(modifier: Modifier = Modifier) {
     } else LoadingIndicator(modifier)
 }
 
+/** A wait inside a row, button or list slot: the expressive indicator, or a thin spinner on low-RAM devices. */
+@Composable
+internal fun BrinkInlineLoadingIndicator(modifier: Modifier = Modifier, size: Dp = 24.dp) {
+    if (rememberBrinkDeviceProfile().constrained) CircularProgressIndicator(modifier.size(size), strokeWidth = 2.dp)
+    else LoadingIndicator(modifier.size(size))
+}
+
+/** Task progress: the expressive wavy track, or a flat one on low-RAM devices. A null [progress] is indeterminate. */
+@Composable
+internal fun BrinkLinearProgress(modifier: Modifier = Modifier, progress: (() -> Float)? = null) {
+    val wavy = !rememberBrinkDeviceProfile().constrained
+    when {
+        progress == null -> if (wavy) LinearWavyProgressIndicator(modifier) else LinearProgressIndicator(modifier)
+        wavy -> LinearWavyProgressIndicator(progress = progress, modifier = modifier)
+        else -> LinearProgressIndicator(progress = progress, modifier = modifier)
+    }
+}
+
 @Composable
 internal fun ActionIcon(icon: ImageVector, label: String, modifier: Modifier = Modifier, enabled: Boolean = true, event: BrinkHaptic = BrinkHaptic.Press, onClick: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
@@ -172,7 +190,7 @@ internal fun Cover(artwork: Int, modifier: Modifier = Modifier, size: Dp = 64.dp
                 if (size >= 128.dp && loading && !showFallback) {
                     var showLoading by remember { mutableStateOf(false) }
                     LaunchedEffect(Unit) { delay(250); showLoading = true }
-                    if (showLoading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                    if (showLoading) BrinkInlineLoadingIndicator(size = 20.dp)
                 }
                 if (size >= 128.dp && failed && retryDelay == null) {
                     FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); retries = 0; failed = false; request++ },
@@ -275,8 +293,7 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
         val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
         remember(episode.date, episode.publishedAt, duration, locale) {
             val date = episode.publishedAt.takeIf { it > 0 }?.let { published ->
-                java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM)
-                    .withLocale(locale).withZone(java.time.ZoneId.systemDefault()).format(java.time.Instant.ofEpochMilli(published))
+                brinkReleaseDateFormat(locale).format(java.time.Instant.ofEpochMilli(published))
             } ?: episode.date.takeIf { it.isNotBlank() }
             if (date == null) duration else if (ui.durationMs <= 0) date else "$duration · $date"
         }
@@ -427,5 +444,14 @@ internal fun EmptyCollection(title: String, message: String, icon: ImageVector =
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         action?.invoke()
+    }
+}
+
+/** Show-page rows bind on every fling; build each locale/zone's formatter once (formatters are immutable). */
+private val releaseDateFormats = java.util.concurrent.ConcurrentHashMap<Pair<java.util.Locale, java.time.ZoneId>, java.time.format.DateTimeFormatter>()
+internal fun brinkReleaseDateFormat(locale: java.util.Locale): java.time.format.DateTimeFormatter {
+    val zone = java.time.ZoneId.systemDefault()
+    return releaseDateFormats.getOrPut(locale to zone) {
+        java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale).withZone(zone)
     }
 }

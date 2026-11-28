@@ -125,14 +125,21 @@ internal object BrinkPlayerWidgets {
                         catch (_: Exception) { BrinkWidgetState(title = "Open Brink", showTitle = "Your player could not be loaded", phase = BrinkWidgetPhase.Error) }
                     val art = if (state.phase == BrinkWidgetPhase.Restoring) null else BrinkSurfaceArtwork.load(context, state.artworkUrl, state.artworkRes, 160)
                     if (epoch != BrinkStorage.restoreEpoch() || ticket != revision.get()) continue
-                    compact.forEach { id -> if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) manager.updateAppWidget(id, views(context, id, state, art, compact = true, tall = false)) }
+                    compact.forEach { id ->
+                        if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) updateWidget(manager, id, art) {
+                            views(context, id, state, it, compact = true, tall = false)
+                        }
+                    }
                     wide.forEach { id ->
                         val options = manager.getAppWidgetOptions(id)
                         val tall = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 90) >= 160
                         if (epoch == BrinkStorage.restoreEpoch() && ticket == revision.get()) {
-                            val remote = views(context, id, state, art, compact = false, tall = tall)
-                            if (!tall && options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320) < 300) remote.setViewVisibility(R.id.widget_art, View.GONE)
-                            manager.updateAppWidget(id, remote)
+                            val showArt = tall || options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320) >= 300
+                            updateWidget(manager, id, art.takeIf { showArt }) { bitmap ->
+                                views(context, id, state, bitmap, compact = false, tall = tall).apply {
+                                    if (!showArt) setViewVisibility(R.id.widget_art, View.GONE)
+                                }
+                            }
                         }
                     }
                     completed = ticket
@@ -146,6 +153,17 @@ internal object BrinkPlayerWidgets {
             }
         }
     }
+    private inline fun updateWidget(manager: AppWidgetManager, id: Int, bitmap: android.graphics.Bitmap?,
+        render: (android.graphics.Bitmap?) -> RemoteViews) {
+        try {
+            manager.updateAppWidget(id, render(bitmap))
+        } catch (error: IllegalArgumentException) {
+            // Android 17 can reject the RemoteViews bitmap budget. Retry just this widget with its resource icon.
+            if (bitmap == null) throw error
+            manager.updateAppWidget(id, render(null))
+        }
+    }
+
     internal fun views(context: Context, id: Int, state: BrinkWidgetState, bitmap: android.graphics.Bitmap?, compact: Boolean, tall: Boolean): RemoteViews {
         val layout = if (compact) R.layout.brink_widget_compact else if (tall) R.layout.brink_widget_wide_tall else R.layout.brink_widget_wide
         return RemoteViews(context.packageName, layout).apply {
@@ -162,7 +180,7 @@ internal object BrinkPlayerWidgets {
             }
             setOnClickPendingIntent(R.id.widget_art, open)
             setContentDescription(R.id.widget_art, if (state.episodeId == null) "Open Brink" else "Open ${state.title}")
-            if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.ic_launcher_foreground)
+            if (bitmap != null) setImageViewBitmap(R.id.widget_art, bitmap) else setImageViewResource(R.id.widget_art, R.drawable.ic_launcher_monochrome)
             setImageViewResource(R.id.widget_play, if (state.pause) R.drawable.brink_widget_pause_icon else R.drawable.brink_widget_play_icon)
             setContentDescription(R.id.widget_play, when {
                 state.phase == BrinkWidgetPhase.Restoring -> "Library restoring"

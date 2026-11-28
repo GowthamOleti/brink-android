@@ -48,6 +48,9 @@ internal object BrinkShapes {
     /** Speed, trimmed silence, skipping and intro/outro skips, in that order. */
     val TimeSaved: List<RoundedPolygon> get() = listOf(MaterialShapes.Cookie4Sided, MaterialShapes.Clover4Leaf,
         MaterialShapes.Gem, MaterialShapes.Cookie6Sided)
+    /** Cover cut-outs on the Continue listening rail, cycled by position. */
+    val ContinueCovers: List<RoundedPolygon> get() = listOf(MaterialShapes.Cookie9Sided, MaterialShapes.Clover4Leaf,
+        MaterialShapes.Cookie4Sided, MaterialShapes.Sunny, MaterialShapes.Cookie6Sided)
     /** Ranks one to five in a top-shows list. */
     val Ranks: List<RoundedPolygon> get() = listOf(MaterialShapes.Sunny, MaterialShapes.Cookie9Sided,
         MaterialShapes.Clover8Leaf, MaterialShapes.Flower, MaterialShapes.Puffy)

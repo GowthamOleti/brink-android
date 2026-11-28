@@ -189,7 +189,7 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                 if (loading) item(key = "loading") {
                     Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        CircularProgressIndicator(Modifier.size(24.dp)); Text(stringResource(R.string.brink_ui_loading_chapters_487177))
+                        BrinkInlineLoadingIndicator(); Text(stringResource(R.string.brink_ui_loading_chapters_487177))
                     }
                 }
                 if (error != null) item(key = "error") {

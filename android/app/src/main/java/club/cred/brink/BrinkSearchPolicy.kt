@@ -10,7 +10,8 @@ import java.util.concurrent.atomic.AtomicReference
 internal object BrinkSearchPolicy {
     private val stopWords = setOf("a", "an", "the", "and", "or", "to", "for", "of", "in", "on", "with", "by", "podcast", "podcasts", "episode", "episodes")
 
-    fun requestKey(query: String): String = query.trim().replace(Regex("\\s+"), " ").lowercase(Locale.ROOT)
+    private val whitespace = Regex("\\s+")
+    fun requestKey(query: String): String = query.trim().replace(whitespace, " ").lowercase(Locale.ROOT)
 
     fun normalizedText(value: String): String {
         val folded = StringBuilder()

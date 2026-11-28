@@ -200,12 +200,13 @@ internal fun LibraryScreen(
                     }
                 }
                 if (!searching) item(key = "quick-access") {
-                    Box(Modifier.padding(bottom = BrinkSpacing.large)) {
+                    // One section gap (32 dp) between the shortcuts and the shows; a tighter one under the switcher it labels.
+                    Box(Modifier.padding(bottom = BrinkSpacing.section)) {
                         BrinkLibraryShortcuts(state) { feedback(BrinkHaptic.Press); collection(it) }
                     }
                 }
                 item(key = "presentation") {
-                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.large)) {
+                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.gutter)) {
                         BrinkLibraryPresentation.entries.forEachIndexed { index, option ->
                             SegmentedButton(
                                 selected = presentation == option,
@@ -251,7 +252,7 @@ internal fun LibraryScreen(
                             BrinkLibraryLayout.SmallGrid -> compactColumns
                         }
                         if (settings.layout == BrinkLibraryLayout.List) {
-                            items(matchingShows, key = { "list:${it.id}" }) { podcast ->
+                            items(matchingShows, key = { "list:${it.id}" }, contentType = { "library-row" }) { podcast ->
                                 LibraryPodcastRow(podcast, showBadge, openShow)
                             }
                         } else libraryShowRows(matchingShows, columns, showLabels = false, shelf = !constrained, showBadge, openShow)
@@ -306,8 +307,9 @@ private fun rememberHiddenLibraryShows(state: BrinkState, followed: List<Show>):
     val context = LocalContext.current.applicationContext
     val hidden by produceState<Set<String>>(emptySet(), state.librarySettings.hidePlayedPodcasts, followed,
         state.completed, state.archived, state.restoring, state.catalogVersion) {
-        value = emptySet()
-        if (!state.librarySettings.hidePlayedPodcasts || state.restoring) return@produceState
+        // Keep the last result while recomputing: clearing first showed every hidden show for a moment
+        // and laid the grid out twice on each mark-played or catalogue change.
+        if (!state.librarySettings.hidePlayedPodcasts || state.restoring) { value = emptySet(); return@produceState }
         value = withContext(Dispatchers.IO) {
             val epoch = BrinkStorage.restoreEpoch()
             val generation = BrinkStorage.playbackRevision().library
@@ -342,7 +344,7 @@ private fun LazyListScope.libraryShowRows(
     badge: @Composable (Show, Modifier) -> Unit,
     open: (String) -> Unit,
 ) {
-    items((shows.size + columns - 1) / columns, key = { "shelf:${shows[it * columns].id}" }) { row ->
+    items((shows.size + columns - 1) / columns, key = { "shelf:${shows[it * columns].id}" }, contentType = { "library-shelf" }) { row ->
         Column(Modifier.padding(bottom = BrinkSpacing.large)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 repeat(columns) { column ->
@@ -427,8 +429,8 @@ private fun BrinkLibraryShortcuts(state: BrinkState, open: (String) -> Unit) {
     }
     val epoch = BrinkStorage.restoreEpoch()
     val artwork by produceState(emptyList<List<BrinkLibraryShortcutArt>>(), candidates, artworkLimit, epoch, state.restoring) {
-        value = emptyList()
-        if (state.restoring) return@produceState
+        // Keep the current covers until the new ones load, so tiles don't flash to their icon and back.
+        if (state.restoring) { value = emptyList(); return@produceState }
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             val task = kotlinx.coroutines.currentCoroutineContext()
             BrinkStorage.transaction(context) {
@@ -446,23 +448,43 @@ private fun BrinkLibraryShortcuts(state: BrinkState, open: (String) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val columns = when {
             fontScale >= 1.5f -> 1
-            maxWidth >= 624.dp -> 4
+            // The unfolded content column is capped near 610 dp; four tiles still fit their labels there.
+            maxWidth >= 560.dp -> 4
             else -> 2
         }
+        // Each shortcut sits in its own Material shape. Library polygons need a square slot, so the single
+        // column used at large font sizes keeps the rounded card, where long labels have room to wrap.
+        val shaped = columns > 1
+        // Four across an unfolded fold leaves ~140 dp polygons; tighter content stays inside their outlines.
+        val dense = columns == 4 && maxWidth < 720.dp
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             tiles.chunked(columns).forEachIndexed { row, group ->
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(if (shaped) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     group.forEachIndexed { column, tile ->
                         val index = row * columns + column
-                        Surface(onClick = { open(tile.name) }, shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+                        val art = artwork.getOrNull(index).orEmpty()
+                        val count = if (tile.count == 0) "None yet" else "${tile.count} ${tile.noun}${if (tile.count == 1) "" else "s"}"
+                        if (shaped) Surface(onClick = { open(tile.name) }, shape = tile.polygon.toShape(),
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            modifier = Modifier.weight(1f).aspectRatio(1f)) {
+                            Column(Modifier.fillMaxSize().padding(if (dense) 12.dp else 24.dp), verticalArrangement = Arrangement.Center,
+                                horizontalAlignment = Alignment.CenterHorizontally) {
+                                BrinkLibraryArtworkBadge(tile, art, centered = true, dense = dense)
+                                Spacer(Modifier.height(if (dense) 2.dp else 6.dp))
+                                Text(brinkUiLabel(tile.name), style = if (dense) MaterialTheme.typography.titleSmallEmphasized else MaterialTheme.typography.titleMediumEmphasized,
+                                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                                Text(count, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                            }
+                        } else Surface(onClick = { open(tile.name) }, shape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                             modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 144.dp)) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                BrinkLibraryArtworkBadge(tile, artwork.getOrNull(index).orEmpty())
+                                BrinkLibraryArtworkBadge(tile, art)
                                 Spacer(Modifier.height(8.dp))
                                 Text(brinkUiLabel(tile.name), style = MaterialTheme.typography.titleMediumEmphasized)
-                                Text(if (tile.count == 0) "None yet" else "${tile.count} ${tile.noun}${if (tile.count == 1) "" else "s"}",
-                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(count, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -473,16 +495,23 @@ private fun BrinkLibraryShortcuts(state: BrinkState, open: (String) -> Unit) {
 }
 
 @Composable
-private fun BrinkLibraryArtworkBadge(tile: BrinkLibraryShortcut, artwork: List<BrinkLibraryShortcutArt>) {
-    Box(Modifier.width(86.dp).height(48.dp), contentAlignment = Alignment.CenterStart) {
+private fun BrinkLibraryArtworkBadge(tile: BrinkLibraryShortcut, artwork: List<BrinkLibraryShortcutArt>, centered: Boolean = false,
+    dense: Boolean = false) {
+    val cover = if (dense) 28.dp else 40.dp
+    val fan = if (dense) 12 else 16
+    // Centred inside a shaped tile, the box hugs the fanned covers so the stack sits on the tile's axis.
+    val width = if (centered) cover + (fan * (artwork.size - 1).coerceAtLeast(0)).dp else 86.dp
+    Box(Modifier.width(width).height(if (dense) 32.dp else 48.dp), contentAlignment = if (centered && artwork.isEmpty()) Alignment.Center else Alignment.CenterStart) {
         if (artwork.isEmpty()) {
             val colors = MaterialTheme.colorScheme
-            BrinkShapedIcon(tile.icon, tile.polygon, colors.secondaryContainer, colors.onSecondaryContainer, size = 44.dp)
+            // The tile is already this polygon; a second one inside it would only repeat the outline.
+            if (centered) Icon(tile.icon, null, Modifier.size(if (dense) 24.dp else 28.dp), tint = colors.onSurface)
+            else BrinkShapedIcon(tile.icon, tile.polygon, colors.secondaryContainer, colors.onSecondaryContainer, size = 44.dp)
         } else artwork.asReversed().forEachIndexed { layer, art ->
             val depth = artwork.lastIndex - layer
             val tilt = when (depth) { 1 -> 7f; 2 -> -6f; else -> 0f }
-            Cover(art.drawable, artworkUrl = art.url, size = 40.dp, cornerRadius = 9.dp,
-                modifier = Modifier.offset(x = (depth * 16).dp).rotate(tilt))
+            Cover(art.drawable, artworkUrl = art.url, size = cover, cornerRadius = if (dense) 7.dp else 9.dp,
+                modifier = Modifier.offset(x = (depth * fan).dp).rotate(tilt))
         }
     }
 }

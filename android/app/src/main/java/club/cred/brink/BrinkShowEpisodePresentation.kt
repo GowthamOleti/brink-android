@@ -76,7 +76,16 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
     val total = index?.count ?: 0
     val visible = minOf(visibleLimit, total)
     val pageSize = BrinkEpisodePaging.PAGE_SIZE
-    val loadedPages = remember(index) { mutableStateMapOf<Int, List<Episode>>() }
+    // An index rebuild (the refresh just after opening a show, any catalog revision, mark played,
+    // archive) used to start from empty pages, so every visible row flashed to a blank placeholder
+    // and the list jumped while previews reloaded. The new window keeps the previous window's
+    // previews by ID until its own pages arrive; it holds at most two windows of previews.
+    val windows = remember(show.id, epoch, filter, display) { arrayOfNulls<BrinkShowPreviewWindow>(1) }
+    val window = remember(index) {
+        val previous = windows[0]
+        BrinkShowPreviewWindow(previous?.retained().orEmpty()).also { windows[0] = it }
+    }
+    val loadedPages = window.pages
     var pageError by remember(index) { mutableStateOf<String?>(null) }
     LaunchedEffect(index, visible, listState, firstEpisodeRow, refresh) {
         val active = index ?: return@LaunchedEffect
@@ -88,7 +97,8 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
             val first = if (includeGroupHeaders) active.episodePosition(firstRow) else firstRow.coerceIn(0, active.count)
             val last = if (includeGroupHeaders) active.episodePosition(lastRow) else lastRow.coerceIn(0, active.count)
             val at = first.coerceAtMost(visible - 1) / pageSize
-            val through = (last + 6).coerceIn(first.coerceAtMost(visible - 1), visible - 1) / pageSize
+            // Half a page of look-ahead: a fling must not outrun the next page's decode.
+            val through = (last + pageSize / 2).coerceIn(first.coerceAtMost(visible - 1), visible - 1) / pageSize
             at to through
         }.collectLatest { (first, last) ->
             val keep = maxOf(0, first - 1)..maxOf(first, last)
@@ -97,11 +107,12 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
             try {
                 for (page in first..last) if (page !in loadedPages) {
                     val start = page * pageSize
-                    loadedPages[page] = model.showEpisodePreviews(show.id, active, start, minOf(visible, start + pageSize))
+                    loadedPages[page] = window.reuse(model.showEpisodePreviews(show.id, active, start, minOf(visible, start + pageSize)))
                 }
+                window.carried = emptyMap()
                 // Returning upward should hydrate the adjacent newer page before its first row enters.
                 if (first > 0 && first - 1 !in loadedPages) {
-                    loadedPages[first - 1] = model.showEpisodePreviews(show.id, active, (first - 1) * pageSize, first * pageSize)
+                    loadedPages[first - 1] = window.reuse(model.showEpisodePreviews(show.id, active, (first - 1) * pageSize, first * pageSize))
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
@@ -113,5 +124,29 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
         settingsError ?: error ?: pageError,
         more = { visibleLimit = BrinkEpisodePaging.next(visibleLimit, total) },
         retry = { refresh++ },
-        previewAt = { loadedPages[it / pageSize]?.getOrNull(it % pageSize) })
+        previewAt = { position -> loadedPages[position / pageSize]?.getOrNull(position % pageSize)
+            ?: index?.takeIf { position in 0 until it.count }?.let { window.carried[it.idAt(position)] } })
+}
+
+/** Decoded previews near the viewport, plus the previous index's previews until this index's pages load. */
+@Stable
+internal class BrinkShowPreviewWindow(carried: Map<String, Episode> = emptyMap()) {
+    val pages = mutableStateMapOf<Int, List<Episode>>()
+    var carried by mutableStateOf(carried)
+
+    /** Previews worth carrying into the next index: what this window still carries (its own load may
+     * have been interrupted), overridden by what it loaded. Carried previews clear once a load completes. */
+    fun retained(): Map<String, Episode> {
+        if (pages.isEmpty()) return carried
+        val byId = HashMap<String, Episode>(carried)
+        pages.values.forEach { page -> page.forEach { byId[it.id] = it } }
+        return byId
+    }
+
+    /** Keep the carried instance of an unchanged preview, so its row can skip recomposition. */
+    fun reuse(page: List<Episode>): List<Episode> {
+        val previous = carried
+        if (previous.isEmpty()) return page
+        return page.map { fresh -> previous[fresh.id]?.takeIf { it == fresh } ?: fresh }
+    }
 }

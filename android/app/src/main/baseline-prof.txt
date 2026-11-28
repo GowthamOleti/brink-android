@@ -50,8 +50,6 @@ HSPLclub/cred/brink/BrinkSystemBars*;->**(**)**
 HSPLclub/cred/brink/BrinkMotion*;->**(**)**
 HSPLclub/cred/brink/BrinkNavDirectionPolicy*;->**(**)**
 HSPLclub/cred/brink/BrinkHaptic*;->**(**)**
-HSPLclub/cred/brink/BrinkSweepHaptics*;->**(**)**
-HSPLclub/cred/brink/BrinkCarouselHaptics*;->**(**)**
 HSPLclub/cred/brink/BrinkUiLabels*;->**(**)**
 
 # Home / Inbox, Up Next, Library, show pages and episode rows

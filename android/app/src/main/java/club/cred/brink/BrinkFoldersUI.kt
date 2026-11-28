@@ -2,6 +2,18 @@
 package club.cred.brink
 
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.BoxWithConstraints
+import android.os.Build
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.HazePerformanceMode
+import dev.chrisbanes.haze.HazeSourceRetention
+import dev.chrisbanes.haze.HazeState
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.blur.HazeBlurStyle
+import dev.chrisbanes.haze.blur.hazeBlur
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -52,8 +64,15 @@ private val LibrarySearchMarks = Regex("\\p{M}+")
 internal fun brinkLibrarySearchKey(value: String): String =
     LibrarySearchMarks.replace(Normalizer.normalize(value, Normalizer.Form.NFD), "").lowercase(Locale.ROOT)
 
+/** Show titles and publishers are re-matched on every keystroke; fold each one (NFD + regex) once. */
+private val LibrarySearchKeys = java.util.concurrent.ConcurrentHashMap<String, String>()
+private fun cachedLibrarySearchKey(value: String): String = LibrarySearchKeys[value] ?: brinkLibrarySearchKey(value).also {
+    if (LibrarySearchKeys.size >= 4_096) LibrarySearchKeys.clear()
+    LibrarySearchKeys[value] = it
+}
+
 internal fun Show.matchesLibrarySearch(key: String): Boolean =
-    brinkLibrarySearchKey(title).contains(key) || brinkLibrarySearchKey(publisher).contains(key)
+    cachedLibrarySearchKey(title).contains(key) || cachedLibrarySearchKey(publisher).contains(key)
 
 internal fun LazyListScope.libraryFolderRows(
     folders: List<BrinkLibraryFolder>,
@@ -64,7 +83,7 @@ internal fun LazyListScope.libraryFolderRows(
     edit: (BrinkLibraryFolder) -> Unit,
     share: (BrinkLibraryFolder) -> Unit,
 ) {
-    items((folders.size + columns - 1) / columns, key = { "folders:${folders[it * columns].key}" }) { row ->
+    items((folders.size + columns - 1) / columns, key = { "folders:${folders[it * columns].key}" }, contentType = { "folder-row" }) { row ->
         Row(Modifier.fillMaxWidth().padding(bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             repeat(columns) { column ->
                 val folder = folders.getOrNull(row * columns + column)
@@ -98,14 +117,33 @@ private fun BrinkFolderTile(
     var menu by remember { mutableStateOf(false) }
     val canShare = folder.shows.isNotEmpty()
     val colors = MaterialTheme.colorScheme
-    val accent = folder.color?.let { Color(BrinkFolderColors.palette[it]) }
-    val bodyColor = accent?.let { lerp(colors.surfaceContainerHigh, it, .21f) } ?: colors.surfaceContainerHigh
-    val pocketColor = accent?.let { lerp(colors.surfaceContainer, it, .12f) } ?: colors.surfaceContainer
     val previewLimit = if (constrained) 1 else 3
     val previews = remember(folder.shows, previewLimit) {
         folder.shows.asSequence().filter { it.artworkUrl.isNotBlank() }.distinctBy { it.artworkUrl }
             .take(previewLimit).toList()
     }
+    // Pastel family: a colour the owner picked wins, otherwise the front cover's pastel.
+    val accent = folder.color?.let { Color(BrinkFolderColors.palette[it]) }
+    val front = previews.firstOrNull()
+    val stackSwatch = if (accent == null && front != null) rememberFolderStackSwatch(front.artwork, front.artworkUrl) else null
+    val tones = remember(accent, stackSwatch) {
+        when {
+            accent != null -> BrinkArtworkTones.hue(accent).let { Color.hsv(it, .32f, .98f) to Color.hsv(it, .45f, .30f) }
+            stackSwatch != null -> stackSwatch.background to stackSwatch.stroke
+            else -> null
+        }
+    }
+    val restingSleeve = tones?.first ?: colors.surfaceContainerHighest
+    val restingBody = tones?.let { lerp(it.first, it.second, .14f) } ?: colors.surfaceContainerHigh
+    val bodyColor = if (constrained) restingBody else animateColorAsState(restingBody, label = "Folder body").value
+    val sleeveColor = if (constrained) restingSleeve else animateColorAsState(restingSleeve, label = "Folder sleeve").value
+    val tagColor = tones?.second ?: colors.onSurfaceVariant
+    // The sleeve blurs only the folder's own stack, so it needs RenderEffect (Android 12+), not
+    // cross-window blur. Constrained devices and memory pressure keep a plain translucent sleeve.
+    val blur = LocalBrinkBackdropBlur.current
+    val frosted = !constrained && previews.isNotEmpty() && Build.VERSION.SDK_INT >= 31 && !blur.memoryPressure
+    val stack = remember { HazeState() }
+    val sleeveShape = RoundedCornerShape(topStart = 14.dp, topEnd = 23.dp, bottomStart = corner, bottomEnd = corner)
 
     Column(
         modifier.clip(RoundedCornerShape(24.dp))
@@ -115,35 +153,44 @@ private fun BrinkFolderTile(
             .padding(bottom = 5.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.widthIn(max = 200.dp).fillMaxWidth().aspectRatio(1.08f)) {
-            Box(Modifier.align(Alignment.TopStart).padding(top = 29.dp).fillMaxWidth(.48f).height(34.dp)
-                .background(bodyColor, RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)))
-            Box(Modifier.align(Alignment.BottomCenter).padding(top = 45.dp).fillMaxSize()
-                .background(bodyColor, RoundedCornerShape(topStart = 17.dp, topEnd = 25.dp, bottomStart = 26.dp, bottomEnd = 26.dp)))
-            if (previews.isEmpty()) {
-                Box(Modifier.align(Alignment.Center).offset(y = (-10).dp)) {
-                    BrinkShapedIcon(Icons.Default.Folder, MaterialShapes.Cookie4Sided,
-                        colors.secondaryContainer, colors.onSecondaryContainer, size = 58.dp)
-                }
-            } else {
-                previews.asReversed().forEachIndexed { index, podcast ->
-                    val depth = previews.lastIndex - index
-                    val angle = when (depth) { 1 -> 12f; 2 -> -12f; else -> 0f }
-                    val horizontalOffset = when (depth) { 1 -> 17.dp; 2 -> (-17).dp; else -> 0.dp }
-                    Cover(podcast.artwork, Modifier.align(Alignment.TopCenter).padding(top = 10.dp)
-                        .offset(x = horizontalOffset).rotate(angle).fillMaxWidth(.53f).aspectRatio(1f),
-                        artworkUrl = podcast.artworkUrl, cornerRadius = 11.dp)
+        BoxWithConstraints(Modifier.widthIn(max = 200.dp).fillMaxWidth().aspectRatio(1.08f)) {
+            // Proportional geometry so 2- and 3-column grids keep the same folder: tab, back panel,
+            // covers rising out of the back, and a sleeve hiding the lower half of the stack.
+            val height = maxHeight
+            val width = maxWidth
+            Box(Modifier.matchParentSize().then(if (frosted) Modifier.hazeSource(stack) else Modifier)) {
+                Box(Modifier.align(Alignment.TopStart).padding(top = height * .1f).fillMaxWidth(.46f).height(height * .2f)
+                    .background(bodyColor, RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)))
+                Box(Modifier.align(Alignment.BottomCenter).padding(top = height * .19f).fillMaxSize()
+                    .background(bodyColor, RoundedCornerShape(topStart = 17.dp, topEnd = 25.dp, bottomStart = 26.dp, bottomEnd = 26.dp)))
+                if (previews.isEmpty()) {
+                    Box(Modifier.align(Alignment.TopCenter).padding(top = height * .27f)) {
+                        BrinkShapedIcon(Icons.Default.Folder, MaterialShapes.Cookie4Sided,
+                            colors.secondaryContainer, colors.onSecondaryContainer, size = 48.dp)
+                    }
+                } else {
+                    previews.asReversed().forEachIndexed { index, podcast ->
+                        val depth = previews.lastIndex - index
+                        val angle = when (depth) { 1 -> 10f; 2 -> -10f; else -> 0f }
+                        val horizontalOffset = when (depth) { 1 -> width * .1f; 2 -> width * -.1f; else -> 0.dp }
+                        val lift = if (depth == 0) 0.dp else height * .03f
+                        Cover(podcast.artwork, Modifier.align(Alignment.TopCenter).padding(top = height * .25f - lift)
+                            .offset(x = horizontalOffset).rotate(angle).fillMaxWidth(.5f).aspectRatio(1f),
+                            artworkUrl = podcast.artworkUrl, cornerRadius = 10.dp)
+                    }
                 }
             }
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(.38f)
-                .background(pocketColor, RoundedCornerShape(topStart = 14.dp, topEnd = 23.dp, bottomStart = corner, bottomEnd = corner)))
+            val sleeve = Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(.5f)
+            Box(if (frosted) sleeve.frostedFolderSleeve(stack, sleeveShape, sleeveColor)
+                else sleeve.clip(sleeveShape).background(sleeveColor.copy(alpha = .8f))
+                    .border(1.dp, Color.White.copy(alpha = .45f), sleeveShape)) {
+                Text(pluralStringResource(R.plurals.brink_library_podcast_count, folder.shows.size, folder.shows.size),
+                    Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 12.dp, bottom = 10.dp),
+                    color = tagColor, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            }
         }
-        Column(Modifier.widthIn(max = 200.dp).fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(folder.name, style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(pluralStringResource(R.plurals.brink_library_podcast_count, folder.shows.size, folder.shows.size),
-                color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-        }
+        Text(folder.name, Modifier.widthIn(max = 200.dp).fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 8.dp),
+            style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
         DropdownMenu(menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
                 leadingIcon = { Icon(Icons.Default.Edit, null) }, onClick = { menu = false; edit() })
@@ -151,6 +198,16 @@ private fun BrinkFolderTile(
                 enabled = !sharing, leadingIcon = { Icon(Icons.Default.Share, null) }, onClick = { menu = false; share() })
         }
     }
+}
+
+/** Translucent frosted sleeve: the stack behind stays readable as shapes and colour; the tag stays sharp. */
+@Composable
+private fun Modifier.frostedFolderSleeve(stack: HazeState, shape: Shape, tint: Color): Modifier {
+    val input = remember(stack) { HazeInput.Sources(stack, retention = HazeSourceRetention.ClearWhenUnavailable) }
+    val style = remember { HazeBlurStyle { blurRadius(9.dp); noiseFactor(0f) } }
+    return clip(shape).hazeBlur(input, style, HazePerformanceMode.Performance)
+        .background(tint.copy(alpha = .46f))
+        .border(1.dp, Color.White.copy(alpha = .5f), shape)
 }
 
 @Composable

@@ -47,9 +47,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
             if (title == "History") {
                 val pageRows = ArrayList<Episode>(limit)
                 var total = 0
-                for (id in relevantHistory) {
-                    check()
-                    val episode = model.episodePreview(id) ?: continue
+                for (episode in batchedPreviews(app, relevantHistory, check)) {
                     if (episode.matchesCollectionQuery(query)) {
                         total++
                         if (pageRows.size < limit) pageRows.add(episode)
@@ -63,8 +61,8 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                     sort = if (title == "Files") brinkFilesSmartSort(filesSort) else BrinkSmartSort.Newest,
                     includeArchived = title == "Archive")
                 val catalog = when (title) {
-                    "Archive" -> state.archived.asSequence().mapNotNull { id -> check(); BrinkCatalogStore.preview(app, id) }
-                    "Liked" -> relevantLiked.asSequence().mapNotNull { id -> check(); BrinkCatalogStore.preview(app, id) }
+                    "Archive" -> batchedPreviews(app, state.archived, check)
+                    "Liked" -> batchedPreviews(app, relevantLiked, check)
                     else -> BrinkCatalogStore.browsePreviews(app, "local-files", check)
                 }
                 val candidates = if (query.isEmpty()) catalog else catalog.filter { check(); it.matchesCollectionQuery(query) }
@@ -113,7 +111,7 @@ internal fun BrinkSavedEpisodeCollection(title: String, state: BrinkState, model
                     Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium)) { show("__import_audio__") }
             }
             if (ready == null) item {
-                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.gutter), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.gutter), contentAlignment = Alignment.Center) { BrinkLoadingIndicator() }
             }
             else if (episodes.isEmpty()) item {
                 if (query.isNotEmpty()) EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), "", Icons.Default.Search)
@@ -139,3 +137,11 @@ internal fun brinkFilesSmartSort(sort: BrinkFilesSort): BrinkSmartSort = when (s
     BrinkFilesSort.TitleAscending -> BrinkSmartSort.TitleAscending; BrinkFilesSort.TitleDescending -> BrinkSmartSort.TitleDescending
     BrinkFilesSort.Shortest -> BrinkSmartSort.Shortest; BrinkFilesSort.Longest -> BrinkSmartSort.Longest
 }
+
+/** Saved IDs (up to 500 history entries, every archived episode) in batches: one read transaction and one
+ * show-record parse per show per batch, instead of four reads and a show-record parse for every ID. */
+private fun batchedPreviews(app: android.content.Context, ids: Iterable<String>, check: () -> Unit): Sequence<Episode> =
+    ids.asSequence().chunked(64).flatMap { chunk ->
+        check()
+        BrinkCatalogStore.previews(app, chunk).asSequence().filterNotNull()
+    }

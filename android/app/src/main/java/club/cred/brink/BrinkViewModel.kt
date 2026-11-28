@@ -145,7 +145,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private val chapterGate = BrinkSearchRequestGate()
     private var chapterJob: Job? = null
     private var lastProgressRevision = -1L
-    private var lastCatalogRevision = -1L
+    @Volatile private var lastCatalogRevision = -1L
+    private val catalogReload = Mutex()
     private var lastBookmarksRevision = -1L
     private val bookmarksStore by lazy { BrinkBookmarksStore(application) }
     private var savedPlaybackForRestore: PlaybackSnapshot? = null
@@ -221,7 +222,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                         downloadStore.recoverInterruptedTransfers()
                         downloadStore.snapshot()
                     }
-                    val (shows, catalogVersion) = withContext(Dispatchers.IO) {
+                    val settingsTicket = librarySettingsEdits
+                    val (catalog, settings) = withContext(Dispatchers.IO) {
                         preferences; progressStore; playbackStore
                         BrinkPersistenceExecutor.submit {
                             synchronized(autoQueueListenerLock) {
@@ -230,10 +232,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                                 }
                             }
                         }
-                        readCatalogHeaders()
+                        // Theme, layout and sort arrive with the library. Waiting for the persistence
+                        // queue (busy restoring playback at launch) drew the first screens with the
+                        // default theme and layout, then flipped and re-laid out the whole tree.
+                        // A local store: this block can run before the constructor reaches the lazy store below.
+                        readCatalogHeaders() to runCatching { BrinkLibrarySettingsStore(application).snapshot() }.getOrNull()
                     }
+                    val (shows, catalogVersion) = catalog
                     lastCatalogRevision = catalogVersion
-                    mutableState.update { it.copy(shows = shows, catalogVersion = catalogVersion) }
+                    mutableState.update { current -> current.copy(shows = shows, catalogVersion = catalogVersion,
+                        librarySettings = settings?.takeIf { settingsTicket == librarySettingsEdits } ?: current.librarySettings) }
                     readPreferences(); readProgress()
                     // Media service setup can read preferences on main. Open the controller
                     // once the catalog read has released the storage lock.
@@ -433,14 +441,26 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     /** Background feed/download jobs publish a catalog revision; never reload on playback ticks. */
     private suspend fun readBackgroundCatalogUpdates() {
+        if (BrinkStorage.playbackRevision().library == lastCatalogRevision) return
+        // A refresh, the revision collector and follow/import all ask for the same revision. Run one
+        // reload at a time and re-check after waiting, so each revision decodes the headers once.
+        catalogReload.withLock { readBackgroundCatalogUpdatesLocked() }
+    }
+    private suspend fun readBackgroundCatalogUpdatesLocked() {
         val before = BrinkStorage.playbackRevision().library
         val epoch = BrinkStorage.restoreEpoch()
         if (before == lastCatalogRevision || mutableState.value.restoring || mutableState.value.loadFailed) return
         try {
-            val (shows, version) = withContext(Dispatchers.IO) { readCatalogHeaders() }
+            // Structural comparison of every header stays off the main thread; the update below then
+            // only re-checks identities, so an unchanged library keeps its list instance too.
+            val (shows, version) = withContext(Dispatchers.IO) {
+                val (fresh, revision) = readCatalogHeaders()
+                BrinkShowLoadingPolicy.reuseUnchanged(mutableState.value.shows, fresh) to revision
+            }
             if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring || version != BrinkStorage.playbackRevision().library) return
             lastCatalogRevision = version
-            mutableState.update { it.copy(shows = BrinkShowLoadingPolicy.preserveNewSelections(shows, it.shows.filter { show -> show.id in pendingShowHeaders }),
+            mutableState.update { it.copy(shows = BrinkShowLoadingPolicy.reuseUnchanged(it.shows,
+                BrinkShowLoadingPolicy.preserveNewSelections(shows, it.shows.filter { show -> show.id in pendingShowHeaders })),
                 catalogVersion = version) }
             BrinkLauncherShortcuts.refresh(getApplication())
         } catch (cancelled: CancellationException) { throw cancelled }
@@ -2038,12 +2058,17 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** Runs on IO. Unchanged shows keep their instances (rows skip recomposition) and the revision is
+     * marked read, so the revision collector does not decode every header a second time. */
     private fun publishCatalogHeaders() {
-        val (shows, version) = readCatalogHeaders()
+        val (fresh, version) = readCatalogHeaders()
+        val shows = BrinkShowLoadingPolicy.reuseUnchanged(mutableState.value.shows, fresh)
         mutableState.update {
-            it.copy(shows = BrinkShowLoadingPolicy.preserveNewSelections(shows, it.shows.filter { show -> show.id in pendingShowHeaders }),
+            it.copy(shows = BrinkShowLoadingPolicy.reuseUnchanged(it.shows,
+                BrinkShowLoadingPolicy.preserveNewSelections(shows, it.shows.filter { show -> show.id in pendingShowHeaders })),
                 catalogVersion = version)
         }
+        if (version == BrinkStorage.playbackRevision().library) lastCatalogRevision = version
     }
 
     private val refreshedShows = mutableMapOf<String, Long>()

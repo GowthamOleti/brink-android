@@ -318,8 +318,10 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 configuration.screenWidthDp, configuration.screenHeightDp, folded = LocalBrinkFoldingFeature.current != null)
         }
         val showNavigation = !route.startsWith("show:")
-        val safeDrawing = WindowInsets.safeDrawing.asPaddingValues()
-        val topInset = (safeDrawing.calculateTopPadding() - layout.paneInsets.top.dp).coerceAtLeast(0.dp)
+        // safeDrawing's top without the IME: reading safeDrawing here subscribed the whole shell to the
+        // keyboard inset, so it recomposed on every frame of each keyboard show and hide.
+        val safeTop = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues()
+        val topInset = (safeTop.calculateTopPadding() - layout.paneInsets.top.dp).coerceAtLeast(0.dp)
         val bottomInset = (WindowInsets.navigationBars.union(WindowInsets.displayCutout).asPaddingValues()
             .calculateBottomPadding() - layout.paneInsets.bottom.dp).coerceAtLeast(0.dp)
         val pageColor = MaterialTheme.colorScheme.background
@@ -449,6 +451,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     smallLibrary && destination == "tab:0" -> BrinkLayout.READABLE_MAX
                     destination == "tab:0" -> BrinkLayout.HOME_MAX
                     destination == "tab:2" -> BrinkLayout.LIBRARY_MAX
+                    destination == "settings" -> BrinkLayout.SETTINGS_MAX
                     else -> BrinkLayout.READABLE_MAX
                 }
                 val topFade = if (state.loaded && !destination.startsWith("show:"))
@@ -614,6 +617,7 @@ internal object BrinkLayout {
     val READABLE_MAX = 760.dp
     val HOME_MAX = 920.dp
     val LIBRARY_MAX = 1240.dp
+    val SETTINGS_MAX = 1120.dp
     val CHROME_MAX = 640.dp
     val ONBOARDING_MAX = 560.dp
 }

@@ -155,13 +155,21 @@ internal object BrinkInboxPolicy {
 
     /** Up to six unstarted releases from the last seven days, newest first across followed shows. */
     fun carousel(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
-        nowMs: Long = System.currentTimeMillis(), archived: Set<String> = emptySet()): List<Episode> {
+        nowMs: Long = System.currentTimeMillis(), archived: Set<String> = emptySet(),
+        hiddenShows: Set<String> = emptySet(), checkActive: () -> Unit = {}): List<Episode> {
         val cutoff = (nowMs - NEW_RELEASE_WINDOW_MS).coerceAtLeast(1L)
-        return episodes.asSequence()
-            .filter { it.publishedAt in cutoff..nowMs }
-            .filter { it.id !in completed && it.id !in archived && (resumes[it.id]?.positionMs ?: 0) == 0L }
-            .sortedWith(compareByDescending<Episode> { it.publishedAt }.thenBy { it.id })
-            .take(6).toList()
+        val order = compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }
+        val newest = ArrayList<Episode>(6)
+        for (episode in episodes) {
+            checkActive()
+            if (episode.publishedAt !in cutoff..nowMs || episode.showId in hiddenShows ||
+                episode.id in completed || episode.id in archived || (resumes[episode.id]?.positionMs ?: 0) != 0L) continue
+            if (newest.size == 6 && order.compare(episode, newest.last()) >= 0) continue
+            val insertion = newest.indexOfFirst { order.compare(episode, it) < 0 }
+            if (newest.size == 6) newest.removeAt(5)
+            newest.add(if (insertion == -1) newest.size else insertion, episode)
+        }
+        return newest
     }
 
     internal const val NEW_RELEASE_WINDOW_MS = 7L * 24 * 60 * 60 * 1000

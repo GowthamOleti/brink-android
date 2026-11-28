@@ -67,9 +67,8 @@ internal fun BrinkDownloadRepairSheet(enabled: Boolean, onDismiss: () -> Unit) {
                 BrinkDownloadRepairStatus.Failed -> "The check stopped before finishing. Files were kept."
             }, Modifier.padding(16.dp), style = MaterialTheme.typography.titleMedium)
             if (current?.status == BrinkDownloadRepairStatus.Running) {
-                if (current.total > 0) LinearProgressIndicator(progress = { current.offset.toFloat() / current.total },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp))
-                else LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 16.dp))
+                BrinkLinearProgress(Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    if (current.total > 0) ({ current.offset.toFloat() / current.total }) else null)
                 Text(stringResource(R.string.brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d), Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
             }
             if (current != null) {

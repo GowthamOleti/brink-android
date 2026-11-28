@@ -84,7 +84,7 @@ internal fun BrinkBulkSelectionBar(selection: BrinkEpisodeSelection, state: Brin
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 ActionIcon(Icons.Default.Close, stringResource(R.string.brink_ui_close_selection_737c4e), enabled = enabled) { selection.clear() }
                 Text("${selection.ids.size} selected", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                if (state.bulkWorking) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+                if (state.bulkWorking) BrinkInlineLoadingIndicator()
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
                 verticalAlignment = Alignment.CenterVertically) {

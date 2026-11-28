@@ -152,7 +152,7 @@ private fun autoQueueModeLabel(mode: BrinkAutoQueueMode): String = when (mode) {
 @Composable
 private fun AutoQueueStatus(message: String, loading: Boolean = false) {
     ListItem(content = { Text(message, style = MaterialTheme.typography.bodyMedium) },
-        leadingContent = if (loading) ({ CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) }) else null,
+        leadingContent = if (loading) ({ BrinkInlineLoadingIndicator(size = 20.dp) }) else null,
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
 }
 

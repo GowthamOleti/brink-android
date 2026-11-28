@@ -23,7 +23,13 @@ internal val LocalBrinkEpisodeArtwork = compositionLocalOf<(Episode, BrinkArtwor
 @Composable
 internal fun brinkEpisodeArtwork(episode: Episode, surface: BrinkArtworkSurface): String = LocalBrinkEpisodeArtwork.current(episode, surface)
 
-internal fun monochromeColors(dark: Boolean): ColorScheme {
+/** One shared instance per mode. ColorScheme has no structural equality, so a fresh copy handed to
+ * MaterialTheme (player sheets build one on every recomposition) recomposed the whole subtree. */
+internal fun monochromeColors(dark: Boolean): ColorScheme = if (dark) monochromeDark else monochromeLight
+private val monochromeLight by lazy(LazyThreadSafetyMode.PUBLICATION) { buildMonochromeColors(false) }
+private val monochromeDark by lazy(LazyThreadSafetyMode.PUBLICATION) { buildMonochromeColors(true) }
+
+private fun buildMonochromeColors(dark: Boolean): ColorScheme {
     val ink = if (dark) Color.White else Color.Black
     val paper = if (dark) Color(0xFF101010) else Color.White
     val muted = if (dark) Color(0xFFB8B8B8) else Color(0xFF626262)

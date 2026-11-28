@@ -58,39 +58,6 @@ class BrinkHapticEngineTest {
         assertNotEquals(brinkSeekTickStep(Float.NaN, chapters), brinkSeekTickStep(1f, chapters))
     }
 
-    @Test fun richSweepKeepsTheTunedPixelEnvelope() {
-        val plan = BrinkSweepPlan(rich = true)
-        val first = plan.next(40, 1_000)!!
-        assertArrayEquals(longArrayOf(0, 8, 8, 8, 8, 8, 8, 8, 8), first.timings)
-        assertEquals(40, first.amplitudes.max())
-        assertTrue(plan.isPlaying(1_063))
-        assertFalse(plan.isPlaying(1_064))
-        // Every sampler update re-sends on rich motors, as before.
-        assertNotNull(plan.next(41, 1_032))
-    }
-
-    @Test fun basicSweepLiftsStrengthAboveSpinUpAndResendsLess() {
-        val plan = BrinkSweepPlan(rich = false)
-        val first = plan.next(1, 1_000)!!
-        assertEquals(70, first.amplitudes.max())
-        assertEquals(16, first.timings[1])
-        assertTrue(plan.isPlaying(1_127))
-        // Small change inside the resend window rides the playing envelope.
-        assertNull(plan.next(3, 1_032))
-        // A real intensity change, or the window elapsing, sends a fresh envelope.
-        assertNotNull(plan.next(80, 1_040))
-        assertNotNull(plan.next(81, 1_040 + BrinkSweepPlan.BASIC_RESEND_MS))
-        assertEquals(210, BrinkSweepPlan(rich = false).next(100, 0)!!.amplitudes.max())
-    }
-
-    @Test fun envelopesContinueFromThePlayingLevelAndResetAfterStop() {
-        val plan = BrinkSweepPlan(rich = true)
-        plan.next(60, 0)
-        assertEquals(60, plan.next(90, 32)!!.amplitudes.first())
-        plan.reset()
-        assertEquals(0, plan.next(90, 40)!!.amplitudes.first())
-    }
-
     @Test fun materialHapticsMapToTheClosestBrinkPulse() {
         assertEquals(BrinkHaptic.DragStart, brinkHapticFor(HapticFeedbackType.LongPress))
         assertEquals(BrinkHaptic.SliderTick, brinkHapticFor(HapticFeedbackType.TextHandleMove))

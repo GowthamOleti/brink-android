@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -16,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -39,7 +41,7 @@ internal fun rememberBrinkContinueListening(state: BrinkState, model: BrinkViewM
 @Composable
 internal fun BrinkContinueListeningHeading(onOpen: () -> Unit, smallLibrary: Boolean) {
     TextButton(onClick = onOpen, modifier = Modifier.fillMaxWidth().padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
-        top = if (smallLibrary) 0.dp else BrinkSpacing.gutter), contentPadding = PaddingValues(0.dp)) {
+        top = if (smallLibrary) 0.dp else BrinkSpacing.section), contentPadding = PaddingValues(0.dp)) {
         Text(stringResource(R.string.brink_ui_continue_listening_7d9d58), Modifier.weight(1f),
             style = MaterialTheme.typography.titleLargeEmphasized, color = MaterialTheme.colorScheme.onSurface)
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurface)
@@ -53,34 +55,64 @@ internal fun BrinkContinueListeningRail(episodes: List<Episode>, state: BrinkSta
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val width = (maxWidth - BrinkSpacing.large * 2 - BrinkSpacing.medium).coerceIn(1.dp, 328.dp)
         LazyRow(contentPadding = PaddingValues(horizontal = BrinkSpacing.large), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-            items(episodes, key = Episode::id) { episode ->
+            itemsIndexed(episodes, key = { _, episode -> episode.id }) { index, episode ->
                 var menu by remember { mutableStateOf(false) }
                 val canResume = state.connected && !state.restoring && episode.id != state.current?.id
                 val resume = { feedback(BrinkHaptic.Press); play(episode) }
                 val position = state.resumes[episode.id]?.positionMs ?: 0
                 val duration = BrinkQueueListeningTime.duration(episode.durationSeconds)
                 val progress = if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
-                Surface(Modifier.width(width), shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    Row(Modifier.fillMaxWidth().combinedClickable(enabled = canResume, onClickLabel = "Resume",
-                        onLongClickLabel = "Episode actions", onClick = resume, onLongClick = { menu = true })
-                        .padding(BrinkSpacing.medium),
-                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically) {
-                        Cover(episode.artwork, size = 56.dp, artworkUrl = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home),
-                            onClick = { show(episode.showId) })
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                            Text(episode.title, style = MaterialTheme.typography.titleSmallEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Text(episode.showTitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator(progress = { progress }, Modifier.size(36.dp), strokeWidth = 3.dp,
-                                trackColor = MaterialTheme.colorScheme.outlineVariant)
-                            IconButton(onClick = resume, enabled = canResume, shapes = IconButtonDefaults.shapes()) {
-                                Icon(Icons.Default.PlayArrow, "Resume ${episode.title}", Modifier.size(20.dp))
-                            }
-                            BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)
-                        }
+                BrinkContinueCard(episode, cover = BrinkShapes.ContinueCovers[index.mod(BrinkShapes.ContinueCovers.size)],
+                    progress = progress, timeLeft = if (duration > position) brinkDuration(duration - position) else null,
+                    canResume = canResume, resume = resume, showMenu = { menu = true }, show = { show(episode.showId) },
+                    modifier = Modifier.width(width)) {
+                    BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * One resume card: a pastel surface taken from the cover, the cover cut to a library shape, and the
+ * saturated accent kept for the play button and its progress ring.
+ */
+@Composable
+private fun BrinkContinueCard(episode: Episode, cover: androidx.graphics.shapes.RoundedPolygon, progress: Float, timeLeft: String?,
+    canResume: Boolean, resume: () -> Unit, showMenu: () -> Unit, show: () -> Unit, modifier: Modifier = Modifier,
+    menu: @Composable () -> Unit) {
+    val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home)
+    val palette = rememberCarouselArtwork(episode.artwork, url).colors
+    val wavy = rememberBrinkDeviceProfile().decorativeEffects
+    MaterialTheme(colorScheme = palette) {
+        Surface(modifier, shape = RoundedCornerShape(28.dp), color = palette.background, contentColor = palette.onSurface) {
+            Row(Modifier.fillMaxWidth().combinedClickable(enabled = canResume, onClickLabel = "Resume",
+                onLongClickLabel = "Episode actions", onClick = resume, onLongClick = showMenu)
+                .padding(start = BrinkSpacing.medium + BrinkSpacing.small, top = BrinkSpacing.medium + BrinkSpacing.small,
+                    bottom = BrinkSpacing.medium + BrinkSpacing.small, end = BrinkSpacing.medium),
+                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium + BrinkSpacing.small), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(68.dp).clip(cover.toShape())) {
+                    Cover(episode.artwork, size = 68.dp, artworkUrl = url, cornerRadius = 0.dp, onClick = show)
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(episode.showTitle.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
+                        style = MaterialTheme.typography.labelSmall, color = palette.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(episode.title, style = MaterialTheme.typography.titleSmallEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (timeLeft != null) Text(stringResource(R.string.brink_queue_row_time_left, timeLeft),
+                        style = MaterialTheme.typography.labelMedium, color = palette.onSurfaceVariant, maxLines = 1)
+                }
+                Box(Modifier.size(60.dp), contentAlignment = Alignment.Center) {
+                    val track = palette.onSurface.copy(alpha = .14f)
+                    // A still wave: the ring keeps its expressive outline without animating on every Home frame.
+                    if (wavy) CircularWavyProgressIndicator(progress = { progress }, modifier = Modifier.size(60.dp),
+                        color = palette.primary, trackColor = track, waveSpeed = 0.dp)
+                    else CircularProgressIndicator(progress = { progress }, Modifier.size(56.dp), color = palette.primary,
+                        trackColor = track, strokeWidth = 3.dp)
+                    FilledIconButton(onClick = resume, enabled = canResume, shapes = IconButtonDefaults.shapes(),
+                        modifier = Modifier.size(40.dp)) {
+                        Icon(Icons.Default.PlayArrow, "Resume ${episode.title}", Modifier.size(22.dp))
                     }
+                    menu()
                 }
             }
         }

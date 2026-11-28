@@ -30,6 +30,24 @@ internal object BrinkShowLoadingPolicy {
         return catalog.find { it.id == candidate.id || (candidate.feedUrl.isNotBlank() && it.feedUrl == candidate.feedUrl) } ?: candidate
     }
 
+    /**
+     * Keep the previous instance of every show whose header decoded unchanged, and the previous list
+     * when nothing changed. A refresh re-decodes every header; fresh instances defeat skipping in each
+     * show-backed row, so one show's update would otherwise recompose the whole library mid-scroll.
+     */
+    fun reuseUnchanged(previous: List<Show>, next: List<Show>): List<Show> {
+        if (previous === next || previous.isEmpty()) return next
+        val byId = HashMap<String, Show>(previous.size * 2)
+        for (show in previous) byId[show.id] = show
+        var changed = previous.size != next.size
+        val merged = next.mapIndexed { index, show ->
+            val kept = byId[show.id]?.takeIf { it == show } ?: show
+            if (!changed && previous[index] !== kept) changed = true
+            kept
+        }
+        return if (changed) merged else previous
+    }
+
     /** A new directory selection can arrive while an older feed finishes its disk commit. */
     fun preserveNewSelections(committed: List<Show>, visible: List<Show>): List<Show> {
         val committedIds = committed.mapTo(HashSet()) { it.id }

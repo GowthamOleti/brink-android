@@ -40,11 +40,13 @@ internal object BrinkSwipeTrayPolicy {
     }
 }
 
-/** Native horizontal drag arbitration; transient gesture state is never restored as an action. */
+/** Native horizontal drag arbitration; transient gesture state is never restored as an action.
+ * The row content keeps one composition structure whether or not swiping is enabled: toggling it
+ * (connection, bulk work, selection, an Up Next drag) must not rebuild the row and drop its state. */
 @Composable
 internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
     leading: List<BrinkSwipeAction>, trailing: List<BrinkSwipeAction>, content: @Composable () -> Unit) {
-    if (!enabled || (leading.isEmpty() && trailing.isEmpty())) { content(); return }
+    val active = enabled && (leading.isNotEmpty() || trailing.isNotEmpty())
     key(episodeId, epoch) {
         val feedback = LocalBrinkFeedback.current
         val density = LocalDensity.current
@@ -56,11 +58,15 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
         val state = remember { AnchoredDraggableState(BrinkSwipeTray.Closed) }
         val scope = rememberCoroutineScope()
         val buttonWidth = with(density) { 84.dp.toPx() }
+        // Width arrives from layout and is read only by derived state and anchor updates, so a newly
+        // placed row is not composed a second time just to learn its width.
         var width by remember { mutableFloatStateOf(0f) }
-        LaunchedEffect(width, leading.size, trailing.size) {
-            val anchors = BrinkSwipeTrayPolicy.anchors(width, buttonWidth, leading.size, trailing.size)
+        fun applyAnchors() {
+            val anchors = BrinkSwipeTrayPolicy.anchors(width, buttonWidth, latestLeading.size, latestTrailing.size)
             state.updateAnchors(DraggableAnchors { anchors.forEach { (value, position) -> value at position } })
         }
+        LaunchedEffect(leading.size, trailing.size, buttonWidth) { applyAnchors() }
+        LaunchedEffect(active) { if (!active && state.currentValue != BrinkSwipeTray.Closed) state.animateTo(BrinkSwipeTray.Closed) }
         fun close() { scope.launch { state.animateTo(BrinkSwipeTray.Closed) } }
         fun run(action: BrinkSwipeAction) {
             if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) { close(); return }
@@ -80,15 +86,18 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
             }
         }
         val full by remember(state) { derivedStateOf { kotlin.math.abs(state.offset) > width * .6f } }
-        Box(Modifier.fillMaxWidth().onSizeChanged { width = it.width.toFloat() }.semantics {
-            customActions = (leading + trailing).map { action ->
+        Box(Modifier.fillMaxWidth().onSizeChanged {
+            val next = it.width.toFloat()
+            if (next != width) { width = next; applyAnchors() }
+        }.semantics {
+            if (active) customActions = (leading + trailing).map { action ->
                 CustomAccessibilityAction(action.label) { feedback(BrinkHaptic.Confirm); action.run(); true }
             }
         }) {
             // Tray buttons sit behind the row; leading actions on the start edge, trailing on the end.
             val showingLeading = side > 0
             val actions = if (showingLeading) leading else trailing
-            if (side != 0 && actions.isNotEmpty()) Row(Modifier.matchParentSize()
+            if (active && side != 0 && actions.isNotEmpty()) Row(Modifier.matchParentSize()
                 .background(if (showingLeading) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh),
                 horizontalArrangement = if (showingLeading) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 (if (full) actions.take(1) else actions).forEach { action ->
@@ -107,9 +116,9 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                     val offset = state.offset.takeUnless(Float::isNaN) ?: 0f
                     IntOffset((if (rtl) -offset else offset).roundToInt(), 0)
                 }
-                .anchoredDraggable(state = state, reverseDirection = rtl, orientation = Orientation.Horizontal,
+                .anchoredDraggable(state = state, reverseDirection = rtl, orientation = Orientation.Horizontal, enabled = active,
                     flingBehavior = AnchoredDraggableDefaults.flingBehavior(state, positionalThreshold = { distance -> distance * .5f }))
-                .background(MaterialTheme.colorScheme.surface)) { content() }
+                .then(if (active) Modifier.background(MaterialTheme.colorScheme.surface) else Modifier)) { content() }
         }
     }
 }

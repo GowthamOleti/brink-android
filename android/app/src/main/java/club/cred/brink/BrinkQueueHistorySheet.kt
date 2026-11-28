@@ -80,7 +80,7 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
             }
         }
         when {
-            loading -> item { CircularProgressIndicator(Modifier.padding(24.dp)) }
+            loading -> item { BrinkLoadingIndicator(Modifier.padding(24.dp)) }
             failure -> item {
                 Text(stringResource(R.string.brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf), style = MaterialTheme.typography.bodyMedium)
                 TextButton(onClick = { revision++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }

@@ -6,7 +6,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -176,9 +175,10 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
                                     progress = { (elapsed.value.toFloat() / durationMs).coerceIn(0f, 1f) },
                                     modifier = Modifier.fillMaxSize(), color = ink, trackColor = ink.copy(alpha = .3f),
                                     strokeWidth = 2.dp, gapSize = 0.dp)
+                                val iconFade = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
                                 if (buffering) BrinkControlLoadingIndicator(ink, size = 22.dp)
                                 else AnimatedContent(playing, transitionSpec = {
-                                    fadeIn(tween(150)) togetherWith fadeOut(tween(100))
+                                    fadeIn(iconFade) togetherWith fadeOut(iconFade)
                                 }, label = "Strip playback icon") { isPlaying ->
                                     Icon(if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow, null)
                                 }

@@ -69,7 +69,7 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
         val progress = state.subscriptionImport
         Text("${progress.processed} of ${progress.total} checked · ${progress.added} followed · ${progress.failed} unavailable")
         if (progress.running) {
-            LinearProgressIndicator(progress = { if (progress.total > 0) progress.processed.toFloat() / progress.total else 0f }, modifier = Modifier.fillMaxWidth())
+            BrinkLinearProgress(Modifier.fillMaxWidth()) { if (progress.total > 0) progress.processed.toFloat() / progress.total else 0f }
             TextButton(onClick = model::cancelSubscriptionImport) { Text("Stop import") }
         } else Text("Completed subscriptions are kept. Import the file again to retry; existing follows are skipped.", style = MaterialTheme.typography.bodySmall)
     }

@@ -60,4 +60,37 @@ class BrinkSeasonStorageTest {
         }
         assertEquals(4, BrinkCatalogStore.episode(context, episode.id)?.seasonNumber)
     }
+
+    @Test fun backupKeepsNotesOnlyForEpisodesTheListenerActedOn() {
+        val worker = java.util.concurrent.Executors.newSingleThreadExecutor { task -> Thread(task, "BrinkSeasonStorageTest-IO") }
+        try {
+            worker.submit {
+                fun episode(id: String) = Episode(id, "show", "Episode $id", "Show", "Summary $id", "https://example.com/$id.mp3", 60, "Date", 0,
+                    notesHtml = "<p>Notes $id</p>")
+                val show = Show("show", "Show", "", "", "", 0, listOf(episode("liked"), episode("other")), "https://example.com/feed")
+                val backup = JSONObject().put("format", "brink-android").put("version", 1)
+                    .put("catalog", JSONArray().put(BrinkCatalogCodec.legacyShow(show)))
+                    .put("progress", JSONObject().put("history", JSONArray()).put("completed", JSONArray()).put("total", 0))
+                listOf("liked", "followed", "queue", "bookmarks", "playlists").forEach { backup.put(it, JSONArray()) }
+                ByteArrayInputStream(backup.toString().toByteArray()).use { input ->
+                    BrinkPreparedBackup.fromInput(context, input).use { prepared -> BrinkStorage.transaction(context) { prepared.replaceCatalog(context) } }
+                }
+                check(BrinkStorage.preferences(context, "brink-native").edit().putStringSet("liked", setOf("liked")).commit())
+                BrinkBackupSnapshot.persisted(context).use { snapshot ->
+                    assertEquals("<p>Notes liked</p>", snapshot.episode("liked")!!.getString("notesHtml"))
+                    assertEquals("Summary liked", snapshot.episode("liked")!!.getString("description"))
+                    val other = snapshot.episode("other")!!
+                    assertFalse(other.has("notesHtml") || other.has("description"))
+                    assertEquals("https://example.com/other.mp3", other.getString("audio"))
+                    // A trimmed backup still restores every episode.
+                    BrinkStorage.transaction(context) { snapshot.replaceCatalog(context) }
+                }
+                assertEquals("Episode other", BrinkCatalogStore.episode(context, "other")?.title)
+                assertEquals("<p>Notes liked</p>", BrinkCatalogStore.episode(context, "liked")?.notesHtml)
+            }.get(30, java.util.concurrent.TimeUnit.SECONDS)
+        } finally {
+            worker.shutdownNow()
+            check(worker.awaitTermination(5, java.util.concurrent.TimeUnit.SECONDS)) { "Season fixture IO worker did not stop" }
+        }
+    }
 }

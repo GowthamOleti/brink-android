@@ -12,6 +12,13 @@ class BrinkAdaptiveLayoutTest {
         assertEquals(BrinkNavigation.Sidebar, BrinkAdaptivePolicy.shell(840f, 480f, null, false).navigation)
     }
 
+    @Test fun settingsUsesTwoPanesOnlyWhenTheContentWindowCanFitBoth() {
+        assertEquals(false, BrinkAdaptivePolicy.settingsTwoPane(759f, 720f))
+        assertEquals(false, BrinkAdaptivePolicy.settingsTwoPane(960f, 419f))
+        assertEquals(true, BrinkAdaptivePolicy.settingsTwoPane(760f, 420f))
+        assertEquals(true, BrinkAdaptivePolicy.settingsTwoPane(1120f, 680f))
+    }
+
     @Test fun aBookFoldPlacesNavigationAndContentOnOppositePanelsInBothDirections() {
         val hinge = BrinkFold(vertical = true, start = 310f, end = 334f)
         assertEquals(BrinkShellLayout(BrinkNavigation.Sidebar, 310f, 24f), BrinkAdaptivePolicy.shell(694f, 740f, hinge, false))

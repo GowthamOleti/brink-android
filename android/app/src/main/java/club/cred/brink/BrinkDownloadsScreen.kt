@@ -29,7 +29,8 @@ import kotlinx.coroutines.withContext
 
 private data class DownloadSearchMatches(val query: String, val ids: Set<String>)
 
-private data class DownloadEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false)
+private data class DownloadEpisodeRead(val epoch: Long, val requested: Set<String>, val episodes: Map<String, Episode>, val failed: Boolean = false,
+    val catalog: Long = -1)
 
 @Composable
 internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, onBack: (() -> Unit)?) {
@@ -68,8 +69,15 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     val page = remember(entries, visibleCount) { entries.take(visibleCount) }
     val pageIds = remember(page) { page.map { it.episodeId } }
     var metadataAttempt by remember { mutableIntStateOf(0) }
-    val episodeRead by produceState<DownloadEpisodeRead?>(null, pageIds, epoch, readable, state.catalogVersion, metadataAttempt) {
+    // Running downloads sort first, so each finished download reorders the page. Key on membership, and
+    // reuse rows already read for this catalogue revision instead of re-reading and replacing every row.
+    val pageIdSet = remember(pageIds) { pageIds.toSet() }
+    val episodeRead by produceState<DownloadEpisodeRead?>(null, pageIdSet, epoch, readable, state.catalogVersion, metadataAttempt) {
         if (!readable) { value = null; return@produceState }
+        val catalog = state.catalogVersion
+        val prior = value?.takeIf { it.epoch == epoch && !it.failed }
+        val reusable = prior?.takeIf { it.catalog == catalog }?.episodes.orEmpty()
+        val previous = prior?.episodes.orEmpty()
         try {
             value = withContext(Dispatchers.IO) {
                 val task = currentCoroutineContext()
@@ -78,14 +86,15 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                     task.ensureActive()
                     BrinkStorage.transaction(context) {
                         for (id in chunk) {
+                            reusable[id]?.let { found[id] = it; continue }
                             val preview = BrinkEpisodeDestinationLookup.load(id, checkCurrent = {
                                 task.ensureActive(); check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
                             }, readPreview = { BrinkCatalogStore.preview(context, it) })
-                            if (preview != null) found[id] = preview
+                            if (preview != null) found[id] = previous[id]?.takeIf { it == preview } ?: preview
                         }
                     }
                 }
-                DownloadEpisodeRead(epoch, pageIds.toSet(), found)
+                DownloadEpisodeRead(epoch, pageIdSet, found, catalog = catalog)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) {
@@ -165,7 +174,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                 }
             }
         }
-        items(page, key = { it.episodeId }) { download ->
+        items(page, key = { it.episodeId }, contentType = { "download" }) { download ->
             val episode = episodes[download.episodeId]
             val stablePresentation = presentations.getValue(download.episodeId)
             val presentation = if (stablePresentation.phase.cancellable && download.downloadId >= 0) {
@@ -182,7 +191,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                     val loadingEpisode = currentEpisodeRead == null || download.episodeId !in currentEpisodeRead.requested
                     ListItem(content = { Text(if (loadingEpisode) "Loading episode…" else "Episode unavailable") },
                         leadingContent = {
-                            if (loadingEpisode) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp) else Icon(
+                            if (loadingEpisode) BrinkInlineLoadingIndicator() else Icon(
                                 if (presentation.phase == PocketDownloadPhase.Downloaded) Icons.Default.Check else Icons.Default.Download, null)
                         },
                         trailingContent = {
@@ -221,8 +230,7 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                                 modifier = Modifier.align(Alignment.End)) { Text("Use mobile data") }
                         }
                         if (presentation.phase == PocketDownloadPhase.Downloading) {
-                            presentation.progress?.let { progress -> LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth()) }
-                                ?: LinearProgressIndicator(Modifier.fillMaxWidth())
+                            BrinkLinearProgress(Modifier.fillMaxWidth(), presentation.progress?.let { progress -> { progress } })
                         }
                     }
                 }

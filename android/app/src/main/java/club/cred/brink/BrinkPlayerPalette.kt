@@ -4,6 +4,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import android.content.Context
 import androidx.compose.ui.platform.LocalContext
 import coil3.imageLoader
 import coil3.request.ImageRequest
@@ -14,7 +15,9 @@ import coil3.toBitmap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 
 internal data class BrinkEdgeArtworkTheme(val colors: ColorScheme, val top: Color, val playColor: Color = colors.primary)
@@ -43,10 +46,19 @@ internal fun rememberArtworkColors(resource: Int, artworkUrl: String, cacheOnly:
         remember(dominant) { artworkColorScheme(dominant ?: BrinkArtworkTones.neutral, ArtworkSurface.Pastel) }
     }
 
-/** Inbox covers already own image loading; deriving button tones never starts another fetch. */
+/** Inbox covers already own image loading; deriving button tones never starts another fetch.
+ * Row tints queue behind a small worker budget so a fling cannot fan out one decode per row. */
 @Composable
 internal fun rememberInboxButtonColors(resource: Int, artworkUrl: String): ColorScheme =
-    rememberArtworkColors(resource, artworkUrl, cacheOnly = true)
+    key(resource, artworkUrl) {
+        val dominant = rememberArtworkSample(resource, artworkUrl, fallbackUrl = "", cacheOnly = true, rowAccent = true)
+        remember(dominant) { artworkColorScheme(dominant ?: BrinkArtworkTones.neutral, ArtworkSurface.Pastel) }
+    }
+
+/** A folder's front cover already owns its image load; sampling never fetches and shares the row budget. */
+@Composable
+internal fun rememberFolderStackSwatch(resource: Int, artworkUrl: String): BrinkArtworkSwatch? =
+    key(resource, artworkUrl) { rememberArtworkSample(resource, artworkUrl, "", cacheOnly = true, rowAccent = true) }
 
 @Composable
 internal fun rememberCarouselArtwork(resource: Int, artworkUrl: String): BrinkCarouselArtwork {
@@ -59,8 +71,12 @@ internal fun rememberCarouselArtwork(resource: Int, artworkUrl: String): BrinkCa
 
 private enum class ArtworkSurface { Pastel, ShowEdges, Player, Carousel }
 
-private val artworkColorCache = android.util.LruCache<String, BrinkArtworkSwatch>(64)
+// A swatch is a handful of colours. Keep enough that scrolling back through a long Inbox or
+// show page never re-decodes covers that were already sampled this session.
+private val artworkColorCache = android.util.LruCache<String, BrinkArtworkSwatch>(512)
 private val artworkSampleLocks = Array(16) { Mutex() }
+/** Per-row accents each decode a cover from disk; two at a time leaves cores for frames. */
+private val rowAccentSamples = Semaphore(2)
 internal fun clearBrinkArtworkColors() { artworkColorCache.evictAll(); BrinkArtworkSwatchStore.clear() }
 internal fun cachedBrinkArtworkSwatch(resource: Int, url: String): BrinkArtworkSwatch? {
     val key = BrinkArtworkLoadSignals.key(resource, url)
@@ -68,7 +84,8 @@ internal fun cachedBrinkArtworkSwatch(resource: Int, url: String): BrinkArtworkS
 }
 
 @Composable
-private fun rememberArtworkSample(resource: Int, artworkUrl: String, fallbackUrl: String, cacheOnly: Boolean): BrinkArtworkSwatch? {
+private fun rememberArtworkSample(resource: Int, artworkUrl: String, fallbackUrl: String, cacheOnly: Boolean,
+    rowAccent: Boolean = false): BrinkArtworkSwatch? {
     val context = LocalContext.current.applicationContext
     val sourceKey = BrinkArtworkLoadSignals.key(resource, artworkUrl)
     val fallback = fallbackUrl.takeIf { it.isNotBlank() && it != artworkUrl }
@@ -84,82 +101,102 @@ private fun rememberArtworkSample(resource: Int, artworkUrl: String, fallbackUrl
         }
     }
     val artwork: Any = artworkUrl.ifBlank { null } ?: resource
+    // Load signals restart sampling inside the producer. Reading the counter during composition
+    // recomposed the caller each time any cover with this artwork loaded, memory-cache hits
+    // included. For the player and show colours that caller is the whole app, so every show-page
+    // row that scrolled in recomposed the root.
     // A swatch saved in an earlier session colours the first frame; the producer confirms it.
     val dominant by produceState(artworkColorCache.get(sourceKey) ?: BrinkArtworkSwatchStore.peek(sourceKey),
-        sourceKey, fallbackUrl, artworkGeneration, ready.intValue) {
-        val lock = artworkSampleLocks[sourceKey.hashCode().mod(artworkSampleLocks.size)]
-        lock.withLock {
-            artworkColorCache.get(sourceKey)?.let { value = it; return@withLock }
+        sourceKey, fallbackUrl, artworkGeneration, ready) {
+        snapshotFlow { ready.intValue }.collectLatest {
+            artworkColorCache.get(sourceKey)?.let { value = it; return@collectLatest }
             withContext(Dispatchers.IO) { BrinkArtworkSwatchStore.get(context, sourceKey) }?.let { saved ->
-                artworkColorCache.put(sourceKey, saved); value = saved; return@withLock
+                artworkColorCache.put(sourceKey, saved); value = saved; return@collectLatest
             }
-            var cacheable = false
-            value = try {
-                withContext(Dispatchers.IO) {
-                    suspend fun read(data: Any) = context.imageLoader.execute(
-                        ImageRequest.Builder(context).data(data).size(64).allowHardware(false).apply {
-                            if (cacheOnly) { networkCachePolicy(CachePolicy.DISABLED); diskCachePolicy(CachePolicy.READ_ONLY) }
-                        }.build())
-                    val result = read(artwork)
-                    cacheable = result is SuccessResult
-                    val image = (result as? SuccessResult)?.image ?: fallback?.let {
-                        (read(it) as? SuccessResult)?.image
-                    } ?: (read(resource) as? SuccessResult)?.image
-                    val bitmap = image?.toBitmap()
-                    if (bitmap == null) null else {
-                        val width = bitmap.width.coerceAtMost(64)
-                        val height = bitmap.height.coerceAtMost(64)
-                        val pixels = IntArray(width * height)
-                        if (width == bitmap.width && height == bitmap.height) bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
-                        else for (index in pixels.indices) {
-                            pixels[index] = bitmap.getPixel(((index % width + .5) * bitmap.width / width).toInt(),
-                                ((index / width + .5) * bitmap.height / height).toInt())
-                        }
-                        val buckets = mutableMapOf<Int, Int>()
-                        val allBuckets = mutableMapOf<Int, Int>()
-                        fun bucket(red: Int, green: Int, blue: Int) = ((red shr 4) shl 8) or ((green shr 4) shl 4) or (blue shr 4)
-                        for (pixel in pixels) {
-                            if (android.graphics.Color.alpha(pixel) < 200) continue
-                            val red = android.graphics.Color.red(pixel)
-                            val green = android.graphics.Color.green(pixel)
-                            val blue = android.graphics.Color.blue(pixel)
-                            val key = bucket(red, green, blue)
-                            allBuckets[key] = (allBuckets[key] ?: 0) + 1
-                            // Prefer actual cover color over white margins and black typography.
-                            val brightness = maxOf(red, green, blue)
-                            if (brightness < 30 || minOf(red, green, blue) > 235) continue
-                            buckets[key] = (buckets[key] ?: 0) + 1
-                        }
-                        fun swatchColor(key: Int) = Color(((key shr 8) and 15) * 17, ((key shr 4) and 15) * 17, (key and 15) * 17)
-                        val minimumCount = maxOf(4, allBuckets.values.sum() / 512)
-                        val candidates = buckets.filterValues { it >= minimumCount }.ifEmpty { buckets }.ifEmpty { allBuckets }
-                        val ranked = candidates.entries.sortedByDescending { it.value }.map { swatchColor(it.key) }
-                        // The carousel blends into the most common cover color, including neutral backgrounds.
-                        val dominantKey = allBuckets.maxByOrNull { it.value }?.key
-                        val dominantPixel = dominantKey?.let { key ->
-                            pixels.firstOrNull { pixel -> android.graphics.Color.alpha(pixel) >= 200 &&
-                                bucket(android.graphics.Color.red(pixel), android.graphics.Color.green(pixel), android.graphics.Color.blue(pixel)) == key }
-                        }
-                        val dominantColor = dominantPixel?.let { Color(it).copy(alpha = 1f) }
-                        val swatch = (ranked.firstOrNull()?.let { background -> BrinkArtworkTones.swatch(background, ranked.drop(1)) }
-                            ?: BrinkArtworkTones.neutral).copy(
-                                dominant = dominantColor,
-                                aspectRatio = bitmap.width.toFloat() / bitmap.height,
-                            )
-                        swatch.copy(showEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 5),
-                            playerEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 10),
-                            playerAmbient = BrinkArtworkEdgeSample.playerAmbient(pixels))
+            val budget = rowAccentSamples.takeIf { rowAccent }
+            budget?.acquire()
+            try {
+                artworkSampleLocks[sourceKey.hashCode().mod(artworkSampleLocks.size)].withLock {
+                    artworkColorCache.get(sourceKey)?.let { value = it; return@withLock }
+                    val (swatch, cacheable) = try { sampleArtwork(context, artwork, fallback, resource, cacheOnly) }
+                        catch (cancelled: CancellationException) { throw cancelled }
+                        catch (_: Exception) { null to false }
+                    value = swatch
+                    if (cacheable && swatch != null) {
+                        artworkColorCache.put(sourceKey, swatch)
+                        BrinkArtworkSwatchStore.put(context, sourceKey, swatch)
                     }
                 }
-            } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { null }
-            if (cacheable) value?.let {
-                artworkColorCache.put(sourceKey, it)
-                BrinkArtworkSwatchStore.put(context, sourceKey, it)
-            }
+            } finally { budget?.release() }
         }
     }
     return dominant
+}
+
+/** Decode a 64px copy of the cover off the main thread. Only the requested artwork is cacheable. */
+private suspend fun sampleArtwork(context: Context, artwork: Any, fallback: String?, resource: Int,
+    cacheOnly: Boolean): Pair<BrinkArtworkSwatch?, Boolean> = withContext(Dispatchers.IO) {
+    suspend fun read(data: Any) = context.imageLoader.execute(
+        ImageRequest.Builder(context).data(data).size(64).allowHardware(false).apply {
+            if (cacheOnly) { networkCachePolicy(CachePolicy.DISABLED); diskCachePolicy(CachePolicy.READ_ONLY) }
+        }.build())
+    val result = read(artwork)
+    val cacheable = result is SuccessResult
+    val image = (result as? SuccessResult)?.image ?: fallback?.let {
+        (read(it) as? SuccessResult)?.image
+    } ?: (read(resource) as? SuccessResult)?.image
+    val bitmap = image?.toBitmap()
+    val swatch = if (bitmap == null) null else {
+        val width = bitmap.width.coerceAtMost(64)
+        val height = bitmap.height.coerceAtMost(64)
+        val pixels = IntArray(width * height)
+        if (width == bitmap.width && height == bitmap.height) bitmap.getPixels(pixels, 0, width, 0, 0, width, height)
+        else {
+            // One JNI copy, then the same nearest-pixel grid as before (not 4,096 getPixel calls).
+            val source = IntArray(bitmap.width * bitmap.height)
+            bitmap.getPixels(source, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+            for (index in pixels.indices) {
+                val x = ((index % width + .5) * bitmap.width / width).toInt()
+                val y = ((index / width + .5) * bitmap.height / height).toInt()
+                pixels[index] = source[y * bitmap.width + x]
+            }
+        }
+        val buckets = mutableMapOf<Int, Int>()
+        val allBuckets = mutableMapOf<Int, Int>()
+        fun bucket(red: Int, green: Int, blue: Int) = ((red shr 4) shl 8) or ((green shr 4) shl 4) or (blue shr 4)
+        for (pixel in pixels) {
+            if (android.graphics.Color.alpha(pixel) < 200) continue
+            val red = android.graphics.Color.red(pixel)
+            val green = android.graphics.Color.green(pixel)
+            val blue = android.graphics.Color.blue(pixel)
+            val key = bucket(red, green, blue)
+            allBuckets[key] = (allBuckets[key] ?: 0) + 1
+            // Prefer actual cover color over white margins and black typography.
+            val brightness = maxOf(red, green, blue)
+            if (brightness < 30 || minOf(red, green, blue) > 235) continue
+            buckets[key] = (buckets[key] ?: 0) + 1
+        }
+        fun swatchColor(key: Int) = Color(((key shr 8) and 15) * 17, ((key shr 4) and 15) * 17, (key and 15) * 17)
+        val minimumCount = maxOf(4, allBuckets.values.sum() / 512)
+        val candidates = buckets.filterValues { it >= minimumCount }.ifEmpty { buckets }.ifEmpty { allBuckets }
+        val ranked = candidates.entries.sortedByDescending { it.value }.map { swatchColor(it.key) }
+        // The carousel blends into the most common cover color, including neutral backgrounds.
+        val dominantKey = allBuckets.maxByOrNull { it.value }?.key
+        val dominantPixel = dominantKey?.let { key ->
+            pixels.firstOrNull { pixel -> android.graphics.Color.alpha(pixel) >= 200 &&
+                bucket(android.graphics.Color.red(pixel), android.graphics.Color.green(pixel), android.graphics.Color.blue(pixel)) == key }
+        }
+        val dominantColor = dominantPixel?.let { Color(it).copy(alpha = 1f) }
+        val base = (ranked.firstOrNull()?.let { background -> BrinkArtworkTones.swatch(background, ranked.drop(1)) }
+            ?: BrinkArtworkTones.neutral).copy(
+                dominant = dominantColor,
+                aspectRatio = bitmap.width.toFloat() / bitmap.height,
+            )
+        base.copy(showEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 5),
+            playerEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 10),
+            playerAmbient = BrinkArtworkEdgeSample.playerAmbient(pixels))
+    }
+    swatch to cacheable
 }
 
 /** Match the original Play/Pause palette, including the artwork-edge contrast adjustment. */
