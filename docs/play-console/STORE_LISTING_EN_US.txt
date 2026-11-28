@@ -1,0 +1,28 @@
+App name
+Brink: Podcast Player
+
+Short description
+Find new podcasts, shape your queue, and take your shows offline.
+
+Full description
+Brink is a podcast player for the way you actually listen. Find your next favorite show, line up what you want to hear, and pick up right where you left off.
+
+Find something good
+Search for shows and episodes. Follow your favorites to see new releases in your Inbox, or import your subscriptions from an OPML file.
+
+Make the queue yours
+Put the next episode exactly where you want it. Save favorites to playlists and keep track of what you’ve already heard.
+
+Listen on your terms
+Download episodes for offline listening, set a sleep timer, and adjust playback speed. Jump to a chapter when the publisher provides one.
+
+Keep the moments worth revisiting
+Bookmark a timestamp and get back to it without scrubbing through the episode.
+
+Start listening without creating an account.
+
+Website
+https://trybrink.app/
+
+Support email
+support@trybrink.app
