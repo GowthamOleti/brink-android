@@ -131,7 +131,7 @@ internal object BrinkBookmarkNotifications {
         val delete = PendingIntent.getBroadcast(app, 0x4254, Intent(app, BrinkBookmarkActionReceiver::class.java).setAction(ACTION_DELETE)
             .setData(Uri.parse("brink-bookmark://delete/${bookmark.positionMs}")).putExtra("id", bookmark.episodeId).putExtra("position", bookmark.positionMs),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val notification = NotificationCompat.Builder(app, CHANNEL).setSmallIcon(R.drawable.ic_launcher_foreground)
+        val notification = NotificationCompat.Builder(app, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
             .setContentTitle("Bookmark added at ${BrinkShareLinks.clock(bookmark.positionMs)}").setContentText(episodeTitle.orEmpty())
             .setContentIntent(open).setAutoCancel(true).setTimeoutAfter(60_000)
             .addAction(NotificationCompat.Action.Builder(null, "Add a note", open).build())

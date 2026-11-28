@@ -35,7 +35,7 @@ internal object BrinkRefreshNotifications {
         fun advance() {
             if (!BrinkLocalNotifications.allowed(context)) return
             done = (done + 1).coerceAtMost(total)
-            val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_launcher_foreground)
+            val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
                 .setContentTitle("Refreshing podcasts").setContentText("$done of $total shows")
                 .setProgress(total, done, false).setSilent(true).setOnlyAlertOnce(true).setTimeoutAfter(15 * 60_000L)
                 .setContentIntent(android.app.PendingIntent.getActivity(context, 19_002, Intent(context, MainActivity::class.java), android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE))
@@ -94,7 +94,7 @@ internal object BrinkReminders {
         if (BrinkLocalNotifications.allowed(context)) {
             val manager = context.getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(NotificationChannel(CHANNEL, "Listening reminders", NotificationManager.IMPORTANCE_DEFAULT))
-            manager.notify(19_001, NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_launcher_foreground)
+            manager.notify(19_001, NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
                 .setContentTitle("Time for a good listen").setContentText("Your podcasts and Up Next are ready when you are.")
                 .setContentIntent(android.app.PendingIntent.getActivity(context, 19_001, BrinkLauncherShortcuts.intent(context, BrinkShortcutTarget.UpNext), android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)).setAutoCancel(true).build())
         }

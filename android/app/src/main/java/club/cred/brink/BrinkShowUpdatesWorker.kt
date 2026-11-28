@@ -165,7 +165,7 @@ internal object BrinkShowUpdates {
                         val intent = BrinkEpisodeLaunchIntents.pendingIntent(context, release.second.first().id)
                         val text = if (release.second.size == 1) release.second.first().title else "${release.second.size} new episodes · ${release.second.first().title}"
                         val tag = BrinkEpisodeLaunchIntents.notificationTag(id)
-                        val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_launcher_foreground)
+                        val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
                             .setContentTitle(release.first).setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text))
                             .setContentIntent(intent).setAutoCancel(true)
                         BrinkEpisodeNotificationActions.add(builder, context, BrinkPlaybackSettingsStore(context).snapshot().newEpisodeActions,

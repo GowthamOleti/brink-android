@@ -73,10 +73,21 @@ class BrinkFormFactorManifestTest {
         assertEquals("false", root.feature("android.hardware.touchscreen")?.getAttributeNS(ns, "required"))
         val application = root.all("application").single()
         assertEquals("@drawable/brink_tv_banner", application.getAttributeNS(ns, "banner"))
-        assertTrue(File(androidRoot, "tv/src/main/res/drawable-xhdpi/brink_tv_banner.png").isFile)
+        val vectorBanner = File(androidRoot, "tv/src/main/res/drawable/brink_tv_banner.xml")
+        if (vectorBanner.isFile) {
+            val vector = DocumentBuilderFactory.newInstance().apply { isNamespaceAware = true }
+                .newDocumentBuilder().parse(vectorBanner).documentElement
+            assertEquals("vector", vector.tagName)
+            assertEquals("320dp", vector.getAttributeNS(ns, "width"))
+            assertEquals("180dp", vector.getAttributeNS(ns, "height"))
+        } else {
+            assertTrue("TV launcher needs a bundled banner drawable",
+                File(androidRoot, "tv/src/main/res/drawable-xhdpi/brink_tv_banner.png").isFile)
+        }
         val launcher = root.all("activity").single { "android.intent.category.LEANBACK_LAUNCHER" in it.categories() }
         assertEquals("club.cred.brink.tv.BrinkTvActivity", qualified(launcher.name()))
         assertEquals("true", launcher.getAttributeNS(ns, "exported"))
+        assertEquals("@drawable/brink_tv_banner", launcher.getAttributeNS(ns, "banner"))
         // Shared PendingIntents target club.cred.brink.MainActivity; on TV that name must reach the TV UI privately.
         val alias = root.all("activity-alias").single { qualified(it.name()) == "club.cred.brink.MainActivity" }
         assertEquals("club.cred.brink.tv.BrinkTvActivity", qualified(alias.getAttributeNS(ns, "targetActivity")))
