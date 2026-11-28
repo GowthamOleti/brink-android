@@ -15,6 +15,7 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowDownloadManager
+import java.util.concurrent.TimeUnit
 import java.net.URI
 
 @RunWith(RobolectricTestRunner::class)
@@ -24,11 +25,17 @@ class BrinkDownloadManagementTest {
     private fun episode(id: String) = Episode(id, "show", id, "Show", "not retained", "https://example.invalid/$id.mp3", 60, "", 0)
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
+        // Download scheduling uses a process-wide executor that survives between Robolectric tests.
+        BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-downloads").forEach { context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit() }
         BrinkDownloadPlaybackProtection.update(emptySet())
     }
-    @After fun teardown() { BrinkDownloadPlaybackProtection.update(emptySet()); BrinkStorage.closeForTests() }
+    @After fun teardown() {
+        BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
+        BrinkDownloadPlaybackProtection.update(emptySet())
+        BrinkStorage.closeForTests()
+    }
     private fun status(downloads: BrinkDownloads, id: String, status: Int) {
         val row = downloads.lookup(id)!!
         val request = Shadows.shadowOf(context.getSystemService(DownloadManager::class.java)).getRequest(row.downloadId)
@@ -92,8 +99,11 @@ class BrinkDownloadManagementTest {
         downloads.setMetered(false)
         downloads.request(episode)
         status(downloads, episode.id, DownloadManager.STATUS_FAILED)
-        val first = requireNotNull(downloads.lookup(episode.id)).downloadId
-        val plan = requireNotNull(downloads.redirectPlan(first))
+        val failed = requireNotNull(downloads.lookup(episode.id))
+        val first = failed.downloadId
+        val plan = requireNotNull(downloads.redirectPlan(first)) {
+            "No redirect plan for transfer $first with status ${failed.status} and reason ${failed.reason}"
+        }
         assertEquals(episode.audio, plan.episode.audio)
         assertFalse(plan.allowedOverMetered)
         val cdn = URI("https://cdn.example.invalid/episode.mp3?token=temporary")

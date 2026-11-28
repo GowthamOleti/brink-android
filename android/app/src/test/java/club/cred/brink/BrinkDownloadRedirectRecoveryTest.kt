@@ -18,6 +18,7 @@ import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowDownloadManager
+import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28], application = Application::class, manifest = Config.NONE,
@@ -28,11 +29,17 @@ class BrinkDownloadRedirectRecoveryTest {
 
     @Before fun setup() {
         context = RuntimeEnvironment.getApplication()
+        // Download scheduling uses a process-wide executor that survives between Robolectric tests.
+        BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
         BrinkStorage.closeForTests(); context.deleteDatabase("brink-library.db")
         listOf("brink-native", "brink-progress", "brink-downloads").forEach { context.getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().commit() }
         BrinkDownloadPlaybackProtection.update(emptySet())
     }
-    @After fun teardown() { BrinkDownloadPlaybackProtection.update(emptySet()); BrinkStorage.closeForTests() }
+    @After fun teardown() {
+        BrinkPersistenceExecutor.submit { Unit }.get(5, TimeUnit.SECONDS)
+        BrinkDownloadPlaybackProtection.update(emptySet())
+        BrinkStorage.closeForTests()
+    }
 
     private fun failWithTooManyRedirects(downloads: BrinkDownloads, id: String): Long {
         val row = downloads.lookup(id)!!

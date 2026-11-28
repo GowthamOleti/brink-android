@@ -111,4 +111,13 @@ class BrinkRetentionWorkerTest {
         BrinkRetentionMaintenance.runOnce(context)
         assertEquals((4 until 10).map { "show-$it" }.toSet(), store.snapshot())
     }
+    @Test fun anUnfinishedCatalogueSweepIsNotUrgentAndEndsWhenTheCursorWraps() {
+        seed(show("show", 300))
+        BrinkArchiveStore(context).saveSettings(BrinkRetentionSettings(inactive = BrinkArchiveInactive.Week1))
+        // 48 previews per pass: six passes leave more of the catalogue, the seventh reaches its end.
+        val passes = List(7) { BrinkRetentionMaintenance.runPass(context) }
+        assertEquals(List(6) { true } + false, passes.map { it.sweeping })
+        assertTrue(passes.none { it.urgent })
+        assertTrue(BrinkArchiveStore(context).snapshot().isEmpty())
+    }
 }

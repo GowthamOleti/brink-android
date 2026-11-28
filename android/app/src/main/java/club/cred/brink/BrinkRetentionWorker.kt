@@ -16,7 +16,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 internal object BrinkRetentionMaintenance {
     private val running = AtomicBoolean(false)
     private const val PERIODIC = "brink-retention-periodic"
-    private const val IMMEDIATE = "brink-retention-now"
+    internal const val IMMEDIATE = "brink-retention-now"
+    private const val SWEEP_DELAY_MINUTES = 10L
     private val dirty = AtomicBoolean(false)
     private val installed = AtomicBoolean(false)
     private val requestQueued = AtomicBoolean(false)
@@ -80,26 +81,40 @@ internal object BrinkRetentionMaintenance {
                 if (delay == 0L) lastRequest = now
                 nextWakeAt = now + delay
                 WorkManager.getInstance(app).enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.KEEP,
-                    OneTimeWorkRequestBuilder<BrinkRetentionWorker>().setInitialDelay(delay, TimeUnit.MILLISECONDS).build())
+                    OneTimeWorkRequestBuilder<BrinkRetentionWorker>().addTag(IMMEDIATE).setInitialDelay(delay, TimeUnit.MILLISECONDS).build())
                 reconcile(app)
             } finally { requestQueued.set(false) }
         }
     }
-    suspend fun run(context: Context): ListenableWorker.Result = withContext(Dispatchers.IO) {
+    /** [chained] is true when this run is the unique immediate work itself, so a successor appends after it. */
+    suspend fun run(context: Context, chained: Boolean = false): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!running.compareAndSet(false, true)) return@withContext ListenableWorker.Result.success()
+        var sweeping = false
         try {
             val epoch = BrinkStorage.restoreEpoch()
             dirty.set(false)
-            val more = BrinkPersistenceExecutor.mutate(context, epoch) { runOnce(context) }.get() == true
-            if (more) dirty.set(true)
+            val pass = BrinkPersistenceExecutor.mutate(context, epoch) { runPass(context) }.get()
+            if (pass?.urgent == true) dirty.set(true)
+            sweeping = pass?.sweeping == true
             ListenableWorker.Result.success()
         } catch (cancelled: java.util.concurrent.CancellationException) { throw cancelled }
         catch (_: Exception) { ListenableWorker.Result.retry() }
         finally {
             running.set(false)
-            if (dirty.getAndSet(false) && !BrinkStorage.restoring) {
-                WorkManager.getInstance(context).enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.APPEND_OR_REPLACE,
-                    OneTimeWorkRequestBuilder<BrinkRetentionWorker>().setInitialDelay(1, TimeUnit.MINUTES).build())
+            if (!BrinkStorage.restoring) {
+                val manager = WorkManager.getInstance(context)
+                if (dirty.getAndSet(false)) {
+                    manager.enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.APPEND_OR_REPLACE,
+                        OneTimeWorkRequestBuilder<BrinkRetentionWorker>().addTag(IMMEDIATE).setInitialDelay(1, TimeUnit.MINUTES).build())
+                } else if (sweeping) {
+                    // Only the fair catalogue scan is unfinished. Inactivity rules are a day or longer, so
+                    // spread the sweep out instead of holding the shared writer once a minute for hours.
+                    // A periodic run never appends a second chain behind a pending one.
+                    manager.enqueueUniqueWork(IMMEDIATE, if (chained) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.KEEP,
+                        OneTimeWorkRequestBuilder<BrinkRetentionWorker>().addTag(IMMEDIATE)
+                            .setConstraints(Constraints.Builder().setRequiresBatteryNotLow(true).build())
+                            .setInitialDelay(SWEEP_DELAY_MINUTES, TimeUnit.MINUTES).build())
+                }
             }
         }
     }
@@ -111,7 +126,10 @@ internal object BrinkRetentionMaintenance {
             addAll(BrinkBookmarksStore(context).snapshot().map { it.episodeId })
         }
     }
-    internal fun runOnce(context: Context): Boolean {
+    /** Work left after a pass: [urgent] needs a prompt follow-up; [sweeping] means only the catalogue scan is unfinished. */
+    internal data class Pass(val urgent: Boolean, val sweeping: Boolean)
+    internal fun runOnce(context: Context): Boolean = runPass(context).let { it.urgent || it.sweeping }
+    internal fun runPass(context: Context): Pass {
         val store = BrinkArchiveStore(context)
         val prefs = BrinkStorage.preferences(context, BrinkArchiveStore.FAMILY)
         val native = BrinkStorage.preferences(context, "brink-native")
@@ -200,10 +218,11 @@ internal object BrinkRetentionMaintenance {
         }
         check(prefs.edit().putInt("deleteCursor", pending.second).commit())
         val filesMore = BrinkLocalFileCleanup.runOnce(context, progress.completed, protected)
-        return page.nextOffset < page.total || limitMore || archivedCount > 0 || filesMore
+        return Pass(urgent = limitMore || archivedCount > 0 || filesMore, sweeping = page.nextOffset < page.total)
     }
 }
 
 class BrinkRetentionWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
-    override suspend fun doWork(): Result = BrinkRetentionMaintenance.run(applicationContext)
+    override suspend fun doWork(): Result = BrinkRetentionMaintenance.run(applicationContext,
+        chained = BrinkRetentionMaintenance.IMMEDIATE in tags)
 }

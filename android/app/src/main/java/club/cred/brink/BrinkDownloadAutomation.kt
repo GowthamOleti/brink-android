@@ -52,10 +52,13 @@ internal object BrinkDownloadCleanupPolicy {
 internal object BrinkDownloadAutomation {
     private const val FAMILY = "brink-download-automation"
     private const val PERIODIC = "brink-offline-maintenance"
-    private const val IMMEDIATE = "brink-offline-maintenance-now"
+    internal const val IMMEDIATE = "brink-offline-maintenance-now"
     /** Follow-up for a run that had no usable network; see [scheduleNetworkedRun]. */
     internal const val NETWORKED = "brink-offline-maintenance-network"
     internal const val NETWORKED_KEY = "networked"
+    internal const val IMMEDIATE_KEY = "immediate"
+    /** Event-triggered runs fetch release feeds at most this often; the hourly job covers the rest. */
+    private const val FEED_ROUND_INTERVAL_MS = 30 * 60_000L
     private val scheduling = AtomicBoolean()
     private var lastImmediateAt = Long.MIN_VALUE
     private var listener: SharedPreferences.OnSharedPreferenceChangeListener? = null
@@ -126,11 +129,24 @@ internal object BrinkDownloadAutomation {
         }
     }
     /** A tiny queue-only successor closes completion/KEEP races without rerunning feed maintenance. */
-    internal fun scheduleQueueDrain(context: Context, successor: Boolean = false) {
+    internal fun scheduleQueueDrain(context: Context, successor: Boolean = false, delaySeconds: Long = QUEUE_DRAIN_DELAY_SECONDS) {
         WorkManager.getInstance(context).enqueueUniqueWork("brink-download-slot-drain",
             if (successor) ExistingWorkPolicy.APPEND_OR_REPLACE else ExistingWorkPolicy.KEEP,
-            OneTimeWorkRequestBuilder<BrinkDownloadQueueWorker>().setInitialDelay(30, TimeUnit.SECONDS).build())
+            OneTimeWorkRequestBuilder<BrinkDownloadQueueWorker>().setInitialDelay(delaySeconds, TimeUnit.SECONDS)
+                .setInputData(workDataOf(QUEUE_DRAIN_DELAY_KEY to delaySeconds)).build())
     }
+    internal const val QUEUE_DRAIN_DELAY_KEY = "delaySeconds"
+    internal const val QUEUE_DRAIN_DELAY_SECONDS = 30L
+    private const val QUEUE_DRAIN_MAX_DELAY_SECONDS = 15L * 60
+
+    /**
+     * Recovery work keeps the short successor. A download that is only waiting for a slot (for example
+     * behind a transfer paused off Wi-Fi) backs off: the completion broadcast admits it as soon as a
+     * slot frees, so this is only a safety net and need not wake the phone every 30 seconds for hours.
+     */
+    internal fun nextQueueDrainDelay(previousSeconds: Long, admitted: Int, recovering: Boolean): Long =
+        if (recovering || admitted > 0) QUEUE_DRAIN_DELAY_SECONDS
+        else (previousSeconds.coerceAtLeast(QUEUE_DRAIN_DELAY_SECONDS) * 2).coerceAtMost(QUEUE_DRAIN_MAX_DELAY_SECONDS)
     private fun baselineKey(showId: String) = "baseline:" + BrinkFeedParser.stableId(showId)
     private fun completionKey(id: String) = "completed:" + BrinkFeedParser.stableId(id)
     private fun activeShows(context: Context): Map<String, BrinkShowPreferences> {
@@ -163,7 +179,7 @@ internal object BrinkDownloadAutomation {
             val delayMs = if (lastImmediateAt == Long.MIN_VALUE) 0L else (60_000 - (now - lastImmediateAt)).coerceAtLeast(0)
             if (delayMs == 0L) lastImmediateAt = now
             manager.enqueueUniqueWork(IMMEDIATE, ExistingWorkPolicy.KEEP,
-                OneTimeWorkRequestBuilder<BrinkDownloadAutomationWorker>().setConstraints(constraints)
+                OneTimeWorkRequestBuilder<BrinkDownloadAutomationWorker>().setConstraints(constraints).addTag(IMMEDIATE)
                     .setInitialDelay(delayMs, TimeUnit.MILLISECONDS).build())
         }
     }
@@ -175,12 +191,12 @@ internal object BrinkDownloadAutomation {
      * part to one follow-up that waits for a network the OS grants to its job: unmetered for Wi-Fi-only
      * downloads, so mobile data never wakes it.
      */
-    private fun scheduleNetworkedRun(context: Context, wifiOnly: Boolean, onlyWhenCharging: Boolean) {
+    private fun scheduleNetworkedRun(context: Context, immediate: Boolean, wifiOnly: Boolean, onlyWhenCharging: Boolean) {
         val constraints = Constraints.Builder().setRequiredNetworkType(networkedRunType(wifiOnly))
             .setRequiresBatteryNotLow(true).setRequiresCharging(onlyWhenCharging).build()
         WorkManager.getInstance(context).enqueueUniqueWork(NETWORKED, ExistingWorkPolicy.KEEP,
             OneTimeWorkRequestBuilder<BrinkDownloadAutomationWorker>().setConstraints(constraints)
-                .setInputData(workDataOf(NETWORKED_KEY to true)).build())
+                .setInputData(workDataOf(NETWORKED_KEY to true, IMMEDIATE_KEY to immediate)).build())
     }
     internal fun networkedRunType(wifiOnly: Boolean): NetworkType = if (wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED
     /**
@@ -223,9 +239,10 @@ internal object BrinkDownloadAutomation {
         return BrinkCatalogStore.previews(context, showId, newest.map(BrinkEpisodeBrowseKey::id)).also { checkCurrent() }
     }
 
-    suspend fun run(context: Context, networked: Boolean = false): ListenableWorker.Result = withContext(Dispatchers.IO) {
+    /** [immediate] runs follow events (completion, queue edits, every episode change, finished downloads). */
+    suspend fun run(context: Context, immediate: Boolean = false, networked: Boolean = false): ListenableWorker.Result = withContext(Dispatchers.IO) {
         if (!running.compareAndSet(false, true)) return@withContext ListenableWorker.Result.success()
-        try { runOnce(context.applicationContext, networked) } finally {
+        try { runOnce(context.applicationContext, immediate, networked) } finally {
             running.set(false)
             if (!BrinkStorage.restoring && BrinkDownloads(context).hasPending()) scheduleQueueDrain(context)
         }
@@ -252,7 +269,7 @@ internal object BrinkDownloadAutomation {
             }
         }
     } ?: -1L
-    private suspend fun runOnce(context: Context, networked: Boolean): ListenableWorker.Result {
+    private suspend fun runOnce(context: Context, immediate: Boolean, networked: Boolean): ListenableWorker.Result {
         val epoch = BrinkStorage.restoreEpoch()
         val downloads = BrinkDownloads(context)
         if (!BrinkPersistenceExecutor.submit { downloads.recoverInterruptedTransfers() }.get()) return ListenableWorker.Result.retry()
@@ -297,7 +314,7 @@ internal object BrinkDownloadAutomation {
         val importance = android.app.ActivityManager.RunningAppProcessInfo()
             .also(android.app.ActivityManager::getMyMemoryState).importance
         if (needsNetworkedRun(networkAllowed, networked, importance)) {
-            scheduleNetworkedRun(context, config.wifiOnly, config.onlyWhenCharging)
+            scheduleNetworkedRun(context, immediate, config.wifiOnly, config.onlyWhenCharging)
             return ListenableWorker.Result.success()
         }
         if (!networkAllowed) return ListenableWorker.Result.success()
@@ -402,7 +419,13 @@ internal object BrinkDownloadAutomation {
         if (remaining <= 0 || remainingProbes <= 0) return ListenableWorker.Result.success()
         // Feed refresh for new releases is background work the listener can turn off; queue/playlist downloads above still run.
         if (!BrinkRefreshPolicy.backgroundAllowed(context)) return ListenableWorker.Result.success()
+        // Each feed is a network fetch plus a catalogue commit. Runs triggered by playback events
+        // (each episode change, completion or queue edit) only admit queue and playlist downloads
+        // above unless the last feed round is half an hour old; new releases don't need a fetch per episode.
+        val now = System.currentTimeMillis()
+        if (immediate && now - prefs(context).getLong("lastFeedRoundAt", 0) in 0 until FEED_ROUND_INTERVAL_MS) return ListenableWorker.Result.success()
         val selected = BrinkPersistenceExecutor.mutate(context, epoch) {
+            check(prefs(context).edit().putLong("lastFeedRoundAt", now).commit())
             val active = activeShows(context).keys.sorted()
             val cursor = prefs(context).getInt("cursor", 0)
             val batch = BrinkShowReleasePolicy.batch(active, cursor)
@@ -442,6 +465,7 @@ internal object BrinkDownloadAutomation {
 
 class BrinkDownloadAutomationWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result = try { BrinkDownloadAutomation.run(applicationContext,
+        immediate = BrinkDownloadAutomation.IMMEDIATE in tags || inputData.getBoolean(BrinkDownloadAutomation.IMMEDIATE_KEY, false),
         networked = inputData.getBoolean(BrinkDownloadAutomation.NETWORKED_KEY, false)) }
     catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
     catch (_: Exception) { Result.retry() }
@@ -454,12 +478,15 @@ class BrinkDownloadQueueWorker(context: Context, parameters: WorkerParameters) :
         try {
             val downloads = BrinkDownloads(applicationContext)
             downloads.recoverLegacyBatch(epoch)
-            val pending = BrinkPersistenceExecutor.submit {
-                downloads.drainPending(epoch)
-                downloads.hasPending() || downloads.hasInterruptedTransfer() || downloads.hasUnscannedLegacyTransfers()
+            val (pending, delay) = BrinkPersistenceExecutor.submit {
+                val admitted = downloads.drainPending(epoch)
+                val recovering = downloads.hasInterruptedTransfer() || downloads.hasUnscannedLegacyTransfers()
+                (recovering || downloads.hasPending()) to BrinkDownloadAutomation.nextQueueDrainDelay(
+                    inputData.getLong(BrinkDownloadAutomation.QUEUE_DRAIN_DELAY_KEY, BrinkDownloadAutomation.QUEUE_DRAIN_DELAY_SECONDS),
+                    admitted, recovering)
             }.get()
             if (pending && !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch())
-                BrinkDownloadAutomation.scheduleQueueDrain(applicationContext, successor = true)
+                BrinkDownloadAutomation.scheduleQueueDrain(applicationContext, successor = true, delaySeconds = delay)
             Result.success()
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { Result.retry() }

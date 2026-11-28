@@ -149,9 +149,12 @@ class BrinkRepository(context: Context) {
         synchronized(feedValidatorLock) {
             val editor = validators.edit().putString(key, entry.toString())
             val entries = validators.all
-            entries.entries.filter { it.key != key }.sortedBy {
-                runCatching { JSONObject(it.value as String).optLong("at") }.getOrDefault(0)
-            }.take((entries.size - 255).coerceAtLeast(0)).forEach { editor.remove(it.key) }
+            // Under the cap nothing is pruned, so don't parse every entry. Over it, read each entry's
+            // age once rather than on every sort comparison.
+            val excess = entries.size - 255
+            if (excess > 0) entries.entries.asSequence().filter { it.key != key }
+                .map { it.key to (runCatching { JSONObject(it.value as String).optLong("at") }.getOrDefault(0)) }
+                .sortedBy { it.second }.take(excess).forEach { editor.remove(it.first) }
             check(editor.commit()) { "Feed validators could not be saved" }
         }
     }
@@ -328,7 +331,7 @@ class BrinkRepository(context: Context) {
         }
     }
     /** Chosen Discover/search storefront (Settings → Region); device region by default. */
-    private fun storefront(): String = runCatching { BrinkLibrarySettingsStore(app).snapshot().storefront() }.getOrDefault("in")
+    private fun storefront(): String = runCatching { BrinkLibrarySettingsStore(app).storefront() }.getOrDefault("in")
     private fun searchCacheKey(query: String) = "${storefront()}|40|${BrinkSearchPolicy.requestKey(query)}"
     internal fun cachedSearch(query: String): List<Show>? = directoryCache.get(searchCacheKey(query))
     internal fun clearDirectoryCache() { directoryCache.clear(); episodeSearchCache.clear() }

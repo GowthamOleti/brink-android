@@ -28,6 +28,11 @@ object BrinkFeedParser {
     }
     private val whitespace = Regex("\\s+")
     private val itunesNamespaces = setOf("http://www.itunes.com/dtds/podcast-1.0.dtd", "https://www.itunes.com/dtds/podcast-1.0.dtd")
+    // Checked for every element of every item; built once rather than per element.
+    private val capturedTags = setOf("title", "author", "managingeditor", "guid", "id", "pubdate", "published", "updated", "duration",
+        "description", "encoded", "summary", "content", "subtitle", "link", "logo", "icon")
+    private val richTags = setOf("description", "encoded", "summary", "content")
+    private val mediaMediums = setOf("audio", "video")
     fun clean(raw: String): String = withoutMarkup(raw).replace("&amp;", "&")
         .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'")
         .replace(whitespace, " ").trim()
@@ -56,11 +61,18 @@ object BrinkFeedParser {
         val parts = raw.trim().replace(',', '.').split(':')
         return (parts.fold(0.0) { total, part -> total * 60 + (part.toDoubleOrNull() ?: 0.0) } * 1000).toLong().coerceAtLeast(0)
     }
-    private fun date(raw: String): Long = runCatching { Instant.parse(raw).toEpochMilli() }
-        .recoverCatching { ZonedDateTime.parse(raw, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli() }.getOrDefault(0)
+    private fun isoDate(raw: String) = Instant.parse(raw).toEpochMilli()
+    private fun rfcDate(raw: String) = ZonedDateTime.parse(raw, DateTimeFormatter.RFC_1123_DATE_TIME).toInstant().toEpochMilli()
+    /** RSS dates are RFC 1123 and Atom dates ISO 8601 ("2026-11-26T…"). Try the likely format first so a
+     * typical RSS item does not throw and fill a stack trace before the right parser runs. */
+    private fun date(raw: String): Long {
+        val iso = raw.length > 4 && raw[4] == '-'
+        return runCatching { if (iso) isoDate(raw) else rfcDate(raw) }
+            .recoverCatching { if (iso) rfcDate(raw) else isoDate(raw) }.getOrDefault(0)
+    }
     private fun name(local: String?, qualified: String?): String = local.orEmpty().ifBlank { qualified.orEmpty().substringAfter(':') }.lowercase(Locale.ROOT)
     private fun Attributes.attr(name: String): String = getValue(name).orEmpty()
-    private fun Attributes.media(): String = attr("url").takeIf { BrinkMediaTypePolicy.normalize(attr("type")).isNotEmpty() || attr("medium") in setOf("audio", "video") }.orEmpty()
+    private fun Attributes.media(): String = attr("url").takeIf { BrinkMediaTypePolicy.normalize(attr("type")).isNotEmpty() || attr("medium") in mediaMediums }.orEmpty()
 
     /** Reject declarations before the XML implementation can resolve any external entity. */
     private class GuardedReader(reader: Reader) : FilterReader(reader) {
@@ -272,8 +284,8 @@ object BrinkFeedParser {
                 if (current != null && tag == "season" && uri in itunesNamespaces) {
                     capture = Capture("season", depth, 64, false)
                 }
-                if (tag in setOf("title", "author", "managingeditor", "guid", "id", "pubdate", "published", "updated", "duration", "description", "encoded", "summary", "content", "subtitle", "link", "logo", "icon")) {
-                    val rich = tag in setOf("description", "encoded", "summary", "content")
+                if (tag in capturedTags) {
+                    val rich = tag in richTags
                     capture = Capture(tag, depth, if (rich) 500_000 else 20_000, rich)
                 }
             } else if (tag == "category" && uri in itunesNamespaces && itunesCategoryDepth > 0 && depth == itunesCategoryDepth + 1) {

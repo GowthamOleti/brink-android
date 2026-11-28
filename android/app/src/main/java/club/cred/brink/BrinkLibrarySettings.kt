@@ -152,7 +152,19 @@ internal class BrinkLibrarySettingsStore(context: Context) {
     fun save(value: BrinkLibrarySettings) {
         check(preferences.edit().putString(KEY, BrinkLibrarySettingsCodec.encode(value.validated()).toString()).commit()) { "Library settings could not be saved" }
     }
-    companion object { const val KEY = "librarySettings" }
+    /** The Discover/search region without decoding the whole settings document on each search keystroke. */
+    fun storefront(): String {
+        val raw = preferences.getString(KEY, null)
+        val locale = Locale.getDefault()
+        storefrontMemo?.takeIf { it.raw == raw && it.locale == locale }?.let { return it.storefront }
+        val settings = raw?.let { runCatching { BrinkLibrarySettingsCodec.decode(JSONObject(it)) }.getOrNull() } ?: BrinkLibrarySettings()
+        return settings.storefront(locale).also { storefrontMemo = StorefrontMemo(raw, locale, it) }
+    }
+    private data class StorefrontMemo(val raw: String?, val locale: Locale, val storefront: String)
+    companion object {
+        const val KEY = "librarySettings"
+        @Volatile private var storefrontMemo: StorefrontMemo? = null
+    }
 }
 
 internal data class BrinkLibraryShowFacts(

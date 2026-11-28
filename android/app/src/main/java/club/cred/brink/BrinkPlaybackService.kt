@@ -53,6 +53,7 @@ class BrinkPlaybackService : MediaLibraryService() {
     private var submittedCheckpointEpoch = -1L
     private var submittedCheckpointTimeline: PlaybackSnapshot? = null
     private var protectedDownloadIds: Set<String> = emptySet()
+    private val notifyBrowsers = Runnable { if (!closing) session?.let { libraryCallback?.notifyChanged(it) } }
     private fun publishDownloadProtection() {
         val player = engine ?: return
         val ids = (player.currentMediaItemIndex.coerceAtLeast(0) until player.mediaItemCount)
@@ -814,7 +815,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         if (closing) return
         val settings = effectivePlaybackSettings()
         val hasNext = player.currentMediaItem != null && player.currentMediaItemIndex + 1 < player.mediaItemCount
-        val liked = player.currentMediaItem?.mediaId?.let { it in preferences.getStringSet("liked", emptySet()).orEmpty() } == true
+        val liked = player.currentMediaItem?.mediaId?.let { it in BrinkStorage.stringSet(this, "brink-native", "liked") } == true
         val speed = player.playbackParameters.speed
         val specs = BrinkMediaButtonPolicy.layout(settings, hasNext)
         val key = "$specs|$liked|$speed|${settings.skipBackSeconds}|${settings.skipForwardSeconds}"
@@ -1364,16 +1365,21 @@ class BrinkPlaybackService : MediaLibraryService() {
                 val playbackChanged = events.containsAny(Player.EVENT_TIMELINE_CHANGED, Player.EVENT_MEDIA_ITEM_TRANSITION,
                         Player.EVENT_PLAYBACK_STATE_CHANGED, Player.EVENT_PLAY_WHEN_READY_CHANGED,
                         Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_PLAYER_ERROR, Player.EVENT_PLAYBACK_PARAMETERS_CHANGED)
-                if (playbackChanged || events.contains(Player.EVENT_POSITION_DISCONTINUITY)) {
+                val playheadChanged = playbackChanged || events.contains(Player.EVENT_POSITION_DISCONTINUITY)
+                if (playheadChanged) {
                     BrinkPlayerWidgets.publish(this@BrinkPlaybackService, widgetState(player))
                 }
                 if (playbackChanged) {
                     refreshMediaButtons()
-                    session?.let { libraryCallback?.notifyChanged(it) }
+                    // One play or pause arrives as several events (buffering, ready, playing). Each
+                    // browse refresh reloads every subscribed car list, so collapse the burst into one.
+                    handler.removeCallbacks(notifyBrowsers); handler.postDelayed(notifyBrowsers, 750)
                     scheduleAutoQueueDrain()
                 }
                 if (!persistenceReady && !BrinkStorage.restoring && player.currentMediaItem != null) persistenceReady = true
-                checkpoint()
+                // Cue, metadata and track updates can arrive repeatedly while playing. The
+                // ticker saves between real playback events such as pauses, seeks and transitions.
+                if (playheadChanged) checkpoint()
                 if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED, Player.EVENT_MEDIA_ITEM_TRANSITION)) scheduleWholeEpisodeCache()
                 if (events.contains(Player.EVENT_IS_PLAYING_CHANGED) && player.isPlaying && !closing) {
                     handler.removeCallbacks(ticker); handler.postDelayed(ticker, 2_000)

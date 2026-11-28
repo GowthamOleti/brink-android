@@ -214,7 +214,9 @@ class BrinkProgress(context: Context) {
             snapshot.copy(history = snapshot.history.take(BrinkProgressPolicy.HISTORY_LIMIT))).also { cached = it }
 
     internal companion object {
-        const val MIRROR_INTERVAL_MS = 60_000L
+        // Each mirror rebuilds and re-encodes every history and resume row under the storage lock, and
+        // it only serves a downgrade to an older build. Every five minutes of continuous play is enough.
+        const val MIRROR_INTERVAL_MS = 5 * 60_000L
         /** Process-wide: every BrinkProgress instance reads the same rows. */
         @Volatile private var cached: Loaded? = null
         @Volatile private var lastMirrorAt = Long.MIN_VALUE / 2
