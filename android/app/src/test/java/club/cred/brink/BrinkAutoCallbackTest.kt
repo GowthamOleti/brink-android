@@ -102,6 +102,50 @@ class BrinkAutoCallbackTest {
     }
     private fun plan() = PlaybackRestorePlan(listOf(episodeMediaItem(context, BrinkCatalogStore.preview(context, "a")!!)),
         12_000, BrinkStorage.playbackRevision(), BrinkStorage.restoreEpoch())
+    @Test fun legacyAdmissionCompletesInlineWithoutWaitingForMainOrPersistence() {
+        val held = java.util.concurrent.CountDownLatch(1)
+        val release = java.util.concurrent.CountDownLatch(1)
+        val job = BrinkPersistenceExecutor.submit {
+            held.countDown()
+            release.await(5, TimeUnit.SECONDS)
+        }
+        val mainScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        try {
+            assertTrue(held.await(5, TimeUnit.SECONDS))
+            val callback = BrinkAutoLibraryCallback(context, mainScope, { error("Admission touched restore") }, { 0 }, { false },
+                episodeCommand = { error("Admission invoked command") })
+            fun legacy(name: String, uid: Int, trusted: Boolean) =
+                androidx.media3.session.MediaSession.ControllerInfo.createTestOnlyControllerInfo(
+                    name, 1, uid, androidx.media3.session.MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION,
+                    androidx.media3.session.MediaSession.ControllerInfo.LEGACY_CONTROLLER_INTERFACE_VERSION,
+                    trusted, android.os.Bundle.EMPTY, true)
+            val own = callback.connectController(legacy(context.packageName, android.os.Process.myUid(), false))
+            val foreign = callback.connectController(legacy(context.packageName, android.os.Process.myUid() + 73, true))
+            assertTrue("The legacy caller may already be blocking this looper", own.isDone)
+            assertTrue(foreign.isDone)
+            assertTrue(own.get().isAccepted)
+            assertTrue(own.get().availableSessionCommands.contains(BrinkEpisodeCommands.command))
+            assertFalse("Spoofed caller must still fail existing UID/package admission", foreign.get().isAccepted)
+            val pkg = "brink.test.approvedbrowser"
+            val uid = android.os.Process.myUid() + 74
+            val manager = org.robolectric.Shadows.shadowOf(context.packageManager)
+            manager.setPackagesForUid(uid, pkg)
+            val browser = callback.connectController(legacy(pkg, uid, true))
+            assertTrue(browser.isDone)
+            assertTrue(browser.get().isAccepted)
+            assertFalse(browser.get().availableSessionCommands.contains(BrinkEpisodeCommands.command))
+            val modern = androidx.media3.session.MediaSession.ControllerInfo.createTestOnlyControllerInfo(
+                pkg, 1, uid, 1, 1, true, android.os.Bundle.EMPTY, false)
+            val pending = callback.connectController(modern)
+            assertFalse("Modern admission stays off the calling looper", pending.isDone)
+            pending.cancel(false)
+        } finally {
+            release.countDown()
+            job.get(5, TimeUnit.SECONDS)
+            mainScope.cancel()
+        }
+    }
+
     @Test fun lateColdResumeCannotReplaceAnExplicitSetThatArrivedDuringItsIo() {
         val delayed = CompletableFuture<PlaybackRestorePlan?>()
         val callback = BrinkAutoLibraryCallback(context, scope, { delayed }, { intent }, { false })

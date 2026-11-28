@@ -25,7 +25,8 @@ internal sealed interface BrinkShortcutTarget {
     data class Link(val request: BrinkShareLinks.Request) : BrinkShortcutTarget
     data object Bookmarks : BrinkShortcutTarget
 }
-internal data class BrinkShortcutRequest(val token: String, val target: BrinkShortcutTarget, val voiceQuery: String? = null)
+internal data class BrinkShortcutRequest(val token: String, val target: BrinkShortcutTarget, val voiceQuery: String? = null,
+    val handoffPositionMs: Long? = null)
 
 /** Launcher metadata contains no URLs, notes, episode bodies or private listening positions. */
 internal object BrinkLauncherShortcuts {

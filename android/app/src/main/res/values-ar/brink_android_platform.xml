@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">ابحث عن الحلقات في Brink، وأدر قائمة التشغيل التالية، واحفظ التنزيلات والإشارات المرجعية، وتحكّم في التشغيل واضبط مؤقت النوم.</string>
+    <string name="brink_assistant_playback_channel">طلبات التشغيل</string>
+    <string name="brink_assistant_playback_title">فتح الحلقة في Brink</string>
+    <string name="brink_assistant_playback_message">اضغط على إشعار Brink لفتح الحلقة، ثم اضغط على تشغيل.</string>
+    <string name="brink_episode_play_from">التشغيل من %1$s</string>
+    <string name="brink_local_network_allow">السماح بالوصول إلى الشبكة المحلية</string>
+    <string name="brink_local_network_description">اتصل بسماعات Sonos وملفات البودكاست المستضافة على شبكة Wi-Fi لديك.</string>
+    <string name="brink_sleep_timer_notification">مؤقت النوم في Brink</string>
+    <string name="brink_sleep_timer_remaining">الوقت المتبقي</string>
+</resources>

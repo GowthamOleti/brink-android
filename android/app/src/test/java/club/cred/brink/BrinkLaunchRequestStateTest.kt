@@ -49,4 +49,28 @@ class BrinkLaunchRequestStateTest {
         state.remove("brink.launch.voice"); state.putParcelable("brink.launch.pending", Intent(Intent.ACTION_VIEW))
         assertNull(BrinkLaunchRequestState.restore(state))
     }
+
+    @Test fun handoffRestoresAnEpisodeAndAnExplicitPlaybackPosition() {
+        val intent = Intent().putExtra("brink.handoff.episode", "episode").putExtra("brink.handoff.position", 12_345L)
+        val request = requireNotNull(BrinkEpisodeHandoff.parse(intent))
+        assertEquals(BrinkShortcutTarget.Episode("episode"), request.target)
+        assertEquals(12_345L, request.handoffPositionMs)
+        assertNull(request.voiceQuery)
+
+        val state = Bundle()
+        BrinkLaunchRequestState.save(context, state, request)
+        assertEquals(request, BrinkLaunchRequestState.restore(state))
+    }
+
+    @Test fun handoffRejectsMalformedPayloadsAndCannotAddPlaybackPositionToResumeShortcut() {
+        val intent = Intent().putExtra("brink.handoff.episode", "episode")
+        assertNull(BrinkEpisodeHandoff.parse(intent))
+        assertNull(BrinkEpisodeHandoff.parse(intent.putExtra("brink.handoff.position", -1L)))
+        assertNull(BrinkEpisodeHandoff.parse(intent.putExtra("brink.handoff.position", 1)))
+        assertNull(BrinkEpisodeHandoff.parse(intent.putExtra("brink.handoff.position", 360_000_001L)))
+
+        val state = Bundle()
+        BrinkLaunchRequestState.save(context, state, BrinkShortcutRequest("token", BrinkShortcutTarget.Resume, handoffPositionMs = 1L))
+        assertNull(BrinkLaunchRequestState.restore(state))
+    }
 }

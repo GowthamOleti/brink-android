@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
@@ -34,7 +35,9 @@ import club.cred.brink.BrinkState
 import club.cred.brink.BrinkTheme
 import club.cred.brink.BrinkTrimMode
 import club.cred.brink.BrinkViewModel
+import club.cred.brink.R
 import club.cred.brink.Show
+import club.cred.brink.rememberBrinkLocalNetworkAccess
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -212,12 +215,18 @@ private fun SwitchRow(title: String, detail: String, checked: Boolean, onChange:
 private fun PlaybackOptions(model: BrinkViewModel, state: BrinkState) {
     val settings = state.playbackSettings
     val skips = listOf(10, 15, 30, 45, 60)
+    val (networkAllowed, requestNetwork) = rememberBrinkLocalNetworkAccess()
     LazyColumn(verticalArrangement = Arrangement.spacedBy(24.dp)) {
         item { ChoiceRow("Skip back", skips, settings.skipBackSeconds, { "${it}s" }) { value -> model.updatePlaybackSettings { it.copy(skipBackSeconds = value) } } }
         item { ChoiceRow("Skip forward", skips, settings.skipForwardSeconds, { "${it}s" }) { value -> model.updatePlaybackSettings { it.copy(skipForwardSeconds = value) } } }
         item { ChoiceRow("Speed", listOf(.8f, 1f, 1.2f, 1.5f, 2f), settings.speed, { "${it}×".replace(".0×", "×") }) { value -> model.updatePlaybackSettings { it.copy(speed = value) } } }
         item { SwitchRow("Trim silence", "Shortens pauses in speech", settings.trimMode != BrinkTrimMode.Off) { model.skipSilence(it) } }
         item { SwitchRow("Volume boost", "Louder voices over road noise", settings.volumeBoost) { model.volumeBoost(it) } }
+        if (!networkAllowed) item {
+            FilledTonalButton(onClick = requestNetwork, modifier = Modifier.heightIn(min = CarRow)) {
+                Text(stringResource(R.string.brink_local_network_allow), style = MaterialTheme.typography.titleMedium)
+            }
+        }
     }
 }
 

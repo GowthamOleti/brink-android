@@ -5,7 +5,9 @@ import androidx.activity.compose.ReportDrawnWhen
 
 import androidx.compose.ui.res.stringResource
 
+import androidx.activity.BackEventCompat
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -29,6 +31,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.shape.RoundedCornerShape
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import club.cred.brink.thirdparty.PocketMiniPlayer
 
@@ -117,9 +122,11 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         CompositionLocalProvider(LocalBrinkHomeBackdrop provides homeBackdrop, LocalBrinkBackdropBlur provides backdropBlur) {
         var tab by rememberSaveable { mutableIntStateOf(0) }
         var searchReturnTab by rememberSaveable { mutableIntStateOf(0) }
+        var desktopSearchRequest by remember { mutableStateOf<Any?>(null) }
         var showId by rememberSaveable { mutableStateOf<String?>(null) }
         var episodeId by rememberSaveable { mutableStateOf<String?>(null) }
         var episodeVisit by rememberSaveable { mutableStateOf("") }
+        var episodeHandoffPosition by rememberSaveable { mutableStateOf<Long?>(null) }
         var collection by rememberSaveable { mutableStateOf<String?>(null) }
         var collectionFromProfile by rememberSaveable { mutableStateOf(false) }
         var settingsCategory by rememberSaveable { mutableStateOf<String?>(null) }
@@ -158,8 +165,9 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val bottomChrome = rememberBrinkBottomChromeState(route,
             forceExpanded = true)
         LaunchedEffect(route) { if (route.startsWith("show:")) model.openShow(route.removePrefix("show:")) else model.closeShowExcept() }
-        fun showEpisode(id: String, visit: String = java.util.UUID.randomUUID().toString()) {
+        fun showEpisode(id: String, visit: String = java.util.UUID.randomUUID().toString(), handoffPosition: Long? = null) {
             episodeVisit = visit
+            episodeHandoffPosition = handoffPosition
             episodeId = id
         }
         fun cancelPendingPlayer() {
@@ -208,7 +216,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 BrinkShortcutTarget.Downloads -> { tab = 2; collection = "Downloads" }
                 BrinkShortcutTarget.Player -> { tab = 0; player = true }
                 BrinkShortcutTarget.Resume -> { tab = 0; player = model.resumeFromShortcut() && state.playbackSettings.autoOpenPlayer }
-                is BrinkShortcutTarget.Episode -> { tab = 2; showEpisode(target.episodeId, request.token) }
+                is BrinkShortcutTarget.Episode -> { tab = 2; showEpisode(target.episodeId, request.token, request.handoffPositionMs) }
                 is BrinkShortcutTarget.Link -> { tab = 2; val visit = request.token
                     model.resolveLink(target.request) { id -> showEpisode(id, visit) } }
                 BrinkShortcutTarget.Bookmarks -> { tab = 2; collection = "Bookmarks" }
@@ -237,7 +245,23 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 else -> tab = 0
             }
         }
-        BackHandler(backup || profile || settings || showId != null || collection != null || tab != 0) { back() }
+        val backPreview = remember { androidx.compose.animation.core.Animatable(0f) }
+        val backPreviewFromLeft = remember { mutableStateOf(true) }
+        val pageScope = rememberCoroutineScope()
+        // Predictive back: the page follows the gesture (Material's 90% preview), then the usual page
+        // transition takes over on commit. A cancelled gesture springs the page back in place.
+        val backSettle = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+        PredictiveBackHandler(backup || profile || settings || showId != null || collection != null || tab != 0) { events ->
+            try {
+                events.collect { event ->
+                    backPreviewFromLeft.value = event.swipeEdge == BackEventCompat.EDGE_LEFT
+                    backPreview.snapTo(event.progress.coerceIn(0f, 1f))
+                }
+                back()
+            } finally {
+                pageScope.launch { backPreview.animateTo(0f, backSettle) }
+            }
+        }
         LaunchedEffect(state.error) {
             state.error?.let { snackbar.showSnackbar(it); model.dismissError() }
         }
@@ -310,6 +334,23 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 if (index == 3 && tab != 3) searchReturnTab = tab
                 tab = index; showId = null; collection = null; profile = false; collectionFromProfile = false
             }
+        }
+        val shortcutRouter = LocalBrinkDesktopShortcuts.current
+        val shortcutHandler by rememberUpdatedState<(BrinkDesktopCommand) -> Boolean> { command ->
+            if (!state.loaded || state.loadFailed || state.restoring || state.pendingRestore != null ||
+                state.iphoneBackupPreparing || state.streamWarning != null || pendingPlayerEpisode != null ||
+                episodeId != null || player || miniMenu || confirmClear || expectedReleases || backup) {
+                false
+            } else {
+                if (route != "tab:${command.tab}") onSelectTab(command.tab)
+                if (command.focusSearch) desktopSearchRequest = Any()
+                true
+            }
+        }
+        DisposableEffect(shortcutRouter) {
+            val handler: (BrinkDesktopCommand) -> Boolean = { shortcutHandler(it) }
+            shortcutRouter?.route = handler
+            onDispose { if (shortcutRouter != null && shortcutRouter.route === handler) shortcutRouter.route = null }
         }
         BrinkAdaptiveShell(selectedTab, onSelectTab) { layout ->
         val configuration = LocalConfiguration.current
@@ -444,7 +485,16 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             // changes clearance for every destination, including both Library layouts.
             BrinkPageTransition(route, Modifier.fillMaxSize().padding(start = padding.calculateStartPadding(layoutDirection),
                 end = padding.calculateEndPadding(layoutDirection))
-                .consumeWindowInsets(padding).brinkBackdropSource(backdropBlur)) { destination ->
+                .consumeWindowInsets(padding).brinkBackdropSource(backdropBlur)
+                .graphicsLayer {
+                    val progress = backPreview.value
+                    if (progress > 0f) {
+                        val scale = 1f - .1f * progress
+                        scaleX = scale; scaleY = scale
+                        translationX = (if (backPreviewFromLeft.value) 1f else -1f) * size.width * .05f * progress
+                        shape = RoundedCornerShape(28.dp * progress); clip = true
+                    }
+                }) { destination ->
                 CompositionLocalProvider(LocalBrinkPageTopInset provides topInset,
                     LocalBrinkPageBottomInset provides maxOf(bottomInset, padding.calculateBottomPadding())) {
                 val maxWidth = when {
@@ -509,7 +559,10 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             cancelPendingPlayer()
                             model.openRemoteEpisode(row) { showEpisode(it) }
                         },
-                        openProfile = openProfile)
+                        openProfile = openProfile, desktopSearchRequest = desktopSearchRequest,
+                        onDesktopSearchFocused = { request ->
+                            if (desktopSearchRequest === request) desktopSearchRequest = null
+                        })
                     else -> HomeScreen(state, model, play, ::openShow, { onSelectTab(3) }, ::openEpisode, snackbar,
                         openProfile = openProfile, openSchedule = {
                             model.cancelEpisodeResolution(); cancelPendingPlayer(); haptic(false); expectedReleases = true
@@ -529,6 +582,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val destinationVisit = episodeVisit
         if (destinationEpisode != null && !state.restoring && !state.loadFailed) key(destinationEpisode, destinationVisit) {
             BrinkEpisodeDestination(destinationEpisode, state, model,
+                handoffPosition = episodeHandoffPosition,
                 onClose = { if (episodeVisit == destinationVisit) episodeId = null },
                 onShow = { if (episodeVisit == destinationVisit) openShow(it) },
                 onLibrary = { if (episodeVisit == destinationVisit) {

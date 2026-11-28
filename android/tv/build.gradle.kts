@@ -26,7 +26,7 @@ android {
         // TV builds ship in the phone app's Play listing on the Android TV track.
         applicationId = "club.cred.brink"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 20_000_000 + phoneVersionCode
         versionName = "$phoneVersionName-tv"
 
@@ -91,10 +91,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.exoplayer.hls)
-    implementation("androidx.media3:media3-database:1.11.1")
+    implementation(libs.androidx.media3.database)
     implementation(libs.androidx.media3.session)
     // Cast stays inert here (no OPTIONS_PROVIDER meta-data): BrinkCast falls back to the local player.
-    implementation("androidx.media3:media3-cast:1.11.1")
+    implementation(libs.androidx.media3.cast)
     implementation("androidx.appcompat:appcompat:1.7.1")
     // Shared phone sources include the Wear OS bridge (BrinkWearRemote.kt); not registered in this manifest.
     implementation(project(":wear:protocol"))
@@ -103,6 +103,7 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     // Compose for TV: focus-aware Surface/Card/Button and TV Material theme for D-pad screens.
     implementation("androidx.tv:tv-material:1.1.0")
+    testImplementation("junit:junit:4.13.2")
 }
 
 // The TV build compiles the same MPL-covered adaptations as the phone, so it must ship

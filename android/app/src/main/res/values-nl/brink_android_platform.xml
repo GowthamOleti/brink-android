@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Zoek afleveringen in Brink, beheer de wachtrij, sla downloads en bladwijzers op, bedien het afspelen en stel een slaaptimer in.</string>
+    <string name="brink_assistant_playback_channel">Afspeelverzoeken</string>
+    <string name="brink_assistant_playback_title">Aflevering openen in Brink</string>
+    <string name="brink_assistant_playback_message">Tik op de Brink-melding om de aflevering te openen en tik vervolgens op Afspelen.</string>
+    <string name="brink_episode_play_from">Afspelen vanaf %1$s</string>
+    <string name="brink_local_network_allow">Toegang tot het lokale netwerk toestaan</string>
+    <string name="brink_local_network_description">Maak verbinding met Sonos-speakers en podcasts die op je wifi-netwerk worden gehost.</string>
+    <string name="brink_sleep_timer_notification">Slaaptimer van Brink</string>
+    <string name="brink_sleep_timer_remaining">Resterende tijd</string>
+</resources>

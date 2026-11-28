@@ -36,6 +36,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -121,7 +123,8 @@ private const val SEARCH_DEBOUNCE_MS = 200L
 
 @Composable
 internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
-    openRemoteEpisode: (BrinkRemoteEpisode) -> Unit, openProfile: (() -> Unit)?) {
+    openRemoteEpisode: (BrinkRemoteEpisode) -> Unit, openProfile: (() -> Unit)?,
+    desktopSearchRequest: Any? = null, onDesktopSearchFocused: (Any) -> Unit = {}) {
     val input = rememberTextFieldState(initialText = state.searchQuery)
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
@@ -288,15 +291,26 @@ internal fun SearchScreen(state: BrinkState, model: BrinkViewModel, play: (Episo
         if (ready && !(if (query.isEmpty()) state.discovering else state.searching) && shows.isEmpty() && episodes.isEmpty() && directoryEpisodes.isEmpty() &&
             youtubeChannels.isEmpty() && youtubeSource == null && failure == null) item { EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4), Icons.Default.Search) }
     }
-    LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = brinkPageContentPadding()) {
+    val searchList = rememberLazyListState()
+    val searchField = remember { FocusRequester() }
+    LaunchedEffect(desktopSearchRequest) {
+        if (desktopSearchRequest != null) searchList.scrollToItem(0)
+    }
+    LazyColumn(Modifier.fillMaxSize().imePadding(), state = searchList, contentPadding = brinkPageContentPadding()) {
         item(key = "search-header") {
+            LaunchedEffect(desktopSearchRequest) {
+                if (desktopSearchRequest != null) {
+                    searchField.requestFocus()
+                    onDesktopSearchFocused(desktopSearchRequest)
+                }
+            }
             Column(Modifier.padding(start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.medium),
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 BrinkPageHeader(
                     title = if (browsing) brinkUiLabel("Discover") else brinkUiLabel("Search"),
                     onProfile = openProfile,
                 )
-                TextField(state = input, modifier = Modifier.fillMaxWidth().onFocusChanged { searchFocused = it.isFocused }, shape = MaterialTheme.shapes.extraLarge,
+                TextField(state = input, modifier = Modifier.fillMaxWidth().focusRequester(searchField).onFocusChanged { searchFocused = it.isFocused }, shape = MaterialTheme.shapes.extraLarge,
                     colors = TextFieldDefaults.colors(
                         focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                         unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,

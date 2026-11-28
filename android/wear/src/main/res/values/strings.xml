@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Brink</string>
+    <string name="brink_watch_settings">Watch settings</string>
+    <string name="brink_watch_allow_local_network">Allow local network access</string>
+    <string name="brink_watch_sync_automatic">Automatic phone sync</string>
+    <string name="brink_watch_sync_now">Sync now</string>
+    <string name="brink_watch_sync_finding_phone">Looking for your phone…</string>
+    <string name="brink_watch_sync_phone_unavailable">Phone not reachable</string>
+    <string name="brink_watch_sync_phone_incompatible">Update Brink on your phone</string>
+    <string name="brink_watch_sync_no_episodes">No saved episodes to sync</string>
+    <string name="brink_watch_sync_ready">Phone connected</string>
 </resources>

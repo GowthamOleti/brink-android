@@ -85,6 +85,7 @@ private object Routes {
     const val PLAYER = "player"
     const val EPISODE = "episode"
     const val OPTIONS = "options"
+    const val SETTINGS = "settings"
 }
 
 @Composable
@@ -101,7 +102,7 @@ private fun BrinkWatchApp(phone: BrinkPhoneRemote, local: BrinkLocalPlayer, libr
                 HomeScreen(remote, saved.size, localState, onPhone = { nav.navigate(Routes.PHONE) },
                     onUpNext = { nav.navigate(Routes.UP_NEXT) }, onWatch = { nav.navigate(Routes.WATCH) },
                     onBrowse = { nav.navigate("browse/${Uri.encode(BrinkWearProtocol.BROWSE_ROOT)}") },
-                    onLocal = { nav.navigate(Routes.PLAYER) })
+                    onLocal = { nav.navigate(Routes.PLAYER) }, onSettings = { nav.navigate(Routes.SETTINGS) })
             }
             composable("browse/{node}") { entry ->
                 val node = entry.arguments?.getString("node")?.let(Uri::decode) ?: BrinkWearProtocol.BROWSE_ROOT
@@ -129,7 +130,7 @@ private fun BrinkWatchApp(phone: BrinkPhoneRemote, local: BrinkLocalPlayer, libr
                 }
             }
             composable(Routes.WATCH) {
-                WatchScreen(saved) { nav.navigate("${Routes.EPISODE}/${Uri.encode(it.id)}") }
+                WatchScreen(saved, onSettings = { nav.navigate(Routes.SETTINGS) }) { nav.navigate("${Routes.EPISODE}/${Uri.encode(it.id)}") }
             }
             composable("${Routes.EPISODE}/{id}") { entry ->
                 val id = entry.arguments?.getString("id")?.let(Uri::decode)
@@ -156,14 +157,12 @@ private fun BrinkWatchApp(phone: BrinkPhoneRemote, local: BrinkLocalPlayer, libr
                     onPhone = { id, position -> local.pauseIfPlaying(id); phone.handoff(id, position) },
                     options = { nav.navigate(Routes.OPTIONS) })
             }
+            composable(Routes.SETTINGS) {
+                BrinkWatchSettingsScreen(remote, saved.isNotEmpty())
+            }
             composable(Routes.OPTIONS) {
-                val context = androidx.compose.ui.platform.LocalContext.current
-                var syncEnabled by remember { androidx.compose.runtime.mutableStateOf(BrinkWatchSync.enabled(context)) }
                 ListScreen {
                     item { ListHeader { Text("Watch playback") } }
-                    item { FilledTonalButton(onClick = { syncEnabled = !syncEnabled; BrinkWatchSync.setEnabled(context, syncEnabled) },
-                        modifier = Modifier.fillMaxWidth(), label = { Text("Automatic phone sync") }, secondaryLabel = { Text(if (syncEnabled) "On" else "Off") }) }
-                    item { FilledTonalButton(onClick = { BrinkWatchSync.syncNow(context) }, modifier = Modifier.fillMaxWidth(), label = { Text("Sync now") }) }
                     item { Text("Speed", style = MaterialTheme.typography.titleSmall) }
                     item { Text("${localState?.speed ?: 1f}×", style = MaterialTheme.typography.titleMedium) }
                     item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -212,7 +211,7 @@ private fun Icon(id: Int, description: String?, modifier: Modifier = Modifier) =
 
 @Composable
 private fun HomeScreen(remote: BrinkPhoneUi, savedCount: Int, local: BrinkLocalState?,
-    onPhone: () -> Unit, onUpNext: () -> Unit, onWatch: () -> Unit, onBrowse: () -> Unit, onLocal: () -> Unit) {
+    onPhone: () -> Unit, onUpNext: () -> Unit, onWatch: () -> Unit, onBrowse: () -> Unit, onLocal: () -> Unit, onSettings: () -> Unit) {
     ListScreen {
         item { ListHeader { Text("Brink") } }
         if (local != null) item {
@@ -239,6 +238,7 @@ private fun HomeScreen(remote: BrinkPhoneUi, savedCount: Int, local: BrinkLocalS
             FilledTonalButton(onClick = onBrowse, modifier = Modifier.fillMaxWidth(), icon = { Icon(R.drawable.ic_phone, null) },
                 label = { Text("Phone library") }, secondaryLabel = { Text("Podcasts, playlists and liked episodes") })
         }
+        item { BrinkWatchSettingsLink(onSettings) }
     }
 }
 
@@ -356,7 +356,7 @@ private fun UpNextScreen(remote: BrinkPhoneUi, saved: List<BrinkWatchEpisode>, o
 }
 
 @Composable
-private fun WatchScreen(saved: List<BrinkWatchEpisode>, onEpisode: (BrinkWatchEpisode) -> Unit) {
+private fun WatchScreen(saved: List<BrinkWatchEpisode>, onSettings: () -> Unit, onEpisode: (BrinkWatchEpisode) -> Unit) {
     ListScreen {
         item { ListHeader { Text("On watch") } }
         if (saved.isEmpty()) item {
@@ -371,6 +371,7 @@ private fun WatchScreen(saved: List<BrinkWatchEpisode>, onEpisode: (BrinkWatchEp
                     secondaryLabel = { Text(BrinkWatchFormat.saved(entry), maxLines = 1) })
             }
         }
+        item { BrinkWatchSettingsLink(onSettings) }
     }
 }
 

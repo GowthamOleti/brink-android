@@ -13,7 +13,7 @@ android {
         // The Data Layer only pairs apps with the same package name and signing certificate as the phone.
         applicationId = "club.cred.brink"
         minSdk = 30 // Wear OS 3+
-        targetSdk = 36
+        targetSdk = 37
         // Watch and phone builds share one Play listing, so version codes must never collide.
         versionCode = 100_001
         versionName = "0.1.0-wear"

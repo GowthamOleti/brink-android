@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Cerca episodi in Brink, gestisci la coda, salva download e segnalibri, controlla la riproduzione e imposta un timer di spegnimento.</string>
+    <string name="brink_assistant_playback_channel">Richieste di riproduzione</string>
+    <string name="brink_assistant_playback_title">Apri l’episodio in Brink</string>
+    <string name="brink_assistant_playback_message">Tocca la notifica di Brink per aprire l’episodio, quindi premi Riproduci.</string>
+    <string name="brink_episode_play_from">Riproduci da %1$s</string>
+    <string name="brink_local_network_allow">Consenti l’accesso alla rete locale</string>
+    <string name="brink_local_network_description">Collegati agli altoparlanti Sonos e ai podcast ospitati sulla tua rete Wi-Fi.</string>
+    <string name="brink_sleep_timer_notification">Timer di spegnimento di Brink</string>
+    <string name="brink_sleep_timer_remaining">Tempo rimanente</string>
+</resources>

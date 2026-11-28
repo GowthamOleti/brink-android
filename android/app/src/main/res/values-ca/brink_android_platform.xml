@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Troba episodis a Brink, gestiona la cua, desa baixades i marcadors, controla la reproducció i configura un temporitzador de son.</string>
+    <string name="brink_assistant_playback_channel">Sol·licituds de reproducció</string>
+    <string name="brink_assistant_playback_title">Obre l’episodi a Brink</string>
+    <string name="brink_assistant_playback_message">Toca la notificació de Brink per obrir l’episodi i després prem Reprodueix.</string>
+    <string name="brink_episode_play_from">Reprodueix des de %1$s</string>
+    <string name="brink_local_network_allow">Permet l’accés a la xarxa local</string>
+    <string name="brink_local_network_description">Connecta’t a altaveus Sonos i a pòdcasts allotjats a la teva xarxa Wi-Fi.</string>
+    <string name="brink_sleep_timer_notification">Temporitzador de son de Brink</string>
+    <string name="brink_sleep_timer_remaining">Temps restant</string>
+</resources>

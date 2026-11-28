@@ -1,10 +1,12 @@
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.ConfigurableFileCollection
+import org.gradle.api.file.RegularFileProperty
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -15,15 +17,20 @@ android {
     defaultConfig {
         applicationId = "club.cred.brink"
         minSdk = 26
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
         val castReceiver = providers.gradleProperty("brinkCastReceiverId").orElse("").get().trim()
         require(castReceiver.isEmpty() || castReceiver.matches(Regex("[0-9A-Fa-f]{8}"))) { "Invalid Brink Cast receiver ID" }
         manifestPlaceholders["brinkCastReceiverId"] = "receiver:$castReceiver"
+        manifestPlaceholders["brinkPlatformProfiling"] = "false"
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["brinkPlatformProfiling"] =
+                (providers.gradleProperty("brinkPlatformProfiling").orNull == "true").toString()
+        }
         release {
             // R8: Compose/Material3/Media3 rely on it for release speed and size on low-end phones.
             isMinifyEnabled = true
@@ -32,6 +39,16 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+        }
+        // Debug builds are debuggable, unoptimised and run uncompiled from the APK, so Compose
+        // scrolling there is several times slower than a shipped build. Judge smoothness on this
+        // instead: release code (R8), not debuggable, profileable from the shell, debug-signed so it
+        // installs over a debug build and keeps the library.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            isDebuggable = false
         }
     }
 
@@ -47,6 +64,12 @@ android {
     }
 
     buildFeatures { compose = true }
+    // KSP emits the AppFunctions index as a Java resource. Play needs it in the bundle's assets.
+    packaging.resources.excludes += "assets/brink_app_functions.xml"
+    // The 3.9 MB variable Google Sans Flex font was deflated in the APK, so the first text draw
+    // inflated all of it into native memory on the main thread. Stored, the font is memory-mapped
+    // straight from the APK (clean, shared pages). Play still compresses the download.
+    androidResources { noCompress += "ttf" }
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
@@ -61,6 +84,8 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.appfunctions)
+    ksp(libs.androidx.appfunctions.compiler)
     implementation("com.google.android.gms:play-services-auth:22.0.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
@@ -83,10 +108,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.exoplayer.hls)
-    implementation("androidx.media3:media3-database:1.11.1")
+    implementation(libs.androidx.media3.database)
     implementation(libs.androidx.media3.session)
     // Google Cast supports a registered Brink Web Receiver and Google's standard receiver.
-    implementation("androidx.media3:media3-cast:1.11.1")
+    implementation(libs.androidx.media3.cast)
     // Already pulled in by mediarouter; declared for the Cast picker's AppCompat dialog theme.
     implementation("androidx.appcompat:appcompat:1.7.1")
     implementation(libs.coil.compose)
@@ -127,8 +152,31 @@ val bundlePocketCastsUiSources = tasks.register<BundlePocketCastsUiSources>("bun
     sourceFiles.from(fileTree("src/main/res") { include("values*/brink_pc_*.xml") })
     outputDirectory.set(layout.buildDirectory.dir("generated/pocketcasts-ui-assets"))
 }
+
+abstract class PackageBrinkAppFunctions : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val indexFile: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDirectory: DirectoryProperty
+
+    @TaskAction
+    fun packageIndex() {
+        val index = indexFile.get().asFile
+        index.copyTo(outputDirectory.file(index.name).get().asFile, overwrite = true)
+    }
+}
+
 androidComponents.onVariants { variant ->
     variant.sources.assets?.addGeneratedSourceDirectory(bundlePocketCastsUiSources, BundlePocketCastsUiSources::outputDirectory)
+    val variantName = variant.name.replaceFirstChar(Char::uppercaseChar)
+    val packageAppFunctions = tasks.register<PackageBrinkAppFunctions>("package${variantName}AppFunctions") {
+        dependsOn("ksp${variantName}Kotlin")
+        indexFile.set(layout.buildDirectory.file("generated/ksp/${variant.name}/resources/assets/brink_app_functions.xml"))
+        outputDirectory.set(layout.buildDirectory.dir("generated/app-function-assets/${variant.name}"))
+    }
+    variant.sources.assets?.addGeneratedSourceDirectory(packageAppFunctions, PackageBrinkAppFunctions::outputDirectory)
 }
 
 // All distribution targets use the same externally supplied upload identity.

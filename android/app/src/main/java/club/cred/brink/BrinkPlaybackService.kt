@@ -1352,6 +1352,14 @@ class BrinkPlaybackService : MediaLibraryService() {
             .setSessionActivity(android.app.PendingIntent.getActivity(this, 0x4252,
                 BrinkLauncherShortcuts.intent(this, BrinkShortcutTarget.Player),
                 android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)).build()
+        if (android.os.Build.VERSION.SDK_INT >= 37) setListener(object : androidx.media3.session.MediaSessionService.Listener {
+            override fun onForegroundServiceStartNotAllowedException() {
+                val item = player.currentMediaItem ?: return
+                if (closing || BrinkStorage.restoring || !player.playWhenReady || isPlaybackOngoing) return
+                sessionPlayer.pause()
+                BrinkPlaybackPrompt.post(this@BrinkPlaybackService, item.mediaId, item.mediaMetadata.title)
+            }
+        })
         sleepTimer = BrinkSleepTimerController(this, player, serviceScope, pauseForSleep = {
             sleepStopSerial++
             sessionPlayer.pause()

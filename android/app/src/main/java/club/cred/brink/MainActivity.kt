@@ -28,6 +28,7 @@ import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowInfoTracker
 
 class MainActivity : ComponentActivity() {
+    private val desktopShortcuts = BrinkDesktopShortcuts()
     private var pendingLaunch by mutableStateOf<BrinkShortcutRequest?>(null)
     private var pendingImport by mutableStateOf<android.net.Uri?>(null)
     private var pictureInPicture by mutableStateOf(false)
@@ -49,7 +50,7 @@ class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: android.content.Context) { super.attachBaseContext(BrinkAppLanguages.wrap(newBase)) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        pendingLaunch = if (savedInstanceState == null) BrinkExternalLaunchIntents.parse(intent)
+        pendingLaunch = if (savedInstanceState == null) parseLaunch(intent)
             else BrinkLaunchRequestState.restore(savedInstanceState)
         pendingImport = if (savedInstanceState == null) BrinkIncomingPodcastLists.parse(intent)
             else savedInstanceState.getString("brink.pendingOpml")?.let(android.net.Uri::parse)?.takeIf { it.scheme == "content" }
@@ -58,6 +59,7 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 31 && supportsPictureInPicture) lifecycleScope.launch {
             model.state.map { videoWindow() }.distinctUntilChanged().collect { setPictureInPictureParams(pipParams(it)) }
         }
+        if (Build.VERSION.SDK_INT >= 37) observeEpisodeHandoff()
         setContent {
             val state by model.state.collectAsStateWithLifecycle()
             val foldFlow = remember {
@@ -68,7 +70,7 @@ class MainActivity : ComponentActivity() {
                 }.catch { emit(null) }.distinctUntilChanged()
             }
             val fold by foldFlow.collectAsStateWithLifecycle(initialValue = null)
-            CompositionLocalProvider(LocalBrinkFoldingFeature provides fold) {
+            CompositionLocalProvider(LocalBrinkFoldingFeature provides fold, LocalBrinkDesktopShortcuts provides desktopShortcuts) {
                 BrinkApp(model, pendingLaunch, pictureInPicture) { consumed ->
                     if (pendingLaunch?.token == consumed) pendingLaunch = null
                 }
@@ -78,11 +80,49 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    override fun onKeyShortcut(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        if (!pictureInPicture && pendingImport == null && hasWindowFocus()) {
+            val command = BrinkDesktopCommand.from(event)
+            if (command != null && desktopShortcuts.route?.invoke(command) == true) return true
+        }
+        return super.onKeyShortcut(keyCode, event)
+    }
+    override fun onProvideKeyboardShortcuts(data: MutableList<android.view.KeyboardShortcutGroup>?,
+        menu: android.view.Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        if (desktopShortcuts.route != null && !pictureInPicture && pendingImport == null) {
+            val shortcuts = BrinkDesktopCommand.entries.map {
+                android.view.KeyboardShortcutInfo(getString(it.label), it.keyCode, android.view.KeyEvent.META_CTRL_ON)
+            }
+            data?.add(android.view.KeyboardShortcutGroup(getString(R.string.app_name), shortcuts))
+        }
+    }
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        pendingLaunch = BrinkExternalLaunchIntents.parse(intent)
+        pendingLaunch = parseLaunch(intent)
         pendingImport = BrinkIncomingPodcastLists.parse(intent)
+    }
+    private fun parseLaunch(intent: Intent): BrinkShortcutRequest? = BrinkExternalLaunchIntents.parse(intent)
+        ?: if (Build.VERSION.SDK_INT >= 37) BrinkEpisodeHandoff.parse(intent) else null
+
+    @androidx.annotation.RequiresApi(37)
+    private fun observeEpisodeHandoff() {
+        val params = android.app.HandoffActivityParams.Builder().setAllowHandoffWithoutPackageInstalled(false).build()
+        lifecycleScope.launch {
+            model.state.map(BrinkEpisodeHandoff::eligible).distinctUntilChanged().collect { enabled ->
+                setHandoffEnabled(enabled, params)
+            }
+        }
+    }
+
+    @androidx.annotation.RequiresApi(37)
+    override fun onHandoffActivityDataRequested(requestInfo: android.app.HandoffActivityDataRequestInfo): android.app.HandoffActivityData? {
+        val state = model.state.value
+        val episode = state.current?.takeIf { BrinkEpisodeHandoff.eligible(state) && !BrinkStorage.restoring } ?: return null
+        // Use MainActivity even when the current launcher icon is an activity alias.
+        return BrinkEpisodeHandoff.data(android.content.ComponentName(this, MainActivity::class.java),
+            episode.id, model.transcriptPlaybackPosition(episode.id))
     }
     /** Before Android 12, the activity enters PiP when the user leaves visible video. */
     override fun onUserLeaveHint() {

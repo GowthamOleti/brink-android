@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <!-- Play on Sonos: SSDP discovery of speakers on the local Wi-Fi. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -34,6 +37,17 @@
         <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
             android:value="club.cred.brink.BrinkCastOptionsProvider" />
         <meta-data android:name="club.cred.brink.CAST_RECEIVER_ID" android:value="${brinkCastReceiverId}" />
+        <meta-data android:name="club.cred.brink.PLATFORM_PROFILING" android:value="${brinkPlatformProfiling}" />
+
+        <property android:name="android.app.appfunctions.app_metadata" android:resource="@xml/brink_app_function_metadata" />
+
+        <service android:name=".BrinkAppFunctionService" android:exported="true"
+            android:enabled="@bool/brink_app_functions_supported"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE" tools:targetApi="36">
+            <property android:name="android.app.appfunctions.schema" android:value="app_functions_schema.xsd" />
+            <property android:name="android.app.appfunctions.v2" android:value="brink_app_functions.xml" />
+            <intent-filter><action android:name="android.app.appfunctions.AppFunctionService" /></intent-filter>
+        </service>
 
         <service android:name=".BrinkPlaybackService" android:exported="true" android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -62,6 +76,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIMEZONE_OFFSET_CHANGED" />
             </intent-filter>
         </receiver>
         <receiver android:name=".BrinkWidgetActionReceiver" android:exported="false" />

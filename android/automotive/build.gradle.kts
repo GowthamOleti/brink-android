@@ -28,7 +28,7 @@ android {
         applicationId = "club.cred.brink"
         // Automotive OS media apps need API 28+ (Android 9 is the first Automotive OS release).
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 10_000_000 + phoneVersionCode
         versionName = "$phoneVersionName-automotive"
 
@@ -93,10 +93,10 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.exoplayer.hls)
-    implementation("androidx.media3:media3-database:1.11.1")
+    implementation(libs.androidx.media3.database)
     implementation(libs.androidx.media3.session)
     // Cast stays inert here (no OPTIONS_PROVIDER meta-data): BrinkCast falls back to the local player.
-    implementation("androidx.media3:media3-cast:1.11.1")
+    implementation(libs.androidx.media3.cast)
     implementation("androidx.appcompat:appcompat:1.7.1")
     // Shared phone sources include the Wear OS bridge (BrinkWearRemote.kt); not registered in this manifest.
     implementation(project(":wear:protocol"))

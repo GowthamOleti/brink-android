@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Находите выпуски в Brink, управляйте очередью, сохраняйте загрузки и закладки, управляйте воспроизведением и устанавливайте таймер сна.</string>
+    <string name="brink_assistant_playback_channel">Запросы на воспроизведение</string>
+    <string name="brink_assistant_playback_title">Открыть выпуск в Brink</string>
+    <string name="brink_assistant_playback_message">Нажмите на уведомление Brink, чтобы открыть выпуск, затем нажмите «Воспроизвести».</string>
+    <string name="brink_episode_play_from">Воспроизвести с %1$s</string>
+    <string name="brink_local_network_allow">Разрешить доступ к локальной сети</string>
+    <string name="brink_local_network_description">Подключайтесь к колонкам Sonos и подкастам, размещённым в вашей сети Wi-Fi.</string>
+    <string name="brink_sleep_timer_notification">Таймер сна Brink</string>
+    <string name="brink_sleep_timer_remaining">Оставшееся время</string>
+</resources>

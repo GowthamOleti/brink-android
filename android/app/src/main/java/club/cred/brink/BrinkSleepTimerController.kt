@@ -25,6 +25,7 @@ internal class BrinkSleepTimerController(
     private val chaptersForEpisode: (suspend (String) -> List<Chapter>)? = null,
 ) : SensorEventListener {
     private val app = context.applicationContext
+    private val notification = BrinkSleepTimerNotification(app)
     private val handler = Handler(Looper.getMainLooper())
     private var value = BrinkSleepTimerState()
     private var settings = BrinkSleepSettings()
@@ -69,7 +70,9 @@ internal class BrinkSleepTimerController(
     }
     private fun valid(): Boolean {
         if (closed) return false
-        if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) { stopResources(); value = BrinkSleepTimerState(); return false }
+        if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) {
+            stopResources(); notification.cancel(); value = BrinkSleepTimerState(); return false
+        }
         return true
     }
     fun blocksChapterJump() = value.active && value.mode == BrinkSleepMode.Chapters
@@ -99,6 +102,7 @@ internal class BrinkSleepTimerController(
                 (next.deadlineMs - System.currentTimeMillis()).coerceAtLeast(0)
         }
         value = next
+        notification.update(next, elapsedDeadline)
         if (value.active) {
             handler.removeCallbacks(tick); handler.post(tick)
             if (value.mode == BrinkSleepMode.Chapters && chapterTimeline == null && chapterJob?.isActive != true) loadChapters()
@@ -161,6 +165,7 @@ internal class BrinkSleepTimerController(
         finishingGeneration = generation
         value = next
         stopResources()
+        notification.cancel()
         if (pauseOutput) pauseForSleep()
         persist(generation) { current -> if (current.active) next else current }
     }
@@ -240,8 +245,8 @@ internal class BrinkSleepTimerController(
         restoreGain()
     }
     fun onLibraryRestored() {
-        stopResources(); value = BrinkSleepTimerState(); epoch = BrinkStorage.restoreEpoch()
+        stopResources(); notification.cancel(); value = BrinkSleepTimerState(); epoch = BrinkStorage.restoreEpoch()
         BrinkPersistenceExecutor.mutate(app, epoch) { BrinkSleepStore.cancel(app) }
     }
-    fun close() { closed = true; stopResources(); handler.removeCallbacksAndMessages(null); tone?.release(); tone = null }
+    fun close() { closed = true; stopResources(); notification.cancel(); handler.removeCallbacksAndMessages(null); tone?.release(); tone = null }
 }

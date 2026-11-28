@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Brink でエピソードを探し、再生キューの管理、ダウンロードやブックマークの保存、再生の操作、スリープタイマーの設定ができます。</string>
+    <string name="brink_assistant_playback_channel">再生リクエスト</string>
+    <string name="brink_assistant_playback_title">Brink でエピソードを開く</string>
+    <string name="brink_assistant_playback_message">Brink の通知をタップしてエピソードを開き、再生を押してください。</string>
+    <string name="brink_episode_play_from">%1$s から再生</string>
+    <string name="brink_local_network_allow">ローカルネットワークへのアクセスを許可</string>
+    <string name="brink_local_network_description">Sonos スピーカーや、ご利用の Wi-Fi ネットワーク上で配信されているポッドキャストに接続します。</string>
+    <string name="brink_sleep_timer_notification">Brink のスリープタイマー</string>
+    <string name="brink_sleep_timer_remaining">残り時間</string>
+</resources>

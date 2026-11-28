@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Hitta avsnitt i Brink, hantera kön, spara hämtningar och bokmärken, styr uppspelningen och ställ in en insomningstimer.</string>
+    <string name="brink_assistant_playback_channel">Uppspelningsförfrågningar</string>
+    <string name="brink_assistant_playback_title">Öppna avsnittet i Brink</string>
+    <string name="brink_assistant_playback_message">Tryck på Brink-aviseringen för att öppna avsnittet och tryck sedan på Spela upp.</string>
+    <string name="brink_episode_play_from">Spela upp från %1$s</string>
+    <string name="brink_local_network_allow">Tillåt åtkomst till det lokala nätverket</string>
+    <string name="brink_local_network_description">Anslut till Sonos-högtalare och poddar som finns på ditt Wi-Fi-nätverk.</string>
+    <string name="brink_sleep_timer_notification">Brinks insomningstimer</string>
+    <string name="brink_sleep_timer_remaining">Återstående tid</string>
+</resources>

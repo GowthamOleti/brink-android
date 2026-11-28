@@ -62,6 +62,11 @@ class BrinkWatchPlaybackService : MediaSessionService() {
             .setSeekForwardIncrementMs(BrinkWatchPlaybackPolicy.SKIP_FORWARD_MS)
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
+        if (android.os.Build.VERSION.SDK_INT >= 37) setListener(object : MediaSessionService.Listener {
+            override fun onForegroundServiceStartNotAllowedException() {
+                if (player.playWhenReady && !isPlaybackOngoing) player.pause()
+            }
+        })
         player.setPlaybackSpeed(BrinkWatchControls.speed(this))
         player.trackSelectionParameters = player.trackSelectionParameters.buildUpon().setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true).build()
         player.skipSilenceEnabled = BrinkWatchControls.trim(this)

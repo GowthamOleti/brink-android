@@ -63,7 +63,8 @@ private data class EpisodeDestinationRead(val id: String, val epoch: Long, val r
 /** Both Home and notifications use this saved ID destination. Opening it never requests playback. */
 @Composable
 internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: BrinkViewModel,
-    onClose: () -> Unit, onShow: (String) -> Unit, onLibrary: () -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit) {
+    onClose: () -> Unit, onShow: (String) -> Unit, onLibrary: () -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit,
+    handoffPosition: Long? = null) {
     val context = LocalContext.current.applicationContext
     val epoch = BrinkStorage.restoreEpoch()
     val readable = state.loaded && !state.restoring && !state.loadFailed
@@ -102,7 +103,7 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                     when (destination) {
                         is EpisodeDestinationState.Ready -> key(id) {
-                            BrinkEpisodePage(destination.episode, artworkUrl, listState, state, model, dismiss, onShow, play, playAt)
+                            BrinkEpisodePage(destination.episode, artworkUrl, listState, state, model, dismiss, onShow, play, playAt, handoffPosition)
                         }
                         else -> BrinkEpisodePlaceholder(destination, dismiss, onLibrary, onRetry = { retry++ })
                     }
@@ -149,7 +150,7 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
 @Composable
 private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: LazyListState,
     state: BrinkState, model: BrinkViewModel, dismiss: () -> Unit,
-    show: (String) -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit) {
+    show: (String) -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit, handoffPosition: Long?) {
     var bookmarks by rememberSaveable(episode.id) { mutableStateOf(false) }
     var shareSheet by rememberSaveable(episode.id) { mutableStateOf(false) }
     val openShow = { show(episode.showId); dismiss() }
@@ -204,12 +205,13 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
                     wideAlignment = Alignment.Top) { modifier, sideBySide ->
                     Column(modifier) {
                         BrinkEpisodeIdentity(episode, openShow)
-                        state.linkStart?.takeIf { it.first == episode.id }?.let { (_, start) ->
+                        val start = handoffPosition ?: state.linkStart?.takeIf { it.first == episode.id }?.second
+                        start?.let {
                             FilledTonalButton(onClick = { startAt(start) }, enabled = state.connected, shapes = ButtonDefaults.shapes(),
                                 modifier = Modifier.padding(top = BrinkSpacing.medium)) {
                                 Icon(Icons.Default.PlayArrow, null)
                                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                                Text("Play from ${BrinkShareLinks.clock(start)}")
+                                Text(stringResource(R.string.brink_episode_play_from, BrinkShareLinks.clock(start)))
                             }
                         }
                         if (sideBySide) Box(Modifier.padding(top = BrinkSpacing.gutter)) { notes() }

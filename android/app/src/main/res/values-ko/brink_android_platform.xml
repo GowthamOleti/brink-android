@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Brink에서 에피소드를 찾고, 재생 대기열을 관리하고, 다운로드와 북마크를 저장하고, 재생을 제어하고, 취침 타이머를 설정하세요.</string>
+    <string name="brink_assistant_playback_channel">재생 요청</string>
+    <string name="brink_assistant_playback_title">Brink에서 에피소드 열기</string>
+    <string name="brink_assistant_playback_message">Brink 알림을 탭하여 에피소드를 연 다음 재생을 누르세요.</string>
+    <string name="brink_episode_play_from">%1$s부터 재생</string>
+    <string name="brink_local_network_allow">로컬 네트워크 접근 허용</string>
+    <string name="brink_local_network_description">Sonos 스피커와 Wi-Fi 네트워크에 호스팅된 팟캐스트에 연결합니다.</string>
+    <string name="brink_sleep_timer_notification">Brink 취침 타이머</string>
+    <string name="brink_sleep_timer_remaining">남은 시간</string>
+</resources>

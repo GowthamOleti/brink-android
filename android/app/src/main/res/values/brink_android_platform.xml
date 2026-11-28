@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="brink_app_functions_supported">false</bool>
+    <string name="brink_assistant_description">Find episodes in Brink, manage Up Next, save downloads and bookmarks, control playback, and set a sleep timer.</string>
+    <string name="brink_assistant_playback_channel">Playback requests</string>
+    <string name="brink_assistant_playback_title">Open episode in Brink</string>
+    <string name="brink_assistant_playback_message">Tap the Brink notification to open the episode, then press Play.</string>
+    <string name="brink_episode_play_from">Play from %1$s</string>
+    <string name="brink_local_network_allow">Allow local network access</string>
+    <string name="brink_local_network_description">Connect to Sonos speakers and podcasts hosted on your Wi-Fi.</string>
+    <string name="brink_sleep_timer_notification">Brink sleep timer</string>
+    <string name="brink_sleep_timer_remaining">Time remaining</string>
+</resources>

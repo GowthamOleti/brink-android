@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Βρείτε επεισόδια στο Brink, διαχειριστείτε την ουρά, αποθηκεύστε λήψεις και σελιδοδείκτες, ελέγξτε την αναπαραγωγή και ορίστε χρονοδιακόπτη ύπνου.</string>
+    <string name="brink_assistant_playback_channel">Αιτήματα αναπαραγωγής</string>
+    <string name="brink_assistant_playback_title">Άνοιγμα επεισοδίου στο Brink</string>
+    <string name="brink_assistant_playback_message">Πατήστε την ειδοποίηση του Brink για να ανοίξετε το επεισόδιο και έπειτα πατήστε Αναπαραγωγή.</string>
+    <string name="brink_episode_play_from">Αναπαραγωγή από %1$s</string>
+    <string name="brink_local_network_allow">Να επιτρέπεται η πρόσβαση στο τοπικό δίκτυο</string>
+    <string name="brink_local_network_description">Συνδεθείτε σε ηχεία Sonos και σε podcast που φιλοξενούνται στο δίκτυο Wi-Fi σας.</string>
+    <string name="brink_sleep_timer_notification">Χρονοδιακόπτης ύπνου Brink</string>
+    <string name="brink_sleep_timer_remaining">Χρόνος που απομένει</string>
+</resources>

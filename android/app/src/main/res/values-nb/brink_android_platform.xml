@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Finn episoder i Brink, administrer køen, lagre nedlastinger og bokmerker, styr avspillingen og still inn en innsovningstimer.</string>
+    <string name="brink_assistant_playback_channel">Avspillingsforespørsler</string>
+    <string name="brink_assistant_playback_title">Åpne episoden i Brink</string>
+    <string name="brink_assistant_playback_message">Trykk på Brink-varselet for å åpne episoden, og trykk deretter på Spill av.</string>
+    <string name="brink_episode_play_from">Spill av fra %1$s</string>
+    <string name="brink_local_network_allow">Tillat tilgang til det lokale nettverket</string>
+    <string name="brink_local_network_description">Koble til Sonos-høyttalere og podkaster som ligger på Wi-Fi-nettverket ditt.</string>
+    <string name="brink_sleep_timer_notification">Innsovningstimer i Brink</string>
+    <string name="brink_sleep_timer_remaining">Gjenværende tid</string>
+</resources>

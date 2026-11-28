@@ -10,12 +10,14 @@ internal object BrinkLaunchRequestState {
     private const val PENDING = "brink.launch.pending"
     private const val TOKEN = "brink.launch.token"
     private const val VOICE = "brink.launch.voice"
+    private const val HANDOFF = "brink.launch.handoff"
     fun save(context: Context, bundle: Bundle, request: BrinkShortcutRequest?) {
-        bundle.remove(PENDING); bundle.remove(TOKEN); bundle.remove(VOICE)
+        bundle.remove(PENDING); bundle.remove(TOKEN); bundle.remove(VOICE); bundle.remove(HANDOFF)
         request ?: return
         bundle.putParcelable(PENDING, BrinkLauncherShortcuts.intent(context, request.target))
         bundle.putString(TOKEN, request.token)
         request.voiceQuery?.let { bundle.putString(VOICE, it) }
+        request.handoffPositionMs?.let { bundle.putLong(HANDOFF, it) }
     }
     fun restore(bundle: Bundle): BrinkShortcutRequest? = runCatching {
         val intent = BundleCompat.getParcelable(bundle, PENDING, Intent::class.java) ?: return null
@@ -23,6 +25,8 @@ internal object BrinkLaunchRequestState {
         val token = bundle.getString(TOKEN)?.takeIf { it.isNotBlank() && it.length <= 100 } ?: return null
         val voice = bundle.getString(VOICE)
         if (voice != null && (parsed.target != BrinkShortcutTarget.Resume || voice.isBlank() || voice.length > 200 || voice.any(Char::isISOControl))) return null
-        parsed.copy(token = token, voiceQuery = voice)
+        val handoff = if (bundle.containsKey(HANDOFF)) bundle.getLong(HANDOFF, -1L) else null
+        if (handoff != null && (parsed.target !is BrinkShortcutTarget.Episode || !BrinkEpisodeHandoff.validPosition(handoff))) return null
+        parsed.copy(token = token, voiceQuery = voice, handoffPositionMs = handoff)
     }.getOrNull()
 }

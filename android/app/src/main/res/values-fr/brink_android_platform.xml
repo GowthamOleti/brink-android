@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Trouvez des épisodes dans Brink, gérez la file d’attente, enregistrez des téléchargements et des signets, contrôlez la lecture et réglez une minuterie de veille.</string>
+    <string name="brink_assistant_playback_channel">Demandes de lecture</string>
+    <string name="brink_assistant_playback_title">Ouvrir l’épisode dans Brink</string>
+    <string name="brink_assistant_playback_message">Touchez la notification de Brink pour ouvrir l’épisode, puis appuyez sur Lecture.</string>
+    <string name="brink_episode_play_from">Lire à partir de %1$s</string>
+    <string name="brink_local_network_allow">Autoriser l’accès au réseau local</string>
+    <string name="brink_local_network_description">Connectez-vous aux enceintes Sonos et aux podcasts hébergés sur votre réseau Wi-Fi.</string>
+    <string name="brink_sleep_timer_notification">Minuterie de veille de Brink</string>
+    <string name="brink_sleep_timer_remaining">Temps restant</string>
+</resources>

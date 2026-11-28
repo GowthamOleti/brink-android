@@ -115,7 +115,10 @@ class BrinkListeningReminderWorker(context: Context, parameters: WorkerParameter
 
 class BrinkReminderClockReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action !in setOf(Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)) return
+        when (intent.action) {
+            Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIMEZONE_OFFSET_CHANGED -> Unit
+            else -> return
+        }
         val pending = goAsync()
         BrinkPersistenceExecutor.submit { BrinkReminders.reconcile(context.applicationContext) }.whenComplete { _, _ -> pending.finish() }
     }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Busca episodios en Brink, gestiona la cola, guarda descargas y marcadores, controla la reproducción y configura un temporizador de apagado.</string>
+    <string name="brink_assistant_playback_channel">Solicitudes de reproducción</string>
+    <string name="brink_assistant_playback_title">Abrir episodio en Brink</string>
+    <string name="brink_assistant_playback_message">Toca la notificación de Brink para abrir el episodio y después pulsa Reproducir.</string>
+    <string name="brink_episode_play_from">Reproducir desde %1$s</string>
+    <string name="brink_local_network_allow">Permitir el acceso a la red local</string>
+    <string name="brink_local_network_description">Conéctate a altavoces Sonos y a pódcast alojados en tu red Wi-Fi.</string>
+    <string name="brink_sleep_timer_notification">Temporizador de apagado de Brink</string>
+    <string name="brink_sleep_timer_remaining">Tiempo restante</string>
+</resources>

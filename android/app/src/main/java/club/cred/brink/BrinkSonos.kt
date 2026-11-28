@@ -32,6 +32,7 @@ internal object BrinkSonos {
     private const val MAX_RESPONSE = 256 * 1024
 
     fun discover(context: Context, timeoutMs: Int = 2_500): List<BrinkSonosSpeaker> {
+        if (!BrinkLocalNetworkPermission.allowed(context)) return emptyList()
         val wifi = context.applicationContext.getSystemService(WifiManager::class.java)
         val lock = wifi?.createMulticastLock("brink-sonos")?.apply { setReferenceCounted(false); runCatching { acquire() } }
         try {
@@ -176,11 +177,15 @@ data class BrinkSonosSession(val speaker: BrinkSonosSpeaker, val episodeId: Stri
 internal fun BrinkSonosSheet(state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
     val session by model.sonos.collectAsStateWithLifecycle()
     val episode = state.current
+    val (networkAllowed, requestNetwork) = rememberBrinkLocalNetworkAccess()
     var refresh by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
-    val speakers by androidx.compose.runtime.produceState<List<BrinkSonosSpeaker>?>(null, refresh) { value = null; value = model.discoverSonos() }
+    val speakers by androidx.compose.runtime.produceState<List<BrinkSonosSpeaker>?>(null, refresh, networkAllowed) {
+        value = null
+        if (networkAllowed) value = model.discoverSonos()
+    }
     BrinkPlaybackModalSheet(session?.let { "Playing on ${it.speaker.name}" } ?: "Play on Sonos", onDismiss) { dismiss ->
         val active = session
-        if (active != null) item {
+        if (active != null && networkAllowed) item {
             BrinkSettingsSection("Speaker controls", if (active.working) "Updating…" else "") {
                 androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                     androidx.compose.material3.FilledTonalButton(onClick = { model.sonosSkip(-10_000) }, enabled = !active.working) { androidx.compose.material3.Text("−10s") }
@@ -196,6 +201,9 @@ internal fun BrinkSonosSheet(state: BrinkState, model: BrinkViewModel, onDismiss
             BrinkSettingsSection("Speakers on this Wi-Fi", if (episode == null) "Play an episode first" else if (!BrinkCast.castable(episode.audio)) "This episode has no web audio Sonos can stream" else "") {
                 val rows = speakers
                 when {
+                    !networkAllowed -> androidx.compose.material3.FilledTonalButton(onClick = requestNetwork) {
+                        androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.brink_local_network_allow))
+                    }
                     rows == null -> BrinkLoadingIndicator()
                     rows.isEmpty() -> androidx.compose.material3.Text("No Sonos speakers found. Make sure this phone is on the same Wi-Fi.", style = androidx.compose.material3.MaterialTheme.typography.bodyMedium)
                     else -> rows.forEach { speaker ->
@@ -203,7 +211,7 @@ internal fun BrinkSonosSheet(state: BrinkState, model: BrinkViewModel, onDismiss
                             episode != null && BrinkCast.castable(episode.audio) && active?.working != true) { model.playOnSonos(speaker) }
                     }
                 }
-                androidx.compose.material3.TextButton(onClick = { refresh++ }) { androidx.compose.material3.Text("Search again") }
+                if (networkAllowed) androidx.compose.material3.TextButton(onClick = { refresh++ }) { androidx.compose.material3.Text("Search again") }
             }
         }
         item { androidx.compose.material3.Text("Sonos streams the publisher's audio directly. Silence trimming and volume boost apply only on this phone.",

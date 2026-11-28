@@ -56,6 +56,11 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
             state.librarySettings.deleteFileAfterPlaying, enabled) { value -> model.updateLibrarySettings { it.copy(deleteFileAfterPlaying = value) } }
     }
     if ("data" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_data_usage_437c5e)) {
+        if (BrinkLocalNetworkPermission.required(context)) {
+            val (networkAllowed, requestNetwork) = rememberBrinkLocalNetworkAccess()
+            if (!networkAllowed) BrinkSettingsAction(stringResource(R.string.brink_local_network_allow),
+                stringResource(R.string.brink_local_network_description), Icons.Default.Wifi, enabled, requestNetwork)
+        }
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_refresh_podcasts_in_the_background_c4f150), stringResource(R.string.brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414),
             state.librarySettings.backgroundRefresh, enabled) { value -> model.updateLibrarySettings { it.copy(backgroundRefresh = value) } }
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_show_refresh_progress_f613ac), stringResource(R.string.brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c),

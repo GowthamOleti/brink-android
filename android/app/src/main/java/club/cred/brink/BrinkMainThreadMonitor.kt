@@ -2,10 +2,16 @@ package club.cred.brink
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.ProfilingManager
+import android.os.ProfilingResult
+import android.os.ProfilingTrigger
 import android.os.SystemClock
 import android.util.Log
+import androidx.annotation.RequiresApi
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
@@ -15,6 +21,10 @@ import java.util.concurrent.atomic.AtomicLong
 internal object BrinkMainThreadMonitor {
     fun start(context: Context) {
         if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0) return
+        if (Build.VERSION.SDK_INT >= 37) {
+            val app = context.applicationContext
+            BrinkPersistenceExecutor.submit { registerPlatformProfiling(app) }
+        }
         val started = SystemClock.uptimeMillis()
         val main = Looper.getMainLooper()
         val handler = Handler(main)
@@ -36,5 +46,27 @@ internal object BrinkMainThreadMonitor {
                 acknowledged.set(SystemClock.uptimeMillis()); pending.set(false)
             }
         }, 0, 50, TimeUnit.MILLISECONDS)
+    }
+
+    @RequiresApi(37)
+    private fun registerPlatformProfiling(context: Context) {
+        try {
+            val info = context.packageManager.getApplicationInfo(context.packageName,
+                PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong()))
+            if (info.metaData?.getBoolean("club.cred.brink.PLATFORM_PROFILING") != true) return
+            val manager = context.getSystemService(ProfilingManager::class.java) ?: return
+            manager.addProfilingTriggers(listOf(
+                ProfilingTrigger.Builder(ProfilingTrigger.TRIGGER_TYPE_ANOMALY).build(),
+                ProfilingTrigger.Builder(ProfilingTrigger.TRIGGER_TYPE_OOM).build(),
+                ProfilingTrigger.Builder(ProfilingTrigger.TRIGGER_TYPE_KILL_EXCESSIVE_CPU_USAGE).build(),
+            ))
+            manager.registerForAllProfilingResults(BrinkPersistenceExecutor.executor) { result ->
+                if (result.errorCode == ProfilingResult.ERROR_NONE) {
+                    Log.i("BrinkPlatformProfiling", "Local profile for trigger ${result.triggerType}: ${result.resultFilePath}")
+                }
+            }
+        } catch (failure: RuntimeException) {
+            Log.w("BrinkPlatformProfiling", "Platform profiling unavailable", failure)
+        }
     }
 }

@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.FastRewind
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -33,6 +34,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,11 +50,13 @@ import club.cred.brink.BrinkCatalogStore
 import club.cred.brink.BrinkRepository
 import club.cred.brink.BrinkState
 import club.cred.brink.BrinkViewModel
+import club.cred.brink.R
 import club.cred.brink.Episode
 import club.cred.brink.Show
 import club.cred.brink.brinkEpisodeArtwork
 import club.cred.brink.rememberArtworkColors
 import club.cred.brink.rememberBrinkShowEpisodes
+import club.cred.brink.rememberBrinkLocalNetworkAccess
 import club.cred.brink.rememberEdgeArtworkTheme
 import coil3.compose.AsyncImage
 import kotlinx.coroutines.CancellationException
@@ -219,8 +223,10 @@ private fun ShowCard(show: Show, onClick: () -> Unit) {
 
 @Composable
 private fun TvSearch(model: BrinkViewModel, state: BrinkState, navigate: (TvRoute) -> Unit) {
-    var query by remember { mutableStateOf("") }
-    LaunchedEffect(Unit) { model.loadDiscover() }
+    var query by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(Unit) {
+        if (query.trim().length >= 2) model.searchRemote(query, immediate = true) else model.loadDiscover()
+    }
     DisposableEffect(Unit) { onDispose { model.stopSearch() } }
     val searching = query.trim().length >= 2
     val rows = if (searching) state.searchShows else state.discoveryShows
@@ -486,10 +492,11 @@ private val tvLicenses = listOf(
     "Google Sans Flex" to "licenses/google-sans/OFL.txt", "Haze" to "licenses/haze/LICENSE.txt", "Haze notices" to "licenses/haze/NOTICE.txt",
     "ZXing" to "licenses/zxing/LICENSE.txt", "ZXing notices" to "licenses/zxing/NOTICE.txt")
 
-/** Read-only notices; TVs generally have no document picker, so there is no export action. */
+/** TV notices and local network access. */
 @Composable
 private fun TvAbout() {
     val context = LocalContext.current
+    val (networkAllowed, requestNetwork) = rememberBrinkLocalNetworkAccess()
     var open by remember { mutableStateOf<Pair<String, String>?>(null) }
     val sources by produceState(emptyList<Pair<String, String>>()) {
         value = withContext(Dispatchers.IO) {
@@ -504,6 +511,9 @@ private fun TvAbout() {
             item { Text("Brink for TV $version", style = MaterialTheme.typography.titleLarge) }
             item { Text("No account needed. Podcasts, progress and downloads stay on this TV.", style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            if (!networkAllowed) item {
+                TvAction(stringResource(R.string.brink_local_network_allow), requestNetwork)
+            }
             item { Text("Open source licences", style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 12.dp)) }
             items((tvLicenses + sources).size) { index ->
                 val entry = (tvLicenses + sources)[index]

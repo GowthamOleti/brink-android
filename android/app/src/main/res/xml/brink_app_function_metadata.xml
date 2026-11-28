@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AppFunctionAppMetadata xmlns:appfn="http://schemas.android.com/apk/androidx.appfunctions"
+    appfn:instructions="Brink is a podcast player. Search the device library for episode IDs before requesting playback or changing Up Next. Resolve ambiguous matches with the listener. A playback request shows a notification so the listener can open Brink and press Play."
+    appfn:displayDescription="@string/brink_assistant_description" />

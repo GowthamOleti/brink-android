@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_assistant_description">Finde Folgen in Brink, verwalte die Warteschlange, speichere Downloads und Lesezeichen, steuere die Wiedergabe und stelle einen Sleep-Timer ein.</string>
+    <string name="brink_assistant_playback_channel">Wiedergabeanfragen</string>
+    <string name="brink_assistant_playback_title">Folge in Brink öffnen</string>
+    <string name="brink_assistant_playback_message">Tippe auf die Brink-Benachrichtigung, um die Folge zu öffnen, und dann auf Wiedergabe.</string>
+    <string name="brink_episode_play_from">Ab %1$s abspielen</string>
+    <string name="brink_local_network_allow">Zugriff auf das lokale Netzwerk erlauben</string>
+    <string name="brink_local_network_description">Stelle eine Verbindung zu Sonos-Lautsprechern und Podcasts in deinem WLAN her.</string>
+    <string name="brink_sleep_timer_notification">Sleep-Timer von Brink</string>
+    <string name="brink_sleep_timer_remaining">Verbleibende Zeit</string>
+</resources>

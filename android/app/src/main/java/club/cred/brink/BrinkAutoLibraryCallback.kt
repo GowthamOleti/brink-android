@@ -45,13 +45,22 @@ internal class BrinkAutoLibraryCallback(
         result.addListener({ if (result.isCancelled) job.cancel() }, { it.run() })
         return result
     }
-    override fun onConnectAsync(session: MediaSession, controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> {
+    override fun onConnectAsync(session: MediaSession, controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> =
+        connectController(controller)
+
+    // The Media3 legacy browser bridge can synchronously wait on main for
+    // this future. Admit by identity/capability only, never through storage
+    // or a coroutine that has to resume on that same looper.
+    internal fun connectController(controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> {
         val own = controller.uid == android.os.Process.myUid()
         if (own) return Futures.immediateFuture(acceptedConnection(own = true))
-        return background {
+        fun admission(): MediaSession.ConnectionResult =
             if (BrinkAutoControllerPolicy.allowed(context, controller)) acceptedConnection(own = false)
             else MediaSession.ConnectionResult.reject()
+        if (controller.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION) {
+            return Futures.immediateFuture(runCatching { admission() }.getOrElse { MediaSession.ConnectionResult.reject() })
         }
+        return background { admission() }
     }
     private fun acceptedConnection(own: Boolean): MediaSession.ConnectionResult = MediaSession.ConnectionResult.accept(
             MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().apply {
