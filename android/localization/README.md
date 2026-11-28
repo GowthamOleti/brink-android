@@ -1,0 +1,19 @@
+# Android launch localization
+
+The target is **40 distinct UI languages, including English**. Regional versions are not extra languages. The launch slate lives in `launch-languages.json`; Portuguese uses the Brazilian edition for the base-language launch count. This slate is a target, not a list of currently shipped translations. Brink’s existing shipping locale list is unchanged.
+
+- `python3 -B localization/check.py` validates packaged and draft resources, format args, plural basics, and parity between the two language pickers.
+- `python3 -B localization/check.py --missing hi` lists every missing Android resource for Hindi, marking draft entries separately.
+- `python3 -B localization/seed-from-ios.py /path/to/Localizable.xcstrings de de` stages additional exact matches for a review pass. It skips keys that already have translations, guess context, or handle dynamic strings.
+- `python3 -B localization/check.py --launch` is the pre-release check. It intentionally returns nonzero until all 40 languages are packaged and selectable. Keep the ordinary development check green; run the strict check before signing the public launch build.
+
+## First batch
+
+Hindi has 176 draft entries, starting with exact English matches in Brink’s own iOS `ProjectBrink/Localizable.xcstrings` (catalog revision `c7381a1a7`, SHA-256 `aa0ee5c0e9f8696017bd2d39c25b88288b1ff37fbd7a3b1165a91e419bb7df1b`) and a small Android glossary for terms absent there. Import used only stand-alone translated strings, excluded formatted and multiline content, and did not overwrite the existing Android translations. Telugu has 69 draft resource entries written against the Android source. Both batches start with common navigation, onboarding, playback and library controls. Additional exact-match drafts cover Arabic (121), German (98), Spanish (100), French (97), Japanese (121), and Simplified Chinese (120). All 902 entries need review in the Android context. Draft files are deliberately excluded from the app so a device in an unfinished language does not pick up a partial new pack before launch.
+
+## Finish before public launch
+
+1. Resource the remaining user-visible text, including accessibility labels, validation and error copy, toasts, notifications, launcher shortcuts and widgets. Audit Android-only sign-in and sync, playback, Up Next, library, settings, and any features included in the launch build. Do not translate podcast metadata, user names/notes, private feed URLs, or diagnostic identifiers.
+2. Reuse Brink’s first-party iOS translations where wording and context match. Keep placeholders positional, localize number/duration formatting and use locale-appropriate plural categories. Review terms across surfaces and get a language reviewer, particularly for guest/sign-in, deletion, sync, or subscription copy. The checker verifies resource structure and coverage, not language quality.
+3. Verify flows on a real build in RTL (Arabic, Hebrew, Persian), on small screens with longer text, at large font sizes and with TalkBack. Verify on an older phone as well as Android 13+ app language settings. Test the default device-language option and persistence after restart.
+4. Move an approved pack from drafts to app resources only when ready. Update both the system list and in-app list; run the strict check and test a split install from a release-equivalent Android App Bundle, not just a debug APK. The in-app picker must work without silently falling back to English. [Android’s App Bundle guidance](https://developer.android.com/guide/app-bundle/configure-base#handling_language_changes) describes packaging all languages versus on-demand delivery. Measure the download-size tradeoff before enabling all packs at once. Track Play Store listing localization separately. Audio and transcripts are not part of this UI-language target.

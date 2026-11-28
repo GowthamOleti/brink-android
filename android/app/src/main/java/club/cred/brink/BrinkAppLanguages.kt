@@ -16,7 +16,7 @@ internal object BrinkAppLanguages {
     fun current(context: Context): String = if (Build.VERSION.SDK_INT >= 33)
         context.getSystemService(LocaleManager::class.java).applicationLocales.toLanguageTags().substringBefore(',')
     else preferences(context).getString("tag", "").orEmpty()
-    fun label(tag: String): String = if (tag.isEmpty()) "Device language" else Locale.forLanguageTag(tag).let { it.getDisplayName(it) }
+    fun label(tag: String, deviceLanguageLabel: String): String = if (tag.isEmpty()) deviceLanguageLabel else Locale.forLanguageTag(tag).let { it.getDisplayName(it) }
     fun wrap(context: Context): Context {
         if (Build.VERSION.SDK_INT >= 33) return context
         val tag = preferences(context).getString("tag", "").orEmpty().takeIf { it in tags } ?: ""

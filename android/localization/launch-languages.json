@@ -1,0 +1,18 @@
+{
+  "languages": [
+    "en", "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "es",
+    "fa", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja",
+    "ko", "lt", "mr", "ms", "nb", "nl", "pl", "pt", "ro", "ru",
+    "sk", "sl", "sv", "ta", "te", "th", "tr", "uk", "vi", "zh"
+  ],
+  "regionalVariants": {
+    "en": ["en-GB"],
+    "es": ["es-MX"],
+    "fr": ["fr-CA"],
+    "pt": ["pt-BR", "pt-PT"],
+    "zh": ["zh-TW"]
+  },
+  "translations": {
+    "pt": "pt-BR"
+  }
+}

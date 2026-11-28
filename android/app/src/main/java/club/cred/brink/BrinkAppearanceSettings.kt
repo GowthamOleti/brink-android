@@ -22,7 +22,9 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
         }, enabled) { value -> model.updateLibrarySettings { it.copy(bottomPlayerStyle = value) } }
         val languageContext = androidx.compose.ui.platform.LocalContext.current
         var language by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppLanguages.current(languageContext)) }
-        BrinkSettingsChoice("App language", language, BrinkAppLanguages.tags, BrinkAppLanguages::label, enabled) { value ->
+        val deviceLanguageLabel = stringResource(R.string.brink_ui_device_language_1dd661)
+        BrinkSettingsChoice(stringResource(R.string.brink_ui_app_language_b8352b), language, BrinkAppLanguages.tags,
+            { BrinkAppLanguages.label(it, deviceLanguageLabel) }, enabled) { value ->
             language = value; BrinkAppLanguages.apply(languageContext, value)
         }
         androidx.compose.material3.Text("Shared controls are translated. Some Brink descriptions remain in English.", style = androidx.compose.material3.MaterialTheme.typography.bodySmall)

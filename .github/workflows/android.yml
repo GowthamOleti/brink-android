@@ -57,6 +57,9 @@ jobs:
       - name: Check bounded CI transport retries
         run: python3 -B -m unittest discover -s ci-tests -v
 
+      - name: Check Android localization resources
+        run: python3 -B localization/check.py
+
       - name: Build, run JVM tests, lint and prepare unsigned release bundle
         run: bash ci-checks.sh
 
