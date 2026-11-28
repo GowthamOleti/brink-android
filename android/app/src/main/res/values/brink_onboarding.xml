@@ -1,22 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- New onboarding copy uses the default locale until translated. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="brink_onboarding_step_progress">%1$d of %2$d</string>
     <string name="brink_onboarding_google">Continue with Google</string>
     <string name="brink_onboarding_signing_in">Signing in…</string>
     <string name="brink_onboarding_guest">Continue as guest</string>
     <string name="brink_onboarding_intro_title">Podcasts, all in one place.</string>
     <string name="brink_onboarding_intro_detail">Brink helps you listen better, save important moments with notes, and discover what to play next based on your interests.</string>
+    <string name="brink_onboarding_tap_to_continue">Tap anywhere to continue</string>
     <string name="brink_onboarding_brand">Brink</string>
     <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
     <string name="brink_onboarding_pocket_profile">Open Pocket Casts and tap Profile.</string>
     <string name="brink_onboarding_pocket_settings">Tap the Settings gear.</string>
     <string name="brink_onboarding_pocket_opml">Tap Import &amp; Export OPML.</string>
-    <string name="brink_onboarding_pocket_save">Export and save the OPML file to your device.</string>
+    <string name="brink_onboarding_pocket_save">Choose Save file and keep the OPML file on your device.</string>
+    <string name="brink_onboarding_pocket_return">Return to Brink and tap Upload OPML file.</string>
     <string name="brink_onboarding_import_title">Bring your shows to Brink</string>
-    <string name="brink_onboarding_import_detail">Import a subscriptions file to follow the podcasts you already listen to.</string>
-    <string name="brink_onboarding_choose">Choose an OPML file</string>
-    <string name="brink_onboarding_import_skip">I’ll pick new shows</string>
+    <string name="brink_onboarding_import_detail">Bring over the podcasts you already follow from Pocket Casts.</string>
+    <string name="brink_onboarding_choose">Upload OPML file</string>
+    <string name="brink_onboarding_opml_card_detail">Choose a subscriptions file exported from Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">How do I get an OPML file?</string>
+    <string name="brink_onboarding_opml_help_title">Export an OPML file</string>
+    <string name="brink_onboarding_opml_help_footnote">An OPML file brings over your followed shows. Played episodes and listening positions don’t carry over.</string>
+    <string name="brink_onboarding_screenshot_title">Upload screenshots</string>
+    <string name="brink_onboarding_screenshot_card_detail">Find shows from screenshots of your Pocket Casts library.</string>
+    <string name="brink_onboarding_screenshot_heading">Import from screenshots</string>
+    <string name="brink_onboarding_screenshot_instructions">Choose screenshots of your Pocket Casts library. Brink looks up the show titles it can read.</string>
+    <string name="brink_onboarding_screenshot_tip_library">In Pocket Casts, open Podcasts, tap the three-dot menu, then choose List under Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Keep show names fully visible. You can choose up to 10 screenshots.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink reads the images on this device and uses likely show names for the directory search.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Review the matches and pick which shows to follow.</string>
+    <string name="brink_onboarding_screenshot_choose">Choose screenshots</string>
+    <string name="brink_onboarding_screenshot_choose_again">Choose different screenshots</string>
+    <string name="brink_onboarding_screenshot_scanning">Looking for podcast names…</string>
+    <string name="brink_onboarding_screenshot_review">Review matches</string>
+    <string name="brink_onboarding_screenshot_review_detail">Select the shows you want to follow.</string>
+    <string name="brink_onboarding_screenshot_read_as">Read as %1$s</string>
+    <string name="brink_onboarding_screenshot_no_matches">No shows matched. Try screenshots with the full show names visible.</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink couldn’t read those screenshots. Choose different images and try again.</string>
+    <string name="brink_onboarding_screenshot_unavailable">Podcast search is unavailable. Reconnect and try again.</string>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="one">%1$d screenshot couldn’t be read.</item>
+        <item quantity="other">%1$d screenshots couldn’t be read.</item>
+    </plurals>
+    <string name="brink_onboarding_import_skip">Skip for now</string>
     <string name="brink_onboarding_return_to_picks">Back to podcast picks</string>
     <string name="brink_onboarding_review">Review subscriptions</string>
     <string name="brink_onboarding_choose_different">Choose a different file</string>

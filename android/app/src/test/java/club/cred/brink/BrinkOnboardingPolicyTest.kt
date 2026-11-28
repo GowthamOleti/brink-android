@@ -82,5 +82,28 @@ class BrinkOnboardingPolicyTest {
         }
     }
 
+    @Test fun screenshotCandidatesFilterPocketCastsChromeAndRepeatedOrPrivateText() {
+        val lines = listOf(
+            BrinkScreenshotLine("Pocket Casts", .04f),
+            BrinkScreenshotLine("12:45 PM", .04f),
+            BrinkScreenshotLine("someone@example.com", .04f),
+            BrinkScreenshotLine(" 99% Invisible ", .03f),
+            BrinkScreenshotLine("99% INVISIBLE", .02f),
+            BrinkScreenshotLine("Tiny footer", .001f),
+        )
+        assertEquals(listOf("99% Invisible"), BrinkOnboardingScreenshots.candidates(lines))
+        val manyTitles = List(40) { BrinkScreenshotLine("Distinct podcast $it", .02f) }
+        assertEquals(24, BrinkOnboardingScreenshots.candidates(manyTitles).size)
+    }
+
+    @Test fun screenshotMatchesPreferExactTitlesAndRejectUnrelatedShows() {
+        val acquired = show("https://acquired.example/rss").copy(title = "Acquired")
+        val similar = show("https://similar.example/rss").copy(title = "Acqulred")
+        val daily = show("https://daily.example/rss").copy(title = "The Daily Show")
+        assertEquals(listOf(acquired), BrinkOnboardingScreenshots.matches("Acquired", listOf(similar, acquired, acquired)).map { it.show })
+        assertEquals(listOf(acquired), BrinkOnboardingScreenshots.matches("Acqulred", listOf(daily, acquired)).map { it.show })
+        assertTrue(BrinkOnboardingScreenshots.matches("Daily", listOf(daily)).isEmpty())
+    }
+
     private fun show(url: String) = Show(url, "A podcast", "A publisher", "Podcast", "", 1, emptyList(), url)
 }

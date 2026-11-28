@@ -3025,6 +3025,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         BrinkOnboardingImport.Review(urls, titles)
     }
 
+    internal fun readOnboardingScreenshots(images: List<Uri>) = startOnboardingImport(BrinkOnboardingImport.ReadingScreenshots) {
+        val context = getApplication<Application>()
+        val result = BrinkOnboardingScreenshots.scan(context, images, ::searchOnboardingShows)
+        if (result.matches.isEmpty()) error(context.getString(
+            if (result.unreadableImages == images.size) R.string.brink_onboarding_screenshot_read_failed
+            else R.string.brink_onboarding_screenshot_no_matches,
+        ))
+        BrinkOnboardingImport.ReviewScreenshots(result)
+    }
+
     internal fun saveOnboardingFollows(urls: List<String>, kind: BrinkOnboardingImportKind) =
         startOnboardingImport(BrinkOnboardingImport.Applying(kind)) {
             val current = mutableState.value

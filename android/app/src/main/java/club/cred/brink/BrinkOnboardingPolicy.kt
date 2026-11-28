@@ -71,12 +71,14 @@ internal object BrinkOnboardingPolicy {
     fun imported(progress: BrinkSubscriptionImportProgress) = progress.added + progress.alreadyFollowed > 0
 }
 
-internal enum class BrinkOnboardingImportKind { Opml, Picks, CurrentLibrary }
+internal enum class BrinkOnboardingImportKind { Opml, Screenshots, Picks, CurrentLibrary }
 
 internal sealed interface BrinkOnboardingImport {
     data object Idle : BrinkOnboardingImport
     data object Reading : BrinkOnboardingImport
+    data object ReadingScreenshots : BrinkOnboardingImport
     data class Review(val urls: List<String>, val titles: Map<String, String>) : BrinkOnboardingImport
+    data class ReviewScreenshots(val result: BrinkScreenshotReview) : BrinkOnboardingImport
     data class Applying(val kind: BrinkOnboardingImportKind) : BrinkOnboardingImport
     data class Done(val kind: BrinkOnboardingImportKind, val progress: BrinkSubscriptionImportProgress) : BrinkOnboardingImport
     data class Failed(val detail: String?) : BrinkOnboardingImport
