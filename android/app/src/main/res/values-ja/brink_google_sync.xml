@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">インポートした音声をバックアップ</string>
+    <string name="brink_backup_include_audio_detail">インポートしたファイルを Google ドライブの非公開ストレージにアップロードします。この設定をオフにしても、既存のバックアップ内のファイルのコピーは残ります。</string>
+    <string name="brink_sync_title">Google でライブラリを同期</string>
+    <string name="brink_sync_now">今すぐ同期</string>
+    <string name="brink_sync_off">Google でのライブラリ同期はオフです</string>
+    <string name="brink_sync_checking">Google ドライブでライブラリを確認しています…</string>
+    <string name="brink_sync_waiting">同期されていない変更があります</string>
+    <string name="brink_sync_wifi">ライブラリの同期に必要な Wi-Fi 接続を待機しています</string>
+    <string name="brink_sync_saved">ライブラリを同期しました</string>
+    <string name="brink_sync_restored">Google ドライブからライブラリを復元しました</string>
+    <string name="brink_sync_no_backup">この Google アカウントにはまだライブラリが保存されていません</string>
+    <string name="brink_sync_reconnect">再度ログインして Google との同期を再開してください</string>
+    <string name="brink_sync_failed">Google との同期を完了できませんでした。この端末にはライブラリが保存されています。</string>
+    <string name="brink_sync_continue_offline">同期を待たずに続行</string>
+    <string name="brink_backup_cloud_included">Google ドライブには、フォロー中のポッドキャスト、高評価、再生キュー、プレイリスト、ブックマーク、再生位置とリスニング統計、プロフィール、設定のコピーが非公開で保存されます。復元後、エピソードの説明は各ポッドキャストのフィードから取得され、エピソードは再ダウンロードできます。自分のファイルを保存するには、インポートした音声のバックアップをオンにしてください。</string>
+    <string name="brink_link_title">iPhone と同期</string>
+    <string name="brink_link_accounts">Apple アカウントと Google アカウントを連携</string>
+    <string name="brink_link_sign_in_both">Brink のライブラリを iPhone と共有するには、Google と Apple の両方にログインしてください。</string>
+    <string name="brink_link_open_iphone">アカウントを連携しました。iPhone で Brink のアカウント設定を開き、「Android と同期」を選択してください。</string>
+    <string name="brink_link_already_linked">いずれかのアカウントは、すでにライブラリと連携しています。別のアカウントを選ぶ前に、その連携を解除してください。</string>
+    <string name="brink_link_unavailable">Brink でライブラリの連携を確認できませんでした。インターネットに接続してからもう一度お試しください。</string>
+    <string name="brink_link_disconnect">ライブラリの連携を解除</string>
+    <string name="brink_link_disconnect_detail">Android と iPhone 間で変更内容が共有されなくなります。保存済みのライブラリとバックアップは引き続き利用できます。</string>
+    <string name="brink_link_apple_account">Apple アカウント</string>
+    <string name="brink_link_apple_signed_in">Apple でログイン済み</string>
+    <string name="brink_link_checking_apple">Apple でのログインを確認しています…</string>
+    <string name="brink_link_verify_apple">Apple でのログインを確認</string>
+</resources>

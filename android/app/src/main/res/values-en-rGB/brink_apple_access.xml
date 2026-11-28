@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">Choose the .brinkbackup file exported from Brink on iPhone.</string>
     <string name="brink_iphone_backup_confirm">Import this iPhone library?</string>
     <string name="brink_iphone_backup_summary">This backup contains %1$d shows, %2$d episodes, %3$d playlists and %4$d bookmarks. Imported items will be added to your current library. Audio files can be downloaded again.</string>
+    <string name="brink_apple_signed_in">Signed in with Apple</string>
+    <string name="brink_apple_checking_sign_in">Checking Apple sign-in…</string>
+    <string name="brink_apple_check_sign_in">Check Apple sign-in</string>
 </resources>

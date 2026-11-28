@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">备份导入的音频</string>
+    <string name="brink_backup_include_audio_detail">将导入的文件上传到你的 Google 云端硬盘私人存储空间。关闭此选项后，现有备份仍会保留文件副本。</string>
+    <string name="brink_sync_title">通过 Google 同步资料库</string>
+    <string name="brink_sync_now">立即同步</string>
+    <string name="brink_sync_off">Google 资料库同步已关闭</string>
+    <string name="brink_sync_checking">正在 Google 云端硬盘中查找你的资料库…</string>
+    <string name="brink_sync_waiting">有更改等待同步</string>
+    <string name="brink_sync_wifi">正在等待 Wi-Fi 连接以同步资料库</string>
+    <string name="brink_sync_saved">资料库已同步</string>
+    <string name="brink_sync_restored">已从 Google 云端硬盘恢复资料库</string>
+    <string name="brink_sync_no_backup">此 Google 账号中还没有保存的资料库</string>
+    <string name="brink_sync_reconnect">请重新登录以继续通过 Google 同步</string>
+    <string name="brink_sync_failed">未能完成 Google 同步。你的本地资料库已保存在这部手机上。</string>
+    <string name="brink_sync_continue_offline">不等待同步，直接继续</string>
+    <string name="brink_backup_cloud_included">Google 云端硬盘会私下保存你关注的播客、点赞、播放队列、播放列表、书签、收听进度和统计数据、个人资料及偏好设置的副本。恢复后，会从各播客的订阅源重新获取单集简介，你也可以重新下载单集。开启导入音频备份，即可保存自己的文件。</string>
+    <string name="brink_link_title">与 iPhone 同步</string>
+    <string name="brink_link_accounts">关联 Apple 和 Google 账号</string>
+    <string name="brink_link_sign_in_both">登录 Google 和 Apple 账号，即可将 Brink 资料库与 iPhone 共享。</string>
+    <string name="brink_link_open_iphone">账号已关联。在 iPhone 上打开 Brink 的账号设置，然后选择“与 Android 同步”。</string>
+    <string name="brink_link_already_linked">其中一个账号已关联资料库。请先解除关联，再选择其他账号。</string>
+    <string name="brink_link_unavailable">Brink 无法检查资料库关联状态。请联网后重试。</string>
+    <string name="brink_link_disconnect">解除资料库关联</string>
+    <string name="brink_link_disconnect_detail">Android 和 iPhone 将停止共享更改。已保存的资料库和备份仍可使用。</string>
+    <string name="brink_link_apple_account">Apple 账户</string>
+    <string name="brink_link_apple_signed_in">已使用 Apple 登录</string>
+    <string name="brink_link_checking_apple">正在检查 Apple 登录状态…</string>
+    <string name="brink_link_verify_apple">检查 Apple 登录状态</string>
+</resources>

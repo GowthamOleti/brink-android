@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Sauvegarder les fichiers audio importés</string>
+    <string name="brink_backup_include_audio_detail">Envoie tes fichiers importés vers ton espace de stockage privé Google Drive. Si tu désactives cette option, les sauvegardes existantes conservent leurs copies.</string>
+    <string name="brink_sync_title">Synchronisation de la bibliothèque avec Google</string>
+    <string name="brink_sync_now">Synchroniser maintenant</string>
+    <string name="brink_sync_off">La synchronisation de la bibliothèque avec Google est désactivée</string>
+    <string name="brink_sync_checking">Recherche de ta bibliothèque dans Google Drive…</string>
+    <string name="brink_sync_waiting">Des modifications restent à synchroniser</string>
+    <string name="brink_sync_wifi">Connexion Wi-Fi requise pour synchroniser ta bibliothèque</string>
+    <string name="brink_sync_saved">Bibliothèque synchronisée</string>
+    <string name="brink_sync_restored">Bibliothèque restaurée depuis Google Drive</string>
+    <string name="brink_sync_no_backup">Aucune bibliothèque n’est encore enregistrée dans ce compte Google</string>
+    <string name="brink_sync_reconnect">Reconnecte-toi pour reprendre la synchronisation avec Google</string>
+    <string name="brink_sync_failed">La synchronisation avec Google n’a pas pu se terminer. Ta bibliothèque locale est enregistrée sur ce téléphone.</string>
+    <string name="brink_sync_continue_offline">Continuer pendant que la synchronisation est en attente</string>
+    <string name="brink_backup_cloud_included">Google Drive conserve des copies privées des podcasts que tu suis, de tes mentions J’aime, de ta file d’attente, de tes listes de lecture, de tes signets, de ta progression et de tes statistiques d’écoute, de ton profil et de tes préférences. Après une restauration, les notes des épisodes sont récupérées depuis le flux de chaque podcast et tu peux retélécharger les épisodes. Active la sauvegarde des fichiers audio importés pour conserver tes propres fichiers.</string>
+    <string name="brink_link_title">Synchroniser avec l’iPhone</string>
+    <string name="brink_link_accounts">Associer les comptes Apple et Google</string>
+    <string name="brink_link_sign_in_both">Connecte-toi avec Google et Apple pour partager ta bibliothèque Brink avec ton iPhone.</string>
+    <string name="brink_link_open_iphone">Comptes associés. Sur ton iPhone, ouvre les réglages du compte dans Brink et choisis « Synchroniser avec Android ».</string>
+    <string name="brink_link_already_linked">L’un de ces comptes est déjà associé à une bibliothèque. Supprime cette association avant de choisir un autre compte.</string>
+    <string name="brink_link_unavailable">Brink n’a pas pu vérifier l’association de ta bibliothèque. Réessaie quand tu es en ligne.</string>
+    <string name="brink_link_disconnect">Supprimer l’association de la bibliothèque</string>
+    <string name="brink_link_disconnect_detail">Android et l’iPhone cesseront de partager les modifications. Tes bibliothèques et tes sauvegardes enregistrées restent disponibles.</string>
+    <string name="brink_link_apple_account">Compte Apple</string>
+    <string name="brink_link_apple_signed_in">Connecté avec Apple</string>
+    <string name="brink_link_checking_apple">Vérification de la connexion avec Apple…</string>
+    <string name="brink_link_verify_apple">Vérifier la connexion avec Apple</string>
+</resources>

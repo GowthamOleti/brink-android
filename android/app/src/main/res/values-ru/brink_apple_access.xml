@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">Выберите файл .brinkbackup, экспортированный из Brink на iPhone.</string>
     <string name="brink_iphone_backup_confirm">Импортировать эту медиатеку iPhone?</string>
     <string name="brink_iphone_backup_summary">В резервной копии — подкасты: %1$d, выпуски: %2$d, плейлисты: %3$d, закладки: %4$d. Импортированные элементы будут добавлены в вашу медиатеку. Аудиофайлы можно загрузить заново.</string>
+    <string name="brink_apple_signed_in">Выполнен вход через Apple</string>
+    <string name="brink_apple_checking_sign_in">Проверяем вход через Apple…</string>
+    <string name="brink_apple_check_sign_in">Проверить вход через Apple</string>
 </resources>

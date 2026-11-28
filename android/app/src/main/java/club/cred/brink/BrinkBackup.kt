@@ -15,17 +15,17 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
     }
 
     companion object {
-        internal fun validateCatalogRow(header: JSONObject, episode: JSONObject?, audioDirectory: File) {
+        internal fun validateCatalogRow(header: JSONObject, episode: JSONObject?, audioDirectory: File, cloudAudio: Boolean = false) {
             val show = JSONObject()
             header.keys().forEach { key -> if (key != "episodes") show.put(key, header.get(key)) }
             show.put("episodes", JSONArray().apply { if (episode != null) put(episode) })
             val skeleton = JSONObject().put("format", "brink-android").put("version", 1).put("catalog", JSONArray().put(show))
             for (key in listOf("liked", "followed", "queue", "bookmarks", "playlists")) skeleton.put(key, JSONArray())
             skeleton.put("progress", JSONObject().put("history", JSONArray()).put("completed", JSONArray()).put("total", 0))
-            validateDocument(skeleton, audioDirectory)
+            validateDocument(skeleton, audioDirectory, cloudAudio = cloudAudio)
         }
         internal fun validateDocument(json: JSONObject, audioDirectory: File,
-            externalShow: ((String) -> Boolean)? = null, externalEpisode: ((String) -> Boolean)? = null) {
+            externalShow: ((String) -> Boolean)? = null, externalEpisode: ((String) -> Boolean)? = null, cloudAudio: Boolean = false) {
             fun fail(path: String, reason: String): Nothing = throw IllegalArgumentException("Invalid backup: $path $reason")
             fun text(obj: JSONObject, key: String, path: String, max: Int = 4096, required: Boolean = true): String {
                 val value = obj.opt(key)
@@ -87,7 +87,12 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                     text(episode, "notesHtml", "episode show notes", 200_000, false)
                     val audio = text(episode, "audio", "episode audio", 20_000)
                     val uri = try { URI(audio) } catch (_: Exception) { fail("episode audio", "contains an invalid URL") }
-                    if (uri.scheme == "file") {
+                    if (episode.has(BrinkCloudAudio.FIELD) && uri.scheme != BrinkCloudAudio.SCHEME)
+                        fail("episode audio", "contains an unexpected cloud file reference")
+                    if (uri.scheme == BrinkCloudAudio.SCHEME) {
+                        if (!cloudAudio || id != "local-files") fail("episode audio", "requires a Google Drive backup")
+                        BrinkCloudAudio.reference(episode)
+                    } else if (uri.scheme == "file") {
                         val root = audioDirectory.canonicalFile
                         val target = try { File(uri).canonicalFile } catch (_: Exception) { fail("episode audio", "contains an invalid local file") }
                         if (!target.path.startsWith(root.path + File.separator) || !target.isFile) fail("episode audio", "is unavailable; re-import local audio on this device")
@@ -192,6 +197,12 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 }
             }
             if (json.has("playbackSettings")) BrinkPlaybackSettingsBackupCodec.fromDocument(json)
+            if (json.has("sleepSettings")) BrinkSleepStore.decodeSettings(json.getJSONObject("sleepSettings"))
+            if (json.has("listeningStats")) {
+                val stats = json.getJSONObject("listeningStats")
+                require(stats.getInt("version") == 1) { "Unsupported listening statistics backup" }
+                BrinkListeningStatsCodec.decode(stats)
+            }
             if (json.has("librarySettings")) {
                 val settings = json.opt("librarySettings") as? JSONObject ?: fail("librarySettings", "must be an object")
                 runCatching { BrinkLibrarySettingsCodec.decode(settings) }.getOrElse { fail("librarySettings", it.message ?: "is invalid") }

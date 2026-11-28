@@ -66,6 +66,9 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
     val enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed && profile.loaded
     val accounts: BrinkAccountViewModel = viewModel()
     val account by accounts.state.collectAsStateWithLifecycle()
+    val apple: BrinkAppleAccessViewModel = viewModel()
+    val appleState by apple.state.collectAsStateWithLifecycle()
+    val applePending = appleState.busy || appleState.waitingForBrowser
     var signOut by rememberSaveable { mutableStateOf(false) }
     val signIn = rememberBrinkGoogleSignIn("profile") { google ->
         if (profile.displayName.isBlank() && google.firstName.isNotBlank()) extras.updateName(google.firstName)
@@ -99,11 +102,11 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                     }
                     if (google == null) {
                         Box(Modifier.fillMaxWidth().padding(16.dp)) {
-                            BrinkGoogleSignInButton(enabled = enabled && !account.busy, onClick = signIn)
+                            BrinkGoogleSignInButton(enabled = enabled && !account.busy && !applePending, onClick = signIn)
                         }
                     } else {
                         BrinkSettingsAction(stringResource(R.string.brink_ui_sign_out_48f0d3), google.email,
-                            Icons.AutoMirrored.Filled.Logout, enabled && !account.busy) { signOut = true }
+                            Icons.AutoMirrored.Filled.Logout, enabled && !account.busy && !applePending) { signOut = true }
                     }
                     account.message?.let {
                         Text(it, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium,
@@ -112,7 +115,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                 }
             }
             item(key = "profile-brink-plus") {
-                BrinkAppleAccessControls(Modifier.fillMaxWidth().padding(BrinkSpacing.large), enabled = enabled)
+                BrinkAppleAccessControls(Modifier.fillMaxWidth().padding(BrinkSpacing.large), enabled = enabled && !account.busy)
             }
             item(key = "profile-interests") {
                 BrinkSettingsSection(stringResource(R.string.brink_ui_interests_756aae), bottomSpacing = 0.dp) {

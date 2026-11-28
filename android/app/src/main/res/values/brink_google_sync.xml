@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Back up imported audio</string>
+    <string name="brink_backup_include_audio_detail">Upload files you import to your private Google Drive storage. Existing backup versions keep their copies if you turn this off.</string>
+    <string name="brink_sync_title">Google library sync</string>
+    <string name="brink_sync_now">Sync now</string>
+    <string name="brink_sync_off">Google library sync is off</string>
+    <string name="brink_sync_checking">Checking Google Drive for your library…</string>
+    <string name="brink_sync_waiting">There are changes waiting to sync</string>
+    <string name="brink_sync_wifi">Waiting for Wi-Fi to sync your library</string>
+    <string name="brink_sync_saved">Library synced</string>
+    <string name="brink_sync_restored">Library restored from Google Drive</string>
+    <string name="brink_sync_no_backup">There is no saved library in this Google account yet</string>
+    <string name="brink_sync_reconnect">Sign in again to resume Google sync</string>
+    <string name="brink_sync_failed">Google sync could not finish. Your local library is saved on this phone.</string>
+    <string name="brink_sync_continue_offline">Continue while sync is pending</string>
+    <string name="brink_backup_cloud_included">Google Drive keeps private copies of shows you follow, likes, Up Next, playlists, bookmarks, listening progress and stats, your profile, and preferences. Episode show notes come back from each podcast’s feed after a restore, and you can re-download episodes. Turn on imported audio backups to save your own files.</string>
+    <string name="brink_link_title">Sync with iPhone</string>
+    <string name="brink_link_accounts">Link Apple and Google accounts</string>
+    <string name="brink_link_sign_in_both">Sign in with Google and Apple to share your Brink library with iPhone.</string>
+    <string name="brink_link_open_iphone">Accounts linked. On your iPhone, open Brink Account settings and choose Sync with Android.</string>
+    <string name="brink_link_already_linked">One of these accounts already has a library link. Disconnect that link before choosing another account.</string>
+    <string name="brink_link_unavailable">Brink couldn’t check your library link. Try again when you’re online.</string>
+    <string name="brink_link_disconnect">Disconnect library link</string>
+    <string name="brink_link_disconnect_detail">Android and iPhone will stop sharing changes. Your saved libraries and backups stay available.</string>
+    <string name="brink_link_apple_account">Apple Account</string>
+    <string name="brink_link_apple_signed_in">Signed in with Apple</string>
+    <string name="brink_link_checking_apple">Checking Apple sign-in…</string>
+    <string name="brink_link_verify_apple">Check Apple sign-in</string>
+</resources>

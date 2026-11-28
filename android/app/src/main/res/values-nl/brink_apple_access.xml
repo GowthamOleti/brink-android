@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">Kies het .brinkbackup-bestand dat je vanuit Brink op je iPhone hebt geëxporteerd.</string>
     <string name="brink_iphone_backup_confirm">Deze iPhone-bibliotheek importeren?</string>
     <string name="brink_iphone_backup_summary">Inhoud van de reservekopie – podcasts: %1$d, afleveringen: %2$d, afspeellijsten: %3$d, bladwijzers: %4$d. Geïmporteerde items worden aan je bibliotheek toegevoegd. Je kunt audiobestanden opnieuw downloaden.</string>
+    <string name="brink_apple_signed_in">Ingelogd met Apple</string>
+    <string name="brink_apple_checking_sign_in">Inloggen met Apple wordt gecontroleerd…</string>
+    <string name="brink_apple_check_sign_in">Controleer inloggen met Apple</string>
 </resources>

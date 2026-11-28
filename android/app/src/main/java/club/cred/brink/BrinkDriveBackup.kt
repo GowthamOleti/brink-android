@@ -2,23 +2,55 @@ package club.cred.brink
 
 import android.accounts.Account
 import android.content.Context
+import android.content.SharedPreferences
+import android.os.SystemClock
 import androidx.work.*
 import com.google.android.gms.auth.api.identity.AuthorizationRequest
 import com.google.android.gms.auth.api.identity.Identity
 import com.google.android.gms.common.api.Scope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.util.UUID
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 
 internal object BrinkDriveBackup {
     // Shared by the foreground flow and scheduled worker; prevents restore/upload overlap.
     val mutex = Mutex()
     private const val COHORT_KEY = "backupCohort"
+    private const val DAILY = "brink-drive-daily"
+    private const val SOON = "brink-drive-soon"
+    /** The library revision the last successful backup captured; a run with nothing newer uploads nothing. */
+    internal const val REVISION_KEY = "backupRevision"
+    /** A change waits this long, so a burst of edits or a listening session's checkpoints becomes one backup. */
+    internal const val SOON_DELAY_MINUTES = 15L
+    private val scope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
+
+    /** Off the caller's thread: SharedPreferences may load from disk and WorkManager writes its own database. */
+    fun requestSoonAsync(context: Context) { scope.launch { runCatching { requestSoon(context) } } }
+
+    private fun requestSoon(context: Context) {
+        val prefs = prefs(context)
+        if (!prefs.getBoolean("automatic", false) || prefs.getString("account", null) == null) return
+        val request = OneTimeWorkRequestBuilder<BrinkDriveBackupWorker>()
+            .setInitialDelay(SOON_DELAY_MINUTES, TimeUnit.MINUTES)
+            .setConstraints(constraints(prefs)).build()
+        // Appending keeps a change made while a backup is uploading: it runs once that backup finishes.
+        WorkManager.getInstance(context).enqueueUniqueWork(SOON, ExistingWorkPolicy.APPEND_OR_REPLACE, request)
+    }
+
+    private fun constraints(prefs: SharedPreferences) = Constraints.Builder().setRequiredNetworkType(
+        if (prefs.getBoolean("wifiOnly", true)) NetworkType.UNMETERED else NetworkType.CONNECTED
+    ).setRequiresBatteryNotLow(true).build()
+
+    fun libraryRevision(context: Context): Long = BrinkStorage.googleSyncState(context).revision
 
     fun prefs(context: Context) = context.getSharedPreferences("brink-drive", Context.MODE_PRIVATE)
 
@@ -35,19 +67,32 @@ internal object BrinkDriveBackup {
         .setRequestedScopes(listOf(Scope(BrinkDriveClient.SCOPE)))
         .apply { if (!email.isNullOrBlank()) setAccount(Account(email, "com.google")) }
         .build()
+    suspend fun upload(context: Context, writer: BrinkDriveClient, includeAudio: Boolean, checkOwner: () -> Unit = {}): DriveBackup {
+        // Read before the snapshot: a change racing it is captured but still triggers the next backup.
+        val revision = withContext(Dispatchers.IO) { libraryRevision(context) }
+        val audio = BrinkCloudAudio.references(context, writer, uploadNew = includeAudio)
+        val prepared = BrinkBackupSnapshot.afterPendingWrites(context, audio)
+        val saved = try {
+            checkOwner()
+            writer.upload(prepared)
+        } finally { withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) { prepared.close() } }
+        prefs(context).edit().putLong("lastBackup", System.currentTimeMillis()).putLong(REVISION_KEY, revision).remove("problem").apply()
+        return saved
+    }
+
     fun schedule(context: Context) {
         val prefs = prefs(context)
         val manager = WorkManager.getInstance(context)
         if (!prefs.getBoolean("automatic", false) || prefs.getString("account", null) == null) {
-            manager.cancelUniqueWork("brink-drive-daily")
+            manager.cancelUniqueWork(DAILY)
+            manager.cancelUniqueWork(SOON)
             return
         }
+        // The daily run is a safety net; changes are backed up about SOON_DELAY_MINUTES after they happen.
         val request = PeriodicWorkRequestBuilder<BrinkDriveBackupWorker>(1, TimeUnit.DAYS)
             .setInitialDelay(1, TimeUnit.DAYS)
-            .setConstraints(Constraints.Builder().setRequiredNetworkType(
-                if (prefs.getBoolean("wifiOnly", true)) NetworkType.UNMETERED else NetworkType.CONNECTED
-            ).setRequiresBatteryNotLow(true).build()).build()
-        manager.enqueueUniquePeriodicWork("brink-drive-daily", ExistingPeriodicWorkPolicy.UPDATE, request)
+            .setConstraints(constraints(prefs)).build()
+        manager.enqueueUniquePeriodicWork(DAILY, ExistingPeriodicWorkPolicy.UPDATE, request)
     }
 }
 
@@ -57,6 +102,9 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
         val account = prefs.getString("account", null) ?: return@withLock Result.success()
         if (!prefs.getBoolean("automatic", false)) return@withLock Result.success()
         try {
+            // Nothing changed since the last verified backup: no snapshot, no upload.
+            if (prefs.getLong(BrinkDriveBackup.REVISION_KEY, Long.MIN_VALUE) ==
+                withContext(Dispatchers.IO) { BrinkDriveBackup.libraryRevision(applicationContext) }) return@withLock Result.success()
             val authorization = Identity.getAuthorizationClient(applicationContext)
                 .authorize(BrinkDriveBackup.authorization(account)).await()
             if (authorization.hasResolution() || authorization.accessToken == null) {
@@ -65,13 +113,35 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
             }
             val client = BrinkDriveClient(authorization.accessToken!!, BrinkDriveBackup.backupCohort(applicationContext))
             check(client.accountEmail().equals(account, ignoreCase = true)) { "Reconnect the selected Google account" }
-            BrinkBackupSnapshot.afterPendingWrites(applicationContext).use { prepared -> client.upload(prepared) }
-            prefs.edit().putLong("lastBackup", System.currentTimeMillis()).remove("problem").apply()
+            BrinkDriveBackup.upload(applicationContext, client, prefs.getBoolean("importedAudio", false))
             Result.success()
         } catch (cancel: CancellationException) { throw cancel }
         catch (error: Exception) {
             prefs.edit().putString("problem", error.message?.take(180) ?: "Automatic backup failed. Open Library Backup to retry.").apply()
             if (error is java.io.IOException || error is DriveFailure && (error.status == 429 || error.status >= 500)) Result.retry() else Result.failure()
         }
+    }
+}
+
+/**
+ * Kept apart from [BrinkDriveBackup] so app start and every storage commit (playback position checkpoints arrive every
+ * few seconds, inside the storage lock) load and run nothing heavier than a timestamp check.
+ */
+internal object BrinkDriveBackupTrigger {
+    @Volatile private var app: Context? = null
+    private val lastRequest = AtomicLong(Long.MIN_VALUE)
+
+    fun install(context: Context) { app = context.applicationContext }
+
+    /** At most one request per window; changes in between are covered by the pending backup's snapshot. */
+    internal fun shouldRequest(now: Long, last: Long): Boolean =
+        last == Long.MIN_VALUE || now - last >= TimeUnit.MINUTES.toMillis(BrinkDriveBackup.SOON_DELAY_MINUTES)
+
+    fun libraryChanged() {
+        val context = app ?: return
+        val now = SystemClock.elapsedRealtime()
+        val last = lastRequest.get()
+        if (!shouldRequest(now, last) || !lastRequest.compareAndSet(last, now)) return
+        BrinkDriveBackup.requestSoonAsync(context)
     }
 }

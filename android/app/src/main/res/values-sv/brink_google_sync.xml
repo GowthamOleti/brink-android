@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Säkerhetskopiera importerat ljud</string>
+    <string name="brink_backup_include_audio_detail">Ladda upp importerade filer till ditt privata lagringsutrymme på Google Drive. Befintliga säkerhetskopior behåller sina kopior om du stänger av det här.</string>
+    <string name="brink_sync_title">Synkronisera biblioteket med Google</string>
+    <string name="brink_sync_now">Synkronisera nu</string>
+    <string name="brink_sync_off">Synkronisering av biblioteket med Google är avstängd</string>
+    <string name="brink_sync_checking">Söker efter ditt bibliotek på Google Drive…</string>
+    <string name="brink_sync_waiting">Ändringar väntar på att synkroniseras</string>
+    <string name="brink_sync_wifi">Väntar på Wi-Fi för att synkronisera biblioteket</string>
+    <string name="brink_sync_saved">Biblioteket har synkroniserats</string>
+    <string name="brink_sync_restored">Biblioteket har återställts från Google Drive</string>
+    <string name="brink_sync_no_backup">Det finns inget sparat bibliotek på det här Google-kontot än</string>
+    <string name="brink_sync_reconnect">Logga in igen för att återuppta synkroniseringen med Google</string>
+    <string name="brink_sync_failed">Synkroniseringen med Google kunde inte slutföras. Ditt lokala bibliotek är sparat på den här telefonen.</string>
+    <string name="brink_sync_continue_offline">Fortsätt medan synkroniseringen väntar</string>
+    <string name="brink_backup_cloud_included">Google Drive sparar privata kopior av poddar du följer, gilla-markeringar, kön, spellistor, bokmärken, lyssningsförlopp och -statistik, din profil och dina inställningar. Efter återställning hämtas avsnittsanteckningarna från varje podds flöde, och du kan ladda ned avsnitten igen. Aktivera säkerhetskopiering av importerat ljud för att spara dina egna filer.</string>
+    <string name="brink_link_title">Synkronisera med iPhone</string>
+    <string name="brink_link_accounts">Länka Apple- och Google-konton</string>
+    <string name="brink_link_sign_in_both">Logga in med Google och Apple för att dela ditt Brink-bibliotek med iPhone.</string>
+    <string name="brink_link_open_iphone">Kontona har länkats. Öppna kontoinställningarna i Brink på din iPhone och välj ”Synkronisera med Android”.</string>
+    <string name="brink_link_already_linked">Ett av de här kontona är redan länkat till ett bibliotek. Ta bort länken innan du väljer ett annat konto.</string>
+    <string name="brink_link_unavailable">Brink kunde inte kontrollera bibliotekslänken. Försök igen när du är online.</string>
+    <string name="brink_link_disconnect">Ta bort bibliotekslänken</string>
+    <string name="brink_link_disconnect_detail">Android och iPhone slutar dela ändringar. Dina sparade bibliotek och säkerhetskopior finns kvar.</string>
+    <string name="brink_link_apple_account">Apple-konto</string>
+    <string name="brink_link_apple_signed_in">Inloggad med Apple</string>
+    <string name="brink_link_checking_apple">Kontrollerar inloggningen med Apple…</string>
+    <string name="brink_link_verify_apple">Kontrollera inloggningen med Apple</string>
+</resources>

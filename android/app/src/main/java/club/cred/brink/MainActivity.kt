@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
             else savedInstanceState.getString("brink.pendingOpml")?.let(android.net.Uri::parse)?.takeIf { it.scheme == "content" }
         enableEdgeToEdge()
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { BrinkGoogleSync.observe(application, model) } }
         if (Build.VERSION.SDK_INT >= 31 && supportsPictureInPicture) lifecycleScope.launch {
             model.state.map { videoWindow() }.distinctUntilChanged().collect { setPictureInPictureParams(pipParams(it)) }
         }
@@ -133,7 +134,12 @@ class MainActivity : ComponentActivity() {
     }
     override fun onStart() { super.onStart(); BrinkReviewPrompt.maybeAsk(this) }
     /** Refresh "Continue listening" on Android surfaces whenever Brink leaves the foreground. */
-    override fun onStop() { super.onStop(); val app = applicationContext; lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { BrinkEngage.publish(app) } }
+    override fun onStop() {
+        super.onStop()
+        val app = applicationContext
+        BrinkGoogleSync.syncSoon(app)
+        lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) { BrinkEngage.publish(app) }
+    }
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
         pictureInPicture = isInPictureInPictureMode

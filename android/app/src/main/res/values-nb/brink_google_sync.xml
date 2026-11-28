@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Sikkerhetskopier importert lyd</string>
+    <string name="brink_backup_include_audio_detail">Last opp importerte filer til den private lagringsplassen din i Google Disk. Eksisterende sikkerhetskopier beholder filene hvis du slår av dette.</string>
+    <string name="brink_sync_title">Synkronisering av biblioteket med Google</string>
+    <string name="brink_sync_now">Synkroniser nå</string>
+    <string name="brink_sync_off">Synkronisering av biblioteket med Google er slått av</string>
+    <string name="brink_sync_checking">Leter etter biblioteket ditt i Google Disk…</string>
+    <string name="brink_sync_waiting">Endringer venter på synkronisering</string>
+    <string name="brink_sync_wifi">Venter på Wi-Fi for å synkronisere biblioteket</string>
+    <string name="brink_sync_saved">Biblioteket er synkronisert</string>
+    <string name="brink_sync_restored">Biblioteket er gjenopprettet fra Google Disk</string>
+    <string name="brink_sync_no_backup">Det er ennå ikke lagret et bibliotek på denne Google-kontoen</string>
+    <string name="brink_sync_reconnect">Logg på igjen for å fortsette synkroniseringen med Google</string>
+    <string name="brink_sync_failed">Synkroniseringen med Google kunne ikke fullføres. Det lokale biblioteket er lagret på denne telefonen.</string>
+    <string name="brink_sync_continue_offline">Fortsett mens synkroniseringen venter</string>
+    <string name="brink_backup_cloud_included">Google Disk lagrer private kopier av podkastene du følger, likerklikk, køen, spillelister, bokmerker, lyttefremdrift og lyttestatistikk, profilen din og innstillingene dine. Etter gjenoppretting hentes episodenotatene fra strømmen til hver podkast, og du kan laste ned episodene igjen. Slå på sikkerhetskopiering av importert lyd for å lagre dine egne filer.</string>
+    <string name="brink_link_title">Synkroniser med iPhone</string>
+    <string name="brink_link_accounts">Koble sammen Apple- og Google-kontoer</string>
+    <string name="brink_link_sign_in_both">Logg på med Google og Apple for å dele Brink-biblioteket ditt med iPhone.</string>
+    <string name="brink_link_open_iphone">Kontoene er koblet sammen. Åpne kontoinnstillingene i Brink på iPhone og velg «Synkroniser med Android».</string>
+    <string name="brink_link_already_linked">En av kontoene er allerede koblet til et bibliotek. Koble fra biblioteket før du velger en annen konto.</string>
+    <string name="brink_link_unavailable">Brink kunne ikke kontrollere bibliotektilkoblingen. Prøv igjen når du er på nett.</string>
+    <string name="brink_link_disconnect">Koble fra biblioteket</string>
+    <string name="brink_link_disconnect_detail">Android og iPhone slutter å dele endringer. Lagrede biblioteker og sikkerhetskopier er fortsatt tilgjengelige.</string>
+    <string name="brink_link_apple_account">Apple-konto</string>
+    <string name="brink_link_apple_signed_in">Logget på med Apple</string>
+    <string name="brink_link_checking_apple">Kontrollerer påloggingen med Apple…</string>
+    <string name="brink_link_verify_apple">Kontroller påloggingen med Apple</string>
+</resources>

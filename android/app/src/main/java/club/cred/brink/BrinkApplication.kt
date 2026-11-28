@@ -35,6 +35,8 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
 
     override fun onCreate() {
         super.onCreate()
+        // Before storage opens, so the first committed change can schedule a Drive backup.
+        BrinkDriveBackupTrigger.install(this)
         BrinkArtworkLoadSignals.observeConnectivity(this)
         BrinkMainThreadMonitor.start(this)
         BrinkPersistenceExecutor.submit {

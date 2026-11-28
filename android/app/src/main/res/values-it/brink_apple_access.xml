@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">Scegli il file .brinkbackup esportato da Brink su iPhone.</string>
     <string name="brink_iphone_backup_confirm">Importare questa libreria di iPhone?</string>
     <string name="brink_iphone_backup_summary">Contenuto del backup — programmi: %1$d, episodi: %2$d, playlist: %3$d, segnalibri: %4$d. Gli elementi importati saranno aggiunti alla tua libreria. Puoi scaricare di nuovo i file audio.</string>
+    <string name="brink_apple_signed_in">Accesso con Apple effettuato</string>
+    <string name="brink_apple_checking_sign_in">Verifica dell’accesso con Apple…</string>
+    <string name="brink_apple_check_sign_in">Verifica accesso con Apple</string>
 </resources>

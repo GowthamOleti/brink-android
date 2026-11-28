@@ -1,0 +1,114 @@
+package club.cred.brink
+
+import android.app.Application
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import java.time.Instant
+import java.security.MessageDigest
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [28], application = Application::class, manifest = Config.NONE)
+class BrinkLinkedLibraryTest {
+    private lateinit var context: Context
+    private val feed = "https://feeds.example.invalid/a"
+    private val audio = "https://audio.example.invalid/Ep.mp3"
+    private val time = "2026-11-25T10:11:12.000Z"
+
+    @Before fun prepare() {
+        context = RuntimeEnvironment.getApplication()
+        BrinkStorage.closeForTests()
+        context.deleteDatabase("brink-library.db")
+        BrinkRepository(context).cachedHeaders()
+    }
+
+    @After fun finish() { BrinkStorage.closeForTests() }
+
+    private fun <T> pass(scope: String = "shared", block: BrinkLinkedLibrary.Pass.() -> T): T =
+        BrinkStorage.linkedLibrary(context) { BrinkLinkedLibrary.Pass(context, it, scope).block() }
+
+    private fun change(kind: String, id: String, operation: String, revision: String, payload: JSONObject, date: String = time) =
+        JSONObject().put("entityType", kind).put("entityID", id).put("mutationID", revision)
+            .put("operation", operation).put("deviceID", "iphone").put("clientModifiedAt", date).put("payload", payload)
+
+    private fun page(cursor: Int, vararg rows: JSONObject) =
+        JSONObject().put("cursor", cursor).put("changes", JSONArray(rows.toList()))
+
+    @Test fun followsUseDurableCursorAndLocalUnfollowIsRetriedWithTheSameIdentity() {
+        val follow = JSONObject().put("kind", "follow").put("feedURL", feed).put("title", "A Show")
+        pass { apply(page(1, change("follow", feed, "upsert", "remote-follow", follow)), JSONArray()) }
+        val prefs = BrinkStorage.preferences(context, "brink-native")
+        val id = prefs.getStringSet("followed", emptySet()).orEmpty().single()
+        assertEquals("A Show", BrinkCatalogStore.header(context, id).getString("title"))
+        assertEquals(1L, pass { cursor() })
+        assertEquals(0L, pass(scope = "other-user") { cursor() })
+        pass { capture(); assertEquals(0, pending().length()) }
+        prefs.edit().putStringSet("followed", emptySet()).commit()
+        val deletion = pass { capture(); pending().getJSONObject(0) }
+        assertEquals("delete", deletion.getString("operation"))
+        BrinkStorage.closeForTests()
+        assertEquals(deletion.getString("id"), pass { pending().getJSONObject(0).getString("id") })
+        pass { apply(page(2), JSONArray().put(deletion)); assertEquals(0, pending().length()) }
+    }
+
+    @Test fun progressKeepsNewerRewindAndDoesNotInventListeningTime() {
+        val id = "resume:" + MessageDigest.getInstance("SHA-256").digest(audio.toByteArray()).joinToString("") { "%02x".format(it) }
+        val payload = JSONObject().put("kind", "linked-resume-v1").put("id", audio).put("feedURL", feed)
+            .put("audioURL", audio).put("title", "Episode").put("duration", 100).put("positionMs", 84000)
+        pass { apply(page(1, change("history", id, "upsert", "first", payload)), JSONArray()) }
+        val progress = BrinkProgress(context)
+        val episode = progress.snapshot().history.single().episodeId
+        assertEquals(84000L, progress.position(episode))
+        assertEquals(0L, progress.snapshot().totalMs)
+        progress.acceptLinkedResume(episode, 12000, Instant.parse(time).plusSeconds(60).toEpochMilli())
+        pass { apply(page(2, change("history", id, "upsert", "late-delivery", payload)), JSONArray()) }
+        assertEquals(12000L, progress.position(episode))
+    }
+
+    @Test fun aPlaylistWaitsForItsManifestAndABookmarkEditUsesTheSameMoment() {
+        fun digest(value: String) = MessageDigest.getInstance("SHA-256")
+            .digest(value.toByteArray()).joinToString("") { "%02x".format(it) }
+        val revision = "aa3c97f9-a068-46cd-b66b-0cc9f0b8f909"
+        val list = "remote-playlist"
+        val wire = JSONObject().put("id", "episode").put("audioURL", audio).put("feedURL", feed)
+            .put("title", "Episode").put("duration", 95)
+        val episodes = JSONArray().put(wire).toString()
+        val hash = digest(episodes)
+        val chunk = JSONObject().put("kind", "linked-playlist-chunk-v1").put("revision", revision)
+            .put("index", 0).put("metadataRevision", "yt1:$hash")
+            .put("data", android.util.Base64.encodeToString(episodes.toByteArray(), android.util.Base64.NO_WRAP))
+        val manifest = JSONObject().put("kind", "linked-playlist-v1").put("revision", revision)
+            .put("metadataRevision", "yt1:$hash").put("digest", hash).put("chunkCount", 1).put("itemCount", 1)
+            .put("playlistID", list).put("name", "For later")
+        pass { apply(page(1, change("playlist", "linked-playlist-chunk:${digest(revision)}:0000", "upsert", "$revision.chunk.0", chunk)), JSONArray()) }
+        val prefs = BrinkStorage.preferences(context, "brink-native")
+        assertEquals("[]", prefs.getString("playlists", "[]"))
+        pass { apply(page(2, change("playlist", "playlist:${digest(list)}", "upsert", revision, manifest)), JSONArray()) }
+        val remoteList = JSONArray(prefs.getString("playlists", "[]")).getJSONObject(0)
+        assertEquals("For later", remoteList.getString("name"))
+        val episodeId = remoteList.getJSONArray("episodes").getString(0)
+        val key = "bookmark:${digest("$audio|2000")}"
+        val moment = JSONObject().put("kind", "linked-bookmark-v1").put("episode", wire)
+            .put("positionMs", 2000).put("note", "Original")
+        pass { apply(page(3, change("bookmark", key, "upsert", "note-1", moment)), JSONArray()) }
+        pass { apply(page(4, change("bookmark", key, "upsert", "note-2", moment.put("note", "Edited"))), JSONArray()) }
+        assertEquals(listOf(Bookmark(episodeId, 2000, "Edited")), BrinkBookmarksStore(context).snapshot())
+    }
+
+    @Test fun aMalformedPageDoesNotAdvanceOrApplyItsEarlierRows() {
+        val valid = change("follow", feed, "upsert", "intro",
+            JSONObject().put("kind", "follow").put("feedURL", feed).put("title", "Publisher"))
+        val malformed = JSONObject().put("entityType", "queue")
+        assertTrue(runCatching { pass { apply(page(10, valid, malformed), JSONArray()) } }.isFailure)
+        assertEquals(0L, pass { cursor() })
+        assertTrue(BrinkStorage.preferences(context, "brink-native").getStringSet("followed", emptySet()).orEmpty().isEmpty())
+    }
+}

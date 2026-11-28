@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">نسخ الصوت المستورد احتياطيًا</string>
+    <string name="brink_backup_include_audio_detail">ارفع الملفات التي تستوردها إلى مساحة التخزين الخاصة بك في Google Drive. ستحتفظ النسخ الاحتياطية السابقة بنسخها من الملفات إذا أوقفت هذا الخيار.</string>
+    <string name="brink_sync_title">مزامنة المكتبة مع Google</string>
+    <string name="brink_sync_now">المزامنة الآن</string>
+    <string name="brink_sync_off">مزامنة المكتبة مع Google متوقفة</string>
+    <string name="brink_sync_checking">جارٍ البحث عن مكتبتك في Google Drive…</string>
+    <string name="brink_sync_waiting">هناك تغييرات تنتظر المزامنة</string>
+    <string name="brink_sync_wifi">بانتظار اتصال Wi-Fi لمزامنة مكتبتك</string>
+    <string name="brink_sync_saved">تمت مزامنة المكتبة</string>
+    <string name="brink_sync_restored">تمت استعادة المكتبة من Google Drive</string>
+    <string name="brink_sync_no_backup">لا توجد مكتبة محفوظة في حساب Google هذا حتى الآن</string>
+    <string name="brink_sync_reconnect">سجّل الدخول مجددًا لاستئناف المزامنة مع Google</string>
+    <string name="brink_sync_failed">تعذّر إكمال المزامنة مع Google. مكتبتك المحلية محفوظة على هذا الهاتف.</string>
+    <string name="brink_sync_continue_offline">المتابعة بينما المزامنة معلّقة</string>
+    <string name="brink_backup_cloud_included">يحتفظ Google Drive بنسخ خاصة من برامج البودكاست التي تتابعها والإعجابات وقائمة الانتظار وقوائم التشغيل والإشارات المرجعية وتقدّم الاستماع وإحصاءاته وملفك الشخصي وتفضيلاتك. بعد الاستعادة، تُسترجع ملاحظات الحلقات من موجز كل بودكاست، ويمكنك تنزيل الحلقات مجددًا. فعّل النسخ الاحتياطي للصوت المستورد لحفظ ملفاتك الخاصة.</string>
+    <string name="brink_link_title">المزامنة مع iPhone</string>
+    <string name="brink_link_accounts">ربط حسابَي Apple وGoogle</string>
+    <string name="brink_link_sign_in_both">سجّل الدخول باستخدام Google وApple لمشاركة مكتبتك في Brink مع iPhone.</string>
+    <string name="brink_link_open_iphone">تم ربط الحسابَين. افتح إعدادات الحساب في Brink على iPhone واختر «المزامنة مع Android».</string>
+    <string name="brink_link_already_linked">أحد هذين الحسابَين مرتبط بمكتبة بالفعل. ألغِ الربط قبل اختيار حساب آخر.</string>
+    <string name="brink_link_unavailable">تعذّر على Brink التحقق من ربط مكتبتك. حاول مجددًا عند الاتصال بالإنترنت.</string>
+    <string name="brink_link_disconnect">إلغاء ربط المكتبة</string>
+    <string name="brink_link_disconnect_detail">سيتوقف Android وiPhone عن مشاركة التغييرات. ستظل مكتباتك ونسخك الاحتياطية المحفوظة متاحة.</string>
+    <string name="brink_link_apple_account">حساب Apple</string>
+    <string name="brink_link_apple_signed_in">تم تسجيل الدخول باستخدام Apple</string>
+    <string name="brink_link_checking_apple">جارٍ التحقق من تسجيل الدخول باستخدام Apple…</string>
+    <string name="brink_link_verify_apple">التحقق من تسجيل الدخول باستخدام Apple</string>
+</resources>

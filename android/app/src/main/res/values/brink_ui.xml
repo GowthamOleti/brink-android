@@ -170,7 +170,7 @@
     <string name="brink_ui_custom_playback_9b4675" formatted="false">Custom playback</string>
     <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Custom skip intervals</string>
     <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Daily listening reminder</string>
-    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Daily when Android allows background work</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">About 15 minutes after changes, plus daily, when Android allows background work</string>
     <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Next</string>
     <string name="brink_ui_data_usage_437c5e" formatted="false">Data usage</string>
     <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Delete downloads by listening status</string>

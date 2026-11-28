@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">Tria el fitxer .brinkbackup que has exportat des de Brink a l’iPhone.</string>
     <string name="brink_iphone_backup_confirm">Vols importar aquesta biblioteca de l’iPhone?</string>
     <string name="brink_iphone_backup_summary">Contingut de la còpia — programes: %1$d, episodis: %2$d, llistes: %3$d, marcadors: %4$d. Els elements importats s’afegiran a la biblioteca actual. Pots tornar a baixar els fitxers d’àudio.</string>
+    <string name="brink_apple_signed_in">Sessió iniciada amb Apple</string>
+    <string name="brink_apple_checking_sign_in">S’està comprovant l’inici de sessió amb Apple…</string>
+    <string name="brink_apple_check_sign_in">Comprova l’inici de sessió amb Apple</string>
 </resources>

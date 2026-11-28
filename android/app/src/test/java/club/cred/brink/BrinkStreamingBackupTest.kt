@@ -90,12 +90,117 @@ class BrinkStreamingBackupTest {
             assertTrue(backup.containsEpisode("episode-399"))
         }
     }
-    @Test fun twentyOneMiBExportFailsWhileWritingAndDeletesOnlyItsTemporaryArtifacts() {
+    @Test fun oversizedExportFailsWhileWritingAndDeletesOnlyItsTemporaryArtifacts() {
         val before = temporaryCount()
-        val result = runCatching { prepared(1500, "metadata ".repeat(2000)) }
+        val result = runCatching { prepared(3800, "metadata ".repeat(2000)) }
         assertTrue(result.exceptionOrNull() is IllegalArgumentException)
-        assertTrue(result.exceptionOrNull()!!.message!!.contains("20 MiB"))
+        assertTrue(result.exceptionOrNull()!!.message!!.contains("64 MiB"))
         assertEquals(before, temporaryCount())
+    }
+
+    @Test fun libraryOverTwentyMiBStagesAndCompressesUnderTheDriveLimit() {
+        prepared(1500, "metadata ".repeat(2000)).use { backup ->
+            assertTrue(backup.bytes > BrinkBackupJson.MAX_BYTES)
+            assertEquals(1500, backup.preview.episodes)
+            val compressed = backup.compressed()
+            assertTrue(compressed.bytes < BrinkBackupJson.MAX_BYTES)
+            assertEquals(BrinkBackupJson.md5(compressed.file), compressed.checksum)
+            assertSame(compressed, backup.compressed())
+        }
+    }
+
+    @Test fun plainAndGzipInputDecodeToTheSameBytes() {
+        val plain = "{\"format\":\"brink-android\"}".toByteArray()
+        val zipped = java.io.ByteArrayOutputStream().also { out -> java.util.zip.GZIPOutputStream(out).use { it.write(plain) } }.toByteArray()
+        assertArrayEquals(plain, BrinkBackupJson.decoded(ByteArrayInputStream(plain)).readBytes())
+        assertArrayEquals(plain, BrinkBackupJson.decoded(ByteArrayInputStream(zipped)).readBytes())
+        assertArrayEquals(byteArrayOf(0x1f), BrinkBackupJson.decoded(ByteArrayInputStream(byteArrayOf(0x1f))).readBytes())
+    }
+
+    @Test fun backupsLeaveOutRefetchableTextExceptForEpisodesTheListenerKept() {
+        val metadata = metadata().put("liked", JSONArray().put("liked")).put("queue", JSONArray().put("queued"))
+            .put("bookmarks", JSONArray().put(JSONObject().put("episode", "bookmarked").put("position", 1)))
+            .put("playlists", JSONArray().put(JSONObject().put("id", "p").put("name", "P").put("episodes", JSONArray().put("listed"))))
+            .put("progress", JSONObject().put("history", JSONArray()).put("completed", JSONArray()).put("total", 0)
+                .put("resumes", JSONArray().put(JSONObject().put("id", "started").put("position", 5_000))
+                    .put(JSONObject().put("id", "unstarted").put("position", 0))))
+        val kept = BrinkBackupSnapshot.keptBodies(metadata)
+        assertEquals(setOf("liked", "queued", "bookmarked", "listed", "started"), kept)
+        fun written(id: String): JSONObject {
+            val text = java.io.StringWriter()
+            JsonWriter(text).use { BrinkBackupSnapshot.writeEpisode(it, episode(0).put("id", id), kept) }
+            return JSONObject(text.toString())
+        }
+        val slim = written("unstarted")
+        assertFalse(slim.has("description") || slim.has("notesHtml"))
+        assertEquals(listOf("audio", "id", "showId", "showTitle", "title"), slim.keys().asSequence().sorted().toList())
+        assertEquals("<p>Notes 0</p>", written("liked").getString("notesHtml"))
+        assertEquals("Description", written("started").getString("description"))
+    }
+
+    @Test fun backupsLeaveOutLinksRestoreWouldRejectSoTheirOwnValidationPasses() {
+        assertTrue(BrinkBackupSnapshot.webLink("https://images.example.com/a.jpg"))
+        listOf("assets/masters.jpg", "file:///data/a.jpg", "https://user@example.com/a.jpg", "https:///a.jpg",
+            "https://bad_host.example.com/a.jpg", "not a url").forEach { assertFalse(it, BrinkBackupSnapshot.webLink(it)) }
+        val text = java.io.StringWriter()
+        JsonWriter(text).use {
+            BrinkBackupSnapshot.writeEpisode(it, episode(0).put("artworkUrl", "assets/masters.jpg").put("link", "https://example.com/e"), setOf("episode-0"))
+        }
+        val written = JSONObject(text.toString())
+        assertFalse(written.has("artworkUrl"))
+        assertEquals("https://example.com/e", written.getString("link"))
+        assertEquals("<p>Notes 0</p>", written.getString("notesHtml"))
+        // The written row passes the same validation a restore runs.
+        val header = JSONObject().put("id", "show").put("title", "Show")
+        BrinkBackup.validateCatalogRow(header, written.put("showId", "show"), context.filesDir)
+    }
+
+    private fun indexOf(haystack: ByteArray, needle: ByteArray, from: Int = 0): Int =
+        (from..haystack.size - needle.size).first { start -> needle.indices.all { haystack[start + it] == needle[it] } }
+
+    @Test fun driveUploadSendsTheCompressedCopyAndVerifiesItsChecksum() = runBlocking {
+        prepared(200, "metadata ".repeat(500)).use { backup ->
+            val compressed = backup.compressed()
+            var uploaded: ByteArray? = null
+            val client = BrinkDriveClient("fixture", streamTransport = DriveStreamTransport { _, method, length, body, type, _, response ->
+                assertEquals("POST", method)
+                assertTrue(type.startsWith("multipart/related"))
+                val bytes = java.io.ByteArrayOutputStream().also { body!!(it) }.toByteArray()
+                assertEquals(length, bytes.size.toLong())
+                uploaded = bytes
+                response.write(JSONObject().put("id", "backup_1").put("name", BrinkDriveClient.MANAGED_NAME)
+                    .put("createdTime", "2026-11-08T10:00:00Z").put("size", compressed.bytes)
+                    .put("md5Checksum", compressed.checksum).toString().toByteArray())
+            })
+            val saved = client.upload(backup)
+            assertEquals(compressed.bytes, saved.bytes)
+            assertTrue(compressed.bytes * 4 < backup.bytes)
+            val body = uploaded!!
+            val metaStart = indexOf(body, "\r\n\r\n".toByteArray()) + 4
+            val meta = JSONObject(String(body.copyOfRange(metaStart, indexOf(body, "\r\n--brink-".toByteArray(), metaStart)), Charsets.UTF_8))
+            assertEquals("application/gzip", meta.getString("mimeType"))
+            val header = "Content-Type: application/gzip\r\n\r\n".toByteArray()
+            val start = indexOf(body, header) + header.size
+            val end = indexOf(body, "\r\n--brink-".toByteArray(), start)
+            val media = body.copyOfRange(start, end)
+            assertArrayEquals(compressed.file.readBytes(), media)
+            assertArrayEquals(backup.file.readBytes(), java.util.zip.GZIPInputStream(media.inputStream()).readBytes())
+        }
+    }
+
+    @Test fun compressedDriveDownloadRestagesTheSameLibrary() = runBlocking {
+        prepared(50).use { source ->
+            val compressed = source.compressed()
+            val remote = DriveBackup("backup_1", "2026-11-08T10:00:00Z", compressed.bytes, compressed.checksum)
+            val client = BrinkDriveClient("fixture", streamTransport = DriveStreamTransport { _, method, _, _, _, _, response ->
+                assertEquals("GET", method); compressed.file.inputStream().use { BrinkBackupJson.copy(it, response) }
+            })
+            client.downloadPrepared(context, remote).use { downloaded ->
+                assertEquals(source.preview.episodes, downloaded.preview.episodes)
+                assertEquals(source.checksum, downloaded.checksum)
+                assertEquals(source.episode("episode-49").toString(), downloaded.episode("episode-49").toString())
+            }
+        }
     }
     @Test fun malformedGiantTokenIsRejectedWithoutChangingTheCommittedLibrary() {
         BrinkStorage.write(context, "sentinel", "kept")

@@ -1,6 +1,10 @@
 # Android Google login and release setup
 
-Status checked in Google Cloud and Play Console on 10 November 2026.
+Google Cloud and Play Console settings below were last verified on 10 November 2026.
+On 26 November, unauthenticated smoke checks confirmed the deployed Brink sync Worker
+and database are healthy but both Google authentication routes return `404 not_found`.
+The current local Worker source defines those routes; its configuration and migration
+must be applied and the Worker deployed before verified Google sign-in works.
 
 ## Configured
 
@@ -16,19 +20,27 @@ Status checked in Google Cloud and Play Console on 10 November 2026.
 - Declared scopes: `openid`, `https://www.googleapis.com/auth/userinfo.email`,
   `https://www.googleapis.com/auth/userinfo.profile`, `https://www.googleapis.com/auth/drive.appdata`.
 
-These identifiers are public configuration, not secrets. No Web client, client secret,
-Firebase JSON, service-account key or server is required by the implemented flow.
-The client ID is not embedded in the app: Google identifies the Android caller by
-its package and signing certificate. Keep release clients in this same Cloud project
-so the hidden Drive backup namespace stays consistent across builds.
+These identifiers are public configuration. The Drive backup flow uses the Android
+OAuth client identified by the installed package and signing certificate. Keep
+release clients in the same Cloud project so they share the Drive backup namespace.
+Identity sign-in uses a single Credential Manager account chooser and exchanges the
+Google ID token for a Worker-verified Brink session. Signing in does not connect
+Google Drive or turn on automatic backups. Drive has its own authorization screen.
+Identity sign-in requires the same public Web OAuth audience in the Android build
+and Worker. A build without that Web client ID signs in on the device through
+AuthorizationClient and Google's userinfo endpoint instead; it never creates a sync
+session, so no server trusts that identity and cross-device sync stays off. See
+[Android Google sync setup](../android/README.md#google-sign-in-and-library-sync).
 
 ## Current production blockers
 
-Play Console reports that the existing developer account was **closed for inactivity**
-on 28 September 2026. Its policy page directs the owner to create a new developer
-account before publishing. Brink has no Play app yet. Enrollment, identity verification,
-payment and agreements must be completed by the owner. No new account or Play app
-was created, and nothing was submitted for review or released.
+The old developer account was closed for inactivity on 28 September 2026. On
+27 November IST, Gowtham reported that the Google Play developer account is
+approved and ready. Treat developer account access as cleared by the owner,
+not as evidence of approved production access for Brink. The app entry,
+account type, app-signing certificate, and testing tracks have not yet been
+verified in the approved Play Console. No app was created or build uploaded
+in this pass.
 
 The live privacy page at `https://www.gowthamoleti.com/brink/privacy` is accessible but
 does not describe the Android Google profile and Drive backup flow. Review and publish
@@ -66,7 +78,7 @@ build must opt into the signing gate:
 This fails during configuration when signing is absent or incomplete. There is no
 automatic fallback to a debug key. Check the resulting certificates before upload.
 
-## After the new Play developer account is ready
+## First Play-signed internal build
 
 1. Create the Brink app and use package `club.cred.brink` for its first uploaded bundle.
    Confirm the package choice first: Play package identities cannot later be renamed.
@@ -83,9 +95,28 @@ automatic fallback to a debug key. Check the resulting certificates before uploa
 5. Publish the corrected privacy page, finish branding/required domain verification,
    and move Google Auth from Testing to Production after reviewing Google's summary.
    OAuth publication and a Play production rollout are separate actions.
-6. Test Google login and sign-out on a physical device; test Drive connect, backup,
-   restore, revocation, process death and a new installation using the Play-signed
-   internal-track build. A debug build cannot validate the production certificate.
+6. In the same Cloud project, create or verify the Web application OAuth client.
+   Set its exact ID as `brinkGoogleSyncClientId` in the signed Android build and as
+   an allowed audience in the backend's `GOOGLE_SYNC_CLIENT_IDS`. Do not copy the
+   Android client ID here or put the Web client secret into Android.
+7. Confirm the production D1 migration history and apply the additive Google auth
+   migrations before deploying the matching Worker. Verify that the Google
+   challenge route no longer returns 404 or 503 and that an empty sign-in exchange
+   is rejected without creating a session. A healthy generic Worker endpoint does
+   not prove Google sign-in works.
+8. Test new and returning Google sign-in, chooser cancellation, sign-out, expired
+   session reconnect and guest mode on a physical device. Test Drive opt-in,
+   decline, backup, restore, revocation, account mismatch, process death and a
+   fresh installation using the Play-signed internal-track build. A debug build
+   cannot validate the production certificate.
+9. Verify the Android account deletion UI and a publicly accessible deletion
+   request path before store submission; signing out does not delete an account.
+
+If this is a newly created personal developer account subject to Google's testing
+rule, internal testing does not count toward the closed-test clock. Before applying
+for production access, at least 12 testers must stay opted in to closed testing
+for 14 consecutive days. Verify the account's exact requirements on Brink's Play
+Console dashboard. See [Google Play testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465).
 
 No app installation, simulator, UI suite or physical-device validation was performed.
 Production Google authorization is not yet verified.

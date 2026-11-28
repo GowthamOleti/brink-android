@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Importierte Audiodateien sichern</string>
+    <string name="brink_backup_include_audio_detail">Lade importierte Dateien in deinen privaten Google Drive-Speicher hoch. Wenn du diese Option deaktivierst, bleiben die Kopien in bestehenden Sicherungen erhalten.</string>
+    <string name="brink_sync_title">Mediathek mit Google synchronisieren</string>
+    <string name="brink_sync_now">Jetzt synchronisieren</string>
+    <string name="brink_sync_off">Die Mediathek-Synchronisierung mit Google ist deaktiviert</string>
+    <string name="brink_sync_checking">Mediathek wird in Google Drive gesucht…</string>
+    <string name="brink_sync_waiting">Änderungen warten auf die Synchronisierung</string>
+    <string name="brink_sync_wifi">Warten auf WLAN, um deine Mediathek zu synchronisieren</string>
+    <string name="brink_sync_saved">Mediathek synchronisiert</string>
+    <string name="brink_sync_restored">Mediathek aus Google Drive wiederhergestellt</string>
+    <string name="brink_sync_no_backup">In diesem Google-Konto ist noch keine Mediathek gespeichert</string>
+    <string name="brink_sync_reconnect">Melde dich erneut an, um die Google-Synchronisierung fortzusetzen</string>
+    <string name="brink_sync_failed">Die Google-Synchronisierung konnte nicht abgeschlossen werden. Deine lokale Mediathek ist auf diesem Smartphone gespeichert.</string>
+    <string name="brink_sync_continue_offline">Fortfahren, während die Synchronisierung aussteht</string>
+    <string name="brink_backup_cloud_included">Google Drive speichert private Kopien deiner abonnierten Podcasts, Likes, Warteschlange, Playlists, Lesezeichen, deines Hörfortschritts, deiner Hörstatistiken, deines Profils und deiner Einstellungen. Nach der Wiederherstellung werden die Folgenbeschreibungen aus dem jeweiligen Podcast-Feed geladen. Du kannst Folgen erneut herunterladen. Aktiviere die Sicherung importierter Audiodateien, um deine eigenen Dateien zu sichern.</string>
+    <string name="brink_link_title">Mit dem iPhone synchronisieren</string>
+    <string name="brink_link_accounts">Apple- und Google-Konten verknüpfen</string>
+    <string name="brink_link_sign_in_both">Melde dich bei Google und Apple an, um deine Brink-Mediathek mit dem iPhone zu teilen.</string>
+    <string name="brink_link_open_iphone">Konten verknüpft. Öffne auf deinem iPhone die Kontoeinstellungen von Brink und wähle „Mit Android synchronisieren“.</string>
+    <string name="brink_link_already_linked">Eines dieser Konten ist bereits mit einer Mediathek verknüpft. Trenne diese Verknüpfung, bevor du ein anderes Konto auswählst.</string>
+    <string name="brink_link_unavailable">Brink konnte deine Mediathek-Verknüpfung nicht prüfen. Versuche es erneut, wenn du online bist.</string>
+    <string name="brink_link_disconnect">Mediathek-Verknüpfung trennen</string>
+    <string name="brink_link_disconnect_detail">Android und iPhone tauschen keine Änderungen mehr aus. Deine gespeicherten Mediatheken und Sicherungen bleiben verfügbar.</string>
+    <string name="brink_link_apple_account">Apple Account</string>
+    <string name="brink_link_apple_signed_in">Mit Apple angemeldet</string>
+    <string name="brink_link_checking_apple">Apple-Anmeldung wird geprüft…</string>
+    <string name="brink_link_verify_apple">Apple-Anmeldung prüfen</string>
+</resources>

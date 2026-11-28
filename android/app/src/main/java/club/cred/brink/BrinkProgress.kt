@@ -135,6 +135,27 @@ class BrinkProgress(context: Context) {
             checkpoint = true, mirrorDocument = false)
     }
 
+    internal fun forEachLinkedResume(action: (ListeningEntry) -> Unit) = BrinkStorage.transaction(app) {
+        currentMeta()
+        val completed = completedIds()
+        BrinkStorage.progressTables(app, write = false) { db ->
+            BrinkProgressTable.forEachResume(db) { if (it.episodeId !in completed) action(it) }
+        }
+    }
+
+    internal fun acceptLinkedResume(id: String, position: Long, playedAt: Long) = BrinkStorage.transaction(app) {
+        val meta = currentMeta()
+        if (id in completedIds()) return@transaction
+        val previous = BrinkStorage.progressTables(app, write = false) { BrinkProgressTable.resume(it, id) }
+        if (playedAt <= (previous?.lastPlayedAt ?: -1)) return@transaction
+        cached = null
+        BrinkStorage.progressTables(app, write = true, publish = true) { db ->
+            val entry = ListeningEntry(id, position, previous?.listenedMs ?: 0, playedAt)
+            BrinkProgressTable.record(db, entry, BrinkProgressTable.historyHead(db) == id)
+            BrinkProgressTable.setMeta(db, meta.copy(revision = meta.revision + 1))
+        }
+    }
+
     private data class Key(val database: Long, val epoch: Long, val revision: Long)
     private class Loaded(val key: Key, val snapshot: ListeningSnapshot) { val revision get() = key.revision }
 

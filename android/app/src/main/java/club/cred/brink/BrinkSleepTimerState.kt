@@ -42,7 +42,9 @@ object BrinkSleepStore {
     }
     fun settings(context: Context): BrinkSleepSettings {
         val raw = prefs(context).getString("sleepSettings", null) ?: return BrinkSleepSettings()
-        val value = JSONObject(raw)
+        return decodeSettings(JSONObject(raw))
+    }
+    internal fun decodeSettings(value: JSONObject): BrinkSleepSettings {
         for (key in listOf("autoRestart", "shakeToRestart")) require(!value.has(key) || value.get(key) is Boolean)
         fun count(key: String, default: Int): Int {
             if (!value.has(key)) return default
@@ -52,11 +54,12 @@ object BrinkSleepStore {
         return BrinkSleepSettings(value.optBoolean("autoRestart"), value.optBoolean("shakeToRestart"),
             count("customMinutes", 30), count("episodeCount", 1), count("chapterCount", 1)).validated()
     }
+    internal fun encodeSettings(value: BrinkSleepSettings): JSONObject = JSONObject()
+        .put("autoRestart", value.autoRestart).put("shakeToRestart", value.shakeToRestart)
+        .put("customMinutes", value.customMinutes).put("episodeCount", value.episodeCount).put("chapterCount", value.chapterCount)
+
     fun saveSettings(context: Context, value: BrinkSleepSettings) {
-        value.validated()
-        check(prefs(context).edit().putString("sleepSettings", JSONObject().put("autoRestart", value.autoRestart)
-            .put("shakeToRestart", value.shakeToRestart).put("customMinutes", value.customMinutes)
-            .put("episodeCount", value.episodeCount).put("chapterCount", value.chapterCount).toString()).commit())
+        check(prefs(context).edit().putString("sleepSettings", encodeSettings(value.validated()).toString()).commit())
     }
     fun startMinutes(context: Context, minutes: Int) = BrinkStorage.transaction(context) {
         require(minutes in 1..240)

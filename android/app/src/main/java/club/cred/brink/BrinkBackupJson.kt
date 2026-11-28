@@ -11,7 +11,13 @@ import java.security.MessageDigest
 
 /** Streaming v1 JSON with explicit heap-safe entity and lexical bounds. Limits reject, never prune. */
 internal object BrinkBackupJson {
+    /** Largest file Brink transfers to or from Google Drive. Drive copies are gzip-compressed. */
     const val MAX_BYTES = 20 * 1024 * 1024
+    /**
+     * Largest uncompressed backup Brink stages on the phone. Files are streamed and parsed record by record into SQLite,
+     * so this bounds cache storage, not memory.
+     */
+    const val MAX_PREPARED_BYTES = 64 * 1024 * 1024
     const val MAX_ENTITY_CHARS = 2 * 1024 * 1024
     const val MAX_METADATA_CHARS = 4 * 1024 * 1024
     private const val MAX_NODES = 100_000
@@ -58,30 +64,62 @@ internal object BrinkBackupJson {
         JsonWriter(CharLimitWriter(text, MAX_ENTITY_CHARS)).use { writeValue(it, value) }
         return text.toString()
     }
-    fun copy(input: InputStream, output: OutputStream, maxBytes: Long = MAX_BYTES.toLong(), checkActive: () -> Unit = {}): Long {
+    internal fun tooLarge(maximum: Long) =
+        "Your library exceeds the ${maximum / (1024 * 1024)} MiB backup limit. Your saved library has not changed."
+
+    private val GZIP_MAGIC = byteArrayOf(0x1f, 0x8b.toByte())
+
+    /** Gzip-compressed Drive copies and plain JSON both restore; the first two bytes tell them apart. */
+    fun decoded(input: InputStream): InputStream {
+        val buffered = BufferedInputStream(input)
+        buffered.mark(2)
+        val head = ByteArray(2)
+        var read = 0
+        while (read < 2) { val count = buffered.read(head, read, 2 - read); if (count < 0) break; read += count }
+        buffered.reset()
+        return if (read == 2 && head.contentEquals(GZIP_MAGIC)) java.util.zip.GZIPInputStream(buffered, 8192) else buffered
+    }
+
+    /** Writes a gzip copy of [source] into [target]; returns its length. */
+    fun gzip(source: File, target: File, maxBytes: Long = MAX_BYTES.toLong(), checkActive: () -> Unit = {}): Long {
+        source.inputStream().use { input ->
+            ByteLimitOutputStream(target.outputStream(), maxBytes).use { raw ->
+                java.util.zip.GZIPOutputStream(raw, 8192).use { copy(input, it, MAX_PREPARED_BYTES.toLong(), checkActive) }
+            }
+        }
+        return target.length()
+    }
+
+    fun copy(input: InputStream, output: OutputStream, maxBytes: Long = MAX_PREPARED_BYTES.toLong(), checkActive: () -> Unit = {}): Long {
         val buffer = ByteArray(8192); var bytes = 0L
         while (true) {
             checkActive()
             val count = input.read(buffer); if (count < 0) break
             bytes += count
-            require(bytes <= maxBytes) { "Your library exceeds the 20 MiB backup limit. Your saved library has not changed." }
+            require(bytes <= maxBytes) { tooLarge(maxBytes) }
             output.write(buffer, 0, count)
         }
         return bytes
     }
-    fun md5(file: File): String {
-        val digest = MessageDigest.getInstance("MD5")
+    fun md5(file: File): String = digest(file, "MD5")
+    fun digest(file: File, algorithm: String, checkActive: () -> Unit = {}): String {
+        val digest = MessageDigest.getInstance(algorithm)
         file.inputStream().use { input ->
             val buffer = ByteArray(8192)
-            while (true) { val count = input.read(buffer); if (count < 0) break; digest.update(buffer, 0, count) }
+            while (true) {
+                checkActive()
+                val count = input.read(buffer)
+                if (count < 0) break
+                digest.update(buffer, 0, count)
+            }
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
-    class ByteLimitOutputStream(out: OutputStream, private val maximum: Long = MAX_BYTES.toLong()) : FilterOutputStream(out) {
+    class ByteLimitOutputStream(out: OutputStream, private val maximum: Long = MAX_PREPARED_BYTES.toLong()) : FilterOutputStream(out) {
         private var count = 0L
         override fun write(value: Int) { reserve(1); out.write(value) }
         override fun write(bytes: ByteArray, offset: Int, length: Int) { reserve(length); out.write(bytes, offset, length) }
-        private fun reserve(bytes: Int) { count += bytes; require(count <= maximum) { "Your library exceeds the 20 MiB backup limit. Your saved library has not changed." } }
+        private fun reserve(bytes: Int) { count += bytes; require(count <= maximum) { tooLarge(maximum) } }
     }
     private class CharLimitWriter(private val target: Writer, private val maximum: Int) : Writer() {
         private var count = 0

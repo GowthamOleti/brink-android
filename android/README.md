@@ -14,8 +14,8 @@ Native Jetpack Compose app using the official Material 3 Expressive theme and co
 - Device-local follows, likes, played state, timestamp bookmarks with notes, editable playlists with ordering and playback, listening history, statistics, and resume positions.
 - Publisher transcripts (JSON, VTT, SRT, plain text), transcript search and seeking, inline and external JSON chapters.
 - Import subscriptions from OPML and audio from Android's file picker.
-- Portable library backup/restore with format, type, reference, and URL validation before changes. Backups include catalog, subscriptions, likes, playlists, queue, bookmarks, progress, profile, saved news, and preferences. Downloaded and imported audio files are separate and are not embedded in the backup.
-- Google Drive authorization, backup discovery, manual backup/restore, optional daily WorkManager backups, Wi-Fi-only scheduling, last-success/error status, and account disconnection. Restore is also available from the welcome screen.
+- Portable library backup/restore with format, type, reference, and URL validation before changes. Audio bytes stay separate from the portable library file.
+- Google sign-in with automatic Drive recovery on a fresh phone, versioned backups, and opt-in backup of imported audio. Phone builds configured for Brink Google sync also synchronize the library between devices.
 - System dark mode, monochrome surfaces with artwork-derived show, carousel and player colours, haptic preference, playback preferences, and mobile-data download preference.
 
 All app controls are native Material 3 components. No WebView wrapper is used.
@@ -24,7 +24,7 @@ All app controls are native Material 3 components. No WebView wrapper is used.
 
 Podcast metadata/audio/transcripts are supplied by publishers; availability varies by show. A transcript or chapter panel reports when the publisher provides none. The bundled 36 episodes provide a starter/offline metadata catalog; live search and refreshed feeds enrich that same durable catalog.
 
-Google Drive replaces iCloud for Android recovery snapshots. Library storage remains local so listening and browsing saved data work offline. Drive is a backup store, not a shared podcast-content backend or a live cross-device sync database. The existing Brink Worker still accepts Apple identity tokens; Google Drive authorization does not authenticate against it. Google Play billing, push delivery registration, AI-generated transcripts/summaries, and platform-specific iOS features remain separate work. Complete iOS feature parity and production readiness are not yet verified.
+Library storage remains local so listening and browsing saved data work offline. Google Drive holds Android recovery versions and explicitly backed up imported audio. The Brink Worker verifies Google identity separately and coordinates the latest Android library generation. Google Play billing, push delivery registration, AI-generated transcripts/summaries, and platform-specific iOS features remain separate work. Complete iOS feature parity and production readiness are not yet verified.
 
 ## Google Drive setup
 
@@ -54,23 +54,61 @@ Android episode IDs and saved progress are preserved. Downloads can be fetched
 again. Smart playlist rules, platform-specific settings, and imported audio
 files require separate setup. OPML is still available for subscriptions alone.
 
-### Sign in with Google
+### Google sign-in and library sync
 
-Sign-in is the first onboarding page and is optional. It is also on Profile and Library Backup. Brink has no backend, so sign-in uses the same on-device `AuthorizationClient` as Drive. It requests `openid email profile` with Google's account chooser. Then it reads the name, email and avatar from Google's userinfo endpoint. The access token is discarded. Only the profile is kept, on this phone and excluded from Android system backup. Drive consent is asked for separately, for the signed-in account, when backup is connected. Signing in with a different account than the connected Drive account is refused. Signing out forgets the account, stops automatic backups and revokes Brink's Google grant. The local library and Drive snapshots are kept.
+Builds configured with a Web OAuth client ID (`brinkGoogleSyncClientId`) sign in
+with Credential Manager and a Worker-verified Google ID token. Builds without one
+(every local debug and `benchmark` build) sign in on the device instead: Google's
+AuthorizationClient grants `openid email profile` to the Android OAuth client for
+the installed package and signing SHA-1, and Brink reads the profile from Google's
+userinfo endpoint. That identity only names the account on the phone and
+preselects it for Drive; it creates no sync session, so cross-device library sync
+stays off, while Drive backup, restore and fresh-install recovery work.
+Either way, sign-in does not request Drive access or enable backups. To use Drive-backed library
+sync or restore, connect Drive separately from Library Backup with the same Google
+account. A fresh install with the same account checks for an existing library
+before publishing anything. The build and Worker require a matching Web OAuth
+client in the same Cloud project:
 
-This needs no Web client ID, ID token or server, only the Android OAuth client described below. Until that client is registered for the build's package and signing SHA-1, Google returns `DEVELOPER_ERROR`. The app shows that as a setup message.
+1. Configure the existing Brink sync Worker with the Web client ID in
+   `GOOGLE_SYNC_CLIENT_IDS`. Apply the additive `0005_google_sync.sql` migration
+   from the Worker repository and deploy the matching Worker.
+2. Build the phone app with `-PbrinkGoogleSyncClientId=<web-client-id>`. This public
+   client ID must match the Worker audience. Keep the Android OAuth client for
+   the actual installed signing certificate and Drive API enabled.
+3. Verify sign-in, the Drive grant, a second Android install, offline conflicts,
+   account switching, token expiration, and a transfer with imported audio
+   against the configured environment.
 
-See [Google authorization setup](https://developer.android.com/identity/authorization), [private app storage](https://developers.google.com/workspace/drive/api/guides/appdata), and [Drive account lookup scopes](https://developers.google.com/workspace/drive/api/reference/rest/v3/about/get).
+Brink stores its device session in Android Keystore-encrypted storage outside
+Android backup. The Worker stores the current Drive generation and publication
+receipts. Android checks for changes when open and schedules background sync for
+local edits. It merges independent edits using the last synced generation and
+publishes only if the cloud version it read is still current. Playback and
+device-local edits remain available offline. If both phones change the same
+field, the applying phone's edit generally takes precedence and recovery
+versions remain available. Apple sign-in and iOS library synchronization use
+their existing account and storage paths.
 
 ### Backup and restore behavior
 
-Connecting discovers existing recovery points and never automatically uploads the starter library. Back up now creates an immutable JSON snapshot, verifies Drive's size and MD5 transfer checksum, and then attempts to retain the latest three snapshots. Cleanup failures retain extra recovery points. Downloads also verify size/checksum, enforce a 20 MB limit, and validate the complete library document before restoration writes. MD5 detects transfer corruption; it is not an authenticity signature. This is ordinary private Google Drive storage, with no app-managed end-to-end encryption.
+Versioned library files remain in private Drive app storage. Brink verifies the
+file's size and transfer checksum and retains recent verified generations per
+installation. A user can also export a portable library file or restore a chosen
+older version. Library versions include the catalog, follows, likes, folders,
+playlists, bookmarks, Up Next, history, resume points, detailed listening
+statistics, profile, saved news, and portable preferences. Local download
+copies, active timers, and device-specific undo history are installation data.
 
-Backups contain publisher catalog metadata, subscriptions, likes, queue ordering, playlists, timestamp bookmarks and notes, history/resume positions, listening totals, profile/interests, saved news, appearance/haptics, playback effects/speed, and the mobile-data download preference. Audio downloads and imported audio bytes are excluded. Imported audio already on the restoring phone remains accessible in Files. File exports use the same portable format. iOS backup documents are not accepted by this Android format.
-
-A Drive restore asks for confirmation and **replaces** the local library/profile/preferences. This differs from iOS's additive file restore. Export a file copy before replacing an existing library. Drive snapshots do not reconcile concurrent edits, restore paid entitlements, or transfer iCloud data. Multiple active phones can each contribute snapshots; this does not constitute live sync.
-
-Automatic backups are opt-in, default to unmetered networks, and run approximately daily subject to battery/network conditions and Android scheduling. Workers reacquire authorization without opening UI. If consent is needed, Library Backup reports that the account must reconnect. Disconnect revokes the app's Google access and cancels scheduled backups while preserving local data and existing cloud snapshots.
+**Back up imported audio** is off until the user enables it in Library Backup.
+Audio is streamed separately from the library, reused across versions by content,
+and SHA-256 verified before restore. Portable exports omit audio bytes. Versions
+without the feature remain readable. Disabling new audio uploads keeps previously
+verified blobs available to recovery versions. Local artwork picked for an
+imported file is device-specific. Library snapshots currently have a 20 MiB limit,
+and a single imported audio file can be up to 2 GiB. Google Drive storage limits
+and connection scheduling also apply. Offline edits survive reinstall only after
+another device or the cloud has received them.
 
 ## Remaining work before release
 
@@ -155,3 +193,18 @@ Bulk episode actions, smart playlists and show folders are implemented with boun
 
 
 10 November backend-free continuation: four bookmark contexts, declared media MIME/publisher links, clip aspect ratios, background file cleanup, portable OPML lists and incremental full imports, partial per-app languages, local reminders/settings, more Tasker actions, Automotive setup and expanded Wear playback/browsing/handoff/Tile/complication support. See [implementation and verification receipt](../docs/ANDROID_ON_DEVICE_PARITY_2026_11_10.md). 916 host tests and all four target lint/build checks passed; real low-memory-device and UI acceptance remain manual.
+
+### Link an iPhone library
+
+In **Library Backup**, sign in to Google, select **Sync with iPhone**, sign
+in with Apple, and link the two accounts. On iPhone, open **Account → Sync
+with Android** and confirm that same Apple account. The Worker must have the
+Apple browser sign-in configuration, Google OAuth audience and linked-library
+migration deployed.
+
+The shared library carries follows, likes, manual folders and playlists,
+bookmarks, Up Next and playback resume positions. It uses both
+devices’ existing libraries as initial input. The phones apply changes on
+their next sync pass. iPhone also checks on foreground return or **Sync now**.
+Full played history, detailed stats, smart rules, platform settings and imported
+audio remain in the existing platform storage and recovery systems.

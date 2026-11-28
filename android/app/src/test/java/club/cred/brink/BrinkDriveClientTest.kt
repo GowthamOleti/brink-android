@@ -164,4 +164,25 @@ class BrinkDriveClientTest {
         val result = runCatching { client.upload(JSONObject().put("large", "x".repeat(BrinkDriveClient.MAX_BYTES))) }
         assertTrue(result.exceptionOrNull() is IllegalArgumentException)
     }
+
+    @Test fun retentionKeepsTheNewestThreeAndOneVersionPerDayForAWeek() {
+        fun at(id: String, time: String) = DriveBackup(id, time, 10, "0".repeat(32), cohort)
+        val owned = listOf(
+            at("nov27_10", "2026-11-27T10:00:00Z"), at("nov27_11", "2026-11-27T11:00:00Z"), at("nov27_12", "2026-11-27T12:00:00Z"),
+            at("nov27_13", "2026-11-27T13:00:00Z"), at("nov27_14", "2026-11-27T14:00:00Z"),
+            at("nov26_08", "2026-11-26T08:00:00Z"), at("nov26_22", "2026-11-26T22:00:00Z"),
+            at("nov25", "2026-11-25T09:00:00Z"), at("nov21", "2026-11-21T09:00:00Z"), at("nov20", "2026-11-20T09:00:00Z"),
+        )
+        assertEquals(setOf("nov27_11", "nov27_10", "nov26_08", "nov20"), BrinkDriveClient.prunable(owned.shuffled()).map { it.id }.toSet())
+        // Sync generations keep only their newest copies.
+        assertEquals(listOf("nov25", "nov21", "nov20"), BrinkDriveClient.prunable(owned, newest = 7, days = 0).map { it.id })
+        assertTrue(BrinkDriveClient.prunable(emptyList()).isEmpty())
+    }
+
+    @Test fun changeTriggeredBackupsAreRequestedAtMostOncePerWindow() {
+        val window = java.util.concurrent.TimeUnit.MINUTES.toMillis(BrinkDriveBackup.SOON_DELAY_MINUTES)
+        assertTrue(BrinkDriveBackupTrigger.shouldRequest(now = 5, last = Long.MIN_VALUE))
+        assertFalse(BrinkDriveBackupTrigger.shouldRequest(now = 1_000 + window - 1, last = 1_000))
+        assertTrue(BrinkDriveBackupTrigger.shouldRequest(now = 1_000 + window, last = 1_000))
+    }
 }

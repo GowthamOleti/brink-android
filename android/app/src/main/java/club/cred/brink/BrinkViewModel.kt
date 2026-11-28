@@ -121,6 +121,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private val progressStore by lazy { BrinkProgress(application) }
     private val playbackStore by lazy { BrinkPlaybackStore(application) }
     private var pendingBackup: BrinkPreparedBackup? = null
+    private var pendingBackupOwner: (() -> Unit)? = null
     private var pendingIphoneBackup: BrinkIphoneLibraryBackup? = null
     private var iphonePreviewJob: Job? = null
     private var backupPreviewGeneration = 0L
@@ -2679,11 +2680,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             message("Library backup exported. Imported audio files stay on this device.")
         } finally { withContext(Dispatchers.IO + NonCancellable) { prepared.close() } }
     } }
-    internal fun previewBackup(prepared: BrinkPreparedBackup) {
+    internal fun previewBackup(prepared: BrinkPreparedBackup, checkOwner: (() -> Unit)? = null) {
         check(!mutableState.value.restoring) { "Wait for the current restore to finish" }
         ++backupPreviewGeneration
         if (pendingBackup !== prepared) releaseBackupPreviews()
         pendingBackup = prepared
+        pendingBackupOwner = checkOwner
         mutableState.update { it.copy(pendingRestore = prepared.preview) }
     }
     fun cancelRestore() {
@@ -2694,6 +2696,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private fun releaseBackupPreviews() {
         val files = listOfNotNull(pendingBackup, pendingIphoneBackup)
         pendingBackup = null
+        pendingBackupOwner = null
         pendingIphoneBackup = null
         for (file in files) BrinkPersistenceExecutor.submit { file.close() }
     }
@@ -2738,14 +2741,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun confirmRestore() {
         val preview = mutableState.value.pendingRestore ?: return
         val document = pendingBackup
+        val checkOwner = pendingBackupOwner
         val iphone = pendingIphoneBackup
         pendingBackup = null
+        pendingBackupOwner = null
         pendingIphoneBackup = null
         ++backupPreviewGeneration
         mutableState.update { it.copy(pendingRestore = null) }
         work {
             try {
-                restoreBackup(document, recovery = preview.recovery, iphone = iphone)
+                restoreBackup(document, recovery = preview.recovery, iphone = iphone, checkOwner = checkOwner)
                 if (iphone != null) mutableState.update { it.copy(iphoneImportRevision = it.iphoneImportRevision + 1) }
             } finally {
                 withContext(Dispatchers.IO + NonCancellable) {
@@ -2755,11 +2760,96 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+    internal val canCheckCloud: Boolean get() = mutableState.value.let { it.loaded && !it.loadFailed }
+    internal val canApplyCloud: Boolean get() = mutableState.value.let {
+        canCheckCloud && !it.restoring && it.pendingRestore == null && !it.bulkWorking && controller?.playWhenReady == false
+    }
+    internal suspend fun canAutomaticallyRecover(): Boolean {
+        val state = mutableState.value
+        if (state.followed.isNotEmpty() || state.liked.isNotEmpty() || state.playlists.isNotEmpty() ||
+            state.bookmarks.isNotEmpty() || state.queue.isNotEmpty() || state.folders.isNotEmpty() ||
+            state.smartPlaylists.isNotEmpty() || state.shows.any { it.id == "local-files" }) return false
+        return withContext(Dispatchers.IO) {
+            val extras = BrinkStorage.preferences(getApplication(), "brink-extras")
+            val progress = progressStore.snapshot()
+            !extras.getBoolean("onboardingComplete", false) && progress.resumes.isEmpty() && progress.completed.isEmpty() &&
+                extras.getString("savedArticles", "[]") == "[]"
+        }
+    }
+
+    internal suspend fun refreshLinkedLibrary() {
+        if (canCheckCloud && !mutableState.value.restoring) {
+            readPreferences(force = true)
+        }
+    }
+
+    /** A linked queue changes only the pending tail and leaves the selected item and playhead alone. */
+    internal suspend fun applyLinkedQueue(expected: List<String>, shared: List<String>): Boolean {
+        if (!canApplyCloud) return false
+        val player = controller ?: return false
+        val epoch = BrinkStorage.restoreEpoch()
+        val intent = playIntentGeneration
+        val before = BrinkPersistenceExecutor.submit { playbackStore.snapshot() }.awaitDurably()
+        val localFiles = before.queue.filter { it.startsWith("file-") }
+        val target = (shared + localFiles).distinct().filterNot { it == before.currentId }
+        if (before.queue == target || before.queue != expected) return true
+        val episodes = readEpisodePreviews(target)
+        if (episodes.map(Episode::id) != target) return false
+        if (controller !== player || epoch != BrinkStorage.restoreEpoch() || intent != playIntentGeneration || !canApplyCloud) return false
+        if (player.currentMediaItem == null) {
+            val applied = BrinkPersistenceExecutor.submit {
+                BrinkStorage.transaction(getApplication()) {
+                    val latest = playbackStore.snapshot()
+                    if (epoch != BrinkStorage.restoreEpoch() || BrinkStorage.restoring ||
+                        latest.currentId != null || latest.queue != expected) return@transaction false
+                    playbackStore.detachedQueue(target)
+                    true
+                }
+            }.awaitDurably()
+            if (applied) refreshDetachedQueue()
+            return applied
+        }
+        val start = player.currentMediaItemIndex + 1
+        val pending = (start until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+        if (pending != expected || player.currentMediaItem?.mediaId != before.currentId) return false
+        player.replaceMediaItems(start, player.mediaItemCount, episodes.map(::mediaItem))
+        // The playback service owns active timeline persistence. Retain the linked
+        // projection until the service's committed queue confirms the replacement.
+        return withTimeoutOrNull(3_000) {
+            while (true) {
+                if (epoch != BrinkStorage.restoreEpoch() || intent != playIntentGeneration) return@withTimeoutOrNull false
+                val saved = BrinkPersistenceExecutor.submit { playbackStore.snapshot() }.awaitDurably()
+                if (saved.queue == target) return@withTimeoutOrNull true
+                delay(50)
+            }
+            @Suppress("UNREACHABLE_CODE")
+            false
+        } ?: false
+    }
+
+    /** A cloud transfer is already holding the account/restore lock. */
+    internal suspend fun applyCloudVersion(prepared: BrinkPreparedBackup, revision: Long, onCommit: () -> Unit) {
+        check(canApplyCloud) { "Pause playback to apply your Google library" }
+        restoreBackupLocked(prepared, recovery = false, iphone = null, expectedRevision = revision, onCommit = onCommit)
+    }
+
     private suspend fun restoreBackup(
         prepared: BrinkPreparedBackup?,
         recovery: Boolean,
         iphone: BrinkIphoneLibraryBackup?,
+        checkOwner: (() -> Unit)? = null,
     ) = BrinkDriveBackup.mutex.withLock {
+        checkOwner?.invoke()
+        restoreBackupLocked(prepared, recovery, iphone)
+    }
+
+    private suspend fun restoreBackupLocked(
+        prepared: BrinkPreparedBackup?,
+        recovery: Boolean,
+        iphone: BrinkIphoneLibraryBackup?,
+        expectedRevision: Long? = null,
+        onCommit: (() -> Unit)? = null,
+    ) {
         bulkJob?.cancel()
         ++collectionEditGeneration
         mutableState.update { it.copy(restoring = true) }
@@ -2771,7 +2861,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             stopSearch(); searchJob?.cancelAndJoin(); transcriptJob?.cancelAndJoin(); chapterJob?.cancelAndJoin(); repository.clearDirectoryCache(); refreshedShows.clear(); closeShowExcept()
             BrinkPersistenceExecutor.submit { Unit }.awaitDurably()
             catalogMutex.withLock {
-                if (!recovery && iphone == null) withContext(Dispatchers.IO) { requireNotNull(prepared).verify() }
+                if (!recovery && iphone == null) withContext(Dispatchers.IO) {
+                    requireNotNull(prepared).verify()
+                    if (expectedRevision != null) check(BrinkStorage.googleSyncState(getApplication()).revision == expectedRevision) {
+                        "The library changed while Google sync was preparing. It will retry."
+                    }
+                }
                 if (iphone != null) {
                     check(mutableState.value.loaded && !mutableState.value.loadFailed) {
                         "Recover your saved library before importing from iPhone"
@@ -2788,7 +2883,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     player.pause(); player.clearMediaItems()
                     withTimeout(3000) { while (player.currentMediaItem != null) delay(25) }
                     withContext(Dispatchers.IO + NonCancellable) {
-                        if (iphone == null) BrinkDownloadRepair.invalidateForReplacement(getApplication())
+                        if (iphone == null && expectedRevision == null) BrinkDownloadRepair.invalidateForReplacement(getApplication())
                         if (iphone != null) BrinkStorage.transaction(getApplication()) {
                             currentPosition?.let { (id, position) -> playbackStore.savePosition(id, position) }
                             iphone.merge(getApplication())
@@ -2800,8 +2895,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                                 BrinkAutoQueueStore.clearForReplacement(getApplication())
                             }
                         } else BrinkStorage.transaction(getApplication()) {
+                            if (expectedRevision != null) check(BrinkStorage.googleSyncState(getApplication()).revision == expectedRevision) {
+                                "The library changed while Google sync was preparing. It will retry."
+                            }
                             val backup = requireNotNull(prepared)
-                            val document = backup.metadata
+                            val localFiles = if (expectedRevision == null) null else BrinkLocalAudioRestore.capture(getApplication(), backup)
+                            val document = localFiles?.apply(backup.metadata) ?: backup.metadata
                             BrinkStorage.saveRecoveryPoint(getApplication())
                             backup.replaceCatalog(getApplication())
                             repository.clearFullFeedValidators()
@@ -2818,7 +2917,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             librarySettingsStore.save(document.optJSONObject("librarySettings")?.let { settings ->
                                 BrinkLibrarySettingsCodec.decode(settings) { id -> BrinkCatalogStore.containsShow(getApplication(), id) }
                             } ?: BrinkLibrarySettings())
-                            BrinkQueueHistoryStore.clearForReplacement(getApplication())
+                            if (expectedRevision == null) BrinkQueueHistoryStore.clearForReplacement(getApplication())
+                            document.optJSONObject("sleepSettings")?.let { BrinkSleepStore.saveSettings(getApplication(), BrinkSleepStore.decodeSettings(it)) }
+                            document.optJSONObject("listeningStats")?.let { BrinkListeningStatsStore.write(getApplication(), BrinkListeningStatsCodec.decode(it)) }
                             BrinkShowDisplayStore.restore(getApplication(), document.optJSONObject("showDisplay"))
                             BrinkAutoQueueStore.restoreRules(getApplication(), document.optJSONObject("autoQueue") ?: BrinkAutoQueueStore.encodeRules(BrinkAutoQueueStore.Rules()))
                             showPreferencesStore.restore(document.optJSONObject("showPreferences") ?: JSONObject())
@@ -2832,9 +2933,11 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                                 PlaybackSnapshot(current?.episodeId, queue.filter { it != current?.episodeId }, current?.positionMs ?: 0)
                             }
                             playbackStore.save(playback)
+                            onCommit?.invoke()
                         }
                     }
                     message(when {
+                        onCommit != null -> "Google library restored"
                         iphone != null -> "iPhone library imported"
                         recovery -> "Previous library recovered"
                         else -> "Backup restored. Your previous library can be recovered from Library Backup."

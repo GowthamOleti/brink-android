@@ -24,6 +24,18 @@ android {
         require(castReceiver.isEmpty() || castReceiver.matches(Regex("[0-9A-Fa-f]{8}"))) { "Invalid Brink Cast receiver ID" }
         manifestPlaceholders["brinkCastReceiverId"] = "receiver:$castReceiver"
         manifestPlaceholders["brinkPlatformProfiling"] = "false"
+        val googleSyncClient = providers.gradleProperty("brinkGoogleSyncClientId")
+            .orElse(providers.environmentVariable("BRINK_GOOGLE_SYNC_CLIENT_ID")).orElse("").get().trim()
+        require(googleSyncClient.isEmpty() || googleSyncClient.matches(Regex("[A-Za-z0-9-]+\\.apps\\.googleusercontent\\.com"))) {
+            "Invalid Brink Google sync OAuth Web client ID"
+        }
+        if (providers.gradleProperty("brink.requireReleaseSigning").orNull == "true" ||
+            providers.gradleProperty("brink.requireProductionAuth").orNull == "true") {
+            require(googleSyncClient.isNotEmpty()) {
+                "Production sign-in requires the Google Web OAuth client ID. Set brinkGoogleSyncClientId or BRINK_GOOGLE_SYNC_CLIENT_ID."
+            }
+        }
+        buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"$googleSyncClient\"")
     }
 
     buildTypes {
@@ -63,7 +75,7 @@ android {
         }
     }
 
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     // KSP emits the AppFunctions index as a Java resource. Play needs it in the bundle's assets.
     packaging.resources.excludes += "assets/brink_app_functions.xml"
     // The 3.9 MB variable Google Sans Flex font was deflated in the APK, so the first text draw
@@ -87,6 +99,9 @@ dependencies {
     implementation(libs.androidx.appfunctions)
     ksp(libs.androidx.appfunctions.compiler)
     implementation("com.google.android.gms:play-services-auth:22.0.0")
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
     // QR codes for share links (encoder only; Apache 2.0, notice in assets/licenses/zxing).

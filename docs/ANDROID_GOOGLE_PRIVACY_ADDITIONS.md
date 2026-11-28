@@ -10,9 +10,11 @@ You can use Brink without signing in. If you choose Google sign-in, Google share
 your email address, name and profile picture with Brink. Brink uses these details to
 display your account and to keep your optional Google Drive backup connection linked
 to the same account. These profile details are stored on your device and are excluded
-from Android system backup and device transfer. Brink reads your profile directly
-from Google; it does not send it to a Brink account server. Google access tokens are
-used in memory and are not saved by Brink.
+from Android system backup and device transfer. Brink sends the Google ID token
+to its sign-in service to verify your account. The service derives an account
+identifier and issues a revocable session; it does not store the Google token in
+the account record. Brink keeps its session encrypted on this Android device.
+Separate Google Drive access tokens are used in memory and not saved by Brink.
 
 Brink's use and transfer of information received from Google APIs will adhere to the
 [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
@@ -44,8 +46,9 @@ the phone's copy is managed separately.
 
 ## Disconnecting and deleting data
 
-Signing out removes Brink's saved Google profile from this device, stops automatic
-Drive backups and revokes Brink's Google authorization. Your local podcast library
+Signing out removes Brink's saved Google profile and session from this device,
+stops automatic Drive backups, and attempts to revoke the corresponding session and
+Drive authorization. Signing out does not delete the Brink account. Your local podcast library
 and existing Drive snapshots are retained. Disconnecting Drive likewise stops future
 backups without deleting existing snapshots. You can remove the app's hidden Drive
 data using Google Drive's application-management settings. You can also revoke Brink's

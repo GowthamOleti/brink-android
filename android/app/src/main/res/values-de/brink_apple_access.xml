@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">Wähle die .brinkbackup-Datei, die du in Brink auf dem iPhone exportiert hast.</string>
     <string name="brink_iphone_backup_confirm">Diese iPhone-Mediathek importieren?</string>
     <string name="brink_iphone_backup_summary">Inhalt der Sicherung – Sendungen: %1$d, Folgen: %2$d, Wiedergabelisten: %3$d, Lesezeichen: %4$d. Importierte Einträge werden deiner Mediathek hinzugefügt. Audiodateien kannst du erneut herunterladen.</string>
+    <string name="brink_apple_signed_in">Mit Apple angemeldet</string>
+    <string name="brink_apple_checking_sign_in">Apple-Anmeldung wird geprüft…</string>
+    <string name="brink_apple_check_sign_in">Apple-Anmeldung prüfen</string>
 </resources>

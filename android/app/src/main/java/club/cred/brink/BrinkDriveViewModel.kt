@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicLong
 internal enum class DriveAction { CONNECT, REFRESH, MORE_BACKUPS, BACKUP, RESTORE }
 internal data class DriveState(
     val account: String? = null, val automatic: Boolean = false, val wifiOnly: Boolean = true,
-    val lastBackup: Long = 0, val problem: String? = null, val message: String? = null,
+    val includeAudio: Boolean = false, val lastBackup: Long = 0, val problem: String? = null, val message: String? = null,
     val busy: Boolean = false, val backups: List<DriveBackup> = emptyList(),
     val nextBackupPage: String? = null, val resolution: IntentSenderRequest? = null,
 )
@@ -55,7 +55,7 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
         mutable.update {
             val same = it.account.equals(account, ignoreCase = true)
             it.copy(account = account, automatic = prefs.getBoolean("automatic", false),
-                wifiOnly = prefs.getBoolean("wifiOnly", true), lastBackup = prefs.getLong("lastBackup", 0),
+                wifiOnly = prefs.getBoolean("wifiOnly", true), includeAudio = prefs.getBoolean("importedAudio", false), lastBackup = prefs.getLong("lastBackup", 0),
                 problem = prefs.getString("problem", null),
                 backups = if (same) it.backups else emptyList(),
                 nextBackupPage = it.nextBackupPage.takeIf { same })
@@ -66,8 +66,25 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
         prefs.edit().putBoolean("automatic", enabled).apply(); BrinkDriveBackup.schedule(getApplication())
     }
     fun wifiOnly(enabled: Boolean) {
-        prefs.edit().putBoolean("wifiOnly", enabled).apply(); BrinkDriveBackup.schedule(getApplication())
+        prefs.edit().putBoolean("wifiOnly", enabled).apply()
+        BrinkDriveBackup.schedule(getApplication())
+        BrinkGoogleSync.schedule(getApplication())
     }
+    fun importedAudio(enabled: Boolean) {
+        val account = prefs.getString("account", null) ?: return
+        if (!enabled) prefs.edit().putBoolean("importedAudio", false).apply()
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                BrinkStorage.markGoogleSyncDirty(getApplication())
+                if (enabled && prefs.getString("account", null) == account) {
+                    check(prefs.edit().putBoolean("importedAudio", true).commit())
+                }
+            }
+            BrinkGoogleSync.schedule(getApplication())
+            BrinkGoogleSync.syncSoon(getApplication())
+        }
+    }
+
     fun authorize(action: DriveAction, model: BrinkViewModel, backup: DriveBackup? = null) {
         if (mutable.value.busy) return
         val pageToken = if (action == DriveAction.MORE_BACKUPS) mutable.value.nextBackupPage ?: return else null
@@ -99,10 +116,10 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
     }
     fun failed(error: Exception) {
         pending = null
-        val text = if (error is com.google.android.gms.common.api.ApiException) {
-            "Google authorization failed (${error.statusCode}). Check the Android OAuth client, signing SHA-1, consent screen, and enabled Drive API."
-        } else error.message?.take(220) ?: "Google Drive could not connect. Please retry."
-        mutable.update { it.copy(busy = false, resolution = null, message = text) }
+        val sha1 = if (error is com.google.android.gms.common.api.ApiException &&
+            error.statusCode == com.google.android.gms.common.api.CommonStatusCodes.DEVELOPER_ERROR)
+            BrinkGoogleAccounts.signingSha1(getApplication()) else null
+        mutable.update { it.copy(busy = false, resolution = null, message = BrinkGoogleAccounts.describeDrive(error, sha1)) }
     }
     private suspend fun authorized(result: AuthorizationResult) = BrinkDriveBackup.mutex.withLock {
         val request = pending ?: run { mutable.update { it.copy(busy = false) }; return@withLock }
@@ -119,6 +136,8 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
             val client = BrinkDriveClient(token)
             val email = client.accountEmail()
             checkOwner()
+            withContext(Dispatchers.IO) { BrinkGoogleSync.checkOwner(getApplication(), email) }
+            checkOwner()
             check(request.account == null || request.account.equals(email, ignoreCase = true)) { "Reconnect the selected Google account" }
             if (request.account == null) request.signedIn?.let { signedIn ->
                 check(signedIn.equals(email, ignoreCase = true)) { "Connect Google Drive with $signedIn, the account you signed in with" }
@@ -130,9 +149,7 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                         "Wait for your library to be ready before backing up"
                     }
                     val writer = BrinkDriveClient(token, BrinkDriveBackup.backupCohort(getApplication()))
-                    val prepared = BrinkBackupSnapshot.afterPendingWrites(getApplication())
-                    val saved = try { checkOwner(); writer.upload(prepared) }
-                    finally { withContext(Dispatchers.IO + NonCancellable) { prepared.close() } }
+                    val saved = BrinkDriveBackup.upload(getApplication(), writer, prefs.getBoolean("importedAudio", false), ::checkOwner)
                     prefs.edit().putLong("lastBackup", System.currentTimeMillis()).remove("problem").apply()
                     val page = try { client.backups() }
                     catch (cancelled: CancellationException) { throw cancelled }
@@ -148,7 +165,11 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                     check(mutable.value.backups.any { it == backup }) { "This backup is no longer available. Refresh and retry." }
                     // The download revalidates this exact listing's size and checksum before staging.
                     val document = client.downloadPrepared(getApplication(), backup)
-                    try { checkOwner(); request.library.previewBackup(document) }
+                    try {
+                        BrinkCloudAudio.download(getApplication(), client, document)
+                        checkOwner()
+                        request.library.previewBackup(document, ::checkOwner)
+                    }
                     catch (failure: Throwable) { withContext(Dispatchers.IO + NonCancellable) { document.close() }; throw failure }
                     mutable.update { it.copy(message = "Review the backup before replacing your library") }
                 }
@@ -162,7 +183,13 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                     val page = client.backups()
                     checkOwner()
                     // Connecting only discovers recovery points. It never uploads an empty library.
-                    if (request.account == null) prefs.edit().putString("account", email).remove("problem").apply()
+                    if (request.account == null) {
+                        withContext(Dispatchers.IO) { check(prefs.edit().putString("account", email).remove("problem").commit()) }
+                        // Identity sign-in no longer grants Drive permissions. Schedule only
+                        // after the explicit Drive connection and successful account check.
+                        BrinkDriveBackup.schedule(getApplication())
+                        BrinkGoogleSync.schedule(getApplication())
+                    }
                     mutable.update { it.copy(backups = page.backups, nextBackupPage = page.nextPageToken,
                         message = if (page.backups.isEmpty() && page.nextPageToken == null) "No Brink backup in this Google account yet" else "Google Drive is ready") }
                 }
@@ -181,6 +208,7 @@ internal class BrinkDriveViewModel(application: Application) : AndroidViewModel(
                         .setAccount(Account(account, "com.google")).setScopes(listOf(Scope(BrinkDriveClient.SCOPE))).build()).await()
                     prefs.edit().clear().apply()
                     BrinkDriveBackup.schedule(getApplication())
+                    BrinkGoogleSync.schedule(getApplication())
                     mutable.value = DriveState(message = "Google Drive disconnected. Your cloud backups and local library are kept.")
                 }
             } catch (cancel: CancellationException) { throw cancel }

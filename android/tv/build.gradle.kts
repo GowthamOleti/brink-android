@@ -29,6 +29,7 @@ android {
         targetSdk = 37
         versionCode = 20_000_000 + phoneVersionCode
         versionName = "$phoneVersionName-tv"
+        buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"\"")
 
     }
 
@@ -60,7 +61,7 @@ android {
         }
     }
 
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
 
     lint {
         // Shared phone sources are linted by :app. Here, focus on TV manifest/quality checks.
@@ -71,6 +72,9 @@ android {
 
 dependencies {
     implementation("com.google.android.gms:play-services-auth:22.0.0")
+    implementation("androidx.credentials:credentials:1.5.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     // Keep in step with :app's dependencies: the shared sources compile against all of them.
     implementation("androidx.work:work-runtime-ktx:2.11.1")

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Esegui il backup dell’audio importato</string>
+    <string name="brink_backup_include_audio_detail">Carica i file che importi nel tuo spazio privato su Google Drive. Se disattivi questa opzione, i backup esistenti mantengono le loro copie.</string>
+    <string name="brink_sync_title">Sincronizzazione della libreria con Google</string>
+    <string name="brink_sync_now">Sincronizza ora</string>
+    <string name="brink_sync_off">La sincronizzazione della libreria con Google è disattivata</string>
+    <string name="brink_sync_checking">Ricerca della tua libreria su Google Drive…</string>
+    <string name="brink_sync_waiting">Ci sono modifiche da sincronizzare</string>
+    <string name="brink_sync_wifi">In attesa del Wi-Fi per sincronizzare la libreria</string>
+    <string name="brink_sync_saved">Libreria sincronizzata</string>
+    <string name="brink_sync_restored">Libreria ripristinata da Google Drive</string>
+    <string name="brink_sync_no_backup">Su questo account Google non è ancora salvata una libreria</string>
+    <string name="brink_sync_reconnect">Accedi di nuovo per riprendere la sincronizzazione con Google</string>
+    <string name="brink_sync_failed">Impossibile completare la sincronizzazione con Google. La libreria locale è salvata su questo telefono.</string>
+    <string name="brink_sync_continue_offline">Continua mentre la sincronizzazione è in attesa</string>
+    <string name="brink_backup_cloud_included">Google Drive conserva copie private dei podcast che segui, dei Mi piace, della coda, delle playlist, dei segnalibri, dei progressi e delle statistiche di ascolto, del profilo e delle preferenze. Dopo il ripristino, le note degli episodi vengono recuperate dal feed di ogni podcast e puoi scaricare di nuovo gli episodi. Attiva il backup dell’audio importato per salvare i tuoi file.</string>
+    <string name="brink_link_title">Sincronizza con iPhone</string>
+    <string name="brink_link_accounts">Collega gli account Apple e Google</string>
+    <string name="brink_link_sign_in_both">Accedi con Google e Apple per condividere la libreria Brink con l’iPhone.</string>
+    <string name="brink_link_open_iphone">Account collegati. Sul tuo iPhone, apri le impostazioni dell’account in Brink e scegli «Sincronizza con Android».</string>
+    <string name="brink_link_already_linked">Uno di questi account è già collegato a una libreria. Scollegala prima di scegliere un altro account.</string>
+    <string name="brink_link_unavailable">Brink non è riuscita a verificare il collegamento della libreria. Riprova quando sei online.</string>
+    <string name="brink_link_disconnect">Scollega la libreria</string>
+    <string name="brink_link_disconnect_detail">Android e iPhone non condivideranno più le modifiche. Le librerie e i backup salvati restano disponibili.</string>
+    <string name="brink_link_apple_account">Apple Account</string>
+    <string name="brink_link_apple_signed_in">Accesso effettuato con Apple</string>
+    <string name="brink_link_checking_apple">Verifica dell’accesso con Apple…</string>
+    <string name="brink_link_verify_apple">Verifica l’accesso con Apple</string>
+</resources>

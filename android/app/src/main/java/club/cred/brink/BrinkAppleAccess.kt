@@ -37,6 +37,8 @@ internal data class BrinkAppleAccessState(
     val waitingForBrowser: Boolean = false,
     val busy: Boolean = false,
     @StringRes val message: Int? = null,
+    val libraryLinkId: String? = null,
+    @StringRes val libraryMessage: Int? = null,
 )
 
 internal class BrinkAppleAccessViewModel(application: Application) : AndroidViewModel(application) {
@@ -47,8 +49,10 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     private var session: BrinkAppleSession? = null
     private var pending: BrinkAppleSignIn? = null
     private var loadSession = true
+    private var requestInFlight = false
 
     fun signIn(openBrowser: (Uri) -> Unit) = runRequest {
+        if (session != null || pending != null) return@runRequest
         val random = ByteArray(32).also { SecureRandom().nextBytes(it) }
         val verifier = Base64.encodeToString(random,
             Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
@@ -56,12 +60,12 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
             .joinToString("") { "%02x".format(it) }
         val result = withContext(Dispatchers.IO) { api.start(challenge) }
         val attempt = BrinkAppleSignIn(result.getString("id"), verifier, result.getLong("expiresAt"))
+        require(attempt.expiresAt > System.currentTimeMillis())
+        val authorize = verifiedBrinkAppleAuthorize(result.getString("authorize"), attempt.id)
         withContext(Dispatchers.IO) { vault.saveAttempt(attempt) }
         pending = attempt
         try {
-            openBrowser(Uri.parse(result.getString("authorize")).also {
-                check(it.scheme == "https" && it.host == "appleid.apple.com" && it.path == "/auth/authorize")
-            })
+            openBrowser(authorize)
             mutableState.value = mutableState.value.copy(waitingForBrowser = true, message = null)
         } catch (failure: Exception) {
             clearAttempt()
@@ -69,14 +73,7 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
         }
     }
 
-    fun refresh() = runRequest {
-        if (loadSession) {
-            val (savedSession, savedAttempt) = withContext(Dispatchers.IO) { vault.read() to vault.readAttempt() }
-            session = savedSession
-            pending = savedAttempt
-            mutableState.value = mutableState.value.copy(signedIn = session != null, waitingForBrowser = pending != null)
-            loadSession = false
-        }
+    fun refresh(showLibrary: Boolean = false) = runRequest {
         val attempt = pending
         if (attempt != null) {
             if (attempt.expiresAt <= System.currentTimeMillis()) {
@@ -85,20 +82,98 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
                 return@runRequest
             }
             val authorized = withContext(Dispatchers.IO) { api.complete(attempt) } ?: return@runRequest
-            withContext(Dispatchers.IO) { vault.save(authorized); vault.clearAttempt() }
-            pending = null
+            // Persist the session before removing the attempt. If the process stops between
+            // these writes, hydration prefers the saved session instead of redeeming again.
+            withContext(Dispatchers.IO) { vault.save(authorized) }
             session = authorized
-            mutableState.value = BrinkAppleAccessState(signedIn = true, busy = true)
+            pending = null
+            mutableState.value = mutableState.value.copy(signedIn = true, waitingForBrowser = false, message = null)
+            withContext(Dispatchers.IO) { vault.clearAttempt() }
         }
+        if (showLibrary) refreshLibraryLink()
         val current = session ?: return@runRequest
         if (current.expiresAt <= Instant.now()) {
-            clearSession()
-            mutableState.value = BrinkAppleAccessState(message = R.string.brink_apple_sign_in_expired)
+            expireSession()
             return@runRequest
         }
-        mutableState.value = mutableState.value.copy(signedIn = true)
         val active = withContext(Dispatchers.IO) { api.access(current) }
         mutableState.value = mutableState.value.copy(active = active, message = null)
+    }
+
+    private suspend fun hydrate() {
+        if (!loadSession) return
+        val (savedSession, savedAttempt) = withContext(Dispatchers.IO) { vault.read() to vault.readAttempt() }
+        session = savedSession
+        pending = savedAttempt.takeIf { session == null }
+        if (savedSession != null && savedAttempt != null) withContext(Dispatchers.IO) { vault.clearAttempt() }
+        mutableState.value = mutableState.value.copy(signedIn = session != null, waitingForBrowser = pending != null)
+        loadSession = false
+        if (savedSession != null && savedSession.expiresAt <= Instant.now()) expireSession()
+    }
+
+    private suspend fun expireSession() {
+        clearSession()
+        mutableState.value = mutableState.value.copy(signedIn = false, active = null,
+            message = R.string.brink_apple_sign_in_expired)
+    }
+
+    private suspend fun googleSession(): BrinkGoogleSyncSession? = withContext(Dispatchers.IO) {
+        val context = getApplication<Application>()
+        val email = BrinkGoogleAccounts.email(context) ?: return@withContext null
+        BrinkGoogleSyncSessionStore.read(context)?.takeIf {
+            it.email.equals(email, ignoreCase = true) && it.expiresAt > Instant.now()
+        }
+    }
+
+    private suspend fun refreshLibraryLink() {
+        val google = googleSession()
+        if (google == null) {
+            mutableState.value = mutableState.value.copy(libraryLinkId = null, libraryMessage = null)
+            return
+        }
+        try {
+            val link = BrinkGoogleSyncClient.linkedLibrary(google)
+            mutableState.value = mutableState.value.copy(libraryLinkId = link, libraryMessage = null)
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) {
+            // Do not show another Google account's stale link after account switches.
+            mutableState.value = mutableState.value.copy(libraryLinkId = null, libraryMessage = R.string.brink_link_unavailable)
+        }
+    }
+
+    fun linkLibrary() = runRequest {
+        val apple = session?.takeIf { it.expiresAt > Instant.now() }
+        val google = googleSession()
+        if (apple == null || google == null) {
+            mutableState.value = mutableState.value.copy(libraryMessage = R.string.brink_link_sign_in_both)
+            return@runRequest
+        }
+        try {
+            BrinkLinkedLibrary.invalidate()
+            val link = BrinkGoogleSyncClient.linkApple(google, apple.accessToken)
+            mutableState.value = mutableState.value.copy(libraryLinkId = link, libraryMessage = R.string.brink_link_open_iphone)
+            BrinkGoogleSync.refresh()
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (failure: BrinkGoogleSyncHttp) {
+            mutableState.value = mutableState.value.copy(libraryMessage = when (failure.status) {
+                409 -> R.string.brink_link_already_linked
+                401 -> R.string.brink_link_sign_in_both
+                else -> R.string.brink_link_unavailable
+            })
+        }
+    }
+
+    fun unlinkLibrary(link: String) = runRequest {
+        val google = googleSession() ?: return@runRequest
+        try {
+            BrinkLinkedLibrary.invalidate()
+            val remaining = BrinkGoogleSyncClient.unlinkApple(google, link)
+            mutableState.value = mutableState.value.copy(libraryLinkId = remaining, libraryMessage = null)
+            BrinkGoogleSync.refresh()
+        } catch (cancelled: CancellationException) { throw cancelled }
+        catch (_: Exception) {
+            mutableState.value = mutableState.value.copy(libraryMessage = R.string.brink_link_unavailable)
+        }
     }
 
     fun cancelSignIn() = runRequest {
@@ -115,7 +190,7 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
         val previous = session
         clearAttempt()
         clearSession()
-        mutableState.value = BrinkAppleAccessState()
+        mutableState.value = BrinkAppleAccessState(busy = true)
         if (previous != null) withContext(Dispatchers.IO) { runCatching { api.revoke(previous) } }
     }
 
@@ -125,20 +200,19 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     }
 
     private fun runRequest(action: suspend () -> Unit) {
-        if (mutableState.value.busy) return
+        if (requestInFlight) return
+        requestInFlight = true
         mutableState.value = mutableState.value.copy(busy = true)
         viewModelScope.launch {
             try {
+                hydrate()
                 action()
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
                 val status = (failure as? BrinkAppleAccessFailure)?.status
                 when (status) {
-                    401 -> {
-                        clearSession()
-                        mutableState.value = BrinkAppleAccessState(message = R.string.brink_apple_sign_in_expired)
-                    }
+                    401 -> expireSession()
                     409, 410 -> {
                         clearAttempt()
                         mutableState.value = mutableState.value.copy(waitingForBrowser = false, message = R.string.brink_apple_sign_in_retry)
@@ -149,6 +223,7 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
                     }
                 }
             } finally {
+                requestInFlight = false
                 mutableState.value = mutableState.value.copy(busy = false)
             }
         }
@@ -283,6 +358,15 @@ private class BrinkAppleAccessVault(context: Context) {
             generateKey()
         }
     }
+}
+
+internal fun verifiedBrinkAppleAuthorize(value: String, attemptId: String): Uri {
+    require(Regex("brk_[A-Za-z0-9_-]{43}").matches(attemptId))
+    val uri = Uri.parse(value)
+    require(uri.scheme == "https" && uri.encodedAuthority == "appleid.apple.com" &&
+        uri.encodedPath == "/auth/authorize" && uri.fragment == null &&
+        uri.getQueryParameters("state") == listOf(attemptId))
+    return uri
 }
 
 internal fun Context.openBrinkAppleSignIn(uri: Uri) {

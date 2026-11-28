@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Een back-up maken van geïmporteerde audio</string>
+    <string name="brink_backup_include_audio_detail">Upload geïmporteerde bestanden naar je privéopslag in Google Drive. Bestaande back-ups behouden hun kopieën als je dit uitschakelt.</string>
+    <string name="brink_sync_title">Bibliotheeksynchronisatie met Google</string>
+    <string name="brink_sync_now">Nu synchroniseren</string>
+    <string name="brink_sync_off">Bibliotheeksynchronisatie met Google staat uit</string>
+    <string name="brink_sync_checking">Je bibliotheek wordt gezocht in Google Drive…</string>
+    <string name="brink_sync_waiting">Er wachten wijzigingen op synchronisatie</string>
+    <string name="brink_sync_wifi">Wachten op wifi om je bibliotheek te synchroniseren</string>
+    <string name="brink_sync_saved">Bibliotheek gesynchroniseerd</string>
+    <string name="brink_sync_restored">Bibliotheek hersteld vanuit Google Drive</string>
+    <string name="brink_sync_no_backup">Er is nog geen bibliotheek opgeslagen in dit Google-account</string>
+    <string name="brink_sync_reconnect">Log opnieuw in om de Google-synchronisatie te hervatten</string>
+    <string name="brink_sync_failed">Synchronisatie met Google kon niet worden voltooid. Je lokale bibliotheek is opgeslagen op deze telefoon.</string>
+    <string name="brink_sync_continue_offline">Doorgaan terwijl de synchronisatie wacht</string>
+    <string name="brink_backup_cloud_included">Google Drive bewaart privékopieën van je gevolgde podcasts, likes, wachtrij, afspeellijsten, bladwijzers, luistervoortgang en -statistieken, profiel en voorkeuren. Na herstel worden afleveringsnotities opgehaald uit de feed van elke podcast en kun je afleveringen opnieuw downloaden. Schakel back-ups van geïmporteerde audio in om je eigen bestanden te bewaren.</string>
+    <string name="brink_link_title">Synchroniseren met iPhone</string>
+    <string name="brink_link_accounts">Apple- en Google-accounts koppelen</string>
+    <string name="brink_link_sign_in_both">Log in met Google en Apple om je Brink-bibliotheek met je iPhone te delen.</string>
+    <string name="brink_link_open_iphone">Accounts gekoppeld. Open de accountinstellingen van Brink op je iPhone en kies ‘Synchroniseren met Android’.</string>
+    <string name="brink_link_already_linked">Een van deze accounts is al gekoppeld aan een bibliotheek. Verbreek die koppeling voordat je een ander account kiest.</string>
+    <string name="brink_link_unavailable">Brink kon je bibliotheekkoppeling niet controleren. Probeer het opnieuw wanneer je online bent.</string>
+    <string name="brink_link_disconnect">Bibliotheekkoppeling verbreken</string>
+    <string name="brink_link_disconnect_detail">Android en iPhone delen geen wijzigingen meer. Je opgeslagen bibliotheken en back-ups blijven beschikbaar.</string>
+    <string name="brink_link_apple_account">Apple Account</string>
+    <string name="brink_link_apple_signed_in">Ingelogd met Apple</string>
+    <string name="brink_link_checking_apple">Aanmelding met Apple controleren…</string>
+    <string name="brink_link_verify_apple">Aanmelding met Apple controleren</string>
+</resources>

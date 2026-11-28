@@ -53,6 +53,7 @@ internal object BrinkCatalogStore {
     }
     private fun digest(value: String) = hex(MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8)))
     private fun showKey(id: String) = PREFIX + "show/" + digest(id)
+    internal val localFilesRecord: String by lazy { showKey("local-files") }
     private fun episodeKey(slot: String, id: String) = PREFIX + "episode/" + slot + "/" + digest(id)
     private fun previewKey(slot: String, id: String) = PREFIX + "preview/" + slot + "/" + digest(id)
     private fun indexKey(id: String) = PREFIX + "index/" + digest(id)

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Копировать импортированное аудио</string>
+    <string name="brink_backup_include_audio_detail">Загружайте импортированные файлы в своё закрытое хранилище Google Диска. Если отключить эту функцию, копии файлов в существующих резервных копиях сохранятся.</string>
+    <string name="brink_sync_title">Синхронизация медиатеки с Google</string>
+    <string name="brink_sync_now">Синхронизировать сейчас</string>
+    <string name="brink_sync_off">Синхронизация медиатеки с Google отключена</string>
+    <string name="brink_sync_checking">Поиск вашей медиатеки на Google Диске…</string>
+    <string name="brink_sync_waiting">Есть изменения, ожидающие синхронизации</string>
+    <string name="brink_sync_wifi">Ожидание Wi-Fi для синхронизации медиатеки</string>
+    <string name="brink_sync_saved">Медиатека синхронизирована</string>
+    <string name="brink_sync_restored">Медиатека восстановлена с Google Диска</string>
+    <string name="brink_sync_no_backup">В этом аккаунте Google пока нет сохранённой медиатеки</string>
+    <string name="brink_sync_reconnect">Войдите снова, чтобы возобновить синхронизацию с Google</string>
+    <string name="brink_sync_failed">Не удалось завершить синхронизацию с Google. Локальная медиатека сохранена на этом телефоне.</string>
+    <string name="brink_sync_continue_offline">Продолжить, пока синхронизация не завершена</string>
+    <string name="brink_backup_cloud_included">Google Диск хранит закрытые копии ваших подписок на подкасты, отметок «Нравится», очереди, плейлистов, закладок, прогресса и статистики прослушивания, профиля и настроек. После восстановления заметки к выпускам загружаются из ленты каждого подкаста, а сами выпуски можно скачать заново. Включите резервное копирование импортированного аудио, чтобы сохранить свои файлы.</string>
+    <string name="brink_link_title">Синхронизация с iPhone</string>
+    <string name="brink_link_accounts">Связать аккаунты Apple и Google</string>
+    <string name="brink_link_sign_in_both">Войдите через Google и Apple, чтобы открыть свою медиатеку Brink на iPhone.</string>
+    <string name="brink_link_open_iphone">Аккаунты связаны. На iPhone откройте настройки аккаунта в Brink и выберите «Синхронизация с Android».</string>
+    <string name="brink_link_already_linked">Один из этих аккаунтов уже связан с медиатекой. Удалите эту связь, прежде чем выбрать другой аккаунт.</string>
+    <string name="brink_link_unavailable">Brink не удалось проверить связь с медиатекой. Повторите попытку, когда подключитесь к интернету.</string>
+    <string name="brink_link_disconnect">Разорвать связь с медиатекой</string>
+    <string name="brink_link_disconnect_detail">Android и iPhone перестанут обмениваться изменениями. Сохранённые медиатеки и резервные копии останутся доступны.</string>
+    <string name="brink_link_apple_account">Аккаунт Apple</string>
+    <string name="brink_link_apple_signed_in">Выполнен вход через Apple</string>
+    <string name="brink_link_checking_apple">Проверка входа через Apple…</string>
+    <string name="brink_link_verify_apple">Проверить вход через Apple</string>
+</resources>

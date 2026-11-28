@@ -90,6 +90,16 @@ internal object BrinkStorage {
                             "WHEN $row.name LIKE 'catalog-v3/preview/%' BEGIN DELETE FROM episode_browse_keys WHERE name = $row.name; END")
                     }
                     BrinkProgressTable.create(db)
+                    db.execSQL("CREATE TABLE IF NOT EXISTS google_sync_state (id INTEGER PRIMARY KEY CHECK(id = 1), revision INTEGER NOT NULL DEFAULT 0, email TEXT, owner TEXT, baseline TEXT, synced INTEGER NOT NULL DEFAULT -1, installation TEXT)")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS linked_library_state (scope TEXT PRIMARY KEY, cursor INTEGER NOT NULL DEFAULT 0, captured INTEGER NOT NULL DEFAULT -1)")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS linked_library_items (scope TEXT NOT NULL, kind TEXT NOT NULL, id TEXT NOT NULL, local_id TEXT, value TEXT, modified TEXT NOT NULL DEFAULT '', winner TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', PRIMARY KEY(scope, kind, id))")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS linked_library_local ON linked_library_items(scope, kind, local_id)")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS linked_library_outbox (seq INTEGER PRIMARY KEY AUTOINCREMENT, scope TEXT NOT NULL, kind TEXT NOT NULL, entity TEXT NOT NULL, mutation TEXT NOT NULL, payload TEXT NOT NULL)")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS linked_library_pending ON linked_library_outbox(scope, seq)")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS linked_library_queue (scope TEXT NOT NULL, revision TEXT NOT NULL, slot INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(scope, revision, slot))")
+                    db.execSQL("CREATE INDEX IF NOT EXISTS episode_browse_audio ON episode_browse_keys(audio)")
+                    db.execSQL("INSERT OR IGNORE INTO google_sync_state(id) VALUES (1)")
+                    db.execSQL("CREATE TABLE IF NOT EXISTS google_sync_audio (account TEXT NOT NULL COLLATE NOCASE, episode TEXT NOT NULL, path TEXT NOT NULL, modified INTEGER NOT NULL, bytes INTEGER NOT NULL, drive_id TEXT NOT NULL, sha256 TEXT NOT NULL, PRIMARY KEY(account, episode))")
                 }
                 override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
                     error("Unsupported Brink library migration: $oldVersion to $newVersion")
@@ -131,6 +141,20 @@ internal object BrinkStorage {
     internal fun <T> wearPeerRows(context: Context, write: Boolean, action: (SQLiteDatabase) -> T): T = transaction(context) {
         action(database(context)).also { if (write) writtenRecords.add("wear-peer-ledger") }
     }
+    internal fun <T> linkedLibrary(context: Context, block: (SQLiteDatabase) -> T): T = transaction(context) {
+        block(database(context))
+    }
+
+    internal fun episodeForAudio(context: Context, url: String): String? = transaction(context) {
+        database(context).rawQuery("SELECT id FROM episode_browse_keys WHERE audio = ? LIMIT 4", arrayOf(url)).use { rows ->
+            while (rows.moveToNext()) {
+                val id = rows.getString(0)
+                if (BrinkCatalogStore.containsEpisode(context, id)) return@transaction id
+            }
+            null
+        }
+    }
+
     fun read(context: Context, name: String): String? = synchronized(lock) { readRecord(database(context), name) }
     internal const val CATALOG_PREVIEW_BATCH_SIZE = 32
     private const val RECORD_CHUNK = 100_000
@@ -335,8 +359,11 @@ internal object BrinkStorage {
         db.beginTransaction()
         transactionActive = true
         var successful = false
+        var googleChanged = false
         try {
             val result = action()
+            googleChanged = googleSyncChanges()
+            if (googleChanged) db.execSQL("UPDATE google_sync_state SET revision = revision + 1 WHERE id = 1")
             db.setTransactionSuccessful()
             successful = true
             result
@@ -345,6 +372,7 @@ internal object BrinkStorage {
             try {
                 db.endTransaction()
                 committed = successful
+                if (committed && googleChanged) BrinkGoogleSync.libraryChanged()
                 // Publish only committed preference documents. Unrelated catalog writes must not
                 // make UI getters wait for the database or repeatedly decode JSON.
                 // A preference family may have been first acquired inside this transaction.
@@ -366,6 +394,60 @@ internal object BrinkStorage {
             }
         }
     }
+    private val googleSyncRecords = setOf("brink-extras", "brink-progress", "progress-rows",
+        "playback", "playback-position", BrinkListeningStatsStore.FAMILY, BrinkArchiveStore.FAMILY,
+        BrinkShowPreferencesStore.FAMILY, BrinkAutoQueueStore.RULES_FAMILY, "brink-download-automation")
+    private val localOnlyNativeKeys = setOf("lastRefreshAt", "sleepUntil", "sleepTimer")
+
+    private fun googleSyncChanges(): Boolean = writtenRecords.any { key ->
+        key in googleSyncRecords || key.startsWith("collections-v1/") || key.startsWith("archive-v1/") ||
+            key == BrinkCatalogStore.localFilesRecord
+    } || changes["brink-native"].orEmpty().any { it !in localOnlyNativeKeys } ||
+        "metered" in changes["brink-downloads"].orEmpty()
+
+    internal fun markGoogleSyncDirty(context: Context) = transaction(context) {
+        database(context).execSQL("UPDATE google_sync_state SET revision = revision + 1 WHERE id = 1")
+    }
+
+    internal data class GoogleSyncState(val revision: Long, val email: String?, val owner: String?,
+        val baseline: String?, val synced: Long)
+
+    internal fun googleSyncState(context: Context): GoogleSyncState = transaction(context) {
+        val installation = syncInstallation(context, create = false)
+        database(context).rawQuery("SELECT revision, email, owner, baseline, synced, installation FROM google_sync_state WHERE id = 1", null).use {
+            check(it.moveToFirst())
+            val sameInstall = installation != null && installation == it.getString(5)
+            GoogleSyncState(it.getLong(0), it.getString(1), it.getString(2).takeIf { sameInstall },
+                it.getString(3).takeIf { sameInstall }, if (sameInstall) it.getLong(4) else -1)
+        }
+    }
+
+    private fun syncInstallation(context: Context, create: Boolean): String? {
+        val file = File(context.noBackupFilesDir, "google-sync-installation")
+        if (file.isFile && file.length() == 36L) return file.readText()
+        if (!create) return null
+        return java.util.UUID.randomUUID().toString().also(file::writeText)
+    }
+
+    internal fun saveGoogleSyncState(context: Context, email: String, owner: String?, baseline: String?, synced: Long,
+        acknowledgeCurrent: Boolean = false) = transaction(context) {
+        val revision = if (acknowledgeCurrent) googleSyncState(context).revision + if (googleSyncChanges()) 1 else 0 else synced
+        database(context).execSQL("UPDATE google_sync_state SET email = ?, owner = ?, baseline = ?, synced = ?, installation = ? WHERE id = 1",
+            arrayOf<Any?>(email, owner, baseline, revision, syncInstallation(context, create = true)))
+    }
+
+    internal fun cloudAudio(context: Context, email: String, id: String, file: File): BrinkCloudAudio.Reference? = transaction(context) {
+        database(context).rawQuery("SELECT drive_id, sha256 FROM google_sync_audio WHERE account = ? AND episode = ? AND path = ? AND modified = ? AND bytes = ?",
+            arrayOf(email, id, file.name, file.lastModified().toString(), file.length().toString())).use { cursor ->
+            if (!cursor.moveToFirst()) null else BrinkCloudAudio.Reference(id, cursor.getString(0), file.length(), cursor.getString(1))
+        }
+    }
+
+    internal fun saveCloudAudio(context: Context, email: String, file: File, audio: BrinkCloudAudio.Reference) = transaction(context) {
+        database(context).execSQL("INSERT OR REPLACE INTO google_sync_audio(account, episode, path, modified, bytes, drive_id, sha256) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            arrayOf<Any>(email, audio.episodeId, file.name, file.lastModified(), audio.bytes, audio.driveId, audio.sha256))
+    }
+
     /** Compensate platform mutations when the outer SQLite transaction rolls back. */
     internal fun onRollback(action: () -> Unit) {
         check(Thread.holdsLock(lock) && transactionActive)

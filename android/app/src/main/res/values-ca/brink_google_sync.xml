@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_backup_include_audio">Fes una còpia de seguretat de l’àudio importat</string>
+    <string name="brink_backup_include_audio_detail">Puja els fitxers que importis al teu espai privat de Google Drive. Si desactives aquesta opció, les còpies de seguretat existents conservaran els fitxers.</string>
+    <string name="brink_sync_title">Sincronització de la biblioteca amb Google</string>
+    <string name="brink_sync_now">Sincronitza ara</string>
+    <string name="brink_sync_off">La sincronització de la biblioteca amb Google està desactivada</string>
+    <string name="brink_sync_checking">S’està cercant la biblioteca a Google Drive…</string>
+    <string name="brink_sync_waiting">Hi ha canvis pendents de sincronitzar</string>
+    <string name="brink_sync_wifi">S’està esperant una connexió Wi-Fi per sincronitzar la biblioteca</string>
+    <string name="brink_sync_saved">Biblioteca sincronitzada</string>
+    <string name="brink_sync_restored">Biblioteca restaurada des de Google Drive</string>
+    <string name="brink_sync_no_backup">Encara no hi ha cap biblioteca desada en aquest compte de Google</string>
+    <string name="brink_sync_reconnect">Torna a iniciar la sessió per reprendre la sincronització amb Google</string>
+    <string name="brink_sync_failed">No s’ha pogut completar la sincronització amb Google. La biblioteca local està desada en aquest telèfon.</string>
+    <string name="brink_sync_continue_offline">Continua mentre la sincronització està pendent</string>
+    <string name="brink_backup_cloud_included">Google Drive conserva còpies privades dels pòdcasts que segueixes, els teus M’agrada, la cua, les llistes de reproducció, les adreces d’interès, el progrés i les estadístiques d’escolta, el perfil i les preferències. Després d’una restauració, les notes dels episodis es recuperen del canal de cada pòdcast i pots tornar a baixar els episodis. Activa la còpia de seguretat de l’àudio importat per desar els teus fitxers.</string>
+    <string name="brink_link_title">Sincronitza amb l’iPhone</string>
+    <string name="brink_link_accounts">Enllaça els comptes d’Apple i Google</string>
+    <string name="brink_link_sign_in_both">Inicia la sessió amb Google i Apple per compartir la biblioteca de Brink amb l’iPhone.</string>
+    <string name="brink_link_open_iphone">Comptes enllaçats. A l’iPhone, obre la configuració del compte de Brink i tria «Sincronitza amb Android».</string>
+    <string name="brink_link_already_linked">Un d’aquests comptes ja té una biblioteca enllaçada. Desenllaça-la abans de triar un altre compte.</string>
+    <string name="brink_link_unavailable">Brink no ha pogut comprovar l’enllaç de la biblioteca. Torna-ho a provar quan tinguis connexió.</string>
+    <string name="brink_link_disconnect">Desenllaça la biblioteca</string>
+    <string name="brink_link_disconnect_detail">Android i l’iPhone deixaran de compartir els canvis. Les biblioteques i les còpies de seguretat desades continuaran disponibles.</string>
+    <string name="brink_link_apple_account">Compte d’Apple</string>
+    <string name="brink_link_apple_signed_in">Sessió iniciada amb Apple</string>
+    <string name="brink_link_checking_apple">S’està comprovant la sessió amb Apple…</string>
+    <string name="brink_link_verify_apple">Comprova la sessió amb Apple</string>
+</resources>

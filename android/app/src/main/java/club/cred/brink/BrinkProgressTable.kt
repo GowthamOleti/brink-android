@@ -52,6 +52,12 @@ internal object BrinkProgressTable {
             }
         }
 
+    fun forEachResume(db: SQLiteDatabase, action: (ListeningEntry) -> Unit) {
+        db.rawQuery("SELECT id, position, listened, at FROM $RESUMES", null).use { rows ->
+            while (rows.moveToNext()) action(ListeningEntry(rows.getString(0), rows.getLong(1), rows.getLong(2), rows.getLong(3)))
+        }
+    }
+
     fun resume(db: SQLiteDatabase, id: String): ListeningEntry? =
         db.rawQuery("SELECT position, listened, at FROM $RESUMES WHERE id = ?", arrayOf(id)).use { row ->
             if (row.moveToFirst()) ListeningEntry(id, row.getLong(0), row.getLong(1), row.getLong(2)) else null

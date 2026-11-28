@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">請選擇從 iPhone 上的 Brink 匯出的 .brinkbackup 檔案。</string>
     <string name="brink_iphone_backup_confirm">要匯入此 iPhone 資料庫嗎？</string>
     <string name="brink_iphone_backup_summary">備份包含 %1$d 個節目、%2$d 集單集、%3$d 個播放列表和 %4$d 個書籤。匯入的項目將加入目前的資料庫。你可以重新下載音訊檔案。</string>
+    <string name="brink_apple_signed_in">已使用 Apple 登入</string>
+    <string name="brink_apple_checking_sign_in">正在檢查 Apple 登入…</string>
+    <string name="brink_apple_check_sign_in">檢查 Apple 登入</string>
 </resources>

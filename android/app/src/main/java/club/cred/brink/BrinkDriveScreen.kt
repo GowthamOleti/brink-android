@@ -37,11 +37,16 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
     var disconnect by remember { mutableStateOf(false) }
     val accounts: BrinkAccountViewModel = viewModel()
     val signedIn by accounts.state.collectAsStateWithLifecycle()
-    // One flow: sign in, then Drive consent for that same account.
+    val cloud by BrinkGoogleSync.status.collectAsStateWithLifecycle()
+    val apple: BrinkAppleAccessViewModel = viewModel()
+    val appleState by apple.state.collectAsStateWithLifecycle()
+    val applePending = appleState.busy || appleState.waitingForBrowser
+    val googleReady = !state.busy && !signedIn.busy && !applePending
+    // Identity and Drive permission are separate user choices.
     val iphoneBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let(model::importIphoneBackup)
     }
-    val signIn = rememberBrinkGoogleSignIn("backup") { drive.authorize(DriveAction.CONNECT, model) }
+    val signIn = rememberBrinkGoogleSignIn("backup")
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
         if (result.resultCode != Activity.RESULT_OK) drive.cancelled()
         else try { drive.authorizationResult(Identity.getAuthorizationClient(context).getAuthorizationResultFromIntent(result.data)) }
@@ -57,6 +62,25 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
         contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large, top = 0.dp),
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
         item(key = "backup-toolbar") { BrinkDetailTopBar(title, onBack) }
+        if (signedIn.account != null && state.account != null && BrinkGoogleSyncClient.available) item(key = "cloud-sync") {
+            BrinkSettingsSection(stringResource(R.string.brink_sync_title), bottomSpacing = 0.dp) {
+                BrinkSettingsAction(stringResource(R.string.brink_sync_now), stringResource(cloud.label), Icons.Default.CloudDone,
+                    !state.busy && cloud != BrinkGoogleSyncPhase.Checking) { BrinkGoogleSync.refresh() }
+                if (cloud == BrinkGoogleSyncPhase.Reconnect) {
+                    Box(Modifier.padding(BrinkSpacing.large)) {
+                        BrinkGoogleSignInButton(enabled = googleReady, onClick = signIn)
+                    }
+                }
+            }
+        }
+        if (signedIn.account != null && BrinkGoogleSyncClient.available) item(key = "linked-library") {
+            BrinkSettingsSection(stringResource(R.string.brink_link_title), bottomSpacing = 0.dp) {
+                BrinkAppleAccessControls(
+                    Modifier.fillMaxWidth().padding(BrinkSpacing.large),
+                    enabled = !state.busy && !signedIn.busy, showLibrary = true,
+                )
+            }
+        }
         item(key = "backup-automatic") {
             BrinkSettingsSection(stringResource(R.string.brink_ui_back_up_automatically_83f381), bottomSpacing = 0.dp) {
                 val accountLabel = state.account ?: signedIn.account?.email
@@ -66,10 +90,10 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
                 if (state.account == null) {
                     if (signedIn.account == null) Box(Modifier.padding(BrinkSpacing.large)) {
-                        BrinkGoogleSignInButton(enabled = !state.busy && !signedIn.busy, onClick = signIn)
+                        BrinkGoogleSignInButton(enabled = googleReady, onClick = signIn)
                     }
                     else BrinkSettingsAction(stringResource(R.string.brink_ui_connect_google_drive_4406cf), "", Icons.Default.CloudDone,
-                        !state.busy && !signedIn.busy) { drive.authorize(DriveAction.CONNECT, model) }
+                        googleReady) { drive.authorize(DriveAction.CONNECT, model) }
                 } else {
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_back_up_automatically_83f381),
                         stringResource(R.string.brink_ui_daily_when_android_allows_background_work_fb0f48),
@@ -77,6 +101,9 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
                     BrinkSettingsSwitch(stringResource(R.string.brink_ui_wi_fi_only_ca99bb),
                         stringResource(R.string.brink_ui_automatic_backups_use_an_unmetered_connection_46cc88),
                         state.wifiOnly, !state.busy, drive::wifiOnly)
+                    BrinkSettingsSwitch(stringResource(R.string.brink_backup_include_audio),
+                        stringResource(R.string.brink_backup_include_audio_detail),
+                        state.includeAudio, !state.busy, drive::importedAudio)
                 }
                 signedIn.message?.let { Text(it, Modifier.padding(BrinkSpacing.large), style = MaterialTheme.typography.bodyMedium) }
             }
@@ -132,7 +159,7 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
         }
         item(key = "backup-included") {
             BrinkSettingsSection(stringResource(R.string.brink_ui_what_is_saved_0396e5), bottomSpacing = 0.dp) {
-                Text(stringResource(R.string.brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3),
+                Text(stringResource(R.string.brink_backup_cloud_included),
                     Modifier.padding(BrinkSpacing.large), style = MaterialTheme.typography.bodyMedium)
             }
         }

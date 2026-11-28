@@ -17,4 +17,7 @@
     <string name="brink_iphone_backup_detail">iPhoneのBrinkから書き出した.brinkbackupファイルを選択してください。</string>
     <string name="brink_iphone_backup_confirm">このiPhoneのライブラリを読み込みますか？</string>
     <string name="brink_iphone_backup_summary">バックアップの内容：番組%1$d件、エピソード%2$d件、プレイリスト%3$d件、ブックマーク%4$d件。読み込んだ項目は現在のライブラリに追加されます。音声ファイルは再ダウンロードできます。</string>
+    <string name="brink_apple_signed_in">Appleでサインイン済み</string>
+    <string name="brink_apple_checking_sign_in">Appleでのサインインを確認中…</string>
+    <string name="brink_apple_check_sign_in">Appleでのサインインを確認</string>
 </resources>

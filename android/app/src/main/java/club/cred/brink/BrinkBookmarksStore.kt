@@ -33,6 +33,16 @@ internal class BrinkBookmarksStore(context: Context) {
         val at = rows.indexOf(original)
         if (at >= 0) save(rows.toMutableList().apply { removeAt(at) })
     }
+    internal fun applyLinked(bookmark: Bookmark, present: Boolean) = BrinkStorage.transaction(app) {
+        require(bookmark.positionMs in 0..31_536_000_000L && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000)
+        val old = snapshot()
+        val index = old.indexOfFirst { it.episodeId == bookmark.episodeId && it.positionMs == bookmark.positionMs }
+        if (present && index < 0) save(old + bookmark)
+        else if (index >= 0 && (!present || old[index] != bookmark)) {
+            save(old.toMutableList().apply { if (present) set(index, bookmark) else removeAt(index) })
+        }
+    }
+
     private fun save(rows: List<Bookmark>) {
         val json = JSONArray().apply { rows.forEach { put(JSONObject().put("episode", it.episodeId).put("position", it.positionMs).put("note", it.note)
             .apply { if (it.excerpt.isNotEmpty()) put("excerpt", it.excerpt) }) } }
