@@ -279,6 +279,12 @@ class BrinkPlaybackService : MediaLibraryService() {
                     else player.replaceMediaItems(start, player.mediaItemCount, items)
                     checkpoint()
                 }
+                // A restored episode is back in Up Next, as Play next / Play last unarchive one. A snapshot taken before
+                // an archive used to bring the episode back while it stayed archived.
+                BrinkPersistenceExecutor.mutate(app, epoch) {
+                    val archives = BrinkArchiveStore(app)
+                    resolvedIds.filter(archives::isArchived).takeIf { it.isNotEmpty() }?.let { archives.unarchive(it) }
+                }.awaitResult()
                 result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionResult.RESULT_SUCCESS,
                     android.os.Bundle().apply {
                         putInt("missing", missing)
@@ -350,21 +356,30 @@ class BrinkPlaybackService : MediaLibraryService() {
         return result
     }
 
+    /** With Up Next shuffle on, a random waiting episode is moved to play after the current one. */
+    private fun shuffleNext(player: Player) {
+        if (!playbackSettings.snapshot().upNextShuffle || player.currentMediaItem == null) return
+        BrinkShufflePolicy.pick(player.currentMediaItemIndex, player.mediaItemCount)?.let { from ->
+            val to = player.currentMediaItemIndex + 1
+            if (from != to) player.moveMediaItem(from, to)
+        }
+    }
     private val playerMenuAuthority = BrinkPlayerMenuAuthority()
     private fun playerMenuSource(): BrinkPlayerMenuSource? {
         val player = engine ?: return null
         val id = player.currentMediaItem?.mediaId ?: return null
         if (closing || advancing || !persistenceReady || BrinkStorage.restoring) return null
         val next = (player.currentMediaItemIndex + 1).takeIf { it < player.mediaItemCount }?.let { player.getMediaItemAt(it).mediaId }
+        // Not tied to the catalogue revision: any feed refresh moves it, so Mark played, Next episode and Archive and
+        // play next failed during a refresh. The commit still checks that the next episode exists.
         return BrinkPlayerMenuSource(BrinkStorage.restoreEpoch(), id, next, timelineSerial, playIntentSerial,
-            seekIntentSerial, transitionSerial, libraryCallback?.generation, BrinkStorage.playbackRevision().library)
+            seekIntentSerial, transitionSerial, libraryCallback?.generation, 0L)
     }
     private fun playerMenuCurrent(source: BrinkPlayerMenuSource): Boolean = !closing && !BrinkStorage.restoring &&
         source.epoch == BrinkStorage.restoreEpoch() && source.timeline == timelineSerial && source.intent == playIntentSerial &&
-        source.seek == seekIntentSerial && source.transition == transitionSerial && source.request == libraryCallback?.generation &&
-        source.library == BrinkStorage.playbackRevision().library
+        source.seek == seekIntentSerial && source.transition == transitionSerial && source.request == libraryCallback?.generation
 
-    private fun playerMenuCommand(command: androidx.media3.session.SessionCommand, args: android.os.Bundle):
+    private fun playerMenuCommand(command: androidx.media3.session.SessionCommand, args: android.os.Bundle, play: Boolean = false):
         com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
         fun invalid() = com.google.common.util.concurrent.Futures.immediateFuture(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE))
         val source = playerMenuSource() ?: return invalid()
@@ -385,7 +400,7 @@ class BrinkPlaybackService : MediaLibraryService() {
         val now = SystemClock.elapsedRealtime()
         val mutation = BrinkPlayerMenuMutation(source.epoch, execution.second, source.id, player.currentPosition.coerceAtLeast(0),
             player.duration.coerceAtLeast(0), if (wasPlaying) (now - lastTick).coerceIn(0, 15_000) else 0, pending)
-        val resume = player.playWhenReady; val sleepSerial = sleepStopSerial
+        val resume = play || player.playWhenReady; val sleepSerial = sleepStopSerial
         val receipt = autoQueueReceipts.capture(source.epoch)
         val result = com.google.common.util.concurrent.SettableFuture.create<androidx.media3.session.SessionResult>()
         advancing = true
@@ -407,6 +422,9 @@ class BrinkPlaybackService : MediaLibraryService() {
                     if (execution.second == BrinkPlayerMenuAction.MarkPlayed) sleepTimer?.onTransition(saved.currentId, Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)
                     lastId = ""; wasPlaying = false; lastTick = SystemClock.elapsedRealtime()
                     BrinkPlayerMenuEngine.apply(player, source.id, pending, saved.positionMs)
+                    // Next episode and Mark as played move on without a natural transition; the episode after
+                    // the new one stayed in queue order, so shuffle played one in order.
+                    shuffleNext(player)
                     ownedTransition = transitionSerial
                     explicitlyCleared = saved.currentId == null
                 } finally { autoQueueApplying = false }
@@ -417,6 +435,11 @@ class BrinkPlaybackService : MediaLibraryService() {
                     player.play()
                 }
                 checkpoint()
+                // Mark as played on the last episode continues the way a natural end does (continuous playback);
+                // it used to stop while letting the same episode finish on its own moved on.
+                if (execution.second == BrinkPlayerMenuAction.MarkPlayed && saved.currentId == null && resume &&
+                    source.intent == playIntentSerial && !closing && !BrinkStorage.restoring)
+                    continueAfterQueue(player, source.id, CompletableFuture.completedFuture(true), sleepSerial, cleared = true)
                 result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionResult.RESULT_SUCCESS))
             } catch (cancelled: CancellationException) { result.cancel(false); throw cancelled }
             catch (_: Exception) { result.set(androidx.media3.session.SessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE)) }
@@ -448,11 +471,11 @@ class BrinkPlaybackService : MediaLibraryService() {
         val owner = timelineSerial; val intent = playIntentSerial; val request = libraryCallback?.generation
         val current = player.currentMediaItem?.mediaId
         val activeIds = current?.let { (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId } }
-        val libraryVersion = BrinkStorage.playbackRevision().library
         val historyVersion = BrinkQueueHistoryStore.invalidationSerial()
+        // A feed refresh during the sort no longer fails it ("Up Next changed while sorting"); the queue itself is checked.
         fun sourceCurrent() = !closing && !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() &&
             sortSerial == queueSortSerial && owner == timelineSerial && intent == playIntentSerial && request == libraryCallback?.generation &&
-            libraryVersion == BrinkStorage.playbackRevision().library && historyVersion == BrinkQueueHistoryStore.invalidationSerial()
+            historyVersion == BrinkQueueHistoryStore.invalidationSerial()
         fun mainCurrent() = sourceCurrent() && !advancing && player.currentMediaItem?.mediaId == current
         val job = serviceScope.launch {
             try {
@@ -687,6 +710,9 @@ class BrinkPlaybackService : MediaLibraryService() {
                     }
                     scheduleAutoQueueDrain()
                 } }
+                // Finished episodes stayed in the player's timeline before the current one, so Android Auto's queue
+                // listed them, and picking one replayed an episode marked played. Up Next is the pending part only.
+                if (player.currentMediaItem?.mediaId == id && player.currentMediaItemIndex > 0) player.removeMediaItems(0, player.currentMediaItemIndex)
                 advancing = false
                 if (resume && playIntent == playIntentSerial && sleepSerial == sleepStopSerial) player.play()
                 checkpoint()
@@ -861,11 +887,11 @@ class BrinkPlaybackService : MediaLibraryService() {
         androidx.media3.session.SessionResult(code, android.os.Bundle().apply { if (message != null) putString("message", message) }))
     private fun invalidSession(message: String? = null) = sessionResult(androidx.media3.session.SessionError.ERROR_INVALID_STATE, message)
     /** Internal callers get the same single-use ticket the in-app menu uses, so stale targets are rejected. */
-    private fun runMenuAction(action: BrinkPlayerMenuAction): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
+    private fun runMenuAction(action: BrinkPlayerMenuAction, play: Boolean = false): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
         val source = playerMenuSource() ?: return invalidSession()
         if (action == BrinkPlayerMenuAction.NextEpisode && source.nextId == null) return invalidSession("Up Next is empty")
         val ticket = playerMenuAuthority.open(source)
-        return playerMenuCommand(BrinkPlayerMenuCommands.execute, BrinkPlayerMenuCommands.execution(ticket.token, action))
+        return playerMenuCommand(BrinkPlayerMenuCommands.execute, BrinkPlayerMenuCommands.execution(ticket.token, action), play)
     }
     private fun mediaAction(action: BrinkMediaAction): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
         val player = engine ?: return invalidSession()
@@ -908,14 +934,14 @@ class BrinkPlaybackService : MediaLibraryService() {
             }
         }
     }
-    private suspend fun resolveEpisode(id: String): Pair<androidx.media3.common.MediaItem, Long>? = BrinkPersistenceExecutor.submit {
+    private suspend fun resolveEpisode(id: String, allowVideo: Boolean = true): Pair<androidx.media3.common.MediaItem, Long>? = BrinkPersistenceExecutor.submit {
         BrinkStorage.transaction(this) {
             val progress = BrinkProgress(this).snapshot()
-            BrinkAutoBrowseRepository(this).resolveAvailable(listOf(id), progress).firstOrNull()?.let { it to (progress.resumes[id]?.positionMs ?: 0L) }
+            BrinkAutoBrowseRepository(this).resolveAvailable(listOf(id), progress, allowVideo).firstOrNull()?.let { it to (progress.resumes[id]?.positionMs ?: 0L) }
         }
     }.awaitResult()
-    /** New-episode notification actions and the mini-player menu; own UID only. */
-    private fun episodeCommand(args: android.os.Bundle): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
+    /** Own-UID episode commands and the validated car queue subset. */
+    private fun episodeCommand(args: android.os.Bundle, allowVideo: Boolean = true): com.google.common.util.concurrent.ListenableFuture<androidx.media3.session.SessionResult> {
         val request = BrinkEpisodeCommands.parse(args) ?: return invalidSession()
         if (engine == null || closing || advancing || BrinkStorage.restoring ||
             request.epoch != BrinkStorage.restoreEpoch()) return invalidSession()
@@ -960,7 +986,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                     }
                     BrinkEpisodeCommand.PlayNext, BrinkEpisodeCommand.PlayLast -> {
                         val next = request.command == BrinkEpisodeCommand.PlayNext
-                        val (item, _) = resolveEpisode(id) ?: error("Episode unavailable")
+                        val (item, _) = resolveEpisode(id, allowVideo) ?: error("Episode unavailable")
                         check(current()) { "Playback changed" }
                         BrinkPersistenceExecutor.mutate(app, request.epoch) { BrinkArchiveStore(app).unarchive(listOf(id)) }.awaitResult()
                         check(current()) { "Playback changed" }
@@ -1011,9 +1037,16 @@ class BrinkPlaybackService : MediaLibraryService() {
                                 if (explicitStart) wrapper.seekTo(start)
                             }
                             player.currentMediaItem != null -> {
-                                val pending = (player.currentMediaItemIndex + 1 until player.mediaItemCount).map(player::getMediaItemAt).filterNot { it.mediaId == id }
+                                // A half-played episode stays at the top of Up Next (see BrinkPlaybackActionPolicy).
+                                val interrupted = player.currentMediaItem?.takeIf {
+                                    BrinkPlaybackActionPolicy.keepsInterrupted(player.currentPosition, player.duration, completed = false)
+                                }
+                                val pending = (player.currentMediaItemIndex + 1 until player.mediaItemCount).map(player::getMediaItemAt)
+                                    .filterNot { it.mediaId == id || it.mediaId == interrupted?.mediaId }
                                 lastId = ""; wasPlaying = false
-                                player.setMediaItems(listOf(item) + pending, 0, start)
+                                player.setMediaItems(listOf(item) + listOfNotNull(interrupted) + pending, 0, start)
+                                // Playing a different episode: under shuffle, what follows it is random too.
+                                if (interrupted == null) shuffleNext(player)
                             }
                             else -> {
                                 val queue = BrinkPersistenceExecutor.submit {
@@ -1194,13 +1227,16 @@ class BrinkPlaybackService : MediaLibraryService() {
             handler.postDelayed(wholeEpisodeCacheStart, 3_000)
     }
     /** Pocket Casts continuous playback: when Up Next is exhausted, continue within the last played list. */
-    private fun continueAfterQueue(player: Player, finishedId: String, completion: CompletableFuture<Boolean>, sleepSerial: Long) {
-        if (sleepSerial != sleepStopSerial || !player.playWhenReady || !playbackSettings.snapshot().autoPlayOnEmpty) return
+    /** [cleared]: Mark as played removed the last episode from the player; else it reached its end and stays ENDED. */
+    private fun continueAfterQueue(player: Player, finishedId: String, completion: CompletableFuture<Boolean>, sleepSerial: Long,
+        cleared: Boolean = false) {
+        if (sleepSerial != sleepStopSerial || (!cleared && !player.playWhenReady) || !playbackSettings.snapshot().autoPlayOnEmpty) return
         val epoch = BrinkStorage.restoreEpoch(); val owner = timelineSerial; val intent = playIntentSerial
         val request = libraryCallback?.generation
         fun current() = !closing && !BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() && owner == timelineSerial &&
             intent == playIntentSerial && request == libraryCallback?.generation && sleepSerial == sleepStopSerial &&
-            player.playbackState == Player.STATE_ENDED && player.currentMediaItem?.mediaId == finishedId
+            if (cleared) player.currentMediaItem == null
+            else player.playbackState == Player.STATE_ENDED && player.currentMediaItem?.mediaId == finishedId
         autoPlayJob?.cancel()
         autoPlayJob = serviceScope.launch {
             try {
@@ -1234,6 +1270,13 @@ class BrinkPlaybackService : MediaLibraryService() {
         if (BrinkStorage.restoring || (!explicitStart && deferArchivedPlay(player))) return
         sleepTimer?.onPlay()
         if (!explicitStart) {
+            // The last episode ended, and an episode is now waiting after it (added by hand, or by Automatic Up Next
+            // overnight). Play continues with it, as a natural end does; it used to restart the finished episode and
+            // clear its played mark while the new one waited behind it.
+            if (player.playbackState == Player.STATE_ENDED && player.currentMediaItemIndex + 1 < player.mediaItemCount) {
+                val moved = runMenuAction(BrinkPlayerMenuAction.MarkPlayed, play = true)
+                if (!moved.isDone || runCatching { moved.get().resultCode == androidx.media3.session.SessionResult.RESULT_SUCCESS }.getOrDefault(false)) return
+            }
             player.currentMediaItem?.mediaId?.let { id ->
                 if (player.playbackState == Player.STATE_ENDED || persistence.isCompleted(id)) {
                     observe(persistence.replay(BrinkStorage.restoreEpoch(), id))
@@ -1320,17 +1363,32 @@ class BrinkPlaybackService : MediaLibraryService() {
             override fun getMediaMetadata(): androidx.media3.common.MediaMetadata = super.getMediaMetadata().let { metadata ->
                 if (showLockScreenArtwork) metadata else metadata.buildUpon().setArtworkUri(null).setArtworkData(null, null).build()
             }
-            private fun carRequest(): Boolean {
-                val active = session ?: return false
-                val caller = active.controllerForCurrentRequest ?: return false
-                return active.isAutomotiveController(caller) || active.isAutoCompanionController(caller)
-            }
-            override fun seekToNext() { if (carRequest()) seekForward() else headphone(playbackSettings.snapshot().headphoneNext) }
+            // Headset keys run the headphone mapping in the session callback (onMediaButtonEvent). Transport
+            // controls (lock screen, notification, other apps) skip as labelled.
+            override fun seekToNext() { seekForward() }
             override fun seekToNextMediaItem() { seekToNext() }
-            override fun seekToPrevious() { if (carRequest()) seekBack() else headphone(playbackSettings.snapshot().headphonePrevious) }
+            override fun seekToPrevious() { seekBack() }
             override fun seekToPreviousMediaItem() { seekToPrevious() }
             override fun seekTo(positionMs: Long) { seekIntentSerial++; seekCurrent(player, positionMs) }
-            override fun seekTo(mediaItemIndex: Int, positionMs: Long) { seekIntentSerial++; super.seekTo(mediaItemIndex, positionMs) }
+            /**
+             * A pick from a queue list (Android Auto's queue, another app's) plays that episode as Play does: the
+             * others stay in Up Next, a half-played one waits at its top, and it resumes. A plain jump made the
+             * episodes before it "past" items, gone from Up Next, and started it from 0:00.
+             */
+            fun playWaiting(mediaItemIndex: Int, positionMs: Long): Boolean {
+                if (player.currentMediaItem == null || mediaItemIndex <= player.currentMediaItemIndex || mediaItemIndex >= player.mediaItemCount) return false
+                val id = player.getMediaItemAt(mediaItemIndex).mediaId.takeIf { it.isNotBlank() } ?: return false
+                val epoch = BrinkStorage.restoreEpoch()
+                episodeCommand(if (positionMs > 0) BrinkEpisodeCommands.args(BrinkEpisodeCommand.PlayFrom, id, epoch, positionMs.coerceAtMost(360_000_000L))
+                    else BrinkEpisodeCommands.args(BrinkEpisodeCommand.Play, id, epoch))
+                return true
+            }
+            override fun seekToDefaultPosition(mediaItemIndex: Int) {
+                if (!playWaiting(mediaItemIndex, C.TIME_UNSET)) { seekIntentSerial++; super.seekToDefaultPosition(mediaItemIndex) }
+            }
+            override fun seekTo(mediaItemIndex: Int, positionMs: Long) {
+                if (!playWaiting(mediaItemIndex, positionMs)) { seekIntentSerial++; super.seekTo(mediaItemIndex, positionMs) }
+            }
             override fun clearMediaItems() {
                 // Even clearing an already empty player revokes ownership of a pending startup plan.
                 timelineSerial++; explicitlyCleared = true
@@ -1347,11 +1405,22 @@ class BrinkPlaybackService : MediaLibraryService() {
                 !closing && owner == timelineSerial && intent == playIntentSerial && request == libraryCallback?.generation
             }
         },
-            { playIntentSerial }, { closing }, ::restoreQueueHistory, ::sortQueue, ::playerMenuCommand, ::mediaAction, ::episodeCommand, ::wearSyncCommand, ::publisherAdCommand)
+            { playIntentSerial }, { closing }, ::restoreQueueHistory, ::sortQueue, ::playerMenuCommand, ::mediaAction,
+            { episodeCommand(it) }, ::wearSyncCommand, ::publisherAdCommand, carQueue = { episodeCommand(it, allowVideo = false) },
+            mediaKey = { code ->
+                val settings = playbackSettings.snapshot()
+                headphone(if (code == android.view.KeyEvent.KEYCODE_MEDIA_NEXT) settings.headphoneNext else settings.headphonePrevious)
+                true
+            })
         session = MediaLibrarySession.Builder(this, sessionPlayer, requireNotNull(libraryCallback))
-            .setSessionActivity(android.app.PendingIntent.getActivity(this, 0x4252,
-                BrinkLauncherShortcuts.intent(this, BrinkShortcutTarget.Player),
-                android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)).build()
+            .setCommandButtonsForMediaItems(BrinkCarBrowseAction.entries.map { it.button(this) })
+            .apply {
+                if (!packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_AUTOMOTIVE)) {
+                    setSessionActivity(android.app.PendingIntent.getActivity(this@BrinkPlaybackService, 0x4252,
+                        BrinkLauncherShortcuts.intent(this@BrinkPlaybackService, BrinkShortcutTarget.Player),
+                        android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE))
+                }
+            }.build()
         if (android.os.Build.VERSION.SDK_INT >= 37) setListener(object : androidx.media3.session.MediaSessionService.Listener {
             override fun onForegroundServiceStartNotAllowedException() {
                 val item = player.currentMediaItem ?: return
@@ -1410,10 +1479,7 @@ class BrinkPlaybackService : MediaLibraryService() {
                     return
                 }
                 // Shuffle pre-selects what follows the new episode, so Up Next shows the real next item.
-                if (playbackSettings.snapshot().upNextShuffle) BrinkShufflePolicy.pick(player.currentMediaItemIndex, player.mediaItemCount)?.let { from ->
-                    val to = player.currentMediaItemIndex + 1
-                    if (from != to) player.moveMediaItem(from, to)
-                }
+                shuffleNext(player)
                 advancePlayback(player, mediaItem?.mediaId, token)
             }
             override fun onPlaybackStateChanged(playbackState: Int) {
@@ -1449,6 +1515,17 @@ class BrinkPlaybackService : MediaLibraryService() {
                 scheduleAutoQueueDrain()
             } catch (cancelled: CancellationException) { playbackInitialized.cancel(cancelled); throw cancelled }
             catch (failure: Exception) { playbackInitialized.complete(false); logFailure(failure) }
+        }
+        serviceScope.launch {
+            var previous = BrinkStorage.uiRevision.value
+            BrinkStorage.uiRevision.collect { revision ->
+                if (revision.catalog != previous.catalog || revision.settings != previous.settings ||
+                    revision.archive != previous.archive || revision.downloads != previous.downloads) {
+                    handler.removeCallbacks(notifyBrowsers)
+                    handler.postDelayed(notifyBrowsers, 750)
+                }
+                previous = revision
+            }
         }
         preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
         progressPreferences.registerOnSharedPreferenceChangeListener(progressListener)

@@ -23,13 +23,15 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
     val scope = rememberCoroutineScope()
     // Keyed on download ids only: the downloads map is replaced every 2s while any transfer runs.
     val needsDownloadCandidates = confirmation == "download"
-    val downloadable by produceState<List<String>?>(null, needsDownloadCandidates, show.id, state.catalogVersion, state.completed, state.archived, state.downloads.keys) {
+    // A failed download is offered again (its row says Retry download); only working or finished ones are skipped.
+    val held = remember(state.downloads) { state.downloads.filterValues { it.status != android.app.DownloadManager.STATUS_FAILED }.keys }
+    val downloadable by produceState<List<String>?>(null, needsDownloadCandidates, show.id, state.catalogVersion, state.completed, state.archived, held) {
         value = null
         if (!needsDownloadCandidates) return@produceState
         try {
             value = model.readCatalog { app, check ->
                 BrinkShowDownloadAllPolicy.candidates(BrinkCatalogStore.browsePreviews(app, show.id, check),
-                    state.completed, state.archived, state.downloads.keys)
+                    state.completed, state.archived, held)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { value = emptyList() }
@@ -90,7 +92,7 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
                         feedback(BrinkHaptic.Confirm); if (folder.id != current?.id) model.saveFolder(folder.id, folder.name, folder.showIds + show.id); dismiss()
                     }
                 }
-                if (current != null) BrinkSettingsAction("Remove from ${current.name}", "", Icons.Default.FolderOff, enabled) {
+                if (current != null) BrinkSettingsAction(stringResource(R.string.brink_label_remove_from, current.name), "", Icons.Default.FolderOff, enabled) {
                     feedback(BrinkHaptic.Confirm); model.saveFolder(current.id, current.name, current.showIds - show.id); dismiss()
                 }
             } }
@@ -106,7 +108,7 @@ internal fun BrinkShowPageActions(show: Show, state: BrinkState, model: BrinkVie
     if (confirmation == "download") {
         val candidates = downloadable
         BrinkAlertDialog(onDismissRequest = { confirmation = null },
-            title = { Text(if (candidates.isNullOrEmpty()) brinkUiLabel("Download episodes") else "Download ${candidates.size} episodes?") },
+            title = { Text(if (candidates.isNullOrEmpty()) brinkUiLabel("Download episodes") else "Download ${brinkCount(candidates.size, "episode")}?") },
             text = { Text(when {
                 candidates == null -> "Finding unplayed episodes…"
                 candidates.isEmpty() -> "No unplayed episodes are available to download."

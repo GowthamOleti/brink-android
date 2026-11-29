@@ -5,6 +5,7 @@
         <item>brink_phone_remote</item>
         <item>brink_phone_actions_v1</item>
         <item>brink_phone_browse_v1</item>
+        <item>brink_phone_search_v1</item>
         <item>brink_phone_peer_v2</item>
     </string-array>
 </resources>

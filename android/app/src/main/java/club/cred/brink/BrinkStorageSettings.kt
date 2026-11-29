@@ -1,5 +1,6 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 import android.text.format.Formatter
@@ -25,7 +26,13 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
     var refresh by remember { mutableIntStateOf(0) }
     val usage by produceState<BrinkStorageUsage?>(null, state.downloads.size, refresh) { value = runCatching { model.storageUsage() }.getOrNull() }
     fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes.coerceAtLeast(0))
-    if ("storage" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_storage_a69c4d), usage?.let { "Downloads ${size(it.downloadBytes)} · ${it.downloads} episodes" + if (it.freeBytes >= 0) " · ${size(it.freeBytes)} free" else "" } ?: "Measuring…") {
+    val storageSummary = usage?.let {
+        val downloads = stringResource(R.string.brink_ui_downloads_d5fdc1)
+        val count = pluralStringResource(R.plurals.brink_queue_episodes, it.downloads, it.downloads)
+        val free = if (it.freeBytes >= 0) " · ${size(it.freeBytes)} free" else ""
+        "$downloads ${size(it.downloadBytes)} · $count$free"
+    } ?: "Measuring…"
+    if ("storage" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_storage_a69c4d), storageSummary) {
         val location by produceState<Pair<String, Boolean>?>(null, refresh) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { model.downloadLocation() } }
         location?.takeIf { it.second || it.first == BrinkDownloadLocation.REMOVABLE }?.let { (current, available) ->
             BrinkSettingsChoice(stringResource(R.string.brink_ui_save_new_downloads_to_44c992), current, listOf(BrinkDownloadLocation.PRIMARY, BrinkDownloadLocation.REMOVABLE),
@@ -70,13 +77,13 @@ internal fun BrinkStorageSettingsSection(state: BrinkState, model: BrinkViewMode
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_play_video_as_audio_f933ea), stringResource(R.string.brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee),
             state.playbackSettings.videoAsAudio, enabled) { value -> model.updatePlaybackSettings { it.copy(videoAsAudio = value) } }
     }
-    if ("import" in parts && state.subscriptionImport.total > 0) BrinkSettingsSection("Podcast import") {
+    if ("import" in parts && state.subscriptionImport.total > 0) BrinkSettingsSection(stringResource(R.string.brink_label_podcast_import)) {
         val progress = state.subscriptionImport
-        Text("${progress.processed} of ${progress.total} checked · ${progress.added} followed · ${progress.failed} unavailable")
+        Text(stringResource(R.string.brink_label_of_checked_followed_unavailable, progress.processed, progress.total, progress.added, progress.failed))
         if (progress.running) {
             BrinkLinearProgress(Modifier.fillMaxWidth()) { if (progress.total > 0) progress.processed.toFloat() / progress.total else 0f }
-            TextButton(onClick = model::cancelSubscriptionImport) { Text("Stop import") }
-        } else Text("Completed subscriptions are kept. Import the file again to retry; existing follows are skipped.", style = MaterialTheme.typography.bodySmall)
+            TextButton(onClick = model::cancelSubscriptionImport) { Text(stringResource(R.string.brink_label_stop_import)) }
+        } else Text(stringResource(R.string.brink_label_completed_subscriptions_are_kept_import_the_file_again), style = MaterialTheme.typography.bodySmall)
     }
     if ("import" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_import_podcasts_1449e5)) {
         BrinkSettingsAction(stringResource(R.string.brink_ui_import_from_another_app_1dbbc8), stringResource(R.string.brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453), Icons.Default.MoveDown, enabled) { guide = true }

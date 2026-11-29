@@ -122,18 +122,14 @@ internal object BrinkSearchPolicy {
     private fun withoutArticle(value: String): String = value.removePrefix("the ")
 
     fun results(query: String, category: String, catalog: List<Show>, followed: Set<String>,
-        remote: List<Show>, discoveries: List<Show>, episodeSource: (() -> Sequence<Episode>)? = null,
+        remote: List<Show>, episodeSource: (() -> Sequence<Episode>)? = null,
         checkActive: () -> Unit = {}): BrinkSearchResults {
         val normalized = normalizedText(query)
+        if (normalized.isBlank()) return BrinkSearchResults()
         val genre = normalizedText(category)
         fun accepts(value: String) = category == "All" || value.contains(genre)
         fun identity(show: Show) = show.feedUrl.trim().ifBlank { show.id }
         val savedByFeed = catalog.associateBy(::identity)
-        if (normalized.isBlank()) {
-            val rows = (discoveries.map { savedByFeed[identity(it)] ?: it } + catalog.filter { it.id in followed })
-                .distinctBy(::identity).filter { accepts(normalizedText(it.category)) }
-            return BrinkSearchResults(rows, emptyList())
-        }
         val includeEpisodes = normalized.codePointCount(0, normalized.length) >= 2 || normalized.codePoints().anyMatch { it > 127 }
         val local = index(catalog, includeEpisodes && episodeSource == null, checkActive)
         val tokens = normalizedTokens(normalized)
@@ -208,9 +204,12 @@ internal class BrinkDirectoryCache<T>(private val capacity: Int = 40, private va
     private val rows = LinkedHashMap<String, Entry<T>>(capacity, .75f, true)
     @Synchronized fun get(key: String): T? {
         val entry = rows[key] ?: return null
-        if (now() - entry.insertedAt >= ttlMs) { rows.remove(key); return null }
+        // Expired rows stay (bounded by capacity) so [peek] can still show them; the next put replaces them.
+        if (now() - entry.insertedAt >= ttlMs) return null
         return entry.value
     }
+    /** The last value for [key] even past its TTL, for showing while a fresh copy loads. */
+    @Synchronized fun peek(key: String): T? = rows[key]?.value
     @Synchronized fun put(key: String, value: T) {
         rows[key] = Entry(now(), value)
         while (rows.size > capacity) rows.remove(rows.keys.first())

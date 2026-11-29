@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.MyLocation
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -30,6 +31,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
+import android.app.DownloadManager
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -61,8 +65,34 @@ internal fun BrinkPlayerTranscript(episode: Episode, state: BrinkState, model: B
 @Composable
 private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: BrinkViewModel, modifier: Modifier, contentInsets: PaddingValues) {
     val matching = state.transcriptEpisodeId == episode.id
-    val cues = if (matching) state.transcript else emptyList()
-    LaunchedEffect(episode.id) { if (state.transcriptEpisodeId != episode.id) model.loadTranscript(episode) }
+    val publisherCues = if (matching) state.transcript else emptyList()
+    val context = LocalContext.current
+    // On-device fallback (Gemini Nano): only for a finished download when the feed has no transcript.
+    val deviceJob = BrinkDeviceTranscriber.job.collectAsStateWithLifecycle().value?.takeIf { it.episodeId == episode.id }
+    val needsDevice = matching && !state.transcriptLoading && state.transcriptError == null && publisherCues.isEmpty()
+    val deviceCues by produceState(emptyList<TranscriptCue>(), needsDevice, episode.id, deviceJob?.revision) {
+        if (!needsDevice) { value = emptyList(); return@produceState }
+        value = withContext(Dispatchers.IO) {
+            BrinkDeviceTranscriptStore.read(context, episode.id).ifEmpty { BrinkDeviceTranscriptStore.progress(context, episode.id)?.cues.orEmpty() }
+        }
+    }
+    val downloadedAudio = state.downloads[episode.id]?.takeIf { it.status == DownloadManager.STATUS_SUCCESSFUL }?.localUri
+    val deviceAvailable by produceState(false, needsDevice, downloadedAudio) {
+        value = needsDevice && downloadedAudio != null && BrinkDeviceTranscriber.available()
+    }
+    val deviceRunning = deviceJob != null && deviceJob.phase !is BrinkDeviceTranscriptPhase.Done && deviceJob.phase !is BrinkDeviceTranscriptPhase.Failed
+    val deviceFinished = deviceCues.isNotEmpty() && !deviceRunning && BrinkDeviceTranscriptStore.finished(context, episode.id).exists()
+    fun startDevice() {
+        val uri = downloadedAudio ?: return
+        val file = BrinkDownloadCopyStore.fileForUri(context, episode.id, uri) ?: return
+        BrinkDeviceTranscriber.start(context, episode.id, file)
+    }
+    val cues = publisherCues.ifEmpty { if (needsDevice) deviceCues else emptyList() }
+    val onDevice = publisherCues.isEmpty() && cues.isNotEmpty()
+    val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
+    LaunchedEffect(episode.id, episode.transcriptUrls) {
+        if (!matching || cues.isEmpty()) model.loadTranscript(episode)
+    }
     val document by produceState<BrinkTranscriptDocument?>(null, cues) {
         value = withContext(Dispatchers.Default) {
             val context = currentCoroutineContext()
@@ -173,30 +203,47 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = contentInsets.calculateTopPadding() + 16.dp, bottom = contentInsets.calculateBottomPadding() + 88.dp),
             verticalArrangement = Arrangement.spacedBy(24.dp)) {
             when {
-                !matching || state.transcriptLoading -> item {
-                    Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        BrinkLoadingIndicator()
-                        Text(stringResource(R.string.brink_ui_loading_publisher_transcript_f82755), style = MaterialTheme.typography.bodyMedium)
-                    }
+                !matching || state.transcriptLoading -> item(key = "transcript-loading") {
+                    BrinkTextSkeleton(paragraphs = 3)
                 }
                 state.transcriptError != null -> item {
-                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Text(stringResource(R.string.brink_ui_transcript_could_not_load_6e4dc2), style = MaterialTheme.typography.titleLarge)
-                        Text(state.transcriptError, style = MaterialTheme.typography.bodyLarge)
-                        PrimaryAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
+                    if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_transcript), compact = true)
+                    else EmptyCollection(stringResource(R.string.brink_ui_transcript_could_not_load_6e4dc2), state.transcriptError,
+                        Icons.Default.Subtitles, compact = true) {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
+                    }
+                }
+                cues.isEmpty() && deviceRunning -> item(key = "device-transcript-progress") {
+                    EmptyCollection(stringResource(R.string.brink_ui_transcribing_on_device), deviceStatus(deviceJob.phase),
+                        Icons.Default.Subtitles, compact = true) {
+                        DeviceTranscriptProgress(deviceJob.phase) { BrinkDeviceTranscriber.cancel(episode.id) }
                     }
                 }
                 cues.isEmpty() -> item {
-                    EmptyCollection(if (episode.transcriptUrls.isEmpty()) "No publisher transcript" else "No readable transcript",
-                        if (episode.transcriptUrls.isEmpty()) "This publisher has not included a transcript in its feed. Episode notes are still available."
-                        else "The publisher's transcript does not contain readable text. You can retry or read the episode notes.", Icons.Default.Subtitles)
-                    if (episode.transcriptUrls.isNotEmpty()) TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                    val hasPublisherLink = episode.transcriptUrls.any(String::isNotBlank)
+                    val failure = (deviceJob?.phase as? BrinkDeviceTranscriptPhase.Failed)?.message
+                    EmptyCollection(
+                        stringResource(if (hasPublisherLink) R.string.brink_ui_no_readable_transcript_7a8815 else R.string.brink_ui_no_publisher_transcript_652bd2),
+                        failure ?: if (hasPublisherLink) stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8)
+                            else if (deviceAvailable) stringResource(R.string.brink_ui_transcribe_on_device_message) else "",
+                        Icons.Default.Subtitles, compact = true,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            if (hasPublisherLink) {
+                                BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
+                            }
+                            if (deviceAvailable) {
+                                BrinkEmptyAction(stringResource(R.string.brink_ui_transcribe_on_device), Icons.Default.AutoAwesome) { startDevice() }
+                            }
+                        }
+                    }
                 }
-                ready == null -> item { BrinkLoadingIndicator() }
+                ready == null -> item(key = "transcript-loading") { BrinkTextSkeleton(paragraphs = 3) }
                 ready.paragraphs.isEmpty() -> item {
-                    EmptyCollection(stringResource(R.string.brink_ui_no_readable_transcript_7a8815), stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8), Icons.Default.Subtitles)
-                    TextButton(onClick = { feedback(BrinkHaptic.Press); model.loadTranscript(episode) }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                    EmptyCollection(stringResource(R.string.brink_ui_no_readable_transcript_7a8815),
+                        stringResource(R.string.brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8), Icons.Default.Subtitles, compact = true) {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
+                    }
                 }
                 else -> {
                     stickyHeader(key = "reading-label") {
@@ -237,7 +284,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     val count = found?.matches?.size ?: 0
                                     Text(when {
-                                        normalizedQuery.isEmpty() -> "Search this publisher transcript"
+                                        normalizedQuery.isEmpty() -> if (onDevice) "Search this transcript" else "Search this publisher transcript"
                                         found == null -> "Searching…"
                                         count == 0 -> "No matches"
                                         else -> "${matchIndex + 1} of $count${if (found.hasMore) "+" else ""}"
@@ -254,8 +301,20 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                     ))
                                 }
                             }
-                            Text(if (ready.timed) "Publisher timing · Tap a passage to seek" else "Publisher text · This transcript has no timing information",
-                                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(when {
+                                    onDevice -> stringResource(R.string.brink_ui_on_device_transcript_label)
+                                    ready.timed -> "Publisher timing · Tap a passage to seek"
+                                    else -> "Publisher text · This transcript has no timing information"
+                                }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            if (onDevice && deviceRunning) DeviceTranscriptProgress(deviceJob.phase, deviceStatus(deviceJob.phase)) {
+                                BrinkDeviceTranscriber.cancel(episode.id)
+                            }
+                            else if (onDevice && !deviceFinished && deviceAvailable) {
+                                // A stopped job left part of the episode; let the reader finish it.
+                                TextButton(onClick = { feedback(BrinkHaptic.Press); startDevice() }) {
+                                    Text(stringResource(R.string.brink_ui_continue_transcribing))
+                                }
+                            }
                         }
                     }
                     items(ready.paragraphs, key = { it.index }) { paragraph ->
@@ -277,6 +336,35 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
             FilledTonalButton(onClick = { feedback(BrinkHaptic.Selection); searchOpen = false; searchQuery = ""; following = true }) {
                 Icon(Icons.Default.MyLocation, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_follow_playback_3c732b))
             }
+        }
+    }
+}
+
+@Composable
+private fun deviceStatus(phase: BrinkDeviceTranscriptPhase): String = when (phase) {
+    BrinkDeviceTranscriptPhase.Preparing -> stringResource(R.string.brink_ui_device_transcript_preparing)
+    BrinkDeviceTranscriptPhase.DownloadingModel -> stringResource(R.string.brink_ui_device_transcript_downloading_model)
+    is BrinkDeviceTranscriptPhase.Transcribing -> stringResource(R.string.brink_ui_device_transcript_progress, (phase.progress * 100).toInt())
+    is BrinkDeviceTranscriptPhase.Paused -> stringResource(R.string.brink_ui_device_transcript_paused)
+    is BrinkDeviceTranscriptPhase.Failed -> phase.message
+    BrinkDeviceTranscriptPhase.Done -> ""
+}
+
+/** Progress for an on-device job. Brink must stay on screen, so the copy says so rather than hiding it. */
+@Composable
+private fun DeviceTranscriptProgress(phase: BrinkDeviceTranscriptPhase, label: String? = null, stop: () -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        val fraction = when (phase) {
+            is BrinkDeviceTranscriptPhase.Transcribing -> phase.progress
+            is BrinkDeviceTranscriptPhase.Paused -> phase.progress
+            else -> null
+        }
+        BrinkLinearProgress(Modifier.fillMaxWidth(), progress = fraction?.let { value -> { value } })
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(label ?: stringResource(R.string.brink_ui_device_transcript_keep_open), style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            TextButton(onClick = { feedback(BrinkHaptic.Press); stop() }) { Text(stringResource(R.string.brink_ui_stop_transcribing)) }
         }
     }
 }

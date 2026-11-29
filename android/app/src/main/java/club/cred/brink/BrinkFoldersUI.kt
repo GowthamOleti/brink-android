@@ -20,15 +20,18 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -74,7 +77,7 @@ private fun cachedLibrarySearchKey(value: String): String = LibrarySearchKeys[va
 internal fun Show.matchesLibrarySearch(key: String): Boolean =
     cachedLibrarySearchKey(title).contains(key) || cachedLibrarySearchKey(publisher).contains(key)
 
-internal fun LazyListScope.libraryFolderRows(
+internal fun LazyGridScope.libraryFolderRows(
     folders: List<BrinkLibraryFolder>,
     columns: Int,
     constrained: Boolean,
@@ -83,7 +86,8 @@ internal fun LazyListScope.libraryFolderRows(
     edit: (BrinkLibraryFolder) -> Unit,
     share: (BrinkLibraryFolder) -> Unit,
 ) {
-    items((folders.size + columns - 1) / columns, key = { "folders:${folders[it * columns].key}" }, contentType = { "folder-row" }) { row ->
+    items((folders.size + columns - 1) / columns, key = { "folders:${folders[it * columns].key}" },
+        span = { GridItemSpan(maxLineSpan) }, contentType = { "folder-row" }) { row ->
         Row(Modifier.fillMaxWidth().padding(bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             repeat(columns) { column ->
                 val folder = folders.getOrNull(row * columns + column)
@@ -97,6 +101,8 @@ internal fun LazyListScope.libraryFolderRows(
     }
 }
 
+internal data class BrinkFolderCover(val artwork: Int, val artworkUrl: String)
+
 @Composable
 private fun BrinkFolderTile(
     folder: BrinkLibraryFolder,
@@ -107,6 +113,39 @@ private fun BrinkFolderTile(
     share: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val previews = remember(folder.shows, constrained) {
+        folder.shows.asSequence().filter { it.artworkUrl.isNotBlank() }.distinctBy { it.artworkUrl }
+            .take(if (constrained) 1 else 3).map { BrinkFolderCover(it.artwork, it.artworkUrl) }.toList()
+    }
+    val canShare = folder.shows.isNotEmpty()
+    BrinkFolderTile(
+        title = folder.name,
+        subtitle = pluralStringResource(R.plurals.brink_library_podcast_count, folder.shows.size, folder.shows.size),
+        previews = previews,
+        constrained = constrained,
+        accent = folder.color?.let { Color(BrinkFolderColors.palette[it]) },
+        onOpen = open,
+        modifier = modifier,
+        actions = if (!canShare && !folder.canEdit) null else ({ dismiss ->
+            if (folder.canEdit) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
+                leadingIcon = { Icon(Icons.Default.Edit, null) }, onClick = { dismiss(); edit() })
+            if (canShare) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
+                enabled = !sharing, leadingIcon = { Icon(Icons.Default.Share, null) }, onClick = { dismiss(); share() })
+        }),
+    )
+}
+
+@Composable
+internal fun BrinkFolderTile(
+    title: String,
+    subtitle: String,
+    previews: List<BrinkFolderCover>,
+    constrained: Boolean,
+    onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
+    accent: Color? = null,
+    actions: (@Composable (() -> Unit) -> Unit)? = null,
+) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val feedback = LocalBrinkFeedback.current
@@ -115,41 +154,28 @@ private fun BrinkFolderTile(
         restingCorner, MaterialTheme.motionScheme.fastSpatialSpec(), label = "Folder corners",
     ).value
     var menu by remember { mutableStateOf(false) }
-    val canShare = folder.shows.isNotEmpty()
     val colors = MaterialTheme.colorScheme
-    val previewLimit = if (constrained) 1 else 3
-    val previews = remember(folder.shows, previewLimit) {
-        folder.shows.asSequence().filter { it.artworkUrl.isNotBlank() }.distinctBy { it.artworkUrl }
-            .take(previewLimit).toList()
-    }
-    // Pastel family: a colour the owner picked wins, otherwise the front cover's pastel.
-    val accent = folder.color?.let { Color(BrinkFolderColors.palette[it]) }
+    // A folder's chosen colour takes priority over the front cover's pastel.
     val front = previews.firstOrNull()
-    val stackSwatch = if (accent == null && front != null) rememberFolderStackSwatch(front.artwork, front.artworkUrl) else null
-    val tones = remember(accent, stackSwatch) {
-        when {
-            accent != null -> BrinkArtworkTones.hue(accent).let { Color.hsv(it, .32f, .98f) to Color.hsv(it, .45f, .30f) }
-            stackSwatch != null -> stackSwatch.background to stackSwatch.stroke
-            else -> null
-        }
+    val stackSwatch = if (accent == null && front != null) rememberCoverSwatch(front.artwork, front.artworkUrl) else null
+    val (restingBody, restingSleeve) = remember(accent, stackSwatch) {
+        val pastel = accent?.let { Color.hsv(BrinkArtworkTones.hue(it), .32f, .98f) }
+            ?: stackSwatch?.background ?: Color(0xFFD8D8D8)
+        lerp(pastel, Color.White, .22f) to lerp(pastel, Color.White, .44f)
     }
-    val restingSleeve = tones?.first ?: colors.surfaceContainerHighest
-    val restingBody = tones?.let { lerp(it.first, it.second, .14f) } ?: colors.surfaceContainerHigh
     val bodyColor = if (constrained) restingBody else animateColorAsState(restingBody, label = "Folder body").value
     val sleeveColor = if (constrained) restingSleeve else animateColorAsState(restingSleeve, label = "Folder sleeve").value
-    val tagColor = tones?.second ?: colors.onSurfaceVariant
     // The sleeve blurs only the folder's own stack, so it needs RenderEffect (Android 12+), not
     // cross-window blur. Constrained devices and memory pressure keep a plain translucent sleeve.
     val blur = LocalBrinkBackdropBlur.current
     val frosted = !constrained && previews.isNotEmpty() && Build.VERSION.SDK_INT >= 31 && !blur.memoryPressure
     val stack = remember { HazeState() }
-    val sleeveShape = RoundedCornerShape(topStart = 14.dp, topEnd = 23.dp, bottomStart = corner, bottomEnd = corner)
 
     Column(
         modifier.clip(RoundedCornerShape(24.dp))
             .combinedClickable(interactionSource = interaction, indication = ripple(), role = Role.Button,
                 onLongClickLabel = stringResource(R.string.brink_library_folder_actions),
-                onLongClick = { feedback(BrinkHaptic.Selection); menu = true }, onClick = open)
+                onLongClick = actions?.let { { feedback(BrinkHaptic.Selection); menu = true } }, onClick = onOpen)
             .padding(bottom = 5.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -158,11 +184,17 @@ private fun BrinkFolderTile(
             // covers rising out of the back, and a sleeve hiding the lower half of the stack.
             val height = maxHeight
             val width = maxWidth
+            // Fit both radii into the sleeve so neither layer scales its bottom corners independently.
+            val bottomCorner = minOf(corner, height * .25f)
+            val bodyShape = RoundedCornerShape(topStart = 17.dp, topEnd = 25.dp,
+                bottomStart = bottomCorner, bottomEnd = bottomCorner)
+            val sleeveShape = RoundedCornerShape(topStart = minOf(14.dp, height * .25f),
+                topEnd = minOf(23.dp, height * .25f), bottomStart = bottomCorner, bottomEnd = bottomCorner)
             Box(Modifier.matchParentSize().then(if (frosted) Modifier.hazeSource(stack) else Modifier)) {
                 Box(Modifier.align(Alignment.TopStart).padding(top = height * .1f).fillMaxWidth(.46f).height(height * .2f)
                     .background(bodyColor, RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp)))
                 Box(Modifier.align(Alignment.BottomCenter).padding(top = height * .19f).fillMaxSize()
-                    .background(bodyColor, RoundedCornerShape(topStart = 17.dp, topEnd = 25.dp, bottomStart = 26.dp, bottomEnd = 26.dp)))
+                    .background(bodyColor, bodyShape))
                 if (previews.isEmpty()) {
                     Box(Modifier.align(Alignment.TopCenter).padding(top = height * .27f)) {
                         BrinkShapedIcon(Icons.Default.Folder, MaterialShapes.Cookie4Sided,
@@ -174,40 +206,71 @@ private fun BrinkFolderTile(
                         val angle = when (depth) { 1 -> 10f; 2 -> -10f; else -> 0f }
                         val horizontalOffset = when (depth) { 1 -> width * .1f; 2 -> width * -.1f; else -> 0.dp }
                         val lift = if (depth == 0) 0.dp else height * .03f
-                        Cover(podcast.artwork, Modifier.align(Alignment.TopCenter).padding(top = height * .25f - lift)
-                            .offset(x = horizontalOffset).rotate(angle).fillMaxWidth(.5f).aspectRatio(1f),
-                            artworkUrl = podcast.artworkUrl, cornerRadius = 10.dp)
+                        Cover(podcast.artwork, Modifier.align(Alignment.TopCenter).padding(top = height * .19f - lift)
+                            .offset(x = horizontalOffset).rotate(angle).brinkArtworkBorder(10.dp), size = width * .58f,
+                            artworkUrl = podcast.artworkUrl, cornerRadius = 8.dp, sampleColorsFromImage = depth == 0 && accent == null)
                     }
                 }
             }
             val sleeve = Modifier.align(Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(.5f)
             Box(if (frosted) sleeve.frostedFolderSleeve(stack, sleeveShape, sleeveColor)
-                else sleeve.clip(sleeveShape).background(sleeveColor.copy(alpha = .8f))
-                    .border(1.dp, Color.White.copy(alpha = .45f), sleeveShape)) {
-                Text(pluralStringResource(R.plurals.brink_library_podcast_count, folder.shows.size, folder.shows.size),
-                    Modifier.align(Alignment.BottomStart).padding(start = 14.dp, end = 12.dp, bottom = 10.dp),
-                    color = tagColor, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+                else sleeve.clip(sleeveShape).background(sleeveColor.copy(alpha = .86f))
+                    .border(1.dp, Color.White.copy(alpha = .45f), sleeveShape))
         }
-        Text(folder.name, Modifier.widthIn(max = 200.dp).fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 8.dp),
-            style = MaterialTheme.typography.titleMediumEmphasized, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        DropdownMenu(menu, onDismissRequest = { menu = false }) {
-            DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_edit_folder)) },
-                leadingIcon = { Icon(Icons.Default.Edit, null) }, onClick = { menu = false; edit() })
-            if (canShare) DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) },
-                enabled = !sharing, leadingIcon = { Icon(Icons.Default.Share, null) }, onClick = { menu = false; share() })
+        Column(Modifier.widthIn(max = 200.dp).fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMediumEmphasized,
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, color = colors.onSurfaceVariant, style = MaterialTheme.typography.labelLarge,
+                maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (actions != null) DropdownMenu(menu, onDismissRequest = { menu = false }) {
+            actions { menu = false }
         }
     }
 }
 
-/** Translucent frosted sleeve: the stack behind stays readable as shapes and colour; the tag stays sharp. */
+/** Translucent frosted sleeve that lets the shapes and colours of the stack show through. */
 @Composable
 private fun Modifier.frostedFolderSleeve(stack: HazeState, shape: Shape, tint: Color): Modifier {
     val input = remember(stack) { HazeInput.Sources(stack, retention = HazeSourceRetention.ClearWhenUnavailable) }
     val style = remember { HazeBlurStyle { blurRadius(9.dp); noiseFactor(0f) } }
     return clip(shape).hazeBlur(input, style, HazePerformanceMode.Performance)
-        .background(tint.copy(alpha = .46f))
+        .background(tint.copy(alpha = .72f))
         .border(1.dp, Color.White.copy(alpha = .5f), shape)
+}
+
+/** The shared folder palette. A cleared selection restores the artwork-derived tint. */
+@Composable
+internal fun BrinkFolderColorPicker(selected: Int?, onSelect: (Int?) -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    FlowRow(
+        modifier = Modifier.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.Center,
+    ) {
+        FilterChip(
+            selected = selected == null,
+            onClick = { feedback(BrinkHaptic.Selection); onSelect(null) },
+            label = { Text(stringResource(R.string.brink_ui_none_dc937b)) },
+        )
+        BrinkFolderColors.palette.forEachIndexed { index, value ->
+            val swatch = Color(value)
+            Box(
+                Modifier.size(48.dp).clip(MaterialTheme.shapes.medium)
+                    .selectable(selected == index, onClick = {
+                        feedback(BrinkHaptic.Selection)
+                        onSelect(index)
+                    }, role = Role.RadioButton)
+                    .semantics { contentDescription = BrinkFolderColors.names[index] },
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(Modifier.size(30.dp).background(swatch, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
+                    if (selected == index) Icon(Icons.Default.Check, null, Modifier.size(18.dp), tint = BrinkArtworkTones.ink(swatch))
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -219,8 +282,11 @@ internal fun BrinkFolderEditor(
     onDelete: (() -> Unit)?,
 ) {
     var name by rememberSaveable(folder?.key) { mutableStateOf(folder?.name.orEmpty()) }
+    // Only followed shows are listed here; an unfollowed one stayed selected, counted in "N selected" but impossible
+    // to see or uncheck, and rejoined the folder if followed again.
     var selected by rememberSaveable(folder?.key) {
-        mutableStateOf(ArrayList(folder?.saved?.showIds ?: folder?.shows?.map { it.id }.orEmpty()))
+        val listed = shows.mapTo(HashSet()) { it.id }
+        mutableStateOf(ArrayList((folder?.saved?.showIds ?: folder?.shows?.map { it.id }.orEmpty()).filter { it in listed }))
     }
     var color by rememberSaveable(folder?.key) { mutableStateOf(folder?.color) }
     var query by rememberSaveable(folder?.key) { mutableStateOf("") }
@@ -247,19 +313,7 @@ internal fun BrinkFolderEditor(
                 item {
                     Column(Modifier.padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(stringResource(R.string.brink_ui_colour_3a9dfa), style = MaterialTheme.typography.titleMediumEmphasized)
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.Center) {
-                            FilterChip(selected = color == null, onClick = { color = null }, label = { Text(stringResource(R.string.brink_ui_none_dc937b)) })
-                            BrinkFolderColors.palette.forEachIndexed { index, value ->
-                                val swatch = Color(value)
-                                Box(Modifier.size(44.dp).clip(RoundedCornerShape(14.dp))
-                                    .selectable(color == index, onClick = { feedback(BrinkHaptic.Selection); color = index }, role = Role.RadioButton)
-                                    .semantics { contentDescription = BrinkFolderColors.names[index] }, contentAlignment = Alignment.Center) {
-                                    Box(Modifier.size(30.dp).background(swatch, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
-                                        if (color == index) Icon(Icons.Default.Check, null, Modifier.size(18.dp), tint = BrinkArtworkTones.ink(swatch))
-                                    }
-                                }
-                            }
-                        }
+                        BrinkFolderColorPicker(color) { color = it }
                     }
                 }
                 item {
@@ -273,9 +327,13 @@ internal fun BrinkFolderEditor(
                     }
                 }
                 if (candidates.isEmpty()) item {
-                    Text(stringResource(R.string.brink_ui_follow_a_show_to_add_it_to_this_folder_9da620), style = MaterialTheme.typography.bodyMedium)
+                    EmptyCollection(stringResource(R.string.brink_library_no_follows),
+                        stringResource(R.string.brink_ui_follow_a_show_to_add_it_to_this_folder_9da620), Icons.Default.Folder, compact = true)
                 } else if (matches.isEmpty()) item {
-                    Text(stringResource(R.string.brink_library_no_matches), style = MaterialTheme.typography.bodyMedium)
+                    EmptyCollection(stringResource(R.string.brink_library_no_matches), stringResource(R.string.brink_empty_search_support),
+                        Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
+                    }
                 }
                 items(matches, key = { it.id }) { show ->
                     val checked = show.id in selectedSet
@@ -308,3 +366,11 @@ internal fun BrinkFolderEditor(
         }
     }
 }
+
+/**
+ * A white frame around a cover with outer corners [corner] (Library folders, shortcut tiles and shows). Drawn as a
+ * white backing with the image inset by [width], so the cover's own anti-aliased edge can't show outside the frame;
+ * give the Cover `corner - width` so the inner corners follow the outer ones.
+ */
+internal fun Modifier.brinkArtworkBorder(corner: androidx.compose.ui.unit.Dp, width: androidx.compose.ui.unit.Dp = 2.dp): Modifier =
+    background(Color.White, RoundedCornerShape(corner)).padding(width)

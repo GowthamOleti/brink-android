@@ -38,7 +38,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         // Before storage opens, so the first committed change can schedule a Drive backup.
         BrinkDriveBackupTrigger.install(this)
-        BrinkArtworkLoadSignals.observeConnectivity(this)
+        BrinkConnectivity.observe(this)
         BrinkMainThreadMonitor.start(this)
         BrinkPersistenceExecutor.submit {
             // SQLite recovers an interrupted transaction when the first worker opens it.

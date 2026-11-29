@@ -76,6 +76,84 @@ class BrinkGoogleSyncTest {
         assertEquals(140L, b.getJSONObject("progress").getLong("total"))
     }
 
+    @Test fun listeningHereKeepsAnotherPhonesUpNextEdit() {
+        fun library(queue: List<String>, position: Long) = metadata().put("queue", JSONArray(queue))
+            .put("playback", PlaybackSnapshot("playing", queue, position).json())
+        val base = library(listOf("e1", "e2", "e3"), 100)
+        val listened = library(listOf("e1", "e2", "e3"), 500)
+        val removedElsewhere = library(listOf("e1", "e3"), 100)
+        val merged = BrinkCloudLibraryMerge.metadata(base, listened, removedElsewhere)
+        val playback = PlaybackSnapshot.decode(merged.getJSONObject("playback"))
+        assertEquals(listOf("e1", "e3"), playback.queue)
+        assertEquals(500L, playback.positionMs)
+        assertEquals("playing", playback.currentId)
+        assertEquals(listOf("e1", "e3"), merged.getJSONArray("queue").let { rows -> List(rows.length(), rows::getString) })
+
+        // The other way round: a queue edit here keeps the other phone's newer position.
+        val reordered = library(listOf("e3", "e1", "e2"), 100)
+        val listenedElsewhere = library(listOf("e1", "e2", "e3"), 900)
+        val other = PlaybackSnapshot.decode(BrinkCloudLibraryMerge.metadata(base, reordered, listenedElsewhere).getJSONObject("playback"))
+        assertEquals(listOf("e3", "e1", "e2"), other.queue)
+        assertEquals(900L, other.positionMs)
+    }
+
+    @Test fun resavingTheSameTimelineIsNotALibraryEdit() {
+        val store = BrinkPlaybackStore(context)
+        store.save(PlaybackSnapshot("episode", listOf("next"), 1_000))
+        val before = BrinkStorage.googleSyncState(context).revision
+        store.save(PlaybackSnapshot("episode", listOf("next"), 1_000))
+        BrinkStorage.preferences(context, "brink-native").edit().putStringSet("liked", emptySet()).commit()
+        BrinkStorage.preferences(context, "brink-native").edit().putStringSet("liked", emptySet()).commit()
+        val unchanged = BrinkStorage.googleSyncState(context).revision
+        store.save(PlaybackSnapshot("episode", listOf("next"), 2_000))
+        assertTrue(BrinkStorage.googleSyncState(context).revision > unchanged)
+        assertEquals(2_000L, store.snapshot().positionMs)
+        // The first liked write creates the record; only the identical second write must be free.
+        assertTrue(unchanged - before <= 1)
+    }
+
+    @Test fun aFeedFollowedTwiceMergesWhenPhonesFileItsEpisodesUnderDifferentCopies() {
+        fun row(id: String, show: String, title: String) = JSONObject().put("id", id).put("showId", show)
+            .put("title", title).put("audio", "https://example.invalid/$id.mp3")
+        fun show(id: String, vararg rows: JSONObject) = JSONObject().put("id", id).put("title", "Same feed")
+            .put("episodes", JSONArray(rows.toList()))
+        fun document(vararg shows: JSONObject) = metadata().put("catalog", JSONArray(shows.toList())).toString()
+            .byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }
+        // This phone last refreshed the copy followed by URL; the other phone the copy followed from search.
+        document(show("itunes-1"), show("feed-1", row("e", "feed-1", "Local"))).use { local ->
+            document(show("itunes-1", row("e", "itunes-1", "Remote")), show("feed-1")).use { remote ->
+                BrinkCloudLibraryMerge.prepare(context, null, local, remote, includesAudio = false) {}.use { merged ->
+                    assertEquals(listOf("e"), merged.episodeIds("feed-1").toList())
+                    assertEquals(emptyList<String>(), merged.episodeIds("itunes-1").toList())
+                    assertEquals("feed-1", merged.episode("e")!!.getString("showId"))
+                }
+            }
+        }
+    }
+
+    @Test fun editsSettleBeforeTheForegroundSyncUploadsTheLibraryAgain() {
+        val quiet = BrinkGoogleSync.QUIET_MS
+        // Nothing edited yet, or the listener tapped Sync now: go at once.
+        assertEquals(0L, BrinkGoogleSync.settleDelay(now = 5_000, lastChange = Long.MIN_VALUE, requested = false))
+        assertEquals(0L, BrinkGoogleSync.settleDelay(now = 5_000, lastChange = 4_000, requested = true))
+        // A fresh edit waits out the quiet period; a later edit pushes it back; a settled library goes now.
+        assertEquals(quiet - 1_000, BrinkGoogleSync.settleDelay(now = 5_000, lastChange = 4_000, requested = false))
+        assertEquals(quiet, BrinkGoogleSync.settleDelay(now = 9_000, lastChange = 9_000, requested = false))
+        assertEquals(0L, BrinkGoogleSync.settleDelay(now = 4_000 + quiet, lastChange = 4_000, requested = false))
+        // A clock that went backwards never waits longer than one quiet period.
+        assertEquals(quiet, BrinkGoogleSync.settleDelay(now = 0, lastChange = 90_000, requested = false))
+    }
+
+    @Test fun automaticDownloadBookkeepingIsNotALibraryEdit() {
+        val automation = BrinkStorage.preferences(context, "brink-download-automation")
+        automation.edit().putBoolean("enabled", false).commit()
+        val before = BrinkStorage.googleSyncState(context).revision
+        automation.edit().putLong("baseline:show", 1L).putLong("completed:episode", 2L).commit()
+        assertEquals(before, BrinkStorage.googleSyncState(context).revision)
+        automation.edit().putBoolean("enabled", true).commit()
+        assertTrue(BrinkStorage.googleSyncState(context).revision > before)
+    }
+
     @Test fun concurrentMovesLeaveAShowInOneFolder() {
         fun folder(id: String, vararg shows: String) = JSONObject().put("id", id).put("name", id)
             .put("showIds", JSONArray(shows.toList()))
@@ -134,6 +212,40 @@ class BrinkGoogleSyncTest {
         }
         scratch.delete()
         Unit
+    }
+
+    @Test fun wifiOnlyHoldsBackAutomaticSyncButNotSignInOrSyncNow() {
+        fun metered(requested: Boolean, signedIn: Boolean, current: BrinkGoogleSyncPhase, serverSync: Boolean = true) =
+            BrinkGoogleSync.heldBack(wifiOnly = true, metered = true, requested = requested, signedIn = signedIn,
+                serverSync = serverSync, current = current)
+        assertEquals(BrinkGoogleSyncPhase.Wifi, metered(requested = false, signedIn = true, BrinkGoogleSyncPhase.Waiting))
+        // Without a server session the listener can still sign in on mobile data, instead of waiting with no way forward.
+        assertEquals(BrinkGoogleSyncPhase.Reconnect, metered(requested = false, signedIn = false, BrinkGoogleSyncPhase.Wifi))
+        // Sync now and signing in go ahead on mobile data.
+        assertNull(metered(requested = true, signedIn = true, BrinkGoogleSyncPhase.Wifi))
+        assertNull(metered(requested = true, signedIn = false, BrinkGoogleSyncPhase.Reconnect))
+        // A library synced in this run stays shown as synced until it changes.
+        assertEquals(BrinkGoogleSyncPhase.Saved, metered(requested = false, signedIn = true, BrinkGoogleSyncPhase.Saved))
+        // Reopening the app on mobile data with no edit since the last sync is synced, not waiting for Wi-Fi.
+        assertEquals(BrinkGoogleSyncPhase.Saved, BrinkGoogleSync.heldBack(wifiOnly = true, metered = true, requested = false,
+            signedIn = true, serverSync = true, current = BrinkGoogleSyncPhase.Off, nothingWaiting = true))
+        assertEquals(BrinkGoogleSyncPhase.Wifi, BrinkGoogleSync.heldBack(wifiOnly = true, metered = true, requested = false,
+            signedIn = true, serverSync = true, current = BrinkGoogleSyncPhase.Off, nothingWaiting = false))
+        // A build without server sync has no sign-in to offer.
+        assertEquals(BrinkGoogleSyncPhase.Wifi,
+            metered(requested = false, signedIn = false, BrinkGoogleSyncPhase.Off, serverSync = false))
+        // Unmetered, or Wi-Fi only off: nothing is held back.
+        assertNull(BrinkGoogleSync.heldBack(wifiOnly = true, metered = false, requested = false, signedIn = true,
+            serverSync = true, current = BrinkGoogleSyncPhase.Waiting))
+        assertNull(BrinkGoogleSync.heldBack(wifiOnly = false, metered = true, requested = false, signedIn = true,
+            serverSync = true, current = BrinkGoogleSyncPhase.Waiting))
+    }
+
+    @Test fun syncNowAsksForOneSync() {
+        BrinkGoogleSync.takeRequest()
+        BrinkGoogleSync.syncNow()
+        assertTrue(BrinkGoogleSync.takeRequest())
+        assertFalse(BrinkGoogleSync.takeRequest())
     }
 
     private fun metadata() = JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", 123)

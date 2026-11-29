@@ -8,6 +8,8 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.session.MediaConstants
 import club.cred.brink.thirdparty.PocketCastsAutoBrowsePolicy as Policy
 import org.json.JSONArray
+import java.time.Instant
+import java.time.ZoneOffset
 import java.util.Base64
 
 /** Read on a background executor. Every branch reads at most 128 small episode previews. */
@@ -44,21 +46,33 @@ internal class BrinkAutoBrowseRepository(context: Context) {
     }
     private fun folder(id: String, title: String, artwork: Uri? = null): MediaItem = MediaItem.Builder().setMediaId(id)
         .setMediaMetadata(MediaMetadata.Builder().setTitle(title.take(160)).setArtworkUri(artwork)
+            .setExtras(android.os.Bundle().apply {
+                putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_SINGLE_ITEM, if (artwork == null)
+                    MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM else MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_GRID_ITEM)
+                putInt(MediaConstants.EXTRAS_KEY_CONTENT_STYLE_PLAYABLE, MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_LIST_ITEM)
+            })
             .setIsBrowsable(true).setIsPlayable(false).build()).build()
     fun root(recent: Boolean = false): MediaItem = rootItem(recent)
-    private fun playable(episode: Episode, progress: ListeningSnapshot = BrinkProgress(app).snapshot()): MediaItem {
+    private fun playable(episode: Episode, progress: ListeningSnapshot = BrinkProgress(app).snapshot(), browse: Boolean = true): MediaItem {
         val complete = episode.id in progress.completed
         val position = progress.resumes[episode.id]?.positionMs ?: 0
+        val duration = BrinkQueueListeningTime.duration(episode.durationSeconds)
         val extras = android.os.Bundle().apply {
             putInt(MediaConstants.EXTRAS_KEY_COMPLETION_STATUS, if (complete) 2 else if (position > 0) 1 else 0)
-            putDouble(MediaConstants.EXTRAS_KEY_COMPLETION_PERCENTAGE, if (complete) 1.0 else
-                if (episode.durationSeconds > 0) (position / (episode.durationSeconds * 1000.0)).coerceIn(0.0, 1.0) else 0.0)
-            putInt("android.media.browse.CONTENT_STYLE_PLAYABLE_HINT", 1)
+            if (complete || duration > 0) putDouble(MediaConstants.EXTRAS_KEY_COMPLETION_PERCENTAGE,
+                if (complete) 1.0 else (position.toDouble() / duration).coerceIn(0.0, 1.0))
             putString("brink.showId", episode.showId)
-            putLong("brink.durationMs", episode.durationSeconds.coerceAtLeast(0) * 1000)
+            putLong("brink.durationMs", duration)
         }
         return MediaItem.Builder().setMediaId(node("episode", episode.id)).setMediaMetadata(MediaMetadata.Builder()
             .setTitle(episode.title.take(200)).setArtist(episode.showTitle.take(160)).setSubtitle(episode.showTitle.take(160))
+            .setDurationMs(duration.takeIf { it > 0 }).apply {
+                if (browse) setSupportedCommands(BrinkCarBrowseAction.commands(episode))
+                if (episode.publishedAt > 0) {
+                    val date = Instant.ofEpochMilli(episode.publishedAt).atOffset(ZoneOffset.UTC).toLocalDate()
+                    setReleaseYear(date.year).setReleaseMonth(date.monthValue).setReleaseDay(date.dayOfMonth)
+                }
+            }
             .setArtworkUri(BrinkAutoArtworkProvider.episodeUri(app, episode.id)).setExtras(extras)
             .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE).setIsBrowsable(false).setIsPlayable(true).build()).build()
     }
@@ -66,13 +80,13 @@ internal class BrinkAutoBrowseRepository(context: Context) {
         if (id == ROOT) return root()
         val parsed = parse(id)
         if (parsed != null && parsed.kind != "episode") {
-            require(parsed.kind in setOf("recent", "upnext", "podcasts", "playlists", "library", "folder", "show", "manual", "smart", "downloads", "liked", "history", "files", "search"))
+            require(parsed.kind in setOf("recent", "upnext", "podcasts", "playlists", "library", "folder", "show", "manual", "smart", "downloads", "liked", "history", "continue", "files", "search"))
             return folder(id, "Brink")
         }
         return BrinkCatalogStore.preview(app, parsed?.id ?: id)?.let { playable(it).buildUpon().setMediaId(id).build() }
     }
     private fun canonical(episode: Episode, progress: ListeningSnapshot, allowVideo: Boolean = true): MediaItem {
-        val metadata = playable(episode, progress).mediaMetadata
+        val metadata = playable(episode, progress, browse = false).mediaMetadata
         val showArtwork = if (BrinkCast.artworkUri(episode.artworkUrl) == null && episode.showId != "local-files") {
             BrinkCatalogStore.header(app, episode.showId).optString("artworkUrl")
         } else ""
@@ -97,9 +111,9 @@ internal class BrinkAutoBrowseRepository(context: Context) {
         result
     }
     /** History restore shares one request-scoped progress snapshot and skips unavailable IDs. */
-    internal fun resolveAvailable(ids: List<String>, progress: ListeningSnapshot): List<MediaItem> {
+    internal fun resolveAvailable(ids: List<String>, progress: ListeningSnapshot, allowVideo: Boolean = true): List<MediaItem> {
         require(ids.size in 1..100 && ids.all { it.isNotBlank() && it.length <= 4096 })
-        return ids.mapNotNull { id -> BrinkCatalogStore.preview(app, id)?.let { canonical(it, progress) } }
+        return ids.mapNotNull { id -> BrinkCatalogStore.preview(app, id)?.let { canonical(it, progress, allowVideo) } }
     }
     /** Voice first targets followed show headers, so a large unrelated show cannot hide it.
      * Search never refreshes a feed or downloads catalogue bodies while the driver waits. */
@@ -156,9 +170,10 @@ internal class BrinkAutoBrowseRepository(context: Context) {
             .map { folder(node(it.first), it.second) }
         val n = parse(parentId) ?: throw IllegalArgumentException("Unknown browse item")
         val followed = native.getStringSet("followed", emptySet()).orEmpty()
-        val saved = collections.snapshot()
+        val saved by lazy(LazyThreadSafetyMode.NONE) { collections.snapshot() }
         when (n.kind) {
-            "library" -> return listOf("downloads" to "Downloads", "liked" to "Liked", "history" to "History", "files" to "Files")
+            "library" -> return listOf("continue" to app.getString(R.string.brink_ui_continue_listening_7d9d58),
+                "downloads" to "Downloads", "liked" to "Liked", "history" to "History", "files" to "Files")
                 .map { folder(node(it.first), it.second) }
             "podcasts" -> {
                 val assigned = saved.folders.flatMap { it.showIds }.toHashSet()
@@ -190,20 +205,56 @@ internal class BrinkAutoBrowseRepository(context: Context) {
         }
         val progress = BrinkProgress(app).snapshot()
         val archived = archives.snapshot()
+        if (n.kind == "search") {
+            val query = Policy.validQuery(n.id) ?: return emptyList()
+            var offset = n.offset
+            // Skip sparse windows without making the shared persistence worker scan an entire library.
+            repeat(4) {
+                val page = BrinkCatalogStore.previewPage(app, offset)
+                val result = ArrayList<MediaItem>(50)
+                var bytesUsed = 0
+                var next = offset
+                for (episode in page.episodes) {
+                    if (episode.showId in followed && episode.id !in archived &&
+                        (episode.title.contains(query, true) || episode.showTitle.contains(query, true))) {
+                        val item = playable(episode, progress)
+                        val cost = bytes(item)
+                        if (result.size == 49 || result.isNotEmpty() && bytesUsed + cost > 96 * 1024) break
+                        result.add(item)
+                        bytesUsed += cost
+                    }
+                    next++
+                }
+                offset = if (next == offset + page.episodes.size) page.nextOffset else next
+                if (offset >= page.total) return result
+                if (result.isNotEmpty()) return result + folder(node(n.kind, query, offset), "More results")
+            }
+            return listOf(folder(node(n.kind, query, offset), "Search more episodes"))
+        }
         var next: Int
         var total: Int
         val rows: List<Episode>
         var sourceOffsets: Map<String, Int>? = null
         var predicate: (Episode) -> Boolean = { Policy.visible(it.id in progress.completed, it.id in archived) }
         when (n.kind) {
-            "recent", "upnext", "liked", "history", "manual", "downloads" -> {
+            "recent", "upnext", "liked", "history", "continue", "manual", "downloads" -> {
                 val ids = when (n.kind) {
                     "recent" -> Policy.recent(BrinkPlaybackStore(app).snapshot().currentId)
                     "upnext" -> BrinkPlaybackStore(app).snapshot().let { Policy.upNext(it.currentId, it.queue) }
-                    "liked" -> native.getStringSet("liked", emptySet()).orEmpty().sorted()
+                    // Newest first, as on the phone. These sorted by episode ID, a hash: effectively random.
+                    "liked" -> native.getStringSet("liked", emptySet()).orEmpty().asSequence().take(2_000)
+                        .mapNotNull { id -> BrinkCatalogStore.preview(app, id)?.let { id to it.publishedAt } }
+                        .sortedWith(compareByDescending<Pair<String, Long>> { it.second }.thenBy { it.first }).map { it.first }.toList()
                     "history" -> progress.history.map { it.episodeId }
+                    "continue" -> {
+                        val current = BrinkPlaybackStore(app).snapshot().currentId
+                        progress.history.asSequence().map { it.episodeId }.filter {
+                            it != current && it !in archived && BrinkProgressPolicy.position(progress, it) > 0
+                        }.toList()
+                    }
                     "manual" -> manual().firstOrNull { it.id == n.id }?.episodeIds.orEmpty()
-                    else -> BrinkDownloads(app).snapshot().filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys.sorted()
+                    else -> BrinkDownloads(app).snapshot().values.filter { it.status == DownloadManager.STATUS_SUCCESSFUL }
+                        .sortedByDescending { it.downloadId }.map { it.episodeId }
                 }
                 total = ids.size
                 val slice = ids.asSequence().drop(n.offset).take(128).toList()
@@ -217,23 +268,18 @@ internal class BrinkAutoBrowseRepository(context: Context) {
                 rows = page.episodes; next = page.nextOffset; total = page.total
                 if (n.kind == "files" || (includePlayed ?: BrinkLibrarySettingsStore(app).snapshot().carShowPlayed)) predicate = { it.id !in archived }
             }
-            "smart", "search" -> {
-                val page = BrinkCatalogStore.previewPage(app, n.offset, if (n.kind == "search") 127 else 128)
+            "smart" -> {
+                val page = BrinkCatalogStore.previewPage(app, n.offset)
                 rows = page.episodes; next = page.nextOffset; total = page.total
-                if (n.kind == "search") {
-                    val query = Policy.validQuery(n.id) ?: return emptyList()
-                    predicate = { it.showId in followed && it.id !in archived && (it.title.contains(query, true) || it.showTitle.contains(query, true)) }
-                } else {
-                    val smart = saved.smartPlaylists.firstOrNull { it.id == n.id } ?: return emptyList()
-                    val ctx = BrinkSmartPlaylistContext(followed, saved.folders, progress.completed,
-                        progress.resumes.filterValues { it.positionMs > 0 }.keys, BrinkDownloads(app).snapshot().filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys,
-                        native.getStringSet("liked", emptySet()).orEmpty(), System.currentTimeMillis(), archived)
-                    val matches = BrinkSmartPlaylistEngine.evaluate(rows.asSequence(), smart.rules, ctx, 128).episodes
-                    val result = fits(matches.drop(n.part).take(49).map { playable(it, progress) }).toMutableList()
-                    if (n.part + result.size < matches.size) result.add(folder(node(n.kind, n.id, n.offset, n.part + result.size), "More episodes in this window"))
-                    else if (next < total) result.add(folder(node(n.kind, n.id, next), "Next episode window"))
-                    return result
-                }
+                val smart = saved.smartPlaylists.firstOrNull { it.id == n.id } ?: return emptyList()
+                val ctx = BrinkSmartPlaylistContext(followed, saved.folders, progress.completed,
+                    progress.resumes.filterValues { it.positionMs > 0 }.keys, BrinkDownloads(app).snapshot().filterValues { it.status == DownloadManager.STATUS_SUCCESSFUL }.keys,
+                    native.getStringSet("liked", emptySet()).orEmpty(), System.currentTimeMillis(), archived)
+                val matches = BrinkSmartPlaylistEngine.evaluate(rows.asSequence(), smart.rules, ctx, 128).episodes
+                val result = fits(matches.drop(n.part).take(49).map { playable(it, progress) }).toMutableList()
+                if (n.part + result.size < matches.size) result.add(folder(node(n.kind, n.id, n.offset, n.part + result.size), "More episodes in this window"))
+                else if (next < total) result.add(folder(node(n.kind, n.id, next), "Next episode window"))
+                return result
             }
             else -> throw IllegalArgumentException("Unknown browse branch")
         }

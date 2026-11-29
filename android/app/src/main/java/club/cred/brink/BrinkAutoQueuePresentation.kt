@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -33,9 +34,10 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
     val readable = state.loaded && !state.restoring && !state.loadFailed
     var retry by remember { mutableIntStateOf(0) }
     var choosingShows by rememberSaveable { mutableStateOf(false) }
+    // Re-reads keep the last settings on screen. Clearing first collapsed the section into a loading row
+    // and back after every choice and every feed refresh, so the Settings page jumped under the finger.
     val read by produceState<AutoQueuePresentationRead?>(null, version, readable, state.catalogVersion, state.followed, retry) {
-        value = null
-        if (!readable) return@produceState
+        if (!readable) { value = null; return@produceState }
         value = withContext(Dispatchers.IO) {
             try {
                 val epoch = BrinkStorage.restoreEpoch()
@@ -51,7 +53,7 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
             catch (_: Exception) { AutoQueuePresentationRead(version, failed = true) }
         }
     }
-    val current = read?.takeIf { it.version == version }
+    val current = read?.takeIf { it.version == version || it.value != null }
     val snapshot = current?.value
     BrinkSettingsSection(stringResource(R.string.brink_ui_automatic_up_next_2f8376), stringResource(R.string.brink_ui_add_future_releases_from_selected_podcasts_existin_12b067)) {
         when {
@@ -79,13 +81,15 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
     if (choosingShows) {
         var query by rememberSaveable { mutableStateOf("") }
         var visible by rememberSaveable(query) { mutableIntStateOf(80) }
-        val filtered by produceState<List<AutoQueueShowOption>>(emptyList(), snapshot?.shows, query) {
-            val options = snapshot?.shows.orEmpty()
+        val results by produceState<Pair<String, List<AutoQueueShowOption>>?>(null, snapshot?.shows, query) {
+            val options = snapshot?.shows ?: return@produceState
             value = withContext(Dispatchers.Default) {
                 val coroutine = currentCoroutineContext()
-                options.filter { coroutine.ensureActive(); it.title.contains(query.trim(), ignoreCase = true) }
+                val term = query.trim()
+                query to options.filter { coroutine.ensureActive(); it.title.contains(term, ignoreCase = true) }
             }
         }
+        val filtered = results?.takeIf { it.first == query }?.second
         BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_automatic_up_next_podcasts_391609), { choosingShows = false }) {
             item {
                 OutlinedTextField(query, { query = it.take(120) }, label = { Text(stringResource(R.string.brink_ui_find_a_followed_podcast_43f99d)) }, singleLine = true,
@@ -93,8 +97,13 @@ internal fun BrinkAutoQueueSettingsSection(model: BrinkViewModel, state: BrinkSt
             }
             when {
                 current?.failed == true -> item { AutoQueueLoadFailure { retry++ } }
-                snapshot == null -> item { AutoQueueStatus("Loading podcasts…", loading = true) }
-                filtered.isEmpty() -> item { AutoQueueStatus("No followed podcasts match this search.") }
+                snapshot == null || filtered == null -> item { AutoQueueStatus("Loading podcasts…", loading = true) }
+                filtered.isEmpty() -> item {
+                    EmptyCollection(stringResource(R.string.brink_library_no_matches), stringResource(R.string.brink_empty_search_support),
+                        Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
+                    }
+                }
                 else -> {
                     items(minOf(visible, filtered.size), key = { filtered[it].id }) { index ->
                         val show = filtered[index]
@@ -119,8 +128,7 @@ internal fun BrinkShowAutoQueueSettingsSection(showId: String, model: BrinkViewM
     val context = LocalContext.current.applicationContext
     var retry by remember(showId) { mutableIntStateOf(0) }
     val read by produceState<AutoQueuePresentationRead?>(null, showId, version, enabled, retry) {
-        value = null
-        if (!enabled) return@produceState
+        if (!enabled) { value = null; return@produceState }
         value = withContext(Dispatchers.IO) {
             try {
                 val epoch = BrinkStorage.restoreEpoch()
@@ -131,7 +139,7 @@ internal fun BrinkShowAutoQueueSettingsSection(showId: String, model: BrinkViewM
             catch (_: Exception) { AutoQueuePresentationRead(version, failed = true) }
         }
     }
-    val current = read?.takeIf { it.version == version }
+    val current = read?.takeIf { it.version == version || it.value != null }
     BrinkSettingsSection(stringResource(R.string.brink_ui_automatic_up_next_2f8376), stringResource(R.string.brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e)) {
         when {
             !enabled -> AutoQueueStatus("Follow this podcast to enable automatic queue settings. Controls are paused while loading or restoring.")

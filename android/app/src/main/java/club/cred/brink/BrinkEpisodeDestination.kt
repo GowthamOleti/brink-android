@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlaylistAdd
+import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlayCircleOutline
 import androidx.compose.material.icons.filled.QrCode2
@@ -64,13 +65,16 @@ private data class EpisodeDestinationRead(val id: String, val epoch: Long, val r
 @Composable
 internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: BrinkViewModel,
     onClose: () -> Unit, onShow: (String) -> Unit, onLibrary: () -> Unit, play: (Episode) -> Unit, playAt: (Episode, Long) -> Unit,
-    handoffPosition: Long? = null) {
+    handoffPosition: Long? = null, snackbar: androidx.compose.material3.SnackbarHostState? = null) {
     val context = LocalContext.current.applicationContext
     val epoch = BrinkStorage.restoreEpoch()
     val readable = state.loaded && !state.restoring && !state.loadFailed
     var retry by remember(id) { mutableIntStateOf(0) }
-    val read by produceState<EpisodeDestinationRead?>(null, id, epoch, readable, retry) {
-        value = null
+    val read by produceState<EpisodeDestinationRead?>(null, id, epoch, readable, retry, state.catalogVersion) {
+        // Keep the visible preview while refreshing the same episode after edits to the catalog.
+        if (!readable || value?.takeIf { it.id == id && it.epoch == epoch }?.result !is EpisodeDestinationState.Ready) {
+            value = null
+        }
         if (!readable) return@produceState
         value = withContext(Dispatchers.IO) {
             try {
@@ -92,7 +96,7 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
         else EpisodeDestinationState.Loading
     val episode = (destination as? EpisodeDestinationState.Ready)?.episode
     val artworkUrl = episode?.let { brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists) }.orEmpty()
-    val artworkTheme = episode?.let { rememberEdgeArtworkTheme(it.artwork, artworkUrl) }
+    val artworkTheme = episode?.let { rememberEdgeArtworkTheme(it.artwork, artworkUrl, holdKey = it.id) }
     val colors = artworkTheme?.colors ?: MaterialTheme.colorScheme
     val listState = key(id) { rememberLazyListState() }
     val toolbarVisible by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex == 0 } }
@@ -107,6 +111,9 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
                         }
                         else -> BrinkEpisodePlaceholder(destination, dismiss, onLibrary, onRetry = { retry++ })
                     }
+                    // This page is its own window above the app's snackbar, so its messages ("Episode archived" with
+                    // Undo, "Download added", "Added to Up Next") were never seen here.
+                    if (snackbar != null) BrinkSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
                 }
             }
         }
@@ -116,6 +123,39 @@ internal fun BrinkEpisodeDestination(id: String, state: BrinkState, model: Brink
 @Composable
 private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack: () -> Unit,
     onLibrary: () -> Unit, onRetry: () -> Unit) {
+    if (destination == EpisodeDestinationState.Loading) {
+        // The preview read usually lands within a few frames: showing the skeleton at once flashed it, then the
+        // page and its colours, on every open. Only a slow read (a cold catalogue) shows it, after a beat.
+        var skeleton by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) { kotlinx.coroutines.delay(150); skeleton = true }
+        if (!skeleton) {
+            BrinkArtworkDetailToolbar(onBack = onBack, topInset = LocalBrinkPageTopInset.current)
+            return
+        }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+            LazyColumn(Modifier.brinkReadableWidth(), contentPadding = PaddingValues(
+                bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter,
+            )) {
+                item(key = "episode-toolbar") {
+                    BrinkArtworkDetailToolbar(onBack = onBack, topInset = LocalBrinkPageTopInset.current)
+                }
+                item(key = "episode-header") {
+                    Box(Modifier.fillMaxWidth().brinkLoadingSemantics()) {
+                        BrinkArtworkDetailHeader(R.drawable.brink_podcast_placeholder, "",
+                            wideAlignment = Alignment.Top, loadingArtwork = true) { modifier, sideBySide ->
+                            Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                                BrinkSkeletonLine(.42f, 12.dp)
+                                BrinkSkeletonLine(.92f, 24.dp)
+                                BrinkSkeletonLine(.64f, 24.dp)
+                                if (sideBySide) BrinkTextSkeleton(Modifier.padding(top = BrinkSpacing.medium))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return
+    }
     Column(Modifier.fillMaxSize().padding(bottom = LocalBrinkPageBottomInset.current)) {
         BrinkArtworkDetailToolbar(onBack = onBack, topInset = LocalBrinkPageTopInset.current)
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -123,10 +163,6 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 when (destination) {
-                    EpisodeDestinationState.Loading -> {
-                        BrinkLoadingIndicator()
-                        Text(stringResource(R.string.brink_ui_opening_episode_9aac60))
-                    }
                     EpisodeDestinationState.Unavailable -> {
                         Text(stringResource(R.string.brink_ui_episode_unavailable_76c9fe), style = MaterialTheme.typography.titleLarge)
                         Text(stringResource(R.string.brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d))
@@ -140,7 +176,7 @@ private fun BrinkEpisodePlaceholder(destination: EpisodeDestinationState, onBack
                             Text(stringResource(R.string.brink_ui_retry_942087))
                         }
                     }
-                    is EpisodeDestinationState.Ready -> Unit
+                    EpisodeDestinationState.Loading, is EpisodeDestinationState.Ready -> Unit
                 }
             }
         }
@@ -158,8 +194,12 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
     val feedback = LocalBrinkFeedback.current
     val shortcuts = brinkEpisodeShortcuts(episode, onShare = { model.shareEpisode(episode, null) },
         onShareSheet = { shareSheet = true }, onBookmarks = { bookmarks = true }) +
-        BrinkIconAction(Icons.Default.PlaylistAdd, stringResource(R.string.brink_ui_add_to_queue_34b25c),
-            state.connected && episode.id !in state.queueSet) { feedback(BrinkHaptic.Confirm); model.enqueue(episode) }
+        // A queued episode offers Remove (it showed a greyed-out "Add to queue" with no way out); the playing one
+        // cannot be queued behind itself.
+        if (episode.id in state.queueSet) BrinkIconAction(Icons.Default.RemoveCircleOutline, "Remove from Up Next", state.connected) {
+            feedback(BrinkHaptic.Confirm); model.removeQueued(episode.id)
+        } else BrinkIconAction(Icons.Default.PlaylistAdd, "Add to Up Next",
+            state.connected && state.current?.id != episode.id) { feedback(BrinkHaptic.Confirm); model.enqueue(episode) }
     val controls = buildList {
         val playing = state.current?.id == episode.id && state.playing
         add(BrinkIconAction(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
@@ -171,7 +211,10 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
             val status = state.downloads[episode.id]?.status
             val downloaded = status == DownloadManager.STATUS_SUCCESSFUL
             val canDownload = status == null || status == DownloadManager.STATUS_FAILED
+            // Playback keeps the copy of the playing or a waiting episode, so Remove was refused there.
+            val keptForPlayback = downloaded && (state.current?.id == episode.id || episode.id in state.queueSet)
             val label = when {
+                keptForPlayback -> "Downloaded · kept while in Up Next"
                 downloaded -> "Remove download"
                 canDownload -> stringResource(R.string.brink_ui_download_d6eafe)
                 else -> "Cancel download"
@@ -181,7 +224,7 @@ private fun BrinkEpisodePage(episode: Episode, artworkUrl: String, listState: La
                 canDownload -> Icons.Default.Download
                 else -> Icons.Default.Close
             }
-            add(BrinkIconAction(icon, label) {
+            add(BrinkIconAction(icon, label, !keptForPlayback) {
                 feedback(BrinkHaptic.Confirm)
                 if (canDownload) model.download(episode) else model.removeDownload(episode.id)
             })

@@ -2,7 +2,6 @@
 package club.cred.brink
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
@@ -21,7 +20,7 @@ import java.util.Locale
 
 internal fun BrinkLibraryPresentation.titleRes() = when (this) {
     BrinkLibraryPresentation.Folders -> R.string.brink_ui_folders_c4d6bb
-    BrinkLibraryPresentation.Shelf -> R.string.brink_library_shelf
+    BrinkLibraryPresentation.Shelf -> R.string.brink_design_search_shows
 }
 
 private enum class LibraryMenu(val title: Int) {
@@ -36,21 +35,17 @@ internal fun BrinkLibraryHeader(
     model: BrinkViewModel,
     presentation: BrinkLibraryPresentation,
     followedCount: Int,
-    unfiledCount: Int,
     onCreate: () -> Unit,
     onProfile: (() -> Unit)?,
     onSetDefault: (BrinkLibraryPresentation) -> Unit,
     onShare: () -> Unit,
     onArrangeShows: () -> Unit,
     onArrangeFolders: () -> Unit,
-    onSuggest: () -> Unit,
-    onUnfiled: () -> Unit,
 ) {
     var menu by remember { mutableStateOf<LibraryMenu?>(null) }
     val settings = state.librarySettings
     val feedback = LocalBrinkFeedback.current
-    val controls: @Composable () -> Unit = {
-        val actions = buildList {
+    val actions = buildList {
             if (presentation == BrinkLibraryPresentation.Folders) {
                 add(BrinkIconAction(Icons.Default.Add, stringResource(R.string.brink_ui_new_folder_cf28f4), !state.restoring) {
                     feedback(BrinkHaptic.Press)
@@ -59,7 +54,7 @@ internal fun BrinkLibraryHeader(
             }
             add(BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_library_display_options)) { menu = LibraryMenu.Main })
         }
-        BrinkIconActionGroup(actions) {
+    val controls: @Composable () -> Unit = {
             DropdownMenu(expanded = menu != null, onDismissRequest = { menu = null }) {
                 val current = menu
                 if (current != null && current != LibraryMenu.Main) {
@@ -85,12 +80,6 @@ internal fun BrinkLibraryHeader(
                             HorizontalDivider()
                             DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_share_shows)) }, enabled = !state.sharing,
                                 onClick = { menu = null; onShare() })
-                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_library_add_suggested)) }, enabled = !state.restoring,
-                                onClick = { menu = null; onSuggest() })
-                        }
-                        if (state.folders.isNotEmpty() && unfiledCount > 0) {
-                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_unfiled_d64dc9)) },
-                                onClick = { menu = null; onUnfiled() })
                         }
                     }
                     LibraryMenu.Sort -> BrinkLibrarySort.entries.forEach { option ->
@@ -102,8 +91,8 @@ internal fun BrinkLibraryHeader(
                     }
                     LibraryMenu.Layout -> BrinkLibraryLayout.entries.forEach { option ->
                         val label = when (option) {
-                            BrinkLibraryLayout.LargeGrid -> stringResource(R.string.brink_library_large_shelf)
-                            BrinkLibraryLayout.SmallGrid -> stringResource(R.string.brink_library_compact_shelf)
+                            BrinkLibraryLayout.LargeGrid -> stringResource(R.string.brink_library_large_grid)
+                            BrinkLibraryLayout.SmallGrid -> stringResource(R.string.brink_library_compact_grid)
                             BrinkLibraryLayout.List -> brinkUiLabel(option.label)
                         }
                         LibraryMenuOption(label, settings.layout == option) {
@@ -125,9 +114,9 @@ internal fun BrinkLibraryHeader(
                     }
                 }
             }
-        }
     }
-    BrinkPageHeader(stringResource(R.string.brink_ui_library_dc20b3), onProfile = onProfile, actions = controls)
+    BrinkPageHeader(stringResource(R.string.brink_ui_library_dc20b3), onProfile = onProfile,
+        groupActions = actions, groupMenu = controls)
 }
 
 @Composable
@@ -237,28 +226,5 @@ private fun LibraryOrderRow(name: String, position: Int, lastIndex: Int, moveToT
             })
         }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Text(name, maxLines = 2, overflow = TextOverflow.Ellipsis)
-    }
-}
-
-@Composable
-internal fun BrinkLibrarySuggestionsSheet(suggestions: List<Pair<String, List<String>>>, model: BrinkViewModel, onDismiss: () -> Unit) {
-    BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_suggested_folders_557d63), onDismiss) { dismiss ->
-        if (suggestions.isEmpty()) item {
-            EmptyCollection(stringResource(R.string.brink_library_no_suggestions),
-                stringResource(R.string.brink_library_suggestions_empty), Icons.Default.CreateNewFolder)
-        }
-        items(suggestions, key = { it.first }) { (name, ids) ->
-            ListItem(supportingContent = { Text(pluralStringResource(R.plurals.brink_library_podcast_count, ids.size, ids.size)) },
-                trailingContent = {
-                    TextButton(onClick = { model.saveSuggestedFolders(setOf(name)) }) {
-                        Text(stringResource(R.string.brink_ui_create_475949))
-                    }
-                }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) { Text(name) }
-        }
-        if (suggestions.size > 1) item {
-            Button(onClick = { if (model.saveSuggestedFolders(suggestions.mapTo(HashSet()) { it.first })) dismiss() }) {
-                Text(stringResource(R.string.brink_library_create_all_folders, suggestions.size))
-            }
-        }
     }
 }

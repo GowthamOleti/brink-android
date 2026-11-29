@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
     private var pendingImport by mutableStateOf<android.net.Uri?>(null)
     private var pictureInPicture by mutableStateOf(false)
     private val model: BrinkViewModel by viewModels()
+    private val appleAccess: BrinkAppleAccessViewModel by viewModels()
     private val supportsPictureInPicture by lazy {
         packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_PICTURE_IN_PICTURE)
     }
@@ -50,10 +51,12 @@ class MainActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: android.content.Context) { super.attachBaseContext(BrinkAppLanguages.wrap(newBase)) }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        BrinkArtworkSwatchStore.warm(this)
         pendingLaunch = if (savedInstanceState == null) parseLaunch(intent)
             else BrinkLaunchRequestState.restore(savedInstanceState)
         pendingImport = if (savedInstanceState == null) BrinkIncomingPodcastLists.parse(intent)
             else savedInstanceState.getString("brink.pendingOpml")?.let(android.net.Uri::parse)?.takeIf { it.scheme == "content" }
+        handleAppleSignInReturn(intent)
         enableEdgeToEdge()
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { model.observeVisible() } }
         lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { BrinkGoogleSync.observe(application, model) } }
@@ -103,7 +106,14 @@ class MainActivity : ComponentActivity() {
         setIntent(intent)
         pendingLaunch = parseLaunch(intent)
         pendingImport = BrinkIncomingPodcastLists.parse(intent)
+        handleAppleSignInReturn(intent)
     }
+    private fun handleAppleSignInReturn(intent: Intent) {
+        if (intent.action == Intent.ACTION_VIEW && intent.dataString == "brink://apple-sign-in") {
+            appleAccess.refresh(pendingSignInOnly = true)
+        }
+    }
+
     private fun parseLaunch(intent: Intent): BrinkShortcutRequest? = BrinkExternalLaunchIntents.parse(intent)
         ?: if (Build.VERSION.SDK_INT >= 37) BrinkEpisodeHandoff.parse(intent) else null
 

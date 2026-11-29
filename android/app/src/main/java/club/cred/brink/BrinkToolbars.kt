@@ -4,6 +4,8 @@ package club.cred.brink
 import androidx.compose.ui.res.stringResource
 
 import android.app.DownloadManager
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.map
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.Role
@@ -82,7 +85,17 @@ internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enab
                     checkedContentColor = MaterialTheme.colorScheme.onSurface,
                     contentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Icon(icon, null, Modifier.size(22.dp))
+                    val iconSize = Modifier.size(22.dp)
+                    val selectedMotion = if (rememberBrinkDeviceProfile().decorativeEffects) {
+                        val lift by animateFloatAsState(if (selected == index) 1f else 0f,
+                            MaterialTheme.motionScheme.fastSpatialSpec(), label = "Tab selection")
+                        Modifier.graphicsLayer {
+                            scaleX = 1f + .08f * lift
+                            scaleY = scaleX
+                            translationY = -1.5.dp.toPx() * lift
+                        }
+                    } else Modifier
+                    Icon(icon, null, iconSize.then(selectedMotion))
                     Text(displayLabel, style = if (selected == index) MaterialTheme.typography.labelSmallEmphasized else MaterialTheme.typography.labelSmall,
                         maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 }
@@ -128,23 +141,34 @@ private fun BrinkDownloadRing(model: BrinkViewModel, episodeId: String, initial:
 @Composable
 internal fun BrinkEpisodeButtons(episode: Episode, state: BrinkState, model: BrinkViewModel, play: () -> Unit,
     playLabel: String = "Play", showQueue: Boolean = true, height: androidx.compose.ui.unit.Dp = 56.dp,
-    showDownload: Boolean = true) {
+    showDownload: Boolean = true, artworkSurface: BrinkArtworkSurface = BrinkArtworkSurface.Home) {
+    val artwork = brinkEpisodeArtwork(episode, artworkSurface)
     BrinkEpisodeButtonsContent(episode, active = state.current?.id == episode.id && state.playing,
-        queued = episode.id in state.queueSet, download = state.downloads[episode.id], connected = state.connected,
-        model = model, play = play, playLabel = playLabel, showQueue = showQueue, height = height, showDownload = showDownload)
+        current = state.current?.id == episode.id, queued = episode.id in state.queueSet, download = state.downloads[episode.id], connected = state.connected,
+        model = model, play = play, playLabel = playLabel, showQueue = showQueue, height = height, showDownload = showDownload, artwork = artwork)
 }
 
 @Composable
-private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queued: Boolean, download: OfflineDownload?,
+private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, current: Boolean, queued: Boolean, download: OfflineDownload?,
     connected: Boolean, model: BrinkViewModel, play: () -> Unit, playLabel: String, showQueue: Boolean,
-    height: androidx.compose.ui.unit.Dp, showDownload: Boolean) {
+    height: androidx.compose.ui.unit.Dp, showDownload: Boolean, artwork: String) {
     val feedback = LocalBrinkFeedback.current
     val sources = remember { List(3) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
+    val fill = rememberEpisodePlayTint(episode.artwork, artwork, MaterialTheme.colorScheme.surface)
+        ?: MaterialTheme.colorScheme.primary
+    val playColors = ButtonDefaults.buttonColors(containerColor = fill, contentColor = BrinkArtworkTones.ink(fill))
+    val pressed by sources[0].collectIsPressedAsState()
+    val hasDownloadAction = showDownload && BrinkPublisherVideo.canDownload(episode)
+    val shape = if (showQueue || hasDownloadAction) rememberBrinkConnectedPlayPauseShape(active, pressed, height)
+        else rememberBrinkPlayPauseShape(active, pressed, height)
     val downloaded = download?.status == DownloadManager.STATUS_SUCCESSFUL
     val downloading = download?.status in BrinkDownloads.ACTIVE_PHASES
     val transferring = download?.status == DownloadManager.STATUS_RUNNING
     val playAction = { feedback(BrinkHaptic.Press); if (active) model.togglePlayback() else play() }
-    val queueAction = { feedback(BrinkHaptic.Confirm); if (!queued) model.enqueue(episode) }
+    // The playing episode can't be queued behind itself (the button did nothing); a queued one can be taken out.
+    val queueAction = { feedback(BrinkHaptic.Confirm); if (queued) model.removeQueued(episode.id) else if (!current) model.enqueue(episode) }
+    // Playback keeps the playing and waiting episodes' copies; removing one was refused after the tap.
+    val keptForPlayback = downloaded && (current || queued)
     val downloadAction = {
         feedback(BrinkHaptic.Confirm)
         if (download == null || download.status == DownloadManager.STATUS_FAILED) model.download(episode) else model.removeDownload(episode.id)
@@ -152,7 +176,7 @@ private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queued
     ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
         horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
         customItem(buttonGroupContent = {
-            Button(onClick = playAction, enabled = connected, shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape, pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
+            Button(onClick = playAction, enabled = connected, shape = shape, colors = playColors,
                 interactionSource = sources[0], modifier = Modifier.weight(1f).height(height).animateWidth(sources[0], 4.dp)) {
                 Icon(if (active) Icons.Default.Pause else Icons.Default.PlayArrow, null)
                 Spacer(Modifier.width(8.dp)); Text(if (active) "Pause" else playLabel, maxLines = 1)
@@ -160,15 +184,18 @@ private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queued
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (active) "Pause" else playLabel) },
             enabled = connected, onClick = { menu.dismiss(); playAction() }) })
         if (showQueue) customItem(buttonGroupContent = {
-            FilledTonalIconButton(onClick = queueAction, enabled = connected && !queued,
-                shapes = IconButtonDefaults.shapes(shape = MaterialTheme.shapes.small, pressedShape = MaterialTheme.shapes.small), interactionSource = sources[1],
+            FilledTonalIconButton(onClick = queueAction, enabled = connected && !current,
+                shapes = if (hasDownloadAction) IconButtonDefaults.shapes(shape = MaterialTheme.shapes.small, pressedShape = MaterialTheme.shapes.small)
+                    else IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
+                interactionSource = sources[1],
                 modifier = Modifier.size(height).animateWidth(sources[1], 4.dp)) {
-                Icon(if (queued) Icons.Default.PlaylistAddCheck else Icons.Default.PlaylistAdd, if (queued) "Already in queue" else "Add to queue")
+                Icon(if (queued) Icons.Default.PlaylistAddCheck else Icons.Default.PlaylistAdd, if (queued) "In Up Next. Remove from Up Next" else "Add to Up Next")
             }
-        }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_add_to_queue_34b25c)) }, enabled = connected && !queued,
-            onClick = { menu.dismiss(); queueAction() }) })
-        if (showDownload && BrinkPublisherVideo.canDownload(episode)) customItem(buttonGroupContent = {
-            FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://"),
+        }, menuContent = { menu -> DropdownMenuItem(text = { Text(if (queued) "Remove from Up Next" else stringResource(R.string.brink_ui_add_to_queue_34b25c)) },
+            enabled = connected && !current, onClick = { menu.dismiss(); queueAction() }) })
+        if (hasDownloadAction) customItem(buttonGroupContent = {
+            FilledTonalIconButton(onClick = downloadAction, enabled = episode.audio.startsWith("https://") && !keptForPlayback,
                 shapes = IconButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape, pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape), interactionSource = sources[2],
                 modifier = Modifier.size(height).animateWidth(sources[2], 4.dp)) {
                 // Only a running transfer animates. Queued and paused-for-Wi-Fi downloads can wait for hours,
@@ -176,13 +203,13 @@ private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, queued
                 if (transferring) BrinkDownloadRing(model, episode.id, download?.progress ?: 0f)
                 else if (downloading) Icon(Icons.Default.Schedule, "Download queued. Cancel download")
                 else Icon(if (downloaded) Icons.Default.Check else Icons.Default.Download,
-                    if (downloaded) "Downloaded. Remove download" else "Download episode")
+                    if (keptForPlayback) "Downloaded" else if (downloaded) "Downloaded. Remove download" else "Download episode")
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(when {
             downloading -> "Cancel download"
             downloaded -> "Remove download"
             else -> "Download"
         }) }, leadingIcon = if (downloaded) ({ Icon(Icons.Default.Check, null) }) else null,
-            enabled = episode.audio.startsWith("https://"), onClick = { menu.dismiss(); downloadAction() }) })
+            enabled = episode.audio.startsWith("https://") && !keptForPlayback, onClick = { menu.dismiss(); downloadAction() }) })
     }
 }

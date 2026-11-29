@@ -1,320 +1,346 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.text.style.TextAlign
 import java.util.Locale
 import kotlin.math.roundToInt
 
-/** Presentation-only draft; applying never reads whichever episode happens to be current later. */
-private data class PlaybackSheetDraft(
-    val global: BrinkPlaybackSettings,
-    val showSpeed: Float,
-    val showTrim: BrinkTrimMode,
-    val showBoost: Boolean,
-    val useShow: Boolean,
-    val skipBack: Int,
-    val skipForward: Int,
-    val skipIntro: Int,
-    val skipOutro: Int,
-    val resumeRewind: Boolean,
-    val customSkip: Boolean,
-)
-private val playbackDraftSaver = Saver<PlaybackSheetDraft, ArrayList<Any>>(
-    save = { d -> arrayListOf(d.global.speed, d.global.trimMode.name, d.global.volumeBoost,
-        d.global.headphonePrevious.name, d.global.headphoneNext.name, d.global.bookmarkConfirmationSound,
-        d.showSpeed, d.showTrim.name, d.showBoost, d.useShow, d.skipBack, d.skipForward, d.skipIntro, d.skipOutro, d.resumeRewind, d.global.skipBackSeconds, d.global.skipForwardSeconds, d.customSkip, d.global.keepScreenAwake, d.global.autoOpenPlayer, d.global.adjustRemainingTime, d.global.episodeRowDefault.name, d.global.queueSwipeDefault.name, d.global.upNextTapToPlay,
-        d.global.intelligentResumption, d.global.prioritizeSeekAccuracy, d.global.playOverNotifications.name, d.global.autoPlayOnEmpty,
-        d.global.autoFollowOnPlay, d.global.cacheWholeEpisode, d.global.upNextShuffle,
-        d.global.mediaActionsVisible, BrinkOrderedChoices.encode(d.global.mediaActions), d.global.skipButtonsInNotification,
-        d.global.hideNotificationOnPause, d.global.lockScreenArtwork, BrinkOrderedChoices.encode(d.global.shelf),
-        BrinkOrderedChoices.encode(d.global.newEpisodeActions), d.global.warnBeforeStreaming, d.global.videoAsAudio) },
-    restore = { values -> PlaybackSheetDraft(
-        BrinkPlaybackSettings(speed = values[0] as Float, trimMode = BrinkTrimMode.valueOf(values[1] as String), volumeBoost = values[2] as Boolean,
-            headphonePrevious = BrinkHeadphoneAction.valueOf(values[3] as String), headphoneNext = BrinkHeadphoneAction.valueOf(values[4] as String), bookmarkConfirmationSound = values[5] as Boolean, skipBackSeconds = values.getOrNull(15) as? Int ?: 30, skipForwardSeconds = values.getOrNull(16) as? Int ?: 30,
-            keepScreenAwake = values.getOrNull(18) as? Boolean ?: false, autoOpenPlayer = values.getOrNull(19) as? Boolean ?: true,
-            adjustRemainingTime = values.getOrNull(20) as? Boolean ?: false,
-            episodeRowDefault = BrinkEpisodeRowDefault.entries.firstOrNull { it.name == values.getOrNull(21) } ?: BrinkEpisodeRowDefault.Play,
-            queueSwipeDefault = BrinkQueueSwipeDefault.entries.firstOrNull { it.name == values.getOrNull(22) } ?: BrinkQueueSwipeDefault.Next,
-            upNextTapToPlay = values.getOrNull(23) as? Boolean ?: true,
-            intelligentResumption = values.getOrNull(24) as? Boolean ?: true, prioritizeSeekAccuracy = values.getOrNull(25) as? Boolean ?: false,
-            playOverNotifications = BrinkPlayOverNotifications.entries.firstOrNull { it.name == values.getOrNull(26) } ?: BrinkPlayOverNotifications.Never,
-            autoPlayOnEmpty = values.getOrNull(27) as? Boolean ?: true, autoFollowOnPlay = values.getOrNull(28) as? Boolean ?: false,
-            cacheWholeEpisode = values.getOrNull(29) as? Boolean ?: false, upNextShuffle = values.getOrNull(30) as? Boolean ?: false,
-            mediaActionsVisible = values.getOrNull(31) as? Boolean ?: true,
-            mediaActions = BrinkOrderedChoices.decode(values.getOrNull(32) as? String, BrinkMediaAction.defaultOrder),
-            skipButtonsInNotification = values.getOrNull(33) as? Boolean ?: true, hideNotificationOnPause = values.getOrNull(34) as? Boolean ?: false,
-            lockScreenArtwork = values.getOrNull(35) as? Boolean ?: true,
-            shelf = BrinkOrderedChoices.decode(values.getOrNull(36) as? String, BrinkShelfItem.defaultOrder),
-            newEpisodeActions = BrinkOrderedChoices.decode(values.getOrNull(37) as? String, BrinkNewEpisodeAction.defaultSelection).take(BrinkNewEpisodeAction.MAX),
-            warnBeforeStreaming = values.getOrNull(38) as? Boolean ?: false, videoAsAudio = values.getOrNull(39) as? Boolean ?: false),
-        values[6] as Float, BrinkTrimMode.valueOf(values[7] as String), values[8] as Boolean, values[9] as Boolean,
-        values[10] as Int, values[11] as Int, values[12] as Int, values[13] as Int, values[14] as Boolean, values.getOrNull(17) as? Boolean ?: false,
-    ) },
+private data class PlaybackSheetDraft(val global: BrinkPlaybackSettings, val podcast: BrinkShowPreferences?)
+
+private val playbackDraftSaver = listSaver<PlaybackSheetDraft, Any>(
+    save = { draft ->
+        val global = draft.global
+        val values = mutableListOf<Any>(
+            global.speed, global.trimMode.name, global.volumeBoost, global.skipBackSeconds, global.skipForwardSeconds,
+            global.headphonePrevious.name, global.headphoneNext.name, global.bookmarkConfirmationSound,
+        )
+        draft.podcast?.let { show ->
+            values.addAll(listOf(
+                show.customPlayback, show.speed, show.trimMode.name, show.skipSilence, show.volumeBoost,
+                show.customSkipIntervals, show.skipBackSeconds, show.skipForwardSeconds, show.skipIntroSeconds,
+                show.skipOutroSeconds, show.resumeRewind,
+            ))
+        }
+        values
+    },
+    restore = { values ->
+        PlaybackSheetDraft(
+            BrinkPlaybackSettings(
+                speed = values[0] as Float,
+                trimMode = BrinkTrimMode.valueOf(values[1] as String),
+                volumeBoost = values[2] as Boolean,
+                skipBackSeconds = values[3] as Int,
+                skipForwardSeconds = values[4] as Int,
+                headphonePrevious = BrinkHeadphoneAction.valueOf(values[5] as String),
+                headphoneNext = BrinkHeadphoneAction.valueOf(values[6] as String),
+                bookmarkConfirmationSound = values[7] as Boolean,
+            ),
+            if (values.size == 8) null else BrinkShowPreferences(
+                customPlayback = values[8] as Boolean,
+                speed = values[9] as Float,
+                trimMode = BrinkTrimMode.valueOf(values[10] as String),
+                skipSilence = values[11] as Boolean,
+                volumeBoost = values[12] as Boolean,
+                customSkipIntervals = values[13] as Boolean,
+                skipBackSeconds = values[14] as Int,
+                skipForwardSeconds = values[15] as Int,
+                skipIntroSeconds = values[16] as Int,
+                skipOutroSeconds = values[17] as Int,
+                resumeRewind = values[18] as Boolean,
+            ),
+        )
+    },
 )
 
 @Composable
-internal fun BrinkPlaybackSettingsSheet(global: BrinkPlaybackSettings, showId: String?, showTitle: String?,
-    showPreferences: BrinkShowPreferences?, enabled: Boolean = true,
-    onApply: (BrinkPlaybackSettings, String?, BrinkShowPreferences?) -> Unit, onDismiss: () -> Unit) {
-    val originalShow = remember(showId) { showPreferences }
-    var draft by rememberSaveable(showId, stateSaver = playbackDraftSaver) {
-        val show = showPreferences ?: BrinkShowPreferences()
-        mutableStateOf(PlaybackSheetDraft(global,
-            if (show.customPlayback) show.speed else global.speed,
-            if (show.customPlayback) show.effectiveTrimMode else global.trimMode,
-            if (show.customPlayback) show.volumeBoost else global.volumeBoost,
-            show.customPlayback && showId != null,
-            if (show.hasCustomSkipIntervals) show.skipBackSeconds else global.skipBackSeconds,
-            if (show.hasCustomSkipIntervals) show.skipForwardSeconds else global.skipForwardSeconds,
-            show.skipIntroSeconds, show.skipOutroSeconds, show.resumeRewind, show.hasCustomSkipIntervals))
+internal fun BrinkPlaybackSettingsSheet(
+    global: BrinkPlaybackSettings,
+    showId: String?,
+    showTitle: String?,
+    showPreferences: BrinkShowPreferences?,
+    enabled: Boolean,
+    onApply: (String?, ((BrinkPlaybackSettings) -> BrinkPlaybackSettings)?, ((BrinkShowPreferences) -> BrinkShowPreferences)?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val original = rememberSaveable(showId, saver = playbackDraftSaver) {
+        PlaybackSheetDraft(global, showId?.let { showPreferences ?: BrinkShowPreferences() })
+    }
+    var draft by rememberSaveable(showId, stateSaver = playbackDraftSaver) { mutableStateOf(original) }
+    var editPodcast by rememberSaveable(showId) {
+        mutableStateOf(original.podcast?.let {
+            it.customPlayback || it.hasCustomSkipIntervals || it.skipIntroSeconds > 0 || it.skipOutroSeconds > 0 || it.resumeRewind
+        } == true)
     }
     var committing by remember { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
-    val speed = if (draft.useShow) draft.showSpeed else draft.global.speed
-    val trim = if (draft.useShow) draft.showTrim else draft.global.trimMode
-    val boosted = if (draft.useShow) draft.showBoost else draft.global.volumeBoost
     val canEdit = enabled && !committing
-    val scopeIndex = if (draft.useShow) 1 else 0
-    var lastGlobalTrim by rememberSaveable(showId) {
-        mutableStateOf(draft.global.trimMode.takeUnless { it == BrinkTrimMode.Off } ?: BrinkTrimMode.Mild)
-    }
-    var lastShowTrim by rememberSaveable(showId) {
-        mutableStateOf(draft.showTrim.takeUnless { it == BrinkTrimMode.Off } ?: BrinkTrimMode.Mild)
+    val podcast = draft.podcast
+    val listState = key(editPodcast) { rememberLazyListState() }
+    fun updateGlobal(change: (BrinkPlaybackSettings) -> BrinkPlaybackSettings) {
+        draft = draft.copy(global = change(draft.global))
     }
 
-    fun changeTrim(value: BrinkTrimMode) {
-        if (draft.useShow) {
-            if (value != BrinkTrimMode.Off) lastShowTrim = value
-            draft = draft.copy(showTrim = value)
-        } else {
-            if (value != BrinkTrimMode.Off) lastGlobalTrim = value
-            draft = draft.copy(global = draft.global.copy(trimMode = value))
-        }
-    }
-
-    MaterialTheme(colorScheme = brinkPlayerSettingsColors(useArtwork = showId != null)) {
-        BrinkPlaybackModalSheet(
-            stringResource(R.string.brink_ui_playback_settings_b62622),
-            onDismiss,
-            centeredTitle = true,
-            itemSpacing = BrinkSpacing.large,
-            floatingActions = { dismiss ->
-                BrinkPlaybackApplyToolbar(canEdit, onCancel = dismiss, onApply = {
-                    if (!committing) {
-                        committing = true
-                        feedback(BrinkHaptic.Confirm)
-                        val updatedShow = originalShow?.copy(
-                            customPlayback = draft.useShow,
-                            speed = draft.showSpeed,
-                            trimMode = draft.showTrim,
-                            skipSilence = draft.showTrim != BrinkTrimMode.Off,
-                            volumeBoost = draft.showBoost,
-                            customSkipIntervals = draft.customSkip,
-                            skipBackSeconds = if (draft.customSkip) draft.skipBack else 30,
-                            skipForwardSeconds = if (draft.customSkip) draft.skipForward else 30,
-                            skipIntroSeconds = draft.skipIntro,
-                            skipOutroSeconds = draft.skipOutro,
-                            resumeRewind = draft.resumeRewind,
+    MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
+        CompositionLocalProvider(LocalBrinkSettingsAccents provides true) {
+            BrinkPlaybackModalSheet(
+                stringResource(R.string.brink_ui_playback_settings_b62622),
+                onDismiss,
+                centeredTitle = true,
+                itemSpacing = BrinkSpacing.large,
+                listState = listState,
+                floatingActions = { dismiss ->
+                    BrinkPlaybackApplyToolbar(canEdit && draft != original, onCancel = dismiss, onApply = {
+                        if (!committing) {
+                            committing = true
+                            feedback(BrinkHaptic.Confirm)
+                            val edited = draft
+                            val globalChange = if (edited.global == original.global) null else
+                                { latest: BrinkPlaybackSettings -> latest.withPlaybackEdits(original.global, edited.global) }
+                            val before = original.podcast
+                            val after = edited.podcast
+                            val showChange = if (before == null || after == null || before == after) null else
+                                { latest: BrinkShowPreferences -> latest.withPlaybackEdits(before, after) }
+                            onApply(showId, globalChange, showChange)
+                            dismiss()
+                        }
+                    })
+                },
+            ) {
+                if (podcast != null) item("scope") {
+                    Column(
+                        Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small),
+                    ) {
+                        BrinkPlayerSettingsSegments(
+                            listOf(
+                                stringResource(R.string.brink_ui_all_podcasts_e9ac2c),
+                                stringResource(R.string.brink_playback_podcast_scope),
+                            ),
+                            selected = if (editPodcast) 1 else 0,
+                            enabled = { true },
+                            onSelect = { editPodcast = it == 1 },
+                            modifier = Modifier.fillMaxWidth(),
                         )
-                        onApply(draft.global, showId, updatedShow)
-                        dismiss()
+                        val subtitle = if (editPodcast) showTitle.orEmpty()
+                        else stringResource(R.string.brink_playback_defaults_summary)
+                        if (subtitle.isNotBlank()) Text(
+                            subtitle,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = BrinkSpacing.small),
+                        )
                     }
-                })
-            },
-        ) { _ ->
-            if (showId != null) item {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
-                ) {
+                }
+                if (!enabled) item("unavailable") {
                     Text(
-                        stringResource(R.string.brink_player_settings_save_for),
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = BrinkSpacing.small),
-                    )
-                    BrinkPlayerSettingsSegments(
-                        listOf(stringResource(R.string.brink_ui_all_podcasts_e9ac2c), stringResource(R.string.brink_ui_this_show_f6a43d)),
-                        selected = scopeIndex,
-                        enabled = { canEdit },
-                        onSelect = { draft = draft.copy(useShow = it == 1) },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    if (draft.useShow && !showTitle.isNullOrBlank()) Text(
-                        showTitle,
-                        style = MaterialTheme.typography.bodySmall,
+                        stringResource(R.string.brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8),
+                        style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = BrinkSpacing.small),
                     )
                 }
-            }
-            item {
-                BrinkSettingsSection(stringResource(R.string.brink_ui_playback_speed_afec2b), bottomSpacing = 0.dp) {
-                    BrinkPlaybackSpeedDraftControl(speed, canEdit) { value ->
-                        draft = if (draft.useShow) draft.copy(showSpeed = value)
-                        else draft.copy(global = draft.global.copy(speed = value))
+                if (editPodcast && podcast != null) {
+                    brinkPodcastPlaybackSections(podcast, draft.global, canEdit) { change ->
+                        draft.podcast?.let { draft = draft.copy(podcast = change(it)) }
+                    }
+                } else {
+                    brinkDefaultPlaybackSections(draft.global, canEdit, update = ::updateGlobal)
+                    item("headphones") {
+                        BrinkHeadphoneSettings(draft.global, canEdit, ::updateGlobal)
                     }
                 }
-            }
-            item {
-                BrinkSettingsSection(stringResource(R.string.brink_player_settings_audio), bottomSpacing = 0.dp) {
-                    BrinkPlaybackSwitch("Voice boost", "Make quieter voices easier to hear", boosted, canEdit) { value ->
-                        draft = if (draft.useShow) draft.copy(showBoost = value)
-                        else draft.copy(global = draft.global.copy(volumeBoost = value))
-                    }
-                    Column {
-                        BrinkPlaybackSwitch("Trim silence", "Shorten pauses", trim != BrinkTrimMode.Off, canEdit) {
-                            val lastTrim = if (draft.useShow) lastShowTrim else lastGlobalTrim
-                            changeTrim(if (it) lastTrim else BrinkTrimMode.Off)
-                        }
-                        if (trim != BrinkTrimMode.Off) {
-                            val modes = listOf(BrinkTrimMode.Mild, BrinkTrimMode.Medium, BrinkTrimMode.Maximum)
-                            BrinkPlayerSettingsSegments(
-                                modes.map { brinkUiLabel(brinkTrimModeLabel(it)) },
-                                selected = modes.indexOf(trim),
-                                enabled = { canEdit },
-                                onSelect = { changeTrim(modes[it]) },
-                                modifier = Modifier.fillMaxWidth().padding(
-                                    start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.medium,
-                                ),
-                            )
-                        }
-                    }
-                }
-            }
-            item {
-                BrinkSettingsSection(stringResource(R.string.brink_ui_skip_buttons_28df8f), bottomSpacing = 0.dp) {
-                    val intervals = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120)
-                    if (draft.useShow) BrinkPlaybackSwitch("Use app skip intervals", "Use the defaults set in All podcasts", !draft.customSkip, canEdit) { useDefaults ->
-                        draft = draft.copy(customSkip = !useDefaults, skipBack = if (useDefaults) 30 else draft.global.skipBackSeconds,
-                            skipForward = if (useDefaults) 30 else draft.global.skipForwardSeconds)
-                    }
-                    val customInterval = !draft.useShow || draft.customSkip
-                    val back = if (draft.useShow && draft.customSkip) draft.skipBack else draft.global.skipBackSeconds
-                    val forward = if (draft.useShow && draft.customSkip) draft.skipForward else draft.global.skipForwardSeconds
-                    BrinkPlaybackChoice("Skip back", back, intervals, { "$it seconds" }, canEdit && customInterval) {
-                        draft = if (draft.useShow) draft.copy(skipBack = it, customSkip = true)
-                        else draft.copy(global = draft.global.copy(skipBackSeconds = it))
-                    }
-                    BrinkPlaybackChoice("Skip forward", forward, intervals, { "$it seconds" }, canEdit && customInterval) {
-                        draft = if (draft.useShow) draft.copy(skipForward = it, customSkip = true)
-                        else draft.copy(global = draft.global.copy(skipForwardSeconds = it))
-                    }
-                }
-            }
-            item {
-                BrinkSettingsSection(
-                    stringResource(R.string.brink_ui_headphone_controls_47293c),
-                    stringResource(R.string.brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede),
-                    bottomSpacing = 0.dp,
-                ) {
-                    BrinkPlaybackChoice("Previous action", draft.global.headphonePrevious, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, canEdit) {
-                        draft = draft.copy(global = draft.global.copy(headphonePrevious = it))
-                    }
-                    BrinkPlaybackChoice("Next action", draft.global.headphoneNext, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, canEdit) {
-                        draft = draft.copy(global = draft.global.copy(headphoneNext = it))
-                    }
-                    if (draft.global.headphonePrevious == BrinkHeadphoneAction.AddBookmark || draft.global.headphoneNext == BrinkHeadphoneAction.AddBookmark) {
-                        BrinkPlaybackSwitch("Bookmark confirmation sound", "Hear a short sound when headphones save a bookmark", draft.global.bookmarkConfirmationSound, canEdit) {
-                            draft = draft.copy(global = draft.global.copy(bookmarkConfirmationSound = it))
-                        }
-                    }
-                }
-            }
-            if (showId != null) item {
-                BrinkSettingsSection(
-                    stringResource(R.string.brink_ui_intro_outro_resume_a4226b),
-                    stringResource(R.string.brink_player_settings_show_only),
-                    bottomSpacing = 0.dp,
-                ) {
-                    val endings = listOf(0, 15, 30, 45, 60, 90, 120, 180, 300, 600)
-                    BrinkPlaybackChoice("Skip intro", draft.skipIntro, endings, { if (it == 0) "Off" else "$it seconds" }, canEdit) {
-                        draft = draft.copy(skipIntro = it)
-                    }
-                    BrinkPlaybackChoice("Skip outro", draft.skipOutro, endings, { if (it == 0) "Off" else "$it seconds" }, canEdit) {
-                        draft = draft.copy(skipOutro = it)
-                    }
-                    BrinkPlaybackSwitch("Resume rewind", "Rewind 5 seconds after a pause longer than 30 seconds", draft.resumeRewind, canEdit) {
-                        draft = draft.copy(resumeRewind = it)
-                    }
-                }
-            }
-            if (!enabled) item {
-                Text(
-                    stringResource(R.string.brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
         }
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun BrinkPlaybackSpeedDraftControl(value: Float, enabled: Boolean, onChange: (Float) -> Unit) {
-    var speed by remember(value) { mutableFloatStateOf(value.coerceIn(.5f, 5f)) }
-    val feedback = LocalBrinkFeedback.current
-    val sliderLabel = stringResource(R.string.brink_ui_playback_speed_afec2b)
-    fun confirm(next: Float) {
-        if (next != value) {
-            feedback(BrinkHaptic.Selection)
-            onChange(next)
+internal fun LazyListScope.brinkDefaultPlaybackSections(
+    settings: BrinkPlaybackSettings,
+    enabled: Boolean,
+    bottomSpacing: Dp = 0.dp,
+    update: ((BrinkPlaybackSettings) -> BrinkPlaybackSettings) -> Unit,
+) {
+    item("audio") {
+        BrinkSettingsSection(stringResource(R.string.brink_playback_audio), bottomSpacing = bottomSpacing) {
+            BrinkPlaybackAudioControls(settings.speed, settings.trimMode, settings.volumeBoost, enabled,
+                onSpeed = { speed -> update { it.copy(speed = speed) } },
+                onTrim = { trim -> update { it.copy(trimMode = trim) } },
+                onBoost = { boost -> update { it.copy(volumeBoost = boost) } })
         }
     }
-    Column(
-        Modifier.fillMaxWidth().padding(BrinkSpacing.large),
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
-    ) {
-        Text(brinkPlaybackSpeedLabel(speed), style = MaterialTheme.typography.headlineMedium)
-        Slider(
-            value = speed,
-            onValueChange = { speed = (it * 10).roundToInt() / 10f },
-            onValueChangeFinished = { confirm(speed) },
-            valueRange = .5f..5f,
-            steps = 44,
-            enabled = enabled,
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = sliderLabel },
-        )
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small),
-        ) {
-            for (preset in listOf(1f, 1.2f, 1.5f, 1.8f, 2f)) {
-                BrinkSelectionChip(
-                    selected = speed == preset,
-                    onClick = {
-                        speed = preset
-                        if (preset != value) onChange(preset)
-                    },
-                    enabled = enabled,
-                    label = { Text(brinkPlaybackSpeedLabel(preset)) },
-                )
+    item("skip") {
+        BrinkSettingsSection(stringResource(R.string.brink_ui_skip_buttons_28df8f), bottomSpacing = bottomSpacing) {
+            BrinkPlaybackSkipControls(settings.skipBackSeconds, settings.skipForwardSeconds, enabled,
+                onBack = { seconds -> update { it.copy(skipBackSeconds = seconds) } },
+                onForward = { seconds -> update { it.copy(skipForwardSeconds = seconds) } })
+        }
+    }
+}
+
+internal fun LazyListScope.brinkPodcastPlaybackSections(
+    preferences: BrinkShowPreferences,
+    global: BrinkPlaybackSettings,
+    enabled: Boolean,
+    update: ((BrinkShowPreferences) -> BrinkShowPreferences) -> Unit,
+) {
+    item("audio") {
+        BrinkSettingsSection(stringResource(R.string.brink_playback_audio), bottomSpacing = 0.dp) {
+            BrinkSettingsSwitch(
+                stringResource(R.string.brink_playback_custom_audio),
+                if (preferences.customPlayback) "" else stringResource(R.string.brink_playback_using_audio_defaults),
+                preferences.customPlayback,
+                enabled,
+            ) { checked ->
+                // Start from what's playing now, as the skip toggle below does; it dropped to 1.0× with trim and
+                // boost off the moment it was switched on.
+                update { if (checked) it.copy(customPlayback = true, speed = global.speed, trimMode = global.trimMode,
+                    skipSilence = global.trimMode != BrinkTrimMode.Off, volumeBoost = global.volumeBoost) else it.copy(customPlayback = false) }
+            }
+            if (preferences.customPlayback) {
+                BrinkPlaybackAudioControls(preferences.speed, preferences.effectiveTrimMode, preferences.volumeBoost, enabled,
+                    onSpeed = { speed -> update { it.copy(speed = speed) } },
+                    onTrim = { trim -> update { it.copy(trimMode = trim, skipSilence = trim != BrinkTrimMode.Off) } },
+                    onBoost = { boost -> update { it.copy(volumeBoost = boost) } })
             }
         }
+    }
+    item("skip") {
+        BrinkSettingsSection(stringResource(R.string.brink_ui_skip_buttons_28df8f), bottomSpacing = 0.dp) {
+            BrinkSettingsSwitch(
+                stringResource(R.string.brink_playback_custom_skip),
+                if (preferences.hasCustomSkipIntervals) "" else stringResource(
+                    R.string.brink_playback_using_skip_defaults, global.skipBackSeconds, global.skipForwardSeconds,
+                ),
+                preferences.hasCustomSkipIntervals,
+                enabled,
+            ) { checked ->
+                update { it.copy(
+                    customSkipIntervals = checked,
+                    skipBackSeconds = if (checked) global.skipBackSeconds else 30,
+                    skipForwardSeconds = if (checked) global.skipForwardSeconds else 30,
+                ) }
+            }
+            if (preferences.hasCustomSkipIntervals) {
+                BrinkPlaybackSkipControls(preferences.skipBackSeconds, preferences.skipForwardSeconds, enabled,
+                    onBack = { seconds -> update { it.copy(skipBackSeconds = seconds, customSkipIntervals = true) } },
+                    onForward = { seconds -> update { it.copy(skipForwardSeconds = seconds, customSkipIntervals = true) } })
+            }
+        }
+    }
+    item("episode-boundaries") {
+        BrinkSettingsSection(stringResource(R.string.brink_playback_episode_boundaries), bottomSpacing = 0.dp) {
+            val resources = androidx.compose.ui.platform.LocalResources.current
+            val label: (Int) -> String = { seconds ->
+                if (seconds == 0) "Off" else resources.getString(R.string.brink_playback_seconds, seconds)
+            }
+            BrinkSettingsChoice(
+                stringResource(R.string.brink_ui_skip_intro_5ee6bb), preferences.skipIntroSeconds,
+                brinkIntervalsIncluding(BrinkEpisodeBoundaryChoices, preferences.skipIntroSeconds), label, enabled,
+            ) { seconds -> update { it.copy(skipIntroSeconds = seconds) } }
+            BrinkSettingsChoice(
+                stringResource(R.string.brink_ui_skip_outro_dda00e), preferences.skipOutroSeconds,
+                brinkIntervalsIncluding(BrinkEpisodeBoundaryChoices, preferences.skipOutroSeconds), label, enabled,
+            ) { seconds -> update { it.copy(skipOutroSeconds = seconds) } }
+            BrinkSettingsSwitch(
+                stringResource(R.string.brink_playback_resume_rewind),
+                stringResource(R.string.brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382),
+                preferences.resumeRewind,
+                enabled,
+            ) { rewind -> update { it.copy(resumeRewind = rewind) } }
+        }
+    }
+}
+
+@Composable
+private fun BrinkPlaybackAudioControls(
+    speed: Float, trim: BrinkTrimMode, boost: Boolean, enabled: Boolean,
+    onSpeed: (Float) -> Unit, onTrim: (BrinkTrimMode) -> Unit, onBoost: (Boolean) -> Unit,
+) {
+    BrinkSettingsSpeed(speed, enabled, onSpeed)
+    BrinkSettingsChoice(
+        stringResource(R.string.brink_ui_trim_silence_f521df), trim, BrinkTrimMode.entries, ::brinkTrimModeLabel, enabled,
+        change = onTrim,
+    )
+    BrinkSettingsSwitch(
+        stringResource(R.string.brink_ui_voice_boost_331120),
+        stringResource(R.string.brink_ui_make_quiet_voices_easier_to_hear_a4672f),
+        boost, enabled, onBoost,
+    )
+}
+
+private val BrinkSkipIntervalChoices = listOf(5, 10, 15, 20, 30, 45, 60, 90, 120)
+private val BrinkEpisodeBoundaryChoices = listOf(0, 15, 30, 45, 60, 90, 120, 180, 300, 600)
+
+private fun brinkIntervalsIncluding(choices: List<Int>, current: Int): List<Int> =
+    if (current in choices) choices else (choices + current).sorted()
+
+@Composable
+private fun BrinkPlaybackSkipControls(back: Int, forward: Int, enabled: Boolean, onBack: (Int) -> Unit, onForward: (Int) -> Unit) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    val label: (Int) -> String = { resources.getString(R.string.brink_playback_seconds, it) }
+    BrinkSettingsChoice(
+        stringResource(R.string.brink_ui_skip_back_2876c1), back,
+        brinkIntervalsIncluding(BrinkSkipIntervalChoices, back), label, enabled, change = onBack,
+    )
+    BrinkSettingsChoice(
+        stringResource(R.string.brink_ui_skip_forward_328404), forward,
+        brinkIntervalsIncluding(BrinkSkipIntervalChoices, forward), label, enabled, change = onForward,
+    )
+}
+
+@Composable
+internal fun BrinkHeadphoneSettings(
+    settings: BrinkPlaybackSettings,
+    enabled: Boolean,
+    update: ((BrinkPlaybackSettings) -> BrinkPlaybackSettings) -> Unit,
+    bottomSpacing: Dp = 0.dp,
+) {
+    BrinkSettingsSection(
+        stringResource(R.string.brink_ui_headphone_controls_47293c),
+        stringResource(R.string.brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da),
+        bottomSpacing = bottomSpacing,
+    ) {
+        BrinkSettingsChoice(
+            stringResource(R.string.brink_ui_previous_button_45460c),
+            settings.headphonePrevious, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, enabled,
+        ) { action -> update { it.copy(headphonePrevious = action) } }
+        BrinkSettingsChoice(
+            stringResource(R.string.brink_ui_next_button_415c1d),
+            settings.headphoneNext, BrinkHeadphoneAction.entries, ::brinkHeadphoneActionLabel, enabled,
+        ) { action -> update { it.copy(headphoneNext = action) } }
+        BrinkSettingsSwitch(
+            stringResource(R.string.brink_ui_bookmark_confirmation_sound_5597fd),
+            stringResource(R.string.brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f),
+            settings.bookmarkConfirmationSound, enabled,
+        ) { sound -> update { it.copy(bookmarkConfirmationSound = sound) } }
     }
 }
 
@@ -351,38 +377,38 @@ internal fun BrinkPlayerSettingsSegments(
                     )
                 }
             }
-        } else SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-            // The default secondaryContainer is a grey one step from the sheet's surface, and the check
-            // was removed: no trim level looked selected. Selection uses the speed chips' solid ink.
-            val ink = MaterialTheme.colorScheme.onSurface
-            val colors = SegmentedButtonDefaults.colors(activeContainerColor = ink,
-                activeContentColor = MaterialTheme.colorScheme.surface, activeBorderColor = ink)
+        } else Row(
+            Modifier.fillMaxWidth().selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val colors = FilledTonalToggleButtonDefaults.colors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                checkedContainerColor = MaterialTheme.colorScheme.primary,
+                checkedContentColor = MaterialTheme.colorScheme.onPrimary,
+            )
             labels.forEachIndexed { index, label ->
-                SegmentedButton(
-                    selected = selected == index,
-                    onClick = { choose(index) },
+                val isSelected = selected == index
+                val shapes = when (index) {
+                    0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    labels.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                }
+                FilledTonalToggleButton(
+                    checked = isSelected,
+                    onCheckedChange = { choose(index) },
                     enabled = enabled(index),
-                    shape = SegmentedButtonDefaults.itemShape(index, labels.size),
+                    shapes = shapes,
                     colors = colors,
-                    label = { Text(label, textAlign = TextAlign.Center) },
-                    icon = { SegmentedButtonDefaults.Icon(active = selected == index) },
-                )
+                    contentPadding = PaddingValues(horizontal = BrinkSpacing.medium, vertical = BrinkSpacing.small),
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics {
+                        role = Role.RadioButton
+                        this.selected = isSelected
+                    },
+                ) { Text(label, textAlign = TextAlign.Center) }
             }
         }
-    }
-}
-
-@Composable
-internal fun brinkPlayerSettingsColors(useArtwork: Boolean): ColorScheme {
-    val artwork = MaterialTheme.colorScheme.background
-    val dark = LocalBrinkDarkTheme.current
-    return remember(artwork, dark, useArtwork) {
-        val neutral = monochromeColors(dark)
-        if (useArtwork) neutral.copy(
-            surfaceContainerLow = lerp(neutral.surfaceContainerLow, artwork, .16f),
-            surfaceContainerHigh = lerp(neutral.surfaceContainerHigh, artwork, .16f),
-            secondaryContainer = lerp(neutral.secondaryContainer, artwork, .16f),
-        ) else neutral
     }
 }
 
@@ -390,18 +416,34 @@ internal fun brinkPlayerSettingsColors(useArtwork: Boolean): ColorScheme {
 internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
     centeredTitle: Boolean = false,
     itemSpacing: Dp = 0.dp,
+    listState: LazyListState = rememberLazyListState(),
+    onBack: (() -> Unit)? = null,
     floatingActions: (@Composable (dismiss: () -> Unit) -> Unit)? = null,
+    snackbar: SnackbarHostState? = null,
     content: LazyListScope.(dismiss: () -> Unit) -> Unit) {
     val folded = LocalBrinkFoldingFeature.current != null
     val compactHeight = LocalConfiguration.current.screenHeightDp < 480
+    val feedback = LocalBrinkFeedback.current
     BrinkSheet(onDismiss) { dismiss ->
+        if (onBack != null) BackHandler(onBack = onBack)
         Column(Modifier.fillMaxWidth().fillMaxHeight(if (folded || compactHeight) 1f else .88f)) {
             if (centeredTitle) {
                 CenterAlignedTopAppBar(
-                    title = { Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center) },
+                    title = { Text(title, style = MaterialTheme.typography.titleLargeEmphasized, textAlign = TextAlign.Center) },
+                    navigationIcon = {
+                        if (onBack != null) {
+                            FilledTonalIconButton(
+                                onClick = onBack,
+                                modifier = Modifier.padding(start = BrinkSpacing.large),
+                                shapes = IconButtonDefaults.shapes(),
+                            ) {
+                                Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_ui_back_76900f))
+                            }
+                        }
+                    },
                     actions = {
                         FilledTonalIconButton(
-                            onClick = dismiss,
+                            onClick = { feedback(BrinkHaptic.Press); dismiss() },
                             modifier = Modifier.padding(end = BrinkSpacing.large),
                             shapes = IconButtonDefaults.shapes(),
                         ) {
@@ -419,12 +461,10 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
                 }
             }
             val density = LocalDensity.current
-            var actionsHeight by remember(density, floatingActions != null) {
-                mutableIntStateOf(if (floatingActions == null) 0 else with(density) { (56.dp + BrinkSpacing.large).roundToPx() })
-            }
+            var actionsHeight by remember(floatingActions != null) { mutableIntStateOf(0) }
             val actionsInset = with(density) { actionsHeight.toDp() }
             Box(Modifier.fillMaxWidth().weight(1f, fill = centeredTitle && floatingActions != null)) {
-                LazyColumn(Modifier.fillMaxWidth(),
+                LazyColumn(Modifier.fillMaxWidth(), state = listState,
                     contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large,
                         top = BrinkSpacing.medium, bottom = if (floatingActions == null) BrinkSpacing.gutter else actionsInset + BrinkSpacing.medium),
                     verticalArrangement = Arrangement.spacedBy(itemSpacing),
@@ -434,18 +474,14 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
                     .padding(start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.large)) {
                     floatingActions(dismiss)
                 }
+                if (snackbar != null) {
+                    BrinkSnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = actionsInset))
+                }
             }
         }
     }
 }
 
-@Composable
-internal fun BrinkPlaybackSwitch(title: String, subtitle: String, checked: Boolean, enabled: Boolean = true, change: (Boolean) -> Unit) =
-    BrinkSettingsSwitch(title, subtitle, checked, enabled, change)
-
-@Composable
-internal fun <T> BrinkPlaybackChoice(title: String, selected: T, choices: List<T>, label: (T) -> String,
-    enabled: Boolean = true, change: (T) -> Unit) = BrinkSettingsChoice(title, selected, choices, label, enabled, change)
 internal fun brinkTrimModeLabel(mode: BrinkTrimMode): String = when (mode) {
     BrinkTrimMode.Off -> "Off"; BrinkTrimMode.Mild -> "Mild"; BrinkTrimMode.Medium -> "Medium"; BrinkTrimMode.Maximum -> "Maximum"
 }
@@ -458,27 +494,29 @@ internal fun brinkPlaybackSpeedLabel(speed: Float): String = String.format(Local
 @Composable
 private fun BrinkPlaybackApplyToolbar(enabled: Boolean, onCancel: () -> Unit, onApply: () -> Unit) {
     val sources = remember { List(2) { androidx.compose.foundation.interaction.MutableInteractionSource() } }
+    val feedback = LocalBrinkFeedback.current
+    val cancel = { feedback(BrinkHaptic.Press); onCancel() }
     HorizontalFloatingToolbar(expanded = true, contentPadding = PaddingValues(0.dp),
         colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = Color.Transparent),
         expandedShadowElevation = 0.dp, modifier = Modifier.widthIn(max = 400.dp).fillMaxWidth()) {
         ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
             overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
             customItem(buttonGroupContent = {
-                FilledTonalButton(onClick = onCancel, interactionSource = sources[0],
+                FilledTonalButton(onClick = cancel, interactionSource = sources[0],
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
                     modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[0], 4.dp)) {
                     Icon(Icons.Default.Close, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_cancel_19766e))
                 }
-            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_cancel_19766e)) }, onClick = { menu.dismiss(); onCancel() }) })
+            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_cancel_19766e)) }, onClick = { menu.dismiss(); cancel() }) })
             customItem(buttonGroupContent = {
                 Button(onClick = onApply, enabled = enabled, interactionSource = sources[1],
                     shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
                         pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
                     modifier = Modifier.weight(1f).heightIn(min = 56.dp).animateWidth(sources[1], 4.dp)) {
-                    Icon(Icons.Default.Check, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_apply_31e392))
+                    Icon(Icons.Default.Check, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_save_1509f5))
                 }
-            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_apply_31e392)) }, enabled = enabled,
+            }, menuContent = { menu -> DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_save_1509f5)) }, enabled = enabled,
                 onClick = { menu.dismiss(); onApply() }) })
         }
     }

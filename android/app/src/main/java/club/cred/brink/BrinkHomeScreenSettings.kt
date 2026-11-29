@@ -5,22 +5,18 @@ import androidx.compose.ui.res.stringResource
 
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
-import android.widget.Toast
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
 import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.dp
 
 @Composable
-internal fun BrinkHomeScreenSettingsCard(state: BrinkState) {
+internal fun BrinkHomeScreenSettingsCard(state: BrinkState, showMessage: (String) -> Unit) {
     val context = LocalContext.current
     val feedback = LocalBrinkFeedback.current
     val enabled = state.loaded && !state.restoring && !state.bulkWorking && !state.loadFailed
     fun result(accepted: Boolean) {
-        Toast.makeText(context, if (accepted) "Confirm placement on your Home screen." else "Your launcher couldn't add this item. Use its Widgets or shortcut menu.", Toast.LENGTH_SHORT).show()
+        showMessage(if (accepted) "Confirm placement on your Home screen."
+            else "Your launcher couldn't add this item. Use its Widgets or shortcut menu.")
     }
     fun widget(compact: Boolean) {
         feedback(BrinkHaptic.Press)

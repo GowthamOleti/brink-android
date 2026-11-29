@@ -1,14 +1,19 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 import android.text.format.Formatter
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -33,9 +38,14 @@ private data class DownloadEpisodeRead(val epoch: Long, val requested: Set<Strin
     val catalog: Long = -1)
 
 @Composable
-internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, onBack: (() -> Unit)?) {
-    var management by remember { mutableStateOf<BrinkDownloadManagementAction?>(null) }
+internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit,
+    show: (String) -> Unit, openEpisode: (String) -> Unit, onBack: (() -> Unit)?, openInbox: (() -> Unit)?, openDownloadSettings: (() -> Unit)?) {
+    var management by rememberSaveable { mutableStateOf<BrinkDownloadManagementAction?>(null) }
     var menu by remember { mutableStateOf(false) }
+    var managing by rememberSaveable { mutableStateOf(false) }
+    var choosingFilter by rememberSaveable { mutableStateOf(false) }
+    var searchOpen by rememberSaveable { mutableStateOf(false) }
+    var focusSearch by remember { mutableStateOf(false) }
     var repair by rememberSaveable { mutableStateOf(false) }
     var filter by rememberSaveable { mutableStateOf(PocketDownloadFilter.All) }
     val feedback = LocalBrinkFeedback.current
@@ -47,9 +57,10 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     val readable = state.loaded && !state.restoring && !state.loadFailed
     val downloadIds = state.downloads.keys
     val matches by produceState<DownloadSearchMatches?>(null, query, downloadIds, epoch, readable, state.catalogVersion) {
-        value = null
-        if (query.isEmpty() || !readable) return@produceState
-        delay(200)
+        // Matches are tagged with their query, so the last ones stay up while a catalog revision (a background
+        // feed refresh) re-checks them; clearing them first emptied the results mid-search.
+        if (query.isEmpty() || !readable) { value = null; return@produceState }
+        if (value?.query != query) delay(200)
         val matchingIds = withContext(Dispatchers.IO) {
             val task = currentCoroutineContext()
             downloadIds.filterTo(HashSet()) { id ->
@@ -71,18 +82,25 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     var metadataAttempt by remember { mutableIntStateOf(0) }
     // Running downloads sort first, so each finished download reorders the page. Key on membership, and
     // reuse rows already read for this catalogue revision instead of re-reading and replacing every row.
-    val pageIdSet = remember(pageIds) { pageIds.toSet() }
-    val episodeRead by produceState<DownloadEpisodeRead?>(null, pageIdSet, epoch, readable, state.catalogVersion, metadataAttempt) {
+    val offlineQueue = remember(entries, presentations, filter, query) {
+        if (query.isNotEmpty() || filter != PocketDownloadFilter.All) emptyList()
+        else entries.asSequence().filter { presentations.getValue(it.episodeId).phase == PocketDownloadPhase.Downloaded }
+            .map { it.episodeId }.take(100).toList()
+    }
+    val metadataIds = remember(pageIds, offlineQueue) { (pageIds + offlineQueue.take(8)).distinct() }
+    val pageIdSet = remember(metadataIds) { metadataIds.toSet() }
+    val pageMemory = BrinkPageMemory.key("downloads")
+    val episodeRead by produceState<DownloadEpisodeRead?>(BrinkPageMemory.get(pageMemory), pageIdSet, epoch, readable, state.catalogVersion, metadataAttempt) {
         if (!readable) { value = null; return@produceState }
         val catalog = state.catalogVersion
         val prior = value?.takeIf { it.epoch == epoch && !it.failed }
         val reusable = prior?.takeIf { it.catalog == catalog }?.episodes.orEmpty()
         val previous = prior?.episodes.orEmpty()
         try {
-            value = withContext(Dispatchers.IO) {
+            value = BrinkPageMemory.remember(pageMemory, withContext(Dispatchers.IO) {
                 val task = currentCoroutineContext()
                 val found = linkedMapOf<String, Episode>()
-                for (chunk in pageIds.chunked(32)) {
+                for (chunk in metadataIds.chunked(32)) {
                     task.ensureActive()
                     BrinkStorage.transaction(context) {
                         for (id in chunk) {
@@ -95,10 +113,10 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
                     }
                 }
                 DownloadEpisodeRead(epoch, pageIdSet, found, catalog = catalog)
-            }
+            })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) {
-            value = DownloadEpisodeRead(epoch, pageIds.toSet(), value?.takeIf { it.epoch == epoch }?.episodes.orEmpty(), failed = true)
+            value = DownloadEpisodeRead(epoch, pageIdSet, value?.takeIf { it.epoch == epoch }?.episodes.orEmpty(), failed = true)
         }
     }
     val currentEpisodeRead = episodeRead?.takeIf { readable && it.epoch == epoch }
@@ -106,178 +124,284 @@ internal fun BrinkDownloadsScreen(state: BrinkState, model: BrinkViewModel, play
     val selection = rememberBrinkEpisodeSelection("downloads:$filter:$query")
     val shownIds = remember(page) { page.map { it.episodeId } }
     LaunchedEffect(shownIds) { selection.prune(shownIds.toSet()) }
-    val (offline, filters) = remember(presentations, filter) {
-        val offline = presentations.values.count { it.phase == PocketDownloadPhase.Downloaded }
-        val available = PocketDownloadFilter.entries.filter { option ->
-            option == filter || option == PocketDownloadFilter.All || presentations.values.any(option::includes)
+    val (offline, bytes) = remember(state.downloads, presentations) {
+        var count = 0
+        var size = 0L
+        for (download in state.downloads.values) {
+            if (presentations.getValue(download.episodeId).phase == PocketDownloadPhase.Downloaded) {
+                count++
+                size += download.bytes.coerceAtLeast(0)
+            }
         }
-        offline to available
+        count to size
     }
     val pagePadding = brinkPageContentPadding()
+    val listState = rememberLazyListState()
+    val hasHero = offlineQueue.isNotEmpty()
+    val pastHero by remember(listState) { derivedStateOf { listState.firstVisibleItemIndex >= 2 } }
+    val cleanup = stringResource(R.string.brink_collection_cleanup)
     Column(Modifier.fillMaxSize().imePadding()) {
-    if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
-        BrinkBulkSelectionBar(selection, state, model, shownIds)
+        if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
+            BrinkBulkSelectionBar(selection, state, model, shownIds)
+        } else BrinkCollectionTopBar(if (hasHero && !pastHero) "" else brinkUiLabel(BrinkLibraryCollection.Downloads.title), onBack) {
+            Box {
+                TextButton(onClick = { feedback(BrinkHaptic.Press); menu = true },
+                    shapes = ButtonDefaults.shapes(), enabled = readable && !state.bulkWorking) {
+                    Text(cleanup)
+                }
+                DropdownMenu(menu, { menu = false }) {
+                    if (entries.isNotEmpty()) DropdownMenuItem(
+                        text = { Text(stringResource(R.string.brink_ui_select_2a7802)) },
+                        leadingIcon = { Icon(Icons.Default.Checklist, null) },
+                        onClick = { feedback(BrinkHaptic.Selection); menu = false; selection.start() })
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_manage_downloads_db077d)) },
+                        leadingIcon = { Icon(Icons.Default.Settings, null) },
+                        onClick = { menu = false; managing = true })
+                }
+            }
+        }
+        LazyColumn(Modifier.weight(1f), state = listState,
+            contentPadding = PaddingValues(bottom = pagePadding.calculateBottomPadding())) {
+            if (!selection.active) item(key = "downloads-search") {
+                BrinkPageSearchField(search, stringResource(R.string.brink_search_downloads),
+                    Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) { search = it.take(120) }
+            }
+            if (!selection.active && offlineQueue.isNotEmpty()) item(key = "downloads-hero") {
+                val count = stringResource(R.string.brink_label_downloaded, offline)
+                val artwork = offlineQueue.take(8).mapNotNull(episodes::get)
+                BrinkCollectionHero(
+                    title = brinkUiLabel(BrinkLibraryCollection.Downloads.title),
+                    category = stringResource(R.string.brink_collection_offline),
+                    summary = if (bytes > 0) stringResource(R.string.brink_collection_count_and_detail,
+                        count, Formatter.formatShortFileSize(context, bytes)) else count,
+                    artwork = artwork,
+                    icon = BrinkLibraryCollection.Downloads.icon,
+                    playLabel = stringResource(R.string.brink_ui_play_latest_146143),
+                    enabled = state.connected && !state.bulkWorking,
+                    onPlay = artwork.firstOrNull()?.let { episode -> { play(episode) } },
+                    onPlayLater = { model.bulkEpisodes(offlineQueue, BrinkBulkAction.PlayLast) },
+                    queueIsLimited = offline > offlineQueue.size,
+                )
+            }
+            if (!selection.active && hasHero && openDownloadSettings != null) item(key = "automatic-downloads") {
+                val automaticShows = remember(state.showPreferences, state.followed) {
+                    state.showPreferences.count { (id, preferences) -> id in state.followed && preferences.autoDownload }
+                }
+                val title = stringResource(R.string.brink_ui_automatic_downloads_349326)
+                Surface(onClick = openDownloadSettings, shape = MaterialTheme.shapes.extraLarge,
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small)) {
+                    ListItem(content = { Text(title, style = MaterialTheme.typography.titleMediumEmphasized) },
+                        supportingContent = { Text(pluralStringResource(R.plurals.brink_download_automatic_shows, automaticShows, automaticShows)) },
+                        leadingContent = { Icon(Icons.Default.Download, null) },
+                        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+                        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
+                }
+            }
+            if (!selection.active && readable && state.downloads.isNotEmpty()) item(key = "download-status") {
+                Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large),
+                    horizontalArrangement = Arrangement.End) {
+                    FilterChip(selected = filter != PocketDownloadFilter.All, shapes = FilterChipDefaults.shapes(),
+                        onClick = { choosingFilter = true },
+                        label = { Text(if (filter == PocketDownloadFilter.All) stringResource(R.string.brink_download_filter_title)
+                            else brinkUiLabel(filter.label)) },
+                        leadingIcon = { Icon(Icons.Default.FilterList, null, Modifier.size(FilterChipDefaults.IconSize)) })
+                }
+            }
+            items(page, key = { it.episodeId }, contentType = { "download" }) { download ->
+                Box(brinkAnimateItem()) {
+                    val episode = episodes[download.episodeId]
+                    val stablePresentation = presentations.getValue(download.episodeId)
+                    val presentation = if (stablePresentation.phase.cancellable && download.downloadId >= 0) {
+                        val progress by remember(model, download.episodeId, download.downloadId) {
+                            model.downloadProgress.map { it[download.episodeId]?.takeIf { live -> live.downloadId == download.downloadId } }
+                                .distinctUntilChanged()
+                        }.collectAsStateWithLifecycle(initialValue = null)
+                        progress?.takeIf { it.downloadId == download.downloadId }?.let(::presentDownload) ?: stablePresentation
+                    } else stablePresentation
+                    val active = presentation.phase.cancellable
+                    val failed = presentation.phase == PocketDownloadPhase.Failed
+                    val downloaded = presentation.phase == PocketDownloadPhase.Downloaded
+                    val status = if (downloaded) null else brinkUiLabel(presentation.label)
+                    val enabled = readable && !state.bulkWorking
+                    val row: @Composable () -> Unit = { Column {
+                        if (episode != null) {
+                            EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) },
+                                { model.enqueue(episode) }, { model.like(episode.id) }, { model.requestPlaylist(episode.id) },
+                                model, selection = selection,
+                                statusLabel = if (downloaded) stringResource(R.string.brink_collection_ready_offline) else status,
+                                showDownloadMenuAction = false, openDetails = { openEpisode(episode.id) },
+                                preferPlayback = true, collectionCard = true, collectionQueueButton = true,
+                                extraMenu = { dismiss -> DownloadEpisodeActions(download.episodeId, episode, presentation.phase, model, dismiss) },
+                                showDivider = selection.active)
+                        } else {
+                            val loadingEpisode = currentEpisodeRead == null || download.episodeId !in currentEpisodeRead.requested
+                            var showActions by remember { mutableStateOf(false) }
+                            ListItem(
+                                content = { Text(if (loadingEpisode) brinkUiLabel("Loading episode…")
+                                    else stringResource(R.string.brink_ui_episode_unavailable_76c9fe)) },
+                                supportingContent = status?.let { { Text(it) } },
+                                leadingContent = {
+                                    if (loadingEpisode) BrinkInlineLoadingIndicator()
+                                    else Icon(if (downloaded) Icons.Default.Check else Icons.Default.Download, null)
+                                },
+                                trailingContent = {
+                                    if (!selection.active && (active || failed || !loadingEpisode || currentEpisodeRead?.failed == true)) {
+                                        BrinkCollectionMenu(stringResource(R.string.brink_ui_more_actions_f8d46c), showActions,
+                                            { showActions = it }, enabled) {
+                                            if (currentEpisodeRead?.failed == true) {
+                                                DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_retry_episode_details_615b04)) },
+                                                    onClick = { showActions = false; metadataAttempt++ })
+                                            }
+                                            DownloadEpisodeActions(download.episodeId, null, presentation.phase, model) { showActions = false }
+                                        }
+                                    }
+                                })
+                        }
+                        if (!selection.active && failed && presentation.detail.isNotBlank()) {
+                            Text(brinkUiLabel(presentation.detail), Modifier.padding(start = 88.dp, end = 24.dp, bottom = 8.dp),
+                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        if (!selection.active && presentation.phase == PocketDownloadPhase.Downloading) {
+                            BrinkLinearProgress(Modifier.fillMaxWidth().padding(start = 88.dp, end = 24.dp, bottom = 8.dp),
+                                presentation.progress?.let { progress -> { progress } })
+                        }
+                    } }
+                    if (selection.active) row() else BrinkCollectionEpisodeCard(row)
+                }
+            }
+            if (visibleCount < entries.size) item {
+                TextButton(onClick = { visibleCount = (visibleCount + 50).coerceAtMost(entries.size); feedback(BrinkHaptic.Selection) },
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
+                    Text(stringResource(R.string.brink_label_load_more))
+                }
+            }
+            if (state.loadFailed) item {
+                Text(stringResource(R.string.brink_onboarding_error),
+                    Modifier.padding(BrinkSpacing.large))
+            } else if (!readable || (query.isNotEmpty() && matchingIds == null)) item(key = "downloads-loading") {
+                BrinkRowSkeletons(episode = true)
+            } else if (readable && entries.isEmpty()) item(key = "downloads-empty") {
+                when {
+                    query.isNotEmpty() -> EmptyCollection(stringResource(R.string.brink_empty_downloads_search),
+                        stringResource(R.string.brink_empty_search_support), Icons.Default.Search, BrinkEmptyStyle.Search) {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { search = "" }
+                    }
+                    state.downloads.isEmpty() -> EmptyCollection(stringResource(R.string.brink_empty_downloads),
+                        stringResource(R.string.brink_empty_downloads_support), Icons.Default.Download, BrinkEmptyStyle.Downloads,
+                        action = openInbox?.let { open -> { BrinkEmptyAction(stringResource(R.string.brink_queue_open_inbox), Icons.Default.Podcasts, open) } })
+                    else -> {
+                        val title = when (filter) {
+                            PocketDownloadFilter.Active -> R.string.brink_empty_downloads_active
+                            PocketDownloadFilter.Offline -> R.string.brink_empty_downloads_offline
+                            PocketDownloadFilter.Failed -> R.string.brink_empty_downloads_failed
+                            PocketDownloadFilter.All -> R.string.brink_empty_downloads
+                        }
+                        EmptyCollection(stringResource(title), "", Icons.Default.Download, BrinkEmptyStyle.Downloads) {
+                            BrinkEmptyAction(stringResource(R.string.brink_empty_downloads_all)) { filter = PocketDownloadFilter.All }
+                        }
+                    }
+                }
+            }
+        }
     }
-    LazyColumn(Modifier.weight(1f), contentPadding =
-        if (selection.active) PaddingValues(bottom = pagePadding.calculateBottomPadding()) else pagePadding) {
-        if (!selection.active) item(key = "downloads-header") {
-            BrinkPageHeader(brinkUiLabel("Downloads"), Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium), onBack = onBack) {
-                BrinkIconActionGroup(listOf(
-                    BrinkIconAction(Icons.Default.MoreHoriz, stringResource(R.string.brink_ui_manage_downloads_db077d),
-                        enabled = !state.bulkWorking && !state.restoring) { menu = true },
-                )) {
-                    DropdownMenu(menu, { menu = false }) {
-                        if (entries.isNotEmpty()) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_select_2a7802)) },
-                            enabled = !state.bulkWorking, onClick = {
-                                feedback(BrinkHaptic.Selection); menu = false; selection.start()
-                            })
-                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_fix_downloads_81b6c2)) },
-                            enabled = readable, onClick = { feedback(BrinkHaptic.Selection); menu = false; repair = true })
-                        BrinkDownloadManagementAction.entries.forEach { action ->
-                            DropdownMenuItem(text = { Text(brinkDownloadManagementLabel(action)) }, enabled = state.downloads.isNotEmpty(),
-                                onClick = { feedback(BrinkHaptic.Selection); menu = false; management = action })
-                        }
-                    }
+    if (choosingFilter) BrinkAlertDialog(
+        onDismissRequest = { choosingFilter = false },
+        title = { Text(stringResource(R.string.brink_download_filter_title)) },
+        text = {
+            Column(Modifier.selectableGroup().verticalScroll(rememberScrollState())) {
+                PocketDownloadFilter.entries.forEach { option ->
+                    ListItem(onClick = { feedback(BrinkHaptic.Selection); filter = option; choosingFilter = false },
+                        selected = filter == option, content = { Text(brinkUiLabel(option.label)) },
+                        leadingContent = { RadioButton(filter == option, onClick = null) })
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { choosingFilter = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } },
+    )
+    if (managing) BrinkBottomSheet(stringResource(R.string.brink_ui_manage_downloads_db077d), { managing = false }) {
+        BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
+            DownloadManagementRow(stringResource(R.string.brink_ui_fix_downloads_81b6c2), readable && !state.bulkWorking) {
+                managing = false
+                repair = true
+            }
+            BrinkDownloadManagementAction.entries.forEach { action ->
+                val available = remember(action, state.downloads, state.completed, state.resumes) {
+                    state.downloads.values.any { it.matchesManagementAction(action, state) }
+                }
+                if (available) DownloadManagementRow(brinkDownloadManagementLabel(action), readable && !state.bulkWorking) {
+                    managing = false
+                    management = action
                 }
             }
         }
-        if (!selection.active) item(key = "downloads-search") {
-            Box(Modifier.padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.large)) {
-                BrinkPageSearchField(search, stringResource(R.string.brink_search_downloads)) { search = it.take(120) }
-            }
-        }
-        if (offline > 0 && !selection.active && query.isEmpty()) item(key = "downloads-overview") {
-            val bytes = remember(state.downloads, presentations) {
-                state.downloads.values.asSequence()
-                    .filter { presentations.getValue(it.episodeId).phase == PocketDownloadPhase.Downloaded }
-                    .sumOf { it.bytes.coerceAtLeast(0) }
-            }
-            Surface(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium),
-                shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainer) {
-                Row(Modifier.padding(BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-                    Icon(Icons.Default.DownloadDone, null, Modifier.size(32.dp))
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                        Text("$offline downloaded", style = MaterialTheme.typography.titleLargeEmphasized)
-                        if (bytes > 0) Text(Formatter.formatShortFileSize(context, bytes),
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
-            }
-        }
-        if (filters.size > 2 || filter != PocketDownloadFilter.All) item {
-            LazyRow(Modifier.padding(bottom = BrinkSpacing.medium), contentPadding = PaddingValues(horizontal = BrinkSpacing.large),
-                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                items(filters) { option ->
-                    FilterChip(selected = filter == option, onClick = { feedback(BrinkHaptic.Selection); filter = option },
-                        shapes = FilterChipDefaults.shapes(), label = { Text(brinkUiLabel(option.label)) })
-                }
-            }
-        }
-        items(page, key = { it.episodeId }, contentType = { "download" }) { download ->
-            val episode = episodes[download.episodeId]
-            val stablePresentation = presentations.getValue(download.episodeId)
-            val presentation = if (stablePresentation.phase.cancellable && download.downloadId >= 0) {
-                val progress by remember(model, download.episodeId, download.downloadId) {
-                    model.downloadProgress.map { it[download.episodeId]?.takeIf { live -> live.downloadId == download.downloadId } }
-                        .distinctUntilChanged()
-                }.collectAsStateWithLifecycle(initialValue = null)
-                progress?.takeIf { it.downloadId == download.downloadId }?.let(::presentDownload) ?: stablePresentation
-            } else stablePresentation
-            Column {
-                if (episode != null) EpisodeRow(episode, state, { play(episode) }, { show(episode.showId) },
-                    { model.enqueue(episode) }, { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
-                else {
-                    val loadingEpisode = currentEpisodeRead == null || download.episodeId !in currentEpisodeRead.requested
-                    ListItem(content = { Text(if (loadingEpisode) "Loading episode…" else "Episode unavailable") },
-                        leadingContent = {
-                            if (loadingEpisode) BrinkInlineLoadingIndicator() else Icon(
-                                if (presentation.phase == PocketDownloadPhase.Downloaded) Icons.Default.Check else Icons.Default.Download, null)
-                        },
-                        trailingContent = {
-                            if (currentEpisodeRead?.failed == true) ActionIcon(Icons.Default.Refresh,
-                                stringResource(R.string.brink_ui_retry_episode_details_615b04)) { metadataAttempt++ }
-                            else if (!loadingEpisode && presentation.phase == PocketDownloadPhase.Downloaded) {
-                                ActionIcon(Icons.Default.DeleteOutline, "Remove offline copy") { model.removeDownload(download.episodeId) }
-                            }
-                        })
-                }
-                if (presentation.phase != PocketDownloadPhase.Downloaded && !selection.active) {
-                    Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium),
-                        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                            val status = brinkUiLabel(presentation.label)
-                            val progress = presentation.progress?.let { (it * 100).toInt() }
-                            Column(Modifier.weight(1f)) {
-                                Text(if (progress == null) status else "$status · $progress%",
-                                    style = MaterialTheme.typography.labelLarge)
-                                if (presentation.phase == PocketDownloadPhase.Failed && presentation.detail.isNotBlank()) {
-                                    Text(presentation.detail, style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                            }
-                            if (presentation.phase == PocketDownloadPhase.Failed && episode != null) {
-                                BrinkIconActionGroup(listOf(
-                                    BrinkIconAction(Icons.Default.Refresh, "Retry download") { feedback(BrinkHaptic.Confirm); model.download(episode) },
-                                    BrinkIconAction(Icons.Default.DeleteOutline, "Remove failed download") { model.removeDownload(download.episodeId) },
-                                ))
-                            } else ActionIcon(if (presentation.phase.cancellable) Icons.Default.Close else Icons.Default.DeleteOutline,
-                                if (presentation.phase.cancellable) "Cancel download" else "Remove failed download") { model.removeDownload(download.episodeId) }
-                        }
-                        if (presentation.phase == PocketDownloadPhase.WaitingForWifi && episode != null) {
-                            TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.downloadNow(episode) },
-                                modifier = Modifier.align(Alignment.End)) { Text("Use mobile data") }
-                        }
-                        if (presentation.phase == PocketDownloadPhase.Downloading) {
-                            BrinkLinearProgress(Modifier.fillMaxWidth(), presentation.progress?.let { progress -> { progress } })
-                        }
-                    }
-                }
-            }
-        }
-        if (visibleCount < entries.size) item {
-            TextButton(onClick = { visibleCount = (visibleCount + 50).coerceAtMost(entries.size); feedback(BrinkHaptic.Selection) },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
-                Text("Load more")
-            }
-        }
-        if (query.isNotEmpty() && matchingIds == null) item(key = "downloads-search-loading") {
-            Box(Modifier.fillMaxWidth().padding(BrinkSpacing.gutter), contentAlignment = Alignment.Center) { BrinkLoadingIndicator() }
-        } else if (entries.isEmpty()) item(key = "downloads-empty") {
-            val title = when {
-                query.isNotEmpty() -> stringResource(R.string.brink_ui_no_results_a43619)
-                state.downloads.isEmpty() -> "No downloads yet"
-                else -> "No ${filter.label.lowercase()} downloads"
-            }
-            EmptyCollection(title, if (state.downloads.isEmpty() && query.isEmpty()) "Tap Download on an episode to save it here." else "",
-                Icons.Default.Download)
-        }
-    }
     }
     if (repair) BrinkDownloadRepairSheet(state.loaded && !state.restoring && !state.loadFailed) { repair = false }
     management?.let { action ->
-        val candidates = state.downloads.values.filter { download ->
-            BrinkDownloadManagementPolicy.matches(action, download.status, download.pendingSlot, download.episodeId in state.completed,
-                (state.resumes[download.episodeId]?.positionMs ?: 0) > 0)
+        // Liked episodes keep their copies here, as in Settings → Storage and automatic cleanup; this screen used to
+        // delete them, and its count included them.
+        // "Delete all" still means all.
+        val keepsLiked = action in BrinkDownloadManagementPolicy.deletions && action != BrinkDownloadManagementAction.DeleteAll
+        val (count, size) = remember(action, state.downloads, state.completed, state.resumes, state.liked) {
+            var count = 0
+            var size = 0L
+            for (download in state.downloads.values) {
+                if (download.matchesManagementAction(action, state) && !(keepsLiked && download.episodeId in state.liked)) {
+                    count++
+                    size += download.bytes.coerceAtLeast(0)
+                }
+            }
+            count to size
         }
-        val bytes = candidates.sumOf { it.bytes.coerceAtLeast(0) }
         BrinkAlertDialog(onDismissRequest = { management = null }, title = { Text("${brinkDownloadManagementLabel(action)}?") },
-            text = { Text("${candidates.size} downloads · ${Formatter.formatShortFileSize(context, bytes)} recorded on this device. " +
+            text = { Text("${brinkCount(count, "download")} · ${Formatter.formatShortFileSize(context, size)} recorded on this device. " +
                 when (action) {
                     BrinkDownloadManagementAction.RetryFailed -> "Retries use your download network settings."
                     BrinkDownloadManagementAction.CancelActive -> "Stops queued and in-progress transfers. Saved offline episodes stay available."
                     BrinkDownloadManagementAction.ClearFailed -> "Removes failed entries without retrying."
-                    else -> "Removes offline copies. Current playback and Up Next are protected. Episodes, bookmarks and listening history stay saved."
+                    else -> "Removes offline copies. " + (if (keepsLiked) "Liked episodes, current playback and Up Next keep theirs. " else "Current playback and Up Next keep theirs. ") + "Episodes, bookmarks and listening history stay saved."
                 }) },
-            confirmButton = { TextButton(enabled = candidates.isNotEmpty() && !state.bulkWorking && !state.restoring, onClick = {
-                feedback(BrinkHaptic.Confirm); management = null; model.manageDownloads(action)
+            confirmButton = { TextButton(enabled = count > 0 && readable && !state.bulkWorking, onClick = {
+                feedback(BrinkHaptic.Confirm); management = null; model.manageDownloads(action, keepLiked = keepsLiked)
             }) { Text(brinkDownloadManagementLabel(action)) } },
             dismissButton = { TextButton(onClick = { management = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
 }
 
-private fun brinkDownloadManagementLabel(action: BrinkDownloadManagementAction): String = when (action) {
+@Composable
+private fun DownloadEpisodeActions(id: String, episode: Episode?, phase: PocketDownloadPhase,
+    model: BrinkViewModel, dismiss: () -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    val failed = phase == PocketDownloadPhase.Failed
+    if (failed && episode != null) DropdownMenuItem(
+        text = { Text(brinkUiLabel("Retry download")) },
+        leadingIcon = { Icon(Icons.Default.Refresh, null) },
+        onClick = { dismiss(); feedback(BrinkHaptic.Confirm); model.download(episode) })
+    if (phase == PocketDownloadPhase.WaitingForWifi && episode != null) DropdownMenuItem(
+        text = { Text(stringResource(R.string.brink_label_use_mobile_data)) },
+        onClick = { dismiss(); feedback(BrinkHaptic.Confirm); model.downloadNow(episode) })
+    val label = when {
+        phase.cancellable -> "Cancel download"
+        failed -> "Remove failed download"
+        else -> "Remove download"
+    }
+    DropdownMenuItem(text = { Text(brinkUiLabel(label)) },
+        leadingIcon = { Icon(if (phase.cancellable) Icons.Default.Close else Icons.Default.DeleteOutline, null) },
+        onClick = { dismiss(); model.removeDownload(id) })
+}
+
+private fun OfflineDownload.matchesManagementAction(action: BrinkDownloadManagementAction, state: BrinkState) =
+    BrinkDownloadManagementPolicy.matches(action, status, pendingSlot, episodeId in state.completed,
+        (state.resumes[episodeId]?.positionMs ?: 0) > 0)
+
+@Composable
+private fun DownloadManagementRow(label: String, enabled: Boolean, onClick: () -> Unit) {
+    ListItem(onClick = onClick, enabled = enabled, content = { Text(label) },
+        colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent))
+}
+
+@Composable
+private fun brinkDownloadManagementLabel(action: BrinkDownloadManagementAction): String = brinkUiLabel(when (action) {
     BrinkDownloadManagementAction.CancelActive -> "Stop active downloads"
     BrinkDownloadManagementAction.ClearFailed -> "Clear failed downloads"
     BrinkDownloadManagementAction.RetryFailed -> "Retry failed downloads"
@@ -285,4 +409,4 @@ private fun brinkDownloadManagementLabel(action: BrinkDownloadManagementAction):
     BrinkDownloadManagementAction.DeleteAll -> "Delete all downloads"
     BrinkDownloadManagementAction.DeleteUnplayed -> "Delete unplayed downloads"
     BrinkDownloadManagementAction.DeleteInProgress -> "Delete in-progress downloads"
-}
+})

@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.ComponentName
@@ -144,7 +146,7 @@ class BrinkTaskerEditActivity : ComponentActivity() {
             MaterialTheme(colorScheme = monochromeColors(androidx.compose.foundation.isSystemInDarkTheme())) {
                 Surface(Modifier.fillMaxSize()) {
                     LazyColumn(contentPadding = PaddingValues(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        item { Text("Brink action", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(bottom = 16.dp)) }
+                        item { Text(stringResource(R.string.brink_label_brink_action), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(bottom = 16.dp)) }
                         items(BrinkTaskerAction.entries) { action ->
                             ListItem(onClick = {
                                 setResult(RESULT_OK, Intent().putExtra(BrinkTaskerAction.EXTRA_BUNDLE, BrinkTaskerAction.bundle(action))

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
+        <!-- The library database holds the episode catalogue and passes the 25 MB cloud quota at a few hundred shows,
+             which failed the whole backup. BrinkBackupAgent adds files/android-backup/library.json, the trimmed library,
+             instead. Device transfers have no quota and still copy the database. -->
+        <exclude domain="database" path="brink-library.db" />
+        <exclude domain="database" path="brink-library.db-wal" />
+        <exclude domain="database" path="brink-library.db-shm" />
+        <exclude domain="database" path="brink-library.db-journal" />
         <exclude domain="file" path="audio/" />
         <exclude domain="sharedpref" path="brink-downloads.xml" />
         <exclude domain="sharedpref" path="brink-download-enqueue.xml" />

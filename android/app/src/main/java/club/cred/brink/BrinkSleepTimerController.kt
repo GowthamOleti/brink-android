@@ -129,7 +129,9 @@ internal class BrinkSleepTimerController(
         val previous = episodeId
         episodeId = newEpisodeId
         if (previous != null && previous != newEpisodeId) {
-            if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || value.mode == BrinkSleepMode.Chapters) consumeEnd(previous)
+            // Only an episode that ended (or was marked played, which reports AUTO) uses up the count. In Chapters
+            // mode, tapping Play on another episode used one up too, so a 1-chapter timer switched itself off unseen.
+            if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) consumeEnd(previous)
             chapterJob?.cancel(); chapterJob = null; chapterTimeline = null; lastChapterStart = null
         }
         if (value.mode == BrinkSleepMode.Chapters && value.active && chapterJob?.isActive != true && chapterTimeline == null) loadChapters()
@@ -144,7 +146,9 @@ internal class BrinkSleepTimerController(
         val chapter = chapterTimeline?.at(player.currentPosition)?.current ?: return
         val previous = lastChapterStart
         lastChapterStart = chapter.startMs
-        if (previous != null && previous != chapter.startMs) consume(episodeId)
+        // Only playing on into the next chapter counts. Skipping back 30 s or to the previous chapter counted as a
+        // finished chapter and paused within a second.
+        if (previous != null && chapter.startMs > previous) consume(episodeId)
     }
     private fun consume(id: String?) {
         val next = PocketCastsSleepTimerPolicy.consume(value, System.currentTimeMillis(), id)

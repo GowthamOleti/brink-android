@@ -36,7 +36,8 @@ internal object BrinkRefreshNotifications {
             if (!BrinkLocalNotifications.allowed(context)) return
             done = (done + 1).coerceAtMost(total)
             val builder = NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
-                .setContentTitle("Refreshing podcasts").setContentText("$done of $total shows")
+                .setContentTitle(context.getString(R.string.brink_notification_refreshing))
+                .setContentText(context.getString(R.string.brink_notification_refresh_progress, done, total))
                 .setProgress(total, done, false).setSilent(true).setOnlyAlertOnce(true).setTimeoutAfter(15 * 60_000L)
                 .setContentIntent(android.app.PendingIntent.getActivity(context, 19_002, Intent(context, MainActivity::class.java), android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE))
             context.getSystemService(NotificationManager::class.java).notify(id, builder.build())
@@ -45,9 +46,10 @@ internal object BrinkRefreshNotifications {
     }
     fun begin(context: Context, total: Int, enabled: Boolean): Progress? {
         if (!enabled || total <= 0 || !BrinkLocalNotifications.allowed(context)) return null
-        context.getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, "Podcast refresh", NotificationManager.IMPORTANCE_LOW))
-        return Progress(context.applicationContext, sequence.incrementAndGet(), total).also { it.advance() }
+        val localized = BrinkAppLanguages.wrap(context.applicationContext)
+        localized.getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(CHANNEL, localized.getString(R.string.brink_notification_refresh_channel), NotificationManager.IMPORTANCE_LOW))
+        return Progress(localized, sequence.incrementAndGet(), total).also { it.advance() }
     }
 }
 
@@ -92,10 +94,13 @@ internal object BrinkReminders {
         val settings = BrinkLibrarySettingsStore(context).snapshot().reminder
         if (!settings.enabled || settings.hour != expectedHour || settings.minute != expectedMinute) return
         if (BrinkLocalNotifications.allowed(context)) {
+            val localized = BrinkAppLanguages.wrap(context)
             val manager = context.getSystemService(NotificationManager::class.java)
-            manager.createNotificationChannel(NotificationChannel(CHANNEL, "Listening reminders", NotificationManager.IMPORTANCE_DEFAULT))
+            manager.createNotificationChannel(NotificationChannel(CHANNEL,
+                localized.getString(R.string.brink_notification_reminder_channel), NotificationManager.IMPORTANCE_DEFAULT))
             manager.notify(19_001, NotificationCompat.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_brink)
-                .setContentTitle("Time for a good listen").setContentText("Your podcasts and Up Next are ready when you are.")
+                .setContentTitle(localized.getString(R.string.brink_notification_reminder_title))
+                .setContentText(localized.getString(R.string.brink_notification_reminder_body))
                 .setContentIntent(android.app.PendingIntent.getActivity(context, 19_001, BrinkLauncherShortcuts.intent(context, BrinkShortcutTarget.UpNext), android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE)).setAutoCancel(true).build())
         }
         // Append after this running job; REPLACE would cancel its own worker before completion.

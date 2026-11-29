@@ -188,4 +188,13 @@ class BrinkAutoCallbackTest {
         assertEquals(23_000L, selected.startPositionMs)
         assertEquals("https://example.invalid/b.mp3", selected.mediaItems.single().localConfiguration!!.uri.toString())
     }
+    @Test fun aCarSelectionKeepsLiveAndDetachedUpNextWithoutRepeatingTheSelectedEpisode() {
+        val callback = BrinkAutoLibraryCallback(context, scope, { CompletableFuture.completedFuture(null) }, { intent }, { false })
+        val live = callback.setItems(listOf(media("b")), C.INDEX_UNSET, 0, carQueue = { listOf("a", "b") })
+            .get(5, TimeUnit.SECONDS)
+        assertEquals(listOf("b", "a"), live.mediaItems.map { it.mediaId })
+        BrinkPlaybackStore(context).detachedQueue(listOf("a", "b"))
+        val cold = callback.setItems(listOf(media("a")), C.INDEX_UNSET, 0, carQueue = { null }).get(5, TimeUnit.SECONDS)
+        assertEquals(listOf("a", "b"), cold.mediaItems.map { it.mediaId })
+    }
 }

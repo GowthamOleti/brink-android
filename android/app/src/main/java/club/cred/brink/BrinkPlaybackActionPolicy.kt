@@ -11,6 +11,15 @@ internal object BrinkPlaybackActionPolicy {
     fun requestedPosition(explicitMs: Long?, replaying: Boolean): Long? =
         explicitMs?.coerceAtLeast(0) ?: if (replaying) 0L else null
 
+    /**
+     * Playing another episode keeps a half-played one at the top of Up Next, as Pocket Casts does, instead of dropping
+     * it from the queue. One only just started, or with under a minute left, is let go as before.
+     */
+    fun keepsInterrupted(positionMs: Long, durationMs: Long, completed: Boolean): Boolean =
+        !completed && positionMs >= INTERRUPTED_MIN_MS && (durationMs <= 0 || durationMs - positionMs >= INTERRUPTED_REMAINING_MS)
+    const val INTERRUPTED_MIN_MS = 30_000L
+    const val INTERRUPTED_REMAINING_MS = 60_000L
+
     fun retryPosition(nativeMs: Long, lastKnownMs: Long): Long =
         if (nativeMs >= 0) nativeMs else lastKnownMs.coerceAtLeast(0)
 

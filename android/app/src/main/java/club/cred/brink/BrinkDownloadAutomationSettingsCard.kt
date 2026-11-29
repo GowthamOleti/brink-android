@@ -53,7 +53,7 @@ internal fun BrinkDownloadAutomationSettingsCard(settings: BrinkDownloadAutomati
             items(5) { index ->
                 val limit = listOf(1, 2, 3, 5, 10)[index]
                 BrinkSelectionChip(selected = settings.perShowLimit == limit,
-                    onClick = { feedback(BrinkHaptic.Selection); update { it.copy(perShowLimit = limit) } }, label = { Text("$limit episodes") })
+                    onClick = { feedback(BrinkHaptic.Selection); update { it.copy(perShowLimit = limit) } }, label = { Text(stringResource(R.string.brink_label_episodes_2, limit)) })
             }
         }
     }

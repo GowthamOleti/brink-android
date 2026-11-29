@@ -47,6 +47,25 @@ class BrinkLibrarySettingsTest {
         rejects("followedAt", JSONObject().put("a", -1))
     }
 
+    @Test fun playlistFolderColorsAreIndependentAndRoundTripThroughSettings() {
+        val ordinary = BrinkLibrarySettings(folderColors = mapOf("manual:shared" to 0))
+        val colored = ordinary.withPlaylistFolderColor("manual:shared", 2).withPlaylistFolderColor("smart:shared", 5)
+        val restored = BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(colored))
+        assertEquals(colored, restored)
+        assertEquals(ordinary.folderColors, restored.folderColors)
+        assertEquals(mapOf("smart:shared" to 5), restored.withPlaylistFolderColor("manual:shared", null).playlistFolderColors)
+        assertEquals(ordinary, BrinkLibrarySettingsCodec.decode(BrinkLibrarySettingsCodec.encode(colored).apply {
+            remove("playlistFolderColors")
+        }))
+    }
+
+    @Test fun playlistFolderColorsRejectInvalidKeysAndPaletteIndices() {
+        for ((key, index) in listOf("unknown:playlist" to 1, "manual:" to 2, "smart:playlist" to 8, "manual:playlist" to 1.5)) {
+            val encoded = JSONObject().put("playlistFolderColors", JSONObject().put(key, index))
+            assertThrows(IllegalArgumentException::class.java) { BrinkLibrarySettingsCodec.decode(encoded) }
+        }
+    }
+
     @Test fun bottomPlayerDefaultsToTheStripAndPersistsClassic() {
         assertEquals(BrinkBottomPlayerStyle.Strip, BrinkLibrarySettingsCodec.decode(JSONObject()).bottomPlayerStyle)
         val classic = BrinkLibrarySettings(bottomPlayerStyle = BrinkBottomPlayerStyle.Classic)
@@ -122,12 +141,22 @@ class BrinkLibrarySettingsTest {
         assertEquals(listOf("b", "a", "c"), BrinkLibraryPolicy.customOrder(settings, listOf("a", "b", "c")))
     }
 
-    @Test fun suggestedFoldersGroupUnfiledSharedCategoriesOnly() {
-        val shows = listOf(show("a", "A", "Comedy"), show("b", "B", "Comedy/Improv"), show("c", "C", "News"), show("d", "D", "Tech"), show("e", "E", "Tech"))
-        val folders = listOf(BrinkFolder("f", "tech", listOf("x")))
-        val suggestions = BrinkLibraryPolicy.suggestedFolders(shows, setOf("a", "b", "c", "d", "e"), folders)
-        assertEquals(listOf("Comedy" to listOf("a", "b")), suggestions) // Tech already exists as a folder name; News has one show
-        assertTrue(BrinkLibraryPolicy.suggestedFolders(shows, setOf("a"), emptyList()).isEmpty())
+    @Test fun automaticFoldersUsePrimaryGenreAndRespectCustomAssignments() {
+        val shows = listOf(
+            show("a", "A", "News").copy(genres = listOf("Podcasts", "Society & Culture", "Documentary")),
+            show("b", "B", "society & culture"),
+            show("c", "C", "Comedy/Improv"),
+            show("d", "D", "News"),
+            show("e", "E", "Podcasts"),
+            show("local-files", "Files", "Audio"),
+        )
+        val custom = listOf(BrinkFolder("f", "Favorites", listOf("d")))
+        fun groups(followed: List<Show>, folders: List<BrinkFolder>) =
+            BrinkLibraryPolicy.automaticFolders(followed, folders).map { it.name to it.shows.map(Show::id) }
+
+        assertEquals(listOf("Comedy" to listOf("c")), groups(listOf(shows[2]), emptyList()))
+        assertEquals(listOf("Comedy" to listOf("c"), "Society & Culture" to listOf("a", "b"), null to listOf("e")), groups(shows, custom))
+        assertEquals(listOf("News" to listOf("d")), groups(listOf(shows[3]), emptyList()))
     }
 
     @Test fun showLinksAreHttpsBoundedAndSurviveTheCatalogCodec() {

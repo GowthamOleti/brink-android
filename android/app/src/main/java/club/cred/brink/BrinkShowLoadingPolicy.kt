@@ -25,8 +25,9 @@ internal object BrinkShowLoadingPolicy {
         feedUrl.isNotBlank() && (lastSuccessMs == null || nowMs - lastSuccessMs >= 120_000)
 
     /** Directory identities never replace a saved feed's stable library/resume identity. */
-    fun resolveSelection(id: String, catalog: List<Show>, search: List<Show>, discoveries: List<Show>): Show? {
-        val candidate = catalog.find { it.id == id } ?: search.find { it.id == id } ?: discoveries.find { it.id == id } ?: return null
+    fun resolveSelection(id: String, catalog: List<Show>, search: List<Show>, discoveries: List<Show>, directoryShow: Show? = null): Show? {
+        val candidate = catalog.find { it.id == id } ?: directoryShow?.takeIf { it.id == id }
+            ?: search.find { it.id == id } ?: discoveries.find { it.id == id } ?: return null
         return catalog.find { it.id == candidate.id || (candidate.feedUrl.isNotBlank() && it.feedUrl == candidate.feedUrl) } ?: candidate
     }
 

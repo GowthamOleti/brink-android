@@ -68,6 +68,23 @@ HSPLclub/cred/brink/BrinkArtwork*;->**(**)**
 HSPLclub/cred/brink/BrinkSurfaceArtwork*;->**(**)**
 HSPLclub/cred/brink/BrinkFullScreen*;->**(**)**
 
+# Library cards: Downloads, Bookmarks, Playlists, Liked and History, and the glass folder tiles. Left out, these
+# pages ran in the interpreter: on a Pixel 7 their first frame took 45–133 ms against 30–52 ms compiled.
+HSPLclub/cred/brink/BrinkBookmark*;->**(**)**
+HSPLclub/cred/brink/BrinkPlaylist*;->**(**)**
+HSPLclub/cred/brink/BrinkSavedEpisodeCollection*;->**(**)**
+HSPLclub/cred/brink/BrinkFolder*;->**(**)**
+HSPLclub/cred/brink/BrinkShowCover*;->**(**)**
+HSPLclub/cred/brink/BrinkButtonGroups*;->**(**)**
+HSPLclub/cred/brink/BrinkSkeleton*;->**(**)**
+HSPLclub/cred/brink/BrinkEpisodeRow*;->**(**)**
+HSPLclub/cred/brink/BrinkEpisodeSelection*;->**(**)**
+HSPLclub/cred/brink/BrinkBulk*;->**(**)**
+HSPLclub/cred/brink/BrinkPageMemory*;->**(**)**
+HSPLclub/cred/brink/thirdparty/PocketCastsUi*;->**(**)**
+HSPLclub/cred/brink/thirdparty/PocketCastsEpisodeRowActions*;->**(**)**
+HSPLclub/cred/brink/thirdparty/PocketCastsBookmarks*;->**(**)**
+
 # Player and playback service
 HSPLclub/cred/brink/BrinkPlayer*;->**(**)**
 HSPLclub/cred/brink/BrinkPlayback*;->**(**)**
@@ -79,3 +96,11 @@ HSPLclub/cred/brink/BrinkChapterPolicy*;->**(**)**
 
 # Compose lambda singletons for the files above
 HSPLclub/cred/brink/ComposableSingletons$Brink*;->**(**)**
+
+# Compose accessibility and content capture. Any enabled accessibility service (password managers,
+# launchers, automation apps) makes Compose diff the semantics tree after layout changes, and Compose's
+# own profiles leave this path out, so it ran in the interpreter during player opens (Pixel 7 profile).
+HSPLandroidx/compose/ui/platform/AndroidComposeViewAccessibilityDelegateCompat*;->**(**)**
+HSPLandroidx/compose/ui/platform/SemanticsNodeWithAdjustedBounds*;->**(**)**
+HSPLandroidx/compose/ui/contentcapture/**;->**(**)**
+HSPLandroidx/compose/ui/semantics/**;->**(**)**

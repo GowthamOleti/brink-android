@@ -69,4 +69,9 @@ internal object BrinkInboxSettingsCodec {
     }
 }
 
-internal data class BrinkInboxArchiveReceipt(val ids: List<String>, val archivedAt: Long, val epoch: Long)
+/** A message with Undo; [revert] runs only if the listener taps Undo before the message goes. Compared by identity. */
+internal class BrinkUndo(val message: String, val epoch: Long, val revert: () -> Unit)
+
+/** [queueAnchors]: episodes the archive took out of Up Next, each with the waiting episode it stood before (null: last). */
+internal data class BrinkInboxArchiveReceipt(val ids: List<String>, val archivedAt: Long, val epoch: Long,
+    val queueAnchors: Map<String, String?> = emptyMap())

@@ -27,7 +27,6 @@
     <string name="brink_library_reorder_shows">शो का क्रम बदलें</string>
     <string name="brink_library_selected">चयनित</string>
     <string name="brink_library_share_shows">शो साझा करें</string>
-    <string name="brink_library_shelf">शेल्फ़</string>
     <string name="brink_library_show_played">सुने हुए शो दिखाएँ</string>
     <string name="brink_library_sort_by">क्रम</string>
     <string name="brink_library_your_podcasts">आपके पॉडकास्ट</string>
@@ -52,7 +51,6 @@
     <string name="brink_onboarding_topics_detail">जो विषय आपके जैसे लगें उन्हें टैप करें। Brink सुनते-सुनते सीखता रहता है।</string>
     <string name="brink_open_show">शो खोलें</string>
     <string name="brink_player_episode_notes">एपिसोड के नोट्स</string>
-    <string name="brink_player_settings_audio">ऑडियो</string>
     <string name="brink_profile_listened_for">आपने अब तक सुना</string>
     <string name="brink_profile_view_stats">सुनने के आँकड़े देखें</string>
     <string name="brink_queue_history_replace">“अगला” बदलें</string>

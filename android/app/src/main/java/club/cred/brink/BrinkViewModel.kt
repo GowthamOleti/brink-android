@@ -4,6 +4,7 @@ import android.app.Application
 import android.app.DownloadManager
 import android.content.ComponentName
 import android.content.Context
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
@@ -20,6 +21,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.getAndUpdate
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
@@ -29,8 +31,9 @@ import java.util.concurrent.CompletableFuture
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
+/** [followed]: podcasts the backup follows (-1 when unknown); [shows] counts every stored show, including ones only browsed. */
 data class RestorePreview(val shows: Int, val episodes: Int, val bookmarks: Int, val playlists: Int,
-    val createdAt: Long, val recovery: Boolean = false, val fromIphone: Boolean = false)
+    val createdAt: Long, val recovery: Boolean = false, val fromIphone: Boolean = false, val followed: Int = -1)
 
 data class BrinkSubscriptionImportProgress(val total: Int = 0, val processed: Int = 0, val added: Int = 0,
     val alreadyFollowed: Int = 0, val failed: Int = 0, val running: Boolean = false)
@@ -52,6 +55,7 @@ data class BrinkState(
     val showRetention: Map<String, BrinkRetentionOverrides> = emptyMap(),
     val bulkWorking: Boolean = false,
     val bookmarks: List<Bookmark> = emptyList(), val queue: List<String> = emptyList(),
+    val bookmarkFolders: List<BrinkBookmarkFolder> = emptyList(), val bookmarkFoldersVersion: Long = 0,
     val playing: Boolean = false, val buffering: Boolean = false, val connected: Boolean = false,
     val playbackError: String? = null,
     val durationMs: Long = 0, val speed: Float = 1f,
@@ -61,7 +65,7 @@ data class BrinkState(
     val sleepSettings: BrinkSleepSettings = BrinkSleepSettings(),
     val sleepUntil: Long? = null, val error: String? = null,
     val pendingRestore: RestorePreview? = null, val restoring: Boolean = false,
-    val iphoneImportRevision: Long = 0, val iphoneBackupPreparing: Boolean = false,
+    val iphoneBackupPreparing: Boolean = false,
     val hasRecovery: Boolean = false, val loadFailed: Boolean = false,
     val loaded: Boolean = false, val refreshing: Boolean = false, val lastRefreshAt: Long = 0, val loadingShows: Set<String> = emptySet(),
     val showLoadErrors: Map<String, String> = emptyMap(),
@@ -101,6 +105,9 @@ data class BrinkState(
 }
 
 @androidx.annotation.OptIn(markerClass = [androidx.media3.common.util.UnstableApi::class])
+/** Set by a restore until every followed feed has been fetched once: restored backups carry only listened-to episodes. */
+private const val REFILL_FEEDS_KEY = "refillFeedsAfterRestore"
+
 class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private val archiveStore by lazy { BrinkArchiveStore(application) }
     private var lastArchiveRevision = -1L
@@ -131,6 +138,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private val pendingShowHeaders = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
     private val mutableState = MutableStateFlow(BrinkState())
     val state = mutableState.asStateFlow()
+    private val mutableUndo = MutableStateFlow<BrinkUndo?>(null)
+    /** A reversible action's message with Undo (other than archiving, which has its own receipt). */
+    internal val undo = mutableUndo.asStateFlow()
+    internal fun finishUndo(item: BrinkUndo, undo: Boolean) {
+        if (mutableUndo.compareAndSet(item, null) && undo && item.epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) item.revert()
+    }
     private val mutableInboxArchive = MutableStateFlow<BrinkInboxArchiveReceipt?>(null)
     internal val inboxArchive = mutableInboxArchive.asStateFlow()
     private val mutablePosition = MutableStateFlow(0L)
@@ -151,6 +164,11 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private val catalogReload = Mutex()
     private var lastBookmarksRevision = -1L
     private val bookmarksStore by lazy { BrinkBookmarksStore(application) }
+    private val bookmarkFolderStore by lazy { BrinkBookmarkFolderStore(application) }
+    private val playlistLayoutStore by lazy { BrinkPlaylistLayoutStore(application) }
+    private val mutablePlaylistLayout = MutableStateFlow(BrinkPlaylistLayout())
+    internal val playlistLayout = mutablePlaylistLayout.asStateFlow()
+    private var playlistLayoutGeneration = 0L
     private var savedPlaybackForRestore: PlaybackSnapshot? = null
     private var savedPlaybackRevision: PlaybackStorageRevision? = null
     private var savedPlaybackEpoch = -1L
@@ -185,6 +203,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val app = getApplication<Application>()
         val future = MediaController.Builder(app, SessionToken(app, ComponentName(app, BrinkPlaybackService::class.java)))
             .setListener(object : MediaController.Listener {
+                @androidx.media3.common.util.UnstableApi
                 override fun onError(controller: MediaController, sessionError: androidx.media3.session.SessionError) {
                     if (mutableState.value.loaded && !mutableState.value.restoring && !mutableState.value.loadFailed)
                         message("This playback request couldn't be completed. Try Search or choose an episode.")
@@ -252,8 +271,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     val downloads = initialDownloads.await()
                     mutableState.update { it.copy(loaded = true, hasRecovery = recovery, downloads = downloads) }
                     drainPendingDownloads(downloads)
+                    restoreAndroidBackup()
+                    releaseOrphanedArchiveCopies()
                     readLibrarySettings(); readSearchHistory()
                     mutableState.update { it.copy(lastRefreshAt = preferences.getLong("lastRefreshAt", 0)) }
+                    // A backup restored without a connection still has its shows' episode lists to fetch.
+                    if (preferences.getBoolean(REFILL_FEEDS_KEY, false)) refreshLibrary(announce = false)
                     refreshDetachedQueue()
                     // The service owns guarded startup restoration; never race it with a second UI plan.
                     syncPlayer()
@@ -274,9 +297,18 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             if (!ready) return@collectLatest
             coroutineScope {
                 launch {
+                    // A refresh of a large library commits a show every few hundred milliseconds. Reloading every
+                    // header, and with them the Inbox and Library, after each commit cost more than the refresh did.
+                    // The first change still loads at once; a burst then loads at most about once a second and
+                    // always ends on the latest revision.
+                    BrinkStorage.uiRevision.map { it.catalog }.distinctUntilChanged().conflate().collect {
+                        readBackgroundCatalogUpdates()
+                        delay(CATALOG_RELOAD_SPACING_MS)
+                    }
+                }
+                launch {
                     var previous: BrinkLibraryUiRevision? = null
                     BrinkStorage.uiRevision.collect { next ->
-                        if (previous?.catalog != next.catalog) readBackgroundCatalogUpdates()
                         if (previous?.playback != next.playback && controller?.currentMediaItem == null) refreshDetachedQueue()
                         if (previous?.progress != next.progress) refreshVisibleSafely { readProgress() }
                         if (previous?.bookmarks != next.bookmarks) refreshVisibleSafely { readBookmarks() }
@@ -326,6 +358,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         catch (_: Exception) { /* Keep the current UI snapshot until the next change or foreground entry. */ }
     }
     private suspend fun readPreferences(force: Boolean = false) {
+        if (!mutableState.value.loaded) mutablePlaylistLayout.value = withContext(Dispatchers.IO) { playlistLayoutStore.read() }
         val epoch = BrinkStorage.restoreEpoch()
         val timeline = timelineRevision
         val (read, saved, revision) = withContext(Dispatchers.IO) {
@@ -347,7 +380,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 val playback = playbackStore.snapshot()
                 val collections = collectionsStore.snapshot()
                 Triple(BrinkState(archived = archiveStore.snapshot(), retentionSettings = archiveStore.settings(), showRetention = archiveStore.showSettings(), playbackSettings = playbackSettingsStore.snapshot(), sleepTimer = BrinkSleepStore.snapshot(getApplication()), sleepSettings = BrinkSleepStore.settings(getApplication()), folders = collections.folders, smartPlaylists = collections.smartPlaylists, liked = liked, followed = followed, showPreferences = showPreferencesStore.snapshot(), downloadAutomation = BrinkDownloadAutomation.settings(getApplication()), bookmarks = bookmarks, playlists = playlists,
-                    queue = playback.queue, haptics = values["haptics"]?.let { it as Boolean } ?: true,
+                    bookmarkFolders = bookmarkFolderStore.folders(), queue = playback.queue, haptics = values["haptics"]?.let { it as Boolean } ?: true,
                     dynamicColor = values["dynamicColor"]?.let { it as Boolean } ?: false,
                     skipSilence = values["skipSilence"]?.let { it as Boolean } ?: false,
                     volumeBoost = values["volumeBoost"]?.let { it as Boolean } ?: false,
@@ -360,6 +393,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         savedPlaybackEpoch = epoch
         savedPlaybackTimeline = timeline
         mutableState.update { it.copy(liked = read.liked, followed = read.followed, bookmarks = read.bookmarks,
+            bookmarkFolders = read.bookmarkFolders, bookmarkFoldersVersion = it.bookmarkFoldersVersion + 1,
             playlists = read.playlists, folders = read.folders, smartPlaylists = read.smartPlaylists, showPreferences = read.showPreferences, showDisplayVersion = it.showDisplayVersion + 1, autoQueueVersion = it.autoQueueVersion + 1, downloadAutomation = read.downloadAutomation, queue = if (revision == BrinkStorage.playbackRevision()) read.queue else it.queue, haptics = read.haptics, dynamicColor = read.dynamicColor,
             archived = read.archived, retentionSettings = read.retentionSettings, showRetention = read.showRetention,
             playbackSettings = read.playbackSettings, sleepTimer = read.sleepTimer, sleepSettings = read.sleepSettings,
@@ -501,9 +535,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             catch (_: Exception) { /* Ordered writer reports failure. */ }
         }
     }
-    fun setArchived(ids: List<String>, archived: Boolean) = launchBulk(ids) { selected, epoch ->
-        archiveEpisodes(selected, archived, epoch)
-    }
+    fun setArchived(ids: List<String>, archived: Boolean) = launchBulk(ids, { n ->
+        if (ids.size == 1 && n == 1) if (archived) "Episode archived" else "Episode unarchived"
+        else brinkEpisodeCount(n, if (archived) "archived" else "unarchived")
+    }) { selected, epoch -> archiveEpisodes(selected, archived, epoch) }
 
     internal fun archiveFromInbox(ids: List<String>) {
         val state = mutableState.value
@@ -513,16 +548,27 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         mutableState.update { it.copy(bulkWorking = true) }
         bulkJob = viewModelScope.launch {
             val changed = mutableListOf<String>()
+            val anchors = HashMap<String, String?>()
             try {
                 for (batch in ids.asSequence().distinct().chunked(32)) {
                     currentCoroutineContext().ensureActive()
                     if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return@launch
-                    val candidates = batch.filter { id ->
-                        val current = mutableState.value
-                        id != current.current?.id && id !in current.queueSet
+                    val current = mutableState.value
+                    val candidates = batch.filter { id -> id != current.current?.id }
+                    // An archived episode leaves Up Next, as it does from the episode menu. Refusing queued episodes made
+                    // Archive in the Inbox and Continue Listening fail with "No episodes could be archived".
+                    val leaving = candidates.filterTo(HashSet()) { it in current.queueSet }
+                    // Undo puts them back where they were.
+                    val pending = pendingQueue()
+                    leaving.forEach { id ->
+                        val at = pending.indexOf(id)
+                        if (at >= 0) anchors[id] = pending.asSequence().drop(at + 1).firstOrNull { it !in leaving }
                     }
+                    removeFromUpNext(leaving, "Before archiving episodes")
                     val applied = BrinkPersistenceExecutor.mutate(getApplication(), epoch) {
-                        val protected = BrinkDownloadPlaybackProtection.snapshot()
+                        // The player's protection list catches up a moment after Up Next changes. Nothing is deleted
+                        // here (Undo keeps the copy), so episodes this action took out of Up Next may pass.
+                        val protected = BrinkDownloadPlaybackProtection.snapshot() - leaving
                         val eligible = candidates.filter { it !in protected && archiveStore.entry(it)?.archived != true &&
                             BrinkCatalogStore.containsEpisode(getApplication(), it) }
                         // Keep existing offline copies so Undo can restore the episode as it was.
@@ -540,7 +586,13 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     try {
                         if (changed.isNotEmpty()) {
                             readArchiveState(force = true)
-                            mutableInboxArchive.value = BrinkInboxArchiveReceipt(changed, now, epoch)
+                            // A second archive while the first one's Undo was showing replaced its receipt, so the first
+                            // batch never let go of its offline copies. Its Undo is gone now; finish it.
+                            mutableInboxArchive.getAndUpdate { BrinkInboxArchiveReceipt(changed, now, epoch, anchors.filterKeys(changed::contains)) }
+                                ?.let { previous -> if (previous.epoch == BrinkStorage.restoreEpoch()) releaseArchivedCopies(previous) }
+                            // If the app is killed while Undo shows, the copies are released at the next launch.
+                            val kept = changed.filter { mutableState.value.downloads[it] != null }
+                            if (kept.isNotEmpty()) enqueueMutation { BrinkArchiveRelease.add(preferences, now, kept) }
                         }
                     } catch (cancelled: CancellationException) { throw cancelled }
                     catch (_: Exception) { message("Inbox changes were saved. The list will refresh shortly.") }
@@ -551,17 +603,81 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     internal fun finishInboxArchive(receipt: BrinkInboxArchiveReceipt, undo: Boolean) {
-        if (!mutableInboxArchive.compareAndSet(receipt, null) || !undo || receipt.epoch != BrinkStorage.restoreEpoch()) return
+        if (!mutableInboxArchive.compareAndSet(receipt, null) || receipt.epoch != BrinkStorage.restoreEpoch()) return
+        if (!undo) { releaseArchivedCopies(receipt); return }
+        enqueueMutation { BrinkArchiveRelease.remove(preferences, receipt.archivedAt) }
         work {
+            val restored = ArrayList<String>()
             for (batch in receipt.ids.chunked(32)) {
                 BrinkPersistenceExecutor.mutate(getApplication(), receipt.epoch) {
-                    archiveStore.unarchive(batch.filter { id ->
+                    val mine = batch.filter { id ->
                         archiveStore.entry(id)?.let { it.archived && it.interaction == receipt.archivedAt } == true
-                    })
-                }.awaitDurably() ?: return@work
+                    }
+                    archiveStore.unarchive(mine)
+                    mine
+                }.awaitDurably()?.let(restored::addAll) ?: return@work
             }
             readArchiveState(force = true)
+            // Archiving took queued episodes out of Up Next; Undo used to leave them out.
+            if (receipt.epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring)
+                returnToUpNext(restored.filter(receipt.queueAnchors::containsKey), receipt.queueAnchors)
         }
+    }
+    /** The waiting episodes, from the player's timeline when it has a current item, else the saved detached queue. */
+    private fun pendingQueue(): List<String> {
+        val player = controller ?: return mutableState.value.queue
+        return if (player.currentMediaItem == null) mutableState.value.queue else
+            (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+    }
+    /** Puts [ids] back into Up Next, each before its anchor if that is still waiting, else at the end. */
+    private suspend fun returnToUpNext(ids: List<String>, anchors: Map<String, String?>) {
+        val player = controller ?: return
+        if (ids.isEmpty()) return
+        val episodes = withContext(Dispatchers.IO) { ids.mapNotNull(::episodePreview) }
+        for (episode in episodes) {
+            if (episode.id == player.currentMediaItem?.mediaId || episode.id in pendingQueue()) continue
+            val anchor = anchors[episode.id]
+            if (player.currentMediaItem == null) {
+                val add = BrinkDetachedQueueEdit.Add(listOf(episode.id), next = false)
+                val move = BrinkDetachedQueueEdit.Move(episode.id, anchor)
+                mutableState.update { it.copy(queue = move.apply(add.apply(it.queue))) }
+                saveDetachedQueue(add); if (anchor != null) saveDetachedQueue(move)
+            } else {
+                val first = player.currentMediaItemIndex + 1
+                val at = anchor?.let { a -> (first until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).mediaId == a } }
+                player.addMediaItem(at ?: player.mediaItemCount, mediaItem(episode))
+            }
+        }
+        if (player.currentMediaItem != null) syncPlayer()
+    }
+
+    /**
+     * Once Undo is no longer offered, episodes archived from the Inbox or Continue Listening let go of their offline
+     * copies, as every other archive path does. They used to keep them indefinitely, hidden and still taking space.
+     * Copies in use by playback are kept (BrinkDownloads.remove refuses them).
+     */
+    private fun releaseArchivedCopies(receipt: BrinkInboxArchiveReceipt) {
+        val downloaded = receipt.ids.filter { mutableState.value.downloads[it] != null }
+        if (downloaded.isEmpty()) { enqueueMutation { BrinkArchiveRelease.remove(preferences, receipt.archivedAt) }; return }
+        work {
+            var removed = 0
+            BrinkPersistenceExecutor.mutate(getApplication(), receipt.epoch) {
+                for (id in downloaded) {
+                    val entry = archiveStore.entry(id)
+                    if (entry?.archived == true && entry.interaction == receipt.archivedAt && downloadStore.remove(id)) removed++
+                }
+                BrinkArchiveRelease.remove(preferences, receipt.archivedAt)
+                if (removed > 0) BrinkRetentionMaintenance.requestRun(getApplication())
+            }.awaitDurably() ?: return@work
+            if (removed > 0) pollDownloads()
+        }
+    }
+    /** Archives whose Undo was still showing when the app was killed: their Undo is gone, so release the copies. */
+    private suspend fun releaseOrphanedArchiveCopies() {
+        val epoch = BrinkStorage.restoreEpoch()
+        val stale = withContext(Dispatchers.IO) { BrinkArchiveRelease.read(preferences) }
+            .filter { (at, _) -> System.currentTimeMillis() - at > BrinkArchiveRelease.UNDO_WINDOW_MS }
+        stale.forEach { (at, ids) -> releaseArchivedCopies(BrinkInboxArchiveReceipt(ids, at, epoch)) }
     }
 
     internal suspend fun loadInboxSeen(): Set<String>? = withContext(Dispatchers.IO) {
@@ -585,25 +701,30 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             selected.filter { (!archived || it != currentId) && BrinkCatalogStore.containsEpisode(getApplication(), it) }
         }
         val detached = controller == null
-        if (archived && !detached) accepted.forEach(::removeQueued)
+        // One queue-history entry for the whole archive, not one per episode.
+        val leftQueue = if (archived && !detached) accepted.toSet() - setOfNotNull(currentId) else emptySet()
+        removeFromUpNext(leftQueue, "Before archiving episodes")
         var processed = 0
         var appliedIds = emptySet<String>()
         val applied = enqueueMutation {
             val saved = playbackStore.snapshot()
-            val live = BrinkDownloadPlaybackProtection.snapshot()
+            // The player's protection list catches up a moment after Up Next changes; episodes this action took out
+            // of Up Next were skipped as still queued. A copy the store still refuses goes on the maintenance pass.
+            val live = BrinkDownloadPlaybackProtection.snapshot() - leftQueue
             val safe = accepted.filter { !archived || (it != saved.currentId && it !in live && (!detached || saved.currentId == null || it !in saved.queue)) }
             appliedIds = safe.toSet()
             if (archived && detached && saved.currentId == null) playbackStore.detachedQueue(saved.queue - appliedIds)
+            // Counts only episodes whose state changed: "5 episodes updated" for five already-unarchived ones misled.
             if (archived) {
-                for (id in safe) { downloadStore.remove(id); archiveStore.archiveForMaintenance(listOf(id), System.currentTimeMillis()); processed++ }
+                for (id in safe) { downloadStore.remove(id); processed += archiveStore.archiveForMaintenance(listOf(id), System.currentTimeMillis()) }
                 BrinkRetentionMaintenance.requestRun(getApplication())
-            } else { archiveStore.unarchive(safe); processed = safe.size }
+            } else processed = archiveStore.unarchive(safe)
         }.awaitDurably()
         if (applied != null && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
-            if (detached && archived && processed > 0) mutableState.update { it.copy(queue = it.queue - appliedIds) }
+            if (detached && archived && appliedIds.isNotEmpty()) mutableState.update { it.copy(queue = it.queue - appliedIds) }
             if (publish) { readArchiveState(force = true); pollDownloads() }
         }
-        return processed to (selected.size - processed)
+        return processed to (if (applied == null) selected.size else selected.size - appliedIds.size)
     }
     fun archiveShow(showId: String, archived: Boolean, playedOnly: Boolean = false) {
         val state = mutableState.value
@@ -627,7 +748,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     yield()
                 }
                 readArchiveState(force = true); pollDownloads()
-                message("$updated episodes updated" + if (skipped > 0) "; $skipped protected episodes kept" else "")
+                message(brinkEpisodeCount(updated, if (archived) "archived" else "unarchived", none = if (archived)
+                    "No episodes to archive" else "No archived episodes in this show") + if (skipped > 0) " · $skipped kept for playback" else "")
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { message("This archive action could not finish. Completed changes were kept.") }
             finally { if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(bulkWorking = false) } }
@@ -653,7 +775,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     if (result.remaining == 0) break
                     yield()
                 }
-                pollDownloads(); message("$processed downloads updated" + if (skipped > 0) "; protected or unavailable downloads kept" else "")
+                pollDownloads(); message((if (processed == 0) "Nothing to change" else "${brinkCount(processed, "download")} updated") + if (skipped > 0) " · protected or unavailable downloads kept" else "")
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { message("Download management could not finish. Completed changes were kept.") }
             finally { if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(bulkWorking = false) } }
@@ -1006,8 +1128,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (state.streamWarning !== warning || !state.loaded || state.restoring || state.loadFailed || controller == null) return false
         dismissStreamWarning()
         val batch = warning.batchIds
-        if (batch != null) playEpisodeBatch(batch, allowMetered = true)
-        else play(warning.episode, warning.positionMs, warning.source, allowMetered = true, openPlayer = warning.openPlayer)
+        if (batch != null) playEpisodeBatch(batch, allowMetered = true, source = warning.source)
+        else play(warning.episode, warning.positionMs, warning.source, allowMetered = true)
         return true
     }
     fun clearStreamingCache() { viewModelScope.launch {
@@ -1161,7 +1283,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         return episodeMediaItem(getApplication(), episode, offline, preferPublisherVideo = !current.playbackSettings.videoAsAudio)
     }
     /** [source] records where continuous playback continues; null keeps the previous list. */
-    fun play(episode: Episode, positionMs: Long? = null, source: BrinkAutoPlaySource? = null, allowMetered: Boolean = false, openPlayer: Boolean = false) {
+    fun play(episode: Episode, positionMs: Long? = null, source: BrinkAutoPlaySource? = null, allowMetered: Boolean = false) {
         val player = controller ?: return
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
         cancelClipPreview()
@@ -1169,7 +1291,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         pendingPlayJob?.cancel()
         pendingPlayJob = null
         if (!allowMetered && player.currentMediaItem?.mediaId != episode.id && shouldWarnBeforeStreaming(episode)) {
-            mutableState.update { it.copy(streamWarning = BrinkStreamWarning(episode, positionMs, source, openPlayer)) }; return
+            mutableState.update { it.copy(streamWarning = BrinkStreamWarning(episode, positionMs, source)) }; return
         }
         if (mutableState.value.streamWarning != null) mutableState.update { it.copy(streamWarning = null) }
         if (source != null) enqueueMutation { BrinkAutoPlaySourceStore.write(getApplication(), source) }
@@ -1211,7 +1333,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
         val resolved = mediaItem(episode)
         if (player.currentMediaItem?.mediaId == episode.id) {
-            if (player.currentMediaItem?.localConfiguration?.uri != resolved.localConfiguration?.uri) {
+            val preparationStart = requestedPosition?.takeIf {
+                player.playbackState == Player.STATE_IDLE && player.deviceInfo.playbackType == DeviceInfo.PLAYBACK_TYPE_LOCAL &&
+                    !player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM)
+            }
+            if (preparationStart != null && preparationStart <= BrinkEpisodeCommands.MAX_POSITION_MS &&
+                player.isSessionCommandAvailable(BrinkEpisodeCommands.command)) {
+                playFromUnpreparedPosition(player, episode.id, preparationStart)
+                return
+            }
+            if (preparationStart != null || player.currentMediaItem?.localConfiguration?.uri != resolved.localConfiguration?.uri) {
                 val remaining = (player.currentMediaItemIndex + 1 until player.mediaItemCount).map(player::getMediaItemAt)
                 player.setMediaItems(listOf(resolved) + remaining, 0, requestedPosition ?: if (replay) 0 else player.currentPosition)
             } else if (requestedPosition != null || replay) player.seekTo((requestedPosition ?: 0).coerceAtLeast(0))
@@ -1221,18 +1352,42 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             val savedResume = requestedPosition ?: mutableState.value.resumes[episode.id]?.positionMs ?: 0L
             val resume = if (requestedPosition == null) BrinkShowPlaybackPolicy.initialPosition(savedResume, showPreferences(episode.showId).skipIntroSeconds) else savedResume
             if (player.currentMediaItem == null) {
-                startDetachedPlayback(resolved, resume)
+                startDetachedPlayback(resolved, resume, requestedPosition)
                 return
             }
             // Engine items are authoritative; a fresh automatic addition may not be indexed by the UI yet.
+            val interrupted = player.currentMediaItem?.takeIf {
+                BrinkPlaybackActionPolicy.keepsInterrupted(player.currentPosition, player.duration, it.mediaId in mutableState.value.completed)
+            }
             val queue = (player.currentMediaItemIndex + 1 until player.mediaItemCount)
-                .map(player::getMediaItemAt).filterNot { it.mediaId == episode.id }
-            player.setMediaItems(listOf(resolved) + queue, 0, resume)
+                .map(player::getMediaItemAt).filterNot { it.mediaId == episode.id || it.mediaId == interrupted?.mediaId }
+            player.setMediaItems(listOf(resolved) + listOfNotNull(interrupted) + queue, 0, resume)
             player.prepare(); player.play()
         }
         mutableState.update { it.copy(error = null) }; syncPlayer()
     }
-    private fun startDetachedPlayback(item: MediaItem, position: Long) {
+    private fun playFromUnpreparedPosition(player: MediaController, id: String, position: Long) {
+        val intent = playIntentGeneration
+        val epoch = BrinkStorage.restoreEpoch()
+        // MediaController drops seeks on a restored placeholder. The service can set the engine's
+        // position before preparing it and start without applying a resume rewind.
+        pendingPlayJob = viewModelScope.launch {
+            try {
+                val result = player.sendCustomCommand(BrinkEpisodeCommands.command,
+                    BrinkEpisodeCommands.args(BrinkEpisodeCommand.PlayFrom, id, epoch, position)).awaitPlayerMenu()
+                if (intent != playIntentGeneration || epoch != BrinkStorage.restoreEpoch()) return@launch
+                if (result.resultCode == androidx.media3.session.SessionResult.RESULT_SUCCESS) {
+                    mutableState.update { it.copy(error = null) }
+                    syncPlayer()
+                } else message("Playback could not start at that position. Tap Play again.")
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                if (intent == playIntentGeneration && epoch == BrinkStorage.restoreEpoch())
+                    message("Playback could not start at that position. Tap Play again.")
+            }
+        }
+    }
+    private fun startDetachedPlayback(item: MediaItem, position: Long, requestedPosition: Long?) {
         val player = controller ?: return
         val intent = playIntentGeneration
         val epoch = BrinkStorage.restoreEpoch()
@@ -1248,14 +1403,33 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             task.ensureActive()
                             val saved = playbackStore.snapshot()
                             val version = BrinkStorage.playbackRevision()
-                            val items = BrinkDetachedPlaybackPlan.pending(saved.queue, item.mediaId,
+                            // Play tapped while the service was still restoring the saved episode: that half-played
+                            // episode waits at the top of Up Next, as it would once restored. It used to vanish.
+                            val interrupted = saved.currentId?.takeIf { it != item.mediaId && it !in progressStore.completedIds() }
+                                ?.let { BrinkCatalogStore.preview(getApplication(), it) }
+                                ?.takeIf { BrinkPlaybackActionPolicy.keepsInterrupted(saved.positionMs, it.durationSeconds * 1000, completed = false) }
+                            val items = BrinkDetachedPlaybackPlan.pending((listOfNotNull(interrupted?.id) + saved.queue).distinct(), item.mediaId,
                                 resolve = { id -> BrinkCatalogStore.preview(getApplication(), id)?.let(::mediaItem) },
                                 checkActive = { task.ensureActive() })
                             items to version
                         }
                     }.awaitDurably()
-                    if (intent != playIntentGeneration || epoch != BrinkStorage.restoreEpoch() || timeline != timelineRevision ||
-                        mutableState.value.restoring || player.currentMediaItem != null) return@launch
+                    if (intent != playIntentGeneration || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return@launch
+                    // The restore finished first: start it the way Play does with a current episode, which keeps the
+                    // half-played one and Up Next. This used to give up silently, so the tap did nothing.
+                    if (player.currentMediaItem != null) {
+                        val sameEpisode = player.currentMediaItem?.mediaId == item.mediaId
+                        if (!sameEpisode || requestedPosition != null) {
+                            val episode = withContext(Dispatchers.IO) { episodePreview(item.mediaId) }
+                            val nowPlaying = player.currentMediaItem
+                            if (episode != null && intent == playIntentGeneration && epoch == BrinkStorage.restoreEpoch() && nowPlaying != null) {
+                                val start = if (nowPlaying.mediaId == item.mediaId) requestedPosition else position
+                                startPlaying(episode, start, replay = false, ended = false)
+                            }
+                        } else { player.prepare(); player.play() }
+                        return@launch
+                    }
+                    if (timeline != timelineRevision) return@launch
                     if (queueIntent != detachedQueueIntentSerial) return@repeat
                     val current = BrinkStorage.playbackRevision()
                     if (revision.library != current.library || revision.playback != current.playback) return@repeat
@@ -1314,11 +1488,21 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
         val player = controller ?: return
         if (BrinkPlaybackActionPolicy.shouldPause(player.isPlaying, player.playWhenReady, player.playerError != null, player.playbackState == Player.STATE_ENDED)) player.pause()
-        else mutableState.value.current?.let { play(it) }
+        else mutableState.value.current?.let { current ->
+            // A finished episode with Up Next waiting: Play starts the next one. It used to restart the finished
+            // episode from 0:00 and clear its played mark. Replaying it from its own row still works.
+            val finished = player.playbackState == Player.STATE_ENDED || current.id in mutableState.value.completed
+            val next = if (finished) pendingQueue().firstOrNull { it != current.id } else null
+            if (next == null) play(current)
+            else viewModelScope.launch {
+                val episode = withContext(Dispatchers.IO) { episodePreview(next) }
+                if (episode != null && controller?.currentMediaItem?.mediaId == current.id) play(episode) else if (episode == null) play(current)
+            }
+        }
     }
     fun playPlaylist(id: String) {
         val playlist = mutableState.value.playlists.firstOrNull { it.id == id } ?: return
-        playEpisodeBatch(playlist.episodeIds)
+        playEpisodeBatch(playlist.episodeIds, BrinkAutoPlaySource.Playlist(playlist.id))
     }
     /** Read only by the visible transcript on the controller's main application looper. */
     fun transcriptPlaybackPosition(episodeId: String): Long {
@@ -1330,7 +1514,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         cancelClipPreview()
         val player = controller ?: return
         val target = position.coerceIn(0, mutableState.value.durationMs.coerceAtLeast(0))
-        if (player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM)) { player.seekTo(target); return }
+        // Publish the target at once: the position ticker only catches up on its next poll, so the scrubber and
+        // time labels jumped back to the old position after a drag or skip, then forward.
+        if (player.isCommandAvailable(Player.COMMAND_SEEK_IN_CURRENT_MEDIA_ITEM)) { player.seekTo(target); mutablePosition.value = target; return }
         // Until an episode is prepared (the one restored at launch waits for play), Media3 reports it as
         // unseekable and the controller drops seeks: scrubber, skip buttons. The service applies them instead.
         val id = player.currentMediaItem?.mediaId ?: return
@@ -1381,7 +1567,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             try { write.awaitDurably(); readLibrarySettings() } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { readLibrarySettings() }
-            if (value.storefront() != previousRegion) { repository.clearDirectoryCache(); loadDiscover(force = true) }
+            if (value.storefront() != previousRegion) repository.clearDirectoryCache()
         }
     }
     /** Pocket Casts "Refresh all artwork": drop cached images so publisher artwork downloads again when shown. */
@@ -1473,28 +1659,21 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             catch (_: Exception) { /* Ordered writer reports failure. */ }
         }
     }
-    fun applyPlaybackSettings(global: BrinkPlaybackSettings, showId: String?, showPreferences: BrinkShowPreferences?) {
+    internal fun applyPlaybackSettings(
+        showId: String?,
+        updateGlobal: ((BrinkPlaybackSettings) -> BrinkPlaybackSettings)?,
+        updateShow: ((BrinkShowPreferences) -> BrinkShowPreferences)?,
+    ) {
         if (!mutableState.value.loaded || mutableState.value.restoring || mutableState.value.loadFailed) return
-        val value = global.validated()
-        val show = showPreferences?.validated()
+        if (updateGlobal == null && (showId == null || updateShow == null)) return
         val epoch = BrinkStorage.restoreEpoch()
         var savedShow: BrinkShowPreferences? = null
         val write = enqueueMutation {
-            // The sheet edits audio, skip and headphone choices only. Keep newer switches saved elsewhere
-            // (for example Up Next shuffle) instead of replaying the sheet's opening snapshot.
-            playbackSettingsStore.save(playbackSettingsStore.snapshot().copy(speed = value.speed, trimMode = value.trimMode,
-                volumeBoost = value.volumeBoost, headphonePrevious = value.headphonePrevious, headphoneNext = value.headphoneNext,
-                bookmarkConfirmationSound = value.bookmarkConfirmationSound, skipBackSeconds = value.skipBackSeconds,
-                skipForwardSeconds = value.skipForwardSeconds))
-            if (showId != null && show != null) {
-                // The sheet edits playback only. Keep newer follow/download/priority choices.
-                val latest = showPreferencesStore.get(showId)
-                savedShow = latest.copy(customPlayback = show.customPlayback, speed = show.speed,
-                    skipSilence = show.skipSilence, trimMode = show.trimMode, volumeBoost = show.volumeBoost,
-                    skipBackSeconds = show.skipBackSeconds, skipForwardSeconds = show.skipForwardSeconds,
-                    customSkipIntervals = show.customSkipIntervals, skipIntroSeconds = show.skipIntroSeconds,
-                    skipOutroSeconds = show.skipOutroSeconds, resumeRewind = show.resumeRewind)
-                showPreferencesStore.save(showId, requireNotNull(savedShow))
+            if (updateGlobal != null) playbackSettingsStore.save(updateGlobal(playbackSettingsStore.snapshot()))
+            if (showId != null && updateShow != null) {
+                val updated = updateShow(showPreferencesStore.get(showId))
+                showPreferencesStore.save(showId, updated)
+                savedShow = updated
             }
         }
         viewModelScope.launch {
@@ -1616,6 +1795,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             if (existing != null) {
                 // Re-queuing an existing episode is one move. The service never observes it as removed.
                 moveQueuedTo(episode.id, if (next) 0 else player.mediaItemCount - firstPending - 1)
+                message(if (next) "Playing next" else "Moved to the end of Up Next")
                 return
             }
         }
@@ -1624,6 +1804,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (active) {
             if (next) player.addMediaItem(player.currentMediaItemIndex + 1, mediaItem(episode)) else player.addMediaItem(mediaItem(episode))
         } else saveDetachedQueue(edit)
+        message(if (next) "Playing next" else "Added to Up Next")
     }
     private fun rememberQueueEdit(label: String, pending: List<String> = mutableState.value.queue) {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
@@ -1690,12 +1871,13 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                         message(result.extras.getString("message") ?: "Queue changed. Reopen queue history and try again."); return@launch
                     }
                     if (player.currentMediaItem == null) refreshDetachedQueue() else syncPlayer()
+                    readArchiveState()
                     val missing = result.extras.getInt("missing", 0)
                     val restored = if (action == BrinkQueueHistoryAction.Replace) "Up Next restored" else {
                         val count = result.extras.getInt("added")
                         if (count == 0) "No episodes to add" else "Added $count to Up Next"
                     }
-                    val receipt = if (missing == 0) restored else "$restored · $missing unavailable episodes skipped"
+                    val receipt = if (missing == 0) restored else "$restored · ${brinkCount(missing, "unavailable episode")} skipped"
                     message(if (result.extras.getBoolean("undoSaved", true)) receipt else "$receipt · Undo history could not be saved")
                 } catch (_: Exception) { message("Queue history could not be restored. Please try again.") }
             }
@@ -1704,7 +1886,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
 
     fun removeQueued(id: String) {
         val player = controller ?: return
-        if (id in mutableState.value.queue) rememberQueueEdit("Before removing an episode")
+        if (id in mutableState.value.queue) { rememberQueueEdit("Before removing an episode"); message("Removed from Up Next") }
         val index = (player.currentMediaItemIndex + 1 until player.mediaItemCount).firstOrNull { player.getMediaItemAt(it).mediaId == id }
         mutableState.update { it.copy(queue = it.queue - id) }; if (index != null) player.removeMediaItem(index)
         if (player.currentMediaItem == null) saveDetachedQueue(BrinkDetachedQueueEdit.Remove(setOf(id)))
@@ -1839,23 +2021,18 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         check(BrinkStorage.playbackRevision().library == index.generation)
         BrinkCatalogStore.previews(app, showId, List(end - start) { index.idAt(start + it) }).also { check() }
     }
-    internal suspend fun bookmarkPage(bookmarks: List<Bookmark>, query: BrinkBookmarkQuery,
-        after: BrinkBookmarkKey?): BrinkBookmarkPage {
-        val epoch = BrinkStorage.restoreEpoch()
-        val generation = BrinkStorage.playbackRevision().library
-        return withContext(Dispatchers.IO) {
-            val job = currentCoroutineContext()
-            fun checkLibrary() {
-                job.ensureActive()
-                check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() &&
-                    generation == BrinkStorage.playbackRevision().library) { "Library changed" }
-            }
-            checkLibrary()
-            BrinkBookmarkQueries.page(bookmarks, query, after,
-                readPreview = { BrinkCatalogStore.preview(getApplication(), it) }, checkActive = ::checkLibrary)
-                .also { checkLibrary() }
+    internal suspend fun bookmarkIndex(bookmarks: List<Bookmark>, query: BrinkBookmarkQuery): IntArray =
+        readCatalog { app, check ->
+            BrinkBookmarkQueries.index(bookmarks, query, readPreview = { BrinkCatalogStore.preview(app, it) },
+                checkActive = check, folderFor = { bookmarkFolderStore.folderFor(it.episodeId, it.positionMs) })
         }
+
+    internal suspend fun bookmarkPreviews(ids: List<String>): Map<String, Episode?> = readCatalog { app, check ->
+        val previews = BrinkCatalogStore.previews(app, ids)
+        check()
+        ids.zip(previews).toMap()
     }
+
     fun updateShowPreferences(id: String, transform: (BrinkShowPreferences) -> BrinkShowPreferences) {
         if (id == "local-files" || mutableState.value.restoring || mutableState.value.loadFailed) return
         val value = transform(showPreferences(id)).validated()
@@ -1875,10 +2052,38 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (id == "local-files" || mutableState.value.restoring || mutableState.value.loadFailed) return
         val newlyFollowed = id !in mutableState.value.followed
         updateFollowed(id, newlyFollowed)
-        if (newlyFollowed) enqueueMutation {
-            if (BrinkDownloadAutomation.settings(getApplication()).autoDownloadOnFollow && id in preferences.getStringSet("followed", emptySet()).orEmpty())
-                BrinkDownloadAutomation.queueOnFollow(getApplication(), id)
+        if (newlyFollowed) downloadOnFollow(id)
+    }
+    private fun downloadOnFollow(id: String) = enqueueMutation {
+        if (BrinkDownloadAutomation.settings(getApplication()).autoDownloadOnFollow && id in preferences.getStringSet("followed", emptySet()).orEmpty())
+            BrinkDownloadAutomation.queueOnFollow(getApplication(), id)
+    }
+    /** [updateFollowed] for an imported batch: one write of the follow list, follow dates kept in file order. */
+    private fun followMany(ids: List<String>): CompletableFuture<Unit?> {
+        val ticket = ++followedEditGeneration
+        val epoch = BrinkStorage.restoreEpoch()
+        mutableState.update { it.copy(followed = it.followed + ids) }
+        val write = enqueueMutation {
+            val current = BrinkStorage.stringSet(getApplication(), "brink-native", "followed")
+            check(preferences.edit().putStringSet("followed", current + ids).commit())
+            val settings = librarySettingsStore.snapshot()
+            val now = System.currentTimeMillis()
+            val room = (BrinkLibrarySettings.MAX_SHOWS - settings.followedAt.size).coerceAtLeast(0)
+            val dated = ids.filter { it !in settings.followedAt }.take(room).withIndex().associate { (at, id) -> id to now + at }
+            if (dated.isNotEmpty()) librarySettingsStore.save(settings.copy(followedAt = settings.followedAt + dated))
         }
+        viewModelScope.launch {
+            try { write.awaitDurably() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* enqueueMutation reports the write failure. */ }
+            finally {
+                if (isActive && ticket == followedEditGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                    mutableState.update { it.copy(followed = BrinkStorage.stringSet(getApplication(), "brink-native", "followed")) }
+                    readLibrarySettings()
+                }
+            }
+        }
+        return write
     }
     private fun updateFollowed(id: String, followed: Boolean): CompletableFuture<Unit?> {
         fun apply(current: Set<String>) = if (followed) current + id else current - id
@@ -1894,6 +2099,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 else settings.copy(followedAt = settings.followedAt + (id to System.currentTimeMillis()))
             } else settings.copy(followedAt = settings.followedAt - id, customOrder = settings.customOrder - id)
             if (updated != settings) librarySettingsStore.save(updated)
+            // Its automatic downloads in progress kept running (and notified) after the show was unfollowed.
+            if (!followed) {
+                val saved = playbackStore.snapshot()
+                if (downloadStore.cancelAutomatic(id, keep = saved.queue.toSet() + listOfNotNull(saved.currentId)) > 0)
+                    BrinkDownloadAutomation.requestRun(getApplication())
+            }
         }
         viewModelScope.launch {
             try { write.awaitDurably() }
@@ -1923,23 +2134,29 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         lastBookmarksRevision = result.first
         mutableState.update { it.copy(bookmarks = result.second) }
     }
-    fun bookmark() {
+    internal fun bookmark(episodeId: String, onSaved: (Bookmark?) -> Unit) {
         val state = mutableState.value
-        if (!state.loaded || state.restoring || state.loadFailed) return
         val player = controller
-        val id = player?.currentMediaItem?.mediaId ?: state.current?.id ?: return
-        val position = player?.currentPosition?.coerceAtLeast(0) ?: mutablePosition.value
+        if (!state.loaded || state.restoring || state.loadFailed || player == null || player.currentMediaItem?.mediaId != episodeId) {
+            onSaved(null)
+            return
+        }
+        val capture = Bookmark(episodeId, player.currentPosition.coerceAtLeast(0))
         val epoch = BrinkStorage.restoreEpoch()
         var added = false
-        val write = enqueueMutation { added = bookmarksStore.add(Bookmark(id, position)) }
+        val write = enqueueMutation { added = bookmarksStore.add(capture) }
         viewModelScope.launch {
-            try {
-                write.awaitDurably()
-                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
-                    readBookmarks(); message(if (added) "Moment bookmarked" else "This moment is already bookmarked")
+            val saved = try {
+                if (write.awaitDurably() == null || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) null
+                else {
+                    readBookmarks()
+                    if (epoch != BrinkStorage.restoreEpoch()) null
+                    else if (added) capture
+                    else mutableState.value.bookmarks.firstOrNull { it.matchesCapture(capture) }
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { /* The ordered writer reports the save failure. */ }
+            catch (_: Exception) { null }
+            onSaved(saved)
         }
     }
     fun editBookmark(bookmark: Bookmark, note: String, excerpt: String = bookmark.excerpt) {
@@ -1974,6 +2191,44 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             catch (_: Exception) { /* Ordered writer reports failure. */ }
         }
     }
+    internal suspend fun bookmarkFolder(bookmark: Bookmark): String? = readCatalog { _, _ ->
+        bookmarkFolderStore.folderFor(bookmark.episodeId, bookmark.positionMs)
+    }
+
+    internal fun createBookmarkFolder(name: String, onSaved: (BrinkBookmarkFolder?) -> Unit) =
+        editBookmarkFolders({ bookmarkFolderStore.create(name) }, onSaved)
+
+    internal fun renameBookmarkFolder(id: String, name: String, onSaved: (Boolean) -> Unit) =
+        editBookmarkFolders({ bookmarkFolderStore.rename(id, name) }) { onSaved(it != null) }
+
+    internal fun deleteBookmarkFolder(id: String) = editBookmarkFolders({ bookmarkFolderStore.delete(id) }) {
+        if (it == null) message("The bookmark folder couldn’t be deleted. Try again.")
+    }
+
+    internal fun moveBookmarkToFolder(bookmark: Bookmark, folderId: String?, onSaved: (Boolean) -> Unit) =
+        editBookmarkFolders({
+            check(bookmarksStore.containsMoment(bookmark)) { "The bookmark is unavailable" }
+            bookmarkFolderStore.move(bookmark, folderId)
+        }) { onSaved(it != null) }
+
+    private fun <T : Any> editBookmarkFolders(action: () -> T, onSaved: (T?) -> Unit) {
+        val state = mutableState.value
+        if (!state.loaded || state.restoring || state.loadFailed) { onSaved(null); return }
+        val epoch = BrinkStorage.restoreEpoch()
+        val write = BrinkPersistenceExecutor.mutate(getApplication(), epoch) { action() to bookmarkFolderStore.folders() }
+        viewModelScope.launch {
+            val result = try {
+                val saved = write.awaitDurably()
+                if (saved == null || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) null else {
+                    mutableState.update { it.copy(bookmarkFolders = saved.second, bookmarkFoldersVersion = it.bookmarkFoldersVersion + 1) }
+                    saved.first
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { null }
+            onSaved(result)
+        }
+    }
+
     fun haptics(enabled: Boolean) {
         mutableState.update { it.copy(haptics = enabled) }
         enqueueMutation { check(preferences.edit().putBoolean("haptics", enabled).commit()) }
@@ -1991,15 +2246,46 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun markCompleted(id: String) {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
         val completed = id !in mutableState.value.completed
+        // The playing episode finishes and playback moves on, as the player's own Mark as played does.
+        if (completed && controller?.currentMediaItem?.mediaId == id) { markCurrentPlayed(); return }
         mutableState.update { it.copy(completed = if (completed) it.completed + id else it.completed - id,
             resumes = if (completed) it.resumes else it.resumes - id) }
         enqueueProgress { progressStore.markCompleted(id, completed) }
+        if (completed) removeFromUpNext(setOf(id))
+    }
+    /**
+     * A played episode leaves Up Next, as in other podcast apps: marking one played used to leave it waiting in the
+     * queue. Queue history keeps the order from before, so the removal can be undone. The current episode is not
+     * touched here.
+     */
+    private fun removeFromUpNext(ids: Set<String>, history: String = "Before marking episodes played") {
+        val player = controller ?: return
+        if (ids.isEmpty() || mutableState.value.restoring || mutableState.value.loadFailed) return
+        val pending = if (player.currentMediaItem == null) mutableState.value.queue else
+            (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+        if (pending.none { it in ids }) return
+        rememberQueueEdit(history, pending)
+        if (player.currentMediaItem == null) {
+            mutableState.update { it.copy(queue = pending.filterNot(ids::contains)) }
+            saveDetachedQueue(BrinkDetachedQueueEdit.Remove(ids))
+        } else {
+            (player.currentMediaItemIndex + 1 until player.mediaItemCount)
+                .filter { player.getMediaItemAt(it).mediaId in ids }.sortedDescending()
+                .forEach(player::removeMediaItem)
+            syncPlayer()
+        }
     }
     internal fun removeFromContinueListening(id: String) {
         val state = mutableState.value
         if (!state.loaded || state.restoring || state.loadFailed || state.current?.id == id) return
+        val position = state.resumes[id]?.positionMs ?: 0L
+        val epoch = BrinkStorage.restoreEpoch()
         enqueueProgress {
             if (playbackStore.snapshot().currentId != id) progressStore.forgetPosition(id)
+        }
+        // This erased the saved place with no way back; Undo puts it back unless the episode was played since.
+        if (position > 0) mutableUndo.value = BrinkUndo("Removed from Continue Listening", epoch) {
+            enqueueProgress { progressStore.restorePosition(id, position) }
         }
     }
     fun markAllListened(showId: String) {
@@ -2010,8 +2296,22 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         bulkJob = viewModelScope.launch {
             try {
                 var count = 0
-                enqueueProgress { count = progressStore.markAllCompleted(BrinkCatalogStore.episodeIds(getApplication(), showId)) }.awaitDurably()
-                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) message("$count episodes marked as listened")
+                // The playing episode keeps playing unmarked; marking it here left it playing as played.
+                val playingId = controller?.currentMediaItem?.mediaId
+                enqueueProgress { count = progressStore.markAllCompleted(BrinkCatalogStore.episodeIds(getApplication(), showId).filter { it != playingId }) }.awaitDurably()
+                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                    readProgress()
+                    // The show's waiting episodes leave Up Next with the rest of the show.
+                    val queued = mutableState.value.queue
+                    val fromShow = withContext(Dispatchers.IO) {
+                        queued.filterTo(HashSet()) { id ->
+                            ensureActive()
+                            BrinkCatalogStore.episodeShowIds(getApplication(), setOf(id)) { ensureActive() }.firstOrNull() == showId
+                        }
+                    }
+                    removeFromUpNext(fromShow)
+                    message(brinkEpisodeCount(count, "marked as played", none = "Every episode is already played"))
+                }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { /* Ordered progress writer reports failure. */ }
             finally { if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(bulkWorking = false) } }
@@ -2019,8 +2319,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun clearHistory() {
         if (mutableState.value.restoring || mutableState.value.loadFailed) return
-        mutableState.update { it.copy(history = emptyList(), totalListeningMs = 0) }
+        mutableState.update { it.copy(history = emptyList()) }
         enqueueProgress { progressStore.clearHistory() }
+        message("Listening history cleared")
     }
     fun dismissError() { mutableState.update { it.copy(error = null) } }
     fun message(text: String) { mutableState.update { it.copy(error = text) } }
@@ -2034,8 +2335,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     } }
     fun removeDownload(id: String) { work {
         val epoch = BrinkStorage.restoreEpoch()
+        val finished = mutableState.value.downloads[id]?.status == DownloadManager.STATUS_SUCCESSFUL
         val removed = BrinkPersistenceExecutor.mutate(getApplication(), epoch) { downloadStore.remove(id) }.awaitDurably()
         if (removed == false) message("This download is in use or in Up Next. Remove it from Up Next or end playback first.")
+        else if (removed == true) message(if (finished) "Download removed" else "Download cancelled")
         pollDownloads()
     } }
 
@@ -2049,12 +2352,13 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         job.start()
         return job
     }
-    private suspend fun mergeShows(incoming: List<Show>) {
+    private suspend fun mergeShows(incoming: List<Show>, onCommitted: () -> Unit = {}) {
         catalogMutex.withLock {
             currentCoroutineContext().ensureActive()
             withContext(Dispatchers.IO + NonCancellable) {
                 check(!mutableState.value.loadFailed) { "Recover your saved library before changing the catalog" }
                 for (show in incoming) BrinkCatalogStore.upsertShow(getApplication(), show)
+                onCommitted()
                 publishCatalogHeaders()
             }
         }
@@ -2089,10 +2393,11 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     /** Resolve one directory row on selection; prefix search results stay session-only. */
-    fun openShow(id: String): String? {
+    fun openShow(id: String, directoryShow: Show? = null): String? {
         val state = mutableState.value
         if (state.restoring || state.loadFailed) return null
-        val show = BrinkShowLoadingPolicy.resolveSelection(id, state.shows, state.searchShows, state.discoveryShows) ?: return null
+        val show = BrinkShowLoadingPolicy.resolveSelection(id, state.shows, state.searchShows, state.discoveryShows, directoryShow)
+            ?: return null
         val saved = state.shows.find { it.id == show.id }
         val resolvedId = show.id
         val registration = if (saved == null) {
@@ -2153,7 +2458,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             } finally { mutableState.update { it.copy(loadingShows = it.loadingShows - id) } }
         }
     }
-    fun refreshLibrary(reportInbox: Boolean = false) {
+    /** [announce] false keeps the current message, such as a restore's confirmation, on screen. */
+    fun refreshLibrary(reportInbox: Boolean = false, announce: Boolean = true) {
         if (mutableState.value.refreshing || mutableState.value.restoring || mutableState.value.loadFailed) return
         mutableState.update { it.copy(refreshing = true) }
         work {
@@ -2164,14 +2470,18 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 var alreadyLoading = 0
                 var withoutFeed = 0
                 val progress = BrinkRefreshNotifications.begin(getApplication(), shows.size, mutableState.value.librarySettings.notifyRefresh)
-                try { for (saved in shows) {
+                // Several feeds at a time: each is a network round trip, so one at a time left a large library
+                // refreshing for minutes. State updates still run on this dispatcher, one at a time.
+                try { forEachBounded(shows, brinkFeedParallelism(getApplication())) { saved ->
                     currentCoroutineContext().ensureActive()
                     val show = mutableState.value.shows.find { it.id == saved.id } ?: saved
-                    if (show.id in mutableState.value.loadingShows) { alreadyLoading++; progress?.advance(); continue }
-                    if (show.feedUrl.isBlank()) { withoutFeed++; progress?.advance(); continue }
+                    if (show.id in mutableState.value.loadingShows) { alreadyLoading++; progress?.advance(); return@forEachBounded }
+                    if (show.feedUrl.isBlank()) { withoutFeed++; progress?.advance(); return@forEachBounded }
                     mutableState.update { it.copy(loadingShows = it.loadingShows + show.id, showLoadErrors = it.showLoadErrors - show.id) }
                     try {
-                        if (repository.refreshCatalogShow(show.id) != null) readBackgroundCatalogUpdates()
+                        // The visible-state collector reloads headers about once a second; reloading after each show
+                        // here repeated that for every one of hundreds of shows.
+                        repository.refreshCatalogShow(show.id)
                         currentCoroutineContext().ensureActive()
                         refreshedShows[show.id] = android.os.SystemClock.elapsedRealtime()
                         mutableState.update { it.copy(showLoadErrors = it.showLoadErrors - show.id) }
@@ -2184,7 +2494,14 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                         }
                     } finally { mutableState.update { it.copy(loadingShows = it.loadingShows - show.id) }; progress?.advance() }
                 } } finally { progress?.close() }
-                if (reportInbox && successes > 0) {
+                readBackgroundCatalogUpdates()
+                // A pass that reached publishers (any success) has refilled what can be refilled. Requiring every feed
+                // to succeed kept the flag forever in any library with one dead feed (28 of 531 in the torture library),
+                // so every launch re-downloaded and re-parsed every followed show (~4 minutes at 531 shows).
+                if ((successes > 0 || successes + withoutFeed == shows.size) && preferences.getBoolean(REFILL_FEEDS_KEY, false))
+                    enqueueMutation { preferences.edit().remove(REFILL_FEEDS_KEY).commit() }
+                if (!announce) Unit
+                else if (reportInbox && successes > 0) {
                     val added = inboxReleaseIds(mutableState.value).count { it !in before }
                     message(if (added == 0) "No new episodes" else if (added == 1) "1 new episode" else "$added new episodes")
                 } else message(BrinkShowLoadingPolicy.refreshSummary(shows.size, successes, alreadyLoading, withoutFeed))
@@ -2216,7 +2533,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         mutableState.update { it.copy(searching = false, discovering = false) }
     }
     fun searchRemote(query: String, immediate: Boolean = false) {
-        if (mutableState.value.restoring || mutableState.value.loadFailed) return
+        if (mutableState.value.restoring || mutableState.value.loadFailed || BrinkConnectivity.online.value == false) return
         val key = BrinkSearchPolicy.requestKey(query)
         if (!immediate && key == activeSearchKey && (searchJob?.isActive == true || mutableState.value.searchQuery == key)) return
         val ticket = searchGate.advance()
@@ -2224,15 +2541,15 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         activeSearchKey = key
         if (key.length < 2) {
             mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = emptyList(), searchResults = emptyList(), searchEpisodes = emptyList(), searchError = null) }
-            if (key.isBlank()) loadDiscover()
             return
         }
         discoveryGate.advance()
         discoveryJob?.cancel()
         discoveryJob = null
         mutableState.update { it.copy(discovering = false) }
-        val cachedEpisodes = repository.cachedEpisodeSearch(query)
-        repository.cachedSearch(query)?.takeIf { cachedEpisodes != null }?.let { cached ->
+        val region = mutableState.value.librarySettings.storefront()
+        val cachedEpisodes = repository.cachedEpisodeSearch(query, region)
+        repository.cachedSearch(query, region)?.takeIf { cachedEpisodes != null }?.let { cached ->
             mutableState.update { it.copy(searching = false, searchQuery = key, searchShows = cached, searchResults = cached.map(Show::id),
                 searchEpisodes = cachedEpisodes.orEmpty(), searchError = null) }
             return
@@ -2245,8 +2562,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             try {
                 if (!immediate) delay(250)
                 // Shows and episodes load together; an episode-search failure never hides show results.
-                val episodes = async { runCatching { repository.searchEpisodes(query) }.getOrElse { if (it is CancellationException) throw it; emptyList() } }
-                val shows = repository.search(query, mutableState.value.shows)
+                val episodes = async { runCatching { repository.searchEpisodes(query, region) }.getOrElse { if (it is CancellationException) throw it; emptyList() } }
+                val shows = repository.search(query, mutableState.value.shows, region)
                 val episodeRows = episodes.await()
                 ensureActive()
                 if (searchGate.accepts(ticket)) mutableState.update {
@@ -2262,7 +2579,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
+    internal fun cachedPodcastChart(region: String, genre: Int?) = repository.cachedPodcastChart(region, genre)
+
+    internal suspend fun podcastChart(region: String, genre: Int?) = repository.podcastChart(region, genre)
+
     fun loadDiscover(force: Boolean = false) {
+        if (BrinkConnectivity.online.value == false) return
         if (mutableState.value.restoring || mutableState.value.loadFailed || mutableState.value.discovering || (!force && mutableState.value.discoveryShows.isNotEmpty())) return
         val ticket = discoveryGate.advance()
         mutableState.update { it.copy(discovering = true, discoveryError = null) }
@@ -2282,11 +2604,18 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun addFeed(url: String) { work {
         val show = repository.addFeed(url)
         readBackgroundCatalogUpdates()
-        if (updateFollowed(show.id, true).awaitDurably() != null) message("Following ${show.title}")
+        val newlyFollowed = show.id !in mutableState.value.followed
+        // "Download when following" applied only to follows from the show page, not Search or a feed URL.
+        if (updateFollowed(show.id, true).awaitDurably() != null) {
+            if (newlyFollowed) downloadOnFollow(show.id)
+            message("Following ${show.title}")
+        }
     } }
     /** Open a podcast by feed URL (podroll and recommendations) without following it. */
     fun openFeed(url: String, onOpened: (String) -> Unit) { work {
-        val show = repository.addFeed(url)
+        // A show already saved opens at once, offline too; its page refreshes it. This downloaded the whole feed
+        // first (a raw network error offline), then the page refreshed it again.
+        val show = repository.addFeed(url, refreshExisting = false)
         readBackgroundCatalogUpdates()
         if (!mutableState.value.restoring) onOpened(show.id)
     } }
@@ -2392,12 +2721,6 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             settings.copy(folderColors = if (color == null) settings.folderColors - folder.id else settings.folderColors + (folder.id to color))
         } else null)
     }
-    fun saveSuggestedFolders(names: Set<String>): Boolean {
-        val state = mutableState.value
-        val added = BrinkLibraryPolicy.suggestedFolders(state.shows, state.followed, state.folders)
-            .filter { it.first in names }.map { (name, ids) -> BrinkFolder(java.util.UUID.randomUUID().toString(), name, ids) }
-        return added.isNotEmpty() && saveCollections(BrinkCollections(state.folders + added, state.smartPlaylists))
-    }
     fun deleteFolder(id: String) {
         val state = mutableState.value
         if (state.smartPlaylists.any { it.rules.folderId == id }) {
@@ -2420,13 +2743,29 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun deleteSmartPlaylist(id: String) {
         val state = mutableState.value
-        saveCollections(BrinkCollections(state.folders, state.smartPlaylists.filterNot { it.id == id }))
+        val key = "smart:$id"
+        saveCollections(BrinkCollections(state.folders, state.smartPlaylists.filterNot { it.id == id }),
+            updateSettings = if (key in state.librarySettings.playlistFolderColors) {
+                { settings -> settings.withPlaylistFolderColor(key, null) }
+            } else null)
+    }
+
+    internal fun setPlaylistFolderColor(key: String, color: Int?) {
+        val state = mutableState.value
+        if (!state.loaded || state.restoring || state.loadFailed || state.bulkWorking) return
+        val id = key.substringAfter(':')
+        val exists = when {
+            key.startsWith("manual:") -> state.playlists.any { it.id == id }
+            key.startsWith("smart:") -> state.smartPlaylists.any { it.id == id }
+            else -> false
+        }
+        if (exists) updateLibrarySettings { it.withPlaylistFolderColor(key, color) }
     }
 
     /** Caller presents queue replacement confirmation; keep the amount of native timeline work bounded. */
-    fun playEpisodeBatch(ids: List<String>) = playEpisodeBatch(ids, allowMetered = false)
+    fun playEpisodeBatch(ids: List<String>, source: BrinkAutoPlaySource? = null) = playEpisodeBatch(ids, allowMetered = false, source = source)
 
-    private fun playEpisodeBatch(ids: List<String>, allowMetered: Boolean) {
+    private fun playEpisodeBatch(ids: List<String>, allowMetered: Boolean, source: BrinkAutoPlaySource?) {
         val state = mutableState.value
         if (state.restoring || state.loadFailed || !state.loaded || controller == null) return
         cancelClipPreview()
@@ -2441,7 +2780,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 if (episodes.isEmpty() || ticket != playIntentGeneration || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return@launch
                 val first = episodes.first()
                 if (!allowMetered && shouldWarnBeforeStreaming(first)) {
-                    mutableState.update { it.copy(streamWarning = BrinkStreamWarning(first, null, null, batchIds = requested)) }
+                    mutableState.update { it.copy(streamWarning = BrinkStreamWarning(first, null, source, batchIds = requested)) }
                     return@launch
                 }
                 val archived = episodes.map { it.id }.filter { it in mutableState.value.archived }
@@ -2450,8 +2789,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                         ticket != playIntentGeneration || epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return@launch
                     readArchiveState()
                 }
-                if (ticket == playIntentGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring)
+                if (ticket == playIntentGeneration && epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                    if (source != null) enqueueMutation { BrinkAutoPlaySourceStore.write(getApplication(), source) }
                     startEpisodeBatch(episodes)
+                }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { message("The selected episodes could not be loaded.") }
         }
@@ -2459,13 +2800,17 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private fun startEpisodeBatch(episodes: List<Episode>) {
         val player = controller ?: return
         rememberQueueEdit("Before replacing queue")
+        // The first episode resumes where it was left, as tapping its row does; it restarted at 0:00 and its next
+        // checkpoint overwrote the saved place.
+        val first = episodes.first()
+        val saved = if (first.id in mutableState.value.completed) 0L else mutableState.value.resumes[first.id]?.positionMs ?: 0L
         player.setMediaItems(episodes.map(::mediaItem), 0,
-            BrinkShowPlaybackPolicy.initialPosition(0, showPreferences(episodes.first().showId).skipIntroSeconds))
+            BrinkShowPlaybackPolicy.initialPosition(saved, showPreferences(first.showId).skipIntroSeconds))
         player.prepare(); player.play(); syncPlayer()
     }
 
     fun bulkEpisodes(ids: List<String>, action: BrinkBulkAction) {
-        launchBulk(ids) { selected, epoch ->
+        launchBulk(ids, { brinkBulkSummary(action, it) }) { selected, epoch ->
             when (action) {
                 BrinkBulkAction.Archive, BrinkBulkAction.Unarchive -> archiveEpisodes(selected, action == BrinkBulkAction.Archive, epoch)
                 BrinkBulkAction.PlayNext, BrinkBulkAction.PlayLast -> {
@@ -2525,19 +2870,36 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     removed to (selected.size - removed)
                 }
                 BrinkBulkAction.MarkPlayed, BrinkBulkAction.MarkUnplayed -> {
-                    enqueueProgress { progressStore.markManyCompleted(selected, action == BrinkBulkAction.MarkPlayed) }.awaitDurably()
-                    if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) readProgress()
-                    selected.size to 0
+                    // The playing episode is finished through the player, so playback moves on; written here it kept
+                    // playing while labelled played, and a later Resume restarted it from the beginning.
+                    val playingId = controller?.currentMediaItem?.mediaId?.takeIf { action == BrinkBulkAction.MarkPlayed && it in selected }
+                    val written = if (playingId == null) selected else selected - playingId
+                    val before = mutableState.value.completed
+                    val changed = written.count { (it in before) != (action == BrinkBulkAction.MarkPlayed) } + (if (playingId != null) 1 else 0)
+                    if (written.isNotEmpty()) enqueueProgress { progressStore.markManyCompleted(written, action == BrinkBulkAction.MarkPlayed) }.awaitDurably()
+                    if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) {
+                        readProgress()
+                        if (action == BrinkBulkAction.MarkPlayed) removeFromUpNext(written.toSet())
+                        if (playingId != null) markCurrentPlayed()
+                    }
+                    changed to 0
                 }
                 BrinkBulkAction.Like, BrinkBulkAction.Unlike -> {
+                    val before = mutableState.value.liked
+                    val changed = selected.count { (it in before) != (action == BrinkBulkAction.Like) }
                     updateLiked(selected.toSet(), action == BrinkBulkAction.Like).awaitDurably()
-                    selected.size to 0
+                    changed to 0
                 }
                 BrinkBulkAction.Download, BrinkBulkAction.RemoveDownloads -> {
                     var processed = 0; var skipped = 0
                     for ((index, id) in selected.withIndex()) {
                         currentCoroutineContext().ensureActive()
                         if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) break
+                        // Nothing to remove, or already downloading or downloaded. Removing a download that didn't
+                        // exist still counted as done and blocked that episode's later automatic download.
+                        val existing = mutableState.value.downloads[id]?.status
+                        if (action == BrinkBulkAction.RemoveDownloads && existing == null) continue
+                        if (action == BrinkBulkAction.Download && existing != null && existing != DownloadManager.STATUS_FAILED) continue
                         val episode = withContext(Dispatchers.IO) { episodePreview(id) }
                         if (episode == null || (action == BrinkBulkAction.Download &&
                             (!episode.audio.startsWith("https://", true) || !BrinkPublisherVideo.canDownload(episode)))) { skipped++; continue }
@@ -2561,7 +2923,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     fun bulkAddToPlaylist(ids: List<String>, playlistId: String) {
-        launchBulk(ids) { selected, epoch ->
+        val name = mutableState.value.playlists.firstOrNull { it.id == playlistId }?.name ?: "the playlist"
+        launchBulk(ids, { added -> if (added == 0) "Already in $name" else "Added ${brinkCount(added, "episode")} to $name" }) { selected, epoch ->
             val state = mutableState.value
             val playlist = state.playlists.firstOrNull { it.id == playlistId } ?: error("This playlist is no longer available.")
             val merged = (playlist.episodeIds + selected).distinct()
@@ -2579,10 +2942,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     mutableState.update { it.copy(playlists = state.playlists) }
                 throw failure
             }
-            (merged.size - playlist.episodeIds.size) to (selected.size - (merged.size - playlist.episodeIds.size))
+            // Episodes already in it aren't "skipped or unavailable"; the message says when all were already there.
+            (merged.size - playlist.episodeIds.size) to 0
         }
     }
-    private fun launchBulk(ids: List<String>, action: suspend (List<String>, Long) -> Pair<Int, Int>) {
+    private fun launchBulk(ids: List<String>, describe: (Int) -> String = { brinkEpisodeCount(it, "updated") },
+        action: suspend (List<String>, Long) -> Pair<Int, Int>) {
         val state = mutableState.value
         if (state.bulkWorking || state.restoring || state.loadFailed || !state.loaded) return
         val requested = ids.asSequence().filter { it.isNotBlank() }.distinct().take(100).toList()
@@ -2597,8 +2962,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 if (epoch != BrinkStorage.restoreEpoch() || mutableState.value.restoring) return@launch
                 if (selected.isEmpty()) { message("Choose episodes available in this library."); return@launch }
                 val (processed, skipped) = action(selected, epoch)
+                val unavailable = skipped + requested.size - selected.size
                 if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring)
-                    message("$processed episodes updated" + (if (skipped + requested.size - selected.size > 0) "; ${skipped + requested.size - selected.size} skipped or unavailable" else ""))
+                    message(describe(processed) + if (unavailable > 0) " · $unavailable skipped or unavailable" else "")
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) message("The bulk action could not finish. Your completed changes were kept.") }
             finally { if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(bulkWorking = false) } }
@@ -2618,7 +2984,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val name = "Up Next · " + java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date())
         val playlist = Playlist(java.util.UUID.randomUUID().toString(), name, ids)
         mutableState.update { it.copy(playlists = it.playlists + playlist) }; persistPlaylists()
-        message("Saved ${ids.size} episodes to “$name”")
+        message("Saved ${brinkCount(ids.size, "episode")} to “$name”")
     }
     /** Shuffle chooses each following episode at random; turning it on picks one immediately. */
     fun toggleUpNextShuffle() {
@@ -2635,13 +3001,48 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         if (name.isBlank()) return
         val playlist = Playlist(java.util.UUID.randomUUID().toString(), name.trim(), listOfNotNull(mutableState.value.playlistEpisodeId))
         mutableState.update { it.copy(playlists = it.playlists + playlist, playlistEpisodeId = null) }; persistPlaylists()
+        // Same feedback as adding to an existing playlist.
+        if (playlist.episodeIds.isNotEmpty()) message("Added to ${playlist.name}")
     }
     fun renamePlaylist(id: String, name: String) { if (name.isNotBlank()) { mutableState.update { it.copy(playlists = it.playlists.map { p -> if (p.id == id) p.copy(name = name.trim()) else p }) }; persistPlaylists() } }
-    fun deletePlaylist(id: String) { mutableState.update { it.copy(playlists = it.playlists.filter { p -> p.id != id }) }; persistPlaylists() }
+    fun deletePlaylist(id: String) {
+        val state = mutableState.value
+        if (state.restoring || state.loadFailed || state.playlists.none { it.id == id }) return
+        val key = "manual:$id"
+        val colorKey = key.takeIf { it in state.librarySettings.playlistFolderColors }
+        if (colorKey != null) librarySettingsEdits++
+        mutableState.update { current ->
+            current.copy(playlists = current.playlists.filterNot { it.id == id },
+                librarySettings = if (colorKey == null) current.librarySettings
+                    else current.librarySettings.withPlaylistFolderColor(colorKey, null))
+        }
+        persistPlaylists(removedColorKey = colorKey)
+    }
     fun addToPlaylist(id: String) {
         val episode = mutableState.value.playlistEpisodeId ?: return
+        mutableState.value.playlists.firstOrNull { it.id == id }?.let { playlist ->
+            message(if (episode in playlist.episodeIds) "Already in ${playlist.name}" else "Added to ${playlist.name}")
+        }
         mutableState.update { it.copy(playlists = it.playlists.map { p -> if (p.id == id) p.copy(episodeIds = (p.episodeIds + episode).distinct()) else p }, playlistEpisodeId = null) }; persistPlaylists()
     }
+    internal fun savePlaylistLayout(value: BrinkPlaylistLayout) {
+        if (mutablePlaylistLayout.value == value) return
+        val generation = ++playlistLayoutGeneration
+        mutablePlaylistLayout.value = value
+        val write = BrinkPersistenceExecutor.submit { playlistLayoutStore.write(value) }
+        viewModelScope.launch {
+            try { write.awaitDurably() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) {
+                val saved = withContext(Dispatchers.IO) { playlistLayoutStore.read() }
+                if (generation == playlistLayoutGeneration) {
+                    mutablePlaylistLayout.value = saved
+                    message("Playlist order couldn’t be saved. Try again.")
+                }
+            }
+        }
+    }
+
     fun movePlaylistEpisode(playlistId: String, episodeId: String, direction: Int) {
         mutableState.update { s -> s.copy(playlists = s.playlists.map { p ->
             if (p.id != playlistId) p else {
@@ -2653,17 +3054,26 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     fun removeFromPlaylist(playlistId: String, episodeId: String) {
         mutableState.update { it.copy(playlists = it.playlists.map { p -> if (p.id == playlistId) p.copy(episodeIds = p.episodeIds - episodeId) else p }) }; persistPlaylists()
     }
-    private fun persistPlaylists() {
+    private fun persistPlaylists(removedColorKey: String? = null) {
         ++playlistEditGeneration
         val state = mutableState.value
         check(!state.restoring && !state.loadFailed) { "Recover your saved library before changing it" }
-        enqueueMutation {
+        val write = enqueueMutation {
             val rows = JSONArray().apply {
                 state.playlists.forEach { playlist ->
                     put(JSONObject().put("id", playlist.id).put("name", playlist.name).put("episodes", JSONArray(playlist.episodeIds)))
                 }
             }
             check(preferences.edit().putString("playlists", rows.toString()).commit())
+            if (removedColorKey != null) {
+                librarySettingsStore.save(librarySettingsStore.snapshot().withPlaylistFolderColor(removedColorKey, null))
+            }
+        }
+        if (removedColorKey != null) viewModelScope.launch {
+            try { write.awaitDurably() }
+            catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { /* The persistence writer reports the failure. */ }
+            readLibrarySettings()
         }
     }
     internal fun backupDocument(): BrinkPreparedBackup {
@@ -2672,7 +3082,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
     fun exportBackup(uri: Uri) { work {
         check(!mutableState.value.loadFailed && !mutableState.value.restoring) { "Recover your library before exporting a backup" }
-        val prepared = BrinkBackupSnapshot.afterPendingWrites(getApplication())
+        val prepared = BrinkBackupSnapshot.afterPendingWrites(getApplication(), trimCatalog = true)
         try {
             withContext(Dispatchers.IO) {
                 getApplication<Application>().contentResolver.openOutputStream(uri, "wt")?.use(prepared::copyTo)
@@ -2770,6 +3180,40 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         cancelRestore()
         mutableState.update { it.copy(pendingRestore = RestorePreview(0, 0, 0, 0, 0, recovery = true)) }
     }
+    /**
+     * A reinstall or a new phone brings back the library file Android's backup carries (BrinkAndroidBackup), not the
+     * database. A library that is still empty restores from it, as a fresh install restores a Drive backup, and the
+     * shows' episode lists then reload from their feeds. A library that already has follows, likes or Up Next keeps its
+     * data and the file is dropped.
+     */
+    private fun restoreAndroidBackup() {
+        val app = getApplication<Application>()
+        val file = BrinkAndroidBackup.restoredFile(app) ?: return
+        val current = mutableState.value
+        if (current.restoring || current.followed.isNotEmpty() || current.liked.isNotEmpty() || current.queue.isNotEmpty()) {
+            BrinkPersistenceExecutor.submit { file.delete() }
+            return
+        }
+        work {
+            val coroutine = currentCoroutineContext()
+            var prepared: BrinkPreparedBackup? = null
+            var finished = false
+            try {
+                prepared = withContext(Dispatchers.IO) {
+                    file.inputStream().use { BrinkPreparedBackup.fromInput(app, it) { coroutine.ensureActive() } }
+                }
+                restoreBackup(prepared, recovery = false, iphone = null)
+                finished = true
+                message("Your library was restored from your Android backup.")
+            } finally {
+                withContext(Dispatchers.IO + NonCancellable) {
+                    prepared?.close()
+                    // A file that fails to restore is dropped too, so a damaged one cannot fail every launch.
+                    if (finished || coroutine.isActive) file.delete()
+                }
+            }
+        }
+    }
     fun confirmRestore() {
         val preview = mutableState.value.pendingRestore ?: return
         val document = pendingBackup
@@ -2783,7 +3227,6 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         work {
             try {
                 restoreBackup(document, recovery = preview.recovery, iphone = iphone, checkOwner = checkOwner)
-                if (iphone != null) mutableState.update { it.copy(iphoneImportRevision = it.iphoneImportRevision + 1) }
             } finally {
                 withContext(Dispatchers.IO + NonCancellable) {
                     document?.close()
@@ -2860,9 +3303,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /** A cloud transfer is already holding the account/restore lock. */
-    internal suspend fun applyCloudVersion(prepared: BrinkPreparedBackup, revision: Long, onCommit: () -> Unit) {
+    /**
+     * [saveRecovery] keeps a copy of the whole library first. Google sync asks for it only when it first joins this
+     * library to an account: a routine sync merges from a known baseline, and copying every catalog row on each one
+     * would rewrite hundreds of megabytes on a large library.
+     */
+    internal suspend fun applyCloudVersion(prepared: BrinkPreparedBackup, revision: Long, saveRecovery: Boolean = true,
+        onCommit: () -> Unit) {
         check(canApplyCloud) { "Pause playback to apply your Google library" }
-        restoreBackupLocked(prepared, recovery = false, iphone = null, expectedRevision = revision, onCommit = onCommit)
+        restoreBackupLocked(prepared, recovery = false, iphone = null, expectedRevision = revision, onCommit = onCommit,
+            saveRecovery = saveRecovery)
     }
 
     private suspend fun restoreBackup(
@@ -2882,10 +3332,13 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         expectedRevision: Long? = null,
         onCommit: (() -> Unit)? = null,
         checkIphoneOwner: (() -> Unit)? = null,
+        saveRecovery: Boolean = true,
     ) {
         bulkJob?.cancel()
         ++collectionEditGeneration
         mutableState.update { it.copy(restoring = true) }
+        // Drive backups and file exports carry only the episodes the listener acted on; feeds supply the rest.
+        var refreshFeeds = false
         try {
             ++playIntentGeneration; pendingPlayJob?.cancel(); pendingPlayJob = null
             val currentJob = currentCoroutineContext()[Job]
@@ -2937,13 +3390,17 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             val backup = requireNotNull(prepared)
                             val localFiles = if (expectedRevision == null) null else BrinkLocalAudioRestore.capture(getApplication(), backup)
                             val document = localFiles?.apply(backup.metadata) ?: backup.metadata
-                            BrinkStorage.saveRecoveryPoint(getApplication())
+                            if (saveRecovery) BrinkStorage.saveRecoveryPoint(getApplication())
                             backup.replaceCatalog(getApplication())
-                            repository.clearFullFeedValidators()
+                            // Restored files and Drive versions carry a trimmed catalog, so every feed must be read in
+                            // full again. A Google sync document carries every row and replaceCatalog keeps this phone's
+                            // saved notes, so its validators stay valid and the next refresh stays conditional.
+                            if (expectedRevision == null) repository.clearFullFeedValidators()
                             progressStore.restore(document.getJSONObject("progress"))
                             fun ids(key: String): Set<String> = document.getJSONArray(key).let { rows -> List(rows.length()) { rows.getString(it) }.toSet() }
+                            val bookmarkRows = bookmarkFolderStore.replace(document)
                             check(preferences.edit().putStringSet("liked", ids("liked")).putStringSet("followed", ids("followed"))
-                                .putString("bookmarks", document.getJSONArray("bookmarks").toString()).putString("playlists", document.getJSONArray("playlists").toString())
+                                .putString("bookmarks", bookmarkRows.toString()).putLong("bookmarksRevision", bookmarksStore.revision() + 1).putString("playlists", document.getJSONArray("playlists").toString())
                                 .putBoolean("haptics", document.optBoolean("haptics", true)).putBoolean("dynamicColor", document.optBoolean("dynamicColor", false))
                                 .putBoolean("skipSilence", document.optBoolean("skipSilence", false)).putBoolean("volumeBoost", document.optBoolean("volumeBoost", false))
                                 .putFloat("speed", document.optDouble("speed", 1.0).toFloat()).remove("sleepUntil").remove("sleepTimer").commit())
@@ -2980,6 +3437,8 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                         recovery -> "Previous library recovered"
                         else -> "Backup restored. Your previous library can be recovered from Library Backup."
                     })
+                    refreshFeeds = onCommit == null && iphone == null && !recovery
+                    if (refreshFeeds) withContext(Dispatchers.IO) { check(preferences.edit().putBoolean(REFILL_FEEDS_KEY, true).commit()) }
                 } finally {
                     // Both commit and rollback rebuild a paused timeline from the committed generation.
                     // This also runs if the screen disappears while a restore is in progress.
@@ -3010,6 +3469,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         } finally {
             if (!BrinkStorage.restoring) mutableState.update { it.copy(restoring = false) }
         }
+        if (refreshFeeds) refreshLibrary(announce = false)
     }
     fun importDocument(uri: Uri) {
         val ticket = ++backupPreviewGeneration
@@ -3136,34 +3596,53 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     runCatching { repository.normalizedFeedUrl(show.feedUrl) to show.id }.getOrNull()
                 }.toMap().toMutableMap()
             }
-            for (url in urls) {
-                currentCoroutineContext().ensureActive()
-                check(epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) { "Your library changed during import" }
-                try {
-                    val feed = repository.normalizedFeedUrl(url)
-                    val oldId = knownByFeed[feed]
-                    if (oldId != null && oldId in mutableState.value.followed) {
-                        progress = progress.copy(processed = progress.processed + 1, alreadyFollowed = progress.alreadyFollowed + 1)
-                    } else {
-                        val old = oldId?.let { id -> mutableState.value.shows.firstOrNull { it.id == id } }
-                        val show = old ?: repository.addFeed(feed, refreshExisting = false)
-                        readBackgroundCatalogUpdates()
-                        knownByFeed[feed] = show.id
-                        // One subscription commits before the next fetch. Cancellation/process death
-                        // cannot lose all earlier follows, and reimporting skips already followed feeds.
-                        withContext(NonCancellable) {
-                            val saved = updateFollowed(show.id, true).awaitDurably()
-                            check(saved != null)
-                            progress = progress.copy(processed = progress.processed + 1, added = progress.added + 1)
-                            mutableState.update { it.copy(subscriptionImport = progress) }
-                        }
-                    }
-                } catch (cancelled: CancellationException) { throw cancelled }
-                catch (_: Exception) { progress = progress.copy(processed = progress.processed + 1, failed = progress.failed + 1) }
-                mutableState.update { it.copy(subscriptionImport = progress) }
-                if (progress.processed % 4 == 0) yield()
+            // Feeds are fetched several at a time and follows are saved in small batches, in the file's order. One
+            // feed at a time, each follow rewriting the whole follow list, a 500-show file took over 20 minutes.
+            // A batch commits before more than ~2 s of fetched shows can be lost to process death, and
+            // reimporting skips feeds already followed.
+            val pending = ArrayList<String>()
+            var savedAt = android.os.SystemClock.elapsedRealtime()
+            suspend fun savePending() {
+                if (pending.isEmpty()) return
+                val ids = pending.toList(); pending.clear()
+                withContext(NonCancellable) {
+                    readBackgroundCatalogUpdates()
+                    check(followMany(ids).awaitDurably() != null)
+                    progress = progress.copy(added = progress.added + ids.size)
+                    mutableState.update { it.copy(subscriptionImport = progress) }
+                }
+                savedAt = android.os.SystemClock.elapsedRealtime()
             }
-            message("Followed ${progress.added} podcasts · ${progress.alreadyFollowed} already followed" + if (progress.failed > 0) " · ${progress.failed} unavailable" else "")
+            val claimed = HashSet<String>()
+            try {
+                forEachOrderedBounded(urls, brinkFeedParallelism(getApplication()), map = { url ->
+                    currentCoroutineContext().ensureActive()
+                    try {
+                        val feed = repository.normalizedFeedUrl(url)
+                        val oldId = knownByFeed[feed]
+                        when {
+                            oldId != null && oldId in mutableState.value.followed -> BrinkFeedImport.AlreadyFollowed
+                            !claimed.add(feed) -> BrinkFeedImport.AlreadyFollowed // The file lists this feed twice.
+                            else -> BrinkFeedImport.Fetched((oldId?.let { id -> mutableState.value.shows.firstOrNull { it.id == id } }
+                                ?: repository.addFeed(feed, refreshExisting = false)).id)
+                        }
+                    } catch (cancelled: CancellationException) { throw cancelled }
+                    catch (_: Exception) { BrinkFeedImport.Unavailable }
+                }) { result ->
+                    check(epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) { "Your library changed during import" }
+                    progress = when (result) {
+                        BrinkFeedImport.AlreadyFollowed -> progress.copy(processed = progress.processed + 1, alreadyFollowed = progress.alreadyFollowed + 1)
+                        BrinkFeedImport.Unavailable -> progress.copy(processed = progress.processed + 1, failed = progress.failed + 1)
+                        is BrinkFeedImport.Fetched -> { pending += result.showId; progress.copy(processed = progress.processed + 1) }
+                    }
+                    mutableState.update { it.copy(subscriptionImport = progress) }
+                    if (pending.size >= 16 || android.os.SystemClock.elapsedRealtime() - savedAt >= 2_000) savePending()
+                }
+            } finally {
+                // A cancelled import keeps the shows it already fetched.
+                if (epoch == BrinkStorage.restoreEpoch() && !mutableState.value.restoring) savePending()
+            }
+            message("Followed ${brinkCount(progress.added, "podcast")} · ${progress.alreadyFollowed} already followed" + if (progress.failed > 0) " · ${progress.failed} unavailable" else "")
         } finally {
             if (subscriptionImportJob === task) subscriptionImportJob = null
             if (epoch == BrinkStorage.restoreEpoch()) mutableState.update { it.copy(subscriptionImport = progress.copy(running = false)) }
@@ -3248,25 +3727,69 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 runCatching { Uri.parse(episode.artworkUrl).path?.let(::File)?.canonicalFile?.takeIf { it.parentFile == File(context.filesDir, "artwork").canonicalFile }?.delete() }
             } }
             replaceLocalFiles { all -> all.filterNot { it.id in chosen } }
+            forgetDeletedFiles(episodes.mapTo(HashSet()) { it.id })
             if (!quiet) message(if (chosen.size == 1) "File deleted" else "${chosen.size} files deleted")
         }
+    }
+    /**
+     * A deleted imported file stayed in playlists ("5 episodes" over four rows, and the missing one could not be
+     * removed), likes, bookmarks and History, inflating their counts.
+     */
+    private suspend fun forgetDeletedFiles(ids: Set<String>) {
+        if (ids.isEmpty()) return
+        val state = mutableState.value
+        if (state.liked.any(ids::contains)) updateLiked(ids, liked = false)
+        if (state.playlists.any { playlist -> playlist.episodeIds.any(ids::contains) }) {
+            mutableState.update { it.copy(playlists = it.playlists.map { playlist -> playlist.copy(episodeIds = playlist.episodeIds - ids) }) }
+            persistPlaylists()
+        }
+        enqueueMutation { bookmarksStore.removeEpisodes(ids) }.awaitDurably()
+        enqueueProgress { progressStore.forget(ids) }.awaitDurably()
+        readBookmarks(); readProgress()
     }
     fun importAudio(uri: Uri) { work {
         val context = getApplication<Application>()
         val id = java.util.UUID.randomUUID().toString()
-        val title = context.contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
-            if (it.moveToFirst()) it.getString(0) else null
-        } ?: "Imported audio"
-        val target = File(context.filesDir, "audio/$id.audio").apply { parentFile?.mkdirs() }
+        val target = File(context.filesDir, "audio/$id.audio")
+        var committed = false
         try {
-            withContext(Dispatchers.IO) { context.contentResolver.openInputStream(uri)?.use { input -> target.outputStream().use { out -> input.copyTo(out) } } ?: error("Audio file could not be opened") }
+            val episode = withContext(Dispatchers.IO) {
+                val resolver = context.contentResolver
+                val title = resolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                    if (it.moveToFirst()) it.getString(0) else null
+                } ?: "Imported audio"
+                target.parentFile?.mkdirs()
+                resolver.openInputStream(uri)?.use { input ->
+                    target.outputStream().use { output -> input.copyTo(output) }
+                } ?: error("Audio file could not be opened")
+                ensureActive()
+                Episode("file-$id", "local-files", title, "Your files", "Imported audio stored on this device.",
+                    Uri.fromFile(target).toString(), importedAudioDurationSeconds(target), "Imported", R.drawable.brink_podcast_placeholder,
+                    publishedAt = System.currentTimeMillis(), mimeType = BrinkMediaTypePolicy.normalize(resolver.getType(uri).orEmpty()))
+            }
             val old = mutableState.value.shows.find { it.id == "local-files" }
-            val episode = Episode("file-$id", "local-files", title, "Your files", "Imported audio stored on this device.", Uri.fromFile(target).toString(), 0, "Imported", R.drawable.brink_podcast_placeholder,
-                publishedAt = System.currentTimeMillis(), mimeType = BrinkMediaTypePolicy.normalize(context.contentResolver.getType(uri).orEmpty()))
             val show = old?.copy(episodes = listOf(episode)) ?: Show("local-files", "Your files", "On this device", "Files", "Your imported audio", R.drawable.brink_podcast_placeholder, listOf(episode))
-            mergeShows(listOf(show)); if (mutableState.value.librarySettings.addImportedFilesToQueue) enqueue(episode); message("Audio imported")
-        } catch (error: Exception) { target.delete(); throw error }
+            mergeShows(listOf(show), onCommitted = { committed = true })
+            if (mutableState.value.librarySettings.addImportedFilesToQueue) enqueue(episode)
+            message("Audio imported")
+        } finally {
+            if (!committed) withContext(Dispatchers.IO + NonCancellable) { target.delete() }
+        }
     } }
+
+    private fun importedAudioDurationSeconds(file: File): Long = try {
+        val retriever = MediaMetadataRetriever()
+        try {
+            retriever.setDataSource(file.absolutePath)
+            retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+                ?.takeIf { it > 0 }?.let { (it / 1_000).coerceAtLeast(1) } ?: 0
+        } finally {
+            retriever.release()
+        }
+    } catch (_: Exception) {
+        // Media3 may still play a format the Android metadata extractor cannot read.
+        0
+    }
     override fun onCleared() { synchronized(autoQueueListenerLock) { autoQueueEventsClosed = true; autoQueueEvents?.unregisterOnSharedPreferenceChangeListener(autoQueueListener) }; releaseBackupPreviews(); controller?.removeListener(listener); controllerFuture?.let(MediaController::releaseFuture); super.onCleared() }
 }
 
@@ -3284,9 +3807,7 @@ private suspend fun com.google.common.util.concurrent.ListenableFuture<androidx.
 internal data class BrinkStorageUsage(val downloads: Int, val downloadBytes: Long, val streamBytes: Long, val artworkBytes: Long, val freeBytes: Long)
 
 data class BrinkStreamWarning(val episode: Episode, val positionMs: Long?, val source: BrinkAutoPlaySource?,
-    val openPlayer: Boolean = false, internal val batchIds: List<String>? = null) {
-    val autoOpenEligible: Boolean get() = batchIds == null
-}
+    internal val batchIds: List<String>? = null)
 
 internal object BrinkStreamingPolicy {
     /** Only remote publisher audio streams; local files and downloads never warn. */

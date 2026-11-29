@@ -43,8 +43,10 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     }
     fun selectHero(id: String?) {
         if (id == null) {
+            // Keep the colours already published: clearing them when the carousel briefly emptied or shrank
+            // left every card that did not happen to recompose without a colour, so the dark canvas showed
+            // behind the carousel until something redrew it. The map is bounded and keyed by episode.
             activeHero = null; targetColor = null
-            if (colors.isNotEmpty()) { colors.clear(); paletteRevision++ }
         } else {
             activeHero = id
             targetColor = colors[id]?.takeIf { value -> value.alpha > 0f }
@@ -61,7 +63,10 @@ internal class BrinkHomeBackdropState(initialCanvas: Color = Color.White) {
     fun publishHeroColor(id: String, color: Color) {
         // Loading and monochrome covers keep the neutral canvas; never invent a green hue.
         val chroma = maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue)
-        val resolved = color.takeIf { it.alpha > 0f && chroma >= .02f } ?: Color.Transparent
+        // A card that already published its artwork colour keeps it while it is briefly unsampled again (a
+        // recomposed or re-entered card): dropping to transparent flashed the dark canvas behind the carousel.
+        val resolved = color.takeIf { it.alpha > 0f && chroma >= .02f }
+            ?: colors[id]?.takeIf { it.alpha > 0f && (color == BrinkArtworkTones.neutral.background || color == BrinkArtworkTones.neutralDark.background) } ?: Color.Transparent
         if (colors[id] != resolved) { colors[id] = resolved; paletteRevision++ }
         if (activeHero == id) targetColor = resolved.takeIf { it.alpha > 0f }
     }

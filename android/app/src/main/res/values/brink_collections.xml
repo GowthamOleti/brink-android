@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string translatable="false" name="brink_download_filter_title">Download status</string>
+    <string translatable="false" name="brink_collection_count_and_detail">%1$s · %2$s</string>
+    <string translatable="false" name="brink_playlist_manual">Manual playlist</string>
+    <string translatable="false" name="brink_playlist_manual_description">Choose and arrange episodes yourself.</string>
+    <string translatable="false" name="brink_playlist_smart">Smart playlist</string>
+    <string translatable="false" name="brink_playlist_add_episodes">Add episodes</string>
+    <string translatable="false" name="brink_playlist_edit_rules">Edit rules</string>
+    <string translatable="false" name="brink_playlist_new_smart">New smart playlist</string>
+    <string translatable="false" name="brink_playlist_rules_match_all">Episodes must match all the rules you set.</string>
+    <string translatable="false" name="brink_playlist_rules_listening_status">Listening status</string>
+    <string translatable="false" name="brink_playlist_rules_media_type">Media type</string>
+    <string translatable="false" name="brink_playlist_rules_more">More rules</string>
+    <string translatable="false" name="brink_playlist_rules_unavailable_folder">Unavailable folder</string>
+    <string translatable="false" name="brink_shortcut_no_downloads">Nothing downloaded yet</string>
+    <string translatable="false" name="brink_shortcut_no_likes">Nothing kept close yet</string>
+    <string translatable="false" name="brink_shortcut_no_bookmarks">No moments marked yet</string>
+    <plurals translatable="false" name="brink_shortcut_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals translatable="false" name="brink_shortcut_moments">
+        <item quantity="one">One moment you marked</item>
+        <item quantity="other">%d moments you marked</item>
+    </plurals>
+    <plurals translatable="false" name="brink_shortcut_playlists">
+        <item quantity="one">%d playlist</item>
+        <item quantity="other">%d playlists</item>
+    </plurals>
+    <string translatable="false" name="brink_search_liked">Search liked episodes</string>
+    <string translatable="false" name="brink_collection_liked_episodes">Liked Episodes</string>
+    <string translatable="false" name="brink_collection_favourites">YOUR FAVOURITES</string>
+    <string translatable="false" name="brink_collection_offline">SAVED FOR OFFLINE</string>
+    <string translatable="false" name="brink_collection_cleanup">Clean Up</string>
+    <string translatable="false" name="brink_collection_ready_offline">Ready offline</string>
+    <string translatable="false" name="brink_collection_play_later">Play Later</string>
+    <string translatable="false" name="brink_collection_play_later_limited">Add first 100 to Up Next</string>
+    <string translatable="false" name="brink_collection_play_first">Play first 100</string>
+    <string translatable="false" name="brink_collection_play_all">Play All</string>
+    <string translatable="false" name="brink_collection_new_releases">New Releases</string>
+    <string translatable="false" name="brink_playlist_saved">SAVED PLAYLIST</string>
+    <string translatable="false" name="brink_playlist_search">Search playlists and episodes</string>
+    <string translatable="false" name="brink_playlist_search_detail">Search playlist</string>
+    <string translatable="false" name="brink_playlist_sort">Sort playlists</string>
+    <string translatable="false" name="brink_playlist_saved_order">Saved order</string>
+    <string translatable="false" name="brink_playlist_most_episodes">Most episodes</string>
+    <string translatable="false" name="brink_playlist_create">Create Playlist</string>
+    <string translatable="false" name="brink_playlist_empty_hint">Create a playlist to keep episodes together.</string>
+    <string translatable="false" name="brink_playlist_suggestions">Add a Smart Playlist</string>
+    <string translatable="false" name="brink_playlist_add_current_queue">Add Current Queue</string>
+    <string translatable="false" name="brink_playlist_add_first_queue">Add first 100 from Up Next</string>
+    <string translatable="false" name="brink_bookmark_options">Bookmark Options</string>
+    <string translatable="false" name="brink_bookmark_pause">Pause episode</string>
+    <plurals translatable="false" name="brink_download_automatic_shows">
+        <item quantity="one">%d show configured</item>
+        <item quantity="other">%d shows configured</item>
+    </plurals>
+    <string translatable="false" name="brink_bookmark_move_to_folder">Move to folder</string>
+    <string translatable="false" name="brink_bookmark_no_folder">No folder</string>
+    <string translatable="false" name="brink_bookmark_folder_empty">No bookmarks in this folder</string>
+    <string translatable="false" name="brink_bookmark_folder_empty_support">Move a bookmark here from All.</string>
+    <string translatable="false" name="brink_bookmark_folder_delete_support">The bookmarks in this folder will return to All.</string>
+    <string translatable="false" name="brink_bookmark_folder_save_failed">Couldn’t save the folder. Check the name and try again.</string>
+    <string translatable="false" name="brink_bookmark_folder_move_failed">Couldn’t move this bookmark. Try again.</string>
+    <string translatable="false" name="brink_playlist_manual_order">Manual order</string>
+</resources>

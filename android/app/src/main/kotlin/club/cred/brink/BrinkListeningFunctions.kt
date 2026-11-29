@@ -132,6 +132,8 @@ abstract class BrinkListeningFunctions : AppFunctionService() {
             if (!BrinkPublisherVideo.canDownload(episode) || !episode.audio.startsWith("https://", ignoreCase = true)) {
                 throw AppFunctionInvalidArgumentException("This episode is available for streaming only.")
             }
+            // As the app's Download does, so an archived episode doesn't stay hidden once downloaded.
+            BrinkArchiveStore(this).unarchive(listOf(episode.id))
             BrinkDownloads(this).request(episode)
         }
     }

@@ -76,12 +76,55 @@ internal object BrinkGoogleSync {
 
     fun refresh() { changed.update { it + 1 } }
 
+    private val requested = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    /** Sync now asks for one sync even on a metered network: Wi-Fi only holds back automatic syncs, as it does backups. */
+    fun syncNow() {
+        requested.set(true)
+        refresh()
+    }
+
+    /** The next foreground attempt was asked for by the listener. Reading it clears it. */
+    internal fun takeRequest(): Boolean = requested.getAndSet(false)
+
+    /**
+     * What a foreground sync shows instead of syncing while Wi-Fi only holds it back, or null to go ahead. Without a
+     * server session it offers sign-in, which is small, so the listener is never left waiting with no way forward. A
+     * library already synced in this run stays shown as synced until something changes, and so does one with no edit
+     * since its last sync ([nothingWaiting]): reopening the app on mobile data is not a change waiting for Wi-Fi.
+     */
+    internal fun heldBack(
+        wifiOnly: Boolean, metered: Boolean, requested: Boolean, signedIn: Boolean, serverSync: Boolean,
+        current: BrinkGoogleSyncPhase, nothingWaiting: Boolean = false,
+    ): BrinkGoogleSyncPhase? = when {
+        !wifiOnly || !metered || requested -> null
+        serverSync && !signedIn -> BrinkGoogleSyncPhase.Reconnect
+        current == BrinkGoogleSyncPhase.Saved || current == BrinkGoogleSyncPhase.Restored -> current
+        nothingWaiting -> BrinkGoogleSyncPhase.Saved
+        else -> BrinkGoogleSyncPhase.Wifi
+    }
+
+    /**
+     * Each sync snapshots and uploads the whole library, which on a large library is tens of seconds of work on a
+     * phone. While the listener keeps editing, wait for the edits to settle instead of repeating it every few seconds
+     * under their scrolling. Sync now does not wait.
+     */
+    internal const val QUIET_MS = 30_000L
+    @Volatile private var lastLibraryChange = Long.MIN_VALUE
+
+    /** How long the foreground loop waits before its next attempt; 0 to go now. */
+    internal fun settleDelay(now: Long, lastChange: Long, requested: Boolean): Long =
+        if (requested || lastChange == Long.MIN_VALUE) 0L else (lastChange + QUIET_MS - now).coerceIn(0L, QUIET_MS)
+
     fun libraryChanged() {
+        lastLibraryChange = android.os.SystemClock.elapsedRealtime()
         mutable.compareAndSet(BrinkGoogleSyncPhase.Saved, BrinkGoogleSyncPhase.Waiting)
         BrinkDriveBackupTrigger.libraryChanged()
     }
 
     fun checkOnSignIn(context: Context) {
+        // Signing in under Google library sync is a request to sync, so the first sync doesn't wait for Wi-Fi.
+        requested.set(true)
         mutable.value = BrinkGoogleSyncPhase.Checking
         schedule(context)
     }
@@ -110,6 +153,8 @@ internal object BrinkGoogleSync {
         combine(changed, ready) { _, canCheck -> canCheck }.collectLatest { canCheck ->
             if (!canCheck) return@collectLatest
             while (currentCoroutineContext().isActive) {
+                val settle = settleDelay(android.os.SystemClock.elapsedRealtime(), lastLibraryChange, requested.get())
+                if (settle > 0) { delay(settle); continue }
                 attempt(context, model)
                 BrinkLinkedLibrary.synchronize(context, model)
                 delay(if (mutable.value == BrinkGoogleSyncPhase.Waiting) 15_000 else 120_000)
@@ -128,15 +173,26 @@ internal object BrinkGoogleSync {
         val account = checkNotNull(BrinkGoogleAccounts.email(context))
         try {
             val prefs = BrinkDriveBackup.prefs(context)
-            if (model != null && prefs.getBoolean("wifiOnly", true) &&
-                context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true) {
-                mutable.value = BrinkGoogleSyncPhase.Wifi
-                return@withLock false
-            }
             val session = if (BrinkGoogleSyncClient.available) {
                 withContext(Dispatchers.IO) { runCatching { BrinkGoogleSyncSessionStore.read(context) }.getOrNull() }
                     ?.takeIf { it.email.equals(account, ignoreCase = true) && it.expiresAt > Instant.now() }
             } else null
+            // The background worker's constraints already keep it to unmetered networks when Wi-Fi only is on.
+            if (model != null) {
+                val held = heldBack(
+                    wifiOnly = prefs.getBoolean("wifiOnly", true),
+                    metered = context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true,
+                    requested = takeRequest(), signedIn = session != null, serverSync = BrinkGoogleSyncClient.available,
+                    current = mutable.value,
+                    nothingWaiting = withContext(Dispatchers.IO) {
+                        BrinkStorage.googleSyncState(context).let { it.owner != null && it.baseline != null && it.synced == it.revision }
+                    },
+                )
+                if (held != null) {
+                    mutable.value = held
+                    return@withLock false
+                }
+            }
             if (session != null) acknowledgePending(context, session)
             val local = withContext(Dispatchers.IO) {
                 checkOwner(context, account, session?.userId)
@@ -169,7 +225,11 @@ internal object BrinkGoogleSync {
             val drive = BrinkDriveClient(token, BrinkDriveBackup.backupCohort(context))
             check(drive.accountEmail().equals(account, ignoreCase = true)) { "Reconnect the selected Google account" }
             mutable.value = BrinkGoogleSyncPhase.Checking
-            val remote = head ?: if (local.owner == null) drive.latestRecovery() else null
+            // With no account head yet, this phone's own newest Drive backup is an older copy of this same library:
+            // merging with it would only bring back what was removed since and revert settings to that moment.
+            val remote = head ?: if (local.owner == null) drive.latestRecovery()?.takeUnless { recovery ->
+                recovery.cohort != null && recovery.cohort == BrinkDriveBackup.backupCohort(context)
+            } else null
             if (remote != null && (local.owner == null || remote.id != local.baseline)) {
                 val foreground = model ?: return@withLock false
                 if (session == null && !foreground.canAutomaticallyRecover()) {
@@ -228,7 +288,7 @@ internal object BrinkGoogleSync {
                 val prepared = merged ?: downloaded
                 BrinkCloudAudio.download(context, drive, prepared)
                 if (session != null && head != null) withContext(Dispatchers.IO) { saveBase(context, head, downloaded) }
-                model.applyCloudVersion(prepared, local.revision) {
+                model.applyCloudVersion(prepared, local.revision, saveRecovery = local.baseline == null) {
                     checkOwner(context, email, session?.userId)
                     BrinkStorage.saveGoogleSyncState(context, email, session?.userId, head?.id, -1,
                         acknowledgeCurrent = useRemote && head != null)

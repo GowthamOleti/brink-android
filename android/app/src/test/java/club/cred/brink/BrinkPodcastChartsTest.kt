@@ -1,0 +1,64 @@
+package club.cred.brink
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class BrinkPodcastChartsTest {
+    @Test fun rankingSurvivesUnorderedLookupMissingMetadataAndDuplicateFeeds() {
+        val ranks = BrinkPodcastCharts.legacyRanks("""
+            {"feed":{"entry":[
+                {"id":{"attributes":{"im:id":"251"}}},
+                {},
+                {"id":{"attributes":{"im:id":"252"}}},
+                {"id":{"attributes":{"im:id":"253"}}},
+                {"id":{"attributes":{"im:id":"254"}}}
+            ]}}
+        """.trimIndent())
+        val first = show("251", "same-feed")
+        val duplicate = show("253", "same-feed")
+        val last = show("254", "another-feed")
+
+        val chart = BrinkPodcastCharts.ranked(ranks, listOf(last, duplicate, first, show("300", "unranked")))
+
+        assertEquals(listOf(BrinkRankedShow(1, first), BrinkRankedShow(5, last)), chart)
+    }
+
+    @Test fun currentFeedKeepsTheFirstPositionForRepeatedIds() {
+        val ranks = BrinkPodcastCharts.currentRanks("""{"feed":{"results":[{"id":"21"},{"id":"21"},{"id":"11"}]}}""")
+        assertEquals(listOf("21" to 1, "11" to 3), ranks.toList())
+    }
+
+    @Test fun profileTopicsOnlyProduceDistinctMatchingAppleCategories() {
+        assertEquals(
+            listOf(1318, 1402, 1509, 1487),
+            BrinkPodcastCharts.categories(setOf("Tech", "AI", "Design", "Gaming", "History", "Cybersecurity")).map { it.genre },
+        )
+        assertEquals(emptyList<BrinkChartCategory>(), BrinkPodcastCharts.categories(emptySet()))
+    }
+
+    @Test fun likesCountEpisodesOncePerGenreAndPreferSpecificCategoriesOverTheirParents() {
+        val shows = listOf(
+            show("1", "health").copy(category = "Health & Fitness", genres = listOf("Health & Fitness > Mental Health", " mental health ")),
+            show("2", "history").copy(category = "History"),
+            show("3", "technology").copy(category = "Podcast", genres = listOf("TECHNOLOGY", "Podcasts")),
+            show("4", "unknown").copy(category = "Unrecognized genre"),
+            show("5", "local").copy(id = "local-files", category = "History"),
+        )
+        val likes = sequenceOf("itunes-1", "itunes-1", "itunes-2", "itunes-3", "itunes-4", "deleted-show", "local-files")
+
+        assertEquals(mapOf(1517 to 2, 1487 to 1, 1318 to 1), BrinkPodcastCharts.likedGenreCounts(shows, likes) {})
+    }
+
+    @Test fun selectedTopicsStayFirstAndLikesAddOnlyTheStrongestDistinctShelves() {
+        val likedGenres = mapOf(1318 to 20, 1517 to 4, 1301 to 3, 1487 to 3, 1533 to 1)
+        assertEquals(listOf("Technology", "Design", "Mental Health", "Arts", "History"),
+            BrinkPodcastCharts.categories(setOf("Tech", "Design"), likedGenres).map { it.name })
+        assertEquals(listOf("Technology", "Mental Health", "Arts"),
+            BrinkPodcastCharts.categories(emptySet(), likedGenres).map { it.name })
+        assertEquals(listOf("Technology", "Design"),
+            BrinkPodcastCharts.categories(setOf("Tech", "Design"), emptyMap()).map { it.name })
+    }
+
+    private fun show(id: String, feed: String) =
+        Show("itunes-$id", "Show $id", "", "", "", 1, emptyList(), "https://example.com/$feed")
+}

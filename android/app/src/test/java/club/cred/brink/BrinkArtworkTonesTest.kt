@@ -65,11 +65,21 @@ class BrinkArtworkTonesTest {
     @Test fun carouselPlayFillAndInkPassContrastAgainstTheActualCard() {
         for (cover in covers + (0 until 360 step 5).map { Color.hsv(it.toFloat(), .8f, .8f) }) {
             val swatch = BrinkArtworkTones.swatch(cover, emptyList())
-            val card = BrinkArtworkTones.dominantBackground(swatch)
+            val card = BrinkArtworkTones.carouselBackground(swatch)
             val fill = BrinkArtworkTones.actionFill(card, swatch.accent)
             assertTrue(BrinkArtworkTones.contrast(card, fill) >= 3f)
             assertTrue(BrinkArtworkTones.contrast(fill, BrinkArtworkTones.ink(fill)) >= 4.5f)
         }
+    }
+
+    @Test fun carouselUsesTheCoverColorWhenWhitePaperDominates() {
+        val colored = BrinkArtworkTones.swatch(Color.White, listOf(Color(0xFFB33A72))).copy(dominant = Color(0xFFFAFAFA))
+        assertEquals(colored.background, BrinkArtworkTones.carouselBackground(colored))
+        assertTrue(colored.background.red > colored.background.green)
+
+        val monochrome = BrinkArtworkTones.swatch(Color.White, listOf(Color.Black)).copy(dominant = Color.White)
+        assertEquals(BrinkArtworkTones.neutral.background, BrinkArtworkTones.carouselBackground(monochrome))
+        assertEquals(Color.Blue, BrinkArtworkTones.carouselBackground(colored.copy(dominant = Color.Blue)))
     }
 
     @Test fun contrastingSecondarySwatchesCannotHijackArtworkFamily() {
@@ -94,6 +104,24 @@ class BrinkArtworkTonesTest {
         assertTrue(cover.background.red > cover.background.blue)
         assertEquals(Color.Gray, BrinkArtworkTones.showBackground(cover))
         assertNotEquals(BrinkArtworkTones.neutral.background, cover.background)
+    }
+
+    @Test fun episodePlayFillUsesDominantArtworkAndReadableInkInBothModes() {
+        val blueCover = BrinkArtworkTones.swatch(Color.Gray, listOf(Color.Red)).copy(dominant = Color.Blue)
+        val neutralCover = BrinkArtworkTones.swatch(Color.Gray, emptyList()).copy(dominant = Color.White)
+        val printedCover = BrinkArtworkTones.swatch(Color.White, listOf(Color.Red)).copy(dominant = Color.White)
+        for (surface in listOf(Color.White, Color(0xFF171717))) {
+            val blue = BrinkArtworkTones.episodePlayFill(blueCover, surface)
+            val red = BrinkArtworkTones.episodePlayFill(printedCover, surface)
+            val neutral = BrinkArtworkTones.episodePlayFill(neutralCover, surface)
+            assertTrue(blue.blue > blue.red && blue.blue > blue.green)
+            assertTrue(red.red > red.blue && red.red > red.green)
+            assertEquals(neutral.red, neutral.blue, .001f)
+            for (fill in listOf(blue, red, neutral)) {
+                assertTrue(BrinkArtworkTones.contrast(surface, fill) >= 3f)
+                assertTrue(BrinkArtworkTones.contrast(fill, BrinkArtworkTones.ink(fill)) >= 4.5f)
+            }
+        }
     }
 
     @Test fun monochromeAppRetainsContrastWithoutAColourCast() {

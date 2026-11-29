@@ -40,7 +40,7 @@ import androidx.graphics.shapes.RoundedPolygon
  * keep their proportions; buttons whose width follows a connected button group morph corners instead.
  */
 internal object BrinkShapes {
-    val Avatar: RoundedPolygon get() = MaterialShapes.Cookie9Sided
+    val Avatar: RoundedPolygon get() = MaterialShapes.Cookie4Sided
     val StatusBadge: RoundedPolygon get() = MaterialShapes.Sunny
     val EmptyState: RoundedPolygon get() = MaterialShapes.Cookie6Sided
     val StatsHero: RoundedPolygon get() = MaterialShapes.Cookie12Sided
@@ -79,10 +79,14 @@ internal fun BrinkMorphingBadge(
     content: @Composable () -> Unit
 ) {
     val animate = rememberBrinkDeviceProfile().decorativeEffects
+    if (!animate) {
+        BrinkShapedBadge(to, containerColor, modifier, size, content)
+        return
+    }
     val spec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
     val morph = remember(from, to) { Morph(from, to) }
-    val progress = remember { Animatable(if (animate) 0f else 1f) }
-    LaunchedEffect(animate) { if (animate) progress.animateTo(1f, spec) }
+    val progress = remember(morph) { Animatable(0f) }
+    LaunchedEffect(progress) { progress.animateTo(1f, spec) }
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Box(Modifier.matchParentSize().graphicsLayer {
             val value = progress.value

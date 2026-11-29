@@ -44,7 +44,7 @@ internal fun BrinkArchiveSettingsCard(state: BrinkState, model: BrinkViewModel) 
     Text(stringResource(R.string.brink_ui_auto_archive_eca6b8), style = MaterialTheme.typography.titleLarge)
     Card {
         ListItem(content = { Text(stringResource(R.string.brink_ui_archive_and_retention_6dda01)) },
-            supportingContent = { Text("Played: ${brinkPlayedRetentionLabel(state.retentionSettings.played)} · Inactive: ${brinkInactiveRetentionLabel(state.retentionSettings.inactive)}") },
+            supportingContent = { Text(stringResource(R.string.brink_label_played_inactive, brinkPlayedRetentionLabel(state.retentionSettings.played), brinkInactiveRetentionLabel(state.retentionSettings.inactive))) },
             onClick = { open = true })
     }
     if (open) BrinkArchiveSettingsSheet(state.retentionSettings, { next -> model.updateRetentionSettings { next }; open = false }, { open = false })

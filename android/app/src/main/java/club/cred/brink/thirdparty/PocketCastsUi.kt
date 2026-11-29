@@ -44,8 +44,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import club.cred.brink.BrinkBottomSheet
+import club.cred.brink.BrinkChangingText
+import club.cred.brink.BrinkPlaybackGlyph
 import club.cred.brink.BrinkControlLoadingIndicator
+import club.cred.brink.R
 import club.cred.brink.rememberBrinkConnectedPlayPauseShape
 import club.cred.brink.brinkFrostedSurface
 import club.cred.brink.brinkFloatingContainerColor
@@ -85,7 +90,7 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
     onClick: () -> Unit, active: Boolean = false, inQueue: Boolean = false,
     downloaded: Boolean = false, completed: Boolean = false, enabled: Boolean = true,
     onLongClick: (() -> Unit)? = null, selected: Boolean = false, statusLines: Int = 1,
-    footer: (@Composable () -> Unit)? = null) {
+    footer: (@Composable () -> Unit)? = null, showDivider: Boolean = true) {
     Column(Modifier.fillMaxWidth()
         .background(when {
             selected -> MaterialTheme.colorScheme.secondaryContainer
@@ -114,7 +119,7 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
                 supportingContentColor = if (selected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurfaceVariant),
         )
         if (footer != null) footer()
-        else HorizontalDivider(Modifier.padding(start = 88.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
+        else if (showDivider) HorizontalDivider(Modifier.padding(start = 88.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
     }
 }
 
@@ -181,8 +186,8 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
         if (compact) {
             Row(Modifier.fillMaxWidth().height(64.dp).padding(start = 17.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(30.dp)) { artwork() }
-                Text(title, Modifier.weight(1f).padding(start = 8.dp, end = 4.dp), maxLines = 1,
-                    overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
+                BrinkChangingText(title, MaterialTheme.typography.labelLarge,
+                    Modifier.weight(1f).padding(start = 8.dp, end = 4.dp))
                 PocketMiniTransportGroup(playing, buffering, queueCount, true, enabled,
                     onPlayPause, onSkipForward, onQueue, skipForwardSeconds)
             }
@@ -190,7 +195,7 @@ internal fun PocketMiniPlayer(title: String, subtitle: String, playing: Boolean,
             Row(Modifier.padding(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(44.dp)) { artwork() }
                 Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-                    Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelLarge)
+                    BrinkChangingText(title, MaterialTheme.typography.labelLarge)
                     Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -209,8 +214,10 @@ private fun PocketMiniTransportGroup(playing: Boolean, buffering: Boolean, queue
     skipForwardSeconds: Int = 30) {
     val count = if (compact) 2 else 3
     val sources = remember(count) { List(count) { MutableInteractionSource() } }
+    val queueLabel = stringResource(R.string.brink_ui_open_up_next_560237)
+    val episodeCount = pluralStringResource(R.plurals.brink_queue_episodes, queueCount, queueCount)
     val labels = listOf(if (buffering) "Loading playback" else if (playing) "Pause" else "Play",
-        "Forward $skipForwardSeconds seconds", "Open Up Next, $queueCount episodes")
+        "Forward $skipForwardSeconds seconds", "$queueLabel, $episodeCount")
     val callbacks = listOf(onPlayPause, onSkipForward, onQueue)
     ButtonGroup(modifier = Modifier.width(if (compact) 98.dp else 148.dp),
         overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it, enabled = enabled) },
@@ -232,7 +239,7 @@ private fun PocketMiniTransportGroup(playing: Boolean, buffering: Boolean, queue
                 val content: @Composable () -> Unit = {
                     when (index) {
                         0 -> if (buffering) BrinkControlLoadingIndicator(MaterialTheme.colorScheme.onPrimary, size = 28.dp)
-                            else Icon(if (playing) Icons.Default.Pause else Icons.Default.PlayArrow, null)
+                            else BrinkPlaybackGlyph(playing)
                         1 -> if (skipForwardSeconds == 30) Icon(Icons.Default.Forward30, null)
                             else Text("${skipForwardSeconds}s", style = MaterialTheme.typography.labelMedium)
                         else -> BadgedBox(badge = { if (queueCount > 0) Badge { Text(queueCount.coerceAtMost(99).toString()) } }) {

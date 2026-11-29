@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
 import androidx.media3.session.*
 import club.cred.brink.thirdparty.PocketCastsAutoBrowsePolicy as Policy
 import com.google.common.collect.ImmutableList
@@ -30,7 +31,26 @@ internal class BrinkAutoLibraryCallback(
     private val episodeCommand: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
     private val wearSync: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
     private val publisherAd: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
+    private val carQueue: ((Bundle) -> ListenableFuture<SessionResult>)? = null,
+    /** A headset or Bluetooth Next/Previous key; handles it and returns true, or false for the default handling. */
+    private val mediaKey: ((Int) -> Boolean)? = null,
 ) : MediaLibraryService.MediaLibrarySession.Callback {
+    /**
+     * The listener's headphone mapping is for headset and Bluetooth keys only. The lock screen and notification
+     * "Previous" button (and other apps' transport controls) used to run it too, so it could add a bookmark.
+     * The notification's own buttons and the car take the default path.
+     */
+    override fun onMediaButtonEvent(session: MediaSession, controllerInfo: MediaSession.ControllerInfo, intent: android.content.Intent): Boolean {
+        val handle = mediaKey ?: return false
+        if (session.isMediaNotificationController(controllerInfo) || session.isAutomotiveController(controllerInfo) ||
+            session.isAutoCompanionController(controllerInfo)) return false
+        val event = if (android.os.Build.VERSION.SDK_INT >= 33)
+            intent.getParcelableExtra(android.content.Intent.EXTRA_KEY_EVENT, android.view.KeyEvent::class.java)
+            else @Suppress("DEPRECATION") intent.getParcelableExtra(android.content.Intent.EXTRA_KEY_EVENT)
+        if (event == null || (event.keyCode != android.view.KeyEvent.KEYCODE_MEDIA_NEXT && event.keyCode != android.view.KeyEvent.KEYCODE_MEDIA_PREVIOUS)) return false
+        if (event.action != android.view.KeyEvent.ACTION_DOWN) return true
+        return event.repeatCount > 0 || handle(event.keyCode)
+    }
     private val repository by lazy { BrinkAutoBrowseRepository(context) }
     @Volatile var generation: Long = 0
         private set
@@ -53,19 +73,21 @@ internal class BrinkAutoLibraryCallback(
     // or a coroutine that has to resume on that same looper.
     internal fun connectController(controller: MediaSession.ControllerInfo): ListenableFuture<MediaSession.ConnectionResult> {
         val own = controller.uid == android.os.Process.myUid()
-        if (own) return Futures.immediateFuture(acceptedConnection(own = true))
+        val browseActions = controller.maxCommandsForMediaItems > 0
+        if (own) return Futures.immediateFuture(acceptedConnection(own = true, browseActions = browseActions))
         fun admission(): MediaSession.ConnectionResult =
-            if (BrinkAutoControllerPolicy.allowed(context, controller)) acceptedConnection(own = false)
+            if (BrinkAutoControllerPolicy.allowed(context, controller)) acceptedConnection(own = false, browseActions = browseActions)
             else MediaSession.ConnectionResult.reject()
         if (controller.controllerVersion == MediaSession.ControllerInfo.LEGACY_CONTROLLER_VERSION) {
             return Futures.immediateFuture(runCatching { admission() }.getOrElse { MediaSession.ConnectionResult.reject() })
         }
         return background { admission() }
     }
-    private fun acceptedConnection(own: Boolean): MediaSession.ConnectionResult = MediaSession.ConnectionResult.accept(
+    private fun acceptedConnection(own: Boolean, browseActions: Boolean): MediaSession.ConnectionResult = MediaSession.ConnectionResult.accept(
             MediaSession.ConnectionResult.DEFAULT_SESSION_AND_LIBRARY_COMMANDS.buildUpon().apply {
                 // Current-episode media actions for every accepted controller (notification, system UI, car).
                 if (mediaAction != null) BrinkMediaActionCommands.all.forEach(::add)
+                if (carQueue != null && browseActions) BrinkCarBrowseAction.entries.forEach { add(it.command()) }
                 if (own) {
                     if (episodeCommand != null) add(BrinkEpisodeCommands.command)
                     if (wearSync != null) add(BrinkWearSyncCommands.command)
@@ -79,6 +101,33 @@ internal class BrinkAutoLibraryCallback(
         customCommand: SessionCommand, args: Bundle): ListenableFuture<SessionResult> {
         BrinkMediaActionCommands.parse(customCommand.customAction)?.let { action ->
             return mediaAction?.invoke(action) ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
+        }
+        BrinkCarBrowseAction.entries.firstOrNull { it.commandId == customCommand.customAction }?.let { action ->
+            if (controller.maxCommandsForMediaItems <= 0) {
+                return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
+            }
+            val id = BrinkCarBrowseAction.episodeId(args)
+                ?: return Futures.immediateFuture(SessionResult(SessionError.ERROR_BAD_VALUE))
+            val epoch = BrinkStorage.restoreEpoch()
+            val operation = action.episodeCommand
+            if (operation != null) return carQueue?.invoke(BrinkEpisodeCommands.args(operation, id, epoch))
+                ?: Futures.immediateFuture(SessionResult(SessionError.ERROR_NOT_SUPPORTED))
+            return background {
+                try {
+                    BrinkStorage.transaction(context) {
+                        if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) return@transaction SessionResult(SessionError.ERROR_INVALID_STATE)
+                        val episode = BrinkCatalogStore.preview(context, id)?.takeIf(BrinkCarBrowseAction::supportsDownload)
+                            ?: return@transaction SessionResult(SessionError.ERROR_BAD_VALUE)
+                        // As the app's Download does: a downloaded episode is wanted, so it leaves the archive (it stayed
+                        // hidden in the phone's show lists).
+                        BrinkArchiveStore(context).unarchive(listOf(episode.id))
+                        BrinkDownloads(context).request(episode)
+                        SessionResult(SessionResult.RESULT_SUCCESS)
+                    }
+                } catch (_: Exception) {
+                    SessionResult(SessionError.ERROR_IO)
+                }
+            }
         }
         if (controller.uid != android.os.Process.myUid())
             return Futures.immediateFuture(SessionResult(SessionError.ERROR_PERMISSION_DENIED))
@@ -205,10 +254,33 @@ internal class BrinkAutoLibraryCallback(
         return result
     }
     override fun onSetMediaItems(mediaSession: MediaSession, controller: MediaSession.ControllerInfo,
-        mediaItems: List<MediaItem>, startIndex: Int, startPositionMs: Long): ListenableFuture<MediaSession.MediaItemsWithStartPosition> =
-        reported(mediaSession, controller, setItems(mediaItems, startIndex, startPositionMs, controller.uid == android.os.Process.myUid()),
+        mediaItems: List<MediaItem>, startIndex: Int, startPositionMs: Long): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+        val car = mediaSession.isAutomotiveController(controller) || mediaSession.isAutoCompanionController(controller)
+        // One episode from the car or a voice "play X" changes what plays now, as Play in the app does: Up Next stays,
+        // and a half-played episode waits at its top. Voice replaced the whole queue with no undo, and the car
+        // dropped the half-played episode.
+        val voice = mediaItems.size == 1 && !mediaItems.single().requestMetadata.searchQuery.isNullOrBlank()
+        val player = mediaSession.player
+        val interrupted = player.currentMediaItem?.mediaId?.takeIf {
+            BrinkPlaybackActionPolicy.keepsInterrupted(player.currentPosition, player.duration, completed = false)
+        }
+        // A single pick here continues its own show when Up Next runs out, as a single play in the app does; the
+        // previous list (another show's page, a playlist) used to supply the next episode.
+        if ((car || voice) && mediaItems.size == 1) BrinkPersistenceExecutor.mutate(context, BrinkStorage.restoreEpoch()) {
+            BrinkAutoPlaySourceStore.write(context, BrinkAutoPlaySource.None)
+        }
+        val pending = if ((car || voice) && mediaItems.size == 1) ({
+            pendingIds(player)?.let { waiting -> listOfNotNull(interrupted) + waiting.filter { it != interrupted } }
+        }) else null
+        return reported(mediaSession, controller, setItems(mediaItems, startIndex, startPositionMs, controller.uid == android.os.Process.myUid(), pending),
             !mediaItems.firstOrNull()?.requestMetadata?.searchQuery.isNullOrBlank())
-    internal fun setItems(mediaItems: List<MediaItem>, startIndex: Int, startPositionMs: Long, own: Boolean = false): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+    }
+
+    private fun pendingIds(player: Player): List<String>? = if (player.currentMediaItem == null) null else
+        (player.currentMediaItemIndex + 1 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaId }
+
+    internal fun setItems(mediaItems: List<MediaItem>, startIndex: Int, startPositionMs: Long, own: Boolean = false,
+        carQueue: (() -> List<String>?)? = null): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
         val request = ++generation
         val epoch = BrinkStorage.restoreEpoch(); val intent = intentVersion()
         val result = SettableFuture.create<MediaSession.MediaItemsWithStartPosition>()
@@ -223,8 +295,33 @@ internal class BrinkAutoLibraryCallback(
                     val intro = BrinkShowPreferencesStore(context).get(showId.orEmpty()).skipIntroSeconds
                     BrinkShowPlaybackPolicy.initialPosition(saved, intro)
                 }.awaitAuto() else startPositionMs.coerceAtLeast(0)
+                val timeline = if (carQueue == null) items else {
+                    // Tapping a single episode changes what plays now. Up Next remains queued,
+                    // even on a cold service with a queue that has yet to be loaded into the player.
+                    val liveIds = carQueue()
+                    val stored = if (liveIds == null) BrinkPersistenceExecutor.submit {
+                        BrinkStorage.transaction(context) {
+                            BrinkPlaybackStore(context).snapshot().queue to BrinkStorage.playbackRevision().playback
+                        }
+                    }.awaitAuto() else null
+                    // A voice query can resolve to more than one episode.
+                    val chosen = items.mapTo(HashSet()) { it.mediaId }
+                    val queued = (liveIds ?: requireNotNull(stored).first).filter { it !in chosen }
+                    val pending = ArrayList<MediaItem>(queued.size)
+                    for (chunk in queued.chunked(100)) {
+                        check(valid(epoch, intent, request)) { "Playback request superseded" }
+                        pending.addAll(BrinkPersistenceExecutor.submit {
+                            repository.resolveAvailable(chunk, BrinkProgress(context).snapshot(), allowVideo = false)
+                        }.awaitAuto())
+                        yield()
+                    }
+                    check(carQueue() == liveIds && (stored == null || stored.second == BrinkStorage.playbackRevision().playback)) {
+                        "Up Next changed during selection"
+                    }
+                    items + pending
+                }
                 check(valid(epoch, intent, request)) { "Playback request superseded" }
-                result.set(MediaSession.MediaItemsWithStartPosition(items, index, position))
+                result.set(MediaSession.MediaItemsWithStartPosition(timeline, index, position))
             } catch (failure: Exception) { result.setException(failure) }
         }
         return result

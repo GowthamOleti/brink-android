@@ -1,5 +1,24 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.material.icons.Icons
@@ -15,11 +34,6 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
     val settings = state.librarySettings
     if ("appearance" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_appearance_3907fa), stringResource(R.string.brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f)) {
         BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries, { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
-        val stripLabel = stringResource(R.string.brink_player_strip)
-        val classicLabel = stringResource(R.string.brink_player_classic)
-        BrinkSettingsChoice(stringResource(R.string.brink_bottom_player), settings.bottomPlayerStyle, BrinkBottomPlayerStyle.entries, { style ->
-            if (style == BrinkBottomPlayerStyle.Strip) stripLabel else classicLabel
-        }, enabled) { value -> model.updateLibrarySettings { it.copy(bottomPlayerStyle = value) } }
         val languageContext = androidx.compose.ui.platform.LocalContext.current
         var language by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppLanguages.current(languageContext)) }
         val deviceLanguageLabel = stringResource(R.string.brink_ui_device_language_1dd661)
@@ -30,7 +44,7 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
         androidx.compose.material3.Text("Shared controls are translated. Some Brink descriptions remain in English.", style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399), stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5), settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
         BrinkArtworkSurface.entries.forEach { surface ->
-            BrinkSettingsSwitch("Episode artwork: ${surface.label}", stringResource(R.string.brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006),
+            BrinkSettingsSwitch(stringResource(R.string.brink_label_episode_artwork, surface.label), stringResource(R.string.brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006),
                 surface in settings.episodeArtwork, enabled) { on ->
                 model.updateLibrarySettings { it.copy(episodeArtwork = if (on) it.episodeArtwork + surface else it.episodeArtwork - surface) }
             }
@@ -56,6 +70,57 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
         BrinkSettingsChoice(stringResource(R.string.brink_ui_discover_and_search_region_7c735e), settings.region, listOf("") + BrinkRegions.codes, BrinkRegions::label, enabled) { value ->
             model.updateLibrarySettings { it.copy(region = value) }
         }
+    }
+}
+
+@Composable
+internal fun BrinkBottomPlayerStyleSettings(selected: BrinkBottomPlayerStyle, enabled: Boolean,
+    onSelect: (BrinkBottomPlayerStyle) -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    Column(Modifier.selectableGroup()) {
+        BrinkSettingsSection(stringResource(R.string.brink_bottom_player)) {
+            BrinkBottomPlayerStyle.entries.forEach { style ->
+                val strip = style == BrinkBottomPlayerStyle.Strip
+                val checked = style == selected
+                ListItem(selected = checked, enabled = enabled,
+                    onClick = {
+                        if (!checked) {
+                            feedback(BrinkHaptic.Selection)
+                            onSelect(style)
+                        }
+                    },
+                    content = { Text(stringResource(if (strip) R.string.brink_player_strip else R.string.brink_player_classic)) },
+                    supportingContent = { Text(stringResource(if (strip) R.string.brink_player_strip_description else R.string.brink_player_classic_description)) },
+                    leadingContent = { BrinkBottomPlayerPreview(style) },
+                    trailingContent = { RadioButton(selected = checked, onClick = null, enabled = enabled) },
+                    modifier = Modifier.heightIn(min = 64.dp).semantics { role = Role.RadioButton },
+                    colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
+            }
+        }
+    }
+}
+
+/** Small layout previews use only shapes so both choices can be compared without loading a player. */
+@Composable
+private fun BrinkBottomPlayerPreview(style: BrinkBottomPlayerStyle) {
+    val (background, ink) = brinkPastelPair(style.ordinal)
+    val strip = style == BrinkBottomPlayerStyle.Strip
+    Canvas(Modifier.size(width = 52.dp, height = 38.dp)) {
+        drawRoundRect(background, cornerRadius = CornerRadius(8.dp.toPx()))
+        val navTop = if (strip) 8.dp.toPx() else 23.dp.toPx()
+        val inset = 5.dp.toPx()
+        drawRoundRect(ink.copy(alpha = .2f), Offset(inset, navTop), Size(size.width - inset * 2, 10.dp.toPx()),
+            CornerRadius(5.dp.toPx()))
+        repeat(4) { index ->
+            drawCircle(ink, 1.5.dp.toPx(), Offset(size.width * (index + 1) / 5, navTop + 5.dp.toPx()))
+        }
+        val playerLeft = if (strip) 2.dp.toPx() else inset
+        val playerTop = if (strip) 21.dp.toPx() else 6.dp.toPx()
+        drawRoundRect(ink, Offset(playerLeft, playerTop), Size(size.width - playerLeft * 2, 13.dp.toPx()),
+            CornerRadius(if (strip) 3.dp.toPx() else 6.dp.toPx()))
+        drawRoundRect(background, Offset(playerLeft + 5.dp.toPx(), playerTop + 3.dp.toPx()), Size(7.dp.toPx(), 7.dp.toPx()),
+            CornerRadius(2.dp.toPx()))
+        drawCircle(background, 2.5.dp.toPx(), Offset(size.width - playerLeft - 8.dp.toPx(), playerTop + 6.5.dp.toPx()))
     }
 }
 

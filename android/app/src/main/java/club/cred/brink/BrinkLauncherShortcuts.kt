@@ -107,8 +107,12 @@ internal object BrinkLauncherShortcuts {
         val manager = context.getSystemService(ShortcutManager::class.java) ?: return
         if (manager.isRateLimitingActive) return
         // Read only the durable current ID; snapshot() may perform a legacy full-library migration.
-        val current = BrinkStorage.read(context, "playback")?.let { JSONObject(it).optString("current").takeIf { id -> id.isNotBlank() && id != "null" } }
-        val valid = canResume(context, current)
+        val saved = BrinkStorage.read(context, "playback")?.let(::JSONObject)
+        val current = saved?.optString("current")?.takeIf { id -> id.isNotBlank() && id != "null" }
+        // With playback ended and Up Next waiting, Resume starts Up Next (as the widget offers); the shortcut used to
+        // disappear, or a pinned one said "Play an episode in Brink first".
+        val firstQueued = saved?.optJSONArray("queue")?.let { queue -> (0 until minOf(queue.length(), 8)).map(queue::optString).firstOrNull { canResume(context, it) } }
+        val valid = canResume(context, current) || (current == null && firstQueued != null)
         val capacity = dynamicCapacity(manager.maxShortcutCountPerActivity, manager.manifestShortcuts.size)
         val signature = "$valid:$capacity"
         val existing = manager.dynamicShortcuts.any { it.id == RESUME_ID }

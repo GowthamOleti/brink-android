@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="brink_car_queue_next">Play next</string>
+    <string name="brink_car_queue_last">Add to end of Up Next</string>
+    <string name="brink_car_download_episode">Download episode</string>
+</resources>

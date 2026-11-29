@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.CalendarToday
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -104,15 +105,17 @@ internal object BrinkExpectedReleasePolicy {
 @Composable
 internal fun BrinkExpectedReleasesSheet(shows: List<Show>, followed: Set<String>, catalogVersion: Long, model: BrinkViewModel, onDismiss: () -> Unit,
     openShow: (String) -> Unit, openEpisode: (String) -> Unit) {
-    val schedule by produceState<BrinkReleaseSchedule?>(null, shows, followed, catalogVersion) {
+    // The last schedule for these follows opens the sheet at its full height; starting empty grew it mid-open.
+    val scheduleMemory = BrinkPageMemory.key("releases:${followed.size}:${followed.hashCode()}")
+    val schedule by produceState(BrinkPageMemory.get<BrinkReleaseSchedule>(scheduleMemory), shows, followed, catalogVersion) {
         try {
             val now = Instant.now()
             val zone = ZoneId.systemDefault()
             val since = now.atZone(zone).toLocalDate().minusDays(120).atStartOfDay(zone).toInstant().toEpochMilli()
             val recent = model.recentShowPreviews(shows, followed, since, includeUndated = false)
-            value = withContext(Dispatchers.Default) {
+            value = BrinkPageMemory.remember(scheduleMemory, withContext(Dispatchers.Default) {
                 BrinkExpectedReleasePolicy.schedule(recent, followed, now, zone) { ensureActive() }
-            }
+            })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* A changed catalog restarts the calculation. */ }
     }
@@ -127,7 +130,7 @@ internal fun BrinkExpectedReleasesSheet(shows: List<Show>, followed: Set<String>
             }
             val current = schedule
             if (current == null) item {
-                Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { BrinkLoadingIndicator() }
+                BrinkRowSkeletons(artworkSize = 44.dp, trailing = true)
             } else {
                 val sections = listOf(
                     R.string.brink_inbox_expected_today to current.expectedToday,
@@ -135,8 +138,9 @@ internal fun BrinkExpectedReleasesSheet(shows: List<Show>, followed: Set<String>
                     R.string.brink_inbox_expected_tomorrow to current.expectedTomorrow,
                 )
                 if (sections.all { it.second.isEmpty() }) item {
-                    Text(stringResource(if (followed.isEmpty()) R.string.brink_inbox_expected_no_follows else R.string.brink_inbox_expected_empty),
-                        Modifier.padding(vertical = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    EmptyCollection(stringResource(R.string.brink_empty_expected_releases),
+                        stringResource(if (followed.isEmpty()) R.string.brink_inbox_expected_no_follows else R.string.brink_inbox_expected_empty),
+                        Icons.Default.CalendarToday, compact = true)
                 } else {
                     item {
                         Text(stringResource(R.string.brink_inbox_expected_explanation), Modifier.padding(bottom = 8.dp),

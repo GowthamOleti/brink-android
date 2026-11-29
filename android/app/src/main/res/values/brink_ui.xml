@@ -18,7 +18,7 @@
     <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Add show to Home screen</string>
     <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Add to end of Up Next</string>
     <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Add to playlist</string>
-    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Add to queue</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Add to Up Next</string>
     <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Adjust remaining time</string>
     <string name="brink_ui_advanced_9f088d" formatted="false">Advanced</string>
     <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">After 24 hours. Keeps manual copies, likes, bookmarks and Up Next.</string>
@@ -297,7 +297,7 @@
     <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Listen to a few episodes and your top shows will appear here.</string>
     <string name="brink_ui_listened_320591" formatted="false">Listened</string>
     <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Listening reminder time</string>
-    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Listening time includes this phone\'s listening history. Time saved is counted from when stats started. Stats are not part of backups.</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Listening time includes this phone\'s listening history. Time saved is counted from when stats started. Stats are included in backups; restoring one replaces this phone\'s stats.</string>
     <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Listening totals, time saved and your yearly recap start again from zero. Listening history is kept.</string>
     <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Load more podcasts</string>
     <string name="brink_ui_loading_chapters_487177" formatted="false">Loading chapters…</string>

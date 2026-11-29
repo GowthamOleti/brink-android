@@ -24,14 +24,15 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun rememberBrinkContinueListening(state: BrinkState, model: BrinkViewModel, limit: Int? = null,
-    enabled: Boolean = true, initial: List<Episode>? = null): List<Episode>? {
+    enabled: Boolean = true, initial: List<Episode>? = null, memory: String? = null): List<Episode>? {
     val current = state.current?.id
-    val items by produceState(initial, enabled, limit, state.catalogVersion, state.restoring, state.resumes, state.completed, state.archived, current) {
+    val memoryKey = memory?.let(BrinkPageMemory::key)
+    val items by produceState(initial ?: memoryKey?.let { BrinkPageMemory.get<List<Episode>>(it) }, enabled, limit, state.catalogVersion, state.restoring, state.resumes, state.completed, state.archived, current) {
         try {
-            value = if (!enabled) emptyList() else model.readCatalog { app, check ->
+            value = (if (!enabled) emptyList() else model.readCatalog { app, check ->
                 BrinkInboxPolicy.continueListening(state.resumes, state.completed, state.archived, current, limit,
                     preview = { BrinkCatalogStore.preview(app, it) }, checkActive = check)
-            }
+            }).also { loaded -> memoryKey?.let { BrinkPageMemory.remember(it, loaded) } }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* A catalog change restarts the read. */ }
     }
@@ -82,7 +83,7 @@ private fun BrinkContinueCard(episode: Episode, cover: androidx.graphics.shapes.
     canResume: Boolean, resume: () -> Unit, showMenu: () -> Unit, show: () -> Unit, modifier: Modifier = Modifier,
     menu: @Composable () -> Unit) {
     val url = brinkEpisodeArtwork(episode, BrinkArtworkSurface.Home)
-    val palette = rememberCarouselArtwork(episode.artwork, url).colors
+    val palette = rememberCarouselColors(episode.artwork, url)
     val wavy = rememberBrinkDeviceProfile().decorativeEffects
     MaterialTheme(colorScheme = palette) {
         Surface(modifier, shape = RoundedCornerShape(28.dp), color = palette.background, contentColor = palette.onSurface) {
@@ -92,7 +93,7 @@ private fun BrinkContinueCard(episode: Episode, cover: androidx.graphics.shapes.
                     bottom = BrinkSpacing.medium + BrinkSpacing.small, end = BrinkSpacing.medium),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium + BrinkSpacing.small), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(68.dp).clip(cover.toShape())) {
-                    Cover(episode.artwork, size = 68.dp, artworkUrl = url, cornerRadius = 0.dp, onClick = show)
+                    Cover(episode.artwork, size = 68.dp, artworkUrl = url, cornerRadius = 0.dp, onClick = show, sampleColorsFromImage = true)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(episode.showTitle.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
@@ -122,7 +123,8 @@ private fun BrinkContinueCard(episode: Episode, cover: androidx.graphics.shapes.
 @Composable
 internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit,
     open: (String) -> Unit, show: (String) -> Unit, play: (Episode) -> Unit) {
-    val episodes = rememberBrinkContinueListening(state, model)
+    // Seeded with the last list, so returning from an episode keeps the scroll position.
+    val episodes = rememberBrinkContinueListening(state, model, memory = "continue-listening")
     val listState = rememberLazyListState()
     var limit by rememberSaveable { mutableIntStateOf(BrinkEpisodePaging.PAGE_SIZE) }
     val total = episodes?.size ?: 0
@@ -138,7 +140,7 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
         item(key = "continue-toolbar") { BrinkDetailTopBar(stringResource(R.string.brink_continue_in_progress), onBack) }
         if (episodes == null) item("loading") {
-            Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { BrinkLoadingIndicator() }
+            BrinkFeedSkeleton(compact = false)
         } else if (episodes.isEmpty()) item("empty") {
             EmptyCollection(stringResource(R.string.brink_continue_empty), stringResource(R.string.brink_continue_empty_support),
                 icon = Icons.Default.PauseCircleOutline)

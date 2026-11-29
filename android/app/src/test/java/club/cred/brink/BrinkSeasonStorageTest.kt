@@ -93,4 +93,32 @@ class BrinkSeasonStorageTest {
             check(worker.awaitTermination(5, java.util.concurrent.TimeUnit.SECONDS)) { "Season fixture IO worker did not stop" }
         }
     }
+
+    @Test fun backupWritesAFeedFollowedTwiceUnderTheShowThatOwnsItsEpisodes() {
+        val worker = java.util.concurrent.Executors.newSingleThreadExecutor { task -> Thread(task, "BrinkSeasonStorageTest-IO") }
+        try {
+            worker.submit {
+                // The same feed followed from search and by URL: two shows, one set of episode IDs.
+                fun show(id: String) = Show(id, "Show", "", "", "", 0, listOf("one", "two").map { episode ->
+                    Episode(episode, id, "Episode $episode", "Show", "", "https://example.com/$episode.mp3", 60, "Date", 0)
+                }, "https://example.com/feed")
+                BrinkCatalogStore.save(context, listOf(show("search-copy"), show("url-copy")))
+                val owner = BrinkCatalogStore.episode(context, "one")!!.showId
+                val other = listOf("search-copy", "url-copy").single { it != owner }
+                assertEquals(listOf("one", "two"), BrinkCatalogStore.episodeIds(context, other).toList())
+                BrinkBackupSnapshot.persisted(context).use { snapshot ->
+                    assertEquals(owner, snapshot.episode("one")!!.getString("showId"))
+                    assertEquals(owner, snapshot.episode("two")!!.getString("showId"))
+                    BrinkStorage.transaction(context) { snapshot.replaceCatalog(context) }
+                }
+                // Both follows survive; the episodes come back once, under the show the app already played them from.
+                assertEquals(setOf("search-copy", "url-copy"), BrinkCatalogStore.showIds(context).toSet())
+                assertEquals(owner, BrinkCatalogStore.episode(context, "one")?.showId)
+                assertEquals(listOf("one", "two"), BrinkCatalogStore.episodeIds(context, owner).toList())
+            }.get(30, java.util.concurrent.TimeUnit.SECONDS)
+        } finally {
+            worker.shutdownNow()
+            check(worker.awaitTermination(5, java.util.concurrent.TimeUnit.SECONDS)) { "Season fixture IO worker did not stop" }
+        }
+    }
 }

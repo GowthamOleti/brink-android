@@ -346,7 +346,12 @@ internal object BrinkDownloadAutomation {
             if (!currentSettings.enabled || !BrinkDownloadConstraints.chargingAllowed(context, currentSettings.onlyWhenCharging) ||
                 downloads.activeCount() >= maxActive || BrinkArchiveStore(context).isArchived(episode.id) || bytes > budget - size || StatFs(path.absolutePath).availableBytes < reserve + size ||
                 downloads.isAutoSuppressed(episode.id) || episode.id in snapshot || episode.id in completed(context)) return@mutate false
-            if (downloads.automaticCount(episode.showId, snapshot) >= (BrinkShowPreferencesStore(context).get(episode.showId).autoDownloadLimit ?: currentSettings.perShowLimit)) return@mutate false
+            // The per-show limit caps episodes still waiting to be heard. Counting played or archived copies kept
+            // (cleanup of played downloads is off by default) stopped a show's new episodes after its first three.
+            val played = completed(context)
+            val archives = BrinkArchiveStore(context)
+            if (downloads.automaticCount(episode.showId, snapshot) { it !in played && !archives.isArchived(it) } >=
+                (BrinkShowPreferencesStore(context).get(episode.showId).autoDownloadLimit ?: currentSettings.perShowLimit)) return@mutate false
             val allowed = if (fromQueue) currentSettings.autoDownloadUpNext && episode.id in BrinkPlaybackStore(context).snapshot().queue
                 else if (fromPlaylist != null) fromPlaylist in currentSettings.playlistIds && BrinkDownloadPlaylistCandidates.contains(context, fromPlaylist, episode.id)
                 else if (fromFollow) currentSettings.autoDownloadOnFollow && episode.showId in BrinkStorage.preferences(context, "brink-native").getStringSet("followed", emptySet()).orEmpty()
@@ -369,7 +374,11 @@ internal object BrinkDownloadAutomation {
         if (remainingProbes <= 0) return ListenableWorker.Result.success()
         val follow = BrinkPersistenceExecutor.submit {
             if (!config.autoDownloadOnFollow) null else {
-                val events = prefs(context).getStringSet("followEvents", emptySet()).orEmpty().sorted()
+                // A show unfollowed before its first download kept its event: every run probed its feed, forever.
+                val followed = BrinkStorage.preferences(context, "brink-native").getStringSet("followed", emptySet()).orEmpty()
+                val saved = prefs(context).getStringSet("followEvents", emptySet()).orEmpty()
+                val events = saved.filter { it in followed }.sorted()
+                if (events.size != saved.size) check(prefs(context).edit().putStringSet("followEvents", events.toSet()).commit())
                 val cursor = prefs(context).getInt("followCursor", 0)
                 if (events.isEmpty()) null else events[cursor.mod(events.size)].also {
                     check(prefs(context).edit().putInt("followCursor", (cursor.mod(events.size) + 1) % events.size).commit())

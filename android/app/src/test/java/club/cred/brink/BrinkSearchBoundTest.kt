@@ -12,7 +12,7 @@ class BrinkSearchBoundTest {
 
     @Test fun keepsOnlyTheBestMatchesButCountsThemAll() {
         val many = (0 until 1_000).map { episode("e$it", "Space notes $it", published = it.toLong()) }
-        val result = BrinkSearchPolicy.results("space", "All", catalog(many), emptySet(), emptyList(), emptyList(),
+        val result = BrinkSearchPolicy.results("space", "All", catalog(many), emptySet(), emptyList(),
             episodeSource = { many.asSequence() })
         assertEquals(BrinkSearchPolicy.EPISODE_RESULT_LIMIT, result.episodes.size)
         assertEquals(1_000, result.episodeMatches)
@@ -24,17 +24,17 @@ class BrinkSearchBoundTest {
         val exact = episode("exact", "space", published = 1)
         val newer = (0 until 500).map { episode("n$it", "Space notes $it", published = 1_000L + it) }
         val all = newer + exact
-        val result = BrinkSearchPolicy.results("space", "All", catalog(all), emptySet(), emptyList(), emptyList(),
+        val result = BrinkSearchPolicy.results("space", "All", catalog(all), emptySet(), emptyList(),
             episodeSource = { all.asSequence() })
         assertEquals("exact", result.episodes.first().id)
     }
 
     @Test fun twoLetterQueriesDoNotScanDescriptions() {
         val body = episode("body", "Other topic", "A xylophone special")
-        val short = BrinkSearchPolicy.results("xy", "All", catalog(listOf(body)), emptySet(), emptyList(), emptyList(),
+        val short = BrinkSearchPolicy.results("xy", "All", catalog(listOf(body)), emptySet(), emptyList(),
             episodeSource = { sequenceOf(body) })
         assertTrue(short.episodes.isEmpty())
-        val longer = BrinkSearchPolicy.results("xyl", "All", catalog(listOf(body)), emptySet(), emptyList(), emptyList(),
+        val longer = BrinkSearchPolicy.results("xyl", "All", catalog(listOf(body)), emptySet(), emptyList(),
             episodeSource = { sequenceOf(body) })
         assertEquals(listOf("body"), longer.episodes.map { it.id })
     }

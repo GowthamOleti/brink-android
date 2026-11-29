@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -32,6 +33,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Headphones
+import androidx.compose.material.icons.filled.Podcasts
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -40,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -55,6 +59,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -91,7 +96,6 @@ internal fun OnboardingScreen(
     library: BrinkState,
     onComplete: () -> Unit = {},
     onDismiss: (() -> Unit)? = null,
-    onRestore: (() -> Unit)? = null,
 ) {
     val extras: BrinkExtrasViewModel = viewModel(key = "brink-extras")
     val profile by extras.state.collectAsStateWithLifecycle()
@@ -162,17 +166,6 @@ internal fun OnboardingScreen(
         val selection = images.distinct().take(BrinkOnboardingScreenshots.ImageLimit)
         if (selection.isNotEmpty()) model.readOnboardingScreenshots(selection)
     }
-    val iphoneBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        uri?.let(model::importIphoneBackup)
-    }
-    val chooseIphoneBackup = { iphoneBackup.launch(arrayOf("*/*")) }
-    var appliedIphoneImport by rememberSaveable { mutableLongStateOf(library.iphoneImportRevision) }
-    LaunchedEffect(library.iphoneImportRevision, ready) {
-        if (ready && !replay && library.iphoneImportRevision != appliedIphoneImport) {
-            appliedIphoneImport = library.iphoneImportRevision
-            finish()
-        }
-    }
     val chooseOpml = {
         picker.launch(arrayOf("text/xml", "application/xml", "text/x-opml", "application/octet-stream", "text/plain"))
     }
@@ -204,16 +197,20 @@ internal fun OnboardingScreen(
     val showBack = displayPage != BrinkOnboardingPage.Welcome && displayPage != BrinkOnboardingPage.Setup
     BackHandler(enabled = showBack || busy) { back() }
 
-    val welcome = displayPage == BrinkOnboardingPage.Welcome
-    val colors = remember { monochromeColors(true).copy(background = Color.Black, surface = Color.Black) }
-    LaunchedEffect(welcome, decorative) {
-        if (welcome && decorative && library.discoveryShows.isEmpty()) model.loadDiscover()
-    }
-    BrinkSystemBars(colors.background)
+    val darkColors = remember { monochromeColors(true).copy(background = Color.Black, surface = Color.Black) }
+    val welcomeColors = monochromeColors(false)
+    val showingWelcome = displayPage == BrinkOnboardingPage.Welcome
+    val colors = if (showingWelcome) welcomeColors else darkColors
+    val welcomePager = rememberBrinkWelcomePager()
+    val animateWelcome = rememberBrinkWelcomeMotion(showingWelcome && decorative)
+    val welcomeBackground = if (showingWelcome) Modifier.drawBehind {
+        drawRect(brinkWelcomeBackdrop(welcomePager, animateWelcome))
+    } else Modifier
+    BrinkSystemBars(if (showingWelcome) brinkWelcomeBackdrop(welcomePager) else colors.background)
     MaterialTheme(colorScheme = colors) {
-        Surface(Modifier.fillMaxSize(), color = colors.background, contentColor = colors.onBackground) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                if (welcome && decorative) BrinkWelcomeCoverWall(library.discoveryShows)
+        Surface(Modifier.fillMaxSize(), color = if (showingWelcome) Color.Transparent else colors.background,
+            contentColor = colors.onBackground) {
+            Box(Modifier.fillMaxSize().then(welcomeBackground), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.safeDrawingPadding().imePadding().brinkReadableWidth(BrinkLayout.ONBOARDING_MAX)) {
                     if (showBack) {
                         OnboardingTopBar(close = replay && page == BrinkOnboardingPage.Topics && !importFromSuggestions,
@@ -229,9 +226,24 @@ internal fun OnboardingScreen(
                             (slideOutHorizontally(spatial) { -direction * it / 6 } + fadeOut(effects))
                     }) { shown ->
                         when (shown) {
-                            BrinkOnboardingPage.Welcome -> OnboardingWelcome(account, signIn, onRestore, chooseIphoneBackup, ready, cloud.takeIf { cloudConnected }, checkingCloud) {
-                                if (name.isBlank()) name = account.account?.firstName.orEmpty().take(60)
-                                go(BrinkOnboardingPage.Intro)
+                            BrinkOnboardingPage.Welcome -> MaterialTheme(colorScheme = welcomeColors) {
+                                CompositionLocalProvider(
+                                    LocalBrinkDarkTheme provides false,
+                                    LocalContentColor provides welcomeColors.onBackground,
+                                ) {
+                                    OnboardingWelcome(
+                                        account = account,
+                                        onSignIn = signIn,
+                                        onStartAppleSignIn = accounts::dismissMessage,
+                                        cloud = cloud.takeIf { cloudConnected },
+                                        checkingCloud = checkingCloud,
+                                        pager = welcomePager,
+                                        animateArtwork = animateWelcome,
+                                    ) {
+                                        if (name.isBlank()) name = account.account?.firstName.orEmpty().take(60)
+                                        go(BrinkOnboardingPage.Intro)
+                                    }
+                                }
                             }
                             BrinkOnboardingPage.Intro -> OnboardingIntro(decorative) { go(BrinkOnboardingPage.Import) }
                             BrinkOnboardingPage.Import -> BrinkOnboardingImportScreen(
@@ -330,57 +342,113 @@ private fun OnboardingTopBar(close: Boolean, enabled: Boolean, onBack: () -> Uni
 private fun OnboardingWelcome(
     account: AccountState,
     onSignIn: () -> Unit,
-    onRestore: (() -> Unit)?,
-    onIphoneBackup: () -> Unit,
-    libraryReady: Boolean,
+    onStartAppleSignIn: () -> Unit,
     cloud: BrinkGoogleSyncPhase?,
     checkingCloud: Boolean,
+    pager: PagerState,
+    animateArtwork: Boolean,
     onContinue: () -> Unit,
 ) {
     val apple: BrinkAppleAccessViewModel = viewModel()
     val appleState by apple.state.collectAsStateWithLifecycle()
     val applePending = appleState.busy || appleState.waitingForBrowser
     val canSwitch = !account.busy && !applePending
-    Column(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.large),
+    val showGoogle = account.account == null && !appleState.signedIn && !checkingCloud
+    val connectProviders = showGoogle && !appleState.waitingForBrowser
+    val pressedShape = RoundedCornerShape(16.dp)
+    // Google comes first on Android; Apple follows for people moving from Brink on iPhone.
+    val googleShapes = if (connectProviders) {
+        ButtonDefaults.shapes(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp, bottomStart = 8.dp, bottomEnd = 8.dp), pressedShape)
+    } else ButtonDefaults.shapes()
+    val appleShapes = if (connectProviders) {
+        ButtonDefaults.shapes(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 26.dp, bottomEnd = 26.dp), pressedShape)
+    } else ButtonDefaults.shapes()
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        val viewportHeight = maxHeight
+        Column(
+            Modifier.widthIn(max = 432.dp).fillMaxSize().verticalScroll(rememberScrollState())
+                .heightIn(min = viewportHeight).padding(vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium, Alignment.CenterVertically)) {
-            OnboardingMark()
-            Text(stringResource(R.string.brink_design_welcome), Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineMediumEmphasized, textAlign = TextAlign.Center)
-            Text(stringResource(R.string.brink_design_welcome_detail), style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-            account.account?.let { google ->
-                Text(google.name.ifBlank { google.email }, style = MaterialTheme.typography.titleMedium)
-                if (google.name.isNotBlank()) Text(google.email, style = MaterialTheme.typography.bodyMedium)
-            }
-            account.message?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error) }
-            if (cloud != null) {
-                if (checkingCloud) BrinkLoadingIndicator()
-                Text(stringResource(cloud.label), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
-            }
-            BrinkAppleAccessControls(Modifier.fillMaxWidth(), enabled = !account.busy, signInOnly = true)
-            TextButton(onClick = onIphoneBackup, enabled = libraryReady && canSwitch, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.brink_iphone_backup_import))
-            }
-        }
-
-        OnboardingActions {
-            if (checkingCloud) {
-                TextButton(onClick = onContinue, enabled = canSwitch, shapes = ButtonDefaults.shapes()) {
-                    Text(stringResource(R.string.brink_sync_continue_offline))
-                }
-            } else if (account.account != null || appleState.signedIn) OnboardingContinue(enabled = canSwitch, onClick = onContinue)
-            else {
-                BrinkGoogleSignInButton(Modifier.fillMaxWidth(),
-                    label = stringResource(if (account.busy) R.string.brink_onboarding_signing_in else R.string.brink_onboarding_google),
-                    enabled = canSwitch, minHeight = 56.dp, onClick = onSignIn)
-                TextButton(onClick = onContinue, enabled = canSwitch, shapes = ButtonDefaults.shapes()) {
-                    Text(stringResource(R.string.brink_onboarding_guest))
+            verticalArrangement = Arrangement.SpaceBetween,
+        ) {
+            // The Apple reason line needs about two lines below the buttons. Below ~880 dp take that room from the
+            // space above the artwork, so Continue as guest still fits without scrolling down to ~740 dp.
+            val reasonRoom = if (connectProviders) (880.dp - viewportHeight).coerceIn(0.dp, 40.dp) else 0.dp
+            val upperInset = (((viewportHeight - 530.dp) / 4).coerceIn(0.dp, 84.dp) - reasonRoom).coerceAtLeast(0.dp)
+            Column(
+                Modifier.fillMaxWidth().padding(top = upperInset),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(24.dp),
+            ) {
+                BrinkWelcomeCarousel(
+                    pager,
+                    maxCoverSize = (viewportHeight * .37f).coerceIn(124.dp, 272.dp),
+                    animate = animateArtwork,
+                    autoAdvance = canSwitch && showGoogle,
+                )
+                Column(
+                    Modifier.padding(horizontal = 24.dp).widthIn(max = 336.dp).fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        BrinkAppMark(36.dp)
+                        Text(stringResource(R.string.brink_design_welcome), Modifier.weight(1f, fill = false).semantics { heading() },
+                            style = MaterialTheme.typography.headlineLargeEmphasized.copy(fontWeight = FontWeight.Bold),
+                            textAlign = TextAlign.Center)
+                    }
+                    Text(stringResource(R.string.brink_design_welcome_detail), style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
                 }
             }
-            if (onRestore != null) TextButton(onClick = onRestore, enabled = canSwitch && libraryReady, shapes = ButtonDefaults.shapes()) {
-                Text(stringResource(R.string.brink_ui_already_use_brink_restore_your_library_bfdea5), textAlign = TextAlign.Center)
+            Column(
+                Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp).widthIn(max = 336.dp).fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small),
+            ) {
+                account.account?.let { google ->
+                    Text(google.name.ifBlank { google.email }, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                    if (google.name.isNotBlank()) {
+                        Text(google.email, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    }
+                }
+                account.message?.takeUnless { applePending || appleState.signedIn }?.let {
+                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
+                        textAlign = TextAlign.Center)
+                }
+                if (cloud != null) {
+                    if (checkingCloud) BrinkLoadingIndicator()
+                    Text(stringResource(cloud.label), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                }
+                Column(verticalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                    if (showGoogle) {
+                        BrinkGoogleSignInButton(Modifier.fillMaxWidth(),
+                            label = stringResource(if (account.busy) R.string.brink_onboarding_signing_in else R.string.brink_onboarding_google),
+                            enabled = canSwitch, minHeight = 52.dp, shapes = googleShapes,
+                            textStyle = MaterialTheme.typography.labelLargeEmphasized,
+                            colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White,
+                                contentColor = MaterialTheme.colorScheme.onSurface),
+                            onClick = onSignIn)
+                    }
+                    BrinkAppleAccessControls(Modifier.fillMaxWidth(), enabled = !account.busy, signInOnly = true,
+                        signInButtonShapes = appleShapes, onSignInStarted = onStartAppleSignIn)
+                }
+                // Apple on an Android phone needs a reason: it carries Brink+ and the library over from iPhone.
+                if (connectProviders) {
+                    Text(stringResource(R.string.brink_apple_access_reason), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                }
+                when {
+                    checkingCloud -> TextButton(onClick = onContinue, enabled = canSwitch, shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.brink_sync_continue_offline), textAlign = TextAlign.Center)
+                    }
+                    !showGoogle -> OnboardingContinue(enabled = canSwitch, onClick = onContinue)
+                    else -> TextButton(onClick = onContinue, enabled = canSwitch,
+                        modifier = Modifier.heightIn(min = 48.dp), shapes = ButtonDefaults.shapes()) {
+                        Text(stringResource(R.string.brink_onboarding_guest), textAlign = TextAlign.Center)
+                    }
+                }
             }
         }
     }
@@ -407,7 +475,7 @@ private fun OnboardingIntro(decorative: Boolean, onContinue: () -> Unit) {
             onClickLabel = tapToContinue, onClick = onContinue).verticalScroll(rememberScrollState()).padding(BrinkSpacing.gutter),
             verticalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                OnboardingMark(28.dp)
+                BrinkAppMark(28.dp)
                 Text(stringResource(R.string.brink_onboarding_brand), style = MaterialTheme.typography.titleSmall)
             }
             Column(Modifier.clearAndSetSemantics { contentDescription = script; heading() },
@@ -519,11 +587,10 @@ private fun OnboardingSuggestions(
     var loading by remember { mutableStateOf(true) }
     var searching by remember { mutableStateOf(false) }
     var results by remember { mutableStateOf(emptyList<Show>()) }
-    val context = LocalContext.current
-    LaunchedEffect(model, selectedTopics, reload) {
+    val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
+    LaunchedEffect(model, selectedTopics, reload, offline) {
         loading = true
-        val network = context.getSystemService(android.net.ConnectivityManager::class.java)
-        if (network?.activeNetwork == null) {
+        if (offline) {
             loading = false
             return@LaunchedEffect
         }
@@ -537,10 +604,10 @@ private fun OnboardingSuggestions(
         }
         loading = false
     }
-    LaunchedEffect(query, reload) {
+    LaunchedEffect(query, reload, offline) {
         val term = query.trim()
         results = emptyList()
-        searching = term.length >= 2
+        searching = term.length >= 2 && !offline
         if (!searching) return@LaunchedEffect
         delay(300)
         results = try { model.searchOnboardingShows(term) }
@@ -575,8 +642,14 @@ private fun OnboardingSuggestions(
                     } })
             }
             if (query.trim().length >= 2) {
-                if (searching) item("search-progress") { LinearWavyProgressIndicator(Modifier.fillMaxWidth()) }
-                else if (results.isEmpty()) item("search-empty") { Text(stringResource(R.string.brink_onboarding_search_empty)) }
+                if (offline) item("search-offline") { BrinkOfflineState(stringResource(R.string.brink_empty_offline_onboarding), compact = true) }
+                else if (searching) item("search-progress") { LinearWavyProgressIndicator(Modifier.fillMaxWidth()) }
+                else if (results.isEmpty()) item("search-empty") {
+                    EmptyCollection(stringResource(R.string.brink_ui_no_results_a43619), stringResource(R.string.brink_ui_try_another_show_guest_or_topic_cb57d4),
+                        Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                        BrinkEmptyAction(stringResource(R.string.brink_onboarding_clear_search)) { query = "" }
+                    }
+                }
                 else item("search-results") {
                     OnboardingShelf(stringResource(R.string.brink_onboarding_results), results, followed, selected, enabled, onToggle)
                 }
@@ -589,12 +662,11 @@ private fun OnboardingSuggestions(
                 }
             }
             if (loading) item("suggestions-progress") { LinearWavyProgressIndicator(Modifier.fillMaxWidth()) }
-            if (leave) item("suggestions-empty") {
-                OnboardingTextAndAction(text = { modifier ->
-                    Text(stringResource(R.string.brink_onboarding_catalog_unavailable), modifier,
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }) {
-                    TextButton(onClick = { reload++ }, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_onboarding_retry)) }
+            if (leave && query.trim().length < 2) item("suggestions-empty") {
+                if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_onboarding), compact = true)
+                else EmptyCollection(stringResource(R.string.brink_empty_onboarding_unavailable),
+                    stringResource(R.string.brink_empty_onboarding_support), Icons.Default.Podcasts, compact = true) {
+                    BrinkEmptyAction(stringResource(R.string.brink_onboarding_retry), Icons.Default.Refresh) { reload++ }
                 }
             }
         }
@@ -693,7 +765,7 @@ private fun OnboardingSetup(library: BrinkState, decorative: Boolean, onDone: ()
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(192.dp), contentAlignment = Alignment.Center) {
-            OnboardingMark()
+            BrinkAppMark()
             covers.forEachIndexed { index, show ->
                 val angle = 2.0 * kotlin.math.PI * index / covers.size
                 OnboardingCover(show, Modifier.size(44.dp).graphicsLayer {
@@ -723,7 +795,7 @@ private fun OnboardingCover(show: Show, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun OnboardingMark(size: Dp = 84.dp) {
+internal fun BrinkAppMark(size: Dp = 84.dp) {
     // The launcher icon's own layers, showing what a launcher shows: the middle 72 dp of the 108 dp canvas.
     Box(Modifier.size(size).clip(RoundedCornerShape(size * .225f)), contentAlignment = Alignment.Center) {
         Image(painterResource(R.drawable.ic_launcher_background), null, Modifier.requiredSize(size * 1.5f))
@@ -764,5 +836,5 @@ internal fun OnboardingActions(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun OnboardingContinue(label: String = stringResource(R.string.brink_ui_continue_31fbef), enabled: Boolean = true, onClick: () -> Unit) {
-    PrimaryAction(label, Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth(), enabled, onClick)
+    PrimaryAction(label, Icons.AutoMirrored.Filled.ArrowForward, Modifier.fillMaxWidth(), enabled, onClick = onClick)
 }

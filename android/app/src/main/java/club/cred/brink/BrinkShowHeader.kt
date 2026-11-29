@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -37,7 +38,8 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun BrinkShowHeader(show: Show, onShowDetails: () -> Unit, actions: @Composable () -> Unit) {
-    BrinkArtworkDetailHeader(show.artwork, show.artworkUrl, artworkDescription = show.title, showPlaceholder = true) { modifier, sideBySide ->
+    BrinkArtworkDetailHeader(show.artwork, show.artworkUrl, artworkDescription = show.title,
+        showPlaceholder = true, sharedShowId = show.id) { modifier, sideBySide ->
         BrinkShowIdentity(show, modifier, sideBySide, onShowDetails, actions)
     }
 }
@@ -69,7 +71,7 @@ internal fun brinkArtworkDetailCoverWidth(width: Dp, height: Dp, fontScale: Floa
 @Composable
 internal fun BrinkArtworkDetailHeader(artwork: Int, artworkUrl: String, onArtworkClick: (() -> Unit)? = null,
     artworkDescription: String? = null, showPlaceholder: Boolean = false, wideAlignment: Alignment.Vertical = Alignment.CenterVertically,
-    identity: @Composable (Modifier, Boolean) -> Unit) {
+    sharedShowId: String? = null, loadingArtwork: Boolean = false, identity: @Composable (Modifier, Boolean) -> Unit) {
     val height = LocalConfiguration.current.screenHeightDp.dp
     val pageColor = MaterialTheme.colorScheme.background
     val topColor = LocalBrinkCoverTop.current ?: pageColor
@@ -78,22 +80,27 @@ internal fun BrinkArtworkDetailHeader(artwork: Int, artworkUrl: String, onArtwor
         val paneCover = brinkArtworkDetailCoverWidth(maxWidth, height, LocalDensity.current.fontScale)
         val coverWidth = paneCover ?: maxWidth
         val decodeSizePx = if (constrained) with(LocalDensity.current) { coverWidth.roundToPx().coerceIn(1, 640) } else null
+        val sharedCover = if (sharedShowId == null) Modifier else Modifier.brinkSharedShowArtwork(sharedShowId,
+            restingCorner = if (paneCover != null) 24.dp else 0.dp, flightCorner = 12.dp)
         if (paneCover != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.gutter, vertical = BrinkSpacing.large),
                 horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter), verticalAlignment = wideAlignment) {
-                Cover(artwork, artworkUrl = artworkUrl, size = coverWidth, onClick = onArtworkClick,
-                    modifier = Modifier.width(coverWidth).aspectRatio(1f), cornerRadius = 24.dp,
-                    contentScale = ContentScale.Fit, decodeSizePx = decodeSizePx, showPlaceholder = showPlaceholder)
+                if (loadingArtwork) BrinkSkeletonBlock(Modifier.size(coverWidth), MaterialTheme.shapes.extraLarge, artwork = true)
+                else Cover(artwork, artworkUrl = artworkUrl, size = coverWidth, onClick = onArtworkClick,
+                    modifier = sharedCover.width(coverWidth).aspectRatio(1f), cornerRadius = 24.dp,
+                    contentScale = ContentScale.Fit, decodeSizePx = decodeSizePx, showPlaceholder = showPlaceholder,
+                    holdPreviousArtwork = true)
                 identity(Modifier.weight(1f), true)
             }
         } else Column {
             Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
-                val coverModifier = Modifier.fillMaxSize().then(
+                val coverModifier = sharedCover.fillMaxSize().then(
                     if (artworkDescription == null) Modifier else Modifier.semantics { contentDescription = artworkDescription; heading() })
-                Cover(artwork, artworkUrl = artworkUrl, modifier = coverModifier, onClick = onArtworkClick,
+                if (loadingArtwork) BrinkSkeletonBlock(Modifier.matchParentSize(), RectangleShape, artwork = true)
+                else Cover(artwork, artworkUrl = artworkUrl, modifier = coverModifier, onClick = onArtworkClick,
                     size = coverWidth, cornerRadius = 0.dp, contentScale = ContentScale.Crop, decodeSizePx = decodeSizePx,
-                    showPlaceholder = showPlaceholder)
-                Spacer(Modifier.matchParentSize().drawWithCache {
+                    showPlaceholder = showPlaceholder, holdPreviousArtwork = true)
+                if (!loadingArtwork) Spacer(Modifier.matchParentSize().drawWithCache {
                     val fade = Brush.verticalGradient(
                         0f to topColor, .025f to topColor.copy(alpha = .35f), .05f to topColor.copy(alpha = 0f),
                         .95f to pageColor.copy(alpha = 0f), .975f to pageColor.copy(alpha = .35f), 1f to pageColor,

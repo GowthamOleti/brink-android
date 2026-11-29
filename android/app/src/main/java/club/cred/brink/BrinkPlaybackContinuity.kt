@@ -138,11 +138,19 @@ internal class BrinkAutoPlaySelector(context: Context) {
         nextFrom(continuationSource(source, currentId), currentId, checkActive)
 
     internal fun continuationSource(source: BrinkAutoPlaySource, currentId: String?): BrinkAutoPlaySource {
+        // A deleted playlist is stale too: autoplay stopped silently after the playlist it came from was deleted.
         val stale = source == BrinkAutoPlaySource.None ||
-            source is BrinkAutoPlaySource.Show && !BrinkCatalogStore.containsShow(app, source.id)
+            source is BrinkAutoPlaySource.Show && !BrinkCatalogStore.containsShow(app, source.id) ||
+            source is BrinkAutoPlaySource.Playlist && !playlistExists(source.id) ||
+            source is BrinkAutoPlaySource.Smart && BrinkCollectionsStore(app).snapshot().smartPlaylists.none { it.id == source.id }
         if (!stale || currentId == null) return source
         val show = BrinkCatalogStore.preview(app, currentId)?.showId?.takeIf { BrinkCatalogStore.containsShow(app, it) }
         return show?.let(BrinkAutoPlaySource::Show) ?: source
+    }
+
+    private fun playlistExists(id: String): Boolean {
+        val rows = JSONArray(BrinkStorage.preferences(app, "brink-native").getString("playlists", "[]"))
+        return (0 until rows.length()).any { rows.getJSONObject(it).optString("id") == id }
     }
 
     private fun nextFrom(source: BrinkAutoPlaySource, currentId: String?, checkActive: () -> Unit): Episode? {
@@ -174,9 +182,11 @@ internal class BrinkAutoPlaySelector(context: Context) {
             is BrinkAutoPlaySource.Smart -> {
                 val collections = BrinkCollectionsStore(app).snapshot()
                 val smart = collections.smartPlaylists.firstOrNull { it.id == source.id } ?: return null
-                // Treat the just-finished episode as unplayed so it keeps its place in the ordering.
+                // Treat the just-finished episode as unplayed so it keeps its place in the ordering. Its completion saved
+                // the end position, which also made it "in progress", so an Unplayed playlist dropped it and autoplay
+                // restarted from the top of the list.
                 val ctx = BrinkSmartPlaylistContext(native.getStringSet("followed", emptySet()).orEmpty(), collections.folders,
-                    completed - setOfNotNull(currentId), progress.resumes.filterValues { it.positionMs > 0 }.keys, downloadRows.keys,
+                    completed - setOfNotNull(currentId), progress.resumes.filterValues { it.positionMs > 0 }.keys - setOfNotNull(currentId), downloadRows.keys,
                     liked, System.currentTimeMillis(), archived)
                 val all = sequence {
                     var offset = 0

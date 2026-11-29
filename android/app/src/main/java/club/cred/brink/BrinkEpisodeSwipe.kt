@@ -12,6 +12,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -25,8 +29,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-/** One swipe tray button. The first action on each side also runs on a full swipe. */
-internal data class BrinkSwipeAction(val label: String, val icon: ImageVector, val run: () -> Unit)
+/**
+ * One swipe tray button. The first action on each side also runs on a full swipe. A [dismisses] action removes the
+ * row (archive): the row stays swiped away until the list drops it instead of springing back first.
+ */
+internal data class BrinkSwipeAction(val label: String, val icon: ImageVector, val dismisses: Boolean = false, val run: () -> Unit)
 
 internal enum class BrinkSwipeTray { EndCommit, EndOpen, Closed, StartOpen, StartCommit }
 
@@ -45,7 +52,9 @@ internal object BrinkSwipeTrayPolicy {
  * (connection, bulk work, selection, an Up Next drag) must not rebuild the row and drop its state. */
 @Composable
 internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
-    leading: List<BrinkSwipeAction>, trailing: List<BrinkSwipeAction>, content: @Composable () -> Unit) {
+    leading: List<BrinkSwipeAction>, trailing: List<BrinkSwipeAction>, shape: Shape = RectangleShape,
+    containerColor: Color = MaterialTheme.colorScheme.surface,
+    content: @Composable () -> Unit) {
     val active = enabled && (leading.isNotEmpty() || trailing.isNotEmpty())
     key(episodeId, epoch) {
         val feedback = LocalBrinkFeedback.current
@@ -66,13 +75,28 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
             state.updateAnchors(DraggableAnchors { anchors.forEach { (value, position) -> value at position } })
         }
         LaunchedEffect(leading.size, trailing.size, buttonWidth) { applyAnchors() }
-        LaunchedEffect(active) { if (!active && state.currentValue != BrinkSwipeTray.Closed) state.animateTo(BrinkSwipeTray.Closed) }
+        // Archiving waits for its write before the row leaves the list. Closing at once sprang the row back, then
+        // the bulk-work flag disabled every row, then the row vanished. A dismissing row stays out of view instead;
+        // if the list keeps it (the write failed or was refused), it comes back after a few seconds.
+        var dismissing by remember { mutableStateOf(false) }
+        LaunchedEffect(dismissing) {
+            if (!dismissing) return@LaunchedEffect
+            kotlinx.coroutines.delay(4_000)
+            dismissing = false
+            state.animateTo(BrinkSwipeTray.Closed)
+        }
+        LaunchedEffect(active) { if (!active && !dismissing && state.currentValue != BrinkSwipeTray.Closed) state.animateTo(BrinkSwipeTray.Closed) }
         fun close() { scope.launch { state.animateTo(BrinkSwipeTray.Closed) } }
         fun run(action: BrinkSwipeAction) {
             if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) { close(); return }
-            feedback(BrinkHaptic.Confirm); action.run(); close()
+            feedback(BrinkHaptic.Confirm); action.run()
+            if (!action.dismisses) { close(); return }
+            dismissing = true
+            val out = if (action in latestLeading) BrinkSwipeTray.StartCommit else BrinkSwipeTray.EndCommit
+            if (state.currentValue != out) scope.launch { state.animateTo(out) }
         }
         LaunchedEffect(state.settledValue) {
+            if (dismissing) return@LaunchedEffect
             when (state.settledValue) {
                 BrinkSwipeTray.StartCommit -> latestLeading.firstOrNull()?.let(::run) ?: close()
                 BrinkSwipeTray.EndCommit -> latestTrailing.firstOrNull()?.let(::run) ?: close()
@@ -97,7 +121,8 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
             // Tray buttons sit behind the row; leading actions on the start edge, trailing on the end.
             val showingLeading = side > 0
             val actions = if (showingLeading) leading else trailing
-            if (active && side != 0 && actions.isNotEmpty()) Row(Modifier.matchParentSize()
+            // A dismissing row keeps its tray behind it while bulk work disables swiping, rather than leaving a gap.
+            if ((active || dismissing) && side != 0 && actions.isNotEmpty()) Row(Modifier.matchParentSize().clip(shape)
                 .background(if (showingLeading) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh),
                 horizontalArrangement = if (showingLeading) Arrangement.Start else Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 (if (full) actions.take(1) else actions).forEach { action ->
@@ -118,7 +143,7 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                 }
                 .anchoredDraggable(state = state, reverseDirection = rtl, orientation = Orientation.Horizontal, enabled = active,
                     flingBehavior = AnchoredDraggableDefaults.flingBehavior(state, positionalThreshold = { distance -> distance * .5f }))
-                .then(if (active) Modifier.background(MaterialTheme.colorScheme.surface) else Modifier)) { content() }
+                .then(if (active) Modifier.background(containerColor, shape) else Modifier)) { content() }
         }
     }
 }

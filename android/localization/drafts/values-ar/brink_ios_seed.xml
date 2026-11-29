@@ -18,14 +18,14 @@
     <string name="brink_inbox_released_today">صدرت اليوم</string>
     <string name="brink_library_add_suggested">إضافة المجلدات المقترحة</string>
     <string name="brink_library_caught_up">لقد استمعت إلى كل شيء</string>
-    <string name="brink_library_compact_shelf">رف مُصغّر</string>
+    <string name="brink_library_compact_grid">شبكة مضغوطة</string>
     <string name="brink_library_create_folder">إنشاء مجلد</string>
     <string name="brink_library_default_view">العرض الافتراضي</string>
     <string name="brink_library_display_options">خيارات تنسيق البودكاست والترتيب والشارات</string>
     <string name="brink_library_edit_folder">تحرير المجلد</string>
     <string name="brink_library_empty_folder">لا توجد برامج في هذا المجلد</string>
     <string name="brink_library_hide_played">إخفاء البرامج المُشغَّلة</string>
-    <string name="brink_library_large_shelf">رف كبير</string>
+    <string name="brink_library_large_grid">شبكة كبيرة</string>
     <string name="brink_library_liked">الإعجابات</string>
     <string name="brink_library_no_folders">لا توجد مجلدات بعد</string>
     <string name="brink_library_no_follows">لا توجد برامج تتابعها</string>
@@ -34,7 +34,6 @@
     <string name="brink_library_reorder_shows">إعادة ترتيب البرامج</string>
     <string name="brink_library_selected">محددة</string>
     <string name="brink_library_share_shows">مشاركة البرامج</string>
-    <string name="brink_library_shelf">الرف</string>
     <string name="brink_library_show_played">إظهار البرامج المُشغَّلة</string>
     <string name="brink_library_sort_by">الترتيب حسب</string>
     <string name="brink_link_apple_signed_in">تم تسجيل الدخول باستخدام Apple</string>
@@ -62,7 +61,6 @@
     <string name="brink_onboarding_topics_detail">اضغط على الموضوعات التي تشبهك. يواصل Brink التعلّم أثناء استماعك.</string>
     <string name="brink_open_show">فتح البرنامج</string>
     <string name="brink_player_episode_notes">ملاحظات الحلقة</string>
-    <string name="brink_player_settings_audio">الصوت</string>
     <string name="brink_player_strip">شريط المشغّل</string>
     <string name="brink_profile_listened_for">لقد استمعت لمدة</string>
     <string name="brink_profile_view_stats">عرض إحصاءات الاستماع</string>

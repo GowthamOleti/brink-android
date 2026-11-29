@@ -114,8 +114,8 @@ internal fun BrinkBottomChrome(
     var tabsPixels by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val travel = with(density) { 12.dp.toPx() }
-    var expandedPixels by remember(episode != null) { mutableIntStateOf(0) }
-    val expandedHeight = if (expandedPixels > 0) with(density) { expandedPixels.toDp() } else if (episode != null) 168.dp else 88.dp
+    var expandedPixels by remember(episode != null) { mutableIntStateOf(-1) }
+    val expandedHeight = if (expandedPixels >= 0) with(density) { expandedPixels.toDp() } else if (episode != null) 168.dp else 88.dp
     // Expanded space is reserved immediately on expansion and retained until collapse settles.
     // Unlike animateContentSize, this does not invalidate every page's bottom padding per frame.
     // Stagger opacity within the same native transition: the outgoing player leads,
@@ -125,7 +125,7 @@ internal fun BrinkBottomChrome(
     val height = if (reserveExpanded) expandedHeight else compactHeight
     val expandedTravel = with(density) { brinkBottomChromeTravel(expandedHeight.toPx(), compactHeight.toPx()) }
     val select: (Int) -> Unit = { index -> state.expand(); onSelectTab(index) }
-    Box(modifier.fillMaxWidth().navigationBarsPadding().height(height)) {
+    Box(modifier.fillMaxWidth().height(height)) {
         if (!transition.currentState || !transition.targetState) {
             Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().wrapContentHeight(Alignment.Bottom, unbounded = true)
                 .onSizeChanged { if (expandedPixels != it.height) expandedPixels = it.height }

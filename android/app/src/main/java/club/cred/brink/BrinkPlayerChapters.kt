@@ -11,6 +11,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Segment
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,6 +24,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 
 private fun chapterSource(episode: Episode, state: BrinkState): List<Chapter> =
@@ -98,11 +100,14 @@ internal fun BrinkChapterNavigation(episode: Episode, state: BrinkState, model: 
             progress = elapsed, chapter = progress.previous, colors = colors) {
             progress.previous?.let { feedback(BrinkHaptic.Selection); model.seek(it.startMs) }
         }
+        // Read here, not inside semantics, so playback ticks never re-run a detached button's semantics (see BrinkUpNext).
+        val chapterState = if (progress.current != null) "Chapter ${progress.index + 1} of ${timeline.chapters.size}" else "Open chapters"
         TextButton(onClick = { feedback(BrinkHaptic.Press); sheet = true }, modifier = Modifier.weight(1f)
-            .semantics { stateDescription = if (progress.current != null) "Chapter ${progress.index + 1} of ${timeline.chapters.size}" else "Open chapters" }) {
+            .semantics { stateDescription = chapterState }) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(title, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center,
-                    maxLines = 2, overflow = TextOverflow.Ellipsis)
+                BrinkChangingText(title,
+                    style = MaterialTheme.typography.titleLarge.copy(color = MaterialTheme.colorScheme.onSurface, textAlign = TextAlign.Center),
+                    alignment = Alignment.Center, maxLines = 2, order = progress.index.toLong())
                 Text(when {
                     error != null -> "Chapters unavailable · retry"
                     loading && timeline.chapters.isEmpty() -> "Loading chapters…"
@@ -141,6 +146,7 @@ private fun ChapterArrow(previous: Boolean, enabled: Boolean, progress: () -> Fl
 @Composable
 internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model: BrinkViewModel, onDismiss: () -> Unit) {
     BrinkPlayerChapterLoader(episode, state, model)
+    val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
     val source = chapterSource(episode, state)
     val duration = chapterDuration(episode, state)
     val timeline = remember(source, duration) { BrinkChapterTimeline(source, duration) }
@@ -186,14 +192,13 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
             LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                if (loading) item(key = "loading") {
-                    Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        BrinkInlineLoadingIndicator(); Text(stringResource(R.string.brink_ui_loading_chapters_487177))
-                    }
+                if (loading && timeline.chapters.isEmpty()) item(key = "loading") {
+                    BrinkRowSkeletons(artworkSize = 24.dp, trailing = true)
                 }
                 if (error != null) item(key = "error") {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (offline) BrinkOfflineState(stringResource(R.string.brink_empty_offline_chapters),
+                        hasContent = timeline.chapters.isNotEmpty(), compact = true)
+                    else Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(error, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); model.loadChapters(episode) }, shapes = ButtonDefaults.shapes()) {
                             Icon(Icons.Default.Refresh, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_retry_942087))
@@ -201,8 +206,9 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                     }
                 }
                 if (!loading && error == null && timeline.chapters.isEmpty()) item(key = "empty") {
-                    Text(stringResource(R.string.brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f),
-                        Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    EmptyCollection(stringResource(R.string.brink_ui_no_chapters_provided_1d1580),
+                        stringResource(R.string.brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f),
+                        Icons.Default.Segment, compact = true)
                 }
                 itemsIndexed(timeline.chapters, key = { _, chapter -> chapter.startMs }) { index, chapter ->
                     ListItem(selected = index == progress.index,

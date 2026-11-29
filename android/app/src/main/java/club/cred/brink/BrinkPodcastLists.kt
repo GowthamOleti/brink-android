@@ -46,7 +46,7 @@ internal fun BrinkPodcastListShareSheet(shows: List<Show>, initialTitle: String,
         if (matches.size > limit) item { TextButton(onClick = { limit += 80 }) { Text(stringResource(R.string.brink_ui_load_more_podcasts_1e4816)) } }
         item { Button(onClick = { model.sharePodcastList(shows.filter { it.id in selected }.map { it.id }, title.trim()); dismiss() },
             enabled = selected.isNotEmpty() && title.isNotBlank() && state.loaded && !state.restoring && !state.sharing,
-            modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) { Text("Share ${selected.size} podcasts") } }
+            modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_label_share_podcasts, selected.size)) } }
     }
 }
 

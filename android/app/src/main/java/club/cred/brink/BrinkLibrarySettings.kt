@@ -6,6 +6,7 @@ import org.json.JSONObject
 import java.util.Locale
 
 enum class BrinkLibraryLayout(val label: String) { LargeGrid("Large grid"), SmallGrid("Small grid"), List("List") }
+// Shelf is the serialized name for the Shows view in preferences and portable backups.
 enum class BrinkLibraryPresentation { Folders, Shelf }
 enum class BrinkLibrarySort(val label: String) {
     Name("Name"), LatestRelease("Latest release"), RecentlyPlayed("Recently played"), DateFollowed("Date followed"), Custom("Custom order")
@@ -187,6 +188,8 @@ internal data class BrinkLibraryShowFacts(
     val latestRelease: Long, val lastPlayed: Long, val unplayed: Int, val newestUnplayed: Boolean, val unfinished: Int = 0,
 )
 
+internal data class BrinkGenreFolder(val key: String?, val name: String?, val shows: List<Show>)
+
 internal object BrinkLibraryPolicy {
     fun hasFewFollowedShows(followed: Set<String>): Boolean =
         (followed.size - if ("local-files" in followed) 1 else 0) in 1..3
@@ -249,20 +252,29 @@ internal object BrinkLibraryPolicy {
         val keptIds = kept.toHashSet()
         return kept + followedInOrder.filterNot(keptIds::contains)
     }
-    /** Local suggested folders: categories shared by at least two unfiled followed shows. */
-    fun suggestedFolders(shows: List<Show>, followed: Set<String>, folders: List<BrinkFolder>): List<Pair<String, List<String>>> {
-        val filed = folders.flatMap { it.showIds }.toSet()
-        val names = folders.map { it.name.lowercase(Locale.ROOT) }.toSet()
-        return shows.asSequence().filter { it.id in followed && it.id !in filed && it.id != "local-files" }
-            .mapNotNull { show -> show.category.split('/', ',', '&').firstOrNull()?.trim()?.takeIf { it.length in 2..40 }?.let { it to show.id } }
-            .groupBy({ it.first }, { it.second }).filter { (name, ids) -> ids.size >= 2 && name.lowercase(Locale.ROOT) !in names }
-            .toList().sortedWith(compareByDescending<Pair<String, List<String>>> { it.second.size }.thenBy { it.first }).take(8)
+    /** Custom assignments take precedence. Each remaining show belongs to its primary genre. */
+    fun automaticFolders(followed: List<Show>, folders: List<BrinkFolder>): List<BrinkGenreFolder> {
+        val filed = folders.flatMapTo(HashSet()) { it.showIds }
+        val groups = HashMap<String?, Pair<String?, MutableList<Show>>>()
+        for (show in followed) {
+            if (show.id in filed || show.id == "local-files") continue
+            val genre = show.genres.firstNotNullOfOrNull(BrinkShowGenres::label)
+                ?: BrinkShowGenres.label(show.category.substringBefore('/'))
+            val key = genre?.lowercase(Locale.ROOT)
+            groups.getOrPut(key) { genre to mutableListOf() }.second.add(show)
+        }
+        return groups.map { (key, group) -> BrinkGenreFolder(key, group.first, group.second) }
+            .sortedWith(compareBy<BrinkGenreFolder> { it.key == null }.thenBy { it.key })
     }
 }
 
 /** Apple directory storefronts offered in Settings; blank means the device region. */
 internal object BrinkRegions {
-    val codes = listOf("au", "br", "ca", "de", "es", "fr", "gb", "id", "ie", "in", "it", "jp", "kr", "mx", "nl", "nz", "ph", "pl", "pt", "se", "sg", "tr", "us", "za")
+    val codes = listOf(
+        "ar", "au", "br", "ca", "cn", "de", "dk", "es", "fi", "fr", "gb", "id", "ie", "il", "in", "it",
+        "jp", "kr", "mx", "my", "nl", "no", "nz", "ph", "pl", "pt", "ru", "sa", "se", "sg", "th", "tr",
+        "tw", "ua", "us", "vn", "za",
+    )
     fun label(code: String): String = if (code.isEmpty()) "Device region" else Locale("", code.uppercase(Locale.ROOT)).displayCountry.ifBlank { code.uppercase(Locale.ROOT) }
 }
 

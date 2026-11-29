@@ -26,6 +26,8 @@
     <application
         android:name=".BrinkApplication"
         android:allowBackup="true"
+        android:backupAgent=".BrinkBackupAgent"
+        android:fullBackupOnly="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -150,6 +152,12 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="brink" android:host="episode" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="brink" android:host="apple-sign-in" />
             </intent-filter>
         </activity>
         <!-- Launcher icons (Pocket Casts app icons). Exactly one alias is enabled; the activity itself has no launcher entry. -->

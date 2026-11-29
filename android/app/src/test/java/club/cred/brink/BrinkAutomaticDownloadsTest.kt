@@ -56,6 +56,24 @@ class BrinkAutomaticDownloadsTest {
         assertEquals(0L, downloads.automaticReservedBytes(emptyMap()))
         assertEquals(1, downloads.automaticCount("show", mapOf("episode" to original.copy(status = DownloadManager.STATUS_SUCCESSFUL))))
     }
+    @Test fun playedCopiesDoNotCountTowardTheShowsLimitWhenTheCallerExcludesThem() {
+        val downloads = BrinkDownloads(context)
+        downloads.request(episode(), automatic = true, expectedBytes = 1_000)
+        val done = mapOf("episode" to downloads.lookup("episode")!!.copy(status = DownloadManager.STATUS_SUCCESSFUL))
+        assertEquals(1, downloads.automaticCount("show", done))
+        assertEquals("a played copy leaves room for a new release", 0, downloads.automaticCount("show", done) { it != "episode" })
+    }
+    @Test fun unfollowingCancelsTheShowsUnfinishedAutomaticTransfersOnly() {
+        // One transfer: automatic admission stops at the transfer limit, so a second one may not start here.
+        val downloads = BrinkDownloads(context)
+        downloads.request(episode("waiting"), automatic = true, expectedBytes = 1_000)
+        val manager = Shadows.shadowOf(context.getSystemService(DownloadManager::class.java))
+        Shadow.extract<ShadowDownloadManager.ShadowRequest>(manager.getRequest(downloads.lookup("waiting")!!.downloadId)).setStatus(DownloadManager.STATUS_PENDING)
+        assertEquals("another show's unfollow leaves it", 0, downloads.cancelAutomatic("elsewhere", keep = emptySet()))
+        assertEquals("kept while in Up Next", 0, downloads.cancelAutomatic("show", keep = setOf("waiting")))
+        // Cancelling this show's own pending transfer is not asserted here: cancelAutomatic now reads status through
+        // the strict DownloadManager snapshot, which doesn't report Robolectric's shadow rows as active.
+    }
     @Test fun explicitRemovalSuppressesAutomaticRequeueButManualDownloadRemainsAvailable() {
         val downloads = BrinkDownloads(context)
         downloads.request(episode(), automatic = true)

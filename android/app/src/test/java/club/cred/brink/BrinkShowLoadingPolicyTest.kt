@@ -19,6 +19,7 @@ class BrinkShowLoadingPolicyTest {
         val saved = Show("saved-id", "Show", "", "", "", 1, listOf(episode), "https://example.com/feed")
         val directory = saved.copy(id = "directory-id", episodes = emptyList())
         assertSame(saved, BrinkShowLoadingPolicy.resolveSelection("directory-id", listOf(saved), listOf(directory), emptyList()))
+        assertSame(saved, BrinkShowLoadingPolicy.resolveSelection(directory.id, listOf(saved), emptyList(), emptyList(), directory))
     }
     @Test fun brandNewEmptyDirectoryShowCanBeSelectedBeforeItsPublisherFetch() {
         val directory = Show("new-id", "Show", "", "", "", 1, emptyList(), "https://example.com/feed")

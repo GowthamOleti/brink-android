@@ -5,14 +5,14 @@ import androidx.compose.ui.res.stringResource
 
 import android.graphics.Bitmap
 import android.graphics.Paint
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -26,13 +26,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextMotion
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import java.time.LocalDate
+import kotlinx.coroutines.CancellationException
 
 internal fun brinkDuration(ms: Long): String {
     val minutes = ms.coerceAtLeast(0) / 60_000
@@ -45,137 +50,210 @@ internal fun brinkDuration(ms: Long): String {
     }
 }
 
-/** Profile → Listening stats: totals, time saved, last 30 days and this year's top shows, in M3 Expressive shapes. */
+/** Profile → Listening stats, with a separate yearly recap and share card. */
 @Composable
 internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit) {
     var refresh by remember { mutableIntStateOf(0) }
     var recap by rememberSaveable { mutableStateOf(false) }
     var thisYear by rememberSaveable { mutableStateOf(true) }
-    var confirmReset by remember { mutableStateOf(false) }
-    val stats by produceState<BrinkListeningStats?>(null, refresh) { value = runCatching { model.listeningStats() }.getOrNull() }
+    var confirmReset by rememberSaveable { mutableStateOf(false) }
+    // The last stats seed the next visit and stay up while they are recalculated (a reset clears them first).
+    val statsMemory = BrinkPageMemory.key("stats")
+    val result by produceState(BrinkPageMemory.get<Result<BrinkListeningStats>>(statsMemory), refresh, state.restoring) {
+        // Retry and reset clear first; only a plain visit keeps the last stats up.
+        if (state.restoring || refresh > 0) value = null
+        if (state.restoring) return@produceState
+        value = try { Result.success(model.listeningStats()).also { BrinkPageMemory.remember(statsMemory, it) } }
+        catch (cancelled: CancellationException) { throw cancelled }
+        catch (failure: Exception) { Result.failure(failure) }
+    }
+    val stats = result?.getOrNull()
     val titles = remember(state.shows) { state.shows.associate { it.id to it.title } }
     androidx.activity.compose.BackHandler { if (recap) recap = false else onBack() }
     val year = LocalDate.now().year
     val yearly = remember(stats, year) { stats?.let { BrinkListeningStatsPolicy.recap(it, year) } }
     val listState = rememberLazyListState()
     val recapListState = rememberLazyListState()
-    LazyColumn(Modifier.fillMaxSize(), state = if (recap) recapListState else listState,
-        contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large,
-            top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter),
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-        item(key = "stats-toolbar") {
-            BrinkDetailTopBar(if (recap) "Your $year in podcasts" else brinkUiLabel("Listening stats"),
-                onBack = if (recap) ({ recap = false }) else onBack)
-        }
-        val value = stats
-        if (value == null || yearly == null) {
-            item { Box(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.section), contentAlignment = Alignment.Center) {
-                BrinkControlLoadingIndicator(MaterialTheme.colorScheme.primary, size = 56.dp)
-            } }
-            return@LazyColumn
-        }
-        if (recap) {
-            item(key = "stats-recap") { BrinkRecap(value, titles, model) { recap = false } }
-            return@LazyColumn
-        }
-        item(key = "stats-range") {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                SegmentedButton(
-                    selected = thisYear, onClick = { thisYear = true },
-                    shape = SegmentedButtonDefaults.itemShape(0, 2), label = { Text(stringResource(R.string.brink_stats_this_year)) },
-                )
-                SegmentedButton(
-                    selected = !thisYear, onClick = { thisYear = false },
-                    shape = SegmentedButtonDefaults.itemShape(1, 2), label = { Text(stringResource(R.string.brink_stats_all_time)) },
-                )
+    val enabled = state.loaded && !state.restoring && !state.loadFailed
+    CompositionLocalProvider(LocalBrinkSettingsAccents provides true) {
+        BrinkSubpageTransition(recap, depth = { if (it) 1 else 0 }, label = "Listening recap") { showingRecap ->
+            LazyColumn(Modifier.fillMaxSize(), state = if (showingRecap) recapListState else listState,
+                contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large,
+                    top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+                item(key = "stats-toolbar") {
+                    BrinkPageHeader(if (showingRecap) "Your $year in podcasts" else brinkUiLabel("Listening stats"),
+                        onBack = if (showingRecap) ({ recap = false }) else onBack)
+                }
+                if (!showingRecap) item(key = "stats-range") { BrinkStatsRange(thisYear) { thisYear = it } }
+                if (stats == null || yearly == null) {
+                    item(key = "stats-loading") {
+                        if (result?.isFailure == true) {
+                            Column(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.section), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(stringResource(R.string.brink_stats_load_failed))
+                                TextButton(onClick = { refresh++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                            }
+                        } else BrinkStatsSkeleton()
+                    }
+                    return@LazyColumn
+                }
+                if (showingRecap) {
+                    item(key = "stats-recap") { BrinkRecap(yearly, titles, model) { recap = false } }
+                    return@LazyColumn
+                }
+                val scope = year.takeIf { thisYear }
+                item(key = "stats-hero") {
+                    BrinkStatsHero(if (thisYear) yearly.listenedMs else stats.listenedMs, stats.since.takeUnless { thisYear })
+                }
+                item(key = "stats-highlights") {
+                    BrinkStatsHighlights(stats, state.followed.count { it != "local-files" }, scope)
+                }
+                item(key = "stats-activity") { BrinkStatsLastDays(stats, scope) }
+                if (yearly.topShows.isNotEmpty()) item(key = "stats-shows") {
+                    BrinkStatsTopShows(stringResource(R.string.brink_ui_top_shows_this_year_400ee3), yearly.topShows, titles)
+                }
+                if (!thisYear) item(key = "stats-saved") { BrinkStatsTimeSaved(stats) }
+                item(key = "stats-actions") {
+                    val (container, ink) = brinkPastelPair(3)
+                    val feedback = LocalBrinkFeedback.current
+                    FilledTonalButton(onClick = { feedback(BrinkHaptic.Press); recap = true }, shapes = ButtonDefaults.shapes(),
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                        colors = ButtonDefaults.filledTonalButtonColors(containerColor = container, contentColor = ink)) {
+                        Icon(Icons.Default.AutoAwesome, null)
+                        Spacer(Modifier.width(BrinkSpacing.medium))
+                        Text(brinkUiLabel("Your year"), style = MaterialTheme.typography.titleSmallEmphasized)
+                    }
+                }
+                item(key = "stats-recording") {
+                    BrinkSettingsSection(stringResource(R.string.brink_ui_recording_80e8dd), bottomSpacing = 0.dp) {
+                        BrinkSettingsSwitch(stringResource(R.string.brink_ui_record_detailed_listening_stats_b548fc),
+                            stringResource(R.string.brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00),
+                            state.librarySettings.collectDetailedStats, enabled) { collect ->
+                            model.updateLibrarySettings { it.copy(collectDetailedStats = collect) }
+                        }
+                        BrinkSettingsAction(stringResource(R.string.brink_ui_reset_listening_stats_a6dc4f), "", Icons.Default.RestartAlt, enabled) {
+                            confirmReset = true
+                        }
+                    }
+                }
+                item(key = "stats-about") {
+                    Text(stringResource(R.string.brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
-        val scope = year.takeIf { thisYear }
-        item(key = "stats-hero") {
-            BrinkStatsHero(if (thisYear) yearly.listenedMs else value.listenedMs, value.since.takeUnless { thisYear })
-        }
-        item(key = "stats-highlights") {
-            BrinkStatsHighlights(value, state.followed.count { it != "local-files" }, scope)
-        }
-        item(key = "stats-activity") { BrinkStatsLastDays(value, scope) }
-        if (yearly.topShows.isNotEmpty()) item(key = "stats-shows") {
-            BrinkSettingsSection(stringResource(R.string.brink_ui_top_shows_this_year_400ee3), bottomSpacing = 0.dp) {
-                BrinkStatsTopShows(yearly.topShows, titles)
-            }
-        }
-        if (!thisYear) item(key = "stats-saved") { BrinkStatsTimeSaved(value) }
-        item(key = "stats-actions") {
-            BrinkStatsActions(
-                BrinkStatsAction("Reset", Icons.Default.RestartAlt) { confirmReset = true },
-                BrinkStatsAction("Your year", Icons.Default.AutoAwesome) { recap = true },
-            )
-        }
-        item(key = "stats-recording") { BrinkSettingsSection(stringResource(R.string.brink_ui_recording_80e8dd), bottomSpacing = 0.dp) {
-            BrinkSettingsSwitch(stringResource(R.string.brink_ui_record_detailed_listening_stats_b548fc), stringResource(R.string.brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00),
-                state.librarySettings.collectDetailedStats, state.loaded && !state.restoring && !state.loadFailed) { enabled ->
-                model.updateLibrarySettings { it.copy(collectDetailedStats = enabled) }
-            }
-        } }
-        item(key = "stats-about") { Text(stringResource(R.string.brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25),
-            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
-    if (confirmReset) BrinkAlertDialog(onDismissRequest = { confirmReset = false }, title = { Text(stringResource(R.string.brink_ui_reset_listening_stats_a6dc4f)) },
+    if (confirmReset) BrinkAlertDialog(onDismissRequest = { confirmReset = false },
+        title = { Text(stringResource(R.string.brink_ui_reset_listening_stats_a6dc4f)) },
         text = { Text(stringResource(R.string.brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de)) },
-        confirmButton = { TextButton(onClick = { confirmReset = false; model.resetListeningStats(); refresh++ }) { Text(stringResource(R.string.brink_ui_reset_daee76)) } },
+        confirmButton = {
+            TextButton(enabled = enabled, onClick = { confirmReset = false; model.resetListeningStats(); refresh++ }) {
+                Text(stringResource(R.string.brink_ui_reset_daee76))
+            }
+        },
         dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
-/** One-shot 0→1 entrance shared by bars and progress; settled immediately on low-RAM devices. */
 @Composable
-private fun rememberBrinkStatsEntrance(): Animatable<Float, AnimationVector1D> {
-    val animate = rememberBrinkDeviceProfile().decorativeEffects
-    val spec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
-    val value = remember { Animatable(if (animate) 0f else 1f) }
-    LaunchedEffect(animate) { if (animate) value.animateTo(1f, spec) }
-    return value
+private fun BrinkStatsRange(thisYear: Boolean, onChange: (Boolean) -> Unit) {
+    val (checkedColor, checkedInk) = brinkPastelPair(0)
+    val feedback = LocalBrinkFeedback.current
+    Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        listOf(true to R.string.brink_stats_this_year, false to R.string.brink_stats_all_time).forEach { (year, label) ->
+            val checked = year == thisYear
+            FilledTonalToggleButton(checked, onCheckedChange = {
+                if (!checked) {
+                    feedback(BrinkHaptic.Selection)
+                    onChange(year)
+                }
+            }, modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                shapes = FilledTonalToggleButtonDefaults.shapesFor(52.dp).copy(
+                    shape = if (year) ButtonGroupDefaults.connectedLeadingButtonShape else ButtonGroupDefaults.connectedTrailingButtonShape,
+                    pressedShape = if (year) ButtonGroupDefaults.connectedLeadingButtonPressShape else ButtonGroupDefaults.connectedTrailingButtonPressShape,
+                    checkedShape = CircleShape,
+                ), colors = FilledTonalToggleButtonDefaults.colors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    checkedContainerColor = checkedColor,
+                    checkedContentColor = checkedInk,
+                ), contentPadding = PaddingValues(horizontal = BrinkSpacing.medium, vertical = BrinkSpacing.small)) {
+                Text(stringResource(label), style = MaterialTheme.typography.titleSmallEmphasized, textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkStatsSkeleton() {
+    Column(Modifier.fillMaxWidth().brinkLoadingSemantics(), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
+        Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(BrinkSpacing.large)) {
+                val compact = maxWidth < 252.dp || LocalDensity.current.fontScale >= 1.35f
+                val metric: @Composable (Modifier) -> Unit = { modifier ->
+                    Column(modifier, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                        BrinkSkeletonLine(.58f, 14.dp)
+                        BrinkSkeletonBlock(Modifier.fillMaxWidth(.82f).height(56.dp))
+                        BrinkSkeletonLine(.66f, 10.dp)
+                    }
+                }
+                if (compact) Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                    BrinkSkeletonBlock(Modifier.size(56.dp), artwork = true)
+                    metric(Modifier.fillMaxWidth())
+                } else Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically) {
+                    metric(Modifier.weight(1f))
+                    BrinkSkeletonBlock(Modifier.size(92.dp), artwork = true)
+                }
+            }
+        }
+        BoxWithConstraints {
+            val tile: @Composable (Modifier) -> Unit = { modifier ->
+                Surface(modifier, shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    Column(Modifier.padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                        BrinkSkeletonBlock(Modifier.size(44.dp))
+                        BrinkSkeletonLine(.45f, 18.dp)
+                        BrinkSkeletonLine(.82f)
+                    }
+                }
+            }
+            if (maxWidth < 224.dp || LocalDensity.current.fontScale >= 1.4f) Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                repeat(2) { tile(Modifier.fillMaxWidth()) }
+            } else Row(horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                repeat(2) { tile(Modifier.weight(1f)) }
+            }
+        }
+    }
 }
 
 @Composable
 private fun BrinkStatsHero(listenedMs: Long, since: Long?) {
-    val (badge, ink) = brinkPastelPair(0)
-    Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                BrinkMorphingBadge(MaterialShapes.Circle, BrinkShapes.StatsHero, badge, size = 38.dp) {
-                    Icon(Icons.Default.Headphones, null, Modifier.size(20.dp), tint = ink)
-                }
-                Text(stringResource(R.string.brink_ui_listened_320591), style = MaterialTheme.typography.titleMediumEmphasized)
-            }
-            Text(brinkDuration(listenedMs), style = MaterialTheme.typography.displayMediumEmphasized)
-            if (since != null && since > 0) {
-                Text("Since ${java.text.DateFormat.getDateInstance().format(java.util.Date(since))}",
-                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
+    val caption = since?.takeIf { it > 0 }?.let {
+        stringResource(R.string.brink_stats_since, java.text.DateFormat.getDateInstance().format(java.util.Date(it)))
     }
+    BrinkListeningHero(stringResource(R.string.brink_design_listening_time), brinkDuration(listenedMs), caption,
+        Icons.Default.Headphones, BrinkShapes.StatsHero, accent = 0, valueOrder = listenedMs)
 }
 
 @Composable
 private fun BrinkStatsHighlights(stats: BrinkListeningStats, followedCount: Int, year: Int?) {
-    val values = listOfNotNull(
+    val values = listOf(
         Triple(followedCount.toString(), "Podcasts followed", Icons.Default.Podcasts),
         Triple(BrinkListeningStatsPolicy.daysListened(stats, year).toString(), "Days listened", Icons.Default.CalendarToday),
-        if (year == null) Triple(brinkDuration(stats.savedMs), "Time saved", Icons.Default.Timer) else null,
     )
     val tile: @Composable (Int, Modifier) -> Unit = { index, modifier ->
         val (value, label, icon) = values[index]
         val (color, ink) = brinkPastelPair(index + 1)
-        Surface(modifier, shape = MaterialTheme.shapes.large, color = color, contentColor = ink) {
+        val (badge, badgeInk) = brinkPastelPair(index + 3)
+        val shape = if (index == 0) MaterialShapes.Clover4Leaf else MaterialShapes.Cookie6Sided
+        Surface(modifier, shape = MaterialTheme.shapes.extraLarge, color = color, contentColor = ink) {
             Column(Modifier.padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
-                Icon(icon, null, Modifier.size(20.dp))
-                Text(value, style = MaterialTheme.typography.titleLargeEmphasized)
-                Text(brinkUiLabel(label), style = MaterialTheme.typography.labelMedium)
+                BrinkShapedIcon(icon, shape, badge, badgeInk, size = 44.dp)
+                BrinkListeningValue(value, MaterialTheme.typography.headlineMediumEmphasized)
+                Text(brinkUiLabel(label), style = MaterialTheme.typography.titleSmall)
             }
         }
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val stack = maxWidth < (if (values.size == 3) 312.dp else 224.dp)
-        if (stack || LocalDensity.current.fontScale >= 1.4f) {
+        if (maxWidth < 224.dp || LocalDensity.current.fontScale >= 1.4f) {
             Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 values.indices.forEach { tile(it, Modifier.fillMaxWidth()) }
             }
@@ -196,34 +274,25 @@ private fun BrinkStatsTimeSaved(stats: BrinkListeningStats) {
     // Four pastels with ink icons; the bar segments reuse the same colours as a legend.
     val tones = listOf(brinkPastelPair(4), brinkPastelPair(1), brinkPastelPair(2), brinkPastelPair(3))
     BrinkSettingsSection(stringResource(R.string.brink_ui_time_saved_ae8bfe), "${brinkDuration(stats.savedMs)} in total", bottomSpacing = 0.dp) {
-        Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-            // Share of the total; each segment matches its badge colour below, so no separate legend is needed.
-            val total = stats.savedMs
-            Row(Modifier.fillMaxWidth().height(14.dp).semantics { contentDescription = "Time saved by source" },
-                horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                if (total <= 0) Box(Modifier.fillMaxSize().background(scheme.surfaceContainerHighest, CircleShape))
-                else parts.forEachIndexed { index, (_, ms, _) ->
-                    if (ms > 0) Box(Modifier.weight(maxOf(ms, total / 40).toFloat()).fillMaxHeight().background(tones[index].first, CircleShape))
-                }
+        val total = stats.savedMs
+        val grow = rememberBrinkListeningEntrance(total)
+        Row(Modifier.fillMaxWidth().padding(BrinkSpacing.large).height(14.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+            if (total <= 0) Box(Modifier.fillMaxSize().background(scheme.surfaceContainerHighest, CircleShape))
+            else parts.forEachIndexed { index, (_, ms, _) ->
+                if (ms > 0) Box(Modifier.weight(ms.toFloat()).fillMaxHeight()
+                    .graphicsLayer { scaleX = grow.value.coerceIn(0f, 1f) }.background(tones[index].first, CircleShape))
             }
-            val tile: @Composable (Int, Modifier) -> Unit = { index, modifier ->
-                val (label, ms, icon) = parts[index]
-                Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                    BrinkShapedIcon(icon, BrinkShapes.TimeSaved[index], tones[index].first, tones[index].second, size = 44.dp)
-                    Column(Modifier.weight(1f)) {
-                        Text(brinkDuration(ms), style = MaterialTheme.typography.titleMediumEmphasized)
-                        Text(label, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
-                    }
-                }
-            }
-            BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val columns = if (maxWidth < 280.dp || LocalDensity.current.fontScale >= 1.4f) 1 else 2
-                Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-                    parts.indices.chunked(columns).forEach { row ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-                            row.forEach { tile(it, Modifier.weight(1f)) }
-                        }
-                    }
+        }
+        parts.forEachIndexed { index, (label, ms, icon) ->
+            val (container, ink) = tones[index]
+            Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                BrinkShapedIcon(icon, BrinkShapes.TimeSaved[index], container, ink, size = 44.dp)
+                Text(brinkUiLabel(label), Modifier.weight(1f), style = MaterialTheme.typography.titleSmallEmphasized)
+                Surface(shape = CircleShape, color = container, contentColor = ink) {
+                    Text(brinkDuration(ms), Modifier.padding(horizontal = BrinkSpacing.medium, vertical = BrinkSpacing.small),
+                        style = MaterialTheme.typography.labelLargeEmphasized)
                 }
             }
         }
@@ -233,31 +302,42 @@ private fun BrinkStatsTimeSaved(stats: BrinkListeningStats) {
 @Composable
 private fun BrinkStatsLastDays(stats: BrinkListeningStats, year: Int?) {
     val scheme = MaterialTheme.colorScheme
-    val days = remember(stats, year) {
-        BrinkListeningStatsPolicy.lastDays(stats, LocalDate.now()).filter { year == null || it.first.year == year }
+    val today = LocalDate.now()
+    val days = remember(stats, year, today) {
+        BrinkListeningStatsPolicy.lastDays(stats, today).filter { year == null || it.first.year == year }
     }
     // Same rule as Profile and the recap: only days the player measured playback, never mark-as-played dates.
-    val active = remember(stats) { days.count { (date, _) -> date.toString() in stats.playedDays } }
-    val best = days.maxOf { it.second }
-    BrinkSettingsSection(stringResource(R.string.brink_ui_last_30_days_f8f03f), if (best == 0L) "No listening yet" else if (active == 0) "Best day ${brinkDuration(best)}" else
+    val active = remember(days, stats.playedDays) { days.count { (date, _) -> date.toString() in stats.playedDays } }
+    val best = days.maxOfOrNull { it.second } ?: 0L
+    if (best == 0L) {
+        EmptyCollection(stringResource(R.string.brink_empty_recent_listening),
+            stringResource(R.string.brink_empty_recent_listening_support), Icons.Default.Headphones, compact = true)
+        return
+    }
+    val locale = LocalConfiguration.current.locales[0]
+    val dateFormat = remember(locale) { java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.MEDIUM).withLocale(locale) }
+    BrinkSettingsSection(stringResource(R.string.brink_ui_last_30_days_f8f03f), if (active == 0) "Best day ${brinkDuration(best)}" else
         "$active ${if (active == 1) "day" else "days"} listened · best day ${brinkDuration(best)}", bottomSpacing = 0.dp) {
         Column(Modifier.fillMaxWidth().padding(BrinkSpacing.large), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-            val grow = rememberBrinkStatsEntrance()
+            val grow = rememberBrinkListeningEntrance(days)
             val peak = best.coerceAtLeast(1).toFloat()
-            val bar = scheme.primary; val quiet = scheme.primary.copy(alpha = .45f); val empty = scheme.surfaceContainerHighest
+            val bar = scheme.primary
+            val quiet = lerp(brinkPastelPair(2).first, scheme.onSurface, .35f)
+            val empty = scheme.surfaceContainerHighest
             // One canvas for all 30 pills: empty days are dots, the best day is full strength. Growth reads only in draw.
             Canvas(Modifier.fillMaxWidth().height(112.dp).semantics { contentDescription = "Daily listening for the last 30 days" }) {
-                val gap = minOf(BrinkSpacing.small.toPx(), size.width / (days.size * 2))
-                val width = (size.width - gap * (days.size - 1)) / days.size
+                val stride = size.width / days.size
+                val width = minOf(12.dp.toPx(), stride * .68f, size.height)
                 days.forEachIndexed { index, (_, ms) ->
                     val height = if (ms > 0) maxOf(width, size.height * (ms / peak) * grow.value.coerceIn(0f, 1.1f)).coerceAtMost(size.height) else width
                     drawRoundRect(if (ms <= 0) empty else if (ms == best) bar else quiet,
-                        topLeft = Offset(index * (width + gap), size.height - height), size = Size(width, height),
+                        topLeft = Offset(index * stride + (stride - width) / 2, size.height - height), size = Size(width, height),
                         cornerRadius = CornerRadius(width / 2))
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                Text(stringResource(R.string.brink_ui_30_days_ago_35197c), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                if (days.size > 1) Text(days.first().first.format(dateFormat), style = MaterialTheme.typography.labelSmall,
+                    color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                 Text(stringResource(R.string.brink_ui_today_2b065c), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant)
             }
         }
@@ -266,16 +346,16 @@ private fun BrinkStatsLastDays(stats: BrinkListeningStats, year: Int?) {
 
 /** Ranked rows: each rank in its own library shape, with a wavy share-of-the-top bar (flat on low-RAM devices). */
 @Composable
-private fun BrinkStatsTopShows(top: List<Pair<String, Long>>, titles: Map<String, String>) {
+private fun BrinkStatsTopShows(heading: String, top: List<Pair<String, Long>>, titles: Map<String, String>) {
     val scheme = MaterialTheme.colorScheme
     val wavy = rememberBrinkDeviceProfile().decorativeEffects
-    val grow = rememberBrinkStatsEntrance()
+    val grow = rememberBrinkListeningEntrance(top)
     val leader = top.first().second.coerceAtLeast(1).toFloat()
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val compact = maxWidth < 288.dp || LocalDensity.current.fontScale >= 1.4f
-        Column(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.small)) {
+        BrinkSettingsSection(heading, bottomSpacing = 0.dp) {
             top.forEachIndexed { index, (id, ms) ->
-                val (container, content) = if (index == 0) scheme.primary to scheme.onPrimary else brinkPastelPair(index)
+                val (container, content) = brinkPastelPair(index)
                 Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
                     BrinkShapedBadge(BrinkShapes.Ranks[index % BrinkShapes.Ranks.size], container, size = 44.dp) {
@@ -337,18 +417,11 @@ private fun BrinkStatsActions(leading: BrinkStatsAction, trailing: BrinkStatsAct
 }
 
 @Composable
-private fun BrinkRecap(stats: BrinkListeningStats, titles: Map<String, String>, model: BrinkViewModel, onBack: () -> Unit) {
+private fun BrinkRecap(recap: BrinkListeningStatsPolicy.Recap, titles: Map<String, String>, model: BrinkViewModel, onBack: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val year = LocalDate.now().year
-    val recap = remember(stats) { BrinkListeningStatsPolicy.recap(stats, year) }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-        BrinkMorphingBadge(MaterialShapes.Circle, BrinkShapes.RecapHero, scheme.primary, size = 184.dp) {
-            Text("$year", style = MaterialTheme.typography.displaySmallEmphasized, color = scheme.onPrimary)
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(brinkDuration(recap.listenedMs), style = MaterialTheme.typography.displayMediumEmphasized, textAlign = TextAlign.Center)
-            Text(stringResource(R.string.brink_ui_of_listening_a4d615), style = MaterialTheme.typography.titleMedium, color = scheme.onSurfaceVariant)
-        }
+        BrinkListeningHero(stringResource(R.string.brink_design_listening_time), brinkDuration(recap.listenedMs),
+            caption = null, Icons.Default.AutoAwesome, BrinkShapes.RecapHero, accent = 3, valueOrder = recap.listenedMs, recap = true)
         val bestDay = recap.topDay?.let { (day, _) -> java.time.format.DateTimeFormatter.ofPattern("d MMM").format(LocalDate.parse(day)) }
         val metrics = listOf(
             Triple(recap.daysListened.toString(), if (recap.daysListened == 1) "day" else "days", MaterialShapes.Cookie9Sided),
@@ -382,10 +455,8 @@ private fun BrinkRecap(stats: BrinkListeningStats, titles: Map<String, String>, 
                 }
             }
         }
-        if (recap.topShows.isNotEmpty()) Column(Modifier.fillMaxWidth()) {
-            BrinkSettingsSection(stringResource(R.string.brink_ui_your_top_shows_f81924), bottomSpacing = 0.dp) {
-                BrinkStatsTopShows(recap.topShows, titles)
-            }
+        if (recap.topShows.isNotEmpty()) {
+            BrinkStatsTopShows(stringResource(R.string.brink_ui_your_top_shows_f81924), recap.topShows, titles)
         } else Text(stringResource(R.string.brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf), color = scheme.onSurfaceVariant, textAlign = TextAlign.Center)
         BrinkStatsActions(
             BrinkStatsAction("Back", Icons.AutoMirrored.Filled.ArrowBack, onClick = onBack),

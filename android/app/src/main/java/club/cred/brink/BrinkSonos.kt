@@ -1,5 +1,7 @@
 package club.cred.brink
 
+import androidx.compose.ui.res.stringResource
+
 import android.content.Context
 import android.net.wifi.WifiManager
 import androidx.compose.material.icons.filled.PhoneAndroid
@@ -186,35 +188,35 @@ internal fun BrinkSonosSheet(state: BrinkState, model: BrinkViewModel, onDismiss
     BrinkPlaybackModalSheet(session?.let { "Playing on ${it.speaker.name}" } ?: "Play on Sonos", onDismiss) { dismiss ->
         val active = session
         if (active != null && networkAllowed) item {
-            BrinkSettingsSection("Speaker controls", if (active.working) "Updating…" else "") {
+            BrinkSettingsSection(stringResource(R.string.brink_label_speaker_controls), if (active.working) "Updating…" else "") {
                 androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                     androidx.compose.material3.FilledTonalButton(onClick = { model.sonosSkip(-10_000) }, enabled = !active.working) { androidx.compose.material3.Text("−10s") }
                     androidx.compose.material3.Button(onClick = { model.sonosToggle() }, enabled = !active.working) { androidx.compose.material3.Text(if (active.playing) "Pause" else "Play") }
                     androidx.compose.material3.FilledTonalButton(onClick = { model.sonosSkip(30_000) }, enabled = !active.working) { androidx.compose.material3.Text("+30s") }
                 }
-                BrinkSettingsAction("Stop and continue on phone", "Brink picks up where the speaker stopped", androidx.compose.material.icons.Icons.Default.PhoneAndroid, !active.working) {
+                BrinkSettingsAction(stringResource(R.string.brink_label_stop_and_continue_on_phone), "Brink picks up where the speaker stopped", androidx.compose.material.icons.Icons.Default.PhoneAndroid, !active.working) {
                     model.stopSonos(); dismiss()
                 }
             }
         }
         item {
-            BrinkSettingsSection("Speakers on this Wi-Fi", if (episode == null) "Play an episode first" else if (!BrinkCast.castable(episode.audio)) "This episode has no web audio Sonos can stream" else "") {
+            BrinkSettingsSection(stringResource(R.string.brink_label_speakers_on_this_wi_fi), if (episode == null) "Play an episode first" else if (!BrinkCast.castable(episode.audio)) "This episode has no web audio Sonos can stream" else "") {
                 val rows = speakers
                 when {
                     !networkAllowed -> androidx.compose.material3.FilledTonalButton(onClick = requestNetwork) {
                         androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.brink_local_network_allow))
                     }
-                    rows == null -> BrinkLoadingIndicator()
-                    rows.isEmpty() -> androidx.compose.material3.Text("No Sonos speakers found. Make sure this phone is on the same Wi-Fi.", style = androidx.compose.material3.MaterialTheme.typography.bodyMedium)
+                    rows == null -> BrinkRowSkeletons(count = 2, artworkSize = 24.dp, trailing = true)
+                    rows.isEmpty() -> androidx.compose.material3.Text(stringResource(R.string.brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the), style = androidx.compose.material3.MaterialTheme.typography.bodyMedium)
                     else -> rows.forEach { speaker ->
                         BrinkSettingsAction(speaker.name, if (active?.speaker == speaker) "Playing now" else speaker.host, androidx.compose.material.icons.Icons.Default.Speaker,
                             episode != null && BrinkCast.castable(episode.audio) && active?.working != true) { model.playOnSonos(speaker) }
                     }
                 }
-                if (networkAllowed) androidx.compose.material3.TextButton(onClick = { refresh++ }) { androidx.compose.material3.Text("Search again") }
+                if (networkAllowed) androidx.compose.material3.TextButton(onClick = { refresh++ }) { androidx.compose.material3.Text(stringResource(R.string.brink_label_search_again)) }
             }
         }
-        item { androidx.compose.material3.Text("Sonos streams the publisher's audio directly. Silence trimming and volume boost apply only on this phone.",
+        item { androidx.compose.material3.Text(stringResource(R.string.brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t),
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall) }
     }
 }

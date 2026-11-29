@@ -108,4 +108,23 @@ class BrinkBottomChromePolicyTest {
         assertEquals(0f, brinkBottomChromeTravel(48f, 64f), 0f)
     }
 
+    @Test fun firstStripFrameStartsBelowTheWindowAndStartsLiftingTheExistingNavigation() {
+        val hidden = brinkStripPlacement(stripHeight = 96, navigationInset = 24, cornerOverdraw = 36, progress = 0f)
+        assertEquals(0, hidden.navigationLift)
+        assertEquals(-36, hidden.stripRise)
+        val entering = brinkStripPlacement(stripHeight = 96, navigationInset = 24, cornerOverdraw = 36, progress = .5f)
+        assertEquals(36, entering.navigationLift)
+        assertEquals(30, entering.stripRise)
+    }
+
+    @Test fun settledStripMeetsTheNavigationWithTheSystemInsetCountedOnce() {
+        for (inset in listOf(0, 24, 48)) {
+            val stripHeight = 72 + inset
+            val settled = brinkStripPlacement(stripHeight, inset, cornerOverdraw = 39, progress = 1.03f)
+            assertEquals(72, settled.navigationLift)
+            assertEquals(stripHeight, settled.stripRise)
+            assertEquals(settled.stripRise, settled.navigationLift + inset)
+        }
+    }
+
 }

@@ -6,14 +6,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import java.util.Locale
@@ -28,56 +33,128 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
     onSave: (String, BrinkSmartRules) -> Unit, onDismiss: () -> Unit) {
     val key = initial?.id ?: "new"
     var name by rememberSaveable(key) { mutableStateOf(initial?.name.orEmpty()) }
-    var rules by rememberSaveable(key, stateSaver = smartRulesSaver) { mutableStateOf(initial?.rules ?: BrinkSmartRules()) }
-    var minimum by rememberSaveable(key) { mutableStateOf(initial?.rules?.minDurationSec?.takeIf { it > 0 }?.let { (it / 60).toString() }.orEmpty()) }
-    var maximum by rememberSaveable(key) { mutableStateOf(initial?.rules?.maxDurationSec?.let { (it / 60).toString() }.orEmpty()) }
+    // Unfollowed shows can't be listed or unchecked here, so they leave the selection. If none is left the saved
+    // selection stays: an empty one would mean "All followed shows" and widen the playlist on its own.
+    var rules by rememberSaveable(key, stateSaver = smartRulesSaver) {
+        val listed = shows.mapTo(HashSet()) { it.id }
+        val saved = initial?.rules ?: BrinkSmartRules()
+        val kept = saved.showIds.filterTo(LinkedHashSet()) { it in listed }
+        mutableStateOf(if (kept.isEmpty() || kept.size == saved.showIds.size) saved else saved.copy(showIds = kept))
+    }
+    val initialMin = initial?.rules?.minDurationSec ?: 0
+    val initialMax = initial?.rules?.maxDurationSec
+    val initialMinText = if (initialMin == 0) "" else (initialMin / 60).toString()
+    val initialMaxText = initialMax?.let { (it / 60).toString() }.orEmpty()
+    var minimum by rememberSaveable(key) { mutableStateOf(initialMinText) }
+    var maximum by rememberSaveable(key) { mutableStateOf(initialMaxText) }
     var committing by remember(key) { mutableStateOf(false) }
     var showPicker by rememberSaveable(key) { mutableStateOf(false) }
     var folderPicker by rememberSaveable(key) { mutableStateOf(false) }
+    var moreRules by rememberSaveable(key) { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
-    val min = minimum.toIntOrNull() ?: if (minimum.isBlank()) 0 else -1
-    val max = maximum.toIntOrNull()
-    val validDuration = min in 0..525_600 && (maximum.isBlank() || max != null && max in min..525_600)
-    val validFolder = rules.folderId == null || folders.any { it.id == rules.folderId }
-    BrinkBottomSheet(if (initial == null) "New smart playlist" else "Edit smart playlist", onDismiss) { dismiss ->
-        OutlinedTextField(name, { name = it.take(80) }, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c), style = MaterialTheme.typography.bodyMedium)
-        SmartEditorRow("Shows", if (rules.showIds.isEmpty()) "All followed shows" else "${rules.showIds.size} selected") { showPicker = true }
-        SmartEditorRow("Folder", folders.firstOrNull { it.id == rules.folderId }?.name ?: if (rules.folderId == null) "Any folder" else "Unavailable folder") { folderPicker = true }
-        SmartEditorChoice("Played status", rules.status, BrinkSmartStatus.entries, ::smartStatusLabel) { rules = rules.copy(status = it) }
-        SmartEditorChoice("Downloads", rules.downloaded, BrinkSmartDownload.entries, ::smartDownloadLabel) { rules = rules.copy(downloaded = it) }
-        ListItem(content = { Text(stringResource(R.string.brink_ui_liked_episodes_only_701b01)) }, trailingContent = {
-            Switch(rules.likedOnly, { value -> feedback(BrinkHaptic.Selection); rules = rules.copy(likedOnly = value) })
-        }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
-        ListItem(content = { Text(stringResource(R.string.brink_ui_include_archived_episodes_ae2bfb)) }, trailingContent = {
-            Switch(rules.includeArchived, { value -> feedback(BrinkHaptic.Selection); rules = rules.copy(includeArchived = value) })
-        }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
-        SmartEditorChoice("Released", rules.releasedWithinDays, listOf(null, 1, 3, 7, 14, 31),
-            { if (it == null) "Any time" else if (it == 1) "Last 24 hours" else "Last $it days" }) { rules = rules.copy(releasedWithinDays = it) }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedTextField(minimum, { minimum = it.filter(Char::isDigit).take(6) }, label = { Text(stringResource(R.string.brink_ui_min_minutes_e7bfeb)) },
-                singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.weight(1f), isError = !validDuration)
-            OutlinedTextField(maximum, { maximum = it.filter(Char::isDigit).take(6) }, label = { Text(stringResource(R.string.brink_ui_max_minutes_b561b3)) },
-                singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), modifier = Modifier.weight(1f), isError = !validDuration)
-        }
-        if (!validDuration) Text(stringResource(R.string.brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
-        SmartEditorChoice("Media type", rules.mediaType, BrinkSmartMediaType.entries,
-            { when (it) { BrinkSmartMediaType.Any -> "Audio and video"; BrinkSmartMediaType.Audio -> "Audio only"; BrinkSmartMediaType.Video -> "Video only" } }) { rules = rules.copy(mediaType = it) }
-        SmartEditorChoice("Episode order", rules.sort, BrinkSmartSort.entries, ::smartSortLabel) { rules = rules.copy(sort = it) }
-        Spacer(Modifier.height(16.dp))
-        ButtonGroup(modifier = Modifier.fillMaxWidth(), overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
-            horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-            clickableItem(onClick = dismiss, label = "Cancel", icon = { Icon(Icons.Default.Close, null) }, weight = 1f)
-            clickableItem(onClick = {
+    val min = when (minimum) {
+        initialMinText -> initialMin
+        "" -> 0
+        else -> minimum.toIntOrNull()?.times(60) ?: -1
+    }
+    val max = if (maximum == initialMaxText) initialMax else maximum.toIntOrNull()?.times(60)
+    val validDuration = min in 0..31_536_000 && (maximum.isBlank() || max != null && max in min..31_536_000)
+    val folder = folders.firstOrNull { it.id == rules.folderId }
+    val validFolder = rules.folderId == null || folder != null
+    val extraCount = listOf(rules.folderId != null, rules.downloaded != BrinkSmartDownload.Any,
+        rules.releasedWithinDays != null, min != 0 || max != null, rules.likedOnly, rules.includeArchived,
+        rules.mediaType != BrinkSmartMediaType.Any).count { it }
+    val title = stringResource(if (initial == null) R.string.brink_playlist_new_smart else R.string.brink_playlist_edit_rules)
+    BrinkSheet(onDismiss) { dismiss ->
+        Column(Modifier.fillMaxWidth().imePadding().padding(horizontal = BrinkSpacing.large)) {
+            BrinkCollectionToolbar(title, dismiss)
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())
+                .padding(bottom = BrinkSpacing.medium), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
+                OutlinedTextField(name, { name = it.take(80) },
+                    label = { Text(stringResource(R.string.brink_ui_playlist_name_159728)) },
+                    singleLine = true, modifier = Modifier.fillMaxWidth())
+                Text(stringResource(R.string.brink_playlist_rules_match_all), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
+                    SmartEditorRow(stringResource(R.string.brink_design_search_shows),
+                        if (rules.showIds.isEmpty()) stringResource(R.string.brink_ui_all_followed_shows_de3968)
+                        else stringResource(R.string.brink_label_selected, rules.showIds.size)) {
+                        feedback(BrinkHaptic.Press)
+                        showPicker = true
+                    }
+                    SmartEditorChoice(stringResource(R.string.brink_playlist_rules_listening_status),
+                        rules.status, BrinkSmartStatus.entries, ::smartStatusLabel) { rules = rules.copy(status = it) }
+                    SmartEditorChoice(stringResource(R.string.brink_ui_sort_episodes_53f86c),
+                        rules.sort, BrinkSmartSort.entries, ::smartSortLabel) { rules = rules.copy(sort = it) }
+                }
+                BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainer, Modifier.fillMaxWidth()) {
+                    SmartEditorRow(stringResource(R.string.brink_playlist_rules_more),
+                        value = when {
+                            !validFolder -> stringResource(R.string.brink_ui_choose_folder_3db741)
+                            !validDuration && !moreRules -> stringResource(R.string.brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446)
+                            extraCount > 0 -> stringResource(R.string.brink_label_selected, extraCount)
+                            else -> null
+                        },
+                        icon = if (moreRules) Icons.Default.ExpandLess else Icons.Default.ExpandMore) {
+                        feedback(BrinkHaptic.Press)
+                        moreRules = !moreRules
+                    }
+                    if (moreRules) {
+                        SmartEditorRow(stringResource(R.string.brink_ui_folders_c4d6bb), folder?.name ?: stringResource(
+                            if (validFolder) R.string.brink_ui_any_folder_2d5692 else R.string.brink_playlist_rules_unavailable_folder)) {
+                            feedback(BrinkHaptic.Press)
+                            folderPicker = true
+                        }
+                        SmartEditorChoice(stringResource(R.string.brink_download_filter_title),
+                            rules.downloaded, BrinkSmartDownload.entries, ::smartDownloadLabel) { rules = rules.copy(downloaded = it) }
+                        SmartEditorChoice(stringResource(R.string.brink_label_releases_from),
+                            rules.releasedWithinDays, listOf(null, 1, 3, 7, 14, 31),
+                            { if (it == null) "Any time" else if (it == 1) "Last 24 hours" else "Last $it days" }) {
+                            rules = rules.copy(releasedWithinDays = it)
+                        }
+                        Column(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
+                            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                            Text(stringResource(R.string.brink_ui_duration_4fc52a), style = MaterialTheme.typography.titleSmall)
+                            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+                                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                                OutlinedTextField(minimum, { minimum = it.filter(Char::isDigit).take(6) },
+                                    label = { Text(stringResource(R.string.brink_ui_min_minutes_e7bfeb)) },
+                                    singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    modifier = Modifier.widthIn(min = 132.dp).weight(1f), isError = !validDuration)
+                                OutlinedTextField(maximum, { maximum = it.filter(Char::isDigit).take(6) },
+                                    label = { Text(stringResource(R.string.brink_ui_max_minutes_b561b3)) },
+                                    singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    modifier = Modifier.widthIn(min = 132.dp).weight(1f), isError = !validDuration)
+                            }
+                            if (!validDuration) Text(stringResource(R.string.brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446),
+                                color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                        }
+                        SmartEditorChoice(stringResource(R.string.brink_playlist_rules_media_type),
+                            rules.mediaType, BrinkSmartMediaType.entries, { when (it) {
+                                BrinkSmartMediaType.Any -> "Audio and video"
+                                BrinkSmartMediaType.Audio -> "Audio only"
+                                BrinkSmartMediaType.Video -> "Video only"
+                            } }) { rules = rules.copy(mediaType = it) }
+                        SmartEditorToggle(stringResource(R.string.brink_ui_liked_episodes_only_701b01), rules.likedOnly) {
+                            rules = rules.copy(likedOnly = it)
+                        }
+                        SmartEditorToggle(stringResource(R.string.brink_ui_include_archived_episodes_ae2bfb), rules.includeArchived) {
+                            rules = rules.copy(includeArchived = it)
+                        }
+                    }
+                }
+            }
+            Button(onClick = {
                 if (!committing) {
                     committing = true
                     feedback(BrinkHaptic.Confirm)
-                    onSave(name.trim(), rules.copy(minDurationSec = min * 60, maxDurationSec = max?.times(60)).validated())
+                    onSave(name.trim(), rules.copy(minDurationSec = min, maxDurationSec = max).validated())
                     dismiss()
                 }
-            }, label = "Save", icon = { Icon(Icons.Default.Check, null) }, weight = 1f,
-                enabled = !committing && name.isNotBlank() && validDuration && validFolder)
+            }, modifier = Modifier.fillMaxWidth().padding(bottom = BrinkSpacing.large).heightIn(min = 48.dp),
+                shapes = ButtonDefaults.shapes(), enabled = !committing && name.isNotBlank() && validDuration && validFolder) {
+                Text(stringResource(R.string.brink_ui_save_1509f5))
+            }
         }
     }
     if (showPicker) SmartShowPicker(shows, rules.showIds, { rules = rules.copy(showIds = it) }) { showPicker = false }
@@ -85,18 +162,30 @@ internal fun BrinkSmartPlaylistEditor(initial: BrinkSmartPlaylist?, shows: List<
 }
 
 @Composable
-private fun SmartEditorRow(title: String, value: String, onClick: () -> Unit) {
-    ListItem(onClick = onClick, content = { Text(title) }, trailingContent = { Text(value, color = MaterialTheme.colorScheme.onSurfaceVariant) },
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
+private fun SmartEditorRow(title: String, value: String?, icon: ImageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+    onClick: () -> Unit) {
+    ListItem(onClick = onClick, content = { Text(title) },
+        supportingContent = value?.let { { Text(it) } },
+        trailingContent = { Icon(icon, null) },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent))
 }
+
+@Composable
+private fun SmartEditorToggle(title: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    val feedback = LocalBrinkFeedback.current
+    ListItem(content = { Text(title) }, trailingContent = {
+        Switch(checked, { feedback(BrinkHaptic.Selection); onCheckedChange(it) })
+    }, colors = ListItemDefaults.colors(containerColor = Color.Transparent))
+}
+
 @Composable
 private fun <T> SmartEditorChoice(title: String, selected: T, options: List<T>, label: (T) -> String, choose: (T) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
     Box {
-        SmartEditorRow(title, label(selected)) { feedback(BrinkHaptic.Press); expanded = true }
+        SmartEditorRow(title, brinkUiLabel(label(selected)), icon = Icons.Default.ArrowDropDown) { feedback(BrinkHaptic.Press); expanded = true }
         DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
-            options.forEach { option -> DropdownMenuItem(text = { Text(label(option)) },
+            options.forEach { option -> DropdownMenuItem(text = { Text(brinkUiLabel(label(option))) },
                 trailingIcon = { if (option == selected) Icon(Icons.Default.Check, null) },
                 onClick = { feedback(BrinkHaptic.Selection); choose(option); expanded = false }) }
         }
@@ -116,10 +205,19 @@ private fun SmartShowPicker(shows: List<Show>, selected: Set<String>, change: (S
             OutlinedTextField(query, { query = it.take(120) }, label = { Text(stringResource(R.string.brink_ui_search_shows_b67257)) }, singleLine = true)
             Text(stringResource(R.string.brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0), style = MaterialTheme.typography.bodySmall)
             LazyColumn(Modifier.heightIn(max = 340.dp)) {
+                if (shows.isEmpty()) item {
+                    EmptyCollection(stringResource(R.string.brink_library_no_follows), stringResource(R.string.brink_library_find_follows),
+                        Icons.Default.Podcasts, compact = true)
+                } else if (candidates.isEmpty()) item {
+                    EmptyCollection(stringResource(R.string.brink_library_no_matches), "", Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
+                    }
+                }
                 items(candidates, key = { it.id }) { show ->
                     val checked = show.id in selected
-                    ListItem(content = { Text(show.title) }, onClick = { feedback(BrinkHaptic.Selection); change(toggle(selected, show.id)) },
-                        trailingContent = { Checkbox(checked, { feedback(BrinkHaptic.Selection); change(toggle(selected, show.id)) }) })
+                    ListItem(content = { Text(show.title) }, selected = checked,
+                        onClick = { feedback(BrinkHaptic.Selection); change(toggle(selected, show.id)) },
+                        trailingContent = { Checkbox(checked, onCheckedChange = null) })
                 }
                 if (candidates.size == 50) item { Text(stringResource(R.string.brink_ui_search_to_find_more_shows_204bde), style = MaterialTheme.typography.bodySmall) }
             }
@@ -145,7 +243,14 @@ private fun SmartFolderPicker(folders: List<BrinkFolder>, selected: String?, cha
                     ListItem(content = { Text(folder.name) }, onClick = { feedback(BrinkHaptic.Selection); change(folder.id); onDismiss() },
                         trailingContent = { RadioButton(selected == folder.id, null) })
                 }
-                if (folders.isEmpty()) item { Text(stringResource(R.string.brink_ui_create_a_folder_in_library_first_215743), style = MaterialTheme.typography.bodySmall) }
+                if (folders.isEmpty()) item {
+                    EmptyCollection(stringResource(R.string.brink_library_no_folders), stringResource(R.string.brink_ui_create_a_folder_in_library_first_215743),
+                        Icons.Default.Folder, compact = true)
+                } else if (candidates.isEmpty()) item {
+                    EmptyCollection(stringResource(R.string.brink_library_no_matches), "", Icons.Default.Search, BrinkEmptyStyle.Search, compact = true) {
+                        BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { query = "" }
+                    }
+                }
                 if (candidates.size == 50) item { Text(stringResource(R.string.brink_ui_search_to_find_more_folders_82a8d3), style = MaterialTheme.typography.bodySmall) }
             }
         }

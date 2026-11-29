@@ -34,7 +34,6 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -46,6 +45,8 @@ import androidx.compose.ui.unit.dp
 
 /** Enough tint for status-bar ink over a bright cover, little enough to read as edge-to-edge. */
 private const val EDGE_TO_EDGE_TINT = .62f
+/** The page colour behind the status bar on other pages: light enough to show content passing under it. */
+private const val TOP_FADE_ALPHA = .8f
 
 /** A short fade over the scrolling content keeps the status icons readable. */
 internal fun Modifier.brinkPageTopFade(inset: Dp, edgeToEdge: Boolean = false, color: () -> Color): Modifier =
@@ -54,10 +55,10 @@ internal fun Modifier.brinkPageTopFade(inset: Dp, edgeToEdge: Boolean = false, c
     // icons that clears by the bar's bottom edge, instead of an opaque band reaching below it.
     val fadeStart = if (edgeToEdge) 0f else (inset - BrinkSpacing.small).coerceAtLeast(0.dp).toPx()
     val fadeEnd = if (edgeToEdge) inset.toPx() else inset.toPx() + BrinkSpacing.large.toPx()
-    val background = color()
-    val tint = lerp(background, BrinkArtworkTones.ink(background), .045f)
+    // The page colour only (white on light pages), with no grey cast toward the ink, and translucent at the top.
+    val tint = color()
     val brush = Brush.verticalGradient(
-        listOf(if (edgeToEdge) tint.copy(alpha = EDGE_TO_EDGE_TINT) else tint, tint.copy(alpha = 0f)), startY = fadeStart, endY = fadeEnd,
+        listOf(tint.copy(alpha = if (edgeToEdge) EDGE_TO_EDGE_TINT else TOP_FADE_ALPHA), tint.copy(alpha = 0f)), startY = fadeStart, endY = fadeEnd,
     )
     val band = Size(size.width, fadeEnd.coerceAtMost(size.height))
     onDrawWithContent {
@@ -73,18 +74,26 @@ internal fun BrinkPageHeader(
     onBack: (() -> Unit)? = null,
     onProfile: (() -> Unit)? = null,
     inlineActionsMinWidth: Dp = 0.dp,
+    groupActions: List<BrinkIconAction> = emptyList(),
+    groupMenu: @Composable () -> Unit = {},
     actions: (@Composable () -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val hasControls = actions != null || onProfile != null
-        val minInlineWidth = maxOf(inlineActionsMinWidth, if (actions != null) 280.dp else 248.dp)
+        val hasControls = actions != null || onProfile != null || groupActions.isNotEmpty()
+        val minInlineWidth = maxOf(inlineActionsMinWidth, if (actions != null || groupActions.isNotEmpty()) 280.dp else 248.dp)
+        val profileLabel = stringResource(R.string.brink_ui_profile_d696a3)
         val stackActions = hasControls && (maxWidth < minInlineWidth || LocalDensity.current.fontScale >= 1.4f)
         val titleContent: @Composable (Modifier) -> Unit = { titleModifier ->
             Text(title, titleModifier.semantics { heading() }, style = MaterialTheme.typography.headlineLargeEmphasized)
         }
         val controls: @Composable () -> Unit = {
             actions?.invoke()
-            if (onProfile != null) {
+            if (groupActions.isNotEmpty()) {
+                // Page actions and Profile read as one connected Expressive group.
+                val grouped = if (onProfile == null) groupActions
+                    else groupActions + BrinkIconAction(Icons.Default.Person, profileLabel, onClick = onProfile)
+                BrinkIconActionGroup(grouped, menuAnchor = groupActions.lastIndex, lastMenu = groupMenu)
+            } else if (onProfile != null) {
                 FilledTonalIconButton(onClick = onProfile, shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp)) {
                     Icon(Icons.Default.Person, stringResource(R.string.brink_ui_profile_d696a3))
                 }
@@ -132,11 +141,11 @@ private fun BrinkPageBack(onBack: () -> Unit) {
 }
 
 @Composable
-internal fun BrinkPageSearchField(query: String, placeholder: String, onQuery: (String) -> Unit) {
+internal fun BrinkPageSearchField(query: String, placeholder: String, modifier: Modifier = Modifier, onQuery: (String) -> Unit) {
     TextField(
         value = query,
         onValueChange = onQuery,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.extraLarge,
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),

@@ -1,19 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- New settings copy uses the default locale until translated. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="brink_player_settings_save_for">Save settings for</string>
-    <string name="brink_player_settings_audio">Audio</string>
-    <string name="brink_player_settings_show_only">Always applies to this show.</string>
+    <string name="brink_playback_audio">Speed &amp; sound</string>
+    <string name="brink_playback_podcast_scope">This podcast</string>
+    <string name="brink_playback_defaults_summary">Used by podcasts that follow the app defaults.</string>
+    <string name="brink_playback_custom_audio">Customize speed &amp; sound</string>
+    <string name="brink_playback_using_audio_defaults">Uses the app’s speed, silence trimming and voice boost.</string>
+    <string name="brink_playback_custom_skip">Customize skip buttons</string>
+    <string name="brink_playback_using_skip_defaults">App defaults: back %1$d sec, forward %2$d sec.</string>
+    <string name="brink_playback_episode_boundaries">Within each episode</string>
+    <string name="brink_playback_seconds">%1$d sec</string>
+    <string name="brink_playback_start_resume">Starting &amp; resuming</string>
+    <string name="brink_playback_player_display">Player display</string>
+    <string name="brink_playback_interruptions">Interruptions</string>
+    <string name="brink_playback_notifications">When a notification plays</string>
+    <string name="brink_playback_resume_rewind">Rewind when resuming</string>
+    <string name="brink_playback_autoplay">Keep playing after Up Next</string>
+    <string name="brink_playback_resume">Rewind after a pause</string>
+    <string name="brink_playback_resume_help">Replay a little audio after you’ve been paused for 5 minutes or longer.</string>
+
+    <string name="brink_podcast_settings_title">Podcast settings</string>
+    <string name="brink_podcast_settings_alerts">New episode alerts</string>
+    <string name="brink_podcast_settings_downloads_summary">Automatic downloads and episode limits</string>
+    <string name="brink_podcast_settings_archive_summary">Hide played or older episodes</string>
+    <string name="brink_podcast_settings_archive_rules">Which episodes to archive</string>
+    <string name="brink_podcast_settings_playback_summary">Speed, sound and skipping</string>
+    <string name="brink_podcast_settings_episode_list">Episode list</string>
+    <string name="brink_podcast_settings_sort_group">Sorting &amp; grouping</string>
+    <string name="brink_podcast_settings_custom_list">Customize episode list</string>
+    <string name="brink_podcast_settings_list_defaults">App defaults: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_display_summary">Sort and group episodes</string>
+    <string name="brink_podcast_settings_queue_summary">Add new episodes to Up Next</string>
+    <string name="brink_podcast_settings_playlists_summary">Include this podcast in smart playlists</string>
+    <string name="brink_podcast_settings_priority">Prioritize on Home</string>
+    <string name="brink_podcast_settings_pin">Add podcast shortcut</string>
+    <string name="brink_podcast_settings_pin_summary">Open this podcast from your home screen</string>
 
     <string name="brink_bedtime_minutes">Minutes</string>
-    <string name="brink_bedtime_episode">Episode</string>
-    <string name="brink_bedtime_chapter">Chapter</string>
+    <string name="brink_bedtime_episode">Episodes</string>
+    <string name="brink_bedtime_chapter">Chapters</string>
     <string name="brink_bedtime_episode_count">episode count</string>
     <string name="brink_bedtime_chapter_count">chapter count</string>
     <string name="brink_bedtime_no_episode">Choose an episode to start Bedtime.</string>
     <string name="brink_bedtime_no_chapters">Chapter timers are available when this episode has chapters.</string>
     <string name="brink_bedtime_options">Timer options</string>
-    <string name="brink_bedtime_auto_restart">Auto restart</string>
+    <string name="brink_bedtime_pause_after">Pause playback after</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_timer_running">Timer running</string>
+    <string name="brink_bedtime_change_timer">Change timer</string>
+    <string name="brink_bedtime_custom_duration">Custom time</string>
+    <string name="brink_bedtime_duration_range">1 to 240 minutes</string>
+    <string name="brink_bedtime_enter_minutes">Minutes (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Number of episodes (1–240)</string>
+    <string name="brink_bedtime_enter_chapters">Number of chapters (1–240)</string>
+    <string name="brink_bedtime_auto_restart">Restart when I resume</string>
     <string name="brink_bedtime_auto_restart_help">Restart when you resume playback within one minute after Bedtime ends.</string>
     <string name="brink_bedtime_shake">Shake to restart</string>
     <string name="brink_bedtime_shake_help">Reset an active countdown to its original duration by shaking your phone.</string>

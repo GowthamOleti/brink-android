@@ -1,17 +1,31 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+    androidx.compose.animation.ExperimentalSharedTransitionApi::class)
 package club.cred.brink
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.AnimationVector
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.TwoWayConverter
+import androidx.compose.animation.core.VectorizedFiniteAnimationSpec
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.animation.core.animateDp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.Dp
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 /** Material spatial spring for page movement; system animation scale is honoured by Compose. */
@@ -23,28 +37,141 @@ internal fun BrinkPageTransition(route: String, modifier: Modifier = Modifier, c
     // Capture direction with the destination. Interrupted transitions must not reinterpret an
     // outgoing page using a later navigation event or the current depth alone.
     val destination = remember(route) { BrinkNavDestination(route, navigation.navigate(route)) }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val recentPages = remember { ArrayDeque<String>() }
     LaunchedEffect(route) {
         recentPages.remove(route); recentPages.addLast(route)
         while (recentPages.size > 16) savedPages.removeState(recentPages.removeFirst())
     }
-    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
-    val effects = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
-    AnimatedContent(targetState = destination, modifier = modifier, contentKey = { it.route },
+    // Every destination keeps its filters and scroll, Search/Discover included: leaving Discover for a show and
+    // coming back used to rebuild it at the top with skeleton charts.
+    val savedContent: @Composable (String) -> Unit = { page -> savedPages.SaveableStateProvider(page) { content(page) } }
+    if (rememberBrinkDeviceProfile().constrained) BrinkAnimatedPage(destination, modifier, null, savedContent)
+    else SharedTransitionLayout(modifier) { BrinkAnimatedPage(destination, Modifier.fillMaxSize(), this, savedContent) }
+}
+
+@Composable
+private fun BrinkAnimatedPage(destination: BrinkNavDestination, modifier: Modifier, sharedScope: SharedTransitionScope?,
+    content: @Composable (String) -> Unit) {
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val motion = MaterialTheme.motionScheme
+    val spatial = motion.defaultSpatialSpec<IntOffset>()
+    val effects = motion.defaultEffectsSpec<Float>()
+    val tabOffset = with(LocalDensity.current) { 24.dp.roundToPx() }
+    val transition = updateTransition(destination, label = "Page navigation")
+    val from = transition.currentState.route
+    val to = transition.targetState.route
+    transition.AnimatedContent(modifier = modifier, contentKey = { it.route },
         transitionSpec = {
             val direction = targetState.direction.physicalSign(rtl)
             val showTransition = initialState.route.startsWith("show:") || targetState.route.startsWith("show:")
-            val enter = if (showTransition) slideInHorizontally(spatial) { (it * .20f * direction).roundToInt() } + fadeIn(effects)
-                else slideInHorizontally(spatial) { it * direction }
-            val exit = if (showTransition) slideOutHorizontally(spatial) { (-it * .12f * direction).roundToInt() } + fadeOut(effects)
-                else slideOutHorizontally(spatial) { -it * direction }
+            val tabSwitch = initialState.route.startsWith("tab:") && targetState.route.startsWith("tab:")
+            val heldSpatial = BrinkHeldSpec(spatial, PAGE_BUILD_HOLD_MS)
+            val heldEffects = BrinkHeldSpec(effects, PAGE_BUILD_HOLD_MS)
+            val enter = when {
+                showTransition -> slideInHorizontally(heldSpatial) { (it * .20f * direction).roundToInt() } + fadeIn(heldEffects)
+                tabSwitch -> slideInHorizontally(motion.fastSpatialSpec()) { tabOffset * direction } + fadeIn(motion.fastEffectsSpec())
+                else -> slideInHorizontally(heldSpatial) { it * direction }
+            }
+            val exit = when {
+                showTransition -> slideOutHorizontally(heldSpatial) { (-it * .12f * direction).roundToInt() } + fadeOut(heldEffects)
+                tabSwitch -> slideOutHorizontally(motion.fastSpatialSpec()) { -tabOffset * direction / 2 } + fadeOut(motion.fastEffectsSpec())
+                else -> slideOutHorizontally(heldSpatial) { -it * direction }
+            }
             (enter togetherWith exit)
                 .using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
-        }, label = "Page navigation") { page ->
-        val destination = page.route
-        // Search reopens from its query; other pages retain filters and scroll position.
-        if (destination == "tab:3") content(destination)
-        else savedPages.SaveableStateProvider(destination) { content(destination) }
+        }) { page ->
+        // Every page always offers the shared scope and every cover always carries its key, so the cover that was tapped
+        // has a measured position before its page starts leaving. Attaching it only once the transition began left the
+        // flight without a start: the cover appeared at full size over the old grid, and snapped back to the tile on Back.
+        val artwork = if (sharedScope != null) remember(sharedScope, this) { BrinkSharedShowArtwork(sharedScope, this) } else null
+        CompositionLocalProvider(LocalBrinkSharedShowArtwork provides artwork) { content(page.route) }
     }
+}
+
+/**
+ * A pushed page (Downloads, Bookmarks, Playlists, settings, a show) holds still this long before it slides. The page
+ * is built in the transition's first frame (20–60 ms on a Pixel 7), so the spring measured from that frame jumped:
+ * every open had 1–2 moving frames of 28–60 ms. Held, the build happens before any motion and the slide had no slow
+ * frames. Tab switches keep moving at once: their offset is small and their pages are cheap to show.
+ */
+internal const val PAGE_BUILD_HOLD_MS = 50
+
+/** [spec] after holding its start value for [delayMillis]. Springs have no delay of their own. */
+internal class BrinkHeldSpec<T>(private val spec: FiniteAnimationSpec<T>, private val delayMillis: Int) : FiniteAnimationSpec<T> {
+    override fun <V : AnimationVector> vectorize(converter: TwoWayConverter<T, V>): VectorizedFiniteAnimationSpec<V> =
+        Held(spec.vectorize(converter), delayMillis * 1_000_000L)
+
+    private class Held<V : AnimationVector>(val inner: VectorizedFiniteAnimationSpec<V>, val delay: Long) : VectorizedFiniteAnimationSpec<V> {
+        override fun getValueFromNanos(playTimeNanos: Long, initialValue: V, targetValue: V, initialVelocity: V): V =
+            if (playTimeNanos < delay) initialValue else inner.getValueFromNanos(playTimeNanos - delay, initialValue, targetValue, initialVelocity)
+        override fun getVelocityFromNanos(playTimeNanos: Long, initialValue: V, targetValue: V, initialVelocity: V): V =
+            if (playTimeNanos < delay) initialVelocity else inner.getVelocityFromNanos(playTimeNanos - delay, initialValue, targetValue, initialVelocity)
+        override fun getDurationNanos(initialValue: V, targetValue: V, initialVelocity: V): Long =
+            delay + inner.getDurationNanos(initialValue, targetValue, initialVelocity)
+    }
+}
+
+private class BrinkSharedShowArtwork(val scope: SharedTransitionScope, val visibility: AnimatedVisibilityScope)
+private val LocalBrinkSharedShowArtwork = compositionLocalOf<BrinkSharedShowArtwork?> { null }
+
+/**
+ * A show's cover, shared between its Library tile and its show page. Only covers with the same show match, so other
+ * pages (Inbox, Search) open show pages with the page motion alone; an offscreen tile does the same.
+ * [restingCorner] is this cover's own corner radius and [flightCorner] the other end's: the cover lands with its own
+ * corners instead of switching at the end of the flight.
+ */
+@Composable
+internal fun Modifier.brinkSharedShowArtwork(showId: String, restingCorner: Dp = 12.dp, flightCorner: Dp = 12.dp): Modifier {
+    val artwork = LocalBrinkSharedShowArtwork.current ?: return this
+    val motion = MaterialTheme.motionScheme
+    val spatial = BrinkHeldSpec(motion.defaultSpatialSpec<Rect>(), PAGE_BUILD_HOLD_MS)
+    val shared = with(artwork.scope) {
+        Modifier.sharedElement(rememberSharedContentState(key = "show-cover:" + showId), artwork.visibility, boundsTransform = { _, _ -> spatial })
+    }
+    // Tiles keep their own rounded corners; only a cover whose resting shape differs (the full-bleed header) animates them,
+    // so a page transition does not run a corner animation for every visible tile.
+    if (restingCorner == flightCorner) return then(shared)
+    // The effects spring does not overshoot; a spatial one took the radius below zero, which Material rejects.
+    val corner by artwork.visibility.transition.animateDp(transitionSpec = { BrinkHeldSpec(motion.defaultEffectsSpec(), PAGE_BUILD_HOLD_MS) }, label = "Cover corner") {
+        if (it == EnterExitState.Visible) restingCorner else flightCorner
+    }
+    return then(shared).clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
+}
+
+/**
+ * Hierarchy inside one page (a settings category, a playlist, the yearly recap, the licences page): the same
+ * horizontal push as page navigation, on the expressive spatial spring. A state with a larger [depth] slides in
+ * from the end edge; going back slides it out the way it came. Each state keeps its saved state (scroll,
+ * fields) while it is off screen, so returning lands where the listener left it.
+ */
+@Composable
+internal fun <T> BrinkSubpageTransition(
+    target: T,
+    depth: (T) -> Int,
+    modifier: Modifier = Modifier,
+    label: String = "Subpage",
+    content: @Composable AnimatedContentScope.(T) -> Unit,
+) {
+    val saved = rememberSaveableStateHolder()
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val spatial = MaterialTheme.motionScheme.defaultSpatialSpec<IntOffset>()
+    AnimatedContent(targetState = target, modifier = modifier, label = label, transitionSpec = {
+        val sign = (if (depth(targetState) >= depth(initialState)) BrinkNavDirection.Forward else BrinkNavDirection.Back).physicalSign(rtl)
+        (slideInHorizontally(spatial) { it * sign } togetherWith slideOutHorizontally(spatial) { -it * sign })
+            .using(SizeTransform(clip = true, sizeAnimationSpec = { _, _ -> snap() }))
+    }) { state ->
+        saved.SaveableStateProvider(state?.toString() ?: "root") { content(state) }
+    }
+}
+
+/**
+ * Rows that data changes add, remove or reorder (archiving, removing a download, a new release) move into place
+ * and fade on the expressive springs instead of jumping. Scrolling is unaffected. Off on low-RAM phones.
+ */
+@Composable
+internal fun androidx.compose.foundation.lazy.LazyItemScope.brinkAnimateItem(): Modifier {
+    if (rememberBrinkDeviceProfile().constrained) return Modifier
+    val motion = MaterialTheme.motionScheme
+    return Modifier.animateItem(fadeInSpec = motion.defaultEffectsSpec(), placementSpec = motion.defaultSpatialSpec(),
+        fadeOutSpec = motion.defaultEffectsSpec())
 }

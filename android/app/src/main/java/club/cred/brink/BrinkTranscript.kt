@@ -23,7 +23,7 @@ internal fun TranscriptPanel(episode: Episode, state: BrinkState, model: BrinkVi
     val live = LocalBrinkPlaybackPosition.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         when {
-            state.transcriptLoading -> item { BrinkLoadingIndicator() }
+            state.transcriptLoading -> item { BrinkTextSkeleton(paragraphs = 3) }
             state.transcriptError != null -> item {
                 Text(state.transcriptError)
                 PrimaryAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadTranscript(episode) }
@@ -53,7 +53,7 @@ internal fun ChaptersPanel(episode: Episode, state: BrinkState, model: BrinkView
     val haptic = LocalBrinkHaptic.current
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         when {
-            state.chaptersLoading -> item { BrinkLoadingIndicator() }
+            state.chaptersLoading -> item { BrinkRowSkeletons(artworkSize = 24.dp) }
             state.chaptersError != null -> item { Text(state.chaptersError); PrimaryAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { model.loadChapters(episode) } }
             state.chapters.isEmpty() -> item { EmptyCollection(stringResource(R.string.brink_ui_no_chapters_provided_1d1580), stringResource(R.string.brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f), Icons.Default.Segment) }
             else -> itemsIndexed(state.chapters, key = { index, chapter -> "${chapter.startMs}-$index" }) { _, chapter ->

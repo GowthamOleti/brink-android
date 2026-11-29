@@ -52,7 +52,8 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
         if (working) return
         working = true; feedback(BrinkHaptic.Confirm)
         scope.launch {
-            try { model.executePlayerMenu(captured, action) }
+            // Same feedback as Mark as played in the player's sheet; this path was silent.
+            try { if (model.executePlayerMenu(captured, action) && action == BrinkPlayerMenuAction.MarkPlayed) model.message("Marked as played") }
             finally { working = false; tooltip.dismiss() }
         }
     }
@@ -70,7 +71,9 @@ internal fun BrinkPlayerMenuAnchor(state: BrinkState, model: BrinkViewModel, req
                                 TextButton(onClick = { attempt++ }, enabled = enabled) { Text(stringResource(R.string.brink_ui_retry_942087)) }
                             }
                             else -> BrinkSettingsSection(stringResource(R.string.brink_ui_current_episode_5e9ebc)) {
-                                BrinkSettingsAction(stringResource(R.string.brink_ui_mark_played_ec3643), if (target?.hasNext == true) "Finish this episode and continue the queue" else "Finish playback and keep listening history", Icons.Default.CheckCircle,
+                                BrinkSettingsAction(stringResource(R.string.brink_ui_mark_played_ec3643), if (target?.hasNext == true) "Finish this episode and continue the queue"
+                                    else if (state.playbackSettings.autoPlayOnEmpty) "Finish this episode and continue with the next one"
+                                    else "Finish playback and keep listening history", Icons.Default.CheckCircle,
                                     enabled && !working) { act(BrinkPlayerMenuAction.MarkPlayed) }
                                 if (target?.hasNext == true) BrinkSettingsAction(stringResource(R.string.brink_ui_next_episode_a38c4e), stringResource(R.string.brink_ui_keep_this_episode_s_listening_position_d8fd5c), Icons.Default.SkipNext,
                                     enabled && !working) { act(BrinkPlayerMenuAction.NextEpisode) }

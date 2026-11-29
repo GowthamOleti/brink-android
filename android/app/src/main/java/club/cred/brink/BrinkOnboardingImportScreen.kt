@@ -117,7 +117,7 @@ private fun OnboardingImportHero() {
                         tint = MaterialTheme.colorScheme.onSurface.copy(alpha = .30f + position * .25f))
                 }
             }
-            OnboardingMark(84.dp * scale)
+            BrinkAppMark(84.dp * scale)
         }
     }
 }

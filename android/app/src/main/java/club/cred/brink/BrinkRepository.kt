@@ -18,6 +18,7 @@ class BrinkRepository(context: Context) {
     private val app = context.applicationContext
     private val directoryCache = BrinkDirectoryCache<List<Show>>()
     private val episodeSearchCache = BrinkDirectoryCache<List<BrinkRemoteEpisode>>()
+    private val chartCache = BrinkDirectoryCache<List<BrinkRankedShow>>(capacity = 24)
     private val fullFeedValidators by lazy { BrinkStorage.preferences(app, "brink-full-feed-validators") }
     private val downloadFeedValidators by lazy { BrinkStorage.preferences(app, "brink-download-feed-validators") }
     internal fun clearFullFeedValidators() { check(fullFeedValidators.edit().clear().commit()) }
@@ -151,7 +152,7 @@ class BrinkRepository(context: Context) {
             val entries = validators.all
             // Under the cap nothing is pruned, so don't parse every entry. Over it, read each entry's
             // age once rather than on every sort comparison.
-            val excess = entries.size - 255
+            val excess = entries.size - FEED_VALIDATOR_CAP
             if (excess > 0) entries.entries.asSequence().filter { it.key != key }
                 .map { it.key to (runCatching { JSONObject(it.value as String).optLong("at") }.getOrDefault(0)) }
                 .sortedBy { it.second }.take(excess).forEach { editor.remove(it.first) }
@@ -237,10 +238,18 @@ class BrinkRepository(context: Context) {
                 BrinkStorage.playbackRevision().library)
         }
         require(original.feedUrl.isNotBlank()) { "This show has no publisher feed" }
+        // Shows refresh several at a time, so the library revision moves whenever another show commits. Only this
+        // show's saved episodes, which the identity index and the merge are built from, have to be unchanged; any
+        // other catalogue write used to fail this refresh after its whole feed had been downloaded and parsed.
+        var accepted = revision
         fun checkCurrent() {
             checkActive()
-            check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch() && revision == BrinkStorage.playbackRevision().library) {
-                "The saved library changed during podcast refresh"
+            check(!BrinkStorage.restoring && epoch == BrinkStorage.restoreEpoch()) { "The saved library changed during podcast refresh" }
+            val now = BrinkStorage.playbackRevision().library
+            if (now != accepted) {
+                check(BrinkStorage.databaseGeneration == key.database && key.episodeVersion.isNotEmpty() &&
+                    BrinkCatalogStore.showEpisodeVersion(app, showId) == key.episodeVersion) { "The saved library changed during podcast refresh" }
+                accepted = now
             }
         }
         val identity = lazy { BrinkEpisodeIdentityIndex.buildSaved(app, showId, includeRecent = false, checkActive = ::checkCurrent) }
@@ -332,32 +341,33 @@ class BrinkRepository(context: Context) {
     }
     /** Chosen Discover/search storefront (Settings → Region); device region by default. */
     private fun storefront(): String = runCatching { BrinkLibrarySettingsStore(app).storefront() }.getOrDefault("in")
-    private fun searchCacheKey(query: String) = "${storefront()}|40|${BrinkSearchPolicy.requestKey(query)}"
-    internal fun cachedSearch(query: String): List<Show>? = directoryCache.get(searchCacheKey(query))
+    private fun searchCacheKey(query: String, region: String) = "$region|40|${BrinkSearchPolicy.requestKey(query)}"
+    internal fun cachedSearch(query: String, region: String): List<Show>? = directoryCache.get(searchCacheKey(query, region))
     internal fun clearDirectoryCache() { directoryCache.clear(); episodeSearchCache.clear() }
-    internal fun cachedEpisodeSearch(query: String): List<BrinkRemoteEpisode>? = episodeSearchCache.get(searchCacheKey(query))
+    internal fun cachedEpisodeSearch(query: String, region: String): List<BrinkRemoteEpisode>? = episodeSearchCache.get(searchCacheKey(query, region))
     /** Pocket Casts-style global episode search through Apple's public directory (no key, no Brink backend). */
-    suspend fun searchEpisodes(query: String): List<BrinkRemoteEpisode> {
+    suspend fun searchEpisodes(query: String, region: String = storefront()): List<BrinkRemoteEpisode> {
         if (query.trim().length < 2) return emptyList()
-        cachedEpisodeSearch(query)?.let { return it }
-        val results = cancellablePublisherRequest { register -> BrinkRemoteEpisodes.parse(fetch(BrinkRemoteEpisodes.url(query, storefront()), register)) }
+        cachedEpisodeSearch(query, region)?.let { return it }
+        val results = cancellablePublisherRequest { register -> BrinkRemoteEpisodes.parse(fetch(BrinkRemoteEpisodes.url(query, region), register)) }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        episodeSearchCache.put(searchCacheKey(query), results)
+        episodeSearchCache.put(searchCacheKey(query, region), results)
         return results
     }
-    suspend fun search(query: String, knownShows: List<Show>? = null): List<Show> {
+    suspend fun search(query: String, knownShows: List<Show>? = null, region: String = storefront()): List<Show> {
         if (query.trim().isEmpty()) return emptyList()
-        cachedSearch(query)?.let { return it }
+        cachedSearch(query, region)?.let { return it }
         val results = cancellablePublisherRequest { register ->
-            directory("https://itunes.apple.com/search?term=${encoded(query.trim())}&media=podcast&entity=podcast&limit=40&country=${storefront()}", register, knownShows)
+            directory("https://itunes.apple.com/search?term=${encoded(query.trim())}&media=podcast&entity=podcast&limit=40&country=$region", register, knownShows)
         }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        directoryCache.put(searchCacheKey(query), results)
+        directoryCache.put(searchCacheKey(query, region), results)
         return results
     }
     suspend fun discover(country: String = storefront(), knownShows: List<Show>? = null, force: Boolean = false): List<Show> {
         val region = country.lowercase(Locale.ROOT).takeIf { it.matches(Regex("[a-z]{2}")) } ?: "in"
-        return discoverChart(region, null, knownShows, force)
+        val knownByFeed = knownShows.orEmpty().associateBy(Show::feedUrl)
+        return podcastChart(region, force = force).map { knownByFeed[it.show.feedUrl] ?: it.show }
     }
     internal suspend fun onboardingChart(topic: BrinkOnboardingTopic, expanded: Boolean): List<Show> {
         val region = storefront()
@@ -374,7 +384,7 @@ class BrinkRepository(context: Context) {
             }.also { directoryCache.put(key, it) }
         }
         if (topic.pinned.isEmpty() || expanded) {
-            for (genre in topic.genres) request { discoverChart(region, genre, emptyList(), false) }
+            for (genre in topic.genres) request { podcastChart(region, genre).map(BrinkRankedShow::show) }
         }
         val limit = if (expanded) BrinkOnboardingPolicy.ExpandedShelfSize else BrinkOnboardingPolicy.ShelfSize
         if (shows.map(Show::feedUrl).distinct().size < limit) request { search(topic.query, emptyList()) }
@@ -387,24 +397,37 @@ class BrinkRepository(context: Context) {
             register, emptyList())
             .sortedBy { rank[it.id.removePrefix("itunes-")] }
     }
-    private suspend fun discoverChart(region: String, genre: Int?, knownShows: List<Show>?, force: Boolean): List<Show> {
-        val key = if (genre == null) "charts:$region" else "charts:$region:$genre"
-        if (!force) directoryCache.get(key)?.let { return it }
+    internal fun cachedPodcastChart(region: String, genre: Int?) = chartCache.peek("$region:$genre")
+
+    internal suspend fun podcastChart(region: String, genre: Int? = null, force: Boolean = false): List<BrinkRankedShow> {
+        require(region.length == 2 && region.all { it in 'a'..'z' })
+        val key = "$region:$genre"
+        if (!force) chartCache.get(key)?.let { return it }
         val results = cancellablePublisherRequest { register ->
             val genrePath = genre?.let { "/genre=$it" }.orEmpty()
-            val entries = JSONObject(fetch("https://itunes.apple.com/$region/rss/toppodcasts/limit=24$genrePath/json", register))
-                .getJSONObject("feed").optJSONArray("entry") ?: JSONArray()
-            val ids = (0 until entries.length()).mapNotNull { entries.optJSONObject(it)?.optJSONObject("id")?.optJSONObject("attributes")?.optString("im:id") }
-            if (genre == null) {
-                if (ids.isEmpty()) emptyList() else directory("https://itunes.apple.com/lookup?id=${ids.joinToString(",")}&entity=podcast&country=$region",
-                    register, knownShows).sortedBy { ids.indexOf(it.id.removePrefix("itunes-")) }
-            } else onboardingLookup(region, ids, register)
+            val ranks = try {
+                BrinkPodcastCharts.legacyRanks(fetch("https://itunes.apple.com/$region/rss/toppodcasts/limit=24$genrePath/json", register))
+            } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
+            catch (failure: Exception) {
+                if (genre != null) throw failure
+                emptyMap()
+            }.ifEmpty {
+                if (genre != null) emptyMap() else BrinkPodcastCharts.currentRanks(
+                    fetch("https://rss.marketingtools.apple.com/api/v2/$region/podcasts/top/25/podcasts.json", register))
+            }
+            if (ranks.isEmpty()) return@cancellablePublisherRequest emptyList()
+            val lookup = directoryRows("https://itunes.apple.com/lookup?id=${ranks.keys.joinToString(",")}&entity=podcast&country=$region",
+                register, emptyList())
+            BrinkPodcastCharts.ranked(ranks, lookup)
         }
         kotlinx.coroutines.currentCoroutineContext().ensureActive()
-        directoryCache.put(key, results)
+        if (results.isNotEmpty()) chartCache.put(key, results)
         return results
     }
-    private fun directory(url: String, register: (HttpURLConnection) -> Unit = {}, knownShows: List<Show>? = null): List<Show> {
+    private fun directory(url: String, register: (HttpURLConnection) -> Unit = {}, knownShows: List<Show>? = null): List<Show> =
+        directoryRows(url, register, knownShows).distinctBy(Show::feedUrl)
+
+    private fun directoryRows(url: String, register: (HttpURLConnection) -> Unit, knownShows: List<Show>?): List<Show> {
         val rows = JSONObject(fetch(url, register)).optJSONArray("results") ?: JSONArray()
         val cached = (knownShows ?: cachedHeaders()).associateBy { it.feedUrl }
         return (0 until rows.length()).mapNotNull { index ->
@@ -415,7 +438,7 @@ class BrinkRepository(context: Context) {
                 row.optJSONArray("genres")?.optString(0) ?: "Podcast", old?.description.orEmpty(), old?.artwork ?: R.drawable.brink_podcast_placeholder,
                 old?.episodes.orEmpty(), feed, row.optString("artworkUrl600").ifBlank { row.optString("artworkUrl100") },
                 genres = BrinkShowGenres.fromJson(row.optJSONArray("genres")).ifEmpty { old?.genres.orEmpty() })
-        }.distinctBy { it.feedUrl }
+        }
     }
     fun encodeShows(shows: List<Show>): JSONArray = JSONArray().apply { shows.forEach { put(writeShow(it)) } }
     fun decodeShows(data: JSONArray): List<Show> = List(data.length()) { readShow(data.getJSONObject(it)) }
@@ -448,7 +471,11 @@ class BrinkRepository(context: Context) {
                 catch (failure: Exception) { lastFailure = failure; null }
             if (!cached.isNullOrEmpty()) return@cancellablePublisherRequest cached
         }
-        for (source in episode.transcriptUrls) {
+        // Playback can still hold an older preview when a feed refresh has added a link.
+        val sources = episode.transcriptUrls.filter(String::isNotBlank).ifEmpty {
+            BrinkCatalogStore.preview(app, episode.id)?.transcriptUrls.orEmpty().filter(String::isNotBlank)
+        }
+        for (source in sources) {
             try {
                 val cues = parseTranscript(fetch(source, register))
                 if (cues.isNotEmpty()) {
@@ -466,12 +493,19 @@ class BrinkRepository(context: Context) {
             if (!cached.isNullOrEmpty()) return@cancellablePublisherRequest cached
         }
         if (lastFailure != null) throw IllegalStateException("Publisher transcript could not load. Try again later.", lastFailure)
-        error("This publisher has not provided a transcript for this episode.")
+        emptyList()
     }
     private data class FeedIdentityVersion(val database: Long, val epoch: Long, val showId: String, val episodeVersion: String)
 
     companion object {
-        private val savedFeedFingerprints = android.util.LruCache<FeedIdentityVersion, String>(128)
+        /**
+         * One validator per followed show. A cap of 255, evicting the oldest, meant a refresh of a larger library (which
+         * visits shows in the same order every time) dropped each validator just before it was next needed: past 255
+         * shows no feed was ever conditional, and every refresh downloaded and parsed every feed. Entries are ~300 bytes.
+         */
+        internal const val FEED_VALIDATOR_CAP = BrinkLibrarySettings.MAX_SHOWS
+        // Short digests; sized past large libraries for the same reason as [FEED_VALIDATOR_CAP].
+        private val savedFeedFingerprints = android.util.LruCache<FeedIdentityVersion, String>(1024)
         internal const val GENERIC_RESPONSE_BYTES = 2L * 1024 * 1024
         private val feedValidatorLock = Any()
 

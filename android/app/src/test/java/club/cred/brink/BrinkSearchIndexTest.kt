@@ -15,29 +15,29 @@ class BrinkSearchIndexTest {
     @Test fun allQueryWordsMatchOnlyWholeWordsAcrossFields() {
         val words = episode("words", "Deep learning", "covers neural networks")
         val partial = episode("partial", "Learnings from networking")
-        val result = BrinkSearchPolicy.results("networks learning", "All", listOf(show("s", listOf(words, partial))), emptySet(), emptyList(), emptyList())
+        val result = BrinkSearchPolicy.results("networks learning", "All", listOf(show("s", listOf(words, partial))), emptySet(), emptyList())
         assertEquals(listOf("words"), result.episodes.map { it.id })
     }
 
     @Test fun catalogUpdatesReindexOnlyChangedShowsAndNeverServeStaleText() {
         val a = show("a", listOf(episode("a1", "Quantum basics")))
         val b = show("b", listOf(episode("b1", "Cooking pasta")))
-        assertEquals(listOf("a1"), BrinkSearchPolicy.results("quantum", "All", listOf(a, b), emptySet(), emptyList(), emptyList()).episodes.map { it.id })
+        assertEquals(listOf("a1"), BrinkSearchPolicy.results("quantum", "All", listOf(a, b), emptySet(), emptyList()).episodes.map { it.id })
         val renamed = b.copy(episodes = listOf(episode("b1", "Quantum cooking")))
-        val after = BrinkSearchPolicy.results("quantum", "All", listOf(a, renamed), emptySet(), emptyList(), emptyList()).episodes.map { it.id }
+        val after = BrinkSearchPolicy.results("quantum", "All", listOf(a, renamed), emptySet(), emptyList()).episodes.map { it.id }
         assertEquals(setOf("a1", "b1"), after.toSet())
-        assertTrue(BrinkSearchPolicy.results("pasta", "All", listOf(a, renamed), emptySet(), emptyList(), emptyList()).episodes.isEmpty())
+        assertTrue(BrinkSearchPolicy.results("pasta", "All", listOf(a, renamed), emptySet(), emptyList()).episodes.isEmpty())
         BrinkSearchPolicy.clearIndex()
-        assertEquals(setOf("a1", "b1"), BrinkSearchPolicy.results("quantum", "All", listOf(a, renamed), emptySet(), emptyList(), emptyList()).episodes.map { it.id }.toSet())
+        assertEquals(setOf("a1", "b1"), BrinkSearchPolicy.results("quantum", "All", listOf(a, renamed), emptySet(), emptyList()).episodes.map { it.id }.toSet())
     }
 
     @Test fun showOnlyIndexUpgradesToEpisodesWithoutLosingShows() {
         val a = show("a", listOf(episode("a1", "Xylophone")))
         val catalog = listOf(a)
         // One Latin letter searches shows only; the next query must add episodes to the cached index.
-        val first = BrinkSearchPolicy.results("s", "All", catalog, emptySet(), emptyList(), emptyList())
+        val first = BrinkSearchPolicy.results("s", "All", catalog, emptySet(), emptyList())
         assertEquals(listOf("a"), first.shows.map { it.id })
         assertTrue(first.episodes.isEmpty())
-        assertEquals(listOf("a1"), BrinkSearchPolicy.results("xylophone", "All", catalog, emptySet(), emptyList(), emptyList()).episodes.map { it.id })
+        assertEquals(listOf("a1"), BrinkSearchPolicy.results("xylophone", "All", catalog, emptySet(), emptyList()).episodes.map { it.id })
     }
 }

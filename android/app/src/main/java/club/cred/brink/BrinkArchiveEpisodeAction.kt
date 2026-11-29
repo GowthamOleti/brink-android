@@ -23,7 +23,6 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
     shortcuts: List<BrinkIconAction> = emptyList(), detailControls: List<BrinkIconAction>? = null) {
     val archived = episode.id in state.archived
     val writable = state.loaded && !state.restoring && !state.loadFailed && !state.bulkWorking && episode.showId != "local-files"
-    var confirm by remember(episode.id) { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
     val shareUrl = episode.link.ifBlank { episode.audio }
@@ -31,11 +30,13 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
         BrinkLocalFileActions(episode, state, model, shortcuts, detailControls)
         return
     }
+    // The playing episode can't be archived: confirming used to end in "0 episodes updated; 1 skipped".
+    // Archive works as in the Inbox and episode rows: at once, with Undo.
     val actions = listOf(
         BrinkIconAction(if (archived) Icons.Default.Unarchive else Icons.Default.Archive,
-            if (archived) "Unarchive episode" else "Archive episode", writable) {
-            feedback(BrinkHaptic.Press)
-            if (archived) model.setArchived(listOf(episode.id), false) else confirm = true
+            if (archived) "Unarchive episode" else "Archive episode", writable && (archived || state.current?.id != episode.id)) {
+            feedback(BrinkHaptic.Confirm)
+            if (archived) model.setArchived(listOf(episode.id), false) else model.archiveFromInbox(listOf(episode.id))
         },
         BrinkIconAction(Icons.Default.Share, "Share episode", shareUrl.startsWith("https://")) {
             feedback(BrinkHaptic.Press)
@@ -46,10 +47,6 @@ internal fun BrinkEpisodePageActions(episode: Episode, state: BrinkState, model:
         },
     )
     BrinkEpisodeActionToolbar(detailControls ?: actions, if (detailControls == null) shortcuts else actions + shortcuts)
-    if (confirm) BrinkAlertDialog(onDismissRequest = { confirm = false }, title = { Text(stringResource(R.string.brink_ui_archive_episode_c9b729)) },
-        text = { Text(stringResource(R.string.brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d)) },
-        confirmButton = { TextButton(enabled = writable, onClick = { confirm = false; feedback(BrinkHaptic.Confirm); model.setArchived(listOf(episode.id), true) }) { Text(stringResource(R.string.brink_ui_archive_66f480)) } },
-        dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
 /** Imported files: rename, custom artwork and delete (Pocket Casts file management). */
@@ -75,7 +72,7 @@ private fun BrinkLocalFileActions(episode: Episode, state: BrinkState, model: Br
         confirmButton = { TextButton(enabled = writable && title.isNotBlank(), onClick = { renaming = false; model.renameFile(episode.id, title) }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
         dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     if (deleting) BrinkAlertDialog(onDismissRequest = { deleting = false }, title = { Text(stringResource(R.string.brink_ui_delete_this_file_ee4e10)) },
-        text = { Text("Remove ${episode.title} and its audio from this device. This can't be undone.") },
+        text = { Text(stringResource(R.string.brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un, episode.title)) },
         confirmButton = { TextButton(enabled = writable, onClick = { deleting = false; feedback(BrinkHaptic.Confirm); model.deleteFiles(listOf(episode.id)) }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } },
         dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }

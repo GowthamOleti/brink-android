@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- New onboarding copy uses the default locale until translated. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="brink_onboarding_google">Continue with Google</string>
+    <string name="brink_onboarding_google">Sign in with Google</string>
     <string name="brink_onboarding_signing_in">Signing in…</string>
     <string name="brink_onboarding_guest">Continue as guest</string>
     <string name="brink_onboarding_intro_title">Podcasts, all in one place.</string>

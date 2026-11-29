@@ -18,14 +18,14 @@
     <string name="brink_inbox_released_today">今天已发布</string>
     <string name="brink_library_add_suggested">添加建议的文件夹</string>
     <string name="brink_library_caught_up">都听完啦</string>
-    <string name="brink_library_compact_shelf">紧凑书架</string>
+    <string name="brink_library_compact_grid">紧凑网格</string>
     <string name="brink_library_create_folder">创建文件夹</string>
     <string name="brink_library_default_view">默认视图</string>
     <string name="brink_library_display_options">播客布局、排序和角标选项</string>
     <string name="brink_library_edit_folder">编辑文件夹</string>
     <string name="brink_library_empty_folder">此文件夹中没有节目</string>
     <string name="brink_library_hide_played">隐藏已播放的节目</string>
-    <string name="brink_library_large_shelf">大书架</string>
+    <string name="brink_library_large_grid">大网格</string>
     <string name="brink_library_liked">已喜欢</string>
     <string name="brink_library_no_folders">还没有文件夹</string>
     <string name="brink_library_no_follows">没有关注的节目</string>
@@ -34,7 +34,6 @@
     <string name="brink_library_reorder_shows">重新排列节目</string>
     <string name="brink_library_selected">已选择</string>
     <string name="brink_library_share_shows">分享节目</string>
-    <string name="brink_library_shelf">书架</string>
     <string name="brink_library_show_played">显示已播放的节目</string>
     <string name="brink_library_sort_by">排序方式</string>
     <string name="brink_link_apple_signed_in">已通过 Apple 登录</string>
@@ -62,7 +61,6 @@
     <string name="brink_onboarding_topics_detail">点按符合你的主题。Brink 会在你收听时持续学习。</string>
     <string name="brink_open_show">打开节目</string>
     <string name="brink_player_episode_notes">单集说明</string>
-    <string name="brink_player_settings_audio">音频</string>
     <string name="brink_player_strip">播放器条</string>
     <string name="brink_profile_listened_for">你已收听</string>
     <string name="brink_profile_view_stats">查看收听统计</string>

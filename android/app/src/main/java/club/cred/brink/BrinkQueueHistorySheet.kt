@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -68,7 +69,7 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
         finally { loading = false }
     }
     BrinkPlaybackModalSheet(stringResource(R.string.brink_ui_queue_history_4a7178), onDismiss) { dismiss ->
-        if (selected == null) item {
+        if (selected == null && page?.entries?.isNotEmpty() == true) item {
             Text(stringResource(R.string.brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(bottom = 24.dp))
@@ -80,7 +81,7 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
             }
         }
         when {
-            loading -> item { BrinkLoadingIndicator(Modifier.padding(24.dp)) }
+            loading -> item { BrinkRowSkeletons(count = 3, artworkSize = 0.dp, trailing = choice == null) }
             failure -> item {
                 Text(stringResource(R.string.brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf), style = MaterialTheme.typography.bodyMedium)
                 TextButton(onClick = { revision++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
@@ -89,13 +90,13 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
                 val ready = resolved
                 if (ready != null) {
                     item { BrinkSettingsSection(choice.label) {
-                        ListItem(headlineContent = { Text("${ready.pendingIds.size} available episodes") },
+                        ListItem(headlineContent = { Text(stringResource(R.string.brink_label_available_episodes, ready.pendingIds.size)) },
                             supportingContent = { Text(if (ready.missingIdsCount == 0) "All saved episodes are still in your library."
                                 else "${ready.missingIdsCount} unavailable episodes will be skipped.") },
                             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
                         previewTitles.forEach { title -> ListItem(headlineContent = { Text(title, maxLines = 2) },
                             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) }
-                        if (ready.pendingIds.size > previewTitles.size) Text("Preview of the first ${previewTitles.size} episodes",
+                        if (ready.pendingIds.size > previewTitles.size) Text(stringResource(R.string.brink_label_preview_of_the_first_episodes, previewTitles.size),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
                     } }
                     val canAdd = ready.pendingIds.any { it !in pending && it != currentId }
@@ -126,9 +127,9 @@ internal fun BrinkQueueHistorySheet(enabled: Boolean, pending: Set<String>, curr
             else -> {
                 val currentPage = page
                 if (currentPage?.entries.isNullOrEmpty()) item {
-                    Text(stringResource(R.string.brink_ui_no_queue_changes_saved_yet_e2e739), style = MaterialTheme.typography.titleMedium)
-                    Text(stringResource(R.string.brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    EmptyCollection(stringResource(R.string.brink_ui_no_queue_changes_saved_yet_e2e739),
+                        stringResource(R.string.brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67),
+                        Icons.Default.History, BrinkEmptyStyle.Queue, compact = true)
                 } else {
                     val days = DateFormat.getDateInstance(DateFormat.LONG, locale)
                     val times = DateFormat.getTimeInstance(DateFormat.SHORT, locale)

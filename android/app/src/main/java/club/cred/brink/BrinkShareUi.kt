@@ -34,9 +34,24 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
             } }
             "qr" -> item {
                 val link = remember(episode, position) { BrinkShareLinks.link(episode, position.takeIf { it > 0 })?.toString() ?: BrinkShareLinks.publisherLink(episode, position) }
-                val bitmap by produceState<android.graphics.Bitmap?>(null, link) { value = withContext(Dispatchers.Default) { runCatching { BrinkQrCodes.bitmap(link) }.getOrNull() } }
+                var retry by remember(link) { mutableIntStateOf(0) }
+                val qr by key(link, retry) {
+                    produceState<Result<android.graphics.Bitmap>?>(null) {
+                        value = withContext(Dispatchers.Default) { runCatching { BrinkQrCodes.bitmap(link) } }
+                    }
+                }
+                val bitmap = qr?.getOrNull()
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    bitmap?.let { Image(it.asImageBitmap(), "QR code for ${episode.title}", Modifier.size(260.dp)) } ?: BrinkLoadingIndicator()
+                    Box(Modifier.size(260.dp), contentAlignment = Alignment.Center) {
+                        when {
+                            bitmap != null -> Image(bitmap.asImageBitmap(), "QR code for ${episode.title}", Modifier.fillMaxSize())
+                            qr == null -> BrinkSkeletonBlock(Modifier.fillMaxSize().brinkLoadingSemantics(), MaterialTheme.shapes.large, artwork = true)
+                            else -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(stringResource(R.string.brink_onboarding_error))
+                                TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+                            }
+                        }
+                    }
                     Text(if (link.startsWith("brink://")) "Scan with a phone that has Brink to open this episode${if (position > 0) " at ${BrinkShareLinks.clock(position)}" else ""}."
                         else "Scan to open the publisher's episode link.", style = MaterialTheme.typography.bodyMedium)
                     FilledTonalButton(onClick = { model.shareQr(episode, position.takeIf { it > 0 }); dismiss() }, enabled = bitmap != null && !state.sharing,
@@ -46,7 +61,7 @@ internal fun BrinkShareSheet(episode: Episode, state: BrinkState, model: BrinkVi
             "clip" -> item { BrinkClipEditor(episode, state, model, dismiss) }
             else -> item { BrinkSettingsSection(stringResource(R.string.brink_ui_share_29887a)) {
                 BrinkSettingsAction(stringResource(R.string.brink_ui_episode_link_e94fca), stringResource(R.string.brink_ui_publisher_link_and_a_brink_link_9893c8), Icons.Default.Link, true) { model.shareEpisode(episode, null); dismiss() }
-                if (current && position > 0) BrinkSettingsAction("Link at ${BrinkShareLinks.clock(position)}", stringResource(R.string.brink_ui_opens_at_this_moment_in_brink_2b17ab), Icons.Default.Schedule, true) {
+                if (current && position > 0) BrinkSettingsAction(stringResource(R.string.brink_label_link_at, BrinkShareLinks.clock(position)), stringResource(R.string.brink_ui_opens_at_this_moment_in_brink_2b17ab), Icons.Default.Schedule, true) {
                     model.shareEpisode(episode, position); dismiss() }
                 BrinkSettingsAction(stringResource(R.string.brink_ui_share_card_61f132), stringResource(R.string.brink_ui_square_story_or_landscape_image_571258), Icons.Default.Image, !state.sharing) { page = "card" }
                 BrinkSettingsAction(stringResource(R.string.brink_ui_qr_code_2c24d3), stringResource(R.string.brink_ui_let_someone_scan_this_episode_6ffb83), Icons.Default.QrCode2, true) { page = "qr" }
@@ -70,7 +85,9 @@ internal fun BrinkShareCardEditor(card: BrinkCardContent, sharing: Boolean,
     val selectedCaption = caption.ifBlank { null }
     var retry by remember { mutableIntStateOf(0) }
     val preview by produceState<Result<android.graphics.Bitmap>?>(null, card, selectedFormat, selectedStyle, selectedCaption, retry) {
-        value = null
+        // Keep the last card on screen while the next one renders: clearing it flashed "Preparing…" on every
+        // caption keystroke and every style or format change.
+        if (value?.isFailure == true) value = null
         delay(150)
         val ratio = 480f / maxOf(selectedFormat.width, selectedFormat.height)
         try {
@@ -111,7 +128,7 @@ private fun BrinkClipEditor(episode: Episode, state: BrinkState, model: BrinkVie
     fun set(newStart: Long, newEnd: Long) { BrinkClipPolicy.normalize(newStart, newEnd, duration).let { start = it.first; end = it.second } }
     var format by rememberSaveable(episode.id) { mutableStateOf(BrinkCardFormat.Square) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("${BrinkShareLinks.clock(start)} – ${BrinkShareLinks.clock(end)} · ${(end - start) / 1000} seconds", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.brink_label_seconds, BrinkShareLinks.clock(start), BrinkShareLinks.clock(end), (end - start) / 1000), style = MaterialTheme.typography.titleMedium)
         @Composable fun Adjust(label: String, onChange: (Long) -> Unit) = Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, Modifier.weight(1f))
             listOf(-10_000L, -1_000L, 1_000L, 10_000L).forEach { delta ->

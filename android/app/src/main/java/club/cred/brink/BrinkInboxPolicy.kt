@@ -8,8 +8,9 @@ import java.util.Locale
 
 internal data class InboxDayGroup(val id: String, val label: String, val episodes: List<Episode>)
 
+/** Starred lists liked (heart) episodes; it is labelled "Liked" because the star means a priority show elsewhere. */
 internal enum class BrinkInboxRefinement(val label: String) {
-    All("All"), Unplayed("Unplayed"), Starred("Starred")
+    All("All"), Unplayed("Unplayed"), Starred("Liked")
 }
 
 internal enum class BrinkInboxFacet(val label: String, vararg val terms: String) {
@@ -127,13 +128,15 @@ internal object BrinkInboxPolicy {
         }.let { if (sort == BrinkInboxSort.Newest) it else it.sortedWith(comparator) }.toList()
     }
 
+    /** Groups follow the sort too: with Oldest, the oldest day (or show) comes first; it used to stay newest first. */
     fun displayGroups(episodes: List<Episode>, grouping: BrinkInboxGrouping, today: LocalDate,
-        zone: ZoneId, locale: Locale): List<InboxDayGroup> = when (grouping) {
+        zone: ZoneId, locale: Locale, sort: BrinkInboxSort = BrinkInboxSort.Newest): List<InboxDayGroup> = when (grouping) {
         BrinkInboxGrouping.Flat -> listOf(InboxDayGroup("flat", "", episodes))
         BrinkInboxGrouping.Show -> episodes.groupBy { it.showId }.entries
-            .sortedWith(compareByDescending<Map.Entry<String, List<Episode>>> { group -> group.value.maxOf { it.publishedAt } }.thenBy { it.key })
+            .sortedWith(if (sort == BrinkInboxSort.Oldest) compareBy<Map.Entry<String, List<Episode>>> { group -> group.value.minOf { it.publishedAt } }.thenBy { it.key }
+                else compareByDescending<Map.Entry<String, List<Episode>>> { group -> group.value.maxOf { it.publishedAt } }.thenBy { it.key })
             .map { (id, rows) -> InboxDayGroup(id, rows.first().showTitle, rows) }
-        BrinkInboxGrouping.Day -> dayGroups(episodes, today, zone, locale)
+        BrinkInboxGrouping.Day -> dayGroups(episodes, today, zone, locale, oldestFirst = sort == BrinkInboxSort.Oldest)
     }
 
     /** Calendar dates use the device zone (including DST); week starts follow its locale. */
@@ -153,23 +156,31 @@ internal object BrinkInboxPolicy {
         return episodes.filter { it.publishedAt > 0 && it.publishedAt >= start && it.publishedAt < end }
     }
 
-    /** Up to six unstarted releases from the last seven days, newest first across followed shows. */
+    private const val CAROUSEL_LIMIT = 12
+
+    /** The newest unstarted releases, with priority shows promoted after the latest episode. */
     fun carousel(episodes: List<Episode>, resumes: Map<String, ListeningEntry>, completed: Set<String>,
         nowMs: Long = System.currentTimeMillis(), archived: Set<String> = emptySet(),
-        hiddenShows: Set<String> = emptySet(), checkActive: () -> Unit = {}): List<Episode> {
+        hiddenShows: Set<String> = emptySet(), priorities: Set<String> = emptySet(), checkActive: () -> Unit = {}): List<Episode> {
         val cutoff = (nowMs - NEW_RELEASE_WINDOW_MS).coerceAtLeast(1L)
-        val order = compareByDescending<Episode> { it.publishedAt }.thenBy { it.id }
-        val newest = ArrayList<Episode>(6)
+        val order = compareByDescending<Episode> { it.publishedAt }.thenBy { it.showId !in priorities }.thenBy { it.id }
+        val newest = ArrayList<Episode>(CAROUSEL_LIMIT)
         for (episode in episodes) {
             checkActive()
             if (episode.publishedAt !in cutoff..nowMs || episode.showId in hiddenShows ||
                 episode.id in completed || episode.id in archived || (resumes[episode.id]?.positionMs ?: 0) != 0L) continue
-            if (newest.size == 6 && order.compare(episode, newest.last()) >= 0) continue
+            if (newest.size == CAROUSEL_LIMIT && order.compare(episode, newest.last()) >= 0) continue
             val insertion = newest.indexOfFirst { order.compare(episode, it) < 0 }
-            if (newest.size == 6) newest.removeAt(5)
+            if (newest.size == CAROUSEL_LIMIT) newest.removeAt(newest.lastIndex)
             newest.add(if (insertion == -1) newest.size else insertion, episode)
         }
-        return newest
+        if (priorities.isEmpty() || newest.size < 2) return newest
+        val remaining = newest.subList(1, newest.size)
+        return buildList(newest.size) {
+            add(newest.first())
+            remaining.filterTo(this) { it.showId in priorities }
+            remaining.filterTo(this) { it.showId !in priorities }
+        }
     }
 
     internal const val NEW_RELEASE_WINDOW_MS = 7L * 24 * 60 * 60 * 1000
@@ -205,14 +216,14 @@ internal object BrinkInboxPolicy {
         return dayGroups(episodes.sortedWith(newest), today, zone, locale)
     }
 
-    private fun dayGroups(episodes: List<Episode>, today: LocalDate, zone: ZoneId, locale: Locale): List<InboxDayGroup> {
+    private fun dayGroups(episodes: List<Episode>, today: LocalDate, zone: ZoneId, locale: Locale, oldestFirst: Boolean = false): List<InboxDayGroup> {
         val dated = linkedMapOf<LocalDate, MutableList<Episode>>()
         val earlier = mutableListOf<Episode>()
         episodes.forEach { episode ->
             val date = episode.publishedAt.takeIf { it > 0 }?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() }
             if (date == null) earlier += episode else dated.getOrPut(date) { mutableListOf() } += episode
         }
-        val groups = dated.entries.sortedByDescending { it.key }.map { (date, rows) ->
+        val groups = (if (oldestFirst) dated.entries.sortedBy { it.key } else dated.entries.sortedByDescending { it.key }).map { (date, rows) ->
             val label = when (date) {
                 today -> "Today"
                 today.minusDays(1) -> "Yesterday"

@@ -1,6 +1,7 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package club.cred.brink
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 
 import androidx.activity.compose.BackHandler
@@ -9,19 +10,23 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.*
 import android.app.DownloadManager
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -38,14 +43,21 @@ private fun CreatePlaylistDialog(onDismiss: () -> Unit, onCreate: (String) -> Un
 internal fun PlaylistPicker(state: BrinkState, model: BrinkViewModel, onClose: () -> Unit = { model.requestPlaylist(null) }) {
     var creating by rememberSaveable { mutableStateOf(false) }
     val haptic = LocalBrinkHaptic.current
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding(horizontal = BrinkSpacing.large),
-        verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-        item { BrinkPageHeader(stringResource(R.string.brink_ui_add_to_playlist_5d0200), onBack = onClose) }
-        item { PrimaryAction(stringResource(R.string.brink_ui_new_playlist_b5db70), Icons.Default.Add) { creating = true } }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = brinkPageContentPadding()) {
+        item {
+            BrinkCollectionToolbar(stringResource(R.string.brink_ui_add_to_playlist_5d0200), onClose,
+                Modifier.padding(horizontal = BrinkSpacing.large))
+        }
+        item {
+            PrimaryAction(stringResource(R.string.brink_ui_new_playlist_b5db70), Icons.Default.Add,
+                Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small)) { creating = true }
+        }
         items(state.playlists, key = { it.id }) { playlist ->
-            Card(onClick = { haptic(true); model.addToPlaylist(playlist.id) }, modifier = Modifier.fillMaxWidth()) {
-                ListItem(headlineContent = { Text(playlist.name) }, supportingContent = { Text("${playlist.episodeIds.size} episodes") },
-                    leadingContent = { Icon(Icons.Default.QueueMusic, null) })
+            val count = playlist.episodeIds.size
+            PlaylistListRow(playlist.name, pluralStringResource(R.plurals.brink_queue_episodes, count, count),
+                Icons.AutoMirrored.Filled.QueueMusic) {
+                haptic(true)
+                model.addToPlaylist(playlist.id)
             }
         }
     }
@@ -53,7 +65,7 @@ internal fun PlaylistPicker(state: BrinkState, model: BrinkViewModel, onClose: (
 }
 
 private data class SmartMembership(val inProgress: Set<String>, val downloaded: Set<String>)
-private data class ManualPlaylistPage(val episodes: List<Episode>, val positions: Map<String, Int>)
+private data class ManualPlaylistPage(val episodes: List<Episode>, val positions: Map<String, Int>, val total: Int)
 
 /** Newest-first top K with the same order as a stable full sort, without sorting the whole library. */
 internal object BrinkTopEpisodes {
@@ -70,18 +82,23 @@ internal object BrinkTopEpisodes {
         return heap.sortedWith(compareByDescending<IndexedValue<Episode>> { it.value.publishedAt }.thenBy { it.index }).map { it.value }
     }
 }
-private data class PlaylistPlaybackRequest(val ids: List<String>, val name: String, val matchingCount: Int)
+private data class PlaylistPlaybackRequest(val ids: List<String>, val name: String, val matchingCount: Int,
+    val source: BrinkAutoPlaySource? = null)
 
 @Composable
 internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
-    onBack: (() -> Unit)?, playFrom: ((Episode, BrinkAutoPlaySource) -> Unit)? = null) {
+    onBack: (() -> Unit)?, openEpisode: (String) -> Unit, playFrom: ((Episode, BrinkAutoPlaySource) -> Unit)? = null) {
     var creating by rememberSaveable { mutableStateOf(false) }
     var editingSmart by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var detailMenu by remember(selected) { mutableStateOf(false) }
+    var choosingFolderColor by rememberSaveable(selected) { mutableStateOf(false) }
     var renaming by rememberSaveable { mutableStateOf(false) }
     var rename by rememberSaveable { mutableStateOf("") }
     var deleting by rememberSaveable { mutableStateOf(false) }
-    var visibleCount by rememberSaveable(selected) { mutableIntStateOf(BrinkSmartPlaylistEngine.PAGE_SIZE) }
+    var detailSearch by rememberSaveable(selected) { mutableStateOf("") }
+    val detailQuery = detailSearch.trim()
+    var visibleCount by rememberSaveable(selected, detailQuery) { mutableIntStateOf(BrinkSmartPlaylistEngine.PAGE_SIZE) }
     var pendingPlayback by remember { mutableStateOf<PlaylistPlaybackRequest?>(null) }
     var preparingPlayback by remember(selected) { mutableStateOf(false) }
     val feedback = LocalBrinkFeedback.current
@@ -90,11 +107,17 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     val manual = selected?.takeIf { it.startsWith("manual:") }?.removePrefix("manual:")?.let { id -> state.playlists.firstOrNull { it.id == id } }
     val smart = selected?.takeIf { it.startsWith("smart:") }?.removePrefix("smart:")?.let { id -> state.smartPlaylists.firstOrNull { it.id == id } }
     val hasSelection = manual != null || smart != null
-    BackHandler(selected != null) { selected = null }
+    val writable = state.loaded && !state.bulkWorking && !state.restoring && !state.loadFailed
     var addingEpisodes by rememberSaveable(selected) { mutableStateOf(false) }
     if (addingEpisodes && manual != null) BrinkAddEpisodesSheet(manual, state, model) { addingEpisodes = false }
     val selection = rememberBrinkEpisodeSelection("playlist:${selected.orEmpty()}")
-    val membership by produceState<SmartMembership?>(null, state.resumes, state.downloads) {
+    BackHandler(hasSelection && !selection.active) { selected = null }
+    val needsMembership = smart != null
+    val membership by produceState<SmartMembership?>(null, needsMembership, state.resumes, state.downloads) {
+        if (!needsMembership) {
+            value = null
+            return@produceState
+        }
         value = withContext(Dispatchers.Default) {
             SmartMembership(state.resumes.asSequence().filter { it.value.positionMs > 0 }.map { it.key }.toSet(),
                 state.downloads.asSequence().filter { it.value.status == DownloadManager.STATUS_SUCCESSFUL }.map { it.key }.toSet())
@@ -114,39 +137,61 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     }
     // Both results keep their current rows while re-evaluating (likes, completions, Load more):
     // resetting to null would flash the spinner and rebuild every row. Another playlist starts empty.
-    val smartRead by produceState<Pair<String, BrinkSmartPlaylistResult>?>(null, smart?.id, smart?.rules, state.catalogVersion, smartContext, visibleCount, membership == null) {
+    // The last result per kind seeds the next visit (tagged with its playlist, so another playlist still starts empty).
+    val smartMemory = BrinkPageMemory.key("playlist:smart")
+    val manualMemory = BrinkPageMemory.key("playlist:manual")
+    val smartRead by produceState<Pair<Pair<String, String>, BrinkSmartPlaylistResult>?>(BrinkPageMemory.get(smartMemory), smart?.id, smart?.rules, state.catalogVersion, smartContext, visibleCount, membership == null, detailQuery) {
         val playlist = smart
         val rules = playlist?.rules
-        if (playlist == null || rules == null || membership == null) { value = null; return@produceState }
+        if (playlist == null || rules == null) { value = null; return@produceState }
+        // Membership is still being worked out: keep the rows shown, which cleared on every visit.
+        if (membership == null) return@produceState
+        if (detailQuery.isNotEmpty()) delay(200)
         try {
-            value = playlist.id to model.readCatalog { app, check ->
-                BrinkSmartPlaylistEngine.evaluate(BrinkCatalogStore.browsePreviews(app, checkCurrent = check), rules,
-                    smartContext, visibleCount, check)
-            }
+            value = BrinkPageMemory.remember(smartMemory, (playlist.id to detailQuery) to model.readCatalog { app, check ->
+                val previews = BrinkCatalogStore.browsePreviews(app, checkCurrent = check)
+                val candidates = if (detailQuery.isEmpty()) previews else previews.filter { check(); it.matchesCollectionQuery(detailQuery) }
+                BrinkSmartPlaylistEngine.evaluate(candidates, rules, smartContext, maxOf(visibleCount, 100), check)
+            })
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* Keep the page while a catalog edit settles. */ }
     }
-    val smartResult = smartRead?.takeIf { it.first == smart?.id }?.second
-    val manualRead by produceState<Pair<String, ManualPlaylistPage>?>(null, manual?.id, manual?.episodeIds, state.catalogVersion, visibleCount) {
+    val smartResult = smartRead?.takeIf { it.first == (smart?.id to detailQuery) }?.second
+    val manualRead by produceState<Pair<Pair<String, String>, ManualPlaylistPage>?>(BrinkPageMemory.get(manualMemory), manual?.id, manual?.episodeIds, state.catalogVersion, visibleCount, detailQuery) {
         val playlist = manual ?: run { value = null; return@produceState }
+        if (detailQuery.isNotEmpty()) delay(200)
         try {
-            val requested = playlist.episodeIds.take(visibleCount)
-            value = playlist.id to ManualPlaylistPage(model.readEpisodePreviews(requested),
-                requested.withIndex().associate { it.value to it.index })
+            val page = if (detailQuery.isEmpty()) {
+                val requested = playlist.episodeIds.take(visibleCount)
+                ManualPlaylistPage(model.readEpisodePreviews(requested),
+                    requested.withIndex().associate { it.value to it.index }, playlist.episodeIds.size)
+            } else model.readCatalog { app, check ->
+                var matches = 0
+                val previews = buildList {
+                    batchedPreviews(app, playlist.episodeIds, check).forEach { episode ->
+                        if (episode.matchesCollectionQuery(detailQuery)) {
+                            if (matches < visibleCount) add(episode)
+                            matches++
+                        }
+                    }
+                }
+                ManualPlaylistPage(previews, emptyMap(), matches)
+            }
+            value = BrinkPageMemory.remember(manualMemory, (playlist.id to detailQuery) to page)
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
         catch (_: Exception) { /* A catalog change restarts the request. */ }
     }
-    val manualPage = manualRead?.takeIf { it.first == manual?.id }?.second
-    val rows = if (smart != null) smartResult?.episodes.orEmpty() else manualPage?.episodes.orEmpty()
+    val manualPage = manualRead?.takeIf { it.first == (manual?.id to detailQuery) }?.second
+    val rows = remember(smartResult, manualPage, visibleCount) { (smartResult?.episodes ?: manualPage?.episodes.orEmpty()).take(visibleCount) }
     val loading = if (smart != null) smartResult == null else manual != null && manualPage == null
-    val total = smartResult?.totalCount ?: manual?.episodeIds?.size ?: 0
+    val total = smartResult?.totalCount ?: manualPage?.total ?: 0
     var previousRules by remember(selected) { mutableStateOf(smart?.rules) }
     LaunchedEffect(smart?.rules) {
         if (previousRules != smart?.rules) { selection.clear(); visibleCount = BrinkSmartPlaylistEngine.PAGE_SIZE }
         previousRules = smart?.rules
     }
     LaunchedEffect(smartResult, manual?.episodeIds) {
-        if (smart != null && smartResult != null) selection.prune(smartResult!!.ids.toSet())
+        if (smart != null && smartResult != null) selection.prune(smartResult.ids.toSet())
         else if (manual != null) selection.prune(manual.episodeIds.toSet())
     }
     LaunchedEffect(selected, state.playlists, state.smartPlaylists) {
@@ -155,76 +200,68 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
     fun requestPlayback(request: PlaylistPlaybackRequest) {
         if (request.ids.isEmpty()) return
         if (replacesQueue) pendingPlayback = request
-        else model.playEpisodeBatch(request.ids)
+        else model.playEpisodeBatch(request.ids, request.source)
     }
-    val playlistsList = rememberLazyListState()
     val detailList = key(selected) { rememberLazyListState() }
     val pagePadding = brinkPageContentPadding()
-    Column(Modifier.fillMaxSize()) {
+    val collectionState = rememberSaveableStateHolder()
+    if (!hasSelection) collectionState.SaveableStateProvider("playlist-grid") {
+        BrinkPlaylistGrid(state, model, writable, onBack, onManual = { creating = true },
+            onSmart = { editingSmart = true }, onOpen = { selected = it })
+    } else Column(Modifier.fillMaxSize().imePadding()) {
+        val name = smart?.name ?: manual?.name.orEmpty()
         if (selection.active) Box(Modifier.padding(top = LocalBrinkPageTopInset.current)) {
             BrinkBulkSelectionBar(selection, state, model, rows.map { it.id })
+        } else BrinkCollectionTopBar(name, { selected = null }) {
+            BrinkCollectionMenu(stringResource(R.string.brink_ui_more_actions_f8d46c), detailMenu, { detailMenu = it },
+                enabled = writable) {
+                if (manual != null) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.brink_playlist_add_episodes)) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.PlaylistAdd, null) },
+                        onClick = { detailMenu = false; addingEpisodes = true })
+                    DropdownMenuItem(
+                        text = { Text(stringResource(if (state.queue.size > 100) R.string.brink_playlist_add_first_queue else R.string.brink_playlist_add_current_queue)) },
+                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.QueueMusic, null) },
+                        enabled = state.queue.isNotEmpty(),
+                        onClick = { detailMenu = false; model.bulkAddToPlaylist(state.queue, manual.id) })
+                }
+                DropdownMenuItem(
+                    text = { Text(stringResource(if (smart != null) R.string.brink_playlist_edit_rules else R.string.brink_ui_rename_playlist_b89f2c)) },
+                    leadingIcon = { Icon(Icons.Default.Edit, null) }, onClick = {
+                        detailMenu = false
+                        if (smart != null) editingSmart = true else { rename = name; renaming = true }
+                    })
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.brink_ui_colour_3a9dfa)) },
+                    leadingIcon = { Icon(Icons.Default.Palette, null) },
+                    onClick = { detailMenu = false; choosingFolderColor = true },
+                )
+                if (!loading && rows.isNotEmpty()) DropdownMenuItem(
+                    text = { Text(stringResource(R.string.brink_ui_select_2a7802)) },
+                    leadingIcon = { Icon(Icons.Default.Checklist, null) }, onClick = {
+                        detailMenu = false
+                        feedback(BrinkHaptic.Selection)
+                        selection.start()
+                    })
+                HorizontalDivider()
+                DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) },
+                    leadingIcon = { Icon(Icons.Default.DeleteOutline, null) },
+                    onClick = { detailMenu = false; deleting = true })
+            }
         }
-        LazyColumn(Modifier.weight(1f), state = if (hasSelection) detailList else playlistsList,
-            contentPadding =
-                if (selection.active) PaddingValues(bottom = pagePadding.calculateBottomPadding()) else pagePadding) {
-        if (!hasSelection) {
-            item(key = "playlists-header") {
-                BrinkPageHeader(brinkUiLabel("Playlists"), Modifier.padding(horizontal = BrinkSpacing.large), onBack = onBack)
+        LazyColumn(Modifier.weight(1f), state = detailList,
+            contentPadding = PaddingValues(bottom = pagePadding.calculateBottomPadding())) {
+            if (!selection.active) item(key = "playlist-detail-search") {
+                BrinkPageSearchField(detailSearch, stringResource(R.string.brink_playlist_search_detail),
+                    Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.small)) { detailSearch = it.take(120) }
             }
-            item {
-                ButtonGroup(modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
-                    overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                    clickableItem(onClick = { feedback(BrinkHaptic.Press); creating = true }, label = "New playlist", icon = { Icon(Icons.Default.Add, null) }, weight = 1f)
-                    clickableItem(onClick = { feedback(BrinkHaptic.Press); editingSmart = true }, label = "Smart playlist", icon = { Icon(Icons.Default.AutoAwesome, null) }, weight = 1f)
-                }
-            }
-            if (state.playlists.isEmpty() && state.smartPlaylists.isEmpty()) item {
-                EmptyCollection(stringResource(R.string.brink_ui_a_collection_of_your_own_c7abc8), stringResource(R.string.brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7), Icons.Default.QueueMusic)
-            }
-            if (state.smartPlaylists.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_smart_playlists_0acc0e)) }
-            items(state.smartPlaylists, key = { "smart:${it.id}" }) { playlist ->
-                Card(onClick = { feedback(BrinkHaptic.Press); selected = "smart:${playlist.id}" },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium)) {
-                    ListItem(headlineContent = { Text(playlist.name) }, supportingContent = { Text("${smartStatusLabel(playlist.rules.status)} · ${smartSortLabel(playlist.rules.sort)}") },
-                        leadingContent = { Icon(Icons.Default.AutoAwesome, null) })
-                }
-            }
-            if (state.playlists.isNotEmpty()) item { SectionHeading(stringResource(R.string.brink_ui_playlists_dcd0a4)) }
-            items(state.playlists, key = { "manual:${it.id}" }) { playlist ->
-                Card(onClick = { feedback(BrinkHaptic.Press); selected = "manual:${playlist.id}" },
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium)) {
-                    ListItem(headlineContent = { Text(playlist.name) }, supportingContent = { Text("${playlist.episodeIds.size} episodes") }, leadingContent = { Icon(Icons.Default.QueueMusic, null) })
-                }
-            }
-        } else {
-            val name = smart?.name ?: manual?.name.orEmpty()
-            if (!selection.active) item(key = "playlist-header") {
-                BrinkPageHeader(name, Modifier.padding(horizontal = BrinkSpacing.large), onBack = { selected = null }) {
-                    BrinkIconActionGroup(listOfNotNull(
-                        if (manual != null) BrinkIconAction(Icons.Default.PlaylistAdd, "Add episodes", !state.bulkWorking) {
-                            feedback(BrinkHaptic.Press); addingEpisodes = true } else null,
-                        BrinkIconAction(Icons.Default.Edit, if (smart != null) "Edit smart playlist rules" else "Rename playlist") {
-                            feedback(BrinkHaptic.Press)
-                            if (smart != null) editingSmart = true else { rename = name; renaming = true }
-                        },
-                        BrinkIconAction(Icons.Default.DeleteOutline, "Delete playlist") { feedback(BrinkHaptic.Press); deleting = true },
-                    ))
-                }
-            }
-            item {
-                Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                    Text(if (loading) "Finding episodes…" else "$total episodes",
-                        Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
-                    TextButton(onClick = { feedback(BrinkHaptic.Selection); selection.start() }, enabled = !loading && rows.isNotEmpty() && !state.bulkWorking) { Text(stringResource(R.string.brink_ui_select_2a7802)) }
-                }
-            }
-            if (!loading && rows.isNotEmpty() && !selection.active) item {
-                PrimaryAction(if (total > 100) "Play first 100" else "Play playlist", Icons.Default.PlayArrow,
-                    Modifier.padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
-                    enabled = state.connected && !preparingPlayback && !state.bulkWorking) {
-                    feedback(BrinkHaptic.Press)
-                    if (manual != null) requestPlayback(PlaylistPlaybackRequest(manual.episodeIds.take(100), name, total))
+            if (!loading && !selection.active && detailQuery.isEmpty()) item(key = "playlist-hero") {
+                val queueIds = manual?.episodeIds?.take(100) ?: smartResult?.ids.orEmpty().take(100)
+                val onPlay: (() -> Unit)? = if (rows.isEmpty()) null else ({
+                    // Autoplay continues the playlist past the first 100, as a row tap does.
+                    if (manual != null) requestPlayback(PlaylistPlaybackRequest(manual.episodeIds.take(100), name, total,
+                        BrinkAutoPlaySource.Playlist(manual.id)))
                     else if (smart != null) {
                         val target = selected
                         val epoch = BrinkStorage.restoreEpoch()
@@ -236,43 +273,73 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                                         smart.rules, smartContext, 100, check)
                                 }
                                 if (target == selected && epoch == BrinkStorage.restoreEpoch() && !BrinkStorage.restoring)
-                                    requestPlayback(PlaylistPlaybackRequest(result.ids, name, result.totalCount))
+                                    requestPlayback(PlaylistPlaybackRequest(result.ids, name, result.totalCount,
+                                        BrinkAutoPlaySource.Smart(smart.id)))
                             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                             catch (_: Exception) { model.message("The playlist changed. Try again.") }
                             finally { preparingPlayback = false }
                         }
                     }
+                })
+                BrinkCollectionHero(
+                    title = name,
+                    category = stringResource(if (smart == null) R.string.brink_playlist_saved else R.string.brink_playlist_smart),
+                    summary = pluralStringResource(R.plurals.brink_queue_episodes, total, total),
+                    artwork = rows.take(8),
+                    icon = if (smart == null) Icons.AutoMirrored.Filled.QueueMusic else Icons.Default.AutoAwesome,
+                    playLabel = stringResource(if (total > 100) R.string.brink_collection_play_first else R.string.brink_collection_play_all),
+                    enabled = state.connected && !preparingPlayback && !state.bulkWorking,
+                    onPlay = onPlay,
+                    onPlayLater = if (queueIds.isEmpty()) null else ({ model.bulkEpisodes(queueIds, BrinkBulkAction.PlayLast) }),
+                    queueIsLimited = total > queueIds.size,
+                )
+            }
+            if (loading) item(key = "playlist-loading") { BrinkRowSkeletons(episode = true) }
+            if (!loading && rows.isEmpty() && detailQuery.isNotEmpty()) item(key = "playlist-search-empty") {
+                EmptyCollection(stringResource(R.string.brink_ui_no_episodes_match_0af2cf), "",
+                    Icons.Default.Search, BrinkEmptyStyle.Search) {
+                    BrinkEmptyAction(stringResource(R.string.brink_ui_clear_search_3b7ea5)) { detailSearch = "" }
                 }
             }
-            if (loading || preparingPlayback) item {
-                Box(Modifier.fillMaxWidth().padding(BrinkSpacing.section), contentAlignment = Alignment.Center) { BrinkLoadingIndicator() }
-            }
-            if (!loading && rows.isEmpty()) item {
-                EmptyCollection(if (smart != null) "No episodes match yet" else "Ready for a good listen",
-                    if (smart != null) "Edit the rules or follow more shows. Matching episodes will appear automatically." else "Use an episode’s menu to add it to this playlist.")
+            if (!loading && rows.isEmpty() && detailQuery.isEmpty()) item(key = "playlist-empty") {
+                EmptyCollection(stringResource(if (smart != null) R.string.brink_empty_smart_playlist else R.string.brink_empty_playlist),
+                    stringResource(if (smart != null) R.string.brink_empty_smart_playlist_support else R.string.brink_empty_playlist_support),
+                    Icons.AutoMirrored.Filled.QueueMusic) {
+                    if (writable) {
+                        if (smart != null) BrinkEmptyAction(stringResource(R.string.brink_playlist_edit_rules), Icons.Default.Edit) {
+                            editingSmart = true
+                        } else BrinkEmptyAction(stringResource(R.string.brink_playlist_add_episodes), Icons.AutoMirrored.Filled.PlaylistAdd) {
+                            addingEpisodes = true
+                        }
+                    }
+                }
             }
             items(rows, key = { it.id }) { episode ->
                 EpisodeRow(episode, state, {
                     val source = manual?.let { BrinkAutoPlaySource.Playlist(it.id) } ?: smart?.let { BrinkAutoPlaySource.Smart(it.id) }
                     if (playFrom != null && source != null) playFrom(episode, source) else play(episode)
                 }, { show(episode.showId) }, { model.enqueue(episode) },
-                    { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection)
-                if (manual != null && !selection.active) {
-                    val index = manualPage?.positions?.get(episode.id) ?: -1
-                    Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large).padding(bottom = BrinkSpacing.medium),
-                        horizontalArrangement = Arrangement.End) {
-                        BrinkIconActionGroup(listOf(
-                            BrinkIconAction(Icons.Default.ArrowUpward, "Move earlier", index > 0) { model.movePlaylistEpisode(manual.id, episode.id, -1) },
-                            BrinkIconAction(Icons.Default.ArrowDownward, "Move later", index >= 0 && index < manual.episodeIds.lastIndex) { model.movePlaylistEpisode(manual.id, episode.id, 1) },
-                            BrinkIconAction(Icons.Default.RemoveCircleOutline, "Remove from playlist") { model.removeFromPlaylist(manual.id, episode.id) },
-                        ))
-                    }
-                }
+                    { model.like(episode.id) }, { model.requestPlaylist(episode.id) }, model, selection = selection, preferPlayback = true,
+                    openDetails = { openEpisode(episode.id) },
+                    extraMenu = if (manual == null) null else { dismiss ->
+                        val index = manualPage?.positions?.get(episode.id) ?: -1
+                        if (detailQuery.isEmpty()) {
+                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_move_earlier_736612)) },
+                                leadingIcon = { Icon(Icons.Default.ArrowUpward, null) }, enabled = index > 0,
+                                onClick = { dismiss(); model.movePlaylistEpisode(manual.id, episode.id, -1) })
+                            DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_move_later_d6e856)) },
+                                leadingIcon = { Icon(Icons.Default.ArrowDownward, null) }, enabled = index in 0 until manual.episodeIds.lastIndex,
+                                onClick = { dismiss(); model.movePlaylistEpisode(manual.id, episode.id, 1) })
+                        }
+                        DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_remove_from, manual.name)) },
+                            leadingIcon = { Icon(Icons.Default.RemoveCircleOutline, null) },
+                            onClick = { dismiss(); model.removeFromPlaylist(manual.id, episode.id) })
+                    })
             }
             if (!loading && visibleCount < total && visibleCount < BrinkSmartPlaylistEngine.MAX_RESULTS) item {
                 TextButton(onClick = { feedback(BrinkHaptic.Selection); visibleCount = (visibleCount + BrinkSmartPlaylistEngine.PAGE_SIZE).coerceAtMost(BrinkSmartPlaylistEngine.MAX_RESULTS) },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)) {
-                    Text("Load more · ${rows.size} of $total shown")
+                    Text(stringResource(R.string.brink_label_load_more_of_shown, rows.size, total))
                 }
             }
             if (!loading && total > BrinkSmartPlaylistEngine.MAX_RESULTS && visibleCount >= BrinkSmartPlaylistEngine.MAX_RESULTS) item {
@@ -280,6 +347,28 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(BrinkSpacing.large))
             }
         }
+    }
+    val playlistKey = selected
+    if (choosingFolderColor && hasSelection && playlistKey != null) {
+        val current = state.librarySettings.playlistFolderColors[playlistKey]
+        var color by rememberSaveable(playlistKey) { mutableStateOf(current) }
+        BrinkBottomSheet(stringResource(R.string.brink_ui_colour_3a9dfa), onDismiss = { choosingFolderColor = false }) { dismiss ->
+            BrinkFolderColorPicker(color) { color = it }
+            Spacer(Modifier.height(BrinkSpacing.medium))
+            val cancel = stringResource(R.string.brink_ui_cancel_19766e)
+            val save = stringResource(R.string.brink_ui_save_1509f5)
+            ButtonGroup(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) },
+            ) {
+                clickableItem(label = cancel, weight = 1f, onClick = dismiss)
+                clickableItem(label = save, weight = 1f, enabled = writable && color != current, onClick = {
+                    feedback(BrinkHaptic.Confirm)
+                    model.setPlaylistFolderColor(playlistKey, color)
+                    dismiss()
+                })
+            }
         }
     }
     if (creating) CreatePlaylistDialog({ creating = false }) { model.createPlaylist(it); creating = false }
@@ -289,7 +378,7 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         text = { OutlinedTextField(value = rename, onValueChange = { rename = it.take(80) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }) },
         confirmButton = { TextButton(enabled = rename.isNotBlank(), onClick = { feedback(BrinkHaptic.Confirm); model.renamePlaylist(manual.id, rename); renaming = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },
         dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
-    if (deleting && hasSelection) BrinkAlertDialog(onDismissRequest = { deleting = false }, title = { Text("Delete ${smart?.name ?: manual?.name}?") },
+    if (deleting && hasSelection) BrinkAlertDialog(onDismissRequest = { deleting = false }, title = { Text(stringResource(R.string.brink_label_delete, smart?.name ?: manual?.name.orEmpty())) },
         text = { Text(stringResource(R.string.brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393)) },
         confirmButton = { TextButton(onClick = {
             feedback(BrinkHaptic.Confirm)
@@ -298,10 +387,24 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         }) { Text(stringResource(R.string.brink_ui_delete_e2d0a5)) } }, dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     pendingPlayback?.let { request ->
         BrinkAlertDialog(onDismissRequest = { pendingPlayback = null }, title = { Text(stringResource(R.string.brink_ui_replace_up_next_59007e)) },
-            text = { Text("Start ${request.name} with ${request.ids.size} episodes${if (request.matchingCount > request.ids.size) " from its ${request.matchingCount} matches" else ""} and replace the current queue?") },
-            confirmButton = { TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.playEpisodeBatch(request.ids); pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_play_436e61)) } },
+            text = {
+                val count = pluralStringResource(R.plurals.brink_queue_episodes, request.ids.size, request.ids.size)
+                val matches = if (request.matchingCount > request.ids.size) " from its ${request.matchingCount} matches" else ""
+                Text("Start ${request.name} with $count$matches and replace the current queue?")
+            },
+            confirmButton = { TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.playEpisodeBatch(request.ids, request.source); pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_play_436e61)) } },
             dismissButton = { TextButton(onClick = { pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
     }
+}
+
+@Composable
+private fun PlaylistListRow(title: String, subtitle: String, icon: ImageVector, onClick: () -> Unit) {
+    ListItem(onClick = onClick, content = { Text(title, style = MaterialTheme.typography.titleMediumEmphasized) },
+        supportingContent = { Text(subtitle) }, leadingContent = { Icon(icon, null) },
+        trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent))
+    HorizontalDivider(Modifier.padding(start = 56.dp, end = BrinkSpacing.large),
+        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .28f))
 }
 
 /** Pocket Casts "Add episodes" for manual playlists: search the loaded library and add several at once. */
@@ -311,8 +414,9 @@ private fun BrinkAddEpisodesSheet(playlist: Playlist, state: BrinkState, model: 
     var chosen by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val existing = remember(playlist.episodeIds) { playlist.episodeIds.toHashSet() }
     // Library-wide scan: debounce typing and run it off the main thread; keep the last matches meanwhile.
-    val matches by produceState(emptyList<Episode>(), state.catalogVersion, state.followed, query, existing) {
-        if (value.isNotEmpty()) delay(200)
+    // Null until the first scan: starting from an empty list showed "No episodes match" before anything was read.
+    val read by produceState<List<Episode>?>(null, state.catalogVersion, state.followed, query, existing) {
+        if (value != null) delay(200)
         val term = query.trim()
         try {
             value = model.readCatalog { app, check ->
@@ -323,21 +427,35 @@ private fun BrinkAddEpisodesSheet(playlist: Playlist, state: BrinkState, model: 
                 BrinkTopEpisodes.newest(candidates, 100, check)
             }
         } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
-        catch (_: Exception) { /* Keep existing matches while the catalog settles. */ }
+        catch (_: Exception) { /* Keep existing matches while the catalog settles. */ if (value == null) value = emptyList() }
     }
-    BrinkPlaybackModalSheet("Add to ${playlist.name}", onDismiss) { dismiss ->
-        item { OutlinedTextField(query, { query = it.take(100) }, Modifier.fillMaxWidth(), singleLine = true, label = { Text(stringResource(R.string.brink_ui_search_your_podcasts_64e224)) },
-            leadingIcon = { Icon(Icons.Default.Search, null) }) }
-        item { FilledTonalButton(onClick = { model.bulkAddToPlaylist(chosen, playlist.id); dismiss() }, enabled = chosen.isNotEmpty() && !state.bulkWorking,
-            shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.medium)) {
-            Text(if (chosen.isEmpty()) "Choose episodes" else "Add ${chosen.size} episodes") } }
-        if (matches.isEmpty()) item { Text(stringResource(R.string.brink_ui_no_episodes_match_0af2cf), style = MaterialTheme.typography.bodyMedium) }
+    val matches = read.orEmpty()
+    val addLabel = stringResource(R.string.brink_playlist_add_episodes)
+    BrinkPlaybackModalSheet(addLabel, onDismiss, centeredTitle = true, floatingActions = { dismiss ->
+        Button(onClick = { model.bulkAddToPlaylist(chosen, playlist.id); dismiss() },
+            enabled = chosen.isNotEmpty() && !state.bulkWorking && !state.restoring && !state.loadFailed,
+            shapes = ButtonDefaults.shapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(if (chosen.isEmpty()) addLabel else stringResource(R.string.brink_collection_count_and_detail,
+                addLabel, stringResource(R.string.brink_label_selected, chosen.size)))
+        }
+    }) {
+        item {
+            BrinkPageSearchField(query, stringResource(R.string.brink_search_collection),
+                Modifier.padding(bottom = BrinkSpacing.medium)) { query = it.take(100) }
+        }
+        if (read == null) item {
+            Box(Modifier.fillMaxWidth().padding(vertical = BrinkSpacing.large).brinkLoadingSemantics(), contentAlignment = Alignment.Center) {
+                BrinkInlineLoadingIndicator(size = 24.dp)
+            }
+        } else if (matches.isEmpty()) item {
+            EmptyCollection(stringResource(R.string.brink_ui_no_episodes_match_0af2cf), "", Icons.Default.Search,
+                BrinkEmptyStyle.Search, compact = true)
+        }
         items(matches, key = { it.id }) { episode ->
             val picked = episode.id in chosen
-            ListItem(onClick = { chosen = if (picked) chosen - episode.id else (chosen + episode.id).take(100) },
+            ListItem(onClick = { chosen = if (picked) chosen - episode.id else (chosen + episode.id).take(100) }, selected = picked,
                 content = { Text(episode.title, maxLines = 2) }, overlineContent = { Text(episode.showTitle, maxLines = 1) },
-                leadingContent = { Checkbox(checked = picked, onCheckedChange = null) },
-                colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
+                leadingContent = { Checkbox(checked = picked, onCheckedChange = null) })
         }
     }
 }

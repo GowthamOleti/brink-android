@@ -29,6 +29,36 @@ class BrinkInboxPolicyTest {
         assertEquals(listOf("new", "backlog", "other", "older"), result.map { it.id })
     }
 
+    @Test fun theNewestReleaseLeadsAndPriorityShowsLeadTheRemainingCards() {
+        val now = 1_800_000_000_000L
+        val episodes = listOf(episode("fresh", "one", now - 1), episode("regular", "two", now - 10),
+            episode("starred-old", "fav", now - 50), episode("starred-new", "fav", now - 20))
+        assertEquals(listOf("fresh", "starred-new", "starred-old", "regular"),
+            BrinkInboxPolicy.carousel(episodes, emptyMap(), emptySet(), now, priorities = setOf("fav")).map { it.id })
+        assertEquals("no priorities, plain date order", listOf("fresh", "regular", "starred-new", "starred-old"),
+            BrinkInboxPolicy.carousel(episodes, emptyMap(), emptySet(), now).map { it.id })
+    }
+
+    @Test fun refreshAdmitsNewReleasesEvenWhenPriorityShowsFillTheCarousel() {
+        val now = 1_800_000_000_000L
+        val cached = (1..12).map { episode("priority-$it", "fav", now - 100 - it) }
+        val refreshed = cached + episode("newest", "other", now - 1)
+        assertEquals(listOf("newest") + (1..11).map { "priority-$it" },
+            BrinkInboxPolicy.carousel(refreshed, emptyMap(), emptySet(), now, priorities = setOf("fav")).map { it.id })
+    }
+
+    @Test fun groupsFollowTheOldestFirstSort() {
+        val zone = ZoneId.of("UTC")
+        val today = LocalDate.of(2026, 11, 28)
+        fun at(day: LocalDate) = day.atStartOfDay(zone).plusHours(12).toInstant().toEpochMilli()
+        val episodes = listOf(episode("old", date = at(today.minusDays(3))), episode("new", date = at(today)))
+        val newest = BrinkInboxPolicy.displayGroups(episodes.reversed(), BrinkInboxGrouping.Day, today, zone, Locale.UK)
+        assertEquals("Today", newest.first().label)
+        val oldest = BrinkInboxPolicy.displayGroups(episodes, BrinkInboxGrouping.Day, today, zone, Locale.UK, BrinkInboxSort.Oldest)
+        assertEquals(listOf("old", "new"), oldest.flatMap { it.episodes }.map { it.id })
+        assertEquals("Today", oldest.last().label)
+    }
+
     @Test fun carouselRejectsOldUnknownAndFutureReleasesAndDoesNotPad() {
         val now = 1_800_000_000_000L
         val cutoff = now - BrinkInboxPolicy.NEW_RELEASE_WINDOW_MS
@@ -41,12 +71,12 @@ class BrinkInboxPolicyTest {
     @Test fun carouselIsBoundedAndDateTiesAreStable() {
         val now = 1_800_000_000_000L
         val episodes = (0..30).map { episode("%02d".format(it), "show-$it", now) }.reversed()
-        assertEquals((0..5).map { "%02d".format(it) }, BrinkInboxPolicy.carousel(episodes, emptyMap(), emptySet(), now).map { it.id })
+        assertEquals((0..11).map { "%02d".format(it) }, BrinkInboxPolicy.carousel(episodes, emptyMap(), emptySet(), now).map { it.id })
     }
 
-    @Test fun homeCarouselTakesNewestSixFromFollowedShowsAfterExclusions() {
+    @Test fun homeCarouselTakesNewestTwelveFromFollowedShowsAfterExclusions() {
         val now = 1_800_000_000_000L
-        val firstFeed = (1..10).map { episode("daily-$it", "daily", now - it) }.reversed()
+        val firstFeed = (1..16).map { episode("daily-$it", "daily", now - it) }.reversed()
         val secondFeed = listOf(episode("weekly", "weekly", now - 5))
         val otherFeed = listOf(episode("unfollowed", "other", now))
         val shows = listOf(
@@ -57,7 +87,7 @@ class BrinkInboxPolicyTest {
         val releases = BrinkInboxPolicy.followedEpisodes(shows, setOf("daily", "weekly"))
         val hero = BrinkInboxPolicy.carousel(releases, mapOf("daily-2" to entry("daily-2", 100, 1)),
             setOf("daily-4"), now, archived = setOf("daily-1"))
-        assertEquals(listOf("daily-3", "daily-5", "weekly", "daily-6", "daily-7", "daily-8"), hero.map { it.id })
+        assertEquals(listOf("daily-3", "daily-5", "weekly") + (6..14).map { "daily-$it" }, hero.map { it.id })
     }
 
     @Test fun continueListeningUsesDurableResumeBankAndExcludesTheCurrentEpisode() {

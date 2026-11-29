@@ -1,102 +1,170 @@
-@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class, androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-package club.cred.brink
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 
-import androidx.compose.ui.res.stringResource
+package club.cred.brink
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import club.cred.brink.thirdparty.bookmarkPlaybackTimeMs
 
-/** Episode-scoped saved moments. Opening the sheet never creates a bookmark by itself. */
 @Composable
-internal fun BrinkPlayerBookmarkSheet(episode: Episode, state: BrinkState, model: BrinkViewModel,
-    playerContext: Boolean = true, onDismiss: () -> Unit) {
-    val feedback = LocalBrinkFeedback.current
-    val sort = if (playerContext) state.librarySettings.bookmarkSortPlayer else state.librarySettings.bookmarkSortEpisode
-    var sorting by remember { mutableStateOf(false) }
-    val entries = remember(episode.id, state.bookmarks, sort) {
-        state.bookmarks.withIndex().filter { it.value.episodeId == episode.id }.let { rows -> when (sort) {
-            BrinkBookmarkSort.Timestamp -> rows.sortedBy { it.value.positionMs }
-            BrinkBookmarkSort.Newest -> rows.sortedByDescending { it.index }
-            BrinkBookmarkSort.Oldest -> rows.sortedBy { it.index }
-        } }
-    }
-    var excerpt by rememberSaveable(episode.id) { mutableStateOf("") }
-    var editing by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
-    var note by rememberSaveable(episode.id) { mutableStateOf("") }
-    val writable = state.loaded && !state.restoring && !state.loadFailed
-    BrinkSheet(onDismiss) { dismiss ->
-        Column(Modifier.fillMaxWidth().fillMaxHeight(.82f).imePadding()
-            .padding(horizontal = 24.dp).padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (editing == null) "Bookmarks" else "Bookmark note", Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-                IconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_ui_close_bookmarks_da0800)) }
+internal fun BrinkPlayerBookmarkSheet(
+    episode: Episode,
+    state: BrinkState,
+    model: BrinkViewModel,
+    playerContext: Boolean = true,
+    onDismiss: () -> Unit,
+) {
+    MaterialTheme(colorScheme = monochromeColors(LocalBrinkDarkTheme.current)) {
+        val feedback = LocalBrinkFeedback.current
+        val sort = if (playerContext) state.librarySettings.bookmarkSortPlayer else state.librarySettings.bookmarkSortEpisode
+        val entries = remember(episode.id, state.bookmarks, sort) {
+            val matching = state.bookmarks.withIndex().filter { it.value.episodeId == episode.id }
+            when (sort) {
+                BrinkBookmarkSort.Timestamp -> matching.sortedBy { it.value.positionMs }
+                BrinkBookmarkSort.Newest -> matching.asReversed()
+                BrinkBookmarkSort.Oldest -> matching
             }
-            val selected = editing
-            if (selected != null) {
-                Text("Saved at ${timestamp(bookmarkPlaybackTimeMs(selected.positionMs))}", style = MaterialTheme.typography.labelLarge)
-                OutlinedTextField(value = note, onValueChange = { note = it.take(20_000) },
-                    modifier = Modifier.fillMaxWidth().weight(1f), label = { Text(stringResource(R.string.brink_ui_what_stood_out_5803f2)) }, enabled = writable)
-                OutlinedTextField(value = excerpt, onValueChange = { excerpt = it.take(2_000) },
-                    modifier = Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.brink_ui_transcript_excerpt_2eeff6)) }, enabled = writable, maxLines = 4)
-                ButtonGroup(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp),
-                    overflowIndicator = { ButtonGroupDefaults.OverflowIndicator(it) }) {
-                    clickableItem(onClick = { feedback(BrinkHaptic.Press); editing = null }, label = "Cancel", weight = 1f)
-                    clickableItem(onClick = { feedback(BrinkHaptic.Confirm); model.editBookmark(selected, note, excerpt); editing = null },
-                        label = "Save note", weight = 1f, enabled = writable)
-                }
-            } else {
-                FilledTonalButton(onClick = { feedback(BrinkHaptic.Confirm); model.bookmark() }, shapes = ButtonDefaults.shapes(),
-                    enabled = writable && state.current?.id == episode.id, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.BookmarkAdd, null); Spacer(Modifier.width(8.dp)); Text("Add at ${timestamp(LocalBrinkPlaybackPosition.current.value)}")
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${entries.size} saved moments", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-                    Box {
-                        TextButton(onClick = { sorting = true }) { Text(brinkUiLabel(sort.label)) }
-                        DropdownMenu(sorting, { sorting = false }) { BrinkBookmarkSort.entries.forEach { option ->
-                            DropdownMenuItem(text = { Text(brinkUiLabel(option.label)) }, onClick = { sorting = false; model.updateLibrarySettings {
-                                if (playerContext) it.copy(bookmarkSortPlayer = option) else it.copy(bookmarkSortEpisode = option) } },
-                                trailingIcon = { if (option == sort) Icon(Icons.Default.Check, null) })
-                        } }
+        }
+        val writable = state.loaded && !state.restoring && !state.loadFailed
+        val playbackAvailable = state.connected && writable
+        val canAdd = playbackAvailable && state.current?.id == episode.id
+        var saving by remember(episode.id) { mutableStateOf(false) }
+        var saveFailed by remember(episode.id) { mutableStateOf(false) }
+        var savedPosition by remember(episode.id) { mutableStateOf<Long?>(null) }
+        var editing by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
+        var deleting by remember(episode.id) { mutableStateOf<Bookmark?>(null) }
+        val saved = savedPosition?.let { position -> entries.firstOrNull { it.value.positionMs == position }?.value }
+        val fillsHeight = LocalBrinkFoldingFeature.current != null || LocalConfiguration.current.screenHeightDp < 480
+        BrinkSheet(onDismiss, tonalElevation = 0.dp) { dismiss ->
+            Box(Modifier.fillMaxWidth().fillMaxHeight(if (fillsHeight) 1f else .88f), contentAlignment = Alignment.TopCenter) {
+                LazyColumn(
+                    Modifier.brinkReadableWidth(640.dp),
+                    contentPadding = PaddingValues(start = BrinkSpacing.large, end = BrinkSpacing.large, bottom = BrinkSpacing.gutter),
+                    verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
+                ) {
+                    item(key = "header") {
+                        BrinkBookmarkHeader(subtitle = null, onClose = dismiss)
+                        BrinkBookmarkEpisodeContext(episode, Modifier.padding(vertical = BrinkSpacing.small))
                     }
-                }
-                LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (entries.isEmpty()) item {
-                        EmptyCollection(stringResource(R.string.brink_ui_keep_this_moment_648c95), stringResource(R.string.brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0), Icons.Default.BookmarkBorder)
+                    if (canAdd) item(key = "capture") {
+                        BrinkBookmarkCapture(saving, saveFailed, saved, onAdd = {
+                            feedback(BrinkHaptic.Press)
+                            saving = true
+                            saveFailed = false
+                            savedPosition = null
+                            model.bookmark(episode.id) { bookmark ->
+                                saving = false
+                                saveFailed = bookmark == null
+                                savedPosition = bookmark?.positionMs
+                                if (bookmark != null) feedback(BrinkHaptic.Confirm)
+                            }
+                        }, onNote = { editing = it })
                     }
-                    items(entries, key = { "${it.index}:${it.value.positionMs}" }) { entry ->
+                    when {
+                        state.restoring -> item { Text(stringResource(R.string.brink_ui_restoring_your_library_3400af)) }
+                        state.loadFailed -> item { Text(stringResource(R.string.brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb)) }
+                        !state.loaded -> item(key = "bookmarks-loading") {
+                            BrinkRowSkeletons(artworkSize = 0.dp, rowHeight = 80.dp, trailing = true, horizontal = 0.dp)
+                        }
+                        entries.isEmpty() -> item {
+                            EmptyCollection(
+                                stringResource(R.string.brink_empty_bookmarks),
+                                stringResource(if (canAdd) R.string.brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0
+                                    else R.string.brink_empty_bookmarks_support),
+                                Icons.Default.BookmarkBorder,
+                                compact = true,
+                            )
+                        }
+                        else -> item(key = "sort") {
+                            BrinkBookmarkListHeading(entries.size, sort) { option ->
+                                model.updateLibrarySettings {
+                                    if (playerContext) it.copy(bookmarkSortPlayer = option) else it.copy(bookmarkSortEpisode = option)
+                                }
+                            }
+                        }
+                    }
+                    if (writable) items(entries, key = { "${it.index}:${it.value.positionMs}" }) { entry ->
                         val bookmark = entry.value
-                        ListItem(onClick = { feedback(BrinkHaptic.Press); model.play(episode, bookmarkPlaybackTimeMs(bookmark.positionMs)); dismiss() },
-                            enabled = state.connected && !state.restoring && !state.loadFailed,
-                            content = { Text(timestamp(bookmarkPlaybackTimeMs(bookmark.positionMs))) },
-                            supportingContent = { Text(bookmark.note.ifBlank { bookmark.excerpt.takeIf { it.isNotBlank() }?.let { "“$it”" } ?: "Tap to play from here" }, maxLines = 3) },
-                            leadingContent = { Icon(Icons.Default.Bookmark, null) },
-                            trailingContent = {
-                                BrinkIconActionGroup(listOf(
-                                    BrinkIconAction(Icons.Default.Share, "Share bookmark at ${timestamp(bookmark.positionMs)}", writable && BrinkBookmarkSharing.canShare(episode)) {
-                                        feedback(BrinkHaptic.Press); model.shareBookmark(episode, bookmark)
-                                    },
-                                    BrinkIconAction(Icons.Default.EditNote, "Edit note at ${timestamp(bookmark.positionMs)}", writable) {
-                                        feedback(BrinkHaptic.Press); editing = bookmark; note = bookmark.note; excerpt = bookmark.excerpt
-                                    },
-                                    BrinkIconAction(Icons.Default.DeleteOutline, "Delete bookmark at ${timestamp(bookmark.positionMs)}", writable) {
-                                        feedback(BrinkHaptic.Confirm); model.removeBookmark(bookmark)
-                                    }
-                                ))
-                            }, colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
+                        BrinkBookmarkCard(bookmark, episode, playbackAvailable, writable,
+                            onPlay = { position -> model.play(episode, position); dismiss() },
+                            onEdit = { editing = bookmark },
+                            onDelete = { deleting = bookmark },
+                            onShare = { model.shareBookmark(episode, bookmark) },
+                            modifier = brinkAnimateItem(),
+                        )
+                    }
+                }
+            }
+
+            editing?.let { bookmark ->
+                BrinkBookmarkNoteDialog(bookmark, episode.title, writable && bookmark in state.bookmarks,
+                    onDismiss = { editing = null },
+                    onSave = { note, excerpt -> model.editBookmark(bookmark, note, excerpt); editing = null })
+            }
+            deleting?.let { bookmark ->
+                BrinkBookmarkDeleteDialog(bookmark, writable && bookmark in state.bookmarks,
+                    onDismiss = { deleting = null }, onDelete = { model.removeBookmark(bookmark); deleting = null })
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkBookmarkCapture(saving: Boolean, failed: Boolean, saved: Bookmark?, onAdd: () -> Unit, onNote: (Bookmark) -> Unit) {
+    Surface(Modifier.fillMaxWidth().padding(top = BrinkSpacing.small), shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+            BrinkBookmarkCaptureButton(saving, onAdd)
+            if (failed) {
+                Text(stringResource(R.string.brink_onboarding_error),
+                    Modifier.padding(BrinkSpacing.small).semantics { liveRegion = LiveRegionMode.Polite },
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (saved != null) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween,
+                    itemVerticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.padding(horizontal = BrinkSpacing.small), verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+                        Icon(Icons.Default.Check, null, Modifier.size(18.dp))
+                        Text(stringResource(R.string.brink_label_saved_at, timestamp(bookmarkPlaybackTimeMs(saved.positionMs))),
+                            Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.labelLarge)
+                    }
+                    TextButton(onClick = { onNote(saved) }) {
+                        Icon(Icons.Default.EditNote, null, Modifier.size(ButtonDefaults.IconSize))
+                        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                        Text(stringResource(R.string.brink_ui_bookmark_note_cefaf2))
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun BrinkBookmarkCaptureButton(saving: Boolean, onAdd: () -> Unit) {
+    val position = LocalBrinkPlaybackPosition.current
+    val seconds by remember(position) { derivedStateOf { position.value / 1000 } }
+    Button(onClick = onAdd, enabled = !saving, shapes = ButtonDefaults.shapes(),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        if (saving) CircularProgressIndicator(Modifier.size(ButtonDefaults.IconSize), strokeWidth = 2.dp, color = LocalContentColor.current)
+        else Icon(Icons.Default.BookmarkAdd, null, Modifier.size(ButtonDefaults.IconSize))
+        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+        Text(stringResource(R.string.brink_label_add_at, timestamp(seconds * 1000)))
     }
 }

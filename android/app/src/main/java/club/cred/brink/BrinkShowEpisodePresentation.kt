@@ -29,7 +29,9 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
     val epoch = BrinkStorage.restoreEpoch()
     var refresh by remember(show.id) { mutableIntStateOf(0) }
     var settingsError by remember(show.id, epoch) { mutableStateOf<String?>(null) }
-    val display by key(show.id, epoch) { produceState<BrinkShowDisplaySettings?>(null, legacyOrder, state.showDisplayVersion, refresh) {
+    val memoryKey = remember(show.id, epoch, filter, includeArchived) { BrinkPageMemory.key("show:${show.id}:$filter:$includeArchived") }
+    val memory = remember(memoryKey) { BrinkShowPageMemory.get(memoryKey) }
+    val display by key(show.id, epoch) { produceState(memory?.display, legacyOrder, state.showDisplayVersion, refresh) {
         settingsError = null
         try {
             value = withContext(Dispatchers.IO) { BrinkShowDisplayStore.effective(context, show.id, legacyOrder).settings }
@@ -61,7 +63,11 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
     var visibleLimit by rememberSaveable(show.id, filter) {
         mutableIntStateOf(BrinkEpisodePaging.PAGE_SIZE)
     }
-    var index by remember(show.id, epoch, filter, display) { mutableStateOf<BrinkShowEpisodeQueries.BrowseIndex?>(null) }
+    // Returning to a show (Back from a show it recommended) started from no index: the first frame had
+    // no episode rows, so the saved scroll position could not be restored and the page opened at the top.
+    var index by remember(show.id, epoch, filter, display) {
+        mutableStateOf(memory?.takeIf { it.display == display }?.index)
+    }
     var error by remember(show.id, epoch, filter, display) { mutableStateOf<String?>(null) }
     LaunchedEffect(show.id, state.catalogVersion, state.restoring, epoch, filter, display, membership, refresh) {
         val settings = display ?: return@LaunchedEffect
@@ -80,12 +86,25 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
     // archive) used to start from empty pages, so every visible row flashed to a blank placeholder
     // and the list jumped while previews reloaded. The new window keeps the previous window's
     // previews by ID until its own pages arrive; it holds at most two windows of previews.
-    val windows = remember(show.id, epoch, filter, display) { arrayOfNulls<BrinkShowPreviewWindow>(1) }
+    val windows = remember(show.id, epoch, filter, display) {
+        arrayOfNulls<BrinkShowPreviewWindow>(1).also { held ->
+            memory?.takeIf { it.display == display && it.index === index }?.let { held[0] = BrinkShowPreviewWindow(it.previews) }
+        }
+    }
     val window = remember(index) {
         val previous = windows[0]
         BrinkShowPreviewWindow(previous?.retained().orEmpty()).also { windows[0] = it }
     }
     val loadedPages = window.pages
+    val latestDisplay by rememberUpdatedState(display)
+    DisposableEffect(memoryKey) {
+        onDispose {
+            val settings = latestDisplay
+            val held = windows[0]
+            val active = index
+            if (settings != null && active != null && held != null) BrinkShowPageMemory.put(memoryKey, BrinkShowPageMemory.Page(settings, active, held.retained()))
+        }
+    }
     var pageError by remember(index) { mutableStateOf<String?>(null) }
     LaunchedEffect(index, visible, listState, firstEpisodeRow, refresh) {
         val active = index ?: return@LaunchedEffect
@@ -126,6 +145,15 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
         retry = { refresh++ },
         previewAt = { position -> loadedPages[position / pageSize]?.getOrNull(position % pageSize)
             ?: index?.takeIf { position in 0 until it.count }?.let { window.carried[it.idAt(position)] } })
+}
+
+/** The last few show pages' episode order and on-screen previews, so Back to a show restores its scroll. */
+internal object BrinkShowPageMemory {
+    class Page(val display: BrinkShowDisplaySettings, val index: BrinkShowEpisodeQueries.BrowseIndex, val previews: Map<String, Episode>)
+    private val pages = android.util.LruCache<String, Page>(3)
+    fun get(key: String): Page? = pages.get(key)
+    fun put(key: String, page: Page) { pages.put(key, page) }
+    fun clear() = pages.evictAll()
 }
 
 /** Decoded previews near the viewport, plus the previous index's previews until this index's pages load. */

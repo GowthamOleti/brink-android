@@ -100,6 +100,29 @@ class BrinkPlaybackSettingsTest {
         assertEquals(global, BrinkPlaybackSettingsPolicy.effective(cleared, global))
     }
 
+    @Test fun savingThePlayerDraftKeepsAppAndPodcastEditsIndependent() {
+        val global = BrinkPlaybackSettings()
+        val latestGlobal = global.copy(headphoneNext = BrinkHeadphoneAction.AddBookmark, upNextShuffle = true)
+        val savedGlobal = latestGlobal.withPlaybackEdits(global, global.copy(speed = 1.5f))
+        assertEquals(latestGlobal.copy(speed = 1.5f), savedGlobal)
+
+        val show = BrinkShowPreferences(customPlayback = true, speed = 2f, skipBackSeconds = 15)
+        val latestShow = show.copy(skipForwardSeconds = 60, notifications = true)
+        val savedShow = latestShow.withPlaybackEdits(show, show.copy(skipIntroSeconds = 15))
+        assertEquals(latestShow.copy(skipIntroSeconds = 15), savedShow)
+        assertEquals(2f, BrinkPlaybackSettingsPolicy.effective(savedShow, savedGlobal).speed)
+    }
+
+    @Test fun clearingLegacyPodcastSkipSettingsClearsBothIntervalsAndPreservesCustomAudio() {
+        val show = BrinkShowPreferences(customPlayback = true, speed = 2f, skipBackSeconds = 15)
+        val latest = show.copy(skipForwardSeconds = 60, customSkipIntervals = true, volumeBoost = true)
+        val saved = latest.withPlaybackEdits(show, show.copy(skipBackSeconds = 30))
+        assertFalse(saved.hasCustomSkipIntervals)
+        assertTrue(saved.customPlayback)
+        assertTrue(saved.volumeBoost)
+        assertEquals(2f, saved.speed)
+    }
+
     @Test fun rowDefaultsSurviveReopenAndRemainGlobalWithShowAudioOverrides() {
         val selected = BrinkPlaybackSettings(episodeRowDefault = BrinkEpisodeRowDefault.Download, queueSwipeDefault = BrinkQueueSwipeDefault.Last, upNextTapToPlay = false)
         BrinkPlaybackSettingsStore(context).save(selected)

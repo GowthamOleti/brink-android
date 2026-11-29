@@ -33,23 +33,26 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
     facets: Map<BrinkInboxFacet, Int>, selectScope: (BrinkInboxScope) -> Unit,
     refine: (BrinkInboxRefinement) -> Unit, selectFacet: (BrinkInboxFacet) -> Unit,
     sort: (BrinkInboxSort) -> Unit, selectEpisodes: () -> Unit, canSelect: Boolean, customize: () -> Unit) {
+    val feedback = LocalBrinkFeedback.current
     Row(Modifier.fillMaxWidth().padding(start = BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically) {
         var menu by remember { mutableStateOf(false) }
         Box {
-            ActionIcon(Icons.Default.FilterList, "Sort and refine Inbox") { menu = true }
+            FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); menu = true }, shapes = IconButtonDefaults.shapes()) {
+                Icon(Icons.Default.FilterList, "Sort and refine Inbox")
+            }
             DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                Text("Sort", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.brink_label_sort), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
                 for (option in BrinkInboxSort.entries) {
                     InboxMenuOption(option.label, option == settings.sort) { menu = false; sort(option) }
                 }
                 HorizontalDivider()
-                Text("Show", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.brink_label_show), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
                 for (option in BrinkInboxRefinement.entries) {
                     InboxMenuOption(option.label, option == refinement) { menu = false; refine(option) }
                 }
                 HorizontalDivider()
-                DropdownMenuItem({ Text("Select episodes") }, enabled = canSelect, onClick = { menu = false; selectEpisodes() })
-                DropdownMenuItem({ Text("Customize Inbox") }, onClick = { menu = false; customize() })
+                DropdownMenuItem({ Text(stringResource(R.string.brink_label_select_episodes)) }, enabled = canSelect, onClick = { menu = false; selectEpisodes() })
+                DropdownMenuItem({ Text(stringResource(R.string.brink_label_customize_inbox)) }, onClick = { menu = false; customize() })
             }
         }
         val pills = rememberLazyListState()
@@ -74,10 +77,11 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
         }, state = pills, contentPadding = PaddingValues(start = BrinkSpacing.small, end = BrinkSpacing.large),
             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium), verticalAlignment = Alignment.CenterVertically) {
             if (refinement != BrinkInboxRefinement.All) item(key = "refinement") {
-                BrinkSelectionChip(true, onClick = { refine(BrinkInboxRefinement.All) }, label = { Text(refinement.label) })
+                BrinkFilterPill(true, onClick = { refine(BrinkInboxRefinement.All) },
+                    label = { Text(brinkUiLabel(refinement.label)) })
             }
             items(BrinkInboxScope.entries.filterNot { it in settings.hiddenScopes }, key = { "scope-${it.name}" }) { option ->
-                BrinkSelectionChip(option == scope, onClick = { selectScope(option) }, label = {
+                BrinkFilterPill(option == scope, onClick = { selectScope(option) }, label = {
                     val count = counts[option]
                     val label = brinkUiLabel(option.label)
                     Text(if (count == null) label else "$label · $count")
@@ -85,7 +89,8 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
             }
             if (facets.isNotEmpty()) item(key = "divider") { VerticalDivider(Modifier.height(22.dp)) }
             items(facets.entries.toList(), key = { "facet-${it.key.name}" }) { (option, count) ->
-                BrinkSelectionChip(facet == option, onClick = { selectFacet(option) }, label = { Text("${option.label} · $count") })
+                BrinkFilterPill(facet == option, onClick = { selectFacet(option) },
+                    label = { Text("${option.label} · $count") })
             }
         }
     }
@@ -100,8 +105,8 @@ internal fun BrinkCustomizeInbox(settings: BrinkInboxSettings, shows: List<Show>
             bottom = BrinkSpacing.gutter)) {
             item {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Customize Inbox", Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
-                    TextButton(onClick = close) { Text("Done") }
+                    Text(stringResource(R.string.brink_label_customize_inbox), Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
+                    TextButton(onClick = close) { Text(stringResource(R.string.brink_onboarding_done)) }
                 }
             }
             brinkInboxSettings(settings, hidden, counts, update)
@@ -119,27 +124,27 @@ internal fun rememberBrinkHiddenInboxShows(shows: List<Show>, hidden: Set<String
 internal fun LazyListScope.brinkInboxSettings(settings: BrinkInboxSettings, hidden: List<Pair<String, String>>,
     counts: Map<BrinkInboxScope, Int>, update: ((BrinkInboxSettings) -> BrinkInboxSettings) -> Unit) {
     item(key = "inbox-layout") {
-        BrinkSettingsSection("Layout") {
-            BrinkSettingsChoice("Group", settings.grouping, BrinkInboxGrouping.entries, { it.label }) {
+        BrinkSettingsSection(stringResource(R.string.brink_ui_layout_a51190)) {
+            BrinkSettingsChoice(stringResource(R.string.brink_label_group), settings.grouping, BrinkInboxGrouping.entries, { it.label }) {
                 group -> update { it.copy(grouping = group) }
             }
-            BrinkSettingsChoice("Rows", settings.compact, listOf(false, true), { if (it) "Compact" else "Comfortable" }) {
+            BrinkSettingsChoice(stringResource(R.string.brink_label_rows), settings.compact, listOf(false, true), { if (it) "Compact" else "Comfortable" }) {
                 compact -> update { it.copy(compact = compact) }
             }
-            BrinkSettingsChoice("Releases from", settings.windowDays, BrinkInboxSettings.windows, { "Last $it days" }) {
+            BrinkSettingsChoice(stringResource(R.string.brink_label_releases_from), settings.windowDays, BrinkInboxSettings.windows, { "Last $it days" }) {
                 days -> update { it.copy(windowDays = days) }
             }
-            BrinkSettingsSwitch("Hide played", "", settings.hidePlayed, true) { checked -> update { it.copy(hidePlayed = checked) } }
+            BrinkSettingsSwitch(stringResource(R.string.brink_label_hide_played), "", settings.hidePlayed, true) { checked -> update { it.copy(hidePlayed = checked) } }
             BrinkSettingsSwitch(stringResource(R.string.brink_ui_continue_listening_7d9d58), "", settings.showContinueListening, true) { checked ->
                 update { it.copy(showContinueListening = checked) }
             }
-            BrinkSettingsSwitch("Length & genre filters", "", settings.contentFilters, true) { checked ->
+            BrinkSettingsSwitch(stringResource(R.string.brink_label_length_genre_filters), "", settings.contentFilters, true) { checked ->
                 update { it.copy(contentFilters = checked) }
             }
         }
     }
     item(key = "inbox-filters") {
-        BrinkSettingsSection("Filters") {
+        BrinkSettingsSection(stringResource(R.string.brink_label_filters)) {
             for (scope in BrinkInboxScope.entries) {
                 val count = counts[scope]
                 val label = brinkUiLabel(scope.label)
@@ -155,7 +160,7 @@ internal fun LazyListScope.brinkInboxSettings(settings: BrinkInboxSettings, hidd
     }
     items(hidden, key = { "inbox-hidden:${it.first}" }) { (id, name) ->
         ListItem(content = { Text(name, maxLines = 2) },
-            trailingContent = { TextButton(onClick = { update { it.copy(hiddenShows = it.hiddenShows - id) } }) { Text("Unhide") } },
+            trailingContent = { TextButton(onClick = { update { it.copy(hiddenShows = it.hiddenShows - id) } }) { Text(stringResource(R.string.brink_label_unhide)) } },
             colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow))
     }
 }
@@ -168,7 +173,7 @@ private fun InboxMenuOption(label: String, selected: Boolean, onClick: () -> Uni
 
 @Composable
 internal fun BrinkInboxGroupHeading(label: String, count: Int, olderCount: Int, first: Boolean,
-    enabled: Boolean, archiveGroup: () -> Unit, archiveOlder: () -> Unit) {
+    enabled: Boolean, archiveGroup: () -> Unit, archiveOlder: () -> Unit, archivable: Int = count) {
     var menu by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().padding(start = BrinkSpacing.large, end = BrinkSpacing.large,
         top = if (first) 0.dp else BrinkSpacing.large),
@@ -178,9 +183,10 @@ internal fun BrinkInboxGroupHeading(label: String, count: Int, olderCount: Int, 
         Box {
             ActionIcon(Icons.Default.MoreVert, "Actions for $label", enabled = enabled) { menu = true }
             DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text("Archive all ($count)") }, onClick = { menu = false; archiveGroup() })
+                // The playing episode stays listed but can't be archived, so it isn't counted here.
+                if (archivable > 0) DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_archive_all, archivable)) }, onClick = { menu = false; archiveGroup() })
                 if (olderCount > count) {
-                    DropdownMenuItem(text = { Text("Archive these and older ($olderCount)") },
+                    DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_archive_these_and_older, olderCount)) },
                         onClick = { menu = false; archiveOlder() })
                 }
             }

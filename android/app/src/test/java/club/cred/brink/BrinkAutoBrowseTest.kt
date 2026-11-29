@@ -2,7 +2,11 @@ package club.cred.brink
 
 import android.app.Application
 import android.content.Context
+import android.os.Bundle
 import androidx.media3.common.MediaItem
+import androidx.media3.session.MediaConstants
+import club.cred.brink.wear.protocol.BrinkWearBrowseRequest
+import club.cred.brink.wear.protocol.BrinkWearProtocol
 import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
@@ -80,10 +84,51 @@ class BrinkAutoBrowseTest {
         assertEquals((127 downTo 1).map { "episode-$it" } + "episode-0" + (139 downTo 128).map { "episode-$it" }, smart)
     }
     @Test fun boundedLocalSearchOffersMoreWindowsRatherThanMissingLaterMatches() {
-        seed()
-        assertEquals(listOf("episode-299"), collect(BrinkAutoBrowseRepository.node("search", "Episode 299")))
+        seed(600)
+        assertEquals(listOf("episode-299"), ids(repository.search("Episode 299")))
+        assertEquals(listOf("episode-599"), collect(BrinkAutoBrowseRepository.node("search", "Episode 599")))
         assertTrue(repository.search(" ").isEmpty())
         assertTrue(repository.search("x".repeat(201)).isEmpty())
+    }
+    @Test fun watchSearchUsesTheSameCatalogAndBrowseContinuation() {
+        seed(600)
+        val node = requireNotNull(BrinkWearProtocol.searchNode(" Episode 599 "))
+        val more = BrinkWearBrowseReader.page(context, BrinkWearBrowseRequest(1, node)).entries.single()
+        val result = BrinkWearBrowseReader.page(context, BrinkWearBrowseRequest(2, more.folderId)).entries.single()
+        assertEquals("episode-599", result.episode?.id)
+    }
+    @Test fun continueListeningKeepsUnfinishedEpisodesWithTheirPlaybackMetadata() {
+        seed(6)
+        val progress = BrinkProgress(context)
+        (0..4).forEach { progress.record("episode-$it", 15_000, 15_000) }
+        progress.markCompleted("episode-2", true)
+        BrinkArchiveStore(context).archive(listOf("episode-3"))
+        BrinkPlaybackStore(context).save(PlaybackSnapshot("episode-4", emptyList()))
+        val library = repository.children(BrinkAutoBrowseRepository.node("library"))
+        val resume = library.single { BrinkAutoBrowseRepository.parse(it.mediaId)?.kind == "continue" }
+        val rows = repository.children(resume.mediaId)
+        assertEquals(setOf("episode-0", "episode-1"), ids(rows).toSet())
+        val metadata = rows.first().mediaMetadata
+        assertEquals(60_000L, metadata.durationMs ?: 0L)
+        assertEquals(0.25, metadata.extras!!.getDouble(MediaConstants.EXTRAS_KEY_COMPLETION_PERCENTAGE), 0.0)
+    }
+    @Test fun carBrowseActionsAcceptOnlyCanonicalEpisodeTokens() {
+        fun request(id: String) = BrinkCarBrowseAction.episodeId(Bundle().apply { putString(MediaConstants.EXTRA_KEY_MEDIA_ID, id) })
+        assertEquals("episode-1", request(BrinkAutoBrowseRepository.node("episode", "episode-1")))
+        assertNull(request(BrinkAutoBrowseRepository.node("show", "episode-1")))
+        assertNull(request(BrinkAutoBrowseRepository.node("episode", "episode-1", offset = 1)))
+        assertNull(request("file:///audio.mp3"))
+    }
+    @Test fun carBrowseActionsPublishResourceIconUrisForLegacyHosts() {
+        for (action in BrinkCarBrowseAction.entries) {
+            val button = action.button(context)
+            val uri = requireNotNull(button.iconUri)
+            assertEquals("android.resource", uri.scheme)
+            assertEquals(context.packageName, uri.authority)
+            assertEquals("drawable", uri.pathSegments.first())
+            assertEquals(button.iconResId, context.resources.getIdentifier(uri.lastPathSegment, "drawable", uri.authority))
+            assertNotEquals(0, button.iconResId)
+        }
     }
     @Test fun transportResolutionAcceptsOnlyKnownIdsAndRebuildsCanonicalMediaSource() {
         val episode = seed(1).single()

@@ -18,14 +18,14 @@
     <string name="brink_inbox_released_today">今日配信</string>
     <string name="brink_library_add_suggested">おすすめのフォルダを追加</string>
     <string name="brink_library_caught_up">すべて聴き終わりました</string>
-    <string name="brink_library_compact_shelf">コンパクトな棚</string>
+    <string name="brink_library_compact_grid">コンパクトグリッド</string>
     <string name="brink_library_create_folder">フォルダを作成</string>
     <string name="brink_library_default_view">デフォルトの表示</string>
     <string name="brink_library_display_options">ポッドキャストの表示、並び順、バッジのオプション</string>
     <string name="brink_library_edit_folder">フォルダを編集</string>
     <string name="brink_library_empty_folder">このフォルダに番組はありません</string>
     <string name="brink_library_hide_played">再生済みの番組を非表示</string>
-    <string name="brink_library_large_shelf">大きい棚</string>
+    <string name="brink_library_large_grid">大きいグリッド</string>
     <string name="brink_library_liked">お気に入り</string>
     <string name="brink_library_no_folders">フォルダはまだありません</string>
     <string name="brink_library_no_follows">フォロー中の番組はありません</string>
@@ -34,7 +34,6 @@
     <string name="brink_library_reorder_shows">番組を並べ替え</string>
     <string name="brink_library_selected">選択済み</string>
     <string name="brink_library_share_shows">番組を共有</string>
-    <string name="brink_library_shelf">棚</string>
     <string name="brink_library_show_played">再生済みの番組を表示</string>
     <string name="brink_library_sort_by">並べ替え</string>
     <string name="brink_link_apple_signed_in">Appleでサインイン済み</string>
@@ -62,7 +61,6 @@
     <string name="brink_onboarding_topics_detail">自分に合いそうなトピックをタップしてください。Brinkは聴くほど学びます。</string>
     <string name="brink_open_show">番組を開く</string>
     <string name="brink_player_episode_notes">エピソードのメモ</string>
-    <string name="brink_player_settings_audio">オーディオ</string>
     <string name="brink_player_strip">バー型プレーヤー</string>
     <string name="brink_profile_listened_for">これまでの再生時間</string>
     <string name="brink_profile_view_stats">再生の統計を見る</string>

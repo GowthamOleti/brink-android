@@ -71,7 +71,7 @@ internal fun BrinkOpenSourceScreen(onBack: () -> Unit) {
         item { OutlinedButton(onClick = { feedback(BrinkHaptic.Press); export.launch(files[selected].second.substringAfterLast('/')) }, enabled = document != null) { Text(stringResource(R.string.brink_ui_save_a_copy_2c2a76)) } }
         error?.let { item { Text(it, color = MaterialTheme.colorScheme.error) } }
         item {
-            if (document == null && error == null) BrinkLoadingIndicator()
+            if (document == null && error == null) BrinkTextSkeleton(paragraphs = 3)
             document?.let { SelectionContainer { Text(it, style = MaterialTheme.typography.bodySmall,
                 fontFamily = if (files[selected].second.endsWith(".kt.txt")) FontFamily.Monospace else BrinkGoogleSans) } }
         }

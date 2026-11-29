@@ -27,6 +27,16 @@ internal object BrinkArtworkSwatchStore {
     /** Never touches disk; null until [get] or [put] has loaded the file. Safe in composition. */
     fun peek(key: String): BrinkArtworkSwatch? = synchronized(lock) { entries?.get(key) }
 
+    /**
+     * Read the file on the store's own thread as the UI starts. [peek] colours a card's first frame only once the
+     * file is loaded; without this every cold start drew neutral carousel cards, row tints and backdrop, then
+     * popped in the saved colours.
+     */
+    fun warm(context: Context) {
+        val app = context.applicationContext
+        writer.execute { synchronized(lock) { load(app) } }
+    }
+
     /** Call off the main thread: the first call reads the file. */
     fun get(context: Context, key: String): BrinkArtworkSwatch? = synchronized(lock) { load(context)[key] }
 

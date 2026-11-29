@@ -65,7 +65,7 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
         if (signedIn.account != null && state.account != null && BrinkGoogleSyncClient.available) item(key = "cloud-sync") {
             BrinkSettingsSection(stringResource(R.string.brink_sync_title), bottomSpacing = 0.dp) {
                 BrinkSettingsAction(stringResource(R.string.brink_sync_now), stringResource(cloud.label), Icons.Default.CloudDone,
-                    !state.busy && cloud != BrinkGoogleSyncPhase.Checking) { BrinkGoogleSync.refresh() }
+                    !state.busy && cloud != BrinkGoogleSyncPhase.Checking) { BrinkGoogleSync.syncNow() }
                 if (cloud == BrinkGoogleSyncPhase.Reconnect) {
                     Box(Modifier.padding(BrinkSpacing.large)) {
                         BrinkGoogleSignInButton(enabled = googleReady, onClick = signIn)
@@ -74,7 +74,8 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
             }
         }
         if (signedIn.account != null && BrinkGoogleSyncClient.available) item(key = "linked-library") {
-            BrinkSettingsSection(stringResource(R.string.brink_link_title), bottomSpacing = 0.dp) {
+            BrinkSettingsSection(stringResource(R.string.brink_link_title),
+                subtitle = stringResource(R.string.brink_link_sign_in_both), bottomSpacing = 0.dp) {
                 BrinkAppleAccessControls(
                     Modifier.fillMaxWidth().padding(BrinkSpacing.large),
                     enabled = !state.busy && !signedIn.busy, showLibrary = true,
@@ -134,8 +135,9 @@ internal fun DriveBackupScreen(model: BrinkViewModel, onBack: () -> Unit, title:
             BrinkSettingsSection(stringResource(R.string.brink_backup_restore_section), bottomSpacing = 0.dp) {
                 BrinkSettingsAction(stringResource(R.string.brink_ui_restore_backup_file_c2b19d), "", Icons.Default.FileUpload,
                     !state.busy, onImport)
+                // Say where the file comes from: Move to Android on the iPhone saves it.
                 BrinkSettingsAction(stringResource(R.string.brink_iphone_backup_import),
-                    stringResource(R.string.brink_iphone_backup_detail), Icons.Default.FileUpload,
+                    stringResource(R.string.brink_iphone_transfer_missing), Icons.Default.FileUpload,
                     !state.busy && !libraryState.restoring && !libraryState.loadFailed) { iphoneBackup.launch(arrayOf("*/*")) }
                 if (libraryState.hasRecovery) BrinkSettingsAction(stringResource(R.string.brink_ui_recover_previous_library_4e7ca9), "",
                     Icons.Default.Restore, !state.busy && !libraryState.restoring, model::requestPreviousLibrary)

@@ -584,10 +584,12 @@ class BrinkDownloads(private val context: Context) {
         val records = automaticRecords()
         return records.keys().asSequence().filter { records.getJSONObject(it).optLong("downloadId") == ids[it] }.toSet()
     }
-    internal fun automaticCount(showId: String, snapshot: Map<String, OfflineDownload> = snapshot()): Int {
+    /** Automatic copies of [showId] that [counts] toward its limit (by default all owned ones). */
+    internal fun automaticCount(showId: String, snapshot: Map<String, OfflineDownload> = snapshot(),
+        counts: (String) -> Boolean = { true }): Int {
         val records = automaticRecords()
         return automaticIds().count { records.getJSONObject(it).optString("showId") == showId &&
-            snapshot[it]?.status in OWNED_PHASES }
+            snapshot[it]?.status in OWNED_PHASES && counts(it) }
     }
     internal fun automaticReservedBytes(snapshot: Map<String, OfflineDownload>): Long {
         val records = automaticRecords()
@@ -597,6 +599,19 @@ class BrinkDownloads(private val context: Context) {
             if (size > Long.MAX_VALUE - total) Long.MAX_VALUE else total + size
         }
     }
+    /** Unfollowing a show stops its automatic transfers that haven't finished; finished copies stay. */
+    internal fun cancelAutomatic(showId: String, keep: Set<String>): Int = BrinkStorage.transaction(context) { synchronized(operationLock) {
+        val records = automaticRecords()
+        // Check only this show's currently owned rows. The display snapshot can
+        // represent failed redirects as running and does unrelated file recovery.
+        val candidates = ids().filter { (id, downloadId) ->
+            id !in keep && records.optJSONObject(id)?.let { it.optString("showId") == showId &&
+                it.optLong("downloadId", Long.MIN_VALUE) == downloadId } == true
+        }
+        val running = snapshot(candidates).filterValues { it.status in ACTIVE_PHASES }.keys
+        running.forEach(::removeOwned)
+        running.size
+    } }
     internal fun removeAutomatic(episodeId: String, protected: () -> Boolean): Boolean = BrinkStorage.transaction(context) { synchronized(operationLock) {
         if (episodeId !in automaticIds() || protected()) return@synchronized false
         suppressAutomatic(episodeId)

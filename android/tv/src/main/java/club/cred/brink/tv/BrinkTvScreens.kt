@@ -29,11 +29,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.ImeAction
@@ -231,11 +234,20 @@ private fun TvSearch(model: BrinkViewModel, state: BrinkState, navigate: (TvRout
     val searching = query.trim().length >= 2
     val rows = if (searching) state.searchShows else state.discoveryShows
     val focus = rememberInitialFocus()
+    val focusManager = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     LazyVerticalGrid(GridCells.Adaptive(168.dp), Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = TvHorizontalMargin, vertical = TvVerticalMargin),
         horizontalArrangement = Arrangement.spacedBy(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         item(span = { GridItemSpan(maxLineSpan) }) {
-            PhoneTextField(query, { query = it; model.searchRemote(it) }, Modifier.fillMaxWidth().focusRequester(focus),
+            PhoneTextField(query, { query = it; model.searchRemote(it) }, Modifier.fillMaxWidth().focusRequester(focus)
+                .onPreviewKeyEvent { event ->
+                    val key = event.nativeKeyEvent
+                    if (key.action != KeyEvent.ACTION_DOWN || key.keyCode != KeyEvent.KEYCODE_DPAD_DOWN || rows.isEmpty())
+                        return@onPreviewKeyEvent false
+                    keyboard?.hide()
+                    focusManager.moveFocus(FocusDirection.Down)
+                },
                 label = { PhoneText("Search podcasts") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { model.searchRemote(query, immediate = true) }))

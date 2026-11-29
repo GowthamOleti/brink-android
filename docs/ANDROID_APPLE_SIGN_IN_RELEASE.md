@@ -1,22 +1,23 @@
 # Android Sign in with Apple: release acceptance
 
-This flow signs into a Brink session with an Apple identity. It is separate from
-checking a Brink+ purchase from iPhone, and it does not by itself import or sync
-an iPhone library to Android. The linked-library flow requires verified Google
-and Apple sessions, an explicit link, and confirmation on the iPhone.
+On iPhone, **Profile → Move to Android** prepares a seven-day library copy and
+checks the current App Store purchase. On Android, the same Apple Account
+checks Brink+ access and opens an additive library preview. This one-time
+handoff uses only the Apple account. The optional two-way linked library uses
+the existing Google and Apple account link.
 
-## Current blocker
+## Production configuration
 
-A read-only production probe on November 26, 2026 (17:44 UTC) against
-`https://brink-sync.oletigowtham8803.workers.dev/health` returned 200. The
-corresponding GET to `/v1/auth/android/apple/callback` with no state returned
-`404 {"ok":false,"error":"not_found"}`. Do not mistake the healthy service for
-a working Apple flow. The corresponding local Worker implementation responds
-with a safe status page when configured, or 503 when its Apple web settings
-are missing. The checked-in Worker config has no Android Apple web client ID
-or callback URL; production service ID grouping, secret expiry, and the D1
-migration state have not been verified. The probe did not create an attempt,
-enter an account, or change production.
+On November 28, 2026, Apple Developer associated the Services ID
+`gow.ProjectBrink.android` with the primary native App ID `gow.ProjectBrink`
+and the production callback. The Cloudflare Worker uses an encrypted signing
+key binding to issue short-lived Apple client secrets. Production health and
+readiness checks passed. A real Apple sign-in returned to Brink, issued a
+session accepted by `/v1/session`, rejected a second redemption of the same
+attempt, and rejected the test session after revocation. Release-signed Android
+device acceptance remains pending.
+The App Store lookup key is needed for purchases that were never linked to
+Brink.
 
 ## Release checklist
 
@@ -26,13 +27,15 @@ enter an account, or change production.
    `https://brink-sync.oletigowtham8803.workers.dev/v1/auth/android/apple/callback`
    if retaining the current Worker origin. Keep the native iOS audience enabled.
    [Apple's web setup instructions](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/).
-2. Verify remote D1 migrations and apply the Apple pending attempts migration
-   before deploying. Put `ANDROID_APPLE_CLIENT_ID` and
-   `ANDROID_APPLE_CALLBACK_URL` in Worker config, and place
-   `ANDROID_APPLE_CLIENT_SECRET` only in the Worker secrets store. Record the
-   JWT expiry and rotation owner without recording the secret. Run the Worker
-   test and type-check suites before changing production. Redeploy the Worker
-   revision carrying the Android endpoints.
+2. Verify the Apple attempts and library transfer D1 migrations. Bind a private
+   transfer bucket with seven-day object expiry. Configure
+   `ANDROID_APPLE_CLIENT_ID` and `ANDROID_APPLE_CALLBACK_URL` in Worker config.
+   Set `ANDROID_APPLE_SIGN_IN_KEY_ID` and `APPLE_TEAM_ID` in configuration and
+   store `ANDROID_APPLE_SIGN_IN_KEY` in the Worker secrets store. A rotating
+   `ANDROID_APPLE_CLIENT_SECRET` is also supported. For existing purchases,
+   configure the separate App Store Server API In-App Purchase credentials and
+   verify Server Notifications V2. Run the Worker tests and type check before
+   deploying the matching revision.
 3. Probe the callback without state again. A safe failed-sign-in HTML page is
    expected and proves only that the configured handler is reachable. With a
    dedicated test Apple Account on a release-signed build, finish the browser
@@ -42,10 +45,11 @@ enter an account, or change production.
 4. With the same test identity on iPhone and Android, prove Apple returns the
    same account to the Brink backend without using email as identity. Test the
    private-relay path, a user without a purchase, and a verified production
-   purchase from the separate `Use Brink+ on Android` activation workflow.
-   Verify linked library only after approved account linking and successful
-   sync on both devices. Do not advertise purchase or library parity until the
-   corresponding signed tests pass.
+   purchase. Include an older unlinked purchase, an already-linked purchase and
+   an expired or refunded purchase. Confirm the same Apple credentials can
+   preview and import a prepared library without Google, and test import
+   cancellation, re-import, expiry, account switching, and a large library on
+   an entry-level Android phone. Verify the optional two-way link separately.
 5. Finish the in-app and public account-deletion paths and verify that data
    deletion, sign-out, and unlinking are clearly distinct. Do not publish a
    build marketing working Apple sign-in until the tests above pass.

@@ -61,6 +61,38 @@ data class BrinkPlaybackSettings(
     }
 }
 
+/** Merge a sheet draft into the current settings without replaying untouched fields. */
+internal fun BrinkPlaybackSettings.withPlaybackEdits(before: BrinkPlaybackSettings, after: BrinkPlaybackSettings) = copy(
+    speed = if (before.speed != after.speed) after.speed else speed,
+    trimMode = if (before.trimMode != after.trimMode) after.trimMode else trimMode,
+    volumeBoost = if (before.volumeBoost != after.volumeBoost) after.volumeBoost else volumeBoost,
+    skipBackSeconds = if (before.skipBackSeconds != after.skipBackSeconds) after.skipBackSeconds else skipBackSeconds,
+    skipForwardSeconds = if (before.skipForwardSeconds != after.skipForwardSeconds) after.skipForwardSeconds else skipForwardSeconds,
+    headphonePrevious = if (before.headphonePrevious != after.headphonePrevious) after.headphonePrevious else headphonePrevious,
+    headphoneNext = if (before.headphoneNext != after.headphoneNext) after.headphoneNext else headphoneNext,
+    bookmarkConfirmationSound = if (before.bookmarkConfirmationSound != after.bookmarkConfirmationSound)
+        after.bookmarkConfirmationSound else bookmarkConfirmationSound,
+)
+
+internal fun BrinkShowPreferences.withPlaybackEdits(before: BrinkShowPreferences, after: BrinkShowPreferences): BrinkShowPreferences {
+    val changeTrim = before.trimMode != after.trimMode || before.skipSilence != after.skipSilence
+    val changeSkipOverride = before.hasCustomSkipIntervals != after.hasCustomSkipIntervals
+    return copy(
+        customPlayback = if (before.customPlayback != after.customPlayback) after.customPlayback else customPlayback,
+        speed = if (before.speed != after.speed) after.speed else speed,
+        volumeBoost = if (before.volumeBoost != after.volumeBoost) after.volumeBoost else volumeBoost,
+        trimMode = if (changeTrim) after.trimMode else trimMode,
+        skipSilence = if (changeTrim) after.skipSilence else skipSilence,
+        customSkipIntervals = if (changeSkipOverride || before.customSkipIntervals != after.customSkipIntervals)
+            after.customSkipIntervals else customSkipIntervals,
+        skipBackSeconds = if (changeSkipOverride || before.skipBackSeconds != after.skipBackSeconds) after.skipBackSeconds else skipBackSeconds,
+        skipForwardSeconds = if (changeSkipOverride || before.skipForwardSeconds != after.skipForwardSeconds) after.skipForwardSeconds else skipForwardSeconds,
+        skipIntroSeconds = if (before.skipIntroSeconds != after.skipIntroSeconds) after.skipIntroSeconds else skipIntroSeconds,
+        skipOutroSeconds = if (before.skipOutroSeconds != after.skipOutroSeconds) after.skipOutroSeconds else skipOutroSeconds,
+        resumeRewind = if (before.resumeRewind != after.resumeRewind) after.resumeRewind else resumeRewind,
+    )
+}
+
 /** Reads an already committed small preference snapshot; save on the ordered persistence writer. */
 class BrinkPlaybackSettingsStore(context: Context) {
     private val preferences = BrinkStorage.preferences(context.applicationContext, "brink-native")

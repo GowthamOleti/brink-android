@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.PlayCircleOutline
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -17,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 
 internal fun LazyListScope.brinkYouTubeDirectory(channels: List<BrinkYouTubeDirectory.Channel>, expanded: Boolean,
@@ -50,15 +52,16 @@ internal fun BrinkYouTubeLinkDialog(initialLink: String, onOpen: (BrinkYouTubeCa
 @Composable
 internal fun BrinkYouTubeUploadsSheet(title: String, source: BrinkYouTubeCatalog.Source, onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val offline = BrinkConnectivity.online.collectAsStateWithLifecycle().value == false
     var retry by remember(source) { mutableIntStateOf(0) }
     var videos by remember(source) { mutableStateOf<List<BrinkYouTubeCatalog.Video>?>(null) }
     var failed by remember(source) { mutableStateOf(false) }
-    LaunchedEffect(source, retry) {
+    LaunchedEffect(source, retry, offline) {
+        if (offline) return@LaunchedEffect
         failed = false
-        videos = null
         try { videos = BrinkYouTubeCatalog.uploads(source) }
         catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { failed = true }
+        catch (_: Exception) { failed = videos == null }
     }
     BrinkPlaybackModalSheet(title, onDismiss) {
         item(key = "open-youtube") {
@@ -70,12 +73,19 @@ internal fun BrinkYouTubeUploadsSheet(title: String, source: BrinkYouTubeCatalog
         }
         val rows = videos
         when {
-            failed -> item(key = "unavailable") {
-                Text(stringResource(R.string.brink_youtube_unavailable), Modifier.padding(top = 12.dp))
-                TextButton(onClick = { retry++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
+            offline && rows == null -> item(key = "offline") {
+                BrinkOfflineState(stringResource(R.string.brink_empty_offline_youtube), compact = true)
             }
-            rows == null -> item(key = "loading") { BrinkLoadingIndicator() }
-            rows.isEmpty() -> item(key = "empty") { Text(stringResource(R.string.brink_youtube_empty), Modifier.padding(top = 12.dp)) }
+            failed -> item(key = "unavailable") {
+                EmptyCollection(stringResource(R.string.brink_empty_youtube_unavailable),
+                    stringResource(R.string.brink_youtube_unavailable), Icons.Default.PlayCircleOutline, compact = true) {
+                    BrinkEmptyAction(stringResource(R.string.brink_ui_retry_942087), Icons.Default.Refresh) { retry++ }
+                }
+            }
+            rows == null -> item(key = "loading") { BrinkRowSkeletons(artworkSize = 0.dp, rowHeight = 64.dp, trailing = true) }
+            rows.isEmpty() -> item(key = "empty") {
+                EmptyCollection(stringResource(R.string.brink_youtube_empty), "", Icons.Default.PlayCircleOutline, compact = true)
+            }
             else -> items(rows, key = BrinkYouTubeCatalog.Video::id) { video ->
                 ListItem(onClick = { openBrinkLink(context, video.url) },
                     content = { Text(video.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },

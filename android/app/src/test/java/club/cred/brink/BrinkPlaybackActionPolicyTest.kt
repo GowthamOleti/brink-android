@@ -24,4 +24,12 @@ class BrinkPlaybackActionPolicyTest {
         assertTrue(network.contains("connection")); assertTrue(missing.contains("download or stream"))
         assertNotEquals(network, missing)
     }
+    @Test fun anInterruptedEpisodeStaysInUpNextOnlyWhenItIsGenuinelyHalfListened() {
+        val hour = 3_600_000L
+        assertTrue(BrinkPlaybackActionPolicy.keepsInterrupted(20 * 60_000L, hour, completed = false))
+        assertFalse("barely started", BrinkPlaybackActionPolicy.keepsInterrupted(10_000L, hour, completed = false))
+        assertFalse("all but finished", BrinkPlaybackActionPolicy.keepsInterrupted(hour - 30_000L, hour, completed = false))
+        assertFalse("already played", BrinkPlaybackActionPolicy.keepsInterrupted(20 * 60_000L, hour, completed = true))
+        assertTrue("unknown length", BrinkPlaybackActionPolicy.keepsInterrupted(5 * 60_000L, 0L, completed = false))
+    }
 }

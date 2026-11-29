@@ -3,6 +3,7 @@ package club.cred.brink
 import android.app.Activity
 import android.content.ContextWrapper
 import android.os.Build
+import android.view.View
 import android.view.Window
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -10,16 +11,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 
-/** Edge-to-edge windows paint the destination colour beneath transparent system bars. */
+/**
+ * Edge-to-edge windows paint the destination colour beneath transparent system bars. [suspended] hands
+ * the bars to an in-window overlay (the player); the page's bars come back when it clears.
+ */
 @Composable
-internal fun BrinkSystemBars(background: Color, darkStatusIcons: Boolean? = null, darkNavigationIcons: Boolean? = null) {
+internal fun BrinkSystemBars(background: Color, darkStatusIcons: Boolean? = null, darkNavigationIcons: Boolean? = null,
+    suspended: Boolean = false) {
     val view = LocalView.current
-    DisposableEffect(view, background, darkStatusIcons, darkNavigationIcons) {
-        var context = view.context
-        while (context is ContextWrapper && context !is Activity) context = context.baseContext
-        (context as? Activity)?.window?.let { window ->
+    DisposableEffect(view, background, darkStatusIcons, darkNavigationIcons, suspended) {
+        if (!suspended) brinkActivityWindow(view)?.let { window ->
             val controller = WindowCompat.getInsetsController(window, view)
             val darkIcons = background.luminance() > .179f
             val darkNavigation = darkNavigationIcons ?: darkIcons
@@ -30,6 +34,17 @@ internal fun BrinkSystemBars(background: Color, darkStatusIcons: Boolean? = null
         onDispose { }
     }
 }
+
+/** The activity window behind [view]. */
+internal fun brinkActivityWindow(view: View): Window? {
+    var context = view.context
+    while (context is ContextWrapper && context !is Activity) context = context.baseContext
+    return (context as? Activity)?.window
+}
+
+/** The window [view] draws in: its dialog's when it has one, otherwise the activity's. */
+internal fun brinkHostWindow(view: View): Window? =
+    (view.parent as? DialogWindowProvider)?.window ?: (view as? DialogWindowProvider)?.window ?: brinkActivityWindow(view)
 
 /**
  * Android 8–9 always draw a scrim band behind 3-button navigation, and edge-to-edge picks it once

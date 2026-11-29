@@ -26,7 +26,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ButtonShapes
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +40,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
@@ -438,6 +443,8 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
 
     fun consumeCompleted() { mutable.update { it.copy(completed = null) } }
 
+    fun dismissMessage() { mutable.update { it.copy(message = null) } }
+
     fun signOut() {
         if (mutable.value.busy || mutable.value.account == null) return
         mutable.update { it.copy(busy = true, message = null) }
@@ -485,12 +492,14 @@ internal fun rememberBrinkGoogleSignIn(requester: String, onSignedIn: (BrinkGoog
 /** Google's branded button: standard "G" mark on a neutral outlined surface. */
 @Composable
 internal fun BrinkGoogleSignInButton(modifier: Modifier = Modifier, label: String = "Sign in with Google", enabled: Boolean = true,
-    minHeight: Dp = 48.dp, onClick: () -> Unit) {
+    minHeight: Dp = 48.dp, shapes: ButtonShapes = ButtonDefaults.shapes(),
+    textStyle: TextStyle = MaterialTheme.typography.labelLarge,
+    colors: ButtonColors = ButtonDefaults.outlinedButtonColors(), onClick: () -> Unit) {
     val haptic = LocalBrinkHaptic.current
-    OutlinedButton(onClick = { haptic(false); onClick() }, enabled = enabled, shapes = ButtonDefaults.shapes(),
+    OutlinedButton(onClick = { haptic(false); onClick() }, enabled = enabled, shapes = shapes, colors = colors,
         modifier = modifier.heightIn(min = minHeight)) {
         Image(painterResource(R.drawable.brink_google_g), contentDescription = null, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(12.dp))
-        Text(label)
+        Text(label, style = textStyle, textAlign = TextAlign.Center)
     }
 }

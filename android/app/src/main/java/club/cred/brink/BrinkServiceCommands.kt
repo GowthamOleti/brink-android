@@ -21,12 +21,13 @@ internal enum class BrinkEpisodeCommand { Play, PlayNext, PlayLast, Archive, End
 
 internal object BrinkEpisodeCommands {
     const val ACTION = "club.cred.brink.episode.COMMAND"
+    const val MAX_POSITION_MS = 360_000_000L
     val command = SessionCommand(ACTION, Bundle.EMPTY)
     data class Request(val command: BrinkEpisodeCommand, val episodeId: String?, val epoch: Long, val positionMs: Long? = null)
     private val positioned = setOf(BrinkEpisodeCommand.PlayFrom, BrinkEpisodeCommand.Seek)
     fun args(command: BrinkEpisodeCommand, episodeId: String?, epoch: Long, positionMs: Long? = null) = Bundle().apply {
         require((command in positioned) == (positionMs != null))
-        positionMs?.let { require(it in 0..360_000_000L); putLong("position", it) }
+        positionMs?.let { require(it in 0..MAX_POSITION_MS); putLong("position", it) }
         putString("command", command.name); putLong("epoch", epoch); if (episodeId != null) putString("id", episodeId)
     }
     fun parse(args: Bundle): Request? = runCatching {
@@ -38,7 +39,7 @@ internal object BrinkEpisodeCommands {
         if (epoch < 0) return null
         if (command == BrinkEpisodeCommand.EndPlayback) { if (id != null) return null }
         else if (id == null || id.isBlank() || id.length > 4096) return null
-        val position = if (command in positioned) (args.get("position") as? Long)?.takeIf { it in 0..360_000_000L } ?: return null
+        val position = if (command in positioned) (args.get("position") as? Long)?.takeIf { it in 0..MAX_POSITION_MS } ?: return null
             else { if (args.containsKey("position")) return null; null }
         Request(command, id, epoch, position)
     }.getOrNull()

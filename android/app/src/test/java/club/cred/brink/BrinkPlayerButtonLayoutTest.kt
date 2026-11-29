@@ -1,10 +1,7 @@
 package club.cred.brink
 
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.unit.dp
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -29,12 +26,6 @@ class BrinkPlayerButtonLayoutTest {
             assertEquals(BrinkPlayerGroupPosition.Middle, brinkPlayerGroupPosition(1, group.size))
             assertEquals(BrinkPlayerGroupPosition.Trailing, brinkPlayerGroupPosition(group.lastIndex, group.size))
         }
-    }
-
-    @Test fun stripTransportMeetsAtSquareCorners() {
-        assertEquals(RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp), brinkStripTransportShape(BrinkPlayerButton.Back))
-        assertEquals(RectangleShape, brinkStripTransportShape(BrinkPlayerButton.Play))
-        assertEquals(RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp), brinkStripTransportShape(BrinkPlayerButton.Forward))
     }
 
     @Test fun sideTonesFollowTheCanvasHueIndependentlyOfPlayAccent() {

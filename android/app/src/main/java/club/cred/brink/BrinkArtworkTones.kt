@@ -11,12 +11,16 @@ internal data class BrinkArtworkSwatch(val background: Color, val accent: Color,
 /** Resolve one artwork family once at image sampling time, not on animation frames. */
 internal object BrinkArtworkTones {
     val neutral = BrinkArtworkSwatch(Color(0xFFF1F1F1), Color(0xFF7B7B7B), Color(0xFF4A4A4A))
+    /** Loading cards on a dark canvas. */
+    val neutralDark = BrinkArtworkSwatch(Color(0xFF262626), Color(0xFFBDBDBD), Color(0xFF8A8A8A))
     fun contrast(a: Color, b: Color): Float {
         val high = maxOf(a.luminance(), b.luminance())
         val low = minOf(a.luminance(), b.luminance())
         return (high + .05f) / (low + .05f)
     }
     fun ink(surface: Color): Color = if (surface.luminance() > .179f) Color.Black else Color.White
+    private fun chroma(color: Color): Float =
+        maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue)
 
     fun hue(color: Color): Float {
         val high = maxOf(color.red, color.green, color.blue)
@@ -31,7 +35,6 @@ internal object BrinkArtworkTones {
     }
 
     fun swatch(background: Color, secondary: List<Color>): BrinkArtworkSwatch {
-        fun chroma(color: Color) = maxOf(color.red, color.green, color.blue) - minOf(color.red, color.green, color.blue)
         // Preserve a real dominant hue, but don't let neutral typography suppress a coloured cover.
         val familyColor = if (chroma(background) >= .04f) background
             else secondary.firstOrNull { chroma(it) >= .08f } ?: return neutral.copy(source = background)
@@ -58,6 +61,18 @@ internal object BrinkArtworkTones {
     }
     fun showBackground(swatch: BrinkArtworkSwatch): Color = swatch.source ?: swatch.background
     fun dominantBackground(swatch: BrinkArtworkSwatch): Color = swatch.dominant ?: showBackground(swatch)
+    fun carouselBackground(swatch: BrinkArtworkSwatch): Color {
+        val dominant = dominantBackground(swatch)
+        // White margins can win the pixel count even when the artwork has a clear color family.
+        return if (chroma(dominant) < .04f && minOf(dominant.red, dominant.green, dominant.blue) >= .92f)
+            swatch.background else dominant
+    }
+    fun episodePlayFill(swatch: BrinkArtworkSwatch, surface: Color): Color {
+        val dominant = dominantBackground(swatch)
+        val candidate = if (chroma(dominant) >= .08f) dominant else swatch.accent
+        return actionFill(surface, candidate)
+    }
+
     fun actionFill(surface: Color, candidate: Color, minimumContrast: Float = 3f): Color {
         if (contrast(surface, candidate) >= minimumContrast) return candidate
         val target = ink(surface)

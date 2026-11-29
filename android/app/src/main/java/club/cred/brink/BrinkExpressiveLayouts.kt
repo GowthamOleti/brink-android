@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /**
- * Pastel accents for Profile, Stats and Settings over the monochrome scheme: lavender, peach, sky, blush and
+ * Pastel accents over the monochrome scheme: lavender, peach, sky, blush and
  * butter (muted in dark mode), always with black/white ink. Deliberately no mint or green, and no wallpaper colour.
  */
 private val BrinkPastelsLight = listOf(0xFFE9E3FF, 0xFFFFE4D6, 0xFFDDEBFF, 0xFFFFDDE6, 0xFFFFF0C7).map(::Color)

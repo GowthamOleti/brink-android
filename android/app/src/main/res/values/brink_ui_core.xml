@@ -23,9 +23,8 @@
     <string name="brink_player_prioritize_more_actions_hint">Choose which shortcuts appear first in More.</string>
     <string name="brink_library_your_podcasts">Your podcasts</string>
     <string name="brink_library_liked">Liked</string>
-    <string name="brink_library_shelf">Shelf</string>
-    <string name="brink_library_large_shelf">Large Shelf</string>
-    <string name="brink_library_compact_shelf">Compact Shelf</string>
+    <string name="brink_library_large_grid">Large grid</string>
+    <string name="brink_library_compact_grid">Compact grid</string>
     <string name="brink_library_badge_latest">New episode</string>
     <string name="brink_library_badge_unfinished">Unfinished episodes: %1$s</string>
     <string name="brink_library_badge_unplayed">Unplayed episodes: %1$s</string>
@@ -84,9 +83,11 @@
     <string name="brink_select_shown">Select shown</string>
     <string name="brink_settings_home_sections">Home Sections</string>
     <string name="brink_settings_update_preferences">Update Preferences</string>
-    <string name="brink_bottom_player">Bottom player</string>
+    <string name="brink_bottom_player">Bottom Navigation</string>
     <string name="brink_player_strip">Player Strip</string>
     <string name="brink_player_classic">Classic</string>
+    <string name="brink_player_strip_description">Docked below the navigation bar in compact portrait layouts.</string>
+    <string name="brink_player_classic_description">Floating mini-player above the navigation bar.</string>
     <string name="brink_strip_open_player">Open player for %1$s</string>
     <string name="brink_strip_skip_back">Back %1$d seconds</string>
     <string name="brink_strip_skip_forward">Forward %1$d seconds</string>

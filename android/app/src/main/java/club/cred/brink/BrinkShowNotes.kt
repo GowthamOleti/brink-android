@@ -27,7 +27,9 @@ internal fun BrinkShowNotes(episode: Episode, onSeek: (Long) -> Unit) {
         val context = LocalContext.current.applicationContext
         val repository = remember(context) { BrinkRepository(context) }
         var attempt by remember { mutableIntStateOf(0) }
-        val detail by produceState<NotesDetailState>(NotesDetailState.Loading, episode, attempt) {
+        val detail by produceState<NotesDetailState>(
+            // Notes already on the episode show in the first frame instead of after a skeleton frame.
+            if (episode.detailsLoaded) NotesDetailState.Ready(episode) else NotesDetailState.Loading, episode, attempt) {
             value = try {
                 val full = if (episode.detailsLoaded) episode else withContext(Dispatchers.IO) { repository.episodeDetails(episode.id) }
                 if (full == null) NotesDetailState.Failed else NotesDetailState.Ready(full)
@@ -35,12 +37,12 @@ internal fun BrinkShowNotes(episode: Episode, onSeek: (Long) -> Unit) {
             catch (_: Exception) { NotesDetailState.Failed }
         }
         when (val ready = detail) {
-            NotesDetailState.Loading -> BrinkLoadingIndicator()
+            NotesDetailState.Loading -> BrinkTextSkeleton(paragraphs = 2)
             NotesDetailState.Failed -> Column(verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 Text(stringResource(R.string.brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2))
                 TextButton(onClick = { attempt++ }) { Text(stringResource(R.string.brink_ui_retry_942087)) }
             }
-            is NotesDetailState.Ready -> key(ready.episode.id, ready.episode.notesHtml, ready.episode.description) { EpisodeNotes(ready.episode, onSeek) }
+            is NotesDetailState.Ready -> EpisodeNotes(ready.episode, onSeek)
         }
     }
 }
@@ -59,7 +61,9 @@ private fun EpisodeNotes(episode: Episode, onSeek: (Long) -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         return
     }
-    key(episode.id, html) {
+    // Keyed on the episode, not the text: the page shows the description until the full notes load, and
+    // resetting on that swap flashed a skeleton between them. The parse below keeps the old text until ready.
+    key(episode.id) {
         val seek by rememberUpdatedState(onSeek)
         val duration by rememberUpdatedState(episode.durationSeconds)
         val uri by rememberUpdatedState(LocalUriHandler.current)
@@ -79,7 +83,7 @@ private fun EpisodeNotes(episode: Episode, onSeek: (Long) -> Unit) {
                 if (first < 0) AnnotatedString("") else annotated.subSequence(first, annotated.text.indexOfLast { !it.isWhitespace() } + 1)
             }
         }
-        if (notes == null) BrinkLoadingIndicator()
+        if (notes == null) BrinkTextSkeleton(paragraphs = 2)
         else Text(notes!!, style = MaterialTheme.typography.bodyLarge)
     }
 }

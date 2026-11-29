@@ -36,8 +36,9 @@ internal fun BrinkListeningProgress(positionMs: Long, durationMs: Long, modifier
 @Composable
 internal fun BrinkListeningProgress(positionMs: () -> Long, durationMs: Long, modifier: Modifier = Modifier) {
     if (durationMs <= 0) return
+    val progressLabel = stringResource(R.string.brink_episode_listening_progress)
     LinearProgressIndicator(progress = { (positionMs().toFloat() / durationMs).coerceIn(0f, 1f) },
-        modifier = modifier.fillMaxWidth().semantics { contentDescription = "Episode listening progress" })
+        modifier = modifier.fillMaxWidth().semantics { contentDescription = progressLabel })
 }
 
 @Composable
@@ -78,10 +79,13 @@ internal fun BrinkShowListeningProgress(ui: BrinkEpisodeRowUi, modifier: Modifie
         Text(if (ui.durationMs > 0) stringResource(R.string.brink_show_listened, label, brinkDuration(ui.durationMs))
             else stringResource(R.string.brink_show_listened_unknown_duration, label),
             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (ui.durationMs > 0) LinearProgressIndicator(
-            progress = { (position().toFloat() / ui.durationMs).coerceIn(0f, 1f) },
-            modifier = Modifier.fillMaxWidth().height(4.dp).semantics { contentDescription = "Episode listening progress" },
-            trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .15f), gapSize = 0.dp, drawStopIndicator = {},
-        )
+        if (ui.durationMs > 0) {
+            val progressLabel = stringResource(R.string.brink_episode_listening_progress)
+            LinearProgressIndicator(
+                progress = { (position().toFloat() / ui.durationMs).coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth().height(4.dp).semantics { contentDescription = progressLabel },
+                trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = .15f), gapSize = 0.dp, drawStopIndicator = {},
+            )
+        }
     }
 }

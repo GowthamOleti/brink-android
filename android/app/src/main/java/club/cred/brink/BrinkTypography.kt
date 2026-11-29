@@ -54,6 +54,13 @@ internal val BrinkGoogleSans: FontFamily = BrinkFlexFamilies.getValue(BrinkOptic
 internal fun brinkFlexFamily(tier: BrinkOpticalTier, emphasized: Boolean = false): FontFamily =
     BrinkFlexFamilies.getValue(tier to emphasized)
 
+/** One more expressive cut of the bundled font, used for the yearly recap’s display value. */
+private val BrinkRecapDisplayFamily = FontFamily(Font(R.font.google_sans_flex, weight = FontWeight.W800,
+    variationSettings = FontVariation.Settings(FontVariation.weight(800), FontVariation.width(90f),
+        FontVariation.slant(-7f), FontVariation.Setting("opsz", 52f), FontVariation.Setting("ROND", 100f))))
+
+internal fun TextStyle.brinkRecapDisplay(): TextStyle = copy(fontFamily = BrinkRecapDisplayFamily, fontWeight = FontWeight.W800)
+
 private fun TextStyle.flex(tier: BrinkOpticalTier, emphasized: Boolean = false): TextStyle =
     copy(fontFamily = brinkFlexFamily(tier, emphasized))
 
