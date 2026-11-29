@@ -12,13 +12,17 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import java.io.File
+import java.io.IOException
+import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.DigestInputStream
 import java.security.KeyStore
 import java.security.MessageDigest
 import java.security.SecureRandom
 import java.time.Instant
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicLong
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
@@ -35,10 +39,14 @@ internal data class BrinkAppleAccessState(
     val signedIn: Boolean = false,
     val active: Boolean? = null,
     val waitingForBrowser: Boolean = false,
+    val cancellingSignIn: Boolean = false,
     val busy: Boolean = false,
     @StringRes val message: Int? = null,
     val libraryLinkId: String? = null,
     @StringRes val libraryMessage: Int? = null,
+    val iphoneTransferAvailable: Boolean? = null,
+    /** A sign-in just finished and the iPhone has sent a library: BrinkAppleImportAfterSignIn brings it in. */
+    val importAfterSignIn: Boolean = false,
 )
 
 internal class BrinkAppleAccessViewModel(application: Application) : AndroidViewModel(application) {
@@ -50,6 +58,9 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     private var pending: BrinkAppleSignIn? = null
     private var loadSession = true
     private var requestInFlight = false
+    /** Set when a sign-in completes, until Brink knows whether the iPhone sent a library. */
+    private var signedInJustNow = false
+    private val sessionGeneration = AtomicLong()
 
     fun signIn(openBrowser: (Uri) -> Unit) = runRequest {
         if (session != null || pending != null) return@runRequest
@@ -73,8 +84,9 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
         }
     }
 
-    fun refresh(showLibrary: Boolean = false) = runRequest {
+    fun refresh(showLibrary: Boolean = false, pendingSignInOnly: Boolean = false) = runRequest {
         val attempt = pending
+        if (pendingSignInOnly && attempt == null) return@runRequest
         if (attempt != null) {
             if (attempt.expiresAt <= System.currentTimeMillis()) {
                 clearAttempt()
@@ -82,11 +94,24 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
                 return@runRequest
             }
             val authorized = withContext(Dispatchers.IO) { api.complete(attempt) } ?: return@runRequest
+            if (mutableState.value.cancellingSignIn) {
+                // The user cancelled while the remote response was in flight. Never persist it.
+                viewModelScope.launch(Dispatchers.IO) { runCatching { api.revoke(authorized) } }
+                return@runRequest
+            }
+            // Once the result is accepted, stop showing a cancellable browser attempt.
+            mutableState.value = mutableState.value.copy(waitingForBrowser = false)
             // Persist the session before removing the attempt. If the process stops between
             // these writes, hydration prefers the saved session instead of redeeming again.
-            withContext(Dispatchers.IO) { vault.save(authorized) }
+            try {
+                withContext(Dispatchers.IO) { vault.save(authorized) }
+            } catch (failure: Exception) {
+                mutableState.value = mutableState.value.copy(waitingForBrowser = true)
+                throw failure
+            }
             session = authorized
             pending = null
+            signedInJustNow = true
             mutableState.value = mutableState.value.copy(signedIn = true, waitingForBrowser = false, message = null)
             withContext(Dispatchers.IO) { vault.clearAttempt() }
         }
@@ -96,8 +121,47 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
             expireSession()
             return@runRequest
         }
+        val transfer = withContext(Dispatchers.IO) {
+            try { api.hasIphoneTransfer(current) }
+            catch (_: IOException) { null }
+        }
+        val (importNow, keepWaiting) = BrinkAppleImportPolicy.afterTransferCheck(signedInJustNow, transfer)
+        signedInJustNow = keepWaiting
+        mutableState.value = mutableState.value.copy(iphoneTransferAvailable = transfer,
+            importAfterSignIn = mutableState.value.importAfterSignIn || importNow)
         val active = withContext(Dispatchers.IO) { api.access(current) }
         mutableState.value = mutableState.value.copy(active = active, message = null)
+    }
+
+    fun previewIphoneTransfer(model: BrinkViewModel) = readIphoneTransfer(model, automatic = false)
+
+    /**
+     * After a sign-in, the library the iPhone sent (Profile → Move to Android) is merged without asking. Each
+     * library is brought in automatically once: signing out and in again must not re-add what was removed since.
+     */
+    fun importAfterSignIn(model: BrinkViewModel) {
+        if (!mutableState.value.importAfterSignIn) return
+        mutableState.value = mutableState.value.copy(importAfterSignIn = false)
+        readIphoneTransfer(model, automatic = true)
+    }
+
+    private fun readIphoneTransfer(model: BrinkViewModel, automatic: Boolean) {
+        val current = session ?: return
+        val generation = sessionGeneration.get()
+        val sessionChanged = getApplication<Application>().getString(R.string.brink_apple_sign_in_expired)
+        val checkOwner = {
+            check(generation == sessionGeneration.get() && current.expiresAt > Instant.now()) { sessionChanged }
+        }
+        var digest: String? = null
+        val markImported = { digest?.let { sha -> viewModelScope.launch(Dispatchers.IO) { runCatching { vault.saveImportedTransfer(sha) } } } }
+        model.prepareIphoneBackup(checkOwner, automatic, onImported = { markImported() }) { context, checkActive ->
+            api.readIphoneTransfer(current,
+                context.getString(R.string.brink_iphone_transfer_missing),
+                context.getString(R.string.brink_iphone_transfer_unavailable),
+                skip = { sha -> digest = sha; BrinkAppleImportPolicy.skip(automatic, sha) { vault.importedTransfer() } }) { input ->
+                BrinkIphoneLibraryBackup.prepare(context, input, checkActive)
+            }
+        }
     }
 
     private suspend fun hydrate() {
@@ -114,7 +178,7 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     private suspend fun expireSession() {
         clearSession()
         mutableState.value = mutableState.value.copy(signedIn = false, active = null,
-            message = R.string.brink_apple_sign_in_expired)
+            iphoneTransferAvailable = null, message = R.string.brink_apple_sign_in_expired)
     }
 
     private suspend fun googleSession(): BrinkGoogleSyncSession? = withContext(Dispatchers.IO) {
@@ -176,9 +240,17 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
         }
     }
 
-    fun cancelSignIn() = runRequest {
-        clearAttempt()
-        mutableState.value = mutableState.value.copy(waitingForBrowser = false, message = null)
+    fun cancelSignIn() {
+        val current = mutableState.value
+        if (!current.waitingForBrowser || current.cancellingSignIn) return
+        if (requestInFlight) {
+            // Checking the browser callback must not drop a Cancel tap. The
+            // active request discards any late session before releasing its guard.
+            mutableState.value = current.copy(cancellingSignIn = true)
+        } else runRequest {
+            clearAttempt()
+            mutableState.value = mutableState.value.copy(waitingForBrowser = false, message = null)
+        }
     }
 
     private suspend fun clearAttempt() {
@@ -195,6 +267,8 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     }
 
     private suspend fun clearSession() {
+        sessionGeneration.incrementAndGet()
+        signedInJustNow = false
         withContext(Dispatchers.IO) { vault.clear() }
         session = null
     }
@@ -223,8 +297,15 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
                     }
                 }
             } finally {
-                requestInFlight = false
-                mutableState.value = mutableState.value.copy(busy = false)
+                try {
+                    if (mutableState.value.cancellingSignIn) {
+                        clearAttempt()
+                        mutableState.value = mutableState.value.copy(waitingForBrowser = false, message = null)
+                    }
+                } finally {
+                    requestInFlight = false
+                    mutableState.value = mutableState.value.copy(busy = false, cancellingSignIn = false)
+                }
             }
         }
     }
@@ -254,6 +335,62 @@ private class BrinkAppleAccessFailure(val status: Int) : Exception()
 
 private class BrinkAppleAccessApi {
     private val origin = "https://brink-sync.oletigowtham8803.workers.dev"
+    private val transferPath = "/v1/apple-library/transfer"
+
+    fun hasIphoneTransfer(session: BrinkAppleSession): Boolean? {
+        val connection = transferConnection(session, "HEAD")
+        try {
+            return when (connection.responseCode) {
+                200 -> true
+                404 -> false
+                401 -> throw BrinkAppleAccessFailure(401)
+                else -> null
+            }
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    fun readIphoneTransfer(
+        session: BrinkAppleSession,
+        missingMessage: String,
+        failureMessage: String,
+        skip: (sha256: String) -> Boolean = { false },
+        prepare: (InputStream) -> BrinkIphoneLibraryBackup,
+    ): BrinkIphoneLibraryBackup? {
+        val connection = transferConnection(session, "GET")
+        var staged: BrinkIphoneLibraryBackup? = null
+        try {
+            val status = connection.responseCode
+            check(status == 200) { if (status == 404) missingMessage else failureMessage }
+            val size = connection.contentLengthLong
+            val expected = connection.getHeaderField("X-Brink-SHA256").orEmpty()
+            check(size in 5..BrinkIphoneLibraryBackup.MAX_FILE_BYTES && Regex("[a-f0-9]{64}").matches(expected)) {
+                failureMessage
+            }
+            if (skip(expected)) return null
+            val sha256 = MessageDigest.getInstance("SHA-256")
+            DigestInputStream(connection.inputStream, sha256).use { input ->
+                staged = prepare(input)
+                val actual = sha256.digest().joinToString("") { "%02x".format(it) }
+                check(actual == expected) { failureMessage }
+            }
+            return checkNotNull(staged).also { staged = null }
+        } finally {
+            connection.disconnect()
+            staged?.close()
+        }
+    }
+
+    private fun transferConnection(session: BrinkAppleSession, method: String) =
+        (URL(origin + transferPath).openConnection() as HttpURLConnection).apply {
+            instanceFollowRedirects = false
+            requestMethod = method
+            connectTimeout = 15_000
+            readTimeout = 30_000
+            setRequestProperty("Accept-Encoding", "identity")
+            setRequestProperty("Authorization", "Bearer ${session.accessToken}")
+        }
 
     fun start(challenge: String): JSONObject = request("/v1/auth/android/apple/start",
         JSONObject().put("challenge", challenge).put("deviceID", UUID.randomUUID().toString())).second
@@ -310,6 +447,8 @@ private class BrinkAppleAccessApi {
 private class BrinkAppleAccessVault(context: Context) {
     private val session = AtomicFile(File(context.noBackupFilesDir, "brink-apple-session"))
     private val attempt = AtomicFile(File(context.noBackupFilesDir, "brink-apple-sign-in"))
+    /** SHA-256 of the last iPhone library brought in here. Not a secret, and kept when signing out. */
+    private val importedTransfer = AtomicFile(File(context.noBackupFilesDir, "brink-iphone-transfer-imported"))
     private val alias = "brink-apple-session"
 
     fun read() = read(session, BrinkAppleSession::decode)
@@ -318,6 +457,17 @@ private class BrinkAppleAccessVault(context: Context) {
     fun saveAttempt(value: BrinkAppleSignIn) = save(attempt, value.encode())
     fun clear() = session.delete()
     fun clearAttempt() = attempt.delete()
+    fun importedTransfer(): String? = runCatching { String(importedTransfer.readFully(), Charsets.UTF_8) }.getOrNull()
+    fun saveImportedTransfer(sha256: String) {
+        val stream = importedTransfer.startWrite()
+        try {
+            stream.write(sha256.toByteArray(Charsets.UTF_8))
+            importedTransfer.finishWrite(stream)
+        } catch (failure: Exception) {
+            importedTransfer.failWrite(stream)
+            throw failure
+        }
+    }
 
     private fun <T> read(file: AtomicFile, decode: (JSONObject) -> T): T? {
         if (!file.baseFile.exists()) return null
@@ -358,6 +508,20 @@ private class BrinkAppleAccessVault(context: Context) {
             generateKey()
         }
     }
+}
+
+/** When an Apple sign-in brings the iPhone library in by itself. */
+internal object BrinkAppleImportPolicy {
+    /** (import now, keep waiting): a sign-in waits through an offline check, and ends once the answer is known. */
+    fun afterTransferCheck(signedInJustNow: Boolean, transfer: Boolean?): Pair<Boolean, Boolean> =
+        (signedInJustNow && transfer == true) to (signedInJustNow && transfer == null)
+
+    /** A library is brought in automatically once; Import from iPhone always reads it again. */
+    fun skip(automatic: Boolean, sha256: String, imported: () -> String?): Boolean = automatic && sha256 == imported()
+
+    /** Merged without the dialog only while nothing plays (importing pauses it) and no other restore waits. */
+    fun withoutAsking(automatic: Boolean, playing: Boolean?, restoreWaiting: Boolean): Boolean =
+        automatic && playing == false && !restoreWaiting
 }
 
 internal fun verifiedBrinkAppleAuthorize(value: String, attemptId: String): Uri {

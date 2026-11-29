@@ -72,6 +72,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             rememberArtworkColors(it.artwork, chapterArtwork ?: brinkEpisodeArtwork(it, BrinkArtworkSurface.Player), cacheOnly = true)
         }
         RestoreConfirmation(state, model)
+        BrinkAppleImportAfterSignIn(state, model)
         val haptic = LocalBrinkHaptic.current
         var backup by rememberSaveable { mutableStateOf(false) }
         if (!extraState.loaded) {

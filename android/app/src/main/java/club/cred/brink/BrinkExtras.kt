@@ -115,7 +115,9 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                 }
             }
             item(key = "profile-brink-plus") {
-                BrinkAppleAccessControls(Modifier.fillMaxWidth().padding(BrinkSpacing.large), enabled = enabled && !account.busy)
+                BrinkAppleAccessControls(Modifier.fillMaxWidth(),
+                    enabled = enabled && !account.busy, transferModel = model,
+                    transferEnabled = !state.iphoneBackupPreparing)
             }
             item(key = "profile-interests") {
                 BrinkSettingsSection(stringResource(R.string.brink_ui_interests_756aae), bottomSpacing = 0.dp) {

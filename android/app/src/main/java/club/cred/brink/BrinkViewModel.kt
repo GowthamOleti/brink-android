@@ -3,6 +3,7 @@ package club.cred.brink
 import android.app.Application
 import android.app.DownloadManager
 import android.content.ComponentName
+import android.content.Context
 import android.net.Uri
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
@@ -2701,7 +2702,23 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         for (file in files) BrinkPersistenceExecutor.submit { file.close() }
     }
 
-    fun importIphoneBackup(uri: Uri) {
+    fun importIphoneBackup(uri: Uri) = prepareIphoneBackup { context, checkActive ->
+        context.contentResolver.openInputStream(uri)?.use { input ->
+            BrinkIphoneLibraryBackup.prepare(context, input, checkActive)
+        } ?: error("The selected file could not be opened")
+    }
+
+    /**
+     * [automatic]: an Apple sign-in asked for this library, so it is merged without the confirmation dialog. It
+     * still asks while something plays (importing pauses playback) or while another restore is waiting to be
+     * confirmed. [onImported] runs once the library is merged or offered. A null from [prepare] skips quietly.
+     */
+    internal fun prepareIphoneBackup(
+        checkOwner: (() -> Unit)? = null,
+        automatic: Boolean = false,
+        onImported: () -> Unit = {},
+        prepare: (Context, () -> Unit) -> BrinkIphoneLibraryBackup?,
+    ) {
         if (iphonePreviewJob?.isCompleted == false || mutableState.value.restoring) return
         val ticket = ++backupPreviewGeneration
         mutableState.update { it.copy(iphoneBackupPreparing = true) }
@@ -2711,16 +2728,31 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
             var prepared: BrinkIphoneLibraryBackup? = null
             try {
                 val ready = withContext(Dispatchers.IO) {
-                    context.contentResolver.openInputStream(uri)?.use { input ->
-                        BrinkIphoneLibraryBackup.prepare(context, input) { coroutine.ensureActive() }
-                    }?.also { prepared = it } ?: error("The selected file could not be opened")
-                }
+                    checkOwner?.invoke()
+                    prepare(context) {
+                        coroutine.ensureActive()
+                        checkOwner?.invoke()
+                    }.also { prepared = it }
+                } ?: return@work
                 if (ticket != backupPreviewGeneration) return@work
+                checkOwner?.invoke()
                 check(!mutableState.value.restoring) { "Wait for the current restore to finish" }
+                if (BrinkAppleImportPolicy.withoutAsking(automatic, controller?.isPlaying, mutableState.value.pendingRestore != null)) {
+                    prepared = null
+                    try {
+                        restoreBackup(null, recovery = false, iphone = ready, checkOwner = checkOwner)
+                    } finally {
+                        withContext(Dispatchers.IO + NonCancellable) { ready.close() }
+                    }
+                    onImported()
+                    return@work
+                }
                 releaseBackupPreviews()
                 pendingIphoneBackup = ready
+                pendingBackupOwner = checkOwner
                 mutableState.update { it.copy(pendingRestore = ready.preview) }
                 prepared = null
+                onImported()
             } finally {
                 withContext(Dispatchers.IO + NonCancellable) { prepared?.close() }
                 mutableState.update { it.copy(iphoneBackupPreparing = false) }
@@ -2840,7 +2872,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         checkOwner: (() -> Unit)? = null,
     ) = BrinkDriveBackup.mutex.withLock {
         checkOwner?.invoke()
-        restoreBackupLocked(prepared, recovery, iphone)
+        restoreBackupLocked(prepared, recovery, iphone, checkIphoneOwner = checkOwner)
     }
 
     private suspend fun restoreBackupLocked(
@@ -2849,6 +2881,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         iphone: BrinkIphoneLibraryBackup?,
         expectedRevision: Long? = null,
         onCommit: (() -> Unit)? = null,
+        checkIphoneOwner: (() -> Unit)? = null,
     ) {
         bulkJob?.cancel()
         ++collectionEditGeneration
@@ -2868,6 +2901,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     }
                 }
                 if (iphone != null) {
+                    checkIphoneOwner?.invoke()
                     check(mutableState.value.loaded && !mutableState.value.loadFailed) {
                         "Recover your saved library before importing from iPhone"
                     }
@@ -2885,8 +2919,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     withContext(Dispatchers.IO + NonCancellable) {
                         if (iphone == null && expectedRevision == null) BrinkDownloadRepair.invalidateForReplacement(getApplication())
                         if (iphone != null) BrinkStorage.transaction(getApplication()) {
+                            checkIphoneOwner?.invoke()
                             currentPosition?.let { (id, position) -> playbackStore.savePosition(id, position) }
                             iphone.merge(getApplication())
+                            checkIphoneOwner?.invoke()
                         } else if (recovery) {
                             // recoverPreviousLibrary owns its transaction; the outer gate remains active.
                             BrinkStorage.recoverPreviousLibrary(getApplication()) {
@@ -2938,7 +2974,9 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                     }
                     message(when {
                         onCommit != null -> "Google library restored"
-                        iphone != null -> "iPhone library imported"
+                        iphone != null -> iphone.preview.let {
+                            "iPhone library imported: ${brinkCount(it.shows, "show")}, ${brinkCount(it.playlists, "playlist")} and ${brinkCount(it.bookmarks, "bookmark")}"
+                        }
                         recovery -> "Previous library recovered"
                         else -> "Backup restored. Your previous library can be recovered from Library Backup."
                     })
