@@ -24,6 +24,7 @@ class BrinkApplication : Application(), SingletonImageLoader.Factory {
         val network = OkHttpNetworkFetcherFactory(callFactory = { client.value })
         return ImageLoader.Builder(context)
             .components {
+                add(BrinkArtworkLinks.Mapper)
                 add(BrinkArtworkFetcher.Factory(context, { client.value.asNetworkClient() }, network, profile.constrained))
                 add(network)
             }

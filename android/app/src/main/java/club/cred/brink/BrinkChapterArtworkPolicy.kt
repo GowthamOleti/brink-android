@@ -11,6 +11,7 @@ internal object BrinkChapterArtworkPolicy {
         if (value.isEmpty() || value.length > 20_000) return null
         val uri = runCatching { URI(value) }.getOrNull() ?: return null
         return value.takeIf { uri.scheme?.lowercase(Locale.ROOT) in setOf("http", "https") && !uri.host.isNullOrBlank() && uri.userInfo == null }
+            ?.let(BrinkArtworkLinks::secure)
     }
     fun resolveUrl(raw: String, baseUrl: String = ""): String? {
         remoteUrl(raw)?.let { return it }

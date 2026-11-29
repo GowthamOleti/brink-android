@@ -35,7 +35,7 @@ internal object BrinkCatalogCodec {
     fun show(header: JSONObject, episodes: List<Episode>): Show = Show(
         header.getString("id"), header.getString("title"), header.optString("publisher"), header.optString("category"),
         header.optString("description"), BrinkArtworkFallback.forShow(header.getString("id")), episodes,
-        header.optString("feedUrl"), header.optString("artworkUrl"), header.optString("link"), header.optString("fundingUrl"),
+        header.optString("feedUrl"), BrinkArtworkLinks.secure(header.optString("artworkUrl")), header.optString("link"), header.optString("fundingUrl"),
         BrinkShowLinksPolicy.podroll(header.optJSONArray("podroll")), BrinkShowLinksPolicy.podroll(header.optJSONArray("publisherFeeds")),
         BrinkShowGenres.fromJson(header.optJSONArray("genres")))
 
@@ -46,10 +46,10 @@ internal object BrinkCatalogCodec {
         val description = row.optString("description")
         return Episode(row.getString("id"), row.getString("showId"), row.getString("title"), row.optString("showTitle"),
             if (detailsLoaded) description else previewText(description), row.getString("audio"), row.optLong("duration"), row.optString("date"),
-            BrinkArtworkFallback.forShow(row.getString("showId")), row.optString("artworkUrl"), row.optString("feedUrl"),
+            BrinkArtworkFallback.forShow(row.getString("showId")), BrinkArtworkLinks.secure(row.optString("artworkUrl")), row.optString("feedUrl"),
             row.optString("guid"), row.optLong("publishedAt"), transcripts?.let { list -> List(list.length(), list::getString) }.orEmpty(),
             chapters?.let { list -> List(list.length()) { index -> list.getJSONObject(index).let {
-                Chapter(it.optLong("start"), it.optString("title"), it.optString("url"), it.optString("artworkUrl"))
+                Chapter(it.optLong("start"), it.optString("title"), it.optString("url"), BrinkArtworkLinks.secure(it.optString("artworkUrl")))
             } } }.orEmpty(), row.optString("link"), row.optString("chaptersUrl"),
                 notesHtml = if (detailsLoaded) row.optString("notesHtml") else "", detailsLoaded = detailsLoaded,
                 seasonNumber = (row.opt("seasonNumber") as? Number)?.let { value ->

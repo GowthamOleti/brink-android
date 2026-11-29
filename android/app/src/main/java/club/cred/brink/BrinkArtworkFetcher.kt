@@ -219,7 +219,9 @@ internal class BrinkArtworkFetcher private constructor(
         const val MAX_DOWNLOAD_BYTES = 40L * 1024 * 1024
 
         /** Cache-only readers outside Coil (widgets, car, shortcuts): any bucket, then a pre-bucket original. */
-        fun openCached(cache: DiskCache, url: String, px: Int): DiskCache.Snapshot? {
+        fun openCached(cache: DiskCache, link: String, px: Int): DiskCache.Snapshot? {
+            // Coil stored the cover under the link it actually fetched (see BrinkArtworkLinks.Mapper).
+            val url = BrinkArtworkLinks.secure(link)
             val bucket = BrinkArtworkSizing.bucket(px) ?: BrinkArtworkSizing.BUCKETS.last()
             return BrinkArtworkSizing.lookupOrder(bucket, anySize = true).firstNotNullOfOrNull {
                 cache.openSnapshot(BrinkArtworkSizing.cacheKey(url, it))
