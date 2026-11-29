@@ -19,7 +19,8 @@ internal object BrinkTranscriptCache {
         val atomic = AtomicFile(file)
         val output = atomic.startWrite()
         try {
-            val writer = JsonWriter(OutputStreamWriter(BudgetOutput(output, maxBytes), Charsets.UTF_8))
+            // Buffered so each JSON token is not its own native UTF-8 encode call; flush() below drains it.
+            val writer = JsonWriter(OutputStreamWriter(BudgetOutput(output, maxBytes), Charsets.UTF_8).buffered())
             writer.beginArray()
             cues.forEach { cue ->
                 writer.beginObject().name("startMs").value(cue.startMs).name("endMs").value(cue.endMs).name("text").value(cue.text).endObject()

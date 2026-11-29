@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On-device (Gemini Nano) transcripts for downloads without a publisher transcript. English only for now. -->
+<resources>
+    <string name="brink_ui_transcribe_on_device" translatable="false">Transcribe on this phone</string>
+    <string name="brink_ui_transcribe_on_device_message" translatable="false">This phone can make a transcript of the download on-device. Keep Brink open while it works.</string>
+    <string name="brink_ui_transcribing_on_device" translatable="false">Transcribing on this phone</string>
+    <string name="brink_ui_continue_transcribing" translatable="false">Continue transcribing</string>
+    <string name="brink_ui_stop_transcribing" translatable="false">Stop</string>
+    <string name="brink_ui_on_device_transcript_label" translatable="false">Made on this phone · May contain mistakes · Tap a passage to seek</string>
+    <string name="brink_ui_device_transcript_preparing" translatable="false">Getting ready…</string>
+    <string name="brink_ui_device_transcript_downloading_model" translatable="false">Downloading the speech model…</string>
+    <string name="brink_ui_device_transcript_progress" translatable="false">%1$d%% · Keep Brink open</string>
+    <string name="brink_ui_device_transcript_paused" translatable="false">Paused · Open Brink to continue</string>
+    <string name="brink_ui_device_transcript_keep_open" translatable="false">Keep Brink open while it works</string>
+</resources>

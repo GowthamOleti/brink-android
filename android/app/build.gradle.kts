@@ -108,6 +108,8 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    // On-device episode transcription with Gemini Nano (AICore); offered only where checkStatus allows it.
+    implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
     implementation("androidx.work:work-runtime-ktx:2.11.1")
     // QR codes for share links (encoder only; Apache 2.0, notice in assets/licenses/zxing).
     implementation("com.google.zxing:core:3.5.3")
