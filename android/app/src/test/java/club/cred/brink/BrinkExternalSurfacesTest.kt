@@ -82,9 +82,12 @@ class BrinkExternalSurfacesTest {
         BrinkPlaybackStore(context).save(PlaybackSnapshot("current", listOf("queued"), 12_345))
         val db = SQLiteDatabase.openDatabase(context.getDatabasePath("brink-library.db").absolutePath, null, SQLiteDatabase.OPEN_READWRITE)
         db.use {
-            val name = it.rawQuery("SELECT name,value FROM records WHERE name LIKE 'catalog-v3/preview/%'", null).use { rows ->
+            // Previews are stored deflated, so decode them through BrinkStorage rather than as raw text.
+            val name = it.rawQuery("SELECT name FROM records WHERE name LIKE 'catalog-v3/preview/%'", null).use { rows ->
                 var found: String? = null
-                while (rows.moveToNext()) if (JSONObject(rows.getString(1)).optString("id") == "unrelated") found = rows.getString(0)
+                while (rows.moveToNext()) rows.getString(0).let { preview ->
+                    if (JSONObject(BrinkStorage.read(context, preview)!!).optString("id") == "unrelated") found = preview
+                }
                 requireNotNull(found) { "Fixture must corrupt a real unrelated preview" }
             }
             it.execSQL("UPDATE records SET value = ? WHERE name = ?", arrayOf("{malformed", name))

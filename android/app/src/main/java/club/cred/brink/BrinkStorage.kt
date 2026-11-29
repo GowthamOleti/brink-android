@@ -206,11 +206,16 @@ internal object BrinkStorage {
         val bodyColumn = if (requireBodies) ", EXISTS(SELECT 1 FROM records AS body " +
             "WHERE body.name = 'catalog-v3/episode/' || substr(preview.name, ${CATALOG_PREVIEW_PREFIX.length + 1}))" else ""
         val db = database(context)
-        db.rawQuery("SELECT preview.name, length(preview.value), substr(preview.value, 1, $RECORD_CHUNK)$bodyColumn " +
+        db.rawQuery("SELECT preview.name, length(preview.value), " +
+            "CASE WHEN typeof(preview.value) = 'blob' THEN NULL ELSE substr(preview.value, 1, $RECORD_CHUNK) END$bodyColumn, " +
+            "CASE WHEN typeof(preview.value) = 'blob' THEN preview.value END " +
             "FROM records AS preview WHERE preview.name IN ($placeholders)", names.toTypedArray()).use { rows ->
+            val packedColumn = if (requireBodies) 4 else 3
             while (rows.moveToNext()) {
                 check(!requireBodies || rows.getInt(3) != 0) { "A saved episode body is missing" }
                 val name = rows.getString(0)
+                val packed = rows.getBlob(packedColumn)
+                if (packed != null) { consume(name, inflateRecord(packed)); continue }
                 val length = rows.getInt(1)
                 val first = rows.getString(2)
                 consume(name, if (length <= RECORD_CHUNK) first else readRecordRemainder(db, name, length, first))
@@ -219,14 +224,55 @@ internal object BrinkStorage {
     }
 
     private fun readRecord(db: SQLiteDatabase, name: String): String? {
-        val (length, first) = db.rawQuery("SELECT length(value), substr(value, 1, $RECORD_CHUNK) FROM records WHERE name = ?", arrayOf(name)).use {
+        val (length, first) = db.rawQuery("SELECT typeof(value) = 'blob', CASE WHEN typeof(value) = 'blob' THEN value END, " +
+            "length(value), CASE WHEN typeof(value) = 'blob' THEN NULL ELSE substr(value, 1, $RECORD_CHUNK) END FROM records WHERE name = ?", arrayOf(name)).use {
             if (!it.moveToFirst()) return null
-            val length = it.getInt(0)
-            val first = it.getString(1)
+            if (it.getInt(0) != 0) return inflateRecord(it.getBlob(1))
+            val length = it.getInt(2)
+            val first = it.getString(3)
             if (length <= RECORD_CHUNK) return first
             length to first
         }
         return readRecordRemainder(db, name, length, first)
+    }
+
+    /**
+     * Episode bodies and previews are stored deflated. At 524 shows they were 1.25 GB of a 2.6 GB library: full show notes,
+     * a plain-text copy of the same notes and the same artwork and feed URLs on every row compress 1.7–2.6×. Other records
+     * stay text. A row's SQLite type says which it is, so rows written before this change read as they are and are packed
+     * the next time they are written. One deflater and inflater are reused under [lock].
+     */
+    private fun packable(name: String) = name.startsWith(CATALOG_EPISODE_PREFIX) || name.startsWith(CATALOG_PREVIEW_PREFIX)
+    private const val CATALOG_EPISODE_PREFIX = "catalog-v3/episode/"
+    /** A packed row is read in one cursor value, so it stays well inside Android's 2 MB CursorWindow. */
+    private const val MAX_PACKED_BYTES = 512 * 1024
+    private const val MAX_UNPACKED_BYTES = 8 * 1024 * 1024
+    private val deflater = java.util.zip.Deflater(6)
+    private val inflater = java.util.zip.Inflater()
+    private val packBuffer = ByteArray(16 * 1024)
+    private fun packRecord(text: String): ByteArray? {
+        check(Thread.holdsLock(lock))
+        val input = text.toByteArray(Charsets.UTF_8)
+        if (input.size < 256) return null
+        deflater.reset(); deflater.setInput(input); deflater.finish()
+        val out = java.io.ByteArrayOutputStream(input.size / 2 + 64)
+        while (!deflater.finished()) {
+            out.write(packBuffer, 0, deflater.deflate(packBuffer))
+            if (out.size() > MAX_PACKED_BYTES) return null
+        }
+        return out.toByteArray().takeIf { it.size < input.size * 9 / 10 }
+    }
+    private fun inflateRecord(packed: ByteArray): String {
+        check(Thread.holdsLock(lock))
+        inflater.reset(); inflater.setInput(packed)
+        val out = java.io.ByteArrayOutputStream(packed.size * 3)
+        while (!inflater.finished()) {
+            val count = inflater.inflate(packBuffer)
+            check(count > 0 || !(inflater.needsInput() || inflater.needsDictionary())) { "A saved episode record is damaged" }
+            out.write(packBuffer, 0, count)
+            check(out.size() <= MAX_UNPACKED_BYTES) { "A saved episode record is too large" }
+        }
+        return out.toString(Charsets.UTF_8.name())
     }
 
     private fun readRecordRemainder(db: SQLiteDatabase, name: String, length: Int, first: String): String {
@@ -254,6 +300,9 @@ internal object BrinkStorage {
      * consistent snapshot consume it inside transaction; no full record String is constructed. */
     fun recordReader(context: Context, name: String): Reader? = synchronized(lock) {
         if (!hasRecord(context, name)) return@synchronized null
+        database(context).rawQuery("SELECT value FROM records WHERE name = ? AND typeof(value) = 'blob'", arrayOf(name)).use { row ->
+            if (row.moveToFirst()) return@synchronized java.io.StringReader(inflateRecord(row.getBlob(0)))
+        }
         object : Reader() {
             private var offset = 1
             private var chunk = ""
@@ -287,11 +336,17 @@ internal object BrinkStorage {
     fun writeCatalogRecord(context: Context, name: String, value: String): Boolean = transaction(context) {
         require(name.startsWith("catalog-v3/"))
         val db = database(context)
-        val inserted = db.compileStatement("INSERT OR IGNORE INTO records(name, value) VALUES (?, ?)").use {
-            it.bindString(1, name); it.bindString(2, value); it.executeInsert() != -1L
+        // Deflate output is deterministic, so an unchanged packed row still compares equal and is not rewritten. A text
+        // row from before packing never equals a blob, so it is packed on its first rewrite.
+        val packed = if (packable(name)) packRecord(value) else null
+        fun android.database.sqlite.SQLiteStatement.bindValue(index: Int) {
+            if (packed != null) bindBlob(index, packed) else bindString(index, value)
         }
-        val changed = inserted || db.compileStatement("UPDATE records SET value = ? WHERE name = ? AND value != ?").use {
-            it.bindString(1, value); it.bindString(2, name); it.bindString(3, value); it.executeUpdateDelete() > 0
+        val inserted = db.compileStatement("INSERT OR IGNORE INTO records(name, value) VALUES (?, ?)").use {
+            it.bindString(1, name); it.bindValue(2); it.executeInsert() != -1L
+        }
+        val changed = inserted || db.compileStatement("UPDATE records SET value = ? WHERE name = ? AND value IS NOT ?").use {
+            it.bindValue(1); it.bindString(2, name); it.bindValue(3); it.executeUpdateDelete() > 0
         }
         if (changed) writtenRecords.add(name)
         changed
