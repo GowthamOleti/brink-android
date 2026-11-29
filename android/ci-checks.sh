@@ -10,7 +10,7 @@ mkdir -p build/reports
 for attempt in 1 2 3; do
   log="build/reports/ci-gradle-attempt-${attempt}.log"
   if ./gradlew --no-daemon --stacktrace --console=plain --continue --max-workers=1 \
-      :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:bundleRelease 2>&1 | tee "$log"; then
+      :app:assembleBenchmark :app:testDebugUnitTest :app:lintDebug :app:bundleRelease 2>&1 | tee "$log"; then
     exit 0
   else
     gradle_status=$?

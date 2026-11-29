@@ -40,19 +40,21 @@ Before testing account access:
 
 ### Brink+ and iPhone library migration
 
-During onboarding, choose **Sign in with Apple** to check Brink+ with the Apple
-Account you use to sign in to Brink on iPhone. If access has yet to be linked,
-open **Profile → Use Brink+ on Android** on iPhone, then check access on Android.
-The same account controls are available in Android Profile → Account.
+In Brink on iPhone, open **Profile → Move to Android** and sign in with Apple.
+Brink prepares a private library copy available for seven days and checks the
+existing App Store purchase. On Android, sign in with the same Apple Account
+during onboarding or under **Profile → Account**. Choose **Import from iPhone**
+and confirm the preview. The same sign-in checks for linked Brink+ access. For
+purchase-only recovery, use **Profile → Use Brink+ on Android** on the iPhone.
 
-To bring over a library, export it from **Library Backup** in Brink on iPhone.
-Choose **Import iPhone backup** during Android onboarding or in Library Backup,
-select the `.brinkbackup` file, and confirm the preview. The import adds followed
-shows, likes, Up Next, folders, manual playlists, bookmarks, played history and
-resume positions, and fills unset playback speed and skip preferences. Existing
-Android episode IDs and saved progress are preserved. Downloads can be fetched
-again. Smart playlist rules, platform-specific settings, and imported audio
-files require separate setup. OPML is still available for subscriptions alone.
+The import adds followed shows, likes, Up Next, folders, manual playlists,
+bookmarks, played history, resume positions and total listening time. It fills
+unset playback speed and skip preferences and preserves existing Android
+episode IDs and progress. Downloaded episodes can be downloaded again. Smart
+playlist rules, platform-specific settings and imported audio files require
+separate setup. For an offline transfer, export a `.brinkbackup` from iPhone
+and choose **Import iPhone backup** on Android. OPML remains available for
+subscriptions alone.
 
 ### Google sign-in and library sync
 
@@ -129,8 +131,10 @@ Install Android SDK Platform **37.0** and Build Tools **36.0.0**. The project us
 The installed Android Studio runtime works for this checkout: set `JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"` on this Mac. The old temporary JDK 21 path is incomplete and should not be used.
 
 ```sh
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
+./gradlew :app:assembleBenchmark :app:testDebugUnitTest :app:lintDebug
 ```
+
+Use `app/build/outputs/apk/benchmark/app-benchmark.apk` from a single build for design checks across phones and emulators. The APK includes the shared phone and tablet UI with release optimizations. Its local debug signature allows an in-place update of a Brink install signed with the same key. Version labels can match across builds, so compare the APK's SHA-256 checksum when checking whether two devices have the same package.
 
 Material 3 is pinned to `1.5.0-rc01` for the Expressive APIs. The Compose compiler plugin matches Kotlin; AGP's built-in Kotlin and new DSL are disabled to retain that explicitly versioned compiler pair. The wrapper verifies its official distribution SHA-256. Coil renders remote artwork.
 
@@ -148,7 +152,7 @@ An opt-in debug build with `-PbrinkPlatformProfiling=true` registers Android 17 
 
 The [Android checks workflow](../.github/workflows/android.yml) runs on Android changes, root agent-instruction changes, workflow changes, and manual dispatch. It uses JDK 21, SDK Platform 37, Build Tools 36.0.0, and the checked-in Gradle wrapper. Third-party actions are pinned to commit hashes; Gradle uses the open-source GitHub cache provider and validates the wrapper.
 
-CI runs `:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:lintDebug`, and `:app:bundleRelease`. Test and lint reports are retained for 14 days even when checks fail. Successful runs retain the debug APK and unsigned release AAB for seven days. The release bundle is a compilation check; production signing, Play distribution, Google account access, and device behavior require separate verification.
+CI runs `:app:assembleBenchmark`, `:app:testDebugUnitTest`, `:app:lintDebug`, and `:app:bundleRelease`. Test and lint reports are retained for 14 days even when checks fail. Successful runs retain the optimized test APK and unsigned release AAB for seven days. The release bundle is a compilation check. Production signing, Play distribution, Google account access, and device behavior require separate verification.
 
 The workflow does not install or launch the app, use an emulator/simulator, run UI suites, or require signing credentials. Device and UI acceptance remains manual. Repository administrators can require the **Android build and checks** status check in branch protection after its first workflow run.
 
@@ -156,7 +160,7 @@ The workflow does not install or launch the app, use an emulator/simulator, run 
 
 Verification for the Google Drive implementation (2026-11-02): `:app:assembleDebug`, `:app:testDebugUnitTest` (33 tests, zero failures/errors), and `:app:lintDebug` passed using the installed Android Studio Java runtime. Lint reports warnings and no errors. Unit tests cover malformed backups, excluded local-audio references, preference validation, corrupted downloads, upload verification, failed uploads preserving recovery points, private-folder uploads, and retention ordering. `:app:signingReport` identified the debug certificate above and confirmed no release signing configuration.
 
-The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. Real Google account authorization and Drive network operations remain unverified until OAuth is configured. No app installation/launch, emulator, simulator, screenshots, or automated UI suites were used. The user will perform device/UI verification manually.
+Real Google account authorization and Drive network operations remain unverified until OAuth is configured. No app installation/launch, emulator, simulator, screenshots, or automated UI suites were used. The user will perform device/UI verification manually.
 
 ## Persistence foundation update 8 November 2026
 

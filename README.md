@@ -8,8 +8,10 @@ Install Android Studio, JDK 21 and Android SDK 37 with build tools 36.0.0. Set `
 
 ```sh
 cd android
-./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:bundleRelease --max-workers=1
+./gradlew :app:assembleBenchmark :app:testDebugUnitTest :app:lintDebug :app:bundleRelease --max-workers=1
 ```
+
+Use the same APK at `android/app/build/outputs/apk/benchmark/app-benchmark.apk` for phone and emulator design checks. This build uses release optimizations and the local debug signing key.
 
 Minimum Android API 26. The release bundle is unsigned; release credentials are not included.
 
