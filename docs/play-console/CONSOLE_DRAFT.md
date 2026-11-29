@@ -7,7 +7,7 @@ Nothing in this packet is submitted, published, or approved. Use the approved de
 | Field | Draft or decision |
 |---|---|
 | App name | Brink: Podcast Player |
-| Package | `club.cred.brink` matches Android Manifest/Gradle. Confirm exact package before first upload. |
+| Package | `com.brinkpod.app` for Play. Local development uses `club.cred.brink`. |
 | Default listing | English (United States). No claim that all 40 launch languages are ready. |
 | App or game | App |
 | Category | Music & Audio (podcast player); select only relevant tags actually offered by Console. |
@@ -42,9 +42,22 @@ On the exact launch candidate, capture at least four native 1080 × 1920 or high
 
 ## Brink+ and payments
 
-- The current Android source's “Brink+ from iPhone” flow checks an existing linked App Store entitlement through the Brink Worker. The Android app dependency declarations do not include a direct Play Billing or RevenueCat SDK. Do not treat the iOS sale or account login as proof of Android purchase, price, or recovery availability.
-- On the exact Play-signed candidate, check packaged dependencies and the manifest. Separately test existing active or lifetime access, no entitlement, unlinking, and a revoked or expired entitlement against the production Worker. Confirm App Store verification and renewal/refund notifications independently from Google sign-in and Drive.
-- Keep Brink+, checkout and pricing out of the launch listing until the corresponding flow is verified. If Android checkout is approved separately, configure and test Play products using license testers and review applicable payments policy before publishing claims. This draft does not configure products or enable sales.
+On November 29, 2026, the owner linked the merchant payments profile for **Brink: Podcast Player** (`com.brinkpod.app`). Play Console showed BillDesk merchant verification initiated and directed the primary payments contact to finish it. The subscriptions and one-time products pages both asked for a billing-enabled Android upload. The signed 0.1.0 bundle (version code 1) includes the billing permission and Brink’s public licensing key. The **Brink Internal** list contains only the owner and is saved for both Internal testing and License testing. The internal release name and notes are saved as a draft. Bundle upload, private rollout, product creation, prices, and activation are pending. [Google’s India merchant verification guidance](https://support.google.com/paymentscenter/answer/7421525)
+
+The English-language Android pilot reads regional prices and eligible offers from Play Billing Library 9.1.0. The initial catalog uses the same three plan types as the iPhone paywall, with Android-specific IDs. Leave introductory offers and rental options out of this first catalog. Confirm the paid benefits, regional availability and prices before activating anything. Recurring plans need sustained value for subscribers. The Android paywall currently presents optional support for Brink, and existing app features stay available. Before expanding beyond the English pilot, translate and review the disclosures and enable the corresponding app languages.
+
+| Plan | Play product ID | Base plan or purchase option | Type |
+|---|---|---|---|
+| Monthly | `brink_plus` | `monthly` | Auto-renewing, one month |
+| Yearly | `brink_plus` | `yearly` | Auto-renewing, one year |
+| Lifetime | `brink_plus_lifetime` | `buy` | One-time buy, non-consumable |
+
+1. Link and verify the merchant payments profile in **Manage account → Play apps settings → Monetization settings**. Use the existing Android app record.
+2. Build the Play package and verify the merged `com.android.vending.BILLING` permission. Upload a signed billing-enabled bundle to the approved testing track. Google requires a build with the Billing Library on a track before enabling product configuration. Use a fresh version code if Play already accepted the current one.
+3. Get the app's Base64 RSA licensing public key from **Monetize with Play → Monetization setup**. Set `BRINK_PLAY_BILLING_PUBLIC_KEY` in the build environment or `brinkPlayBillingPublicKey` in Gradle properties. `-Pbrink.playPackage=true` selects the Play package without requiring release signing. `-Pbrink.requireReleaseSigning=true` selects the Play package and requires the upload identity and production OAuth configuration. A build without the public key still opens Profile → Brink+ and offers iPhone recovery.
+4. Configure the intended products and prices. For the lifetime purchase, create a standard **Buy** option with ID `buy` and single-quantity checkout. The app acknowledges it without consuming it. For subscriptions, use auto-renewing base plans with the billing periods in the table. Checkout selects the configured base plan and uses the price returned by Play.
+5. Add approved license testers before activating testable offers. Verify purchase, cancellation, pending payment approval and decline, restore after reinstall, account change, refund and revocation, and subscription grace period, suspension and recovery. License testing on the exact Play distribution path is separate from host checks and physical low-end-device validation. Google Play handles subscription management. Android uses Play's owned purchases and verifies their signatures on-device. The Brink Worker currently handles App Store access, including existing linked iPhone purchases. Play purchases do not sync to the Worker or iPhone.
+6. Verify existing iPhone access, no entitlement, unlinking and revoked or expired entitlements against the production Worker. Update privacy and Data safety for the final Play purchase behavior and check the public listing against the products and benefits actually shipped.
 
 ## Release setup
 
@@ -53,7 +66,7 @@ Internal testing can begin before all public listing and app-content fields are 
 1. In Play Console, confirm the existing app/package and check **Testing → Internal testing**, app content requirements, and whether the production track is locked.
 2. Configure the private upload key on the build machine; use the app's signing gate. The current local bundle is unsigned and is not an upload-ready artifact. Do not include private keys, browser credentials or token material in a handoff.
 3. For Google OAuth, capture Play's **app signing certificate SHA-1**, not the upload or debug SHA-1. Set matching Android credentials for `club.cred.brink` and the Web client ID/Worker audience. Deploy and verify both provider routes prior to promising login on a signed build.
-4. Decide the internal test audience, distribute only through the intended private track when authorized and verify guest playback, both sign-ins, opt-in Drive, unlinking/deletion and restore. No internal enrollment or rollout is claimed here.
+4. The owner is the sole selected internal tester. Distribute only through that private track and verify guest playback, both sign-ins, opt-in Drive, unlinking/deletion and restore.
 5. If Google's new personal-account rule applies, maintain at least 12 closed-test opt-ins continuously for 14 days before requesting production. Internal testing doesn't count. Verify what the app dashboard requires.
 
 ## Form-factor artifacts
@@ -75,7 +88,17 @@ Keep a single Brink app record for `club.cred.brink`. In PR source `1c2cf09`, th
 - [Internal app sharing certificate](https://support.google.com/googleplay/android-developer/answer/9844679)
 - [Managed publishing exceptions](https://support.google.com/googleplay/android-developer/answer/9859654)
 - [Google Play payments guidance](https://support.google.com/googleplay/android-developer/answer/10281818)
+- [Merchant setup](https://support.google.com/googleplay/android-developer/answer/3092739)
+- [Play Billing setup](https://developer.android.com/google/play/billing/getting-ready)
+- [Play subscription requirements](https://support.google.com/googleplay/android-developer/answer/9900533)
 - [Play Billing testing](https://developer.android.com/google/play/billing/test)
 - [Native capture guide](https://developer.android.com/google/play/requirements/screenshots-android-cli)
 - [Dedicated form-factor tracks](https://support.google.com/googleplay/android-developer/answer/13295490)
 - [Android Auto and Automotive distribution](https://developer.android.com/training/cars/distribute)
+
+## November 29 release verification
+- The signed-in Play Console already has **Brink: Podcast Player** as `com.brinkpod.app`. Use that listing; do not create a duplicate. The old `club.cred.brink` ID above is the local development install, not the store package.
+- The first private phone release is version 0.1.0 (1), targeting SDK 37. Play's Internal testing track and bundle library showed no prior releases or artifacts during verification. Recheck version-code availability before each future upload.
+- `-Pbrink.playPackage=true` produces the Play identifier for local QA; `-Pbrink.requireReleaseSigning=true` also selects it and requires the separate upload key. Play re-signs APKs for distribution. Register the Play app signing fingerprint(s), not the debug or upload certificate, for the Play installation's Google OAuth client.
+- Run distribution builds and tests from an isolated source snapshot when another local task is building the development package. This prevents clean/test artifacts from being evaluated with stale generated package configuration.
+- The owner authorized uploading version 1 to the internal draft and rolling it out to their own internal test account if needed for the billing catalog. Recheck declarations and restricted access before any wider beta.

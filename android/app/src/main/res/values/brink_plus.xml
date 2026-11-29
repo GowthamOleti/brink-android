@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- English-only Play Billing pilot. Add reviewed purchase translations before enabling other app languages. -->
+    <string translatable="false" name="brink_plus_profile_detail">Support Brink for Android</string>
+    <string translatable="false" name="brink_plus_close">Close Brink+</string>
+    <string translatable="false" name="brink_plus_headline">Made for curious ears.</string>
+    <string translatable="false" name="brink_plus_description">Help fund new features and improvements for Brink. Listening is free for everyone.</string>
+    <string translatable="false" name="brink_plus_choose_plan">Choose a plan</string>
+    <string translatable="false" name="brink_plus_monthly">Monthly</string>
+    <string translatable="false" name="brink_plus_yearly">Yearly</string>
+    <string translatable="false" name="brink_plus_lifetime">Lifetime</string>
+    <string translatable="false" name="brink_plus_billed_monthly">Billed monthly</string>
+    <string translatable="false" name="brink_plus_billed_yearly">Billed yearly</string>
+    <string translatable="false" name="brink_plus_billed_once">One-time purchase</string>
+    <string translatable="false" name="brink_plus_monthly_disclosure">%1$s per month. Renews automatically until canceled in Google Play.</string>
+    <string translatable="false" name="brink_plus_yearly_disclosure">%1$s per year. Renews automatically until canceled in Google Play.</string>
+    <string translatable="false" name="brink_plus_lifetime_disclosure">%1$s once.</string>
+    <string translatable="false" name="brink_plus_continue">Continue with Google Play</string>
+    <string translatable="false" name="brink_plus_restore">Restore from Play</string>
+    <string translatable="false" name="brink_plus_apple_restore">Use iPhone purchase</string>
+    <string translatable="false" name="brink_plus_manage">Manage subscription</string>
+    <string translatable="false" name="brink_plus_play_terms">Google Play terms</string>
+    <string translatable="false" name="brink_plus_loading">Checking Google Play…</string>
+    <string translatable="false" name="brink_plus_opening_checkout">Opening Google Play…</string>
+    <string translatable="false" name="brink_plus_play_unavailable">Google Play billing is unavailable. Check the Play Store and try again.</string>
+    <string translatable="false" name="brink_plus_not_configured">Google Play purchases are unavailable in this build.</string>
+    <string translatable="false" name="brink_plus_no_plans">Google Play has no available plans for this account right now.</string>
+    <string translatable="false" name="brink_plus_check_failed">Brink couldn’t verify your purchases. Try again with the Google Play account you used to buy Brink+.</string>
+    <string translatable="false" name="brink_plus_checkout_failed">Google Play couldn’t complete checkout. Please try again.</string>
+    <string translatable="false" name="brink_plus_price_changed">The plan changed in Google Play. Review the available plans and try again.</string>
+    <string translatable="false" name="brink_plus_restored">Your Google Play purchase was restored.</string>
+    <string translatable="false" name="brink_plus_no_purchase">No active Brink+ purchase was found for this Google Play account.</string>
+    <string translatable="false" name="brink_plus_already_owned">Google Play reports that you already own this product. If your access hasn’t appeared, try restoring purchases.</string>
+    <string translatable="false" name="brink_plus_pending">Your purchase is pending. Google Play will update it when payment is complete.</string>
+    <string translatable="false" name="brink_plus_suspended">Your subscription is paused or needs attention. Check it in Google Play.</string>
+    <string translatable="false" name="brink_plus_active">Your Brink+ access is active.</string>
+    <string translatable="false" name="brink_plus_thanks">Thanks for supporting Brink.</string>
+</resources>

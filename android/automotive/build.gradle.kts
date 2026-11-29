@@ -46,6 +46,7 @@ android {
     sourceSets {
         getByName("main") {
             java.srcDir("../app/src/main/java")
+            java.srcDir("../app/src/nonPhone/java")
             res.srcDir("../app/src/main/res")
             assets.srcDir("../app/src/main/assets")
         }

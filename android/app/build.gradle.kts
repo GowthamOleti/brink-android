@@ -1,6 +1,9 @@
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.RegularFileProperty
+import java.security.KeyFactory
+import java.security.spec.X509EncodedKeySpec
+import java.util.Base64
 
 plugins {
     alias(libs.plugins.android.application)
@@ -40,6 +43,16 @@ android {
             }
         }
         buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"$googleSyncClient\"")
+        val playBillingKey = providers.gradleProperty("brinkPlayBillingPublicKey")
+            .orElse(providers.environmentVariable("BRINK_PLAY_BILLING_PUBLIC_KEY")).orElse("").get().trim()
+        if (playPackage && playBillingKey.isNotEmpty()) {
+            require(runCatching {
+                KeyFactory.getInstance("RSA").generatePublic(
+                    X509EncodedKeySpec(Base64.getDecoder().decode(playBillingKey)),
+                )
+            }.isSuccess) { "Use the Base64 RSA licensing public key from Brink’s Play Console monetization setup." }
+        }
+        buildConfigField("String", "PLAY_BILLING_PUBLIC_KEY", "\"${playBillingKey.takeIf { playPackage }.orEmpty()}\"")
     }
 
     buildTypes {
@@ -140,6 +153,7 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(project(":wear:protocol"))
     implementation(libs.play.services.wearable)
+    implementation(libs.play.billing.ktx)
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
     testImplementation("org.json:json:20240303")

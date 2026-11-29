@@ -1,0 +1,278 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+package club.cred.brink
+
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+
+internal val brinkPlayPaywall: BrinkPaywallContent? = { onClose, openAppleAccess ->
+    BrinkPaywall(onClose, openAppleAccess)
+}
+
+@Composable
+private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
+    val billing: BrinkPlayBillingViewModel = viewModel()
+    val play by billing.state.collectAsStateWithLifecycle()
+    val apple: BrinkAppleAccessViewModel = viewModel()
+    val appleAccess by apple.state.collectAsStateWithLifecycle()
+    val activity = LocalActivity.current as? ComponentActivity
+    val context = LocalContext.current
+    val insets = WindowInsets(0, 0, 0, 0)
+    val active = play.active || appleAccess.active == true
+    var preferred by rememberSaveable { mutableStateOf(BrinkPlusPlan.Yearly) }
+    val selected = preferred.takeIf { it in play.prices } ?: play.prices.keys.firstOrNull()
+    val price = play.prices[selected]
+    val feedback = LocalBrinkFeedback.current
+    val showPlans = !active && !play.pending && !play.suspended
+    var visible by remember { mutableStateOf(true) }
+    DisposableEffect(Unit) { onDispose { visible = false } }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        billing.refresh()
+        apple.refresh()
+    }
+
+    val checkout: @Composable () -> Unit = {
+        if (showPlans && selected != null && price != null && activity != null) {
+            BrinkPaywallCheckout(
+                disclosure = stringResource(selected.disclosure, price),
+                busy = play.checkout,
+                enabled = play.canPurchase && !appleAccess.busy && !appleAccess.waitingForBrowser &&
+                    (!appleAccess.signedIn || appleAccess.active != null),
+                onClick = {
+                    feedback(BrinkHaptic.Press)
+                    billing.purchase(activity, selected) { visible && apple.state.value.active != true }
+                }
+            )
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxSize().padding(top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current)) {
+        // Leave the entire screen scrollable when the sticky checkout would crowd out the plans.
+        val stickyCheckout = maxHeight >= 480.dp && LocalDensity.current.fontScale < 1.6f
+        Scaffold(
+            contentWindowInsets = insets,
+            containerColor = MaterialTheme.colorScheme.background,
+            bottomBar = { if (stickyCheckout) Surface(color = MaterialTheme.colorScheme.background) { checkout() } },
+        ) { padding ->
+            Column(
+                Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+                    .padding(bottom = padding.calculateBottomPadding() + BrinkSpacing.large)
+                    .padding(horizontal = BrinkSpacing.large)
+                    .wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 520.dp),
+                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large),
+            ) {
+                FilledTonalIconButton(
+                    onClick = { visible = false; onClose() },
+                    shapes = IconButtonDefaults.shapes(),
+                    modifier = Modifier.align(Alignment.End).size(48.dp),
+                ) {
+                    Icon(Icons.Default.Close, stringResource(R.string.brink_plus_close))
+                }
+                BrinkPaywallHero(active)
+                if (showPlans) {
+                    BrinkPaywallPlans(play.prices, selected, play.refreshing || play.checkout) {
+                        feedback(BrinkHaptic.Selection)
+                        preferred = it
+                    }
+                }
+                val status = when {
+                    active -> (play.message.takeIf { play.active } ?: R.string.brink_plus_active)
+                    play.pending -> R.string.brink_plus_pending
+                    play.suspended -> R.string.brink_plus_suspended
+                    !play.configured -> R.string.brink_plus_not_configured
+                    play.refreshing -> R.string.brink_plus_loading
+                    appleAccess.signedIn && appleAccess.active == null && !appleAccess.busy ->
+                        appleAccess.message ?: R.string.brink_plus_check_failed
+                    play.message != null -> play.message
+                    play.prices.isEmpty() -> R.string.brink_plus_no_plans
+                    else -> null
+                }
+                if (status != null) {
+                    Row(
+                        Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (play.refreshing && !active) {
+                            BrinkControlLoadingIndicator(MaterialTheme.colorScheme.onSurfaceVariant, size = 22.dp)
+                        }
+                        Text(stringResource(status), color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+                if (!stickyCheckout) checkout()
+                BrinkPaywallActions(
+                    play = play,
+                    openAppleAccess = { visible = false; openAppleAccess() },
+                    restore = { billing.refresh(restore = true); apple.refresh() },
+                    manage = {
+                        val packageName = context.packageName
+                        openBrinkLink(context, "https://play.google.com/store/account/subscriptions?sku=$BRINK_PLUS_SUBSCRIPTION&package=$packageName")
+                    },
+                )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    TextButton(onClick = { openBrinkLink(context, "https://www.gowthamoleti.com/brink/privacy") }) {
+                        Text(stringResource(R.string.brink_ui_privacy_policy_ba445c))
+                    }
+                    TextButton(onClick = { openBrinkLink(context, "https://play.google.com/about/play-terms/") }) {
+                        Text(stringResource(R.string.brink_plus_play_terms))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkPaywallCheckout(disclosure: String, busy: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)
+            .wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 520.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp), enabled = enabled,
+            shapes = ButtonDefaults.shapes()) {
+            Text(stringResource(if (busy) R.string.brink_plus_opening_checkout else R.string.brink_plus_continue),
+                style = MaterialTheme.typography.titleSmallEmphasized)
+        }
+        Text(disclosure, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+private fun BrinkPaywallHero(active: Boolean) {
+    val (peach, ink) = brinkPastelPair(1)
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        color = peach,
+        contentColor = ink,
+        shape = RoundedCornerShape(32.dp),
+    ) {
+        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            BrinkAppMark(72.dp)
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResource(R.string.brink_plus), Modifier.semantics { heading() },
+                    style = MaterialTheme.typography.displayMediumEmphasized)
+                Text(stringResource(if (active) R.string.brink_plus_thanks else R.string.brink_plus_headline),
+                    style = MaterialTheme.typography.headlineSmallEmphasized)
+                if (!active) {
+                    Text(stringResource(R.string.brink_plus_description), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkPaywallPlans(
+    prices: Map<BrinkPlusPlan, String>,
+    selected: BrinkPlusPlan?,
+    busy: Boolean,
+    onSelect: (BrinkPlusPlan) -> Unit,
+) {
+    val neutral = MaterialTheme.colorScheme.surfaceContainerHigh
+    val (selectedColor, selectedInk) = brinkPastelPair(0)
+    val horizontal = LocalDensity.current.fontScale < 1.35f
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(stringResource(R.string.brink_plus_choose_plan), Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleMediumEmphasized)
+        BrinkSegmentedColumn(neutral, Modifier.fillMaxWidth().selectableGroup()) {
+            val plans = if (prices.isEmpty()) BrinkPlusPlan.entries else BrinkPlusPlan.entries.filter { it in prices }
+            plans.forEach { plan ->
+                val checked = plan == selected
+                val price = prices[plan]
+                val ink = if (checked) selectedInk else MaterialTheme.colorScheme.onSurface
+                Row(
+                    Modifier.fillMaxWidth().background(if (checked) selectedColor else neutral)
+                        .selectable(checked, enabled = !busy && price != null, role = Role.RadioButton, onClick = { onSelect(plan) })
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = checked, onClick = null, enabled = price != null,
+                        colors = RadioButtonDefaults.colors(selectedColor = selectedInk, unselectedColor = ink))
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(plan.label), style = MaterialTheme.typography.titleMediumEmphasized, color = ink)
+                        Text(stringResource(plan.cadence), style = MaterialTheme.typography.bodyMedium, color = ink)
+                        if (!horizontal && price != null) {
+                            Text(price, style = MaterialTheme.typography.titleSmallEmphasized, color = ink)
+                        }
+                    }
+                    if (horizontal && price != null) {
+                        Text(price, style = MaterialTheme.typography.titleSmallEmphasized, color = ink)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun BrinkPaywallActions(
+    play: BrinkPlayBillingState,
+    openAppleAccess: () -> Unit,
+    restore: () -> Unit,
+    manage: () -> Unit,
+) {
+    val largeType = LocalDensity.current.fontScale >= 1.35f
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        if (play.configured && !largeType) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                FilledTonalButton(
+                    onClick = restore, modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    enabled = !play.refreshing && !play.checkout,
+                    shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
+                        pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape),
+                ) { Text(stringResource(R.string.brink_plus_restore)) }
+                FilledTonalButton(
+                    onClick = if (play.hasSubscription) manage else openAppleAccess,
+                    modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                    shapes = ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedTrailingButtonShape,
+                        pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape),
+                ) { Text(stringResource(if (play.hasSubscription) R.string.brink_plus_manage else R.string.brink_plus_apple_restore)) }
+            }
+        } else if (play.configured) {
+            FilledTonalButton(onClick = restore, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                enabled = !play.refreshing && !play.checkout, shapes = ButtonDefaults.shapes()) {
+                Text(stringResource(R.string.brink_plus_restore))
+            }
+            if (play.hasSubscription) {
+                FilledTonalButton(onClick = manage, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.brink_plus_manage)) }
+            }
+        }
+        if (!play.configured || largeType || play.hasSubscription) {
+            TextButton(onClick = openAppleAccess, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.brink_plus_apple_restore))
+            }
+        }
+    }
+}

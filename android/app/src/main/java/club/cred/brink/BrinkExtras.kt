@@ -55,14 +55,24 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+internal typealias BrinkPaywallContent = @Composable (onClose: () -> Unit, openAppleAccess: () -> Unit) -> Unit
+
 @Composable
 internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit, onSettings: (BrinkSettingsCategory?) -> Unit,
     onCollection: (String) -> Unit) {
     var statsOpen by rememberSaveable { mutableStateOf(false) }
     var accountOpen by rememberSaveable { mutableStateOf(false) }
+    var paywallOpen by rememberSaveable { mutableStateOf(false) }
     var personalizing by rememberSaveable { mutableStateOf(false) }
     val profileList = rememberLazyListState()
     val accountList = rememberLazyListState()
+    // The first billing pilot uses English storefront and purchase disclosures.
+    val playPaywall = brinkPlayPaywall.takeIf { androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language == "en" }
+    if (playPaywall != null && paywallOpen) {
+        BrinkFullScreen(onDismiss = { paywallOpen = false }, showTopFade = false) { dismiss ->
+            playPaywall(dismiss) { accountOpen = true; dismiss() }
+        }
+    }
     // Listening stats and the account page slide in over the profile like any deeper page.
     BrinkSubpageTransition(statsOpen, depth = { if (it) 1 else 0 }, label = "Profile stats") { showingStats ->
         if (showingStats) {
@@ -141,6 +151,9 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                             }
                         }
                     }
+                    if (playPaywall != null) item(key = "account-play-billing") {
+                        BrinkPlusProfileEntry(enabled) { paywallOpen = true }
+                    }
                     item(key = "profile-brink-plus") {
                         BrinkAppleAccessControls(Modifier.fillMaxWidth(),
                             enabled = enabled && !account.busy, transferModel = model,
@@ -199,6 +212,9 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(R.string.brink_profile_view_stats))
                         }
                     }
+                }
+                if (playPaywall != null) item(key = "profile-membership") {
+                    BrinkPlusProfileEntry(enabled) { paywallOpen = true }
                 }
                 item(key = "profile-settings") {
                     BrinkSettingsSection(stringResource(R.string.brink_ui_settings_74a883), bottomSpacing = 0.dp) {
@@ -299,10 +315,20 @@ private fun BrinkProfileAvatar(name: String, photo: String?, googlePhoto: String
 }
 
 @Composable
+private fun BrinkPlusProfileEntry(enabled: Boolean, onClick: () -> Unit) {
+    BrinkSegmentedColumn(MaterialTheme.colorScheme.surfaceContainerHigh, Modifier.fillMaxWidth()) {
+        ProfileLink(stringResource(R.string.brink_plus), Icons.Default.GraphicEq, 1,
+            subtitle = stringResource(R.string.brink_plus_profile_detail), enabled = enabled,
+            shape = MaterialShapes.Cookie9Sided, onClick = onClick)
+    }
+}
+
+@Composable
 private fun ProfileLink(
     title: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     accent: Int,
+    subtitle: String? = null,
     enabled: Boolean = true,
     shape: androidx.graphics.shapes.RoundedPolygon = MaterialShapes.Circle,
     onClick: () -> Unit,
@@ -312,6 +338,7 @@ private fun ProfileLink(
     ListItem(
         onClick = { feedback(BrinkHaptic.Press); onClick() },
         content = { Text(title) },
+        supportingContent = subtitle?.let { { Text(it) } },
         leadingContent = { BrinkShapedIcon(icon, shape, container, content, size = 36.dp) },
         trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
         enabled = enabled,
