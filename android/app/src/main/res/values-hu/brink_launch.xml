@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d fejezet</item>
+        <item quantity="one">%d fejezet</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d epizód</item>
+        <item quantity="one">%d epizód</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d perc</item>
+        <item quantity="one">%d perc</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d követett műsor</item>
+        <item quantity="one">%d követett műsor</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podcast</item>
+        <item quantity="one">%d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Kövess további %d podcastot</item>
+        <item quantity="one">Kövess %d további podcastot</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">%d podcast importálása</item>
+        <item quantity="one">%d podcast importálása</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Válassz még %d témát</item>
+        <item quantity="one">Válassz még %d témát</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Tekintse át az ebben a fájlban található %d podcastot.</item>
+        <item quantity="one">Tekintse át az ebben a fájlban található %d podcastot.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d képernyőképet nem sikerült elolvasni.</item>
+        <item quantity="one">%1$d képernyőképet nem sikerült beolvasni.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d epizód</item>
+        <item quantity="one">%d epizód</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Lap bezárása</string>
+    <string name="brink_apple_access_active">Brink+ helyreállítva</string>
+    <string name="brink_apple_access_check">Ellenőrizze a Brink+ hozzáférést</string>
+    <string name="brink_apple_access_checking">Brink+ ellenőrzése…</string>
+    <string name="brink_apple_access_detail">Ugyanazt az Apple-fiókot használja, amellyel bejelentkezik a Brink-be a iPhone-on.</string>
+    <string name="brink_apple_access_no_purchase">Ehhez az Apple-fiókhoz nem található Brink+ vásárlás. Az iPhone-on nyissa meg a Brinket ezzel a fiókkal bejelentkezve, és koppintson a Fiók beállításaiban a „Vásárlások visszaállítása” lehetőségre. Ezután ellenőrizze újra itt.</string>
+    <string name="brink_apple_access_sign_out">Jelentkezzen ki az Apple-ből Brink</string>
+    <string name="brink_apple_access_title">Brink+ - iPhone</string>
+    <string name="brink_apple_access_reason">Használta a Brinket iPhone-on? Jelentkezzen be Apple-lel, hogy megtartsa a Brink+-t, és áthozza a könyvtárát.</string>
+    <string name="brink_apple_access_unavailable">Brink nem tudta ellenőrizni a vásárlást. Próbálja újra, ha online lesz.</string>
+    <string name="brink_apple_check_sign_in">Ellenőrizze az Apple bejelentkezést</string>
+    <string name="brink_apple_check_transfer_and_access">Ellenőrizze a könyvtárat és a Brink+</string>
+    <string name="brink_apple_checking_sign_in">Apple bejelentkezés ellenőrzése…</string>
+    <string name="brink_apple_sign_in">Bejelentkezés az Apple-lel</string>
+    <string name="brink_apple_sign_in_expired">Az Ön Brink bejelentkezése lejárt. Jelentkezzen be újra az Apple-lel.</string>
+    <string name="brink_apple_sign_in_retry">Az Apple bejelentkezés nem fejeződött be. Kérjük, próbálja újra.</string>
+    <string name="brink_apple_sign_in_unavailable">Az Apple bejelentkezés jelenleg nem érhető el. Kérjük, próbálja újra.</string>
+    <string name="brink_apple_sign_in_waiting">Fejezze be a bejelentkezést az Apple-lel a böngészőben, majd térjen vissza a Brink-hez.</string>
+    <string name="brink_apple_signed_in">Bejelentkezve az Apple-lel</string>
+    <string name="brink_assistant_description">Keressen epizódokat a Brink-ben, kezelje a következőt, mentse el a letöltéseket és a könyvjelzőket, vezérelje a lejátszást, és állítson be elalváskapcsolót.</string>
+    <string name="brink_assistant_playback_channel">Lejátszási kérések</string>
+    <string name="brink_assistant_playback_message">Érintse meg a Brink értesítést az epizód megnyitásához, majd nyomja meg a Lejátszás gombot.</string>
+    <string name="brink_assistant_playback_title">Az epizód megnyitása itt: Brink</string>
+    <string name="brink_backup_cloud_included">A Google Drive megőrzi a követett műsorok, kedvelések, Up Next, lejátszási listák, könyvjelzők, hallgatási folyamatok és statisztikák, profil és beállítások privát másolatait. A visszaállítás után az epizódműsor jegyzetei minden podcast hírfolyamából visszajönnek, és újra letöltheti az epizódokat. Saját fájlok mentéséhez kapcsolja be az importált audio biztonsági mentéseket.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Az importált hanganyag biztonsági mentése</string>
+    <string name="brink_backup_include_audio_detail">Töltse fel az importált fájlokat a privát Google Drive tárhelyére. A meglévő biztonsági másolatok megtartják a másolataikat, ha kikapcsolja ezt.</string>
+    <string name="brink_backup_restore_section">Visszaállítás</string>
+    <string name="brink_backup_save_section">Vissza</string>
+    <string name="brink_bedtime_auto_restart">Indítsa újra, ha folytatom</string>
+    <string name="brink_bedtime_auto_restart_help">Indítsa újra a lejátszást, ha az alvásidő vége után egy percen belül folytatja a lejátszást.</string>
+    <string name="brink_bedtime_change_timer">Időzítő módosítása</string>
+    <string name="brink_bedtime_chapter">Fejezetek</string>
+    <string name="brink_bedtime_chapter_count">fejezetszám</string>
+    <string name="brink_bedtime_custom_duration">Egyedi idő</string>
+    <string name="brink_bedtime_decrease">Csökkentés %1$s</string>
+    <string name="brink_bedtime_duration_range">1-240 perc</string>
+    <string name="brink_bedtime_enter_chapters">Fejezetek száma (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Epizódok száma (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Percek (1–240)</string>
+    <string name="brink_bedtime_episode">Epizódok</string>
+    <string name="brink_bedtime_episode_count">epizódszám</string>
+    <string name="brink_bedtime_extend">+%1$d min</string>
+    <string name="brink_bedtime_increase">Növelje %1$s</string>
+    <string name="brink_bedtime_minutes">Perc</string>
+    <string name="brink_bedtime_no_chapters">A fejezetidőzítők akkor érhetők el, ha ez az epizód fejezeteket tartalmaz.</string>
+    <string name="brink_bedtime_no_episode">Válassz egy epizódot az Alvásidő elindításához.</string>
+    <string name="brink_bedtime_options">Időzítő opciók</string>
+    <string name="brink_bedtime_pause_after">A lejátszás szüneteltetése után</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s maradt</string>
+    <string name="brink_bedtime_restart_current">Indítsa újra az aktuális időzítőt</string>
+    <string name="brink_bedtime_shake">Rázza meg az újraindításhoz</string>
+    <string name="brink_bedtime_shake_help">Állítsa vissza az aktív visszaszámlálást az eredeti időtartamra a telefon megrázásával.</string>
+    <string name="brink_bedtime_shake_unavailable">A rázós újraindítás nem érhető el ezen az eszközön.</string>
+    <string name="brink_bedtime_start">Indítsa el az időzítőt</string>
+    <string name="brink_bedtime_timer_running">Időzítő fut</string>
+    <string name="brink_bedtime_turn_off">Kapcsolja ki</string>
+    <string name="brink_bedtime_update">Időzítő frissítése</string>
+    <string name="brink_bottom_player">Alsó navigáció</string>
+    <string name="brink_car_download_episode">Epizód letöltése</string>
+    <string name="brink_car_queue_last">Hozzáadás az Up Next végéhez</string>
+    <string name="brink_car_queue_next">Lejátszás következőként</string>
+    <string name="brink_card_cover">Borító</string>
+    <string name="brink_card_editorial">Szerkesztőségi</string>
+    <string name="brink_card_format">Formátum</string>
+    <string name="brink_card_minimal">Minimális</string>
+    <string name="brink_card_preparing">Előnézet előkészítése…</string>
+    <string name="brink_card_preview">Ossza meg a kártya előnézetét</string>
+    <string name="brink_card_retry_preview">Próbálja újra az előnézetet</string>
+    <string name="brink_card_split">Hasított</string>
+    <string name="brink_card_style">Stílus</string>
+    <string name="brink_continue_empty">Nincs félbehagyott epizód</string>
+    <string name="brink_continue_empty_support">Az elkezdett epizódok itt jelennek meg, ha valami másra lép.</string>
+    <string name="brink_continue_in_progress">Folyamatban</string>
+    <string name="brink_continue_remove">Eltávolítás a Hallgatás folytatása szakaszból</string>
+    <string name="brink_design_about_show">Erről a műsorról</string>
+    <string name="brink_design_all_categories">Minden kategória</string>
+    <string name="brink_design_clear_category">Szűrő törlése: %1$s</string>
+    <string name="brink_design_discover_podcasts">Fedezze fel a podcastokat</string>
+    <string name="brink_design_listening_time">Hallgatási idő</string>
+    <string name="brink_design_open_show_details">Nyissa meg a műsor részleteit</string>
+    <string name="brink_design_retry_artwork">Próbálja újra a műalkotást</string>
+    <string name="brink_design_search_options">Keresési lehetőségek</string>
+    <string name="brink_design_search_placeholder">Podcastok vagy epizódok keresése</string>
+    <string name="brink_design_search_shows">Műsorok</string>
+    <string name="brink_design_waiting">Várakozás</string>
+    <string name="brink_design_welcome">Üdv a Brinkben</string>
+    <string name="brink_design_welcome_detail">Fedezzen fel olyan podcastokat, amelyeket szeretni fog, tartsa lépést kedvenc műsoraival, és tegye a saját hallgatását.</string>
+    <string name="brink_empty_archived">Nincsenek archivált epizódok</string>
+    <string name="brink_empty_archived_support">Archiváljon egy epizódot a menüből, hogy itt megtalálja.</string>
+    <string name="brink_empty_bookmarks">Még nincsenek könyvjelzők</string>
+    <string name="brink_empty_bookmarks_search_support">Próbáljon ki egy másik epizódot, jegyzetet, részletet vagy szűrőt.</string>
+    <string name="brink_empty_bookmarks_support">Adjon hozzá egy könyvjelzőt a lejátszóhoz, hogy visszatérjen ahhoz a pillanathoz.</string>
+    <string name="brink_empty_clear_filters">Tiszta szűrők</string>
+    <string name="brink_empty_completed">Nincsenek befejezett epizódok</string>
+    <string name="brink_empty_completed_support">Itt jelennek meg a befejezett vagy meghallgatottként megjelölt epizódok.</string>
+    <string name="brink_empty_discover">Nincsenek megjeleníthető podcastok</string>
+    <string name="brink_empty_discover_support">Frissítsen podcastok kereséséhez, vagy keressen egy műsort név szerint.</string>
+    <string name="brink_empty_downloads">Még nincsenek letöltések</string>
+    <string name="brink_empty_downloads_active">Nincs letöltés folyamatban</string>
+    <string name="brink_empty_downloads_all">Az összes letöltés megjelenítése</string>
+    <string name="brink_empty_downloads_failed">Nincs sikertelen letöltés</string>
+    <string name="brink_empty_downloads_offline">Nincs offline mentett epizód</string>
+    <string name="brink_empty_downloads_search">Nincsenek megfelelő letöltések</string>
+    <string name="brink_empty_downloads_support">Érintse meg a Letöltés lehetőséget egy epizódnál online állapotban, hogy elmentse azt offline meghallgatáshoz.</string>
+    <string name="brink_empty_expected_releases">Nincsenek közelgő kiadások</string>
+    <string name="brink_empty_files">Nincs importált hang</string>
+    <string name="brink_empty_files_support">Importáljon egy hangfájlt, hogy meghallgathassa a Brink-ben.</string>
+    <string name="brink_empty_in_progress">Nincs folyamatban lévő epizód</string>
+    <string name="brink_empty_in_progress_support">Itt jelennek meg azok az epizódok, amelyeket elkezd hallgatni.</string>
+    <string name="brink_empty_inbox_checking">A követett műsorok ellenőrzése…</string>
+    <string name="brink_empty_inbox_filters">Egyetlen epizód sem felel meg ezeknek a szűrőknek</string>
+    <string name="brink_empty_inbox_priority">Nincsenek kiadások kiemelt műsorokból</string>
+    <string name="brink_empty_inbox_priority_support">Jelölj meg egy követett műsort prioritásként, hogy itt lásd az új epizódokat.</string>
+    <string name="brink_empty_inbox_today">Ma nincs kiadás</string>
+    <string name="brink_empty_inbox_week">Ezen a héten nem jelent meg</string>
+    <string name="brink_empty_inbox_window">Nincsenek legutóbbi megjelenések</string>
+    <string name="brink_empty_inbox_window_support">Itt jelennek meg az általad követett podcastok új epizódjai.</string>
+    <string name="brink_empty_inbox_yesterday">Tegnap nem jelentek meg</string>
+    <string name="brink_empty_internet_settings">Internet beállítások</string>
+    <string name="brink_empty_liked">Nincsenek kedvelt epizódok</string>
+    <string name="brink_empty_liked_support">Mint egy epizód, hogy itt találja meg.</string>
+    <string name="brink_empty_offline">Nincs internet kapcsolat</string>
+    <string name="brink_empty_offline_chapters">Csatlakozzon az internethez, hogy fejezetjelzőket töltsön be ehhez az epizódhoz.</string>
+    <string name="brink_empty_offline_inbox">Csatlakozzon, és ellenőrizze, hogy a követett podcastokban vannak-e új epizódok.</string>
+    <string name="brink_empty_offline_onboarding">Csatlakozzon az internethez podcastok kereséséhez vagy javaslatok betöltéséhez.</string>
+    <string name="brink_empty_offline_saved_results">Mentett és korábban betöltött eredmények megjelenítése. Csatlakozzon a továbbiakért.</string>
+    <string name="brink_empty_offline_search">További podcastok és epizódok kereséséhez csatlakozzon az internethez. Továbbra is kereshet a mentett könyvtárában.</string>
+    <string name="brink_empty_offline_show">Csatlakozzon az internethez az epizódok betöltéséhez ebből a podcastból.</string>
+    <string name="brink_empty_offline_show_saved">Csatlakozzon a podcast frissítéséhez. A mentett epizódok továbbra is elérhetők.</string>
+    <string name="brink_empty_offline_transcript">Az átirat betöltéséhez csatlakozzon az internethez.</string>
+    <string name="brink_empty_offline_youtube">Csatlakozzon az internethez a videók betöltéséhez a YouTube-ről.</string>
+    <string name="brink_empty_onboarding_support">Keressen egy podcastot név szerint, vagy próbálja meg újra betölteni a javaslatokat.</string>
+    <string name="brink_empty_onboarding_unavailable">Nincsenek javasolt podcastok</string>
+    <string name="brink_empty_playlist">Ez a lejátszási lista üres</string>
+    <string name="brink_empty_playlist_support">Használja az epizód menüjét, hogy hozzáadja ehhez a lejátszási listához.</string>
+    <string name="brink_empty_playlists">Még nincsenek lejátszási listák</string>
+    <string name="brink_empty_queue">Az Up Next üres</string>
+    <string name="brink_empty_queue_search">Nincsenek megfelelő epizódok az Up Nextben</string>
+    <string name="brink_empty_recent_listening">Nincs legutóbbi hallgatás</string>
+    <string name="brink_empty_recent_listening_support">Hallgass meg egy epizódot az elmúlt 30 nap tevékenységeinek megtekintéséhez.</string>
+    <string name="brink_empty_search_support">Próbálkozzon másik kereséssel, vagy törölje a keresőmezőt.</string>
+    <string name="brink_empty_settings">Nincsenek megfelelő beállítások</string>
+    <string name="brink_empty_show_episodes">Nincsenek elérhető epizódok</string>
+    <string name="brink_empty_show_load_failed">Nem sikerült betölteni az epizódokat</string>
+    <string name="brink_empty_show_refresh_failed">Nem sikerült frissíteni az epizódokat</string>
+    <string name="brink_empty_smart_playlist">Egyetlen epizód sem felel meg ezeknek a szabályoknak</string>
+    <string name="brink_empty_smart_playlist_support">Szerkessze a szabályokat, vagy kövessen több műsort. A megfelelő epizódok automatikusan megjelennek.</string>
+    <string name="brink_empty_youtube_unavailable">Nem sikerült betölteni a videókat</string>
+    <string name="brink_episode_listening_progress">Az epizódhallgatás folyamata</string>
+    <string name="brink_episode_play_from">Lejátszás innen: %1$s</string>
+    <string name="brink_episode_season_number">%1$d évad</string>
+    <string name="brink_history_empty_detail">Az epizódok itt jelennek meg, miután elkezdi hallgatni.</string>
+    <string name="brink_history_episodes">Epizódok a történelemben</string>
+    <string name="brink_history_more">További betöltése · %1$d / %2$d</string>
+    <string name="brink_history_no_episodes">Még nincs hallgatási előzmény</string>
+    <string name="brink_history_search_empty">Próbálja ki az epizód címét vagy a podcast nevét.</string>
+    <string name="brink_history_search_failed">A hallgatási előzményeket nem sikerült betölteni.</string>
+    <string name="brink_history_undated">Ismeretlen hallgatási dátum</string>
+    <string name="brink_history_yesterday">Tegnap</string>
+    <string name="brink_home_filter_priority">Prioritás</string>
+    <string name="brink_home_filter_releases">Szűrőkibocsátások</string>
+    <string name="brink_home_filter_this_week">Ezen a héten</string>
+    <string name="brink_home_filter_yesterday">Tegnap</string>
+    <string name="brink_inbox_expected_empty">Ma vagy holnap nem várható megjelenés.</string>
+    <string name="brink_inbox_expected_explanation">A becslések az Ön által követett műsorok legutóbbi megjelenési előzményeit használják.</string>
+    <string name="brink_inbox_expected_no_follows">Kövessen egy podcastot, hogy megtekinthesse a közelgő kiadásait.</string>
+    <string name="brink_inbox_expected_releases">Várható megjelenések</string>
+    <string name="brink_inbox_expected_today">Ma várható</string>
+    <string name="brink_inbox_expected_tomorrow">Holnap várható</string>
+    <string name="brink_inbox_released_today">Ma jelent meg</string>
+    <string name="brink_iphone_backup_confirm">Importálja ezt a iPhone könyvtárat?</string>
+    <string name="brink_iphone_backup_detail">Válassza ki a iPhone Brink helyről exportált .brinkbackup fájlt.</string>
+    <string name="brink_iphone_backup_import">Importáljon iPhone biztonsági másolatot</string>
+    <string name="brink_iphone_backup_reading">iPhone biztonsági másolat olvasása…</string>
+    <string name="brink_iphone_backup_summary">Ez a biztonsági másolat %1$d műsort, %2$d epizódot, %3$d lejátszási listát és %4$d könyvjelzőt tartalmaz. Az importált elemek hozzáadódnak a jelenlegi könyvtárához. Az audiofájlok újra letölthetők.</string>
+    <string name="brink_iphone_transfer_check">Ellenőrizze a iPhone könyvtárat</string>
+    <string name="brink_iphone_transfer_import">Importálás innen: iPhone</string>
+    <string name="brink_iphone_transfer_missing">Az iPhone-on nyissa meg az Appbeállítások → Importálás és exportálás → Move to Android menüt egy könyvtárfájl mentéséhez. Másolja át erre a telefonra, majd válassza ki itt.</string>
+    <string name="brink_iphone_transfer_unavailable">A Brink nem tudta ellenőrizni a iPhone könyvtárát. Próbálja újra, ha online lesz.</string>
+    <string name="brink_label_add_at">Hozzáadás itt: %1$s</string>
+    <string name="brink_label_archive_all">Az összes archiválása (%1$d)</string>
+    <string name="brink_label_archive_episodes">Archívum %1$d epizód?</string>
+    <string name="brink_label_archive_these_and_older">Archiválja ezeket és régebbieket (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d elérhető epizód</string>
+    <string name="brink_label_brink_action">Brink akció</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">A teljesített előfizetések megmaradnak. Importálja újra a fájlt az újrapróbálkozáshoz; a meglévő következők kimaradnak.</string>
+    <string name="brink_label_customize_inbox">Bejövő testreszabása</string>
+    <string name="brink_label_delete">Törli a %1$s-et?</string>
+    <string name="brink_label_downloaded">%1$d letöltve</string>
+    <string name="brink_label_episode_artwork">Az epizód grafikája: %1$s</string>
+    <string name="brink_label_episodes">%1$d epizód</string>
+    <string name="brink_label_episodes_2">%1$s epizód</string>
+    <string name="brink_label_filters">Szűrők</string>
+    <string name="brink_label_group">Csoportosítás</string>
+    <string name="brink_label_hide_played">Elrejtés játszott</string>
+    <string name="brink_label_hide_show_from_inbox">Műsor elrejtése az Inboxból</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s nincs letöltve. A streamelés mobiladatokat használ.</string>
+    <string name="brink_label_length_genre_filters">Hossz és műfaj szűrők</string>
+    <string name="brink_label_link_at">Link: %1$s</string>
+    <string name="brink_label_load_more">Töltsön be többet</string>
+    <string name="brink_label_load_more_episodes_of">További epizódok betöltése · %1$d / %2$d</string>
+    <string name="brink_label_load_more_of">További betöltése · %1$d / %2$d</string>
+    <string name="brink_label_load_more_of_shown">Több betöltése · %2$d / %1$d látható</string>
+    <string name="brink_label_load_more_releases_of">További kiadások betöltése · %1$d / %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Mozgás lefelé</string>
+    <string name="brink_label_move_to_top">Ugrás a tetejére</string>
+    <string name="brink_label_new">Új</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Nem található Sonos hangszóró. Győződjön meg arról, hogy ez a telefon ugyanazon a Wi-Fi-en van.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%2$d / %1$d ellenőrizve · %3$d követve · %4$d nem érhető el</string>
+    <string name="brink_label_page">oldal %1$d</string>
+    <string name="brink_label_played_inactive">Játszott: %1$s · Inaktív: %2$s</string>
+    <string name="brink_label_podcast_import">Podcast importálás</string>
+    <string name="brink_label_preview_of_the_first_episodes">Az első %1$d epizód előzetese</string>
+    <string name="brink_label_releases_from">Kiadások innen</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Távolítsa el a %1$s-et és hangját erről az eszközről. Ezt nem lehet visszavonni.</string>
+    <string name="brink_label_remove_from">Eltávolítás innen: %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Távolítsa el az offline másolatokat akár %1$d kiválasztott epizódról. A jelenleg lejátszott vagy a Következőben lévő másolatok megmaradnak. Az epizódok és a mentett pillanatok a könyvtáradban maradnak.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d várakozó epizód eltávolítása. A lejátszott epizód lejátszása folytatódik, és visszaállíthatja a listát a sor előzményeiből.</string>
+    <string name="brink_label_rows">Sorok</string>
+    <string name="brink_label_saved_at">Mentve: %1$s</string>
+    <string name="brink_label_saved_moments">%1$d megmentett pillanatok</string>
+    <string name="brink_label_search_again">Keresés újra</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s másodperc</string>
+    <string name="brink_label_select_episodes">Epizódok kijelölése</string>
+    <string name="brink_label_selected">%1$d kiválasztva</string>
+    <string name="brink_label_share_podcasts">Ossz meg %1$d podcastokat</string>
+    <string name="brink_label_show">Műsor</string>
+    <string name="brink_label_shuffle_up_next">Shuffle Up Next</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos közvetlenül streameli a kiadó hangját. A csendvágás és a hangerőnövelés csak erre a telefonra vonatkozik.</string>
+    <string name="brink_label_sort">Rendezés</string>
+    <string name="brink_label_speaker_controls">Hangszóró vezérlők</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Előadók erről Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Állj meg és folytasd telefonon</string>
+    <string name="brink_label_stop_import">Importálás leállítása</string>
+    <string name="brink_label_unhide">Megjelenítés</string>
+    <string name="brink_label_use_mobile_data">Használjon mobil adatforgalmat</string>
+    <string name="brink_library_add_shows">Szerkessze a mappát annak kiválasztásához, hogy mely podcastok jelenjenek meg itt.</string>
+    <string name="brink_library_add_suggested">Javasolt mappák hozzáadása</string>
+    <string name="brink_library_badge_latest">Új epizód</string>
+    <string name="brink_library_badge_unfinished">Befejezetlen epizódok: %1$s</string>
+    <string name="brink_library_badge_unplayed">Le nem játszott epizódok: %1$s</string>
+    <string name="brink_library_caught_up">Nincs újdonság</string>
+    <string name="brink_library_caught_up_detail">A műsorok visszatérnek, ha új epizódjuk van.</string>
+    <string name="brink_library_compact_grid">Kompakt rács</string>
+    <string name="brink_library_create_all_folders">Összes létrehozása %1$d</string>
+    <string name="brink_library_create_folder">Mappa létrehozása</string>
+    <string name="brink_library_create_group">Csoportosítsa követett podcastjait egy mappába.</string>
+    <string name="brink_library_default_view">Alapértelmezett nézet</string>
+    <string name="brink_library_delete_named_folder">Törli a következőt: „%1$s”?</string>
+    <string name="brink_library_display_options">Podcastok elrendezése, rendezése és jelvényei</string>
+    <string name="brink_library_edit_folder">Mappa szerkesztése</string>
+    <string name="brink_library_empty_folder">Ebben a mappában nincsenek műsorok</string>
+    <string name="brink_library_find_follows">Keressen podcastokat a könyvtár építésének megkezdéséhez.</string>
+    <string name="brink_library_folder_actions">Mappaműveletek</string>
+    <string name="brink_library_folder_selected_count">Megjeleníti · %1$d kiválasztva</string>
+    <string name="brink_library_hide_played">Lejátszott műsorok elrejtése</string>
+    <string name="brink_library_large_grid">Nagy rács</string>
+    <string name="brink_library_liked">Kedvelt</string>
+    <string name="brink_library_move_down">Mozgassa a %1$s-et lefelé</string>
+    <string name="brink_library_move_to_top">Mozgassa a %1$s-et a tetejére</string>
+    <string name="brink_library_move_up">Mozgassa %1$s feljebb</string>
+    <string name="brink_library_no_folders">Még nincsenek mappák</string>
+    <string name="brink_library_no_follows">Nincsenek követett műsorok</string>
+    <string name="brink_library_no_matches">Nincs találat</string>
+    <string name="brink_library_no_suggestions">Nincsenek új mappajavaslatok</string>
+    <string name="brink_library_reorder_folders">Mappák átrendezése</string>
+    <string name="brink_library_reorder_shows">Műsorok átrendezése</string>
+    <string name="brink_library_search_empty">Nincs követett műsor vagy mappa a „%1$s”-nek.</string>
+    <string name="brink_library_selected">Kijelölve</string>
+    <string name="brink_library_share_shows">Műsorok megosztása</string>
+    <string name="brink_library_show_played">Lejátszott műsorok megjelenítése</string>
+    <string name="brink_library_sort_by">Rendezés módja</string>
+    <string name="brink_library_suggestions_empty">A javaslatok akkor jelennek meg, ha a be nem iktatott műsorok megosztanak egy kategóriát.</string>
+    <string name="brink_library_your_podcasts">Az Ön podcastjai</string>
+    <string name="brink_link_accounts">Kapcsolja össze az Apple- és a Google-fiókot</string>
+    <string name="brink_link_already_linked">Ezen fiókok egyike már rendelkezik könyvtárlinkkel. Válassza le a linket, mielőtt másik fiókot választana.</string>
+    <string name="brink_link_apple_account">Apple fiók</string>
+    <string name="brink_link_apple_signed_in">Bejelentkezve az Apple-lel</string>
+    <string name="brink_link_checking_apple">Apple bejelentkezés ellenőrzése…</string>
+    <string name="brink_link_disconnect">A könyvtár hivatkozásának leválasztása</string>
+    <string name="brink_link_disconnect_detail">Android és iPhone leállítja a változtatások megosztását. Mentett könyvtárai és biztonsági másolatai elérhetők maradnak.</string>
+    <string name="brink_link_open_iphone">Fiókok összekapcsolva. A iPhone-en nyissa meg a Brink fiókbeállításokat, és válassza a Szinkronizálás a Android-mal lehetőséget.</string>
+    <string name="brink_link_sign_in_both">Jelentkezzen be a Google-lal és az Apple-lel, hogy megossza Brink könyvtárát a iPhone-vel.</string>
+    <string name="brink_link_title">Szinkronizálás a iPhone-el</string>
+    <string name="brink_link_unavailable">Brink nem tudta ellenőrizni a könyvtár hivatkozását. Próbálja újra, ha online lesz.</string>
+    <string name="brink_link_verify_apple">Ellenőrizze az Apple bejelentkezést</string>
+    <string name="brink_local_network_allow">Helyi hálózati hozzáférés engedélyezése</string>
+    <string name="brink_local_network_description">Csatlakozzon a Wi-Fi-on tárolt Sonos hangszórókhoz és podcastokhoz.</string>
+    <string name="brink_nav_inbox">Bejövő</string>
+    <string name="brink_notification_refresh_channel">Podcast frissítése</string>
+    <string name="brink_notification_refresh_progress">%2$d / %1$d mutatja</string>
+    <string name="brink_notification_refreshing">Frissítő podcastok</string>
+    <string name="brink_notification_reminder_body">A podcastok és az Up Next készen állnak, amikor Ön készen áll.</string>
+    <string name="brink_notification_reminder_channel">Hallgatási emlékeztetők</string>
+    <string name="brink_notification_reminder_title">Ideje egy jó hallgatásnak</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Mégsem</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink nem talált elég műsort. Csatlakozzon újra, és próbálja újra.</string>
+    <string name="brink_onboarding_choose">OPML-fájl feltöltése</string>
+    <string name="brink_onboarding_choose_different">Válasszon másik fájlt</string>
+    <string name="brink_onboarding_clear_search">Keresés törlése</string>
+    <string name="brink_onboarding_continue_empty">Folytassa követés nélkül</string>
+    <string name="brink_onboarding_continue_library">Folytatás az aktuális könyvtárral</string>
+    <string name="brink_onboarding_dismiss">Elvetés</string>
+    <string name="brink_onboarding_done">Kész</string>
+    <string name="brink_onboarding_error">Valami elromlott. Próbáld újra.</string>
+    <string name="brink_onboarding_following">Követve</string>
+    <string name="brink_onboarding_google">Folytassa a Google-lal</string>
+    <string name="brink_onboarding_guest">Folytatás vendégként</string>
+    <string name="brink_onboarding_import_action">Importálás</string>
+    <string name="brink_onboarding_import_detail">Hozza át a már követett podcastokat a Pocket Casts-ből.</string>
+    <string name="brink_onboarding_import_progress">%2$d / %1$d ellenőrizve</string>
+    <string name="brink_onboarding_import_skip">Most hagyd ki</string>
+    <string name="brink_onboarding_import_summary">%1$d követte · %2$d már követte · %3$d nem érhető el</string>
+    <string name="brink_onboarding_import_title">Hozd át a műsoraidat a Brinkbe</string>
+    <string name="brink_onboarding_importing">Podcastok importálása…</string>
+    <string name="brink_onboarding_intro_detail">A Brink segítségével jobban hallgathat, jegyzetekkel mentheti el a fontos pillanatokat, és felfedezheti, mit játsszon ezután az érdeklődési köre alapján.</string>
+    <string name="brink_onboarding_intro_title">Podcastok, mind egy helyen.</string>
+    <string name="brink_onboarding_no_feeds_saved">Egyes podcastokat nem lehetett követni. Próbálja újra, vagy válasszon más műsorokat.</string>
+    <string name="brink_onboarding_opml_card_detail">Válassza ki a Pocket Casts-ből exportált előfizetési fájlt.</string>
+    <string name="brink_onboarding_opml_help">Hogyan szerezhetek OPML-fájlt?</string>
+    <string name="brink_onboarding_opml_help_footnote">Egy OPML fájl átadja a követett műsorait. A lejátszott epizódok és a hallgatási pozíciók nem érvényesülnek.</string>
+    <string name="brink_onboarding_opml_help_title">Exportáljon egy OPML fájlt</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Koppintson az Importálás és exportálás OPML elemre.</string>
+    <string name="brink_onboarding_pocket_profile">Nyissa meg a Pocket Casts-et, és érintse meg a Profil lehetőséget.</string>
+    <string name="brink_onboarding_pocket_return">Térjen vissza a Brink-hez, és érintse meg a OPML fájl feltöltése lehetőséget.</string>
+    <string name="brink_onboarding_pocket_save">Válassza a Fájl mentése lehetőséget, és őrizze meg a OPML fájlt az eszközén.</string>
+    <string name="brink_onboarding_pocket_settings">Koppintson a Beállítások fogaskerékre.</string>
+    <string name="brink_onboarding_reading">Előfizetések olvasása…</string>
+    <string name="brink_onboarding_replay_detail">Válassza ki érdeklődési körét, és keressen új podcastokat, amelyeket követni szeretne.</string>
+    <string name="brink_onboarding_results">Keresési eredmények</string>
+    <string name="brink_onboarding_retry">Újrapróbálkozás</string>
+    <string name="brink_onboarding_return_to_picks">Vissza a podcast választásokhoz</string>
+    <string name="brink_onboarding_review">Tekintse át az előfizetéseket</string>
+    <string name="brink_onboarding_saving">A kiválasztottak mentése…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Keressen műsorokat a Pocket Casts könyvtár képernyőképei között.</string>
+    <string name="brink_onboarding_screenshot_choose">Képernyőképek kiválasztása</string>
+    <string name="brink_onboarding_screenshot_choose_again">Válasszon különböző képernyőképeket</string>
+    <string name="brink_onboarding_screenshot_heading">Importálás képernyőképekből</string>
+    <string name="brink_onboarding_screenshot_instructions">Válassz képernyőképet Pocket Casts könyvtáradról. Brink megkeresi az olvasni tudó műsorcímeket.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Nincs egyező műsor. Próbáljon ki olyan képernyőképeket, amelyeken a teljes műsornév látható.</string>
+    <string name="brink_onboarding_screenshot_read_as">Olvasás mint %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink nem tudta elolvasni ezeket a képernyőképeket. Válasszon más képeket, és próbálja újra.</string>
+    <string name="brink_onboarding_screenshot_review">Mérkőzések áttekintése</string>
+    <string name="brink_onboarding_screenshot_review_detail">Válassza ki a követni kívánt műsorokat.</string>
+    <string name="brink_onboarding_screenshot_scanning">Podcastnevek keresése…</string>
+    <string name="brink_onboarding_screenshot_tip_library">A Pocket Casts alkalmazásban nyissa meg a Podcastokat, koppintson a hárompontos menüre, majd válassza a Lista lehetőséget az Elrendezés alatt.</string>
+    <string name="brink_onboarding_screenshot_tip_names">A műsorok nevei maradjanak teljesen láthatóak. Legfeljebb 10 képernyőképet választhat.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">A Brink beolvassa a képeket ezen az eszközön, és valószínűleg műsorneveket használ a címtárkereséshez.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Tekintse át a mérkőzéseket, és válassza ki a követendő műsorokat.</string>
+    <string name="brink_onboarding_screenshot_title">Képernyőképek feltöltése</string>
+    <string name="brink_onboarding_screenshot_unavailable">A podcast keresés nem érhető el. Csatlakoztassa újra, és próbálja újra.</string>
+    <string name="brink_onboarding_search">Podcastok keresése</string>
+    <string name="brink_onboarding_search_empty">Nem található podcast. Próbálkozzon másik kereséssel.</string>
+    <string name="brink_onboarding_see_all">Az összes megtekintése</string>
+    <string name="brink_onboarding_setup">A podcastok beállítása</string>
+    <string name="brink_onboarding_signing_in">Bejelentkezés…</string>
+    <string name="brink_onboarding_start">Kezdje el hallgatni</string>
+    <string name="brink_onboarding_suggestions">Válassz követendő podcastokat</string>
+    <string name="brink_onboarding_suggestions_detail">Kezdésként kövess néhány műsort. A hírfolyamod köréjük épül.</string>
+    <string name="brink_onboarding_tap_to_continue">Koppints bárhová a folytatáshoz</string>
+    <string name="brink_onboarding_top_chart">Legjobb itt: %1$s</string>
+    <string name="brink_onboarding_topics">Válaszd ki, amit szeretsz</string>
+    <string name="brink_onboarding_topics_detail">Koppints a hozzád illő témákra. A Brink hallgatás közben is folyamatosan tanul.</string>
+    <string name="brink_open_show">Műsor megnyitása</string>
+    <string name="brink_playback_audio">Sebesség és hang</string>
+    <string name="brink_playback_autoplay">Folytassa a játékot az Up Next után</string>
+    <string name="brink_playback_custom_audio">Testreszabhatja a sebességet és a hangot</string>
+    <string name="brink_playback_custom_skip">Az átugrási gombok testreszabása</string>
+    <string name="brink_playback_defaults_summary">Az alkalmazás alapértelmezett beállításait követő podcastok használják.</string>
+    <string name="brink_playback_episode_boundaries">Minden epizódon belül</string>
+    <string name="brink_playback_interruptions">Megszakítások</string>
+    <string name="brink_playback_notifications">Amikor megjelenik egy értesítés</string>
+    <string name="brink_playback_player_display">Játékos kijelző</string>
+    <string name="brink_playback_podcast_scope">Ez a podcast</string>
+    <string name="brink_playback_resume">Szünet után visszatekerni</string>
+    <string name="brink_playback_resume_help">5 perc vagy hosszabb szünet után játsszon újra egy kis hangot.</string>
+    <string name="brink_playback_resume_rewind">Visszatekerés folytatáskor</string>
+    <string name="brink_playback_seconds">%1$d mp</string>
+    <string name="brink_playback_start_resume">Indítás és folytatás</string>
+    <string name="brink_playback_using_audio_defaults">Használja az alkalmazás sebességét, néma vágást és hangkiemelést.</string>
+    <string name="brink_playback_using_skip_defaults">Alkalmazás alapértelmezett beállításai: vissza %1$d mp, előre %2$d mp.</string>
+    <string name="brink_player_classic">Klasszikus</string>
+    <string name="brink_player_classic_description">Lebegő minilejátszó a navigációs sáv felett.</string>
+    <string name="brink_player_episode_notes">Epizódjegyzetek</string>
+    <string name="brink_player_episode_video">Epizódvideó</string>
+    <string name="brink_player_move_earlier">Mozgassa %1$s korábbi</string>
+    <string name="brink_player_move_later">Mozgassa %1$s később</string>
+    <string name="brink_player_move_to_top_of_more">Mozgassa a %1$s-et a Továbbiak tetejére</string>
+    <string name="brink_player_position">Lejátszási pozíció</string>
+    <string name="brink_player_prioritize_more_actions">További műveletek prioritása</string>
+    <string name="brink_player_prioritize_more_actions_hint">Válassza ki, hogy mely billentyűparancsok jelenjenek meg először a Továbbiak részben.</string>
+    <string name="brink_player_speed_description">Lejátszási sebesség, %1$s alkalommal</string>
+    <string name="brink_player_strip">Lejátszósáv</string>
+    <string name="brink_player_strip_description">A navigációs sáv alatt rögzítve, kompakt portré elrendezésben.</string>
+    <string name="brink_podcast_settings_alerts">Értesítések új epizódokról</string>
+    <string name="brink_podcast_settings_archive_rules">Melyik epizódokat kell archiválni</string>
+    <string name="brink_podcast_settings_archive_summary">Lejátszott vagy régebbi epizódok elrejtése</string>
+    <string name="brink_podcast_settings_custom_list">Az epizódlista testreszabása</string>
+    <string name="brink_podcast_settings_display_summary">Epizódok rendezése és csoportosítása</string>
+    <string name="brink_podcast_settings_downloads_summary">Automatikus letöltések és epizódkorlátok</string>
+    <string name="brink_podcast_settings_episode_list">Epizódlista</string>
+    <string name="brink_podcast_settings_list_defaults">Alkalmazás alapértelmezett beállításai: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Podcast parancsikon hozzáadása</string>
+    <string name="brink_podcast_settings_pin_summary">Nyissa meg ezt a podcastot a kezdőképernyőről</string>
+    <string name="brink_podcast_settings_playback_summary">Sebesség, hang és ugrás</string>
+    <string name="brink_podcast_settings_playlists_summary">Vegye fel ezt a podcastot az intelligens lejátszási listákba</string>
+    <string name="brink_podcast_settings_priority">Prioritás az Otthonra</string>
+    <string name="brink_podcast_settings_queue_summary">Új epizódok hozzáadása a Következőkhöz</string>
+    <string name="brink_podcast_settings_sort_group">Rendezés és csoportosítás</string>
+    <string name="brink_podcast_settings_title">Podcastbeállítások</string>
+    <string name="brink_preview_show">Előzetes műsor</string>
+    <string name="brink_profile_choose_photo">Válasszon fényképet</string>
+    <string name="brink_profile_edit_photo">Profilfotó szerkesztése</string>
+    <string name="brink_profile_listened_for">Ennyit hallgattál</string>
+    <string name="brink_profile_photo_failed">A profilfotóját nem sikerült elmenteni. Próbálja újra a könyvtárából származó fotóval.</string>
+    <string name="brink_profile_photo_picker_failed">A fotóválasztó nem tudott megnyitni. Próbáld újra.</string>
+    <string name="brink_profile_remove_photo">Fotó eltávolítása</string>
+    <string name="brink_profile_system_notifications">Rendszerértesítések</string>
+    <string name="brink_profile_theme">Világos és sötét mód</string>
+    <string name="brink_profile_view_stats">Hallgatási statisztika megtekintése</string>
+    <string name="brink_publisher_ad_skip">Kiadó által megjelölt hirdetés kihagyása</string>
+    <string name="brink_publisher_ad_undo">A hirdetés kihagyásának visszavonása</string>
+    <string name="brink_queue_hide_search">Keresés elrejtése</string>
+    <string name="brink_queue_history_add_missing">Adja hozzá a hiányzó epizódokat</string>
+    <string name="brink_queue_history_replace">Következők lecserélése</string>
+    <string name="brink_queue_history_replace_description">A mentett epizódok felváltják a várakozó epizódokat. A lejátszott epizód ott marad, ahol van.</string>
+    <string name="brink_queue_history_replace_title">Lecseréli az Up Next sort?</string>
+    <string name="brink_queue_open_inbox">Bejövő megnyitása</string>
+    <string name="brink_queue_play_time">Lejátszás · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s maradt</string>
+    <string name="brink_queue_search">Keresés a Következőkben</string>
+    <string name="brink_queue_search_count">%2$d / %1$d epizód egyezik</string>
+    <string name="brink_queue_search_failed">Az Up Next nem kereshető</string>
+    <string name="brink_queue_search_hint">Műsor, epizód vagy jegyzet</string>
+    <string name="brink_queue_searching">Következő keresés…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s ismert</string>
+    <string name="brink_queue_time_left">%1$s · %2$s maradt</string>
+    <string name="brink_search_bookmarks">Keresés a könyvjelzőkben</string>
+    <string name="brink_search_collection">Epizódok keresése</string>
+    <string name="brink_search_downloads">Keresés a letöltések között</string>
+    <string name="brink_search_languages">Nyelvek keresése</string>
+    <string name="brink_search_settings">Keresés a Beállításokban</string>
+    <string name="brink_select_shown">Válassza a megjelenített lehetőséget</string>
+    <string name="brink_settings_home_sections">Kezdőlap szakaszai</string>
+    <string name="brink_settings_update_preferences">Beállítások frissítése</string>
+    <string name="brink_show_listened">%1$s / %2$s hallgatta</string>
+    <string name="brink_show_listened_unknown_duration">%1$s hallgatott</string>
+    <string name="brink_sleep_timer_notification">Brink elalvási időzítő</string>
+    <string name="brink_sleep_timer_remaining">Hátralévő idő</string>
+    <string name="brink_stats_all_time">Mindenkori</string>
+    <string name="brink_stats_load_failed">A hallgatási statisztikákat nem sikerült betölteni.</string>
+    <string name="brink_stats_since">%1$s óta</string>
+    <string name="brink_stats_this_year">Idén</string>
+    <string name="brink_strip_loading">Lejátszás betöltése</string>
+    <string name="brink_strip_more_actions">További lejátszási műveletek</string>
+    <string name="brink_strip_open_player">Lejátszó megnyitása a %1$s számára</string>
+    <string name="brink_strip_skip_back">Vissza %1$d másodperc</string>
+    <string name="brink_strip_skip_forward">Előre %1$d másodperc</string>
+    <string name="brink_strip_timer_off">Időzítő kikapcsolva</string>
+    <string name="brink_strip_timer_on">Időzítő bekapcsolva</string>
+    <string name="brink_sync_checking">Google Drive keresése a könyvtárában…</string>
+    <string name="brink_sync_continue_offline">Folytassa, amíg a szinkronizálás függőben van</string>
+    <string name="brink_sync_failed">A Google szinkronizálása nem fejeződött be. A helyi könyvtára erre a telefonra van mentve.</string>
+    <string name="brink_sync_no_backup">Ebben a Google-fiókban még nincs mentett könyvtár</string>
+    <string name="brink_sync_now">Szinkronizálás most</string>
+    <string name="brink_sync_off">A Google könyvtár szinkronizálása ki van kapcsolva</string>
+    <string name="brink_sync_reconnect">Jelentkezzen be újra a Google szinkronizálás folytatásához</string>
+    <string name="brink_sync_restored">Google Drive-ből helyreállított könyvtár</string>
+    <string name="brink_sync_saved">Könyvtár szinkronizálva</string>
+    <string name="brink_sync_title">Google könyvtár szinkronizálása</string>
+    <string name="brink_sync_waiting">Vannak módosítások, amelyek szinkronizálásra várnak</string>
+    <string name="brink_sync_wifi">Várakozás a Wi-Fi-re a könyvtár szinkronizálására</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 napja</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Saját gyűjtemény</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Halk értesítés, miközben a Brink ellenőrzi a podcastokat. Az értesítések engedélyezése szükséges.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Egy műsor egy mappában lehet.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Névjegy</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Vegye figyelembe a lejátszási sebességet a lejátszó hátralévő idejében</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Műveletek</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Adjon hozzá egy könyvjelzőt a pontos időbélyeghez való visszatéréshez, vagy mentse el a jegyzetet.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Adjon hozzá epizódokat az Up Nexthez a menüjükből.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Jövőbeli kiadások hozzáadása a kiválasztott podcastokból. A szabály engedélyezésekor a rendszer nem adja hozzá a meglévő epizódokat.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Adja hozzá az importált fájlokat a következőhöz</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Új epizódok hozzáadása</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Adjon hozzá lejátszási vezérlőket és közvetlen útvonalakat a könyvtárához.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Műsor hozzáadása a kezdőképernyőhöz</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Hozzáadás az Up Next végéhez</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Hozzáadás a lejátszási listához</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Hozzáadás a lejátszási sorhoz</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Állítsa be a hátralévő időt</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Speciális</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 óra elteltével. Megtartja a kézi másolatokat, a kedveléseket, a könyvjelzőket és a következőt.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 óra elteltével. Megtartja a kézi letöltéseket, a tetszésnyilvánításokat, a könyvjelzőket és az epizódokat az Up Nextben.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Összes</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Minden követett műsor</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Minden podcast</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Engedélyezze az automatikus archiválást az Önnek tetsző epizódok felvételéhez</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Letöltési szabályok engedélyezése a háttérben</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Használja már a Brink-et? Állítsa vissza a könyvtárát</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Alapértelmezés módosításakor állítsa vissza az egyéni epizódlista-beállításokat is</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Mindig sötét színekkel jelenítse meg a következőt</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Az üres kijelölés tartalmazza az összes követett műsort.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Opcionális emlékeztető ezen a telefonon; a szállítást késleltetheti a Android akkumulátorvezérlő.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Bármilyen mappa</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">App ikonra</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Alkalmazás nyelve</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Az alkalmazás verziója, az eszköz, a beállítások és a legutóbbi alkalmazásnapló. Nincsenek podcastok vagy hallgatási előzmények.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Megjelenés</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Egyéni beállítások nélküli podcastokra vonatkozik</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Automatikus letöltésekre vonatkozik</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Új kézi letöltésekre vonatkozik</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">A médiaértesítésre, a lezárási képernyőre és a Android Auto-re vonatkozik.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Alkalmazni</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Módosítások alkalmazása a következőre</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Alkalmazás meglévő podcastokra</string>
+    <string name="brink_ui_archive_534112" formatted="false">Archívum…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Archiválás</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Az összes lejátszott epizód archiválása…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archiválás és megőrzés</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Archívum epizód?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Az archiválás elrejti az epizódokat, és eltávolítja az offline másolatokat. A hallgatási előzmények és a mentett pillanatok megmaradnak.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Az inaktív epizódok archiválása</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archívum lejátszott epizódok</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Az archivált epizódok el vannak rejtve a hírfolyamodban. Az offline másolatok és a függőben lévő sorbejegyzések eltávolításra kerülnek; a hallgatási előzmények, a kedvelések és a könyvjelzők mentve maradnak.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archiválja a lejátszott epizódot, és lejátssza a következőt</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Egyedi rendelés lebonyolítása…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Grafika és lejátszás vezérlők</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Műalkotás a lezárási képernyőn</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Kérdezze meg, mielőtt lejátszana egy olyan epizódot, amely nincs letöltve</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">A hang- és videoklippek ezen a telefonon készülnek, és a streamelt epizódok eltarthatnak egy ideig.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Hangeffektek</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">A hang az utolsó öt másodpercben finoman elhalkul.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Automatikus hozzáadási korlát</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Automatikus archiválás</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Automatikus letöltés</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Az automatikus archiválás megtartja az aktuális epizódot, a következőt és a könyvjelzőket. A visszaállított epizódok védve vannak az epizódkorláttól.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Az automatikus biztonsági mentések mérő nélküli kapcsolatot használnak</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Az automatikus biztonsági mentés leáll. Meglévő felhőalapú biztonsági mentései és helyi könyvtára megmarad.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Műsoronkénti automatikus letöltési korlát</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Automatikus letöltések</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Automatikus letöltések csak Wi-Fi-en</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">A Drive automatikus biztonsági mentése leáll ezen a telefonon. Az itt található könyvtár és a Google Drive-ben lévő biztonsági másolatok megőrződnek.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Lejátszási lista automatikus letöltése</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Az automatikus sorbeállítások nem tölthetők be.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Az automatikus szabályok megtartják az aktuális epizódot, a következőt és a könyvjelzőket. A kedvelt epizódokat a rendszer megtartja, hacsak nincs fent engedélyezve. Az archiválás megszüntetése visszaállítja a láthatóságot újbóli letöltés nélkül.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatikus felfelé</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatikus Up Next podcastok</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Az automatikus munkavégzés a megfelelő akkumulátorra és tárolásra vár. Android késleltetheti. A streamelési gyorsítótár ideiglenes; mentett offline másolathoz használja a Letöltést.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Automatikusan követheti a podcastot, amikor lejátssza valamelyik epizódját</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Automatikus lejátszás</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Elérhető megjelenések a követett műsoraidtól.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Vissza</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Vissza a lejátszóhoz</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Vissza a lejátszási listákhoz</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Vissza a sor előzményeihez</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Vissza a beállításokhoz</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Vissza a Beállításokhoz</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Vissza az üdvözléshez</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Automatikus biztonsági mentés</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Vissza most</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Jelvények</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Lefekvés</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Az alvásidő-vezérlők nem érhetők el a könyvtár betöltése vagy visszaállítása közben.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Könyvjelző megerősítő hang</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Könyvjelző jegyzete</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Könyvjelzők</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink minden mentett epizódot újra letölt az új helyre, és eltávolítja a régi példányt. Az epizódok az új példányuk befejezéséig streamelhetők.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink – Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink nem rendelkezik fiókokkal, hirdetésekkel, elemzésekkel vagy nyomon követéssel. Könyvtára, hallgatási előzményei és statisztikái ezen a telefonon maradnak;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink fekete, fehér és szürke marad; műalkotás adja a színt.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink weboldalon</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Az egész epizód gyorsítótárazása streamelés közben</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Mégsem</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Epizód megszakítása</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Felirat (nem kötelező)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kártya és videó formátum</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kártya, QR vagy klip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Időzítő módosítása</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">A módosítások erre a podcastra vonatkoznak</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Fejezetek</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Keressen új epizódokat a figyelmeztetésekért, az automatikus Up Nextért és a letöltésekért. A műsor megnyitása mindig felfrissíti azt.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Válasszon egy Brink Android biztonsági másolatot</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Válasszon egy gyűjteményt a Könyvtárból.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Válasszon új időtartamot vagy befejezést</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Válasszon egy előre beállított értéket, vagy állítson be egyéni visszaszámlálást.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Válasszon mappát</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Válassza ki, hogyan induljon újra az Alvásidő.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Válassza ki, milyen messzire ugrik előre-hátra a játékos.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Válasszon intervallumokat ehhez a podcasthoz</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Válassza ki a OPML fájlt</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Válassz podcastokat</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Válassza ki a parancsikonokat és azok sorrendjét. Mások a More alatt maradnak.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Válasszon műsorokat</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Válasszon műsorokat a műsorbeállításaik közül. A meglévő letöltések megmaradnak, ha ez a korlát megváltozik.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Válassza ki a fő sor gombot és a sor első csúsztatását. Az explicit lejátszási és várólista-műveletek a Továbbiak között maradnak.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Válassza ki az új epizód hangját és rezgését a Android beállításaiban</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Válasszon témákat a felfedezés személyre szabásához</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Válasszon akár 100 podcastot. A címzettek importálhatják ezt a OPML fájlt; hírfolyam hivatkozásokat tartalmaz, és nincs hallgatási előzmény.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Válasszon legfeljebb három gombot az új epizódokról szóló értesítéseknél.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Válassza ki, hogy hol jelenjenek meg a podcast jövőbeli kiadásai.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Válassza ki, hogy mely intelligens lejátszási listák tartalmazzák a műsor epizódjait.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Tisztítsa meg a lejátszott automatikus letöltéseket</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Törlés</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Minden törlése</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Törölje a grafikai gyorsítótárat</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">A könyvjelzők keresésének törlése</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Törölje az előzményeket</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Sorelőzmények törlése</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Törlöd a lejátszási sor előzményeit?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Törli a legutóbbi kereséseket?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Keresés törlése</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">A streaming gyorsítótár törlése</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Az átiratok keresésének törlése</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Lejátszási sor törlése</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Törlöd a lejátszási sort?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Zárja be a könyvjelzőket</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Lejátszó bezárása</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Keresés bezárása</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Kiválasztás bezárása</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">A könyvjelzők megjelenítésének bezárása</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Szín</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompakt lejátszó widget</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Csatlakozás Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Folytatás</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Hallgatás folytatása</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Folytassa az aktuális epizódot</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Folyamatos lejátszás</string>
+    <string name="brink_ui_create_475949" formatted="false">Létrehozás</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Először hozzon létre egy mappát a Könyvtárban.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Először hozzon létre egy manuális lejátszási listát a Könyvtárban.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Hozzon létre és adja hozzá</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Klip létrehozása</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Aktuális fejezet</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Aktuális epizód</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Aktuális időzítő</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Egyéni médiaműveletek</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Egyedi rendelés</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Egyedi lejátszás</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Egyéni kihagyási intervallumok</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Napi hallgatási emlékeztető</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Körülbelül 15 perccel a változtatások után, plusz naponta, amikor a Android lehetővé teszi a háttérmunkát</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Sötét Következők</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Adathasználat</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Letöltések törlése a hallgatási állapot szerint</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Törölje a letöltéseket</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Törlés</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Lejátszás után törölje a fájlokat</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Mappa törlése</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Törlöd ezt a fájlt?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Az eszköz nyelve</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Kapcsolat bontása</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Leválasztás Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Lekapcsolja a Google Drive-et?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Fedezze fel és keressen régiót</string>
+    <string name="brink_ui_display_34e108" formatted="false">Kijelző</string>
+    <string name="brink_ui_done_11a676" formatted="false">Kész</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Az összes letöltése…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Letöltés</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Követéskor töltse le a legújabb epizódot</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Letöltési korlát</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Új epizódok letöltése</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Letöltés most · mobil adatforgalom engedélyezése</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Lejátszási listák automatikus letöltése</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Töltse le újra a podcastot és az epizód grafikáját</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Az Up Next automatikus letöltése</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Töltse le a következőt</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Letöltés követéskor</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Letöltések</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Letöltések mobil adatkapcsolaton</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Letöltések parancsikon</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Időtartam</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Az időtartamra vonatkozó megbízások a már meghallgatott időt veszik figyelembe.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Név szerkesztése</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Lejátszás befejezése</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Epizód akciók</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Epizód és fejezetvégek</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Az epizód részletei</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Epizódkorlát</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Epizód link</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Epizódlisták</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Epizódjegyzetek</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Az epizódjegyzeteket nem sikerült betölteni. A mentett könyvtár változatlan.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Epizódsor gomb</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Az epizód nem elérhető</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Az epizód nem érhető el ebben a könyvtárban. Időbélyegzője és megjegyzése megmarad.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Epizódok</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Epizódok az összes podcastból</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Az epizódok automatikusan frissülnek, ahogy a könyvtár változik.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Epizód kiválasztásakor bontsa ki a lejátszót</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Exportálás és biztonsági mentés</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Biztonsági másolat fájl exportálása</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Visszacsatolás</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Érezze a választásokat, a lejátszást és az elmentett pillanatokat</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Fájlellenőrzés</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Keressen egy követett podcastot</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Keressen kész fájlokat és állítsa vissza az offline hivatkozásokat</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Keresse átiratban</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Keressen podcastokat</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Megkeresi az elkészült podcast fájlokat, és visszaállítja az offline hivatkozásokat. A hang ezen az eszközön marad; semmit nem tölt le vagy töröl.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Fejezze be ezt az epizódot, és játssza le a következőt az Up Nextben</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Letöltések javítása</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Mappa neve</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Mappák</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Követés</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Kövessen egy podcastot, hogy megtekinthesse a kiadásait a Beérkezett üzenetek mappában.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Kövesse a műsort, hogy hozzáadja a mappához.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Kövesse a RSS hírfolyamot</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Kövessen minden podcastot egy exportált előfizetési fájlban</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Kövesse a lejátszást</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Kövesse a játszott műsorokat</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Követett műsorok, kedvelések, Up Next, lejátszási listák, könyvjelzők, hallgatás folyamata, profil és beállítások. Az audioletöltések és az importált hangfájlok a telefonon maradnak. A biztonsági másolatok privát alkalmazásadatok a Google Drive-ben; nem szinkronizálódnak az iClouddal, és nem egyesítik a változtatásokat az eszközök között.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Követve</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Értesítést kaphat, ha ez a műsor epizód jelenik meg</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Menj a bemutatóhoz</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive biztonsági mentések és hordozható helyreállítási fájlok</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Csoportos epizódok</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Csoportosítatlan mutatók, amelyek osztoznak egy kategórián. Semmi sem változik, amíg nem hoz létre egy mappát.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Útmutatók és elérhetőségek</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptikus visszajelzés</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Gondjai vannak?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Fejhallgató vezérlők</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Segítség</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Segítség az interneten</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Értesítés elrejtése szüneteltetéskor</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Elrejtheti a kiválasztott epizódokat, eltávolíthatja offline másolataikat, és eltávolíthatja őket az Up Next alkalmazásból. Az aktuális epizód megmarad. A kedvelések, a könyvjelzők és a hallgatási előzmények mentve maradnak. Az archiválás megszüntetése nem töltődik le újra.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Rejtsd el ezt az epizódot, és távolítsd el a letöltést és a függőben lévő Up Next bejegyzést. A hallgatási állapot, a kedvelések és a könyvjelzők mentésre kerülnek. Az aktuális epizód megmarad.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Rejtsd el ezt az epizódot, távolítsd el az offline példányát, és távolítsd el az Up Next alkalmazásból. Az aktuális epizód megmarad. A kedvelések, a könyvjelzők és a hallgatási előzmények mentve maradnak.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Történelem</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Kezdőlap</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Kezdőképernyő</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Hogyan kezeli Brink az Ön adatait</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Importálás</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Hang importálása</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Importálás másik alkalmazásból</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Importáljon OPML fájlt</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Importálja a OPML-et egy hivatkozásból</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Podcastlista importálása</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Podcastok importálása</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Folyamatban</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Tartalmazza az archivált epizódokat</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Alapértelmezés szerint szerepeltesse az archivált epizódokat az egyes műsorok epizódok listájában</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Tartalmazza a kedvelt epizódokat</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">A lejátszott epizódok szerepeltetése a sorozat epizódjainak Android Auto vagy az Automotive alkalmazásban való böngészésekor</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Örökölje az alapértelmezett rendezési sorrendet és csoportosítást</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligens lejátszás folytatása</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Érdeklődések</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro és önéletrajz</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Tartsa meg az aktuális epizód és az Up Next másolatát lejátszási listaként. Maga az Up Next nem változik.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Tartsa meg a fájl másolatát</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Tartsa meg a legújabb epizódokat</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Tartsa ébren a képernyőt</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Tartsa meg az epizód hallgatási pozícióját</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Tartsd meg ezt a pillanatot</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Tartsa magánál a könyvtárát</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Elmúlt 30 nap</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Utolsó sikeres biztonsági mentés</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Elrendezés</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Írjon véleményt a Google Playen</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Hadd szkennelje be valaki ezt az epizódot</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Könyvtár biztonsági mentése</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Könyvtár</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">A Brink-ben található nyílt forráskódú szoftverekre vonatkozó licencek és közlemények. A mellékelt forrásfájlok az alábbiakban érhetők el.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licencek és források igazolása</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Tetszik a kiválasztott</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Csak a kedvelt epizódok</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Műsoronkénti limit</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Lista neve</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Hallgass meg néhány epizódot, és itt jelennek meg a legjobb műsoraid.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Meghallgatott</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Hallgatás emlékeztető ideje</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">A hallgatási idő magában foglalja a telefon hallgatási előzményeit. A megtakarított időt a statisztika kezdetétől számítja. A statisztikák nem részei a biztonsági mentéseknek.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">A hallgatások összesítése, a megspórolt idő és az éves összefoglaló újra nulláról indul. A hallgatási előzmények megőrződnek.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">További podcastok betöltése</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Fejezetek betöltése…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Kiadói átirat betöltése…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Készítsen lejátszási listát kézzel, vagy használjon szabályokat, hogy naprakész legyen.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Tedd könnyebbé a halk hangok hallását</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">A halkabb hangok könnyebben hallhatók</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Letöltések kezelése</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Kézi tisztítás</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">A kézi letöltések a fenti mobiladat-beállítást használják</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">A kézi letöltések a Tárolás és adathasználat részben található mobiladat-beállításokat használják</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Megjelölés játszottként</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark játszott</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Jelölje meg nem játszottnak</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Maximális percszám</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Média intézkedési parancs</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Minimális percszám</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">További műveletek</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Továbbiak</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Még több hely az epizódinformációknak</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">A legtöbb podcast alkalmazás képes exportálni egy OPML fájlt, amely felsorolja a követett műsorokat. Brink minden műsort követ benne.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Mozog</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Áthelyezés előrébb</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">A meglévő letöltések áthelyezése</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Áthelyezés hátrébb</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">A mozgás felfelé vagy lefelé jelenik meg. Új műsorok csatlakoznak a végéhez.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Ha ide helyez egy műsort, az eltávolítja az előző mappából.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Név</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Natív anyag 3 Kifejező · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Új epizód akciók</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Új epizódok</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Új mappa</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Új lejátszási lista</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Új kiadások</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Újabb</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Az újonnan importált hanganyag csatlakozik a sor végéhez</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Hírek és segítség</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Következő gomb</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Következő epizód</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Nincsenek fejezetek</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Egyetlen epizód sem egyezik.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Nincsenek megfelelő könyvjelzők</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Nincs egyező szöveg</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Nincs kiadói átirat</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Még nem mentett várólista módosításokat</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Nincs olvasható átirat</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Nincs eredmény</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Nincs</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Most nem</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Itt még nincs semmi</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Értesítések</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Értesítések és médiavezérlők</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Most játszik</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">a hallgatásról</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kikapcsolva megtartja az Ön által kedvelt epizódok letöltését</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offline hallgatás</string>
+    <string name="brink_ui_older_03281c" formatted="false">Régebbi</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Online eredmények nem érhetők el</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Csak a Wi-Fi-en</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Csak a mentett pillanatképeket távolítja el; az aktuális sor változatlan marad.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Csak töltés közben</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Az eszközön mentett epizódok megnyitása</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Könyvtár megnyitása</string>
+    <string name="brink_ui_open_player" formatted="false">Nyissa meg a lejátszót</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Nyissa meg a lejátszót, amikor a lejátszás elindul</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Nyílt forráskódú licencek</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Következők megnyitása</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Epizód nyitó…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Ebben a pillanatban nyílik meg itt: Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Választható. A Brink-nek nincsenek szerverei: fiókja ezen a telefonon marad, és a biztonsági másolatok csak a Drive egy privát mappájába kerülnek.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Sorrend</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Illesszen be egy OPML fájlt kiszolgáló webcímet</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Szünet</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Ismét személyre szabott</string>
+    <string name="brink_ui_play_436e61" formatted="false">Lejátszás</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Rövid hangjelzés lejátszása, ha a fejhallgató-könyvjelzőt elmentette</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Epizód lejátszása</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Utolsó játék</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Játssz a legújabb</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Lejátszás következőként</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Játssz át értesítéseket</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Játssz a következővel koppintva</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Videó lejátszása hangként</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Lejátszás</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">A lejátszás módosult. Próbálja újra megnyitni ezeket a műveleteket.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Lejátszás, letöltések és beállítások</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Lejátszási problémák</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">A lejátszási beállítások nem érhetők el a könyvtár betöltése vagy visszaállítása közben.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Lejátszási beállítások</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Lejátszási sebesség</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">A lejátszás automatikusan leáll, amikor az időzítő lejár.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Lejátszott</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Lejátszó</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Lejátszó parancsikonok</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Lejátszási lista neve</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Lejátszási listák</string>
+    <string name="brink_ui_podcast_show" formatted="false">Podcast show</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Inkább ezt a podcastot az Otthoni körhintaban</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Előnézet</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Előző és következő gombok a fejhallgatókon, autókon és Bluetooth eszközökön</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Az előző és a következő parancsok minden podcastra érvényesek, beleértve a Bluetooth eszközöket is.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Előző gomb</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">A pontosság keresésének prioritása</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioritásos műsor</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Adatvédelem</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Adatvédelmi szabályzat</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profil</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Kiadói link és egy Brink hivatkozás</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Kiadói hálózat</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR kód</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Sorelőzmények</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">A sorelőzmények nem tölthetők be. A jelenlegi sor változatlan.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Sorrend</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">A Brink értékelése</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Legutóbbi változások</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Legutóbbi keresések</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Ez a műsor ajánlja</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Rögzítse a részletes hallgatási statisztikákat</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Felvétel</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Az előző könyvtár visszaállítása</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Frissítés</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Az összes műalkotás frissítése</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Frissítés most</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Podcastok frissítése a háttérben</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Frissítés műsor</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Műsorok frissítése</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Frissítsen, hogy ellenőrizze a fiókban a mentett Brink könyvtárakat.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Emlékeztető ideje</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Letöltések eltávolítása</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Letöltések eltávolítása…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Távolítson el minden várakozó epizódot. A lejátszott epizód megmarad, és a várólista előzmények megőrzik a másolatát.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Eltávolítás a Következőkből</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Távolítsa el az importált hangot, miután lejátszotta a végéig</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Eltávolítod a kijelölt letöltéseket?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Távolítsa el a médiaértesítést, ha a lejátszás szünetel</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Fájl átnevezése</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Lejátszási lista átnevezése</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Átrendezi a várakozó epizódokat, miközben megtartja az aktuális epizódot és a lejátszási állapotot. Az egyenlő vagy ismeretlen értékek megtartják a sorrendjüket.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Ismételje meg az üdvözlő és a téma beállítását</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Lecseréled a Következőket?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Alaphelyzetbe állítás</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Visszaállítja a hallgatási statisztikákat?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Visszaállítás alapértelmezettre</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Újraindítási lehetőségek</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Indítsa újra az előző időzítőt</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">A könyvtár biztonsági másolatának visszaállítása</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Biztonsági másolat fájl visszaállítása</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Visszaállítás a Drive-ból</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Könyvtár visszaállítása</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Sor visszaállítása</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Állítsa vissza a könyvtárát</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">A könyvtár visszaállítása…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Folytassa a hallgatást</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Hallgatás folytatása parancsikon</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">A visszatekerés folytatása</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Visszatartás</string>
+    <string name="brink_ui_retry_942087" formatted="false">Újra</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Próbálja újra az epizód részleteit</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Próbálja újra betölteni az epizódokat</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Próbálja újra az online keresést</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Próbálja újra a lejátszást</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Tekerj vissza 10 másodpercet 5 perces szünet után, 15 másodpercet egy óra után és 30 másodpercet egy nap után</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">30 másodpercnél hosszabb szünet után 5 másodpercet tekerjen vissza</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS takarmány</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Mentés</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Mentse el a másolatot</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Mentés lejátszási listaként</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Új letöltések mentése ide</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Az új kiadások automatikus mentése. A meglévő epizódok olyanok maradnak, ahogy vannak.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Mentse el a sorban álló epizódokat offline hallgatáshoz</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Mentse el a legújabb epizódot, amikor követi a műsort</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Mentse el a legújabb epizódot, amikor követi a műsort</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Mentse el a streamelt epizód többi részét ideiglenes tárhelyre a gördülékenyebb zenehallgatás érdekében. A Wi-Fi-et használja, kivéve, ha a mobil adatletöltések be vannak kapcsolva.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Mentse a Google Drive-re, és állítsa vissza, amikor Android telefont cserél. A Brink megőrzi a három legutóbbi biztonsági másolatot.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">A mentett letöltések ezen az eszközön maradnak. A streamelési gyorsítótár ideiglenes.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Megmentett pillanat</string>
+    <string name="brink_ui_search_49c266" formatted="false">Keresés</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Mappák keresése</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Keressen élő podcastok között és a könyvtárában</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Jegyzetek, részletek vagy epizódok keresése</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Műsorok keresése</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">További mappák kereséséhez keressen.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Keressen további műsorokért.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Keressen a podcastok között</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Kijelölés</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Epizód kijelölése</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">A megjelenített kiválasztása (legfeljebb 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Beállítások</string>
+    <string name="brink_ui_share_29887a" formatted="false">Megosztás</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Hang megosztása</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Oszd meg a kártyát</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Diagnosztika megosztása</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Epizód megosztása</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Mappa podcastok megosztása</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Link megosztása</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Podcastlista megosztása</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Oszd meg a QR kódot</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Videó megosztása</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Rövidítse le a szüneteket, és tegye könnyebbé a halkabb hangok hallását.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Lerövidítse a néma szüneteket hallgatás közben</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Az olyan műveletek megjelenítése, mint a sebesség és a Megjelölés játszottként a lejátszásvezérlők mellett</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Megjelenítés archiválva</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Archivált epizódok megjelenítése</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Jelenítse meg az epizód grafikáját a médiaértesítésben, a lezárási képernyőn és az autó kijelzőjén. A következő epizódtól érvényes.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Műsor, műsorvezető, vendég vagy téma</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">További podcastok megjelenítése</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Mutasd a lejátszón</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Lejátszott epizódok megjelenítése az autóban</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Frissítési folyamat megjelenítése</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Műsorbeállítások</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Mutat ugrás hátra és előre. Kapcsolja ki az előző és a következő epizód megjelenítéséhez.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Jelentkezzen ki</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Kijelentkezik a Google-ból?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google-lal bejelentkezve</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Ugrás vissza</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Ugrásgombok</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Vezérlők kihagyása</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Hagyja ki a videó dekódolását a videopodcastokban az adatok és az akkumulátor kímélése érdekében</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Ugrás előre</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Bevezető kihagyása</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Kihagyás</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Átugrani a csendet</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Lassabb, de pontos keresés egyes MP3 fájlokban. A következő betöltött epizódra vonatkozik.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Intelligens lejátszási listák</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">A várólista módosítása előtt mentett pillanatképek. A visszaállítás felváltja a Következő elemet, miközben megtartja az aktuális epizódot és annak lejátszási állapotát.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Egyes fájlok teljességét nem lehetett ellenőrizni. Változatlanul megőrizték.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Epizódok rendezése</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Hang és rezgés</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Sebesség és hanghatások</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">A sebesség és a hanghatások testreszabhatók minden podcasthoz.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Sebesség és hatások</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Négyzet, történet vagy tájkép</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Kezdje a jelenlegi pozícióban</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Kezdje el hallgatni</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Lépések a Apple Podcasts, Spotify, Pocket Casts és mások számára</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Állítsa le és zárja be ezt az epizódot. Az Up Next marad.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Álljon meg egy természetes szünetben a meghatározott idő helyett.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Tárhely</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Streamelés</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Streamelnél mobiladat-kapcsolaton?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Javasolt mappák</string>
+    <string name="brink_ui_support_be9194" formatted="false">Támogatás</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Egyelőre ennyi</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Az epizódot nem sikerült betölteni. Könyvtára változatlan.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Az első két művelet az értesítési és a lezárási képernyőn jelenik meg. Android Auto többet tud mutatni.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">A lejátszott epizód és az Up Next mindig megmarad.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">A kiadó nem mellékelt megjegyzéseket az epizódokhoz.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">A kiadó átirata nem tartalmaz olvasható szöveget. Az epizódjegyzetek továbbra is elérhetők.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Megjelenési téma</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Ez az epizód már nem érhető el a könyvtáradban.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Ez egy nagy lista. Brink egyszerre egy podcastot importál. A befejezett előfizetéseket a rendszer megtartja, ha abbahagyja; nyissa meg újra a fájlt a befejezetlen bejegyzések újrapróbálásához.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Ez a kiadó nem ad átiratot a hírfolyamában. Továbbra is elolvashatod az epizód jegyzeteit.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Ez a kiadó nem mellékelt fejezetjelzőket ehhez az epizódhoz.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Ez a műsor</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Megtakarított idő</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Színezd a Brink kezdőképernyőjének widgetjeit a háttérképed színeivel</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Cím</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Ma</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Az idei év legjobb műsorai</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Kövesse nyomon a megtakarított időt, a napi hallgatást és a legjobb műsorokat ezen az eszközön. A mentett haladás és a meglévő statisztikák megmaradnak.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Átirat</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Az átirat nem tölthető be</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Átirat kivonat</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Vágja le a csendet</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Próbáljon ki egy másik műsort, vendéget vagy témát.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Kapcsolja ki az epizód részleteinek megnyitásához. Tartson lenyomva egy sort az átrendezéshez bármelyik módban.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Kapcsolja ki, ha inkább a podcast grafikáját szeretné megjeleníteni</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Az összes epizód archiválása</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Archiválás visszavonása</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Nem iratkozott</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">A kiválasztottaktól eltérően</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Lejátszatlan</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Legközelebb</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Következők</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Fel Következő rendelés</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Fel Következő csúsztatás</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Akár öt perc hang, videó, kártya vagy hivatkozás formájában</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Használjon hivatkozást</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Használjon maximumot legalább olyan hosszú, mint a minimum.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Használja az alkalmazás alapértelmezett beállításait</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Használja az alkalmazás alapértelmezett beállításait, vagy válasszon szabályokat ehhez a műsorhoz.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Használjon különböző sebességet és effektusokat ehhez a podcasthoz</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Használja a könyvtári sorrendet</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Használja az utolsó lefekvésidőzítőt</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Az automatikus letöltési hálózat és az akkumulátor beállításait használja</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Hangerősítés</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Háttérképek színei kütyühöz</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Figyelmeztetés a mobil adatfolyamon való streamelés előtt</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Webhely</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Ami mentve van</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Mi tűnt ki?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Amikor elérte a határt</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Amikor az Up Next véget ér, folytassa a következő le nem játszott epizód lejátszását a műsorból, a lejátszási listából, a Letöltések vagy a Kedveltek listából, amelyről legutóbb játszott.</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Hang lejátszása közben, és a Brink nyitva van</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Csak Wi-Fi</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Széles lejátszó widget</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Kompakt lejátszó</string>
+    <string name="brink_ui_widget_description" formatted="false">A podcast folytatása, szüneteltetése vagy kihagyása a Brink megnyitása nélkül.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Lejátszásvezérlők</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Jegyzetekkel</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Együttműködés a Google Drive-el…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Bezárhatja ezt a lapot, amíg az ellenőrzés folytatódik.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Az aktuális lejátszás, az Up Next, a letöltések és a hallgatási előzmények változatlanok maradnak.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Epizódjai, letöltései, könyvjelzői és hallgatási előzményei a könyvtárban maradnak.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">A követett műsorok, epizódok és letöltések a könyvtáradban maradnak. Az ezt a mappát használó intelligens lejátszási listákat először szerkeszteni kell.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">A Bejövőd</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Könyvtárát nem sikerült betölteni. Az elmentett pillanataid megmaradnak.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Könyvtárát ezen az eszközön tárolja. Mentse a biztonsági másolatot a Google Drive-be, hogy visszaállítsa egy másik Android-es telefonon.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Könyvtára offline módban működik. Csatlakoztassa a Google Drive-et a Library Backup alkalmazásban egy helyreállítási másolat mentéséhez egy másik Android telefonra.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Neved</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">A következő jó hallgatás itt kezdődik</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Az előző sor itt jelenik meg az epizódok eltávolítása, törlése, rendezése vagy cseréje után.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Kiürült a lejátszási sorod</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Mentett epizódjai itt jelennek meg.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Keresési előzményei ezen a telefonon törlődnek.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">A legtöbbet hallgatott műsoraid</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">A témáid</string>
+    <string name="brink_youtube_empty">Ehhez a forráshoz nem állnak rendelkezésre ellenőrzött videók.</string>
+    <string name="brink_youtube_link_label">YouTube csatorna, lejátszási lista vagy videó hivatkozás</string>
+    <string name="brink_youtube_lookup">Nézz fel</string>
+    <string name="brink_youtube_open">Megnyitás a YouTube-on</string>
+    <string name="brink_youtube_open_link">Nyisson meg egy YouTube hivatkozást</string>
+    <string name="brink_youtube_podcasts">Podcastok a YouTube-en</string>
+    <string name="brink_youtube_see_all">Az összes megtekintése</string>
+    <string name="brink_youtube_show_less">Kevesebb megjelenítése</string>
+    <string name="brink_youtube_unavailable">A videokatalógus jelenleg nem érhető el.</string>
+</resources>

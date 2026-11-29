@@ -1,0 +1,1175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="many">%d раздзелаў</item>
+        <item quantity="one">%d кіраўнік</item>
+        <item quantity="few">%d главы</item>
+        <item quantity="other">%d главы</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="many">%d эпізодаў</item>
+        <item quantity="one">%d эпізод</item>
+        <item quantity="few">%d эпізоды</item>
+        <item quantity="other">%d эпізоды</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="many">%d хвілін</item>
+        <item quantity="one">%d хвіліна</item>
+        <item quantity="few">%d хвіліны</item>
+        <item quantity="other">%d хвіліны</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="many">%d шоу, на якія вы падпісаліся</item>
+        <item quantity="one">Вы падпісаны на %d шоу</item>
+        <item quantity="few">%d шоў</item>
+        <item quantity="other">%d шоў</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="many">%d падкастаў</item>
+        <item quantity="one">%d падкаст</item>
+        <item quantity="few">%d падкасты</item>
+        <item quantity="other">%d падкасты</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="many">Падпішыцеся яшчэ на %d падкастаў</item>
+        <item quantity="one">Падпішыцеся на яшчэ %d падкаст</item>
+        <item quantity="few">Падпішыцеся яшчэ на %d падкасты</item>
+        <item quantity="other">Падпішыцеся яшчэ на %d падкасты</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="many">Імпартаваць %d падкастаў</item>
+        <item quantity="one">Імпартаваць %d падкаст</item>
+        <item quantity="few">Імпартаваць %d падкасты</item>
+        <item quantity="other">Імпартаваць %d падкасты</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="many">Выберыце яшчэ %d тэм</item>
+        <item quantity="one">Выберыце яшчэ %d тэму</item>
+        <item quantity="few">Выберыце яшчэ %d тэмы</item>
+        <item quantity="other">Выберыце яшчэ %d тэмы</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="many">Праглядзіце %d падкастаў, знойдзеных у гэтым файле.</item>
+        <item quantity="one">Праглядзіце %d падкаст, знойдзены ў гэтым файле.</item>
+        <item quantity="few">Праглядзіце %d падкасты, знойдзеныя ў гэтым файле.</item>
+        <item quantity="other">Праглядзіце %d падкасты, знойдзеныя ў гэтым файле.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="many">Не ўдалося прачытаць %1$d скрыншотаў.</item>
+        <item quantity="one">Не ўдалося прачытаць %1$d скрыншот.</item>
+        <item quantity="few">Не ўдалося прачытаць %1$d скрыншоты.</item>
+        <item quantity="other">Не ўдалося прачытаць %1$d скрыншоты.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="many">%d эпізодаў</item>
+        <item quantity="one">%d эпізод</item>
+        <item quantity="few">%d эпізоды</item>
+        <item quantity="other">%d эпізоды</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Зачыніць ліст</string>
+    <string name="brink_apple_access_active">Brink+ адноўлена</string>
+    <string name="brink_apple_access_check">Праверце доступ Brink+</string>
+    <string name="brink_apple_access_checking">Праверка Brink+...</string>
+    <string name="brink_apple_access_detail">Выкарыстоўвайце той жа ўліковы запіс Apple, які вы выкарыстоўваеце для ўваходу ў Brink на iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Для гэтага ўліковага запісу Apple не знойдзена пакупка Brink+. На iPhone адкрыйце Brink, увайшоўшы з гэтым уліковым запісам, і націсніце Restore Purchases у наладах Account. Затым праверце зноў тут.</string>
+    <string name="brink_apple_access_sign_out">Выйдзіце з Apple у Brink</string>
+    <string name="brink_apple_access_title">Brink+ ад iPhone</string>
+    <string name="brink_apple_access_reason">Карысталіся Brink на iPhone? Увайдзіце праз Apple, каб захаваць Brink+ і перанесці сваю бібліятэку.</string>
+    <string name="brink_apple_access_unavailable">Brink не можа праверыць вашу пакупку. Паўтарыце спробу, калі будзеце ў інтэрнэце.</string>
+    <string name="brink_apple_check_sign_in">Праверце ўваход у Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Праверце бібліятэку і Brink+</string>
+    <string name="brink_apple_checking_sign_in">Праверка ўваходу ў сістэму Apple…</string>
+    <string name="brink_apple_sign_in">Увайдзіце з дапамогай Apple</string>
+    <string name="brink_apple_sign_in_expired">Тэрмін вашага ўваходу Brink скончыўся. Зноў увайдзіце з дапамогай Apple.</string>
+    <string name="brink_apple_sign_in_retry">Уваход у сістэму Apple не завершаны. Калі ласка, паспрабуйце яшчэ раз.</string>
+    <string name="brink_apple_sign_in_unavailable">Уваход у сістэму Apple зараз недаступны. Калі ласка, паспрабуйце яшчэ раз.</string>
+    <string name="brink_apple_sign_in_waiting">Скончыце ўваход у сістэму з Apple у вашым браўзеры, затым вярніцеся да Brink.</string>
+    <string name="brink_apple_signed_in">Уваход з дапамогай Apple</string>
+    <string name="brink_assistant_description">Знайдзіце эпізоды ў Brink, кіруйце Up Next, захоўвайце спампоўкі і закладкі, кіруйце прайграваннем і ўстанаўлівайце таймер сну.</string>
+    <string name="brink_assistant_playback_channel">Запыты на прайграванне</string>
+    <string name="brink_assistant_playback_message">Дакраніцеся да апавяшчэння Brink, каб адкрыць эпізод, затым націсніце \"Прайграць\".</string>
+    <string name="brink_assistant_playback_title">Адкрыць эпізод у Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive захоўвае прыватныя копіі шоу, за якімі вы сочыце, лайкаў, Up Next, спісаў прайгравання, закладак, прагрэсу і статыстыкі праслухоўвання, вашага профілю і налад. Нататкі да шоу серый вяртаюцца са стужкі кожнага падкаста пасля аднаўлення, і вы можаце паўторна спампоўваць серыі. Уключыце рэзервовае капіраванне імпартаванага аўдыя, каб захоўваць свае ўласныя файлы.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Рэзервовае капіраванне імпартаванага аўдыя</string>
+    <string name="brink_backup_include_audio_detail">Загружайце файлы, якія вы імпартуеце, у сваё асабістае Google Drive сховішча. Існуючыя рэзервовыя версіі захоўваюць свае копіі, калі вы адключыце гэта.</string>
+    <string name="brink_backup_restore_section">Аднавіць</string>
+    <string name="brink_backup_save_section">Рэзервовае капіраванне</string>
+    <string name="brink_bedtime_auto_restart">Перазапусціць, калі я аднаўлю</string>
+    <string name="brink_bedtime_auto_restart_help">Перазапусціце, калі вы аднавіце прайграванне на працягу адной хвіліны пасля заканчэння часу сну.</string>
+    <string name="brink_bedtime_change_timer">Змяніць таймер</string>
+    <string name="brink_bedtime_chapter">раздзелы</string>
+    <string name="brink_bedtime_chapter_count">кіраўнік кол</string>
+    <string name="brink_bedtime_custom_duration">Індывідуальны час</string>
+    <string name="brink_bedtime_decrease">Памяншэнне %1$s</string>
+    <string name="brink_bedtime_duration_range">Ад 1 да 240 хвілін</string>
+    <string name="brink_bedtime_enter_chapters">Колькасць раздзелаў (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Колькасць серый (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Хвіліны (1–240)</string>
+    <string name="brink_bedtime_episode">Эпізоды</string>
+    <string name="brink_bedtime_episode_count">колькасць серый</string>
+    <string name="brink_bedtime_extend">+%1$d хв</string>
+    <string name="brink_bedtime_increase">Павелічэнне %1$s</string>
+    <string name="brink_bedtime_minutes">хвіліны</string>
+    <string name="brink_bedtime_no_chapters">Таймеры раздзелаў даступныя, калі ў гэтай серыі ёсць раздзелы.</string>
+    <string name="brink_bedtime_no_episode">Выберыце эпізод, каб пачаць час сну.</string>
+    <string name="brink_bedtime_options">Параметры таймера</string>
+    <string name="brink_bedtime_pause_after">Прыпыніць прайграванне пасля</string>
+    <string name="brink_bedtime_preset">%1$d хв</string>
+    <string name="brink_bedtime_remaining">%1$s засталося</string>
+    <string name="brink_bedtime_restart_current">Перазапусціць бягучы таймер</string>
+    <string name="brink_bedtime_shake">Страсяніце, каб перазапусціць</string>
+    <string name="brink_bedtime_shake_help">Скіньце актыўны зваротны адлік да першапачатковай працягласці, страсянуўшы тэлефон.</string>
+    <string name="brink_bedtime_shake_unavailable">Перазапуск падтрасанне недаступны на гэтай прыладзе.</string>
+    <string name="brink_bedtime_start">Запусціць таймер</string>
+    <string name="brink_bedtime_timer_running">Таймер працуе</string>
+    <string name="brink_bedtime_turn_off">Выключыць</string>
+    <string name="brink_bedtime_update">Абнавіць таймер</string>
+    <string name="brink_bottom_player">Ніжняя навігацыя</string>
+    <string name="brink_car_download_episode">Спампаваць эпізод</string>
+    <string name="brink_car_queue_last">Дадаць у канец Up Next</string>
+    <string name="brink_car_queue_next">Гуляць далей</string>
+    <string name="brink_card_cover">Вокладка</string>
+    <string name="brink_card_editorial">Рэдакцыя</string>
+    <string name="brink_card_format">фармат</string>
+    <string name="brink_card_minimal">Мінімальны</string>
+    <string name="brink_card_preparing">Падрыхтоўка папярэдняга прагляду…</string>
+    <string name="brink_card_preview">Папярэдні прагляд карты</string>
+    <string name="brink_card_retry_preview">Паўтарыць папярэдні прагляд</string>
+    <string name="brink_card_split">Раскол</string>
+    <string name="brink_card_style">стыль</string>
+    <string name="brink_continue_empty">Нічога недаробленага</string>
+    <string name="brink_continue_empty_support">Эпізоды, якія вы пачалі, з\'явяцца тут, як толькі вы пяройдзеце да чагосьці іншага.</string>
+    <string name="brink_continue_in_progress">У працэсе</string>
+    <string name="brink_continue_remove">Выдаліць з \"Працягнуць слухаць\".</string>
+    <string name="brink_design_about_show">Аб гэтай перадачы</string>
+    <string name="brink_design_all_categories">Усе катэгорыі</string>
+    <string name="brink_design_clear_category">Ачысціць фільтр: %1$s</string>
+    <string name="brink_design_discover_podcasts">Адкрыйце для сябе падкасты</string>
+    <string name="brink_design_listening_time">Час праслухоўвання</string>
+    <string name="brink_design_open_show_details">Адкрыць дэталі шоу</string>
+    <string name="brink_design_retry_artwork">Паўтарыць ілюстрацыю</string>
+    <string name="brink_design_search_options">Параметры пошуку</string>
+    <string name="brink_design_search_placeholder">Пошук падкастаў або эпізодаў</string>
+    <string name="brink_design_search_shows">Шоў</string>
+    <string name="brink_design_waiting">Чаканне</string>
+    <string name="brink_design_welcome">Сардэчна запрашаем у Brink</string>
+    <string name="brink_design_welcome_detail">Адкрывайце для сябе падкасты, якія вам спадабаюцца, не адставайце ад вашых любімых шоу і рабіце кожнае праслухоўванне сваім.</string>
+    <string name="brink_empty_archived">Няма архіўных серый</string>
+    <string name="brink_empty_archived_support">Заархівуйце эпізод з яго меню, каб знайсці яго тут.</string>
+    <string name="brink_empty_bookmarks">Закладак пакуль няма</string>
+    <string name="brink_empty_bookmarks_search_support">Паспрабуйце іншы эпізод, нататку, урывак або фільтр.</string>
+    <string name="brink_empty_bookmarks_support">Дадайце закладку ў плэер, каб вярнуцца да гэтага моманту.</string>
+    <string name="brink_empty_clear_filters">Ачысціць фільтры</string>
+    <string name="brink_empty_completed">Няма завершаных серый</string>
+    <string name="brink_empty_completed_support">Эпізоды, якія вы скончылі або пазначылі як праслуханыя, з\'яўляюцца тут.</string>
+    <string name="brink_empty_discover">Няма падкастаў для паказу</string>
+    <string name="brink_empty_discover_support">Абнавіце, каб праверыць наяўнасць падкастаў, або знайдзіце шоу па назве.</string>
+    <string name="brink_empty_downloads">Спамповак пакуль няма</string>
+    <string name="brink_empty_downloads_active">Спампоўкі не выконваюцца</string>
+    <string name="brink_empty_downloads_all">Паказаць усе спампоўкі</string>
+    <string name="brink_empty_downloads_failed">Няма няўдалых спамповак</string>
+    <string name="brink_empty_downloads_offline">Няма серый, захаваных па-за сеткай</string>
+    <string name="brink_empty_downloads_search">Няма адпаведных загрузак</string>
+    <string name="brink_empty_downloads_support">Каб захаваць серыю для праслухоўвання ў аўтаномным рэжыме, націсніце «Спампаваць».</string>
+    <string name="brink_empty_expected_releases">Няма бліжэйшых выпускаў</string>
+    <string name="brink_empty_files">Няма імпартаванага аўдыя</string>
+    <string name="brink_empty_files_support">Імпартуйце аўдыяфайл, каб праслухаць яго ў Brink.</string>
+    <string name="brink_empty_in_progress">Няма серый</string>
+    <string name="brink_empty_in_progress_support">Эпізоды, якія вы пачынаеце слухаць, з\'яўляюцца тут.</string>
+    <string name="brink_empty_inbox_checking">Праверка шоу, на якія вы падпісаны...</string>
+    <string name="brink_empty_inbox_filters">Няма серый, якія адпавядаюць гэтым фільтрам</string>
+    <string name="brink_empty_inbox_priority">Няма выпускаў з прыярытэтных шоу</string>
+    <string name="brink_empty_inbox_priority_support">Адзначце шоу, за якім вы глядзіце, як прыярытэтнае, каб убачыць яго новыя эпізоды тут.</string>
+    <string name="brink_empty_inbox_today">Сёння выпускаў няма</string>
+    <string name="brink_empty_inbox_week">Няма выпускаў на гэтым тыдні</string>
+    <string name="brink_empty_inbox_window">Няма апошніх выпускаў</string>
+    <string name="brink_empty_inbox_window_support">Тут з\'яўляюцца новыя эпізоды з падкастаў, на якія вы сочыце.</string>
+    <string name="brink_empty_inbox_yesterday">Учора выпускаў не было</string>
+    <string name="brink_empty_internet_settings">Налады інтэрнэту</string>
+    <string name="brink_empty_liked">Няма ўпадабаных серый</string>
+    <string name="brink_empty_liked_support">Як эпізод, каб знайсці яго тут.</string>
+    <string name="brink_empty_offline">Няма падключэння да інтэрнэту</string>
+    <string name="brink_empty_offline_chapters">Падключыцеся да Інтэрнэту, каб загрузіць маркеры раздзелаў для гэтай серыі.</string>
+    <string name="brink_empty_offline_inbox">Падключыцеся, каб праверыць наяўнасць новых серый у падкастах, на якія вы падпісаны.</string>
+    <string name="brink_empty_offline_onboarding">Падключыцеся да Інтэрнэту, каб шукаць падкасты або загружаць прапановы.</string>
+    <string name="brink_empty_offline_saved_results">Паказ захаваных і раней загружаных вынікаў. Падключайцеся, каб атрымаць больш.</string>
+    <string name="brink_empty_offline_search">Падключыцеся да Інтэрнэту, каб шукаць больш падкастаў і серый. Вы ўсё яшчэ можаце шукаць у захаванай бібліятэцы.</string>
+    <string name="brink_empty_offline_show">Каб загрузіць серыі з гэтага падкаста, падключыцеся да Інтэрнэту.</string>
+    <string name="brink_empty_offline_show_saved">Падключыцеся, каб абнавіць гэты падкаст. Захаваныя серыі ўсё яшчэ даступныя.</string>
+    <string name="brink_empty_offline_transcript">Каб загрузіць гэту расшыфроўку, падключыцеся да інтэрнэту.</string>
+    <string name="brink_empty_offline_youtube">Падключыцеся да Інтэрнэту, каб загрузіць відэа з YouTube.</string>
+    <string name="brink_empty_onboarding_support">Знайдзіце падкаст па назве або паспрабуйце загрузіць прапановы яшчэ раз.</string>
+    <string name="brink_empty_onboarding_unavailable">Няма прапанаваных падкастаў</string>
+    <string name="brink_empty_playlist">Гэты спіс прайгравання пусты</string>
+    <string name="brink_empty_playlist_support">Выкарыстоўвайце меню эпізоду, каб дадаць яго ў гэты спіс прайгравання.</string>
+    <string name="brink_empty_playlists">Пакуль няма плэй-лістоў</string>
+    <string name="brink_empty_queue">Далей пуста</string>
+    <string name="brink_empty_queue_search">Няма адпаведных эпізодаў у Up Next</string>
+    <string name="brink_empty_recent_listening">Нядаўняга праслухоўвання няма</string>
+    <string name="brink_empty_recent_listening_support">Праслухайце эпізод, каб убачыць тут дзейнасць за апошнія 30 дзён.</string>
+    <string name="brink_empty_search_support">Паспрабуйце іншы пошук або ачысціце поле пошуку.</string>
+    <string name="brink_empty_settings">Няма адпаведных налад</string>
+    <string name="brink_empty_show_episodes">Серый няма</string>
+    <string name="brink_empty_show_load_failed">Не ўдалося загрузіць серыі</string>
+    <string name="brink_empty_show_refresh_failed">Не ўдалося абнавіць серыі</string>
+    <string name="brink_empty_smart_playlist">Ніякія серыі не адпавядаюць гэтым правілам</string>
+    <string name="brink_empty_smart_playlist_support">Адрэдагуйце правілы або прытрымлівайцеся больш шоу. Адпаведныя серыі з\'яўляюцца аўтаматычна.</string>
+    <string name="brink_empty_youtube_unavailable">Не ўдалося загрузіць відэа</string>
+    <string name="brink_episode_listening_progress">Прагрэс праслухоўвання эпізодаў</string>
+    <string name="brink_episode_play_from">Гуляць з %1$s</string>
+    <string name="brink_episode_season_number">Сезон %1$d</string>
+    <string name="brink_history_empty_detail">Эпізоды з\'яўляюцца тут пасля таго, як вы пачынаеце праслухоўваць.</string>
+    <string name="brink_history_episodes">Эпізоды ў гісторыі</string>
+    <string name="brink_history_more">Загрузіць яшчэ · %1$d з %2$d</string>
+    <string name="brink_history_no_episodes">Пакуль няма гісторыі праслухоўвання</string>
+    <string name="brink_history_search_empty">Паспрабуйце назву эпізоду або назву падкаста.</string>
+    <string name="brink_history_search_failed">Не ўдалося загрузіць гісторыю праслухоўвання.</string>
+    <string name="brink_history_undated">Невядомая дата праслухоўвання</string>
+    <string name="brink_history_yesterday">Учора</string>
+    <string name="brink_home_filter_priority">Прыярытэт</string>
+    <string name="brink_home_filter_releases">Рэлізы фільтраў</string>
+    <string name="brink_home_filter_this_week">На гэтым тыдні</string>
+    <string name="brink_home_filter_yesterday">Учора</string>
+    <string name="brink_inbox_expected_empty">Сёння і заўтра выпускаў не чакаецца.</string>
+    <string name="brink_inbox_expected_explanation">У ацэнках выкарыстоўваецца нядаўняя гісторыя выпускаў шоу, за якімі вы сочыце.</string>
+    <string name="brink_inbox_expected_no_follows">Сачыце за падкастам, каб убачыць яго будучыя выпускі.</string>
+    <string name="brink_inbox_expected_releases">Чаканыя выпускі</string>
+    <string name="brink_inbox_expected_today">Чакаецца сёння</string>
+    <string name="brink_inbox_expected_tomorrow">Чакаецца заўтра</string>
+    <string name="brink_inbox_released_today">Сёння выйшаў на волю</string>
+    <string name="brink_iphone_backup_confirm">Імпартаваць гэтую iPhone бібліятэку?</string>
+    <string name="brink_iphone_backup_detail">Выберыце файл .brinkbackup, экспартаваны з Brink на iPhone.</string>
+    <string name="brink_iphone_backup_import">Імпарт iPhone рэзервовай копіі</string>
+    <string name="brink_iphone_backup_reading">Чытанне iPhone рэзервовай копіі…</string>
+    <string name="brink_iphone_backup_summary">Гэтая рэзервовая копія змяшчае %1$d шоу, %2$d эпізоды, %3$d спісы прайгравання і %4$d закладкі. Імпартаваныя элементы будуць дададзены ў бягучую бібліятэку. Аўдыяфайлы можна спампаваць зноў.</string>
+    <string name="brink_iphone_transfer_check">Праверце бібліятэку iPhone.</string>
+    <string name="brink_iphone_transfer_import">Імпарт з iPhone</string>
+    <string name="brink_iphone_transfer_missing">На iPhone адкрыйце App Settings → Import &amp; Export → Move to Android, каб захаваць файл бібліятэкі. Скапіруйце яго на гэты тэлефон, а потым выберыце яго тут.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink не можа праверыць вашу бібліятэку iPhone. Паўтарыце спробу, калі будзеце ў інтэрнэце.</string>
+    <string name="brink_label_add_at">Дадаць у %1$s</string>
+    <string name="brink_label_archive_all">Заархіваваць усё (%1$d)</string>
+    <string name="brink_label_archive_episodes">Архіў %1$d эпізодаў?</string>
+    <string name="brink_label_archive_these_and_older">Архіў гэтых і больш старых (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d даступныя серыі</string>
+    <string name="brink_label_brink_action">Brink дзеянне</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Аформленыя падпіскі захоўваюцца. Імпартуйце файл яшчэ раз, каб паўтарыць спробу; існуючыя падпіскі прапускаюцца.</string>
+    <string name="brink_label_customize_inbox">Наладзіць Уваходныя</string>
+    <string name="brink_label_delete">Выдаліць %1$s?</string>
+    <string name="brink_label_downloaded">%1$d спампавана</string>
+    <string name="brink_label_episode_artwork">Вокладка эпізоду: %1$s</string>
+    <string name="brink_label_episodes">%1$d эпізод</string>
+    <string name="brink_label_episodes_2">%1$s эпізод</string>
+    <string name="brink_label_filters">Фільтры</string>
+    <string name="brink_label_group">Група</string>
+    <string name="brink_label_hide_played">Схаваць прайграны</string>
+    <string name="brink_label_hide_show_from_inbox">Схаваць шоу з папкі \"Уваходныя\".</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s не спампоўваецца. Для струменевай перадачы выкарыстоўваюцца мабільныя дадзеныя.</string>
+    <string name="brink_label_length_genre_filters">Працягласць і жанравыя фільтры</string>
+    <string name="brink_label_link_at">Спасылка на %1$s</string>
+    <string name="brink_label_load_more">Загрузіць больш</string>
+    <string name="brink_label_load_more_episodes_of">Загрузіць іншыя серыі · %1$d з %2$d</string>
+    <string name="brink_label_load_more_of">Загрузіць яшчэ · %1$d з %2$d</string>
+    <string name="brink_label_load_more_of_shown">Загрузіць больш · %1$d з %2$d паказана</string>
+    <string name="brink_label_load_more_releases_of">Загрузіць іншыя выпускі · %1$d з %2$s</string>
+    <string name="brink_label_min">%1$s хв</string>
+    <string name="brink_label_move_to_bottom">Перайсці ўніз</string>
+    <string name="brink_label_move_to_top">Перамясціць уверх</string>
+    <string name="brink_label_new">Новы</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos калонкі не знойдзены. Пераканайцеся, што гэты тэлефон знаходзіцца на тым самым Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d з %2$d адзначаны · %3$d падпісаны · %4$d недаступны</string>
+    <string name="brink_label_page">Старонка %1$d</string>
+    <string name="brink_label_played_inactive">Згулялі: %1$s · Неактыўны: %2$s</string>
+    <string name="brink_label_podcast_import">Імпарт падкаста</string>
+    <string name="brink_label_preview_of_the_first_episodes">Папярэдні прагляд першых %1$d эпізодаў</string>
+    <string name="brink_label_releases_from">Рэлізы ад</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Выдаліце ​​%1$s і яго аўдыя з гэтай прылады. Гэта нельга адрабіць.</string>
+    <string name="brink_label_remove_from">Выдаліць з %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Выдаліце ​​пазасеткавыя копіі для %1$d выбраных эпізодаў. Копіі, якія прайграваюцца ў цяперашні час або ў наступным, захоўваюцца. Эпізоды і захаваныя моманты застаюцца ў вашай бібліятэцы.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Выдаліць %1$d эпізод чакання. Эпізод, які прайграваецца, працягвае прайгравацца, і вы можаце аднавіць спіс з гісторыі чаргі.</string>
+    <string name="brink_label_rows">Шэрагі</string>
+    <string name="brink_label_saved_at">Захавана ў %1$s</string>
+    <string name="brink_label_saved_moments">%1$d захаваны момант</string>
+    <string name="brink_label_search_again">Шукайце зноў</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s секунд</string>
+    <string name="brink_label_select_episodes">Выберыце эпізоды</string>
+    <string name="brink_label_selected">%1$d выбрана</string>
+    <string name="brink_label_share_podcasts">Падзяліцеся %1$d падкастамі</string>
+    <string name="brink_label_show">Паказаць</string>
+    <string name="brink_label_shuffle_up_next">Ператасаваць далей</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos непасрэдна транслюе аўдыё выдаўца. Абрэзка цішыні і павелічэнне гучнасці прымяняюцца толькі на гэтым тэлефоне.</string>
+    <string name="brink_label_sort">Сартаваць</string>
+    <string name="brink_label_speaker_controls">Элементы кіравання дынамікам</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Дакладчыкі па гэтым Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Спыніць і працягнуць на тэлефоне</string>
+    <string name="brink_label_stop_import">Спыніць імпарт</string>
+    <string name="brink_label_unhide">Паказаць</string>
+    <string name="brink_label_use_mobile_data">Выкарыстоўвайце мабільную перадачу дадзеных</string>
+    <string name="brink_library_add_shows">Адрэдагуйце папку, каб выбраць, якія падкасты будуць тут паказвацца.</string>
+    <string name="brink_library_add_suggested">Дадайце прапанаваныя тэчкі</string>
+    <string name="brink_library_badge_latest">Новы эпізод</string>
+    <string name="brink_library_badge_unfinished">Няскончаныя эпізоды: %1$s</string>
+    <string name="brink_library_badge_unplayed">Негуляныя эпізоды: %1$s</string>
+    <string name="brink_library_caught_up">Усё дагналі</string>
+    <string name="brink_library_caught_up_detail">Шоу вяртаюцца, калі з\'яўляецца новы эпізод.</string>
+    <string name="brink_library_compact_grid">Кампактная сетка</string>
+    <string name="brink_library_create_all_folders">Стварыць усё %1$d</string>
+    <string name="brink_library_create_folder">Стварыць тэчку</string>
+    <string name="brink_library_create_group">Згрупуйце падкасты, за якімі вы сочыце, у папцы.</string>
+    <string name="brink_library_default_view">Выгляд па змаўчанні</string>
+    <string name="brink_library_delete_named_folder">Выдаліць «%1$s»?</string>
+    <string name="brink_library_display_options">Макет падкаста, параметры сартавання і значка</string>
+    <string name="brink_library_edit_folder">Рэдагаваць тэчку</string>
+    <string name="brink_library_empty_folder">У гэтай папцы няма шоу</string>
+    <string name="brink_library_find_follows">Знайдзіце падкасты, каб пачаць ствараць сваю бібліятэку.</string>
+    <string name="brink_library_folder_actions">Дзеянні з тэчкай</string>
+    <string name="brink_library_folder_selected_count">Паказвае · %1$d выбраны</string>
+    <string name="brink_library_hide_played">Схаваць прайграныя шоу</string>
+    <string name="brink_library_large_grid">Вялікая сетка</string>
+    <string name="brink_library_liked">Спадабалася</string>
+    <string name="brink_library_move_down">Перамясціце %1$s уніз</string>
+    <string name="brink_library_move_to_top">Перамясціце %1$s уверх</string>
+    <string name="brink_library_move_up">Перамясціце %1$s уверх</string>
+    <string name="brink_library_no_folders">Папак пакуль няма</string>
+    <string name="brink_library_no_follows">Няма шоу, на якія вы падпісаліся</string>
+    <string name="brink_library_no_matches">Супадзенняў няма</string>
+    <string name="brink_library_no_suggestions">Няма прапаноў новых тэчак</string>
+    <string name="brink_library_reorder_folders">Змяніць парадак папак</string>
+    <string name="brink_library_reorder_shows">Змяніць парадак шоу</string>
+    <string name="brink_library_search_empty">Ніякае шоу ці папка не адпавядаюць «%1$s».</string>
+    <string name="brink_library_selected">Выбранае</string>
+    <string name="brink_library_share_shows">Падзяліцеся шоу</string>
+    <string name="brink_library_show_played">Паказаць прайграныя шоу</string>
+    <string name="brink_library_sort_by">Сартаваць па</string>
+    <string name="brink_library_suggestions_empty">Прапановы з\'яўляюцца, калі незарэгістраваныя шоу падзяляюць катэгорыю.</string>
+    <string name="brink_library_your_podcasts">Вашы падкасты</string>
+    <string name="brink_link_accounts">Звязаць уліковыя запісы Apple і Google</string>
+    <string name="brink_link_already_linked">Адзін з гэтых уліковых запісаў ужо мае спасылку на бібліятэку. Адключыце гэтую спасылку, перш чым выбраць іншы ўліковы запіс.</string>
+    <string name="brink_link_apple_account">Уліковы запіс Apple</string>
+    <string name="brink_link_apple_signed_in">Уваход з дапамогай Apple</string>
+    <string name="brink_link_checking_apple">Праверка ўваходу ў сістэму Apple…</string>
+    <string name="brink_link_disconnect">Адключыць спасылку на бібліятэку</string>
+    <string name="brink_link_disconnect_detail">Android і iPhone спыняць абмен зменамі. Вашы захаваныя бібліятэкі і рэзервовыя копіі застаюцца даступнымі.</string>
+    <string name="brink_link_open_iphone">Уліковыя запісы звязаны. На вашым iPhone адкрыйце Brink Налады ўліковага запісу і абярыце Сінхранізаваць з Android.</string>
+    <string name="brink_link_sign_in_both">Увайдзіце ў Google і Apple, каб абагуліць сваю бібліятэку Brink з iPhone.</string>
+    <string name="brink_link_title">Сінхранізацыя з iPhone</string>
+    <string name="brink_link_unavailable">Brink не можа праверыць спасылку на вашу бібліятэку. Паўтарыце спробу, калі будзеце ў інтэрнэце.</string>
+    <string name="brink_link_verify_apple">Праверце ўваход у Apple</string>
+    <string name="brink_local_network_allow">Дазволіць доступ да лакальнай сеткі</string>
+    <string name="brink_local_network_description">Падключыцеся да дынамікаў Sonos і падкастаў, размешчаных на вашым Wi-Fi.</string>
+    <string name="brink_nav_inbox">Уваходныя</string>
+    <string name="brink_notification_refresh_channel">Абнаўленне падкаста</string>
+    <string name="brink_notification_refresh_progress">%1$d з %2$d паказвае</string>
+    <string name="brink_notification_refreshing">Абнаўленне падкастаў</string>
+    <string name="brink_notification_reminder_body">Вашы падкасты і Up Next будуць гатовыя, калі вы будзеце гатовыя.</string>
+    <string name="brink_notification_reminder_channel">Напаміны праслухоўвання</string>
+    <string name="brink_notification_reminder_title">Час добра паслухаць</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Адмяніць</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink не змог знайсці дастаткова шоу. Паўторна падключыцеся, каб паўтарыць спробу.</string>
+    <string name="brink_onboarding_choose">Загрузіць OPML файл</string>
+    <string name="brink_onboarding_choose_different">Выберыце іншы файл</string>
+    <string name="brink_onboarding_clear_search">Выразны пошук</string>
+    <string name="brink_onboarding_continue_empty">Працягвайце, не падпісваючыся</string>
+    <string name="brink_onboarding_continue_library">Працягнуць з бягучай бібліятэкай</string>
+    <string name="brink_onboarding_dismiss">Звольніць</string>
+    <string name="brink_onboarding_done">Гатова</string>
+    <string name="brink_onboarding_error">Нешта пайшло не так. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_onboarding_following">Пасля</string>
+    <string name="brink_onboarding_google">Працягнуць з Google</string>
+    <string name="brink_onboarding_guest">Працягнуць як госць</string>
+    <string name="brink_onboarding_import_action">Імпарт</string>
+    <string name="brink_onboarding_import_detail">Прынясіце падкасты, за якімі вы ўжо сочыце, з Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d з %2$d праверана</string>
+    <string name="brink_onboarding_import_skip">Прапусціць пакуль</string>
+    <string name="brink_onboarding_import_summary">%1$d падпісаны · %2$d ужо падпісаны · %3$d недаступны</string>
+    <string name="brink_onboarding_import_title">Прынясіце свае шоу ў Brink</string>
+    <string name="brink_onboarding_importing">Імпарт падкастаў…</string>
+    <string name="brink_onboarding_intro_detail">Brink дапамагае вам лепш слухаць, захоўваць важныя моманты з дапамогай нататак і высвятляць, што гуляць далей у залежнасці ад вашых інтарэсаў.</string>
+    <string name="brink_onboarding_intro_title">Падкасты, усё ў адным месцы.</string>
+    <string name="brink_onboarding_no_feeds_saved">Не ўдалося падпісацца на некаторыя падкасты. Паспрабуйце яшчэ раз або выберыце іншыя шоу.</string>
+    <string name="brink_onboarding_opml_card_detail">Выберыце файл падпісак, экспартаваны з Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Як мне атрымаць файл OPML?</string>
+    <string name="brink_onboarding_opml_help_footnote">Файл OPML змяшчае шоу, за якімі вы сочыце. Прайграныя эпізоды і пазіцыі праслухоўвання не пераносяцца.</string>
+    <string name="brink_onboarding_opml_help_title">Экспартаваць файл OPML.</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Націсніце \"Імпарт і экспарт\" OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Адкрыйце Pocket Casts і націсніце «Профіль».</string>
+    <string name="brink_onboarding_pocket_return">Вярніцеся да Brink і націсніце Загрузіць файл OPML.</string>
+    <string name="brink_onboarding_pocket_save">Выберыце «Захаваць файл» і захавайце файл OPML на прыладзе.</string>
+    <string name="brink_onboarding_pocket_settings">Дакраніцеся да шасцярэнькі Налад.</string>
+    <string name="brink_onboarding_reading">Чытанне падпісак…</string>
+    <string name="brink_onboarding_replay_detail">Выберыце свае інтарэсы і знайдзіце новыя падкасты, каб сачыць.</string>
+    <string name="brink_onboarding_results">Вынікі пошуку</string>
+    <string name="brink_onboarding_retry">Паспрабуйце яшчэ раз</string>
+    <string name="brink_onboarding_return_to_picks">Вярнуцца да выбару падкастаў</string>
+    <string name="brink_onboarding_review">Агляд падпісак</string>
+    <string name="brink_onboarding_saving">Захаванне вашых выбараў…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Знайдзіце шоу са скрыншотаў вашай бібліятэкі Pocket Casts.</string>
+    <string name="brink_onboarding_screenshot_choose">Выберыце скрыншоты</string>
+    <string name="brink_onboarding_screenshot_choose_again">Выберыце розныя скрыншоты</string>
+    <string name="brink_onboarding_screenshot_heading">Імпарт са скрыншотаў</string>
+    <string name="brink_onboarding_screenshot_instructions">Выберыце скрыншоты вашай бібліятэкі Pocket Casts. Brink шукае назвы шоу, якія ён можа прачытаць.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Няма адпаведных шоу. Паспрабуйце зрабіць скрыншоты з бачнымі поўнымі назвамі шоу.</string>
+    <string name="brink_onboarding_screenshot_read_as">Чытаць як %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink не можа прачытаць гэтыя скрыншоты. Выберыце іншыя выявы і паўтарыце спробу.</string>
+    <string name="brink_onboarding_screenshot_review">Агляд матчаў</string>
+    <string name="brink_onboarding_screenshot_review_detail">Выберыце шоу, за якімі хочаце сачыць.</string>
+    <string name="brink_onboarding_screenshot_scanning">Пошук назваў падкастаў…</string>
+    <string name="brink_onboarding_screenshot_tip_library">У Pocket Casts адкрыйце Падкасты, дакраніцеся да меню з трыма кропкамі, затым выберыце Спіс у раздзеле Макет.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Захоўвайце назвы шоу цалкам бачнымі. Вы можаце выбраць да 10 скрыншотаў.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink счытвае выявы на гэтай прыладзе і выкарыстоўвае верагодныя назвы для пошуку па каталогу.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Праглядзіце матчы і выберыце, за якімі шоу сачыць.</string>
+    <string name="brink_onboarding_screenshot_title">Загрузіць скрыншоты</string>
+    <string name="brink_onboarding_screenshot_unavailable">Пошук падкастаў недаступны. Паўторна падключыцеся і паўтарыце спробу.</string>
+    <string name="brink_onboarding_search">Пошук падкастаў</string>
+    <string name="brink_onboarding_search_empty">Падкасты не знойдзены. Паспрабуйце іншы пошук.</string>
+    <string name="brink_onboarding_see_all">Глядзець усе</string>
+    <string name="brink_onboarding_setup">Настройка падкастаў</string>
+    <string name="brink_onboarding_signing_in">Уваход...</string>
+    <string name="brink_onboarding_start">Пачні слухаць</string>
+    <string name="brink_onboarding_suggestions">Выберыце падкасты для падпіскі</string>
+    <string name="brink_onboarding_suggestions_detail">Выканайце некалькі шоу, каб пачаць. Ваш корм расце вакол іх.</string>
+    <string name="brink_onboarding_tap_to_continue">Націсніце ў любым месцы, каб працягнуць</string>
+    <string name="brink_onboarding_top_chart">Топ у %1$s</string>
+    <string name="brink_onboarding_topics">Выберыце тое, што вам падабаецца</string>
+    <string name="brink_onboarding_topics_detail">Дакраніцеся да тэм, якія гучаць як вы. Brink працягвае вучыцца, пакуль вы слухаеце.</string>
+    <string name="brink_open_show">Адкрытае шоу</string>
+    <string name="brink_playback_audio">Хуткасць і гук</string>
+    <string name="brink_playback_autoplay">Працягвайце гуляць пасля Up Next</string>
+    <string name="brink_playback_custom_audio">Наладзьце хуткасць і гук</string>
+    <string name="brink_playback_custom_skip">Наладзьце кнопкі пропуску</string>
+    <string name="brink_playback_defaults_summary">Выкарыстоўваецца падкастамі, якія прытрымліваюцца налад па змаўчанні.</string>
+    <string name="brink_playback_episode_boundaries">У кожным эпізодзе</string>
+    <string name="brink_playback_interruptions">Перабоі</string>
+    <string name="brink_playback_notifications">Калі гучыць апавяшчэнне</string>
+    <string name="brink_playback_player_display">Дысплей плэера</string>
+    <string name="brink_playback_podcast_scope">Гэты падкаст</string>
+    <string name="brink_playback_resume">Перамотка назад пасля паўзы</string>
+    <string name="brink_playback_resume_help">Прайграйце невялікую колькасць аўдыя пасля паўзы на 5 хвілін або больш.</string>
+    <string name="brink_playback_resume_rewind">Перамотка назад пры аднаўленні</string>
+    <string name="brink_playback_seconds">%1$d сек</string>
+    <string name="brink_playback_start_resume">Запуск і аднаўленне</string>
+    <string name="brink_playback_using_audio_defaults">Выкарыстоўвае хуткасць прыкладання, абрэзку цішыні і ўзмацненне голасу.</string>
+    <string name="brink_playback_using_skip_defaults">Праграма па змаўчанні: назад %1$d с, наперад %2$d с.</string>
+    <string name="brink_player_classic">Класіка</string>
+    <string name="brink_player_classic_description">Плаваючы міні-плэер над панэллю навігацыі.</string>
+    <string name="brink_player_episode_notes">Ноты эпізодаў</string>
+    <string name="brink_player_episode_video">Відэа эпізоду</string>
+    <string name="brink_player_move_earlier">Перамясціце %1$s раней</string>
+    <string name="brink_player_move_later">Перанясіце %1$s пазней</string>
+    <string name="brink_player_move_to_top_of_more">Перамясціце %1$s у верх меню \"Дадаткова\".</string>
+    <string name="brink_player_position">Пазіцыя прайгравання</string>
+    <string name="brink_player_prioritize_more_actions">Расстаўце прыярытэт больш дзеянняў</string>
+    <string name="brink_player_prioritize_more_actions_hint">Выберыце, якія ярлыкі з\'явяцца першымі ў Больш.</string>
+    <string name="brink_player_speed_description">Хуткасць прайгравання, %1$s раз</string>
+    <string name="brink_player_strip">Стрып для плэера</string>
+    <string name="brink_player_strip_description">Замацаваны пад панэллю навігацыі ў кампактнай партрэтнай кампаноўцы.</string>
+    <string name="brink_podcast_settings_alerts">Абвесткі аб новых серыях</string>
+    <string name="brink_podcast_settings_archive_rules">Якія серыі заархіваваць</string>
+    <string name="brink_podcast_settings_archive_summary">Схаваць прайграныя або старыя серыі</string>
+    <string name="brink_podcast_settings_custom_list">Наладзьце спіс серый</string>
+    <string name="brink_podcast_settings_display_summary">Сартуйце і групуйце эпізоды</string>
+    <string name="brink_podcast_settings_downloads_summary">Аўтаматычныя спампоўкі і ліміты серый</string>
+    <string name="brink_podcast_settings_episode_list">Спіс эпізодаў</string>
+    <string name="brink_podcast_settings_list_defaults">Праграма па змаўчанні: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Дадаць ярлык падкаста</string>
+    <string name="brink_podcast_settings_pin_summary">Адкрыйце гэты падкаст з галоўнага экрана</string>
+    <string name="brink_podcast_settings_playback_summary">Хуткасць, гук і пропуск</string>
+    <string name="brink_podcast_settings_playlists_summary">Уключыце гэты падкаст у разумныя спісы прайгравання</string>
+    <string name="brink_podcast_settings_priority">Прыярытэт на Home</string>
+    <string name="brink_podcast_settings_queue_summary">Дадайце новыя эпізоды ў \"Наступнае\".</string>
+    <string name="brink_podcast_settings_sort_group">Сартаванне і групоўка</string>
+    <string name="brink_podcast_settings_title">Налады падкаста</string>
+    <string name="brink_preview_show">Папярэдні прагляд шоу</string>
+    <string name="brink_profile_choose_photo">Выберыце фота</string>
+    <string name="brink_profile_edit_photo">Рэдагаваць фота профілю</string>
+    <string name="brink_profile_listened_for">Вы праслухалі</string>
+    <string name="brink_profile_photo_failed">Не ўдалося захаваць фота профілю. Паўтарыце спробу з фота з вашай бібліятэкі.</string>
+    <string name="brink_profile_photo_picker_failed">Не ўдалося адкрыць сродак выбару фота. Паспрабуйце яшчэ раз.</string>
+    <string name="brink_profile_remove_photo">Выдаліць фота</string>
+    <string name="brink_profile_system_notifications">Сістэмныя апавяшчэнні</string>
+    <string name="brink_profile_theme">Светлы і цёмны рэжым</string>
+    <string name="brink_profile_view_stats">Праглядзіце статыстыку праслухоўвання</string>
+    <string name="brink_publisher_ad_skip">Прапусціць аб\'яву, пазначаную выдаўцом</string>
+    <string name="brink_publisher_ad_undo">Адмяніць пропуск рэкламы</string>
+    <string name="brink_queue_hide_search">Схаваць пошук</string>
+    <string name="brink_queue_history_add_missing">Дадайце адсутныя эпізоды</string>
+    <string name="brink_queue_history_replace">Замяніць на наступны</string>
+    <string name="brink_queue_history_replace_description">Захаваныя серыі заменяць чакаючыя серыі. Ваш прайграваны эпізод застаецца на месцы.</string>
+    <string name="brink_queue_history_replace_title">Замяніць чаргу \"Наступны\"?</string>
+    <string name="brink_queue_open_inbox">Адкрыць Уваходныя</string>
+    <string name="brink_queue_play_time">Гуляць · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s засталося</string>
+    <string name="brink_queue_search">Шукаць далей</string>
+    <string name="brink_queue_search_count">%1$d з %2$d эпізодаў супадаюць</string>
+    <string name="brink_queue_search_failed">Не атрымалася выканаць пошук</string>
+    <string name="brink_queue_search_hint">Шоў, эпізод або нататка</string>
+    <string name="brink_queue_searching">Пошук далей...</string>
+    <string name="brink_queue_time_known">%1$s · %2$s вядомы</string>
+    <string name="brink_queue_time_left">%1$s · %2$s злева</string>
+    <string name="brink_search_bookmarks">Пошук па закладках</string>
+    <string name="brink_search_collection">Пошук серый</string>
+    <string name="brink_search_downloads">Пошук загрузак</string>
+    <string name="brink_search_languages">Пошук моў</string>
+    <string name="brink_search_settings">Налады пошуку</string>
+    <string name="brink_select_shown">Выберыце паказанае</string>
+    <string name="brink_settings_home_sections">Хатнія раздзелы</string>
+    <string name="brink_settings_update_preferences">Абнавіць параметры</string>
+    <string name="brink_show_listened">%1$s з %2$s слухалі</string>
+    <string name="brink_show_listened_unknown_duration">%1$s слухаў</string>
+    <string name="brink_sleep_timer_notification">Brink таймер сну</string>
+    <string name="brink_sleep_timer_remaining">Засталося часу</string>
+    <string name="brink_stats_all_time">Увесь час</string>
+    <string name="brink_stats_load_failed">Не ўдалося загрузіць статыстыку праслухоўвання.</string>
+    <string name="brink_stats_since">З %1$s</string>
+    <string name="brink_stats_this_year">Гэты год</string>
+    <string name="brink_strip_loading">Загрузка прайгравання</string>
+    <string name="brink_strip_more_actions">Больш дзеянняў прайгравання</string>
+    <string name="brink_strip_open_player">Адкрыць плэер для %1$s</string>
+    <string name="brink_strip_skip_back">Назад %1$d секунда</string>
+    <string name="brink_strip_skip_forward">Уперад %1$d секунда</string>
+    <string name="brink_strip_timer_off">Таймер выключаны</string>
+    <string name="brink_strip_timer_on">Таймер уключаны</string>
+    <string name="brink_sync_checking">Праверка Google Drive вашай бібліятэкі…</string>
+    <string name="brink_sync_continue_offline">Працягвайце, пакуль чакаецца сінхранізацыя</string>
+    <string name="brink_sync_failed">Не ўдалося завяршыць сінхранізацыю Google. Ваша мясцовая бібліятэка захавана на гэтым тэлефоне.</string>
+    <string name="brink_sync_no_backup">У гэтым уліковым запісе Google пакуль няма захаванай бібліятэкі</string>
+    <string name="brink_sync_now">Сінхранізаваць зараз</string>
+    <string name="brink_sync_off">Сінхранізацыя бібліятэкі Google выключана</string>
+    <string name="brink_sync_reconnect">Увайдзіце яшчэ раз, каб аднавіць сінхранізацыю Google</string>
+    <string name="brink_sync_restored">Бібліятэка адноўлена з Google Drive</string>
+    <string name="brink_sync_saved">Бібліятэка сінхранізавана</string>
+    <string name="brink_sync_title">Сінхранізацыя бібліятэкі Google</string>
+    <string name="brink_sync_waiting">Ёсць змены, якія чакаюць сінхранізацыі</string>
+    <string name="brink_sync_wifi">Чаканне Wi-Fi для сінхранізацыі вашай бібліятэкі</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 дзён таму</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Уласная калекцыя</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Ціхае апавяшчэнне, пакуль Brink правярае падкасты. Патрабуецца дазвол апавяшчэнняў.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Шоў можа знаходзіцца ў адной папцы.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Аб</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Улічвайце хуткасць прайгравання ў часе, які застаўся гульца</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Дзеянні</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Дадайце закладку, каб вярнуцца да дакладнай пазнакі часу або захаваць нататку.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Дадайце серыі ў Up Next з іх меню.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Дадайце будучыя выпускі з выбраных падкастаў. Існуючыя эпізоды не дадаюцца, калі вы ўключыце правіла.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Дадайце імпартаваныя файлы ў Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Дадаць новыя эпізоды</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Дадайце элементы кіравання прайграваннем і прамыя маршруты ў сваю бібліятэку.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Дадаць шоу на галоўны экран</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Дадаць у канец Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Дадаць у плэйліст</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Дадаць у чаргу</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Адрэгулюйце пакінуты час</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Пашыраны</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Праз 24 гадзіны. Захоўвае ручныя копіі, лайкі, закладкі і наступнае.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Праз 24 гадзіны. Захоўвае ручныя спампоўкі, лайкі, закладкі і серыі ў Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Усе</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Усе наступныя шоу</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Усе падкасты</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Дазволіць аўтаматычны архіў для ўключэння серый, якія вам спадабаліся</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Правілы дазволу фонавай загрузкі</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Ужо выкарыстоўваеце Brink? Аднавіце сваю бібліятэку</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Таксама скіньце налады карыстальніцкага спісу эпізодаў пры змене значэння па змаўчанні</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Заўсёды паказвайце Up Next у цёмных колерах</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Пусты выбар уключае ўсе паказы, за якімі ідзеце.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Дадатковы напамін на гэтым тэлефоне; дастаўка можа быць адкладзена Android элементамі кіравання батарэяй.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Любая тэчка</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">дадатак</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Значок праграмы</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Мова праграмы</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Версія праграмы, прылада, налады і апошні журнал праграм. Няма падкастаў і гісторыі праслухоўвання.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Знешні выгляд</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Прымяняецца да падкастаў без карыстальніцкіх налад</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Прымяняецца да аўтаматычных загрузак</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Прымяняецца да новых загрузак уручную</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Прымяняецца да медыяапавяшчэнняў, экрана блакіроўкі і Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Ужыць</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Прымяніць змены да</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Прымяніць да існуючых падкастаў</string>
+    <string name="brink_ui_archive_534112" formatted="false">Архіў…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Архіў</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Заархіваваць усе прайграныя серыі…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Архіў і захаванне</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Архіўны эпізод?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Архіў хавае эпізоды і выдаляе пазасеткавыя копіі. Гісторыя праслухоўвання і захаваныя моманты застаюцца.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Архіў неактыўных эпізодаў</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Архіў прайграных серый</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Архіўныя эпізоды схаваны з вашай стужкі. Аўтаномныя копіі і незавершаныя запісы ў чарзе выдаляюцца; гісторыя праслухоўвання, лайкі і закладкі захоўваюцца.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Архівуе эпізод, які прайграваецца, і прайграе наступны</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Арганізаваць індывідуальны заказ…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Ілюстрацыі і элементы кіравання прайграваннем</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Мастацтва на экране блакіроўкі</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Спытаць перад прайграваннем серыі, якая не спампавана</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Аўдыя- і відэакліпы ствараюцца на гэтым тэлефоне і могуць заняць некаторы час для патокавых серый.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Аўдыё эфекты</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Гук мякка згасае на працягу апошніх пяці секунд.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Ліміт аўтаматычнага дадання</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Аўтаматычны архіў</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Аўтаматычная загрузка</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Аўтаматычны архіў захоўвае бягучы эпізод, наступнае і закладкі. Адноўленыя эпізоды абаронены ад ліміту серый.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Аўтаматычнае рэзервовае капіраванне выкарыстоўвае нелімітаванае злучэнне</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Аўтаматычнае рэзервовае капіраванне спыніцца. Вашы існуючыя рэзервовыя копіі ў воблаку і лакальная бібліятэка будуць захаваны.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Аўтаматычны ліміт загрузкі на шоу</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Аўтаматычныя загрузкі</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Аўтаматычныя загрузкі толькі на Wi-Fi.</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Аўтаматычнае рэзервовае капіраванне Drive спыніцца на гэтым тэлефоне. Ваша бібліятэка тут і вашы рэзервовыя копіі ў Google Drive захоўваюцца.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Аўтаматычная загрузка плэйлістоў</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Не атрымалася загрузіць налады аўтаматычнай чаргі.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Аўтаматычныя правілы захоўваюць бягучы эпізод, наступнае і закладкі. Эпізоды, якія спадабаліся, захоўваюцца, калі гэта не ўключана вышэй. Разархіваванне аднаўляе бачнасць без паўторнай загрузкі.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Аўтаматычна далей</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Аўтаматычныя падкасты Up Next</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Аўтаматычная праца чакае дастатковага зараду батарэі і памяці. Android можа затрымаць яго. Кэш струменевай перадачы з\'яўляецца часовым; выкарыстоўвайце Спампаваць для захаванай пазасеткавай копіі.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Аўтаматычна сачыце за падкастам, калі вы прайграваеце адзін з яго эпізодаў</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Аўтазапуск</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Даступныя выпускі шоу, за якімі вы сочыце.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Назад</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Назад да прайгравальніка</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Назад да спісаў прайгравання</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Вярнуцца да гісторыі чаргі</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Вярнуцца да налад</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Вярнуцца да налад</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Вярнуцца да вітання</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Аўтаматычнае рэзервовае капіраванне</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Рэзервовае капіраванне</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Значкі</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Час спаць</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Элементы кіравання часам сну недаступныя, пакуль ваша бібліятэка загружаецца або аднаўляецца.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Гук пацверджання закладкі</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Нататка ў закладкі</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Закладкі</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink зноў спампоўвае кожны захаваны эпізод у новае месца і выдаляе старую копію. Эпізоды трансліруюцца, пакуль не скончыцца іх новая копія.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink за Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink не мае ўліковых запісаў, рэкламы, аналітыкі або адсочвання. Ваша бібліятэка, гісторыя праслухоўвання і статыстыка застаюцца на гэтым тэлефоне;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink застаецца чорным, белым і шэрым; творы мастацтва забяспечваюць колер.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink сайт</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Кэшаваць увесь эпізод падчас трансляцыі</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Адмяніць</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Адмяніць эпізод</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Подпіс (неабавязкова)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Фармат карты і відэа</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Картка, QR або кліп</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Змяніць таймер</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Змены прымяняюцца да гэтага падкаста</string>
+    <string name="brink_ui_chapters_983137" formatted="false">раздзелы</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Праверце наяўнасць новых серый на наяўнасць абвестак, аўтаматычных наступных і загрузак. Адкрыццё шоу заўсёды абнаўляе яго.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Выберыце рэзервовую копію Brink Android.</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Выберыце калекцыю з бібліятэкі.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Выберыце новую працягласць або канцоўку</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Выберыце перадусталёўку або ўсталюйце ўласны зваротны адлік.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Выберыце тэчку</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Выберыце, як зноў пачынаць час сну.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Выберыце, наколькі далёка гулец скача назад і наперад.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Выберыце інтэрвалы для гэтага падкаста</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Абярыце файл OPML.</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Выберыце падкасты</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Выберыце цэтлікі і іх парадак. Іншыя застаюцца пад Больш.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Выбірайце шоу</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Выбірайце шоу з іх налад шоу. Існуючыя спампоўкі захоўваюцца пры змене гэтага ліміту.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Выберыце кнопку галоўнага радка і правядзіце пальцам па першай чарзе. Відавочнае прайграванне і дзеянні ў чарзе застаюцца ў раздзеле \"Дадаткова\".</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Выберыце гук і вібрацыю новага эпізоду ў наладах Android.</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Выберыце тэмы, каб персаналізаваць адкрыццё</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Выберыце да 100 падкастаў. Атрымальнікі могуць імпартаваць гэты OPML файл; ён змяшчае спасылкі на стужку і не мае гісторыі праслухоўвання.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Выберыце да трох кнопак у апавяшчэннях аб новых серыях.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Выберыце, дзе з\'яўляцца будучыя выпускі гэтага падкаста.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Выберыце, якія разумныя спісы прайгравання ўключаюць эпізоды гэтага шоу.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Ачысціць прайграныя аўтаматычныя спампоўкі</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Ясна</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Ачысціць усё</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Ачысціць кэш ілюстрацыі</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Ачысціць пошук па закладках</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Ачысціць гісторыю</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Ачысціць гісторыю чаргі</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Ачысціць гісторыю чаргі?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Ачысціць апошнія пошукі?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Выразны пошук</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Ачысціць кэш струменевай перадачы</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Ачысціць пошук расшыфроўкі</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Ачысціць далей</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Ачысціць далей?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Зачыніць закладкі</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Зачыніць прайгравальнік</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Зачыніць пошук</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Зачыніць выбар</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Закрыць паказ закладак</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Колер</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Кампактны віджэт плэера</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Падключыць Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Працягнуць</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Працягвайце слухаць</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Працягнуць бягучы эпізод</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Бесперапыннае прайграванне</string>
+    <string name="brink_ui_create_475949" formatted="false">Ствараць</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Спачатку стварыце тэчку ў бібліятэцы.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Спачатку стварыце спіс прайгравання ўручную ў бібліятэцы.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Стварыць і дадаць</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Стварыць кліп</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Бягучы раздзел</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Актуальны эпізод</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Бягучы таймер</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Карыстальніцкія медыя-дзеянні</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Індывідуальны заказ</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Карыстальніцкае прайграванне</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Карыстальніцкія інтэрвалы пропуску</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Напамін пра штодзённае праслухоўванне</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Прыкладна праз 15 хвілін пасля змяненняў плюс штодня, калі Android дазваляе фонавую працу</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Далей</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Выкарыстанне дадзеных</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Выдаліць спампоўкі па стане праслухоўвання</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Выдаліць загрузкі, якія ёсць</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Выдаліць</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Выдаліць файлы пасля гульні</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Выдаліць тэчку</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Выдаліць гэты файл?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Мова прылады</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Адключыцца</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Адключыць Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Адключыць Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Адкрыйце для сябе і пошук вобласці</string>
+    <string name="brink_ui_display_34e108" formatted="false">Дысплей</string>
+    <string name="brink_ui_done_11a676" formatted="false">Гатова</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Спампаваць усе…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Спампаваць</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Спампуйце апошнюю серыю пры падпісцы</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Ліміт загрузкі</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Спампаваць новыя серыі</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Спампаваць зараз · дазволіць мабільную перадачу дадзеных</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Аўтаматычная загрузка плэйлістоў</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Спампуйце падкаст і вокладку эпізоду яшчэ раз</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Спампаваць Up Next аўтаматычна</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Спампуйце далей</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Спампоўваць пры выкананні</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Загрузкі</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Спампоўкі па мабільных дадзеных</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Ярлык спампоўкі</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Працягласць</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Парады працягласці ўлічваюць ужо праслуханы час.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Рэдагаваць імя</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Скончыць прайграванне</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Эпізод дзеянняў</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Канцоўкі эпізодаў і раздзелаў</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Дэталі эпізоду</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Ліміт эпізодаў</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Спасылка на эпізод</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Спісы эпізодаў</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Ноты эпізодаў</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Не ўдалося загрузіць нататкі да выпуску. Ваша захаваная бібліятэка не зменена.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Кнопка радка эпізодаў</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Эпізод недаступны</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Эпізод недаступны ў гэтай бібліятэцы. Ваша метка часу і нататка захоўваюцца.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Эпізоды</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Эпізоды з усіх падкастаў</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Эпізоды абнаўляюцца аўтаматычна па меры змены вашай бібліятэкі.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Разгарніце прайгравальнік, калі вы выбіраеце эпізод</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Экспарт і рэзервовае капіраванне</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Экспарт файла рэзервовай копіі</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Зваротная сувязь</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Адчуйце выбар, прайграванне і захаваныя моманты</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Праверка файла</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Знайдзіце падкаст, на які падпісаны</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Знайдзіце завершаныя файлы і аднавіце пазасеткавыя спасылкі</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Знайдзіце ў стэнаграме</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Знайдзіце падкасты</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Знаходзіць завершаныя файлы падкастаў і аднаўляе іх пазасеткавыя спасылкі. Аўдыё захоўваецца на гэтай прыладзе; нічога не спампоўваецца і не выдаляецца.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Скончыце гэты эпізод і прайграйце наступны ў Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Выправіць загрузкі</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Імя тэчкі</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Папкі</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Выконвайце</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Сачыце за падкастам, каб бачыць яго выпускі ў сваёй паштовай скрыні.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Сачыце за шоу, каб дадаць яго ў гэту тэчку.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Сачыце за стужкай RSS.</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Сачыце за кожным падкастам у экспартаваным файле падпіскі</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Сачыце за прайграваннем</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Сачыце за шоу, якія вы гуляеце</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Шоу, за якім вы сочыце, лайкі, Up Next, плэйлісты, закладкі, ход праслухоўвання, профіль і налады. Аўдыязагрузкі і імпартаваныя аўдыяфайлы застаюцца на вашым тэлефоне. Рэзервовыя копіі - гэта прыватныя даныя праграмы ў вашым Google Drive; яны не сінхранізуюцца з iCloud і не аб\'ядноўваюць змены паміж прыладамі.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Пасля</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Атрымлівайце апавяшчэнне, калі гэта шоу выпускае эпізод</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Ідзі паказваць</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive рэзервовыя копіі і партатыўныя файлы аднаўлення</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Групавыя эпізоды</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Група незарэгістраваных шоу, якія маюць агульную катэгорыю. Нічога не зменіцца, пакуль вы не створыце папку.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Кіраўніцтва і кантактная інфармацыя</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Тактыльная зваротная сувязь</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Узніклі праблемы?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Элементы кіравання навушнікамі</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Дапамога</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Дапамога ў Інтэрнэце</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Схаваць апавяшчэнне пры прыпыненні</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Схавайце выбраныя эпізоды, выдаліце ​​іх пазасеткавыя копіі і выдаліце ​​іх з Up Next. Бягучы эпізод захаваны. Лайкі, закладкі і гісторыя праслухоўвання захоўваюцца. Разархіваванне не спампоўвае зноў.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Схавайце гэты эпізод і выдаліце ​​яго спампоўку і запіс у чаканні наступнага. Статус праслухоўвання, лайкі і закладкі захоўваюцца. Бягучы эпізод захаваны.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Схавайце гэты эпізод, выдаліце ​​яго пазасеткавую копію і выдаліце ​​яго з праграмы \"Далей\". Бягучы эпізод захаваны. Лайкі, закладкі і гісторыя праслухоўвання захоўваюцца.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Гісторыя</string>
+    <string name="brink_ui_home_3a7869" formatted="false">дадому</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Галоўны экран</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Як Brink апрацоўвае вашу інфармацыю</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Імпарт</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Імпарт аўдыё</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Імпарт з іншай праграмы</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Імпартаваць файл OPML.</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Імпарт OPML па спасылцы</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Імпартаваць спіс падкастаў</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Імпарт падкастаў</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">У рабоце</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Уключыць архіўныя эпізоды</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Па змаўчанні ўключыць архіўныя эпізоды ў спіс эпізодаў кожнага шоу</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Уключыце ўпадабаныя эпізоды</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Уключыць прайграваныя эпізоды пры праглядзе серый шоу ў Android Auto або Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Успадкуе стандартны парадак сартавання і групоўку</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Інтэлектуальнае аднаўленне прайгравання</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Інтарэсы</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Увядзенне, заключэнне і рэзюмэ</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Захоўвайце копію бягучага эпізоду і Up Next як спіс прайгравання. Сам Up Next не мяняецца.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Захаваць копію файла</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Захаваць апошнія серыі</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Утрымліваць экран у рэжыме сну</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Захоўвайце пазіцыю праслухоўвання гэтай серыі</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Захавай гэты момант</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Трымайце сваю бібліятэку пры сабе</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Апошнія 30 дзён</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Апошняе паспяховае рэзервовае капіраванне</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Макет</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Пакіньце водгук у Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Хай хто-небудзь адсканіруе гэты эпізод</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Рэзервовае капіраванне бібліятэкі</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Бібліятэка</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Ліцэнзіі і паведамленні для праграмнага забеспячэння з адкрытым зыходным кодам, уключаныя ў Brink. Уключаныя зыходныя файлы даступныя ніжэй.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Ліцэнзіі і пацвярджэнні крыніц</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Як выбраны</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Толькі спадабаліся серыі</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Ліміт на шоу</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Назва спісу</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Праслухайце некалькі серый, і вашы лепшыя шоу з\'явяцца тут.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Прыслухаўся</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Час напамінку праслухоўвання</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Час праслухоўвання ўключае гісторыю праслухоўвання гэтага тэлефона. Захаваны час адлічваецца з моманту пачатку статыстыкі. Статыстыка не з\'яўляецца часткай рэзервовых копій.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Агульная колькасць праслухоўванняў, зэканомлены час і ваш гадавы вынік пачынаюцца з нуля. Гісторыя праслухоўвання захоўваецца.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Загрузіць больш падкастаў</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Загрузка раздзелаў...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Загрузка стэнаграмы выдаўца…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Складзіце спіс прайгравання ўручную або выкарыстоўвайце правілы, каб падтрымліваць яго ў актуальным стане.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Зрабіце ціхія галасы лягчэй пачуць</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Зрабіце цішэйшыя галасы лягчэй пачуць</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Кіраваць загрузкамі</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Ручная ачыстка</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ручная спампоўка выкарыстоўвае наладу мабільнай перадачы дадзеных вышэй</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Пры спампоўках уручную выкарыстоўваецца налада мабільнай перадачы даных у раздзеле \"Сховішча і выкарыстанне даных\".</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Пазначыць як сыгранае</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Марк гуляў</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Пазначыць негуляным</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Макс хвілін</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Парадак дзеянняў СМІ</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Мін хвілін</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Больш дзеянняў</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">больш</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Больш месца для інфармацыі аб серыях</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Большасць праграм для падкастаў могуць экспартаваць файл OPML са спісам шоу, за якімі вы сочыце. Brink сочыць за кожным шоу ў ім.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Рухайцеся</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Рухайцеся раней</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Перамясціць існуючыя спампоўкі</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Пераязджайце пазней</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Перасоўванне паказвае ўверх ці ўніз. Да канца далучаюцца новыя шоу.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Перамяшчэнне шоу сюды выдаляе яго з папярэдняй папкі.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Імя</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Родны матэрыял 3 Экспрэсіўны · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Дзеянні новых эпізодаў</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Новыя эпізоды</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Новая тэчка</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Новы плэйліст</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Новыя выпускі</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Навейшы</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Нядаўна імпартаванае аўдыя далучаецца да канца вашай чаргі</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Навіны і дапамога</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Кнопка \"Далей\".</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Наступны эпізод</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Няма раздзелаў</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Няма адпаведных серый.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Няма адпаведных закладак</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Няма адпаведнага тэксту</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Няма стэнаграмы выдавецтва</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Змены ў чарзе пакуль не захаваны</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Няма чытэльнай стэнаграмы</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Няма вынікаў</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Няма</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Не цяпер</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Тут яшчэ нічога няма</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Апавяшчэнні</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Апавяшчэнні і элементы кіравання мультымедыя</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Зараз іграе</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">праслухоўвання</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Выключана, не спыняе загрузку серый, якія вам спадабаліся</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Аўтаномнае праслухоўванне</string>
+    <string name="brink_ui_older_03281c" formatted="false">Старэйшы</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Вынікі онлайн недаступныя</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Толькі на Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Выдаляе толькі захаваныя здымкі; ваша бягучая чарга застаецца нязменнай.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Толькі падчас зарадкі</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Адкрытыя серыі, захаваныя на гэтай прыладзе</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Адкрыць бібліятэку</string>
+    <string name="brink_ui_open_player" formatted="false">Адкрыты прайгравальнік</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Адкрыць прайгравальнік, калі пачнецца прайграванне</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Ліцэнзіі з адкрытым зыходным кодам</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Адкрыйце далей</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Пачатковы эпізод…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Адкрываецца ў дадзены момант у Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Дадаткова. Brink не мае сервераў: ваш уліковы запіс застаецца на гэтым тэлефоне, а рэзервовыя копіі захоўваюцца толькі ў прыватнай папцы на вашым Дыску.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Парадак</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Устаўце вэб-адрас, які абслугоўвае файл OPML.</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Паўза</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Зноў персаналізуйце</string>
+    <string name="brink_ui_play_436e61" formatted="false">гуляць</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Прайграйце кароткі сігнал, калі закладка для навушнікаў захавана</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Прайграць эпізод</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Гуляць апошнім</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Гуляйце апошняе</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Гуляць далей</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Прайграванне апавяшчэнняў</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Прайграць далей пры націску</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Прайграванне відэа як аўдыя</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Прайграванне</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Прайграванне зменена. Паспрабуйце зноў адкрыць гэтыя дзеянні.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Прайграванне, загрузкі і налады</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Праблемы з прайграваннем</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Налады прайгравання недаступныя, пакуль ваша бібліятэка загружаецца або аднаўляецца.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Налады прайгравання</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Хуткасць прайгравання</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Прайграванне спыняецца аўтаматычна, калі гэты таймер скончыцца.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Гуляў</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Гулец</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Ярлыкі плэера</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Назва плэйліста</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Плэйлісты</string>
+    <string name="brink_ui_podcast_show" formatted="false">Падкаст-шоў</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Аддаць перавагу гэтаму падкасту ў Галоўнай каруселі</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Папярэдні прагляд</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Кнопкі «Папярэдняя» і «Наступная» на навушніках, аўтамабілях і прыладах Bluetooth.</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Папярэдняя і наступная каманды прымяняюцца да кожнага падкаста, уключаючы прылады Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Кнопка \"Назад\".</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Аддавайце прыярытэт дакладнасці пошуку</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Прыярытэтнае шоу</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Прыватнасць</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Палітыка прыватнасці</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Профіль</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Спасылка на выдаўца і спасылка Brink.</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Выдавецкая сетка</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR код</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Гісторыя чаргі</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Не атрымалася загрузіць гісторыю чаргі. Ваша бягучая чарга не змянілася.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Парадак чаргі</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Ацэнка Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Апошнія змены</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Апошнія пошукі</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Рэкамендавана гэтым шоу</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Запішыце падрабязную статыстыку праслухоўвання</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Запіс</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Аднавіць папярэднюю бібліятэку</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Абнавіць</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Абнавіць усе ілюстрацыі</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Абнавіць</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Абнавіць падкасты ў фонавым рэжыме</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Абнавіць шоу</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Абнавіць шоу</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Абнавіце, каб праверыць гэты ўліковы запіс на наяўнасць захаваных Brink бібліятэк.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Час напамінку</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Выдаліць спампоўкі</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Выдаліць спампоўкі…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Выдаліць кожны эпізод чакання. Эпізод, які прайграваецца, захоўваецца, а гісторыя чаргі захоўвае копію.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Выдаліць з наступнага</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Выдаліце ​​імпартаваны аўдыяпасля прайгравання да канца</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Выдаліць выбраныя спампоўкі?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Выдаліць медыяапавяшчэнне падчас прыпынення прайгравання</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Перайменаваць файл</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Перайменаваць спіс прайгравання</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Змяняе парадак чакаючых серый, захоўваючы бягучы эпізод і стан прайгравання. Роўныя або невядомыя значэнні захоўваюць свой парадак у чарзе.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Паўтарыце прывітанне і наладжванне тэмы</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Замяніць наступным?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Скінуць</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Скінуць статыстыку праслухоўвання?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Скід па змаўчанні</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Параметры перазапуску</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Перазапусціць папярэдні таймер</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Аднавіць рэзервовую копію бібліятэкі</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Аднавіць файл рэзервовай копіі</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Аднавіць з Дыска</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Аднавіць бібліятэку</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Аднавіць чаргу</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Аднавіце сваю бібліятэку</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Аднаўленне вашай бібліятэкі…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Узнавіць праслухоўванне</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Узнавіць праслухоўванне</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Працягнуць перамотку назад</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Утрыманне</string>
+    <string name="brink_ui_retry_942087" formatted="false">Паўтарыць</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Паўтарыць падрабязнасці эпізоду</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Паўтарыце загрузку серый</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Паўтарыце пошук у Інтэрнэце</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Паўтарыце прайграванне</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Пераматаць на 10 секунд пасля 5-хвіліннай паўзы, на 15 секунд пасля гадзіны і на 30 секунд пасля сутак</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Перамотка назад на 5 секунд пасля паўзы больш за 30 секунд</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS корм</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Захаваць</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Захавайце копію</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Захаваць як плэйліст</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Захаваць новыя спампоўкі ў</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Захоўвайце новыя выпускі аўтаматычна. Існуючыя эпізоды застаюцца такімі, якія ёсць.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Захоўвайце серыі ў чарзе для праслухоўвання ў аўтаномным рэжыме</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Захоўвайце апошнюю серыю, калі будзеце сачыць за шоу</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Захоўвайце апошнюю серыю, калі будзеце сачыць за серыялам</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Захоўвайце астатнюю частку трансляванага эпізоду ў часовае сховішча для больш гладкага праслухоўвання. Выкарыстоўвае Wi-Fi, калі спампоўка мабільнай перадачы дадзеных не ўключана.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Захавайце на свой Google Drive і аднаўляйце пры змене тэлефона Android. Brink захоўвае тры апошнія рэзервовыя копіі.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Захаваныя спампоўкі застаюцца на гэтай прыладзе. Кэш струменевай перадачы з\'яўляецца часовым.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Выратаваны момант</string>
+    <string name="brink_ui_search_49c266" formatted="false">Пошук</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Пошук тэчак</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Шукайце жывыя падкасты і сваю бібліятэку</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Шукайце нататкі, урыўкі ці эпізоды</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Пошук паказвае</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Пошук, каб знайсці больш папак.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Шукайце больш шоу.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Шукайце свае падкасты</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Выберыце</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Выберыце эпізод</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Выберыце паказанае (да 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Налады</string>
+    <string name="brink_ui_share_29887a" formatted="false">падзяліцца</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Абагуліць аўдыя</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Агульная карта</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Падзяліцеся дыягностыкай</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Падзяліцца эпізодам</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Абагуліць папку падкастаў</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Падзяліцца спасылкай</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Абагуліць спіс падкастаў</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Падзяліцеся кодам QR.</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Падзяліцеся відэа</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Скароціце паўзы і зрабіце так, каб цішэйшыя галасы было лягчэй пачуць.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Скароціце маўклівыя паўзы падчас праслухоўвання</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Паказаць такія дзеянні, як хуткасць і Пазначыць як прайграныя побач з элементамі кіравання прайграваннем</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Паказаць у архіве</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Паказаць архіўныя эпізоды</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Паказваць вокладку серыі ў медыяапавяшчэнні, на экране блакіроўкі і на дысплеі аўтамабіля. Ужываецца з наступнага эпізоду.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Шоў, вядучы, госць або тэма</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Паказаць больш падкастаў</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Паказаць на плэеры</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Паказаць прайграныя эпізоды ў машыне</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Паказаць ход абнаўлення</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Паказаць налады</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Паказаць пераход назад і наперад. Выключыце, каб замест гэтага паказваць папярэднюю і наступную серыі.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Выйсці</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Выйсці з Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Уваход праз Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Прапусціць назад</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Кнопкі пропуску</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Прапусціць элементы кіравання</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Прапусціце дэкадаванне відэа ў відэападкастах, каб зэканоміць трафік і акумулятар</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Прапусціць наперад</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Прапусціць уступ</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Прапусціць выхад</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Прапусціць цішыню</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Больш павольны, але дакладны пошук у некаторых файлах MP3. Прымяняецца да наступнага загружанага эпізоду.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Разумныя плэйлісты</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Здымкі захоўваюцца перад змяненнем чаргі. Аднаўленне замяняе наступны, захоўваючы бягучы эпізод і стан яго прайгравання.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Некаторыя файлы не могуць быць правераны як поўныя. Іх захавалі без зменаў.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Сартаваць эпізоды</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Гук і вібрацыя</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Хуткасць і гукавыя эфекты</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Хуткасць і гукавыя эфекты можна наладзіць для кожнага падкаста.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Хуткасць і эфекты</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Квадрат, сюжэт або пейзаж</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Пачаць з бягучай пазіцыі</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Пачні слухаць</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Крокі для Apple Podcasts, Spotify, Pocket Casts і іншых</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Спыніць і закрыць гэты эпізод. Up Next застаецца.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Спыніцеся на натуральны перапынак замест зададзенага часу.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Захоўванне</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Паток</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Трансляваць праз мабільную перадачу даных?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Прапанаваныя тэчкі</string>
+    <string name="brink_ui_support_be9194" formatted="false">Падтрымка</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">На гэтым пакуль усё</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Не атрымалася загрузіць серыю. Ваша бібліятэка не зменена.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Першыя два дзеянні з\'яўляюцца на экране апавяшчэнняў і блакіроўцы. Android Auto можа паказаць больш.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Эпізод, які прайграваецца, і \"Далей\" заўсёды захоўваюцца.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Выдавец не ўключыў нататкі да эпізодаў.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Стэнаграма выдаўца не ўтрымлівае чытанага тэксту. Нататкі да эпізодаў усё яшчэ даступныя.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Тэма</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Гэты эпізод больш не даступны ў вашай бібліятэцы.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Гэта вялікі спіс. Brink імпартуе па адным падкасце. Завершаныя падпіскі захоўваюцца, калі вы спыніцеся; паўторна адкрыць файл, каб паўтарыць незавершаныя запісы.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Гэты выдавец не дае стэнаграму ў сваёй стужцы. Вы ўсё яшчэ можаце прачытаць нататкі да эпізоду.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Гэты выдавец не ўключыў маркеры раздзелаў для гэтага эпізоду.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Гэта шоу</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Эканомлены час</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Адцяніце віджэты галоўнага экрана Brink сваімі колерамі шпалер</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Назва</string>
+    <string name="brink_ui_today_2b065c" formatted="false">сёння</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Лепшыя шоу гэтага года</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Адсочвайце зэканомлены час, штодзённае праслухоўванне і лепшыя шоу на гэтай прыладзе. Захаваны прагрэс і існуючая статыстыка захоўваюцца.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Расшыфроўка</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Не ўдалося загрузіць стэнаграму</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Урывак стэнаграмы</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Абрэзаць цішыню</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Паспрабуйце іншую перадачу, госця або тэму.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Выключыце, каб адкрыць дэталі серыі. Утрымлівайце радок, каб змяніць парадак у любым рэжыме.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Выключыце, каб паказаць вокладку падкаста</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Разархіваваць усе серыі</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Разархіваваць</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Неапілаваны</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">У адрозненне ад выбраных</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Негуляны</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Далей</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Далей</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Уверх Наступны заказ</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Уверх Далей</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Да пяці хвілін у выглядзе аўдыя, відэа, карты ці спасылкі</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Выкарыстоўвайце спасылку</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Выкарыстоўвайце максімум столькі ж, колькі мінімум.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Выкарыстоўваць налады праграмы па змаўчанні</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Выкарыстоўвайце налады праграмы па змаўчанні або выберыце правілы для гэтага шоу.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Выкарыстоўвайце розныя хуткасці і эфекты для гэтага падкаста</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Карыстайцеся бібліятэчным парадкам</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Выкарыстоўвайце свой апошні таймер для сну</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Выкарыстоўвае налады аўтаматычнай загрузкі сеткі і батарэі</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Узмацненне голасу</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Колеры шпалер для віджэтаў</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Папярэджвайце перад трансляцыяй па мабільнай перадачы даных</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Вэб-сайт</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Што захавана</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Што вылучылася?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Калі ліміт дасягнуты</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Калі Up Next скончыцца, працягвайце прайграваць наступны непрайграны эпізод з шоу, спісу прайгравання, спамповак або спісу \"Падабаецца\", які вы прайгравалі апошні раз</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Пакуль гучыць гук і Brink адкрыты</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">толькі Wi-Fi.</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Шырокі віджэт плэера</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Кампактны прайгравальнік</string>
+    <string name="brink_ui_widget_description" formatted="false">Працягвайце падкаст, прыпыняйце або прапускайце, не адкрываючы Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Элементы кіравання прайграваннем</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">З нотамі</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Працуем з Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Вы можаце закрыць гэты ліст, пакуль працягваецца праверка.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ваша бягучае прайграванне, Up Next, спампоўкі і гісторыя праслухоўвання застаюцца нязменнымі.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Вашы эпізоды, спампоўкі, закладкі і гісторыя праслухоўвання застаюцца ў бібліятэцы.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Шоу, эпізоды і спампоўкі, на якія вы падпісаліся, застаюцца ў вашай бібліятэцы. Разумныя спісы прайгравання, якія выкарыстоўваюць гэту папку, трэба спачатку адрэдагаваць.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Ваша паштовая скрыня</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ваша бібліятэка не можа загрузіцца. Вашы захаваныя моманты захоўваюцца.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Ваша бібліятэка захоўваецца на гэтай прыладзе. Захавайце рэзервовую копію ў Google Drive, каб аднавіць яе на іншым Android тэлефоне.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Ваша бібліятэка працуе ў аўтаномным рэжыме. Падключыцеся да Google Drive у Library Backup, каб захаваць копію для аднаўлення для іншага тэлефона Android.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Ваша імя</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Ваша наступнае добрае праслухоўванне пачынаецца тут</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Ваша папярэдняя чарга з\'яўляецца тут пасля выдалення, ачысткі, сартавання або замены эпізодаў.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Ваша чарга чыстая</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Тут з\'явяцца вашы захаваныя серыі.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Ваша гісторыя пошуку на гэтым тэлефоне будзе выдалена.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Вашы лепшыя шоу</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Вашы тэмы</string>
+    <string name="brink_youtube_empty">Для гэтай крыніцы няма пацверджаных відэа.</string>
+    <string name="brink_youtube_link_label">YouTube канал, спіс прайгравання або спасылка на відэа</string>
+    <string name="brink_youtube_lookup">Паглядзіце ўверх</string>
+    <string name="brink_youtube_open">Адкрыць у YouTube</string>
+    <string name="brink_youtube_open_link">Адкрыйце спасылку YouTube.</string>
+    <string name="brink_youtube_podcasts">Падкасты на YouTube</string>
+    <string name="brink_youtube_see_all">Глядзець усе</string>
+    <string name="brink_youtube_show_less">Паказваць менш</string>
+    <string name="brink_youtube_unavailable">Відэакаталог зараз недаступны.</string>
+</resources>

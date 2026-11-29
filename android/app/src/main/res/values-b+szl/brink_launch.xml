@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d rozdziałōw</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d tajlikōw</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d minut</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d dalszych przedstawiyń</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podkastōw</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Ôdśludź %d dalszych podcastōw</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Importuj %d podkastōw</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Wybierz jeszcze %d tymatōw</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Przejzdrzij %d podcastōw znojdziōnych w tym pliku.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d zdjyńć ekranu niy mogło być ôdczytane.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d tajlikōw</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Zamknij arkusz</string>
+    <string name="brink_apple_access_active">Brink+ prziwrōcōne</string>
+    <string name="brink_apple_access_check">Sprawdź Brink+ dostymp</string>
+    <string name="brink_apple_access_checking">Kōntrola Brink+...</string>
+    <string name="brink_apple_access_detail">Użyj tego samego kōnta Apple, jakigo używosz do zalogowanio sie do Brink na iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Niy znodło żodnego zakupu Brink+ dlo tego kōnta Apple. Na swojim iPhone ôtwōrz Brink, kej jeżeś zalogowany tym kōntym, i tyknij Restore Purchases w sztelōnkach Account. Potym sprawdź zaś tukej.</string>
+    <string name="brink_apple_access_sign_out">Wylogować sie z Apple w Brink</string>
+    <string name="brink_apple_access_title">Brink+ ôd iPhone</string>
+    <string name="brink_apple_access_reason">Używołeś Brink na iPhone? Zaloguj sie bez Apple, coby ôstawić sie Brink+ i przeniyść swoja bibliotyka.</string>
+    <string name="brink_apple_access_unavailable">Brink niy mōg sprawdzić twojigo zakupu. Sprōbuj jeszcze raz, kej jesz w internecie.</string>
+    <string name="brink_apple_check_sign_in">Sprawdź zalogowanie Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Sprawdź bibliotyka i Brink+</string>
+    <string name="brink_apple_checking_sign_in">Sprawdzanie logowanio Apple...</string>
+    <string name="brink_apple_sign_in">Zalogować sie ze Apple</string>
+    <string name="brink_apple_sign_in_expired">Twoje zalogowanie Brink wygasło. Zalogowaj sie zaś z Apple.</string>
+    <string name="brink_apple_sign_in_retry">Zalogowanie Apple niy skōńczyło sie. Proszōm sprōbować jeszcze raz.</string>
+    <string name="brink_apple_sign_in_unavailable">Zalogowanie Apple je teroz niedostympne. Proszōm sprōbować jeszcze raz.</string>
+    <string name="brink_apple_sign_in_waiting">Skōńcz zalogowanie sie z Apple we swojim przeglōndarzu, a potym wrōć do Brink.</string>
+    <string name="brink_apple_signed_in">Zalogowany z Apple</string>
+    <string name="brink_assistant_description">Znojdź tajliki w Brink, zarzōndzaj Up Next, zachowuj pobrania i zakładki, kōntroluj ôdtworzanie i ustaw czas spanio.</string>
+    <string name="brink_assistant_playback_channel">Zapytania ô ôdtworzynie</string>
+    <string name="brink_assistant_playback_message">Kliknij powiadōmiynie Brink, coby ôtworzyć tajlik, a potym naciśnij Ôdtworz.</string>
+    <string name="brink_assistant_playback_title">Ôtwarty tajlik w Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive utrzimuje prywatne kopije programōw, kere ôbserwujesz, like, Up Next, list ôdtworzynio, zakładek, postymp ôsłuchowanio i statystyki, twoj profil i preferyncyje. Notatki ôd tajlikōw wracajōm z kanału kożdego podcastu po prziwrōcyniu, a możesz zaś pobrać tajliki. Włōncz importowane kopije zapasowe audio, coby zachować włosne pliki.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Kopijo zapasowo importowanego audio</string>
+    <string name="brink_backup_include_audio_detail">Przesyłaj pliki, kere importujesz do swojigo prywatnego magazynu Google Drive. Istniyjōnce wersyje zapasowych utrzimujōm swoje kopije, jeźli wyłōnczysz to.</string>
+    <string name="brink_backup_restore_section">Prziwrōcić</string>
+    <string name="brink_backup_save_section">Kopijo zapasowo</string>
+    <string name="brink_bedtime_auto_restart">Restart, kej wznowiōm</string>
+    <string name="brink_bedtime_auto_restart_help">Restartuj, kej wznowisz ôdtworzanie w czasie jednyj minuty po zakōńczyniu czasu spanio.</string>
+    <string name="brink_bedtime_change_timer">Zmiyń czasowy czas</string>
+    <string name="brink_bedtime_chapter">Rozdziały</string>
+    <string name="brink_bedtime_chapter_count">rachowanie rozdziałōw</string>
+    <string name="brink_bedtime_custom_duration">Niysztandardowy czas</string>
+    <string name="brink_bedtime_decrease">Spodku %1$s</string>
+    <string name="brink_bedtime_duration_range">Ôd 1 do 240 minut</string>
+    <string name="brink_bedtime_enter_chapters">Liczba rozdziałōw (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Liczba tajlikōw (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Minuty (1-240)</string>
+    <string name="brink_bedtime_episode">Tajliki</string>
+    <string name="brink_bedtime_episode_count">liczba tajlikōw</string>
+    <string name="brink_bedtime_extend">+%1$d min</string>
+    <string name="brink_bedtime_increase">Wzrōst %1$s</string>
+    <string name="brink_bedtime_minutes">Minuty</string>
+    <string name="brink_bedtime_no_chapters">Czasowniki rozdziałōw sōm dostympne, kej tyn tajlik mo rozdziały.</string>
+    <string name="brink_bedtime_no_episode">Ôbiyraj tajlik, coby zaczōńć czas spanio.</string>
+    <string name="brink_bedtime_options">Ôpcyje czasomierza</string>
+    <string name="brink_bedtime_pause_after">Przestawić ôdtworzynie po</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s pozostałych</string>
+    <string name="brink_bedtime_restart_current">Restartuj teroźny czasowy czas</string>
+    <string name="brink_bedtime_shake">Wtrōśnij, coby ponownie uruchomić</string>
+    <string name="brink_bedtime_shake_help">Resetuj aktywne ôdliczanie ôdwrotne na jego ôryginalny czas trwanio bez potrzimanie telefōnu.</string>
+    <string name="brink_bedtime_shake_unavailable">Restart Shake niy ma dostympny na tym urzōndzyniu.</string>
+    <string name="brink_bedtime_start">Czasownik rozruchu</string>
+    <string name="brink_bedtime_timer_running">Czasownik je uruchomiōny</string>
+    <string name="brink_bedtime_turn_off">Wyłōnczyć</string>
+    <string name="brink_bedtime_update">Aktualizacyjo czasu</string>
+    <string name="brink_bottom_player">Nawigacyjo w spodku</string>
+    <string name="brink_car_download_episode">Pobierz tajlik</string>
+    <string name="brink_car_queue_last">Przidej do kōńca Up Next</string>
+    <string name="brink_car_queue_next">Graj dalij</string>
+    <string name="brink_card_cover">Ôkładzina</string>
+    <string name="brink_card_editorial">Redakcyjny</string>
+    <string name="brink_card_format">Format</string>
+    <string name="brink_card_minimal">Minimalny</string>
+    <string name="brink_card_preparing">Przigotowanie przedglōndu...</string>
+    <string name="brink_card_preview">Przeglōnd karty udostępniynio</string>
+    <string name="brink_card_retry_preview">Prōbuj ponownie przedglōndu</string>
+    <string name="brink_card_split">Podzielić</string>
+    <string name="brink_card_style">Styl</string>
+    <string name="brink_continue_empty">Nic niyma w pōł skōńczōne</string>
+    <string name="brink_continue_empty_support">Zaczynajōnce tajliki pokożōm sie tutaj, kej przejdziesz do czegoś inkszego.</string>
+    <string name="brink_continue_in_progress">W postympie</string>
+    <string name="brink_continue_remove">Usuń z Kōntynuować słuchanie</string>
+    <string name="brink_design_about_show">Ô tym programie</string>
+    <string name="brink_design_all_categories">wszyske kategoryje</string>
+    <string name="brink_design_clear_category">Wyczyść filtr: %1$s</string>
+    <string name="brink_design_discover_podcasts">Ôdkryj podcasty</string>
+    <string name="brink_design_listening_time">Czas ôsłuchowanio</string>
+    <string name="brink_design_open_show_details">Ôtwarte szczegōły przedstawiynio</string>
+    <string name="brink_design_retry_artwork">Prōbuj ponownie dzieła kōnsztu</string>
+    <string name="brink_design_search_options">Ôpcyje wyszukowanio</string>
+    <string name="brink_design_search_placeholder">Szukaj podcastōw abo tajlikōw</string>
+    <string name="brink_design_search_shows">Pokazy</string>
+    <string name="brink_design_waiting">Czekanie</string>
+    <string name="brink_design_welcome">Witajmy w Brink</string>
+    <string name="brink_design_welcome_detail">Ôdkryj podcasty, co ci sie podobajōm, ôstań na rynku ze swojimi ôblubiōnymi programami i sprawi, coby kożdy ôsłuchanie bōł włosny.</string>
+    <string name="brink_empty_archived">Brak zaarchiwizowanych tajlikōw</string>
+    <string name="brink_empty_archived_support">Archiwizuj tajlik z jego menu, coby go znojś tutaj.</string>
+    <string name="brink_empty_bookmarks">Jeszcze brak zakładek</string>
+    <string name="brink_empty_bookmarks_search_support">Sprōbuj inkszyj tajliku, notatki, fragmyntu abo filtra.</string>
+    <string name="brink_empty_bookmarks_support">Przidej zakładka we ôdtworzaczu, coby wrōcić do tego mōmyntu.</string>
+    <string name="brink_empty_clear_filters">Wyczyść filtry</string>
+    <string name="brink_empty_completed">Brak skōńczōnych tajlikōw</string>
+    <string name="brink_empty_completed_support">Tutaj ukazujōm sie tajliki, kere skōńczysz abo ôznaczasz za posłuchane.</string>
+    <string name="brink_empty_discover">Brak podcastōw do pokozywanio</string>
+    <string name="brink_empty_discover_support">Ôdświyż, coby sprawdzić, eli sōm podcasty, abo szukać programu podle miana.</string>
+    <string name="brink_empty_downloads">Jeszcze brak ściōngniyńć</string>
+    <string name="brink_empty_downloads_active">Brak pobiyranio</string>
+    <string name="brink_empty_downloads_all">Pokaż wszyske ściōngniyńcia</string>
+    <string name="brink_empty_downloads_failed">Brak niypodarzōnych ściōngniyńć</string>
+    <string name="brink_empty_downloads_offline">Brak tajlikōw niy zachowanych poza linijōm</string>
+    <string name="brink_empty_downloads_search">Brak sztimujōncych pobrań</string>
+    <string name="brink_empty_downloads_support">Kliknij Pobierz tajlik, kej jesz w internecie, coby zapisać go do ôsłuchowanio offline.</string>
+    <string name="brink_empty_expected_releases">Brak nadchodzōncych wydań</string>
+    <string name="brink_empty_files">Brak importowanego audio</string>
+    <string name="brink_empty_files_support">Importuj plik audio, coby go posłuchać w Brink.</string>
+    <string name="brink_empty_in_progress">Brak tajlikōw niy trwo</string>
+    <string name="brink_empty_in_progress_support">Tutaj ukazujōm sie tajliki, kere zaczynasz słuchać.</string>
+    <string name="brink_empty_inbox_checking">Sprawdzajōm twoje ôbserwowane programy...</string>
+    <string name="brink_empty_inbox_filters">Żodne tajliki niy ôdpadajōm tym filtrōm</string>
+    <string name="brink_empty_inbox_priority">Brak wydań z priorytetowych programōw</string>
+    <string name="brink_empty_inbox_priority_support">Ôznacz ôbserwowany program za priorytet, coby zoboczyć jego nowe tajliki tutaj.</string>
+    <string name="brink_empty_inbox_today">Dzisiej brak wydań</string>
+    <string name="brink_empty_inbox_week">Brak wydań w tym tydniu</string>
+    <string name="brink_empty_inbox_window">Brak ôstatnich wydań</string>
+    <string name="brink_empty_inbox_window_support">Tu ukazujōm sie nowe tajliki z podcastōw, kere ôglōndasz.</string>
+    <string name="brink_empty_inbox_yesterday">Wczasnij brak wydań</string>
+    <string name="brink_empty_internet_settings">Ustawiynia internetu</string>
+    <string name="brink_empty_liked">Brak lubiōnych tajlikōw</string>
+    <string name="brink_empty_liked_support">Jak tajlik, coby go znojś tutaj.</string>
+    <string name="brink_empty_offline">Brak połōnczynio z internetym</string>
+    <string name="brink_empty_offline_chapters">Pōłōncz sie z Internetym, coby załadować markerzi rozdziałōw do tego tajliku.</string>
+    <string name="brink_empty_offline_inbox">Połōncz sie, coby sprawdzić nowe tajliki, kere sōm ôbserwowane we twojich podcastach.</string>
+    <string name="brink_empty_offline_onboarding">Pōłōncz sie z Internetym, coby szukać podcastōw abo załadować sugestyje.</string>
+    <string name="brink_empty_offline_saved_results">Pokazowanie zapisanych i wczasnij załadowanych wynikōw. Połōncz sie, coby dostać wiyncyj.</string>
+    <string name="brink_empty_offline_search">Pōłōncz sie z Internetym, coby szukać wiyncyj podcastōw i tajlikōw. Możesz durch przeszukować we swojij zapisanyj bibliotyce.</string>
+    <string name="brink_empty_offline_show">Pōłōncz sie z Internetym, coby załadować tajliki z tego podcastu.</string>
+    <string name="brink_empty_offline_show_saved">Połōncz sie, coby ôdświyżyć tyn podcast. Zapisane tajliki sōm durch dostympne.</string>
+    <string name="brink_empty_offline_transcript">Pōłōncz sie z Internetym, coby załadować tyn transkrypt.</string>
+    <string name="brink_empty_offline_youtube">Pōłōncz sie z Internetym, coby załadować filmy z YouTube.</string>
+    <string name="brink_empty_onboarding_support">Szukaj podcastu po mianie abo sprōbuj załadować sugestyje zaś.</string>
+    <string name="brink_empty_onboarding_unavailable">Brak sugerowanych podcastōw</string>
+    <string name="brink_empty_playlist">Ta lista ôdtworzynio je prōżno</string>
+    <string name="brink_empty_playlist_support">Użyj menu tajliku, coby przidać go do tyj listy ôdtworzynio.</string>
+    <string name="brink_empty_playlists">Jeszcze brak list ôdtworzynio</string>
+    <string name="brink_empty_queue">Up Next je prōzne</string>
+    <string name="brink_empty_queue_search">Brak sztimujōncych tajlikōw w Up Next</string>
+    <string name="brink_empty_recent_listening">Brak ôstatnigo ôsłuchowanio</string>
+    <string name="brink_empty_recent_listening_support">Posłuchaj tutaj tajliku, coby zoboczyć aktywność z ôstatnich 30 dni.</string>
+    <string name="brink_empty_search_support">Sprōbuj inkszyj wyszukowanio abo wyczyść pole wyszukowanio.</string>
+    <string name="brink_empty_settings">Brak sztimujōncych ustawiyń</string>
+    <string name="brink_empty_show_episodes">Brak dostympnych tajlikōw</string>
+    <string name="brink_empty_show_load_failed">Niy mōg załadować tajlikōw</string>
+    <string name="brink_empty_show_refresh_failed">Niy mōg ôdświeżyć tajlikōw</string>
+    <string name="brink_empty_smart_playlist">Żodne tajliki niy sztimujōm z tymi prawidłami</string>
+    <string name="brink_empty_smart_playlist_support">Edytuj prawidła abo śledź wiyncyj programōw. Ôdpednie tajliki pokozujōm sie autōmatycznie.</string>
+    <string name="brink_empty_youtube_unavailable">Niy mōg załadować filmōw</string>
+    <string name="brink_episode_listening_progress">Postymp w ôsłuchaniu tajlikōw</string>
+    <string name="brink_episode_play_from">Gra ôd %1$s</string>
+    <string name="brink_episode_season_number">Sezōn %1$d</string>
+    <string name="brink_history_empty_detail">Tajliki ukazujōm sie tutaj po tym, jak zaczynasz słuchać.</string>
+    <string name="brink_history_episodes">Tajliki w historyji</string>
+    <string name="brink_history_more">Załaduj wiyncyj · %1$d z %2$d</string>
+    <string name="brink_history_no_episodes">Jeszcze niy ma historyje ôsłuchowanio</string>
+    <string name="brink_history_search_empty">Sprōbuj tytułu tajliku abo miana podcastu.</string>
+    <string name="brink_history_search_failed">Historyjo ôsłuchowanio niy mogła sie załadować.</string>
+    <string name="brink_history_undated">Niyznōmo data przesłuchanio</string>
+    <string name="brink_history_yesterday">Wczora</string>
+    <string name="brink_home_filter_priority">Priorytet</string>
+    <string name="brink_home_filter_releases">Wypuszczynia filtrōw</string>
+    <string name="brink_home_filter_this_week">W tym tydniu</string>
+    <string name="brink_home_filter_yesterday">Wczora</string>
+    <string name="brink_inbox_expected_empty">Dzisiej ani jutro niy ôczekuje sie żodnych wydań.</string>
+    <string name="brink_inbox_expected_explanation">Szacōnki używajōm ôstatnij historyje wydanio programōw, kere ôglōndasz.</string>
+    <string name="brink_inbox_expected_no_follows">Sledź podcast, coby zoboczyć jego nadchodzōnce wydania.</string>
+    <string name="brink_inbox_expected_releases">Ôczekowane wydania</string>
+    <string name="brink_inbox_expected_today">Ôczekowane dzisiej</string>
+    <string name="brink_inbox_expected_tomorrow">Ôczekowane jutro</string>
+    <string name="brink_inbox_released_today">Wydane dzisiej</string>
+    <string name="brink_iphone_backup_confirm">Importuj ta iPhone bibliotyka?</string>
+    <string name="brink_iphone_backup_detail">Wybierz plik .brinkbackup eksportowany z Brink na iPhone.</string>
+    <string name="brink_iphone_backup_import">Importuj kopijo zapasowo iPhone</string>
+    <string name="brink_iphone_backup_reading">Ôdczyt iPhone kopije zapasowyj...</string>
+    <string name="brink_iphone_backup_summary">Ta kopijo zapasowo zawiyro %1$d programōw, %2$d tajlikōw, %3$d listy ôdtworzynio i %4$d zakładek. Importowane elymynta bydōm przidane do twojij teroźnyj bibliotyki. Pliki audio mogōm być pobrane zaś.</string>
+    <string name="brink_iphone_transfer_check">Sprawdź, eli iPhone je bibliotyka</string>
+    <string name="brink_iphone_transfer_import">Import z iPhone</string>
+    <string name="brink_iphone_transfer_missing">Na swojim iPhone ôtwōrz App Settings → Import &amp; Export → Move to Android, coby spamiyntać zbiōr bibliotyki. Skopiuj go na tyn telefōn, a potym wybier go tukej.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink niy mōg sprawdzić, eli je twoja iPhone bibliotyka. Sprōbuj jeszcze raz, kej jesz w internecie.</string>
+    <string name="brink_label_add_at">Przidej przi %1$s</string>
+    <string name="brink_label_archive_all">Zaarchiwuj wszyjsko (%1$d)</string>
+    <string name="brink_label_archive_episodes">Archiwum %1$d tajlikōw?</string>
+    <string name="brink_label_archive_these_and_older">Archiwizuj te i starsze (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d dostympnych tajlikōw</string>
+    <string name="brink_label_brink_action">Brink akcyjo</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Zakōńczōne abonamenty sōm utrzimowane. Importuj plik zaś, coby sprōbować ponownie; istniyjōnce ôdpowiedniki sōm pōmiyniane.</string>
+    <string name="brink_label_customize_inbox">Przipasuj skrzynka ôdbiorczo</string>
+    <string name="brink_label_delete">Usuń %1$s?</string>
+    <string name="brink_label_downloaded">%1$d pobrane</string>
+    <string name="brink_label_episode_artwork">Grafika ôd tajliku: %1$s</string>
+    <string name="brink_label_episodes">%1$d tajlikōw</string>
+    <string name="brink_label_episodes_2">%1$s tajlikōw</string>
+    <string name="brink_label_filters">Filtry</string>
+    <string name="brink_label_group">Grupa</string>
+    <string name="brink_label_hide_played">Ukryj rozgrowano</string>
+    <string name="brink_label_hide_show_from_inbox">Ukryj program ze skrzynki ôdbiorczyj</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s niy ma ściōngniynty. Streaming wykorzistuje dane mobilne.</string>
+    <string name="brink_label_length_genre_filters">Filtry dugości i gatunku</string>
+    <string name="brink_label_link_at">Ôdnośnik na %1$s</string>
+    <string name="brink_label_load_more">Załaduj wiyncyj</string>
+    <string name="brink_label_load_more_episodes_of">Załaduj wiyncyj tajlikōw · %1$d z %2$d</string>
+    <string name="brink_label_load_more_of">Załaduj wiyncyj · %1$d z %2$d</string>
+    <string name="brink_label_load_more_of_shown">Załaduj wiyncyj · %1$d z %2$d pokozanych</string>
+    <string name="brink_label_load_more_releases_of">Załaduj wiyncyj wydań · %1$d z %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Przesuń sie do spodku</string>
+    <string name="brink_label_move_to_top">Przejdź do wiyrchu</string>
+    <string name="brink_label_new">Nowy</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Niy znojdziōno Sonos głośnikōw. Upewnij sie, iże tyn telefōn je na tym samym Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d z %2$d sprawdzōne · %3$d po nich · %4$d niedostympne</string>
+    <string name="brink_label_page">Strōna %1$d</string>
+    <string name="brink_label_played_inactive">Rozgrane: %1$s · Niyczynne: %2$s</string>
+    <string name="brink_label_podcast_import">Import podkastōw</string>
+    <string name="brink_label_preview_of_the_first_episodes">Przeglōnd piyrszych %1$d tajlikōw</string>
+    <string name="brink_label_releases_from">Wydania ôd</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Usuń %1$s i jego audio z tego urzōndzynio. To niy może być cofniynte.</string>
+    <string name="brink_label_remove_from">Usuń z %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Usuń kopije offline do %1$d ôbranych tajlikōw. Kopije, co sōm teroźnie ôdtworzane abo w Up Next, sōm utrzimowane. Tajliki i uratowane chwile ôstowajōm we twojij bibliotyce.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Usuń %1$d ôczekujōncych tajlikōw. Ôdtworzōny tajlik durch sie ôdtworzo, a możesz prziwrōcić lista z historyje kolejki.</string>
+    <string name="brink_label_rows">Raje</string>
+    <string name="brink_label_saved_at">Zapisane na %1$s</string>
+    <string name="brink_label_saved_moments">%1$d uratowoł chwile</string>
+    <string name="brink_label_search_again">Szukaj zaś</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s sekundy</string>
+    <string name="brink_label_select_episodes">Wybrać tajliki</string>
+    <string name="brink_label_selected">%1$d ôbrane</string>
+    <string name="brink_label_share_podcasts">Udostympnij %1$d podkastōw</string>
+    <string name="brink_label_show">Pokazować</string>
+    <string name="brink_label_shuffle_up_next">Maszluj dalij</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos przesyła dyrekt audio ôd wydowcy. Przycinanie ciszy i zwiynkszynie głośności ôbowiōnzujōm ino na tym telefōnie.</string>
+    <string name="brink_label_sort">Zortować</string>
+    <string name="brink_label_speaker_controls">Kōntrole głośnikōw</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Godowcy ô tym Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Stop i dalij na telefōnie</string>
+    <string name="brink_label_stop_import">Zatrzymaj import</string>
+    <string name="brink_label_unhide">Ôdkryj</string>
+    <string name="brink_label_use_mobile_data">Używaj danych mobilnych</string>
+    <string name="brink_library_add_shows">Edytuj folder, coby ôbrać, kere podcasty pokożōm sie tutaj.</string>
+    <string name="brink_library_add_suggested">Przidej sugerowane foldery</string>
+    <string name="brink_library_badge_latest">Nowy tajlik</string>
+    <string name="brink_library_badge_unfinished">Niyskōńczōne tajliki: %1$s</string>
+    <string name="brink_library_badge_unplayed">Niygrane tajliki: %1$s</string>
+    <string name="brink_library_caught_up">Wszyscy chycyni</string>
+    <string name="brink_library_caught_up_detail">Programy wracajōm, kej majōm nowy tajlik.</string>
+    <string name="brink_library_compact_grid">Kōmpaktowo siatka</string>
+    <string name="brink_library_create_all_folders">Utworz wszyske %1$d</string>
+    <string name="brink_library_create_folder">Utworz folder</string>
+    <string name="brink_library_create_group">Zgrupuj swoje ôbserwowane podcasty we folderze.</string>
+    <string name="brink_library_default_view">Widok domyślny</string>
+    <string name="brink_library_delete_named_folder">Usuń “%1$s”?</string>
+    <string name="brink_library_display_options">Ôpcyje układu, zortowanio i idyntyfikatora podcastu</string>
+    <string name="brink_library_edit_folder">Edytuj folder</string>
+    <string name="brink_library_empty_folder">Brak pokazōw w tym katalogu</string>
+    <string name="brink_library_find_follows">Znojdź podcasty, coby zaczōńć budować swoja Bibliōtyka.</string>
+    <string name="brink_library_folder_actions">Akcyje folderōw</string>
+    <string name="brink_library_folder_selected_count">Pokazuje · %1$d ôbrane</string>
+    <string name="brink_library_hide_played">Ukryj ôdtworzōne programy</string>
+    <string name="brink_library_large_grid">Srogo siatka</string>
+    <string name="brink_library_liked">Lubiyło</string>
+    <string name="brink_library_move_down">Przesuń %1$s w dōł</string>
+    <string name="brink_library_move_to_top">Przesuń %1$s do wiyrchu</string>
+    <string name="brink_library_move_up">Przesuń %1$s w gōra</string>
+    <string name="brink_library_no_folders">Jeszcze brak folderōw</string>
+    <string name="brink_library_no_follows">Brak ôdpowiednich programōw</string>
+    <string name="brink_library_no_matches">Brak szpilōw</string>
+    <string name="brink_library_no_suggestions">Brak nowych sugestyji folderōw</string>
+    <string name="brink_library_reorder_folders">Pōmiyń porzōndek folderōw</string>
+    <string name="brink_library_reorder_shows">Pōnowne porzōndek przedstawiyń</string>
+    <string name="brink_library_search_empty">Żodne dalsze przedstawiynia abo katalogi niy ôdpado “%1$s”.</string>
+    <string name="brink_library_selected">Wybrane</string>
+    <string name="brink_library_share_shows">Udostępniaj przedstawiynia</string>
+    <string name="brink_library_show_played">Pokaz ôdtworzōne przedstawiynia</string>
+    <string name="brink_library_sort_by">Zortuj podle</string>
+    <string name="brink_library_suggestions_empty">Sugestyje ukazujōm sie, kej niyzałożōne programy dzielōm kategoryjo.</string>
+    <string name="brink_library_your_podcasts">Twoje podcasty</string>
+    <string name="brink_link_accounts">Połōncz kōnta Apple i Google</string>
+    <string name="brink_link_already_linked">Jedno z tych kōntōw mo już link do bibliotyki. Przed ôbiyraniym inkszego kōnta ôdłōncz to łōnczynie.</string>
+    <string name="brink_link_apple_account">Konto Apple</string>
+    <string name="brink_link_apple_signed_in">Zalogowany z Apple</string>
+    <string name="brink_link_checking_apple">Sprawdzanie logowanio Apple...</string>
+    <string name="brink_link_disconnect">Ôdłōncz łōnczynie bibliotyki</string>
+    <string name="brink_link_disconnect_detail">Android i iPhone przestanōm dzielić sie zmianami. Zapisane bibliotyki i kopije zapasowe ôstowajōm dostympne.</string>
+    <string name="brink_link_open_iphone">Połōnczōne kōnta. Na iPhone ôtworz Brink Ustawiynia kōnta i wybierz Synchronizacyjo z Android.</string>
+    <string name="brink_link_sign_in_both">Zalogowaj sie z Google i Apple, coby udostępnić swoja bibliotyka Brink z iPhone.</string>
+    <string name="brink_link_title">Synchronizacyjo z iPhone</string>
+    <string name="brink_link_unavailable">Brink niy mōg sprawdzić linku do bibliotyki. Sprōbuj jeszcze raz, kej jesz w internecie.</string>
+    <string name="brink_link_verify_apple">Sprawdź zalogowanie Apple</string>
+    <string name="brink_local_network_allow">Przizwolaj na dostymp do lokalnego necu</string>
+    <string name="brink_local_network_description">Połōncz sie z Sonos głośnikami i podcastami rozmiyszczōnymi na twojim Wi-Fi.</string>
+    <string name="brink_nav_inbox">Skrzyńca ôdbiorczo</string>
+    <string name="brink_notification_refresh_channel">Ôdświeżynie podkastu</string>
+    <string name="brink_notification_refresh_progress">%1$d z %2$d pokozuje</string>
+    <string name="brink_notification_refreshing">Ôdświeżajōnce podcasty</string>
+    <string name="brink_notification_reminder_body">Twoje podcasty i Up Next sōm gotowe, kej jesteś.</string>
+    <string name="brink_notification_reminder_channel">Przipōminania ôd ôsłuchowanio</string>
+    <string name="brink_notification_reminder_title">Czas na dobre posłuchanie</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Pociepnōńć</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink niy mōg znojś stykajōncyj wielości przedstawiyń. Połōncz sie zaś, coby sprōbować powtōrnie.</string>
+    <string name="brink_onboarding_choose">Przesyłaj plik OPML</string>
+    <string name="brink_onboarding_choose_different">Ôbiyraj inkszy plik</string>
+    <string name="brink_onboarding_clear_search">Wyczyś wyszukowanie</string>
+    <string name="brink_onboarding_continue_empty">Kōntynuuj bez śledzynio</string>
+    <string name="brink_onboarding_continue_library">Kōntynuuj z teroźnōm bibliotykōm</string>
+    <string name="brink_onboarding_dismiss">Ôdciepować</string>
+    <string name="brink_onboarding_done">Zrobiōne</string>
+    <string name="brink_onboarding_error">Coś poszło nie tak. Sprōbuj jeszcze raz.</string>
+    <string name="brink_onboarding_following">Dalszy</string>
+    <string name="brink_onboarding_google">Kōntynuuj z Google</string>
+    <string name="brink_onboarding_guest">Kōntynuuj za gościa</string>
+    <string name="brink_onboarding_import_action">Import</string>
+    <string name="brink_onboarding_import_detail">Przińdź podcasty, kere już ôglōndasz z Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d z %2$d sprawdzōne</string>
+    <string name="brink_onboarding_import_skip">Pōminij na teroz</string>
+    <string name="brink_onboarding_import_summary">%1$d śledziōne · %2$d już śledziōne · %3$d niedostympne</string>
+    <string name="brink_onboarding_import_title">Przińdź swoje przedstawiynia na Brink</string>
+    <string name="brink_onboarding_importing">Importowanie podcastōw...</string>
+    <string name="brink_onboarding_intro_detail">Brink pōmogo ci lepij słuchać, zachować ważne mōmynty ze notatkami i ôdkrywać, co grać dalij w ôparciu ô twoje zainteresowania.</string>
+    <string name="brink_onboarding_intro_title">Podcasty, wszysko w jednym miyjscu.</string>
+    <string name="brink_onboarding_no_feeds_saved">Niykere podcasty niy mogło być ôbserwowane. Sprōbuj jeszcze raz abo ôbiyraj inksze programy.</string>
+    <string name="brink_onboarding_opml_card_detail">Wybierz plik abonamentōw eksportowany z Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Jak dostać plik OPML?</string>
+    <string name="brink_onboarding_opml_help_footnote">Plik OPML przinosi twoje ôbserwowane programy. Ôdtworzōne tajliki i pozycyje słuchanio niy przenoszōm sie.</string>
+    <string name="brink_onboarding_opml_help_title">Eksportuj plik OPML</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Kliknij Import i eksport OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Ôtworz Pocket Casts i stuknij Profil.</string>
+    <string name="brink_onboarding_pocket_return">Wrōć do Brink i stuknij Przesyłać plik OPML.</string>
+    <string name="brink_onboarding_pocket_save">Wybierz Zapisz plik i utrzimuj plik OPML na swojim urzōndzyniu.</string>
+    <string name="brink_onboarding_pocket_settings">Stuknij na przekładnia Ustawiynia.</string>
+    <string name="brink_onboarding_reading">Ôczytanie abonamentōw...</string>
+    <string name="brink_onboarding_replay_detail">Ôbiyraj swoje zainteresowania i znojdź nowe podcasty, coby śledzić.</string>
+    <string name="brink_onboarding_results">Wyniki poszukowanio</string>
+    <string name="brink_onboarding_retry">Sprōbuj jeszcze raz</string>
+    <string name="brink_onboarding_return_to_picks">Nazod do ôbiorōw podcastōw</string>
+    <string name="brink_onboarding_review">Abonamenty na recynzyje</string>
+    <string name="brink_onboarding_saving">Zachowujōm swoje ôbiōrki...</string>
+    <string name="brink_onboarding_screenshot_card_detail">Znojdź programy ze zdjyńć ekranu swojij bibliotyki Pocket Casts.</string>
+    <string name="brink_onboarding_screenshot_choose">Ôbiyraj uchwyty ekranu</string>
+    <string name="brink_onboarding_screenshot_choose_again">Ôbiyraj roztōmajte uchwyty ekranu</string>
+    <string name="brink_onboarding_screenshot_heading">Import z zdjyńć ekranu</string>
+    <string name="brink_onboarding_screenshot_instructions">Ôbiyraj zdjyńcia ekranu swojij bibliotyki Pocket Casts. Brink wyglōndo tytuły programōw, kere może przeczytać.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Żodne przedstawiynia niy sztimujōm. Sprōbuj zdjyńć ekranu z widzialnymi połnymi mianami programōw.</string>
+    <string name="brink_onboarding_screenshot_read_as">Czytaj za %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink niy mōg przeczytać tych zdjyńć ekranu. Ôbiyraj roztōmajte ôbrazy i sprōbuj powtōrnie.</string>
+    <string name="brink_onboarding_screenshot_review">Ôdpowiednie recynzyje</string>
+    <string name="brink_onboarding_screenshot_review_detail">Wybierz programy, kere chcesz ôglōndać.</string>
+    <string name="brink_onboarding_screenshot_scanning">Szukajōm mian podcastōw...</string>
+    <string name="brink_onboarding_screenshot_tip_library">W Pocket Casts ôtworz Podcasty, stuknij na trzikropkowe menu, a potym wybierz List w Układzie.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Trzimaj miana przedstawiyń w połni widzialne. Możesz ôbiyrać do 10 zdjyńć ekranu.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink czyto ôbrazy na tym maszinie i używo prowdopodobnych mian show do poszukowanio katalogōw.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Przejzdrzij szpily i wybierz, kere programy majōm być dalij.</string>
+    <string name="brink_onboarding_screenshot_title">Przesyłaj uchwyty ekranu</string>
+    <string name="brink_onboarding_screenshot_unavailable">Wyszukowanie w podcastach niy ma dostympne. Połōncz sie zaś i sprōbuj jeszcze raz.</string>
+    <string name="brink_onboarding_search">Szukaj podcastōw</string>
+    <string name="brink_onboarding_search_empty">Niy znojdziōno podcastōw. Sprōbuj inksze wyszukowanie.</string>
+    <string name="brink_onboarding_see_all">Zobŏcz wszyske</string>
+    <string name="brink_onboarding_setup">Konfigurowanie podcastōw</string>
+    <string name="brink_onboarding_signing_in">Zalogowanie sie...</string>
+    <string name="brink_onboarding_start">Zacznij słuchać</string>
+    <string name="brink_onboarding_suggestions">Wybierz podcasty, coby śledzić</string>
+    <string name="brink_onboarding_suggestions_detail">Coby zaczōńć, śledź pora programōw. Twoje karma rośnie naôbkoło nich.</string>
+    <string name="brink_onboarding_tap_to_continue">Kliknij kaj ino, coby kōntynuować</string>
+    <string name="brink_onboarding_top_chart">Top w %1$s</string>
+    <string name="brink_onboarding_topics">Wybierz to, co lubisz</string>
+    <string name="brink_onboarding_topics_detail">Kliknij na tymaty, co brzmiōm jak ty. Brink durch uczy sie, jak słuchasz.</string>
+    <string name="brink_open_show">Ôdewrzōne przedstawiynie</string>
+    <string name="brink_playback_audio">Wartkość i klang</string>
+    <string name="brink_playback_autoplay">Dalij grać po Up Next</string>
+    <string name="brink_playback_custom_audio">Przipasuj wartkość i źwiynk</string>
+    <string name="brink_playback_custom_skip">Przipasuj knopki przeskoczynio</string>
+    <string name="brink_playback_defaults_summary">Używane bez podcasty, co podōnżajōm za domyślnymi warōnkami aplikacyje.</string>
+    <string name="brink_playback_episode_boundaries">W ôbrymbie kożdego tajliku</string>
+    <string name="brink_playback_interruptions">Przerwania</string>
+    <string name="brink_playback_notifications">Kej ôdtworzo sie notyfikacyjo</string>
+    <string name="brink_playback_player_display">Wyświytlacz ôdtworzacza</string>
+    <string name="brink_playback_podcast_scope">Tyn podcast</string>
+    <string name="brink_playback_resume">Ôdwrōć po pauzie</string>
+    <string name="brink_playback_resume_help">Powtōrz trocha audio po pauzie bez 5 minut abo wiyncyj.</string>
+    <string name="brink_playback_resume_rewind">Przewijaj przi wznowianiu</string>
+    <string name="brink_playback_seconds">%1$d sek.</string>
+    <string name="brink_playback_start_resume">Rozczyńcie i wznowianie</string>
+    <string name="brink_playback_using_audio_defaults">Używo wartkości aplikacyje, przicinanio ciszy i zwiynkszanio głosu.</string>
+    <string name="brink_playback_using_skip_defaults">Domyślne aplikacyje: do tyłu %1$d sek, do przodka %2$d sek.</string>
+    <string name="brink_player_classic">Klasyczny</string>
+    <string name="brink_player_classic_description">Pływajōncy mini-gracz nad pasym nawigowanio.</string>
+    <string name="brink_player_episode_notes">Notatki do tajliku</string>
+    <string name="brink_player_episode_video">Wideo z tajliku</string>
+    <string name="brink_player_move_earlier">Przesuń %1$s wczasnij</string>
+    <string name="brink_player_move_later">Przesuń %1$s niyskorzij</string>
+    <string name="brink_player_move_to_top_of_more">Przesuń %1$s na szpicy Wiyncyj</string>
+    <string name="brink_player_position">Pozycyjo ôdtworzynio</string>
+    <string name="brink_player_prioritize_more_actions">Ustawić priorytety Wiyncyj akcyjōw</string>
+    <string name="brink_player_prioritize_more_actions_hint">Ôbiyraj, kere ôkrōtki pokozujōm sie piyrsze w Wiyncyj.</string>
+    <string name="brink_player_speed_description">Prziśpiyszynie ôdtworzanio, %1$s razy</string>
+    <string name="brink_player_strip">Strip ôd grocza</string>
+    <string name="brink_player_strip_description">Zadokowane pod pasym nawigowanio w kompaktowych układach portretōw.</string>
+    <string name="brink_podcast_settings_alerts">Alarmy z nowymi tajlikami</string>
+    <string name="brink_podcast_settings_archive_rules">Ktōre tajliki do zaarchiwizowanio</string>
+    <string name="brink_podcast_settings_archive_summary">Ukryj ôdtworzōne abo starsze tajliki</string>
+    <string name="brink_podcast_settings_custom_list">Przipasuj lista tajlikōw</string>
+    <string name="brink_podcast_settings_display_summary">Sortuj i zgrupuje tajliki</string>
+    <string name="brink_podcast_settings_downloads_summary">Autōmatyczne ściōngniyńcia i ôgraniczynia tajlikōw</string>
+    <string name="brink_podcast_settings_episode_list">Lista tajlikōw</string>
+    <string name="brink_podcast_settings_list_defaults">Domyślne aplikacyje: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Przidej ôkrōnżynie do podcastu</string>
+    <string name="brink_podcast_settings_pin_summary">Ôtworz tyn podcast ze ekranu głōwnego</string>
+    <string name="brink_podcast_settings_playback_summary">Wartkość, klang i przeskakowanie</string>
+    <string name="brink_podcast_settings_playlists_summary">Załōncz tyn podcast do inteligyntnych list ôdtworzynio</string>
+    <string name="brink_podcast_settings_priority">Priorytety w Dōmie</string>
+    <string name="brink_podcast_settings_queue_summary">Przidej nowe tajliki do Up Next</string>
+    <string name="brink_podcast_settings_sort_group">Sortowanie i grupowanie</string>
+    <string name="brink_podcast_settings_title">Ustawiynia podcastu</string>
+    <string name="brink_preview_show">Pokaz przedstawiynio</string>
+    <string name="brink_profile_choose_photo">Ôbiyraj fotografijo</string>
+    <string name="brink_profile_edit_photo">Edytuj zdjyńcie profilowe</string>
+    <string name="brink_profile_listened_for">Posłuchałeś</string>
+    <string name="brink_profile_photo_failed">Twojigo zdjyńcio profilowego niy udało sie zachować. Sprōbuj jeszcze raz ze fotografijōm ze swojij bibliotyki.</string>
+    <string name="brink_profile_photo_picker_failed">Wybiōr fotografije niy mōg sie ôtworzyć. Sprōbuj jeszcze raz.</string>
+    <string name="brink_profile_remove_photo">Usuń fotografijo</string>
+    <string name="brink_profile_system_notifications">Notyfikacyje systymu</string>
+    <string name="brink_profile_theme">Tryb jasny i ćmawy</string>
+    <string name="brink_profile_view_stats">Przejzdrzij statystyki ôsłuchowanio</string>
+    <string name="brink_publisher_ad_skip">Pōminij reklama ôznaczōno bez wydowcy</string>
+    <string name="brink_publisher_ad_undo">Cofnij przeskoczynie reklamy</string>
+    <string name="brink_queue_hide_search">Ukryj wyszukowanie</string>
+    <string name="brink_queue_history_add_missing">Przidej brakujōnce tajliki</string>
+    <string name="brink_queue_history_replace">Zamiyń Dalij</string>
+    <string name="brink_queue_history_replace_description">Zapisane tajliki zastōmpiōm ôczekujōnce tajliki. Twōj tajlik ôstowo tam, kaj je.</string>
+    <string name="brink_queue_history_replace_title">Zamiyń swoja kolejka Up Next?</string>
+    <string name="brink_queue_open_inbox">Ôtwōrz skrzynka przichodōw</string>
+    <string name="brink_queue_play_time">Gra · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s ôpuściōł</string>
+    <string name="brink_queue_search">Wyszukaj dalij</string>
+    <string name="brink_queue_search_count">%1$d z %2$d tajlikōw sztimujōm</string>
+    <string name="brink_queue_search_failed">Up Next niy udało sie przeszukować</string>
+    <string name="brink_queue_search_hint">Pokaz, tajlik abo notatka</string>
+    <string name="brink_queue_searching">Szukajōm Dalij...</string>
+    <string name="brink_queue_time_known">%1$s · %2$s znane</string>
+    <string name="brink_queue_time_left">%1$s · %2$s lewo</string>
+    <string name="brink_search_bookmarks">Szukaj zakładek</string>
+    <string name="brink_search_collection">Szukaj tajlikōw</string>
+    <string name="brink_search_downloads">Szukaj pobrań</string>
+    <string name="brink_search_languages">Wyszukowanie jynzykōw</string>
+    <string name="brink_search_settings">Ustawiynia wyszukowanio</string>
+    <string name="brink_select_shown">Wybierz pokozano</string>
+    <string name="brink_settings_home_sections">Sekcyje dōmowe</string>
+    <string name="brink_settings_update_preferences">Aktualizuj preferyncyje</string>
+    <string name="brink_show_listened">%1$s z %2$s posłuchoł</string>
+    <string name="brink_show_listened_unknown_duration">%1$s posłuchoł</string>
+    <string name="brink_sleep_timer_notification">Brink czasomierz spanio</string>
+    <string name="brink_sleep_timer_remaining">Czas ôstoł</string>
+    <string name="brink_stats_all_time">Cołki czas</string>
+    <string name="brink_stats_load_failed">Statystyki ôsłuchowanio niy mogły sie załadować.</string>
+    <string name="brink_stats_since">Ôd %1$s</string>
+    <string name="brink_stats_this_year">W tym roku</string>
+    <string name="brink_strip_loading">Władowanie ôdtworzynio</string>
+    <string name="brink_strip_more_actions">Wiyncyj akcyjōw ôdtworzanio</string>
+    <string name="brink_strip_open_player">Ôdewrzōny ôdtworzak do %1$s</string>
+    <string name="brink_strip_skip_back">W ôdwrōt %1$d sekund</string>
+    <string name="brink_strip_skip_forward">Do przodka %1$d sekund</string>
+    <string name="brink_strip_timer_off">Czasownik wyłōnczōny</string>
+    <string name="brink_strip_timer_on">Czasownik włōnczōny</string>
+    <string name="brink_sync_checking">Sprawdzōm Google Drive dlo twojij bibliotyki...</string>
+    <string name="brink_sync_continue_offline">Kōntynuuj w czasie ôczekowanio na synchronizacyjo</string>
+    <string name="brink_sync_failed">Synchronizacyjo Google niy mogła sie skōńczyć. Twoja lokalno bibliotyka je zachowano na tym telefōnie.</string>
+    <string name="brink_sync_no_backup">Na tym kōncie Google niy ma jeszcze zapisanyj bibliotyki</string>
+    <string name="brink_sync_now">Synchronizować teroz</string>
+    <string name="brink_sync_off">Synchronizacyjo bibliotyki Google je wyłōnczōno</string>
+    <string name="brink_sync_reconnect">Zalogować sie zaś, coby wznowić synchronizacyjo Google</string>
+    <string name="brink_sync_restored">Bibliōtyka prziwrōcōno z Google Drive</string>
+    <string name="brink_sync_saved">Bibliōtyka zsynchronizowano</string>
+    <string name="brink_sync_title">Synchronizacyjo bibliotyki Google</string>
+    <string name="brink_sync_waiting">Sōm pōmiany, co czekajōm na synchronizacyjo</string>
+    <string name="brink_sync_wifi">Czekajōm na Wi-Fi synchronizacyjo twojij bibliotyki</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 dni tymu</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Włosno kolekcyjo</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Ciche notyfikacyjo w czasie Brink sprawdzanio podcastōw. Wymogo przizwolynio na notyfikacyje.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Pokaz może być w jednym folderze.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Ô</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Rachōnk wartkości ôdtworzanio w pozostałym czasie ôd grocza</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Akcyje</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Przidej zakładka, coby wrōcić do akuratnyj znaku czasu abo zapisać notatka.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Przidej tajliki do Up Next z jejich menu.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Przidej prziszłe wersy z ôbranych podcastōw. Istniejōnce tajliki niy sōm przidowane, kej włōnczysz prawidło.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Przidej importowane pliki do Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Przidej nowe tajliki</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Przidej kōntrole ôdtworzanio i bezpostrzednie trasy do swojij bibliotyki.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Przidej pokaz na ekran głōwny</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Przidej do kōńca Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Przidej do listy ôdtworzynio</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Przidej do koleje</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Przipasuj ôstały czas</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Wysuniynty</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Po 24 godzinach. Utrzimuje manualne kopije, like, zakładki i Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Po 24 godzinach. Utrzimuje manualne ściōngniyńcia, like, zakładki i tajliki w Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Wszysko</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">wszyske dalsze przedstawiynia</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">wszyske podcasty</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Przizwolaj autōmatycznym archiwizowaniu na zawiyranie podobały ci sie tajlikōw</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Przizwolać na prawidła pobiyranio w zadku</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Już używosz Brink? Prziwrōć swoja bibliotyka</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Resetuj tyż niyôbyczajowe ustawiynia listy tajlikōw przi zmianie domyślnego</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Dycki pokozuj Up Next w ćmawych farbach</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Prōżno selekcyjo zawiyro wszyske ôdpowiednie programy.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Opcjōnalne przipōmniynie na tym telefōnie; dostawo może być ôpōźniōno bez Android kōntrole baterije.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Jako ino folder</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">Aplikacyjo</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Ikōna aplikacyje</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Jynzyk aplikacyje</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Wersja aplikacyje, maszina, ustawiynia i ôstatni dziynnik aplikacyje. Brak podcastōw ani historyje ôsłuchowanio.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Wyglōnd</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Zastosowane do podcastōw bez niyôbyczajowych ustawiyń</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Ôdnosi sie do autōmatycznych pobrań</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Ôdnosi sie do nowych manualnych pobrań</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Ôdnosi sie do notyfikacyje mediōw, ekranu blokowanio i Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Pasować</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Zastosuj zmiany do</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Zastosuj do istniyjōncych podcastōw</string>
+    <string name="brink_ui_archive_534112" formatted="false">Archiwum…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Archiwum</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Archiwizuj wszyske ôdtworzōne tajliki...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archiwizowanie i utrzimanie</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Tajlik z archiwum?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Archiwum skrywo tajliki i usuwo kopije poza linijōm. Słuchanie historyje i uratowanych chwil ôstowajōm.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Archiwizuj niyaktywne tajliki</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archiwum ôdtworzōne tajliki</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Zaarchiwizowane tajliki sōm skrywane w twojim kanale. Kopije offline i ôczekujōnce wpisy w koleji sōm usuwane; historyjo ôsłuchowanio, like i zakładki ôstowajōm zachowane.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archiwizuje ôdtworzōny tajlik i ôdtworzo dalszy</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Ułoż niestandardowe zamówiynie...</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Kōntrole dzieła kōnsztu i ôdtworzanio</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Grafika na ekranie blokady</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Zapytaj przed ôdtworzyniym tajliku, kery niy ma ściōngniynty</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Klipy audio i wideo sōm robiōne na tym telefōnie i mogōm zajmnōńć chwilka na przesyłanie tajlikōw.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Efekty audio</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Audio blanknie delikatnie w czasie ôstatnich piyńciu sekund.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Granica automatycznego przidowanio</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Automatyczne archiwizowanie</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Automatyczne pobiyranie</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Autōmatyczne archiwum utrzimuje ôbecny tajlik, Up Next i zakładki. Prziwrōcōne tajliki sōm chrōniōne przed ôgraniczyniym tajlikōw.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Autōmatyczne kopije zapasowe używajōm niymierzōnego połōnczynio</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Autōmatyczne kopije zapasowe zatrzymajōm sie. Twoje istniyjōnce kopije zapasowe w chmurze i lokalno bibliotyka bydōm utrzimane.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Ôgraniczynie autōmatycznego pobiyranio na program</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Autōmatyczne pobrania</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Autōmatyczne ściōngniyńcia ino na Wi-Fi</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Kopije zapasowych autōmatycznych dyskōw zatrzymajōm sie na tym telefōnie. Twoja bibliotyka tu i twoje kopije zapasowe w Google Drive sōm przechowywane.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Autōmatyczne pobiyranie listy ôdtworzynio</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Ustawiynia autōmatycznych kolej niy mogły sie załadować.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Autōmatyczne prawidła utrzimujōm ôbecny tajlik, Up Next i zakładki. Lubiōne tajliki sōm utrzimowane, bodej, iże sōm włōnczōne powyżyj. Ôdarchiwizowanie prziwroco widzialność bez zaś pobiyranio.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Autōmatyczne w gōra Dalij</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Autōmatyczne Podkasty nastympujōnce</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Autōmatyczno robota czeko na ôdpednio bateria i przechowowanie. Android może go ôpōźnić. Pamiyńć podrzōdkowo je tymczasowo; użyj Pobierz do zapisanyj kopije poza linijōm.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Autōmatycznie śledzij podcast, kej ôdtworzisz jedyn z jego tajlikōw</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Automatyczne ôdtworzynie</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Dostympne wydania z programōw, kere ôglōndasz.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Zadek</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Nawrōt do gracza</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Nazod do list ôdtworzynio</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Nazod do historyje kolej</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Nazod do ustawiyń</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Nazod do Ustawiyń</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Nazod do witanio</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Kopijo zapasowo autōmatycznie</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Zrobić teraz kopijo zapasowo</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Odznaki</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Przed spaniym</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Kōntrole przed spaniym sōm niedostympne w czasie załadowanio abo ôdbudowanio bibliotyki.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Klang potwierdzynio zakładek</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Nota do zakładek</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Zakładki</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink pobiyro kożdy zapisany tajlik zaś w nowym miyjscu i usuwo staro kopijo. Tajliki sōm przesyłane do kōńca jejich nowyj kopije.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink za Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink niy mo kōntōw, reklam, analityki ani śledzynio. Twoja bibliotyka, historyjo ôsłuchowanio i statystyki ôstowajōm na tym telefōnie;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink ôstowo czorny, bioły i szary; dzieła kōnsztu lifruje farba.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink strona internetowo</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache cołki tajlik w czasie streamingu</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Pociepnōńć</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Pociepniyńcie tajliku</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Ôdpis (opcjōnalnie)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Format karty i wideo</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Karta, QR abo klip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Zmiyń czasowy czas</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Zmiany tykajōm tego podcastu</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Rozdziały</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Sprawdź, eli sōm nowe tajliki, coby znojść alarmy, autōmatyczne Up Next i ściōngniyńcia. Ôtworzynie przedstawiynio dycki go ôdświeżo.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Ôbiyraj kopijo zapasowo ôd Androida Brinka</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Ôbiyraj kolekcyjo z Bibliōtyki.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Ôbiyraj nowy czas trwanio abo kōniec</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Wybierz preset abo ustaw niyôbyczajny ôdliczanie ôdwrotne.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Wybierz folder</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Ôbiyraj, jak zaczyno sie czas spanio zaś.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Ôbiyraj, jak daleko grocz skokuje do zadku i do przodka.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Ôbiyraj ôdstympy do tego podcastu</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Wybierz plik OPML</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Ôbiyraj podcasty</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Ôbiyraj ôkrōtki i jejich porzōndek. Inksi ôstowajōm pod More.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Ôbiyraj przedstawiynia</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Ôbiyraj programy z jejich ustawiyń programōw. Istniyjōnce ściōngniyńcia sōm utrzimowane, kej tyn limit sie zmiynio.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Wybierz guzik głōwnego wiersza i piyrsze przesuniyńcie koleje. Eksplicytne akcyje ôdtworzynio i koleje ôstowajōm w Wiyncyj.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Ôbiyraj źwiynk i dyrgania z nowego tajliku we ustawiyniach Android</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Ôbiyraj tymaty do spersōnalizowanio ôdkrycio</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Ôbiyraj do 100 podcastōw. Ôdbiorcy mogōm importować tyn OPML plik; zawiyro lynki kanałōw i niy ma historyje ôsłuchowanio.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Wybierz do trzech guzikōw w notyfikacyjach ô nowych tajlikach.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Ôbiyraj, kaj ukazujōm sie prziszłe wydania z tego podcastu.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Ôbiyraj, kere inteligentne listy ôdtworzynio zawiyrajōm tajliki z tego programu.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Wyczyść ôdtworzōne autōmatyczne ściōngniyńcia</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Klarowny</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Wyczyść wszysko</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Wyczyść pamiyć podrzōdkowo</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Wyczyś wyszukowanie zakładek</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Wyczyś historyjo</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Wyczyść historyjo koleje</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Wyczyść historyjo koleje?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Wyczyść ôstatnie wyszukowania?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Wyczyś wyszukowanie</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Wyczyść pamiyńci podrzōdkowe</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Wyczyś wyszukowanie transkryptu</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Wyczyś dalij</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Wyczyść dalij?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Zamknij zakładki</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Zamknij grocz</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Zamknij wyszukowanie</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Zamknij wybōr</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Zamknij pokozanie zakładek</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Farba</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widget kōmpaktowego ôdtworzacza</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Pōłōnczyć Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Kōntynuować</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Słuchaj dalij</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Kōntynuuj ôbecny tajlik</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Ciōngłe ôdtworzanie</string>
+    <string name="brink_ui_create_475949" formatted="false">Tworzić</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Nojprzōd utworz folder w Bibliōtyce.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Nojprzōd utworz rynczno lista ôdtworzynio w Bibliōtyce.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Tworz i przidoj</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Utworz klip</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Teroźny rozdzioł</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Teroźny tajlik</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Teroźny czasowy czas</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Niystandardowe akcyje medialne</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Niysztandardowe zamówiynie</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Niysztandardowe ôdtworzynie</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Niysztandardowe ôdstympy przepuszczanio</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Dziynne przipomniynie ô słuchaniu</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Kole 15 minut po zmianach, plus codziynnie, kej Android przizwolo na robota na zadku</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dalij ćmawić</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Użycie danych</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Usuń ściōngniyńcia podle statusu ôsłuchowanio</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Usuń ściōngniyńcia, kere sōm</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Wychrōniać</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Usuń pliki po ôdtworzyniu</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Usuń folder</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Usuń tyn plik?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Jynzyk masziny</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Ôdłōnczyć</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Ôdłōnczyć Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Ôdłōnczyć Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Ôdkryj i wyszukaj regiōn</string>
+    <string name="brink_ui_display_34e108" formatted="false">Wystawa</string>
+    <string name="brink_ui_done_11a676" formatted="false">Zrobiōne</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Pobierz wszyske...</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Pobiyrać</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Pobierz ôstatni tajlik, kej śledzisz</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Limit pobiyranio</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Pobierz nowe tajliki</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Pobierz teroz · przizwolaj na dane mobilne</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Pobierz listy ôdtworzynio autōmatycznie</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Pobierz zaś ôbrazy podcastu i tajlikōw</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Pobierz Up Next autōmatycznie</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Pobierz Dalij</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Pobierz przi śledzyniu</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Ściōngniyńcia</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Ściōngniyńcia na danych mobilnych</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Ôkrōnżynie pobiyranio</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Dugość</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Zakōny ôd czasu trwanio ôdpowiadajōm za już posłuchany czas.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Edytuj miano</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Zakōńcz ôdtworzynie</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Akcyje w tajliku</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Kōńce tajlikōw i rozdziałōw</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Ôsobliwości tajliku</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Limit tajlikōw</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Link do tajliku</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Listy tajlikōw</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Notatki do tajliku</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Notaty ôd tajliku niy mogły sie załadować. Twoja zapisano bibliotyka je niyzmiyniōno.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Knopka raje tajlikōw</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Tajlik niyma dostympny</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Tajlik niy ma dostympny w tyj bibliotyce. Twoja znaczka czasu i notatka sōm zachowane.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Tajliki</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Tajliki ze wszyjskich podcastōw</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Tajliki aktualizujōm sie autōmatycznie społym ze zmianōm twojij bibliotyki.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Rozwiń ôdtworzak, kej ôbiyrasz tajlik</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Eksport i kopijo zapasowo</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Eksportuj plik zapasowy</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Zwrotno informacyjo</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Ôczuj selekcyje, ôdtworzanie i zachowane mōmynty</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Kōntrola plikōw</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Znojdź ôbserwowany podcast</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Znojdź zakōńczōne pliki i prziwrōć lynki poza linijōm</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Znojdź we przepisu</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Znojdź podcasty</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Znojduje zakōńczōne pliki podcastu i prziwroco jejich lynki poza linijōm. Audio je utrzimowane na tym urzōndzyniu; nic niy je pobrane ani usuniynte.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Skōńcz tyn tajlik i zagra dalszy w Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Sprawić ściōngniyńcia</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Miano katalogu</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Foldery</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Podōnżać</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Śledź podcast, coby zoboczyć jego wydania we swojij skrzynce ôdbiorczyj.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Postympuj pokazu, coby przidać go do tego katalogu.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Sledź kanał RSS</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Śledź kożdy podcast w eksportowanym pliku abonamentu</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Sledź ôdtworzynie</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Ôglōndaj programy, kere grajōm</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Ôdśledzane programy, like, Up Next, listy ôdtworzynio, zakładki, postymp ôsłuchowanio, profil i preferyncyje. Ściōngniyńcia audio i importowane pliki audio ôstowajōm na telefōnie. Kopije zapasowe to prywatne dane aplikacyje we twojim Google Drive; niy synchronizujōm sie z iCloud ani niy łōnczōm zmian miyndzy maszinami.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Dalszy</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Dostań ôstrzeżynie, kej tyn program wypuści tajlik</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Przejdź do pokozanio</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive kopije zapasowe i przenośne pliki ôdzyskanio</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Tajliki grupowe</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Grupa niyzałożōno pokozuje, iże dzielōm kategoryjo. Nic sie niy zmiynio do czasu, kej niy stworzisz katalogu.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Przewodniki i dane kōntaktowe</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Ôdpowiydź haptyczno</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Masz problymy?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Kōntrole słuchawek</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Pōmoc</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Pomoc w necie</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Ukryj notyfikacyjo po pauzie</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Skryj wybrane tajliki, usuwaj jejich kopije offline i usuwaj je z Up Next. Teroźny tajlik je utrzimany. Like, zakładki i historyjo ôsłuchowanio ôstowajōm zachowane. Ôdarchiwizowanie niy pobiyro zaś.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Ukryj tyn tajlik i usuń jego pobranie i ôczekujōncy wpis Up Next. Status ôsłuchowanio, like i zakładki ôstowajōm zachowane. Teroźny tajlik je utrzimany.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Ukryj tyn tajlik, usuń jego kopijo offline i usuń go z Up Next. Teroźny tajlik je utrzimany. Like, zakładki i historyjo ôsłuchowanio ôstowajōm zachowane.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Historyjo</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Dōm</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Ekran głōwny</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Jak Brink ôbsudzo twoje informacyje</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Import</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Importuj audio</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Importuj z inkszyj aplikacyje</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Importuj plik OPML</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Importuj OPML z ôdnośnika</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Importuj wykōnz podkastōw</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Importuj podkasty</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">W trwaniu</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Zawiyraj zaarchiwizowane tajliki</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Domyślnie zawiyraj zaarchiwizowane tajliki na liście tajlikōw kożdego programu</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Zawiyraj lubiōne tajliki</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Zawiyraj ôdtworzōne tajliki przi przeglōndaniu tajlikōw programu w Android Auto abo Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Erbnij domyślny porzōndek zortowanio i grupowanie</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Inteligyntne wznowiynie ôdtworzanio</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Interesy</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro i CV</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Trzimaj kopijo ôbecnego tajliku i Up Next za lista ôdtworzynio. Sama Up Next sie niy zmiynio.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Trzimaj kopijo pliku</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Trzimaj nojnowsze tajliki</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Trzimaj ekran budny</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Trzimaj pozycyjo ôsłuchowanio tego tajliku</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Trzimaj tyn mōmynt</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Trzimaj swoja bibliotyka przi sobie</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Ôstatnie 30 dni</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Ôstatnio podarzōno kopijo zapasowo</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Ukłod</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Ôstaw recynzyjo na Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Niech ktoś skanuje tyn tajlik</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Kopijo zapasowo z bibliotyki</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Bibliotyka</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Licyncyje i zawiadomiynia dlo ôprogramowanio z ôdewrzōnym zdrzōdłym zawarte w Brink. Dołōnczōne pliki zdrzōdłowe sōm dostympne niżyj.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licyncyje i potwierdzynie zdrzōdeł</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Jak wybrane</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Ino lubiōne tajliki</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limit na przedstawiynie</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Miano wykazu</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Posłuchaj poru tajlikōw, a twoje nojlepsze programy pokożōm sie tutaj.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Posłuchowoł</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Czas przipōminanio ôsłuchowanio</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Czas ôsłuchowanio zawiyro historyjo ôsłuchowanio tego telefōnu. Czas zachowany je rachowany ôd czasu, kej statystyki zaczły sie. Statystyki niy sōm tajlōm kopijōw zapasowych.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Cołki ôdsłuchowanio, ôszczyndziōny czas i roczny podsumowanie zaczynajōm sie zaś ôd nule. Historyjo ôsłuchowanio je utrzimowano.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Załaduj wiyncyj podcastōw</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Załadujōm rozdziały...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Ładowanie transkryptu wydowcy...</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Stworz ryncznie lista ôdtworzynio abo użyj prawideł, coby utrzimać ja na aktualnyj pozycyji.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Uczyń ciche głosy łacniyj usłyszeć</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Uczyń cichsze głosy łacniyj usłyszeć</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Zarzōndzaj pobraniami</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Rōnczne sprzōntanie</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Rōnczne pobiyranie używajōm ustawiynio danych mobilnych powyżyj</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Rynczne pobiyranie używajōm ustawiynio danych mobilnych w Przechowowaniu i użyciu danych</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Zaznacz jak zagrane</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark groł</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark niy ôdgrany</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Maksymalnie minuty</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Porzōndek akcyje mediōw</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minuty</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Wiyncyj akcyjōw</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Wiyncyj</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Wiyncyj miyjsca na informacyje ô tajliku</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Wiynkszość aplikacyji podcast może eksportować plik OPML z wymianym programōw, kere ôglōndasz. Brink śledzi kożdy w nim przedstawiynie.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Przenosić</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Przesuń sie wczasnij</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Przesuń istniyjōnce ściōngniyńcia</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Przesuń niyskorzij</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Przesuniyńcie pokozuje sie w gōra abo w dōł. Nowe przedstawiynia prziłōnczajōm sie do kōńca.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Przenoszynie tutaj przedstawiynio usuwo je z piyrwyjszego katalogu.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Miano</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Materyjo rodzimo 3 Ekspresyjno · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Akcyje nowych tajlikōw</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nowe tajliki</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Nowy folder</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Nowo lista ôdtworzynio</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Nowe wydania</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Nowszy</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Nowo importowane audio prziłōnczajōm sie do kōńca twojij koleje</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Nowiny i pōmoc</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Knopka Dalszy</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Dalszy tajlik</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Brak rozdziałōw niy sōm podane</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Żodne tajliki niy sztimujōm.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Brak sztimujōncych zakładek</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Brak sztimujōncego tekstu</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Brak przepisu ôd wydowcy</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Jeszcze niy sōm zapisane żodne zmiany w koleji</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Brak czytelnego transkryptu</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Brak wynikōw</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Żodyn</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Niy teroz</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Jeszcze nic tu niy ma</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Notyfikacyje</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notyfikacyje i kōntrola mediōw</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Teroz grajōm</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">ôd słuchanio</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Wyłōnczōne utrzimuje pobiyranie tajlikōw, co ci sie podobały</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Ôsłuchanie poza linijōm</string>
+    <string name="brink_ui_older_03281c" formatted="false">Starszy</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Wyniki online niy sōm dostympne</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Ino na Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Usuwo ino zapisane migawki; twoja teroźno kolejka ôstowo niyzmiyniōno.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Ino w czasie ładowanio</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Ôtwarte tajliki zapisane na tym urzōndzyniu</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Ôdewrzōno Bibliōtyka</string>
+    <string name="brink_ui_open_player" formatted="false">Ôdewrzōny ôdtworzak</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Ôtwōrz ôdtworzak po rozpoczōntku ôdtworzanio</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Licyncyje z ôdewrzōnym zdrzōdłym</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Ôtwōrz dalij</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Ôtwiyrajōncy tajlik...</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Ôtwiyro sie w tym mōmyncie w Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Ôpcyjōnalny. Brink niy mo serwerōw: twoje kōnto ôstowo na tym telefōnie, a kopije zapasowe przechodzōm ino do prywatnego katalogu na Dysku.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Porzōndek</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Wkludź adres internetowy, co suży plikowi OPML</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Pauza</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Zaś spersōnalizuj</string>
+    <string name="brink_ui_play_436e61" formatted="false">Grać</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Ôdtworz krōtki tōn, kej zakładka słuchawek je zapisana</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Ôdtworz tajlik</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Graj ôstatni</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Ôdtworz nojnowsze</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Graj dalij</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Ôdtworzaj nad notyfikacyjami</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Ôdtworz Up Dalij na klikniyńciu</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Ôdtworz wideo jako audio</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Ôdtworzynie</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Ôdtworzanie zmiyniyło sie. Sprōbuj ôtworzyć te akcyje zaś.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Ôdtworzanie, pobiyranie i preferyncyje</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Problymy z ôdtworzyniym</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Ustawiynia ôdtworzanio sōm niedostympne w czasie załadowanio abo prziwracanio bibliotyki.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Ustawiynia ôdtworzynio</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Prziśpiyszynie ôdtworzynio</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Ôdtworzanie sztopuje autōmatycznie, kej tyn czasomierz sie kōńczy.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Rozgrane</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Grocz</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Ôkrōtki ôdtworzacza</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Miano listy ôdtworzynio</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Listy ôdtworzynio</string>
+    <string name="brink_ui_podcast_show" formatted="false">Program podkastu</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Wolisz tyn podcast w karuseli Dōmowyj</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Przedglōnd</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Knopki piyrwyjsze i dalsze na słuchawkach, autach i maszinach Bluetooth</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Piyrwyjsze i dalsze polecynie ôdnoszōm sie do kożdego podcastu, w tym do maszin Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Piyrwyjszy guzik</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Priorytyzowanie poszukowanio akuratności</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Pokaz priorytetu</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Prywatność</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Polityka prywatności</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profil</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Ôdnośnik do wydowcy i ôdnośnik Brink</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Nec wydowcōw</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">Kod QR</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Historyjo koleje</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Historyjo koleje niy mogła sie załadować. Teroźno kolejka je niyzmiyniōno.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Porzōndek koleje</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Cyna Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Ôstatnie zmiany</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Ôstatnie poszukowanio</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Rekōmyndowane bez tyn program</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Zapisuj szczegōłowe statystyki ôsłuchowanio</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Nagranie</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Przizyskaj piyrwyjszo bibliotyka</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Ôdśwież</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Ôdśwież wszyske dzieła kōnsztu</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Ôdśwież teroz</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Ôdświyż podcasty na zadku</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Ôdświyż pokaz</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Ôdświyż przedstawiynia</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Ôdświyż, coby sprawdzić, eli to kōnto sōm zapisane Brink biblioteki.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Czas przipōminanio</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Usuń ściōngniyńcia</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Usuń ściōngniyńcia...</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Usuń kożdy ôczekujōncy tajlik. Grany tajlik ôstowo, a historyjo koleje utrzimuje kopijo.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Usuń z Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Usuń importowane audio po jego ôdtworzyniu do kōńca</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Usuwać wybrane ściōngniyńcia?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Usuń notyfikacyjo multimedialno w czasie pauzy ôdtworzanio</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Pōmiyń miano na pliku</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Zmiyń miano na lista ôdtworzynio</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Przekształtuje ôczekujōnce tajliki, przi zachowaniu ôbecnego stanu tajliku i ôdtworzanio. Rōwne abo niyznōme werty utrzimujōm swōj porzōndek w koleji.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Powtōrz ustawiynie powitanio i tymatu</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Zamiyń Dalij?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Reset</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Resetować statystyki ôsłuchowanio?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Resetuj na domyślne</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Ôpcyje pōnownego uruchomynio</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Restartuj piyrwyjszy czasownik</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Prziwrōć kopijo zapasowo z bibliotyki</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Prziwrōć plik kopije zapasowyj</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Prziwrōć z dysku</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Prziwrōć bibliotyka</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Prziwrōcić kolej</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Prziwrōć swoja bibliotyka</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Prziwracanie twojij bibliotyki...</string>
+    <string name="brink_ui_resume_listening" formatted="false">Wznowić słuchanie</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Wznowiynie ôkrōnżynio ôsłuchowanio</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Wznowić ôdwrōt</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Zatrzimanie</string>
+    <string name="brink_ui_retry_942087" formatted="false">Prōbuj powtōrz</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Prōbuj ponownie szczegōły tajliku</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Prōbuj ponownie załadować tajliki</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Sprōbuj ponownie wyszukowanio w internecie</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Prōbuj ponownie ôdtworzynio</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Przewiń 10 sekund po 5-minutowyj pauzie, 15 po godzinie i 30 po dniu</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Ôdwrōć 5 sekund po pauzie dugszyj aniżeli 30 sekund</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS karōm</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Retować</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Zapisz kopijo</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Zapisz za lista ôdtworzynio</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Zapisz nowe ściōngniyńcia do</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Zapisuj nowe wersyje autōmatycznie. Istniyjōnce tajliki ôstowajōm take, jakimi sōm.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Zapisuj tajliki w koleji do ôsłuchowanio offline</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Zapisz nojnowszy tajlik, kej ôglōndasz program</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Zapisz nojnowszy tajlik, kej ôglōndasz program</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Zapisuj reszta przesyłanego tajliku w tymczasowym przechowowaniu, coby płynniyjsze słuchać. Używo Wi-Fi, bodej, że pobiyranie danych mobilnych sōm włōnczōne.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Zapisuj na swojim Google Drive i prziwrōć, kej zmiynisz Android telefōny. Brink utrzimuje twoje trzi nojnowsze kopije zapasowe.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Zapisane ściōngniyńcia ôstowajōm na tym urzōndzyniu. Pamiyńć podrzōdkowo strumiyniowo je tymczasowo.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Uchowany mōmynt</string>
+    <string name="brink_ui_search_49c266" formatted="false">Szukej</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Szukaj folderōw</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Szukaj podcastōw na żywo i swojij bibliotyce</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Szukaj notatki, fragmynta abo tajliki</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Pokazuje wyszukowanie</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Szukaj, coby znojś wiyncyj folderōw.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Szukaj, coby znojś wiyncyj programōw.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Przeszukaj swoje podcasty</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Ôbiyrać</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Wybierz tajlik</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Wybierz pokozane (do 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Ustawiynia</string>
+    <string name="brink_ui_share_29887a" formatted="false">Dzielić</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Udostępniaj audio</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Karta wspōlno</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Udostępniaj diagnostyka</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Udostępnij tajlik</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Udostępniaj podcasty z folderōw</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Udostępnij link</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Udostępniaj wykŏz podcastōw</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Kod udostępnij QR</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Udostępnij film</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Skrōć pauzy i łacniyj usłyszeć cichsze głosy.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Skrōc niymy pauzy w czasie słuchanio</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Pokaż akcyje take jak wartkość i Oznacz za ôdtworzane kole kōntrol ôdtworzanio</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Pokaż zaarchiwizowane</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Pokaż zaarchiwizowane tajliki</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Pokaż grafiki ôd tajlikōw w notyfikacyji medialnym, ekranie blokady i wyświytlaczu auta. Stosuje sie ôd dalszego tajliku.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Pokaż, gospodŏrz, gość abo tymat</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Pokaż wiyncyj podcastōw</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Pokaż na ôdtworzaczu</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Pokaż ôdtworzōne tajliki w aucie</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Pokaż postymp ôdświeżanio</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Pokaż ustawiynia</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Pokaż przeskoczynie do przodka i do przodka. Wyłōncz, coby pokozać piyrwyjszy i dalszy tajlik.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Wylogować sie</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Wylogować sie z Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Zalogowany ze pōmocōm Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Przeskoczyć</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Pōminiyńcie guzikōw</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Pōmiyń kōntrole</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Pōminij dekodowanie wideo w podcastach wideo, coby ôszczyndzić dane i bateria</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Przeskoczyć do przodka</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Pōminij intro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Pōmiyń outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Pōminij cisza</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Wolniyjsze, ale akuratne poszukowanie w niykerych MP3 plikach. Ôdnosi sie do dalszego załadowanego tajliku.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Inteligentne listy ôdtworzynio</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Migawki zapisane przed zmianōm koleje. Prziwrōcanie zastympuje Up Next, przi zachowaniu ôbecnego tajliku i jego stanu ôdtworzanio.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Niykere pliki niy udało sie zweryfikować za kōmpletne. Ône były utrzimowane niyzmiyniōne.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Zortuj tajliki</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Klang i dyrgania</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Efekty wartkości i audio</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Efekty wartkości i audio mogōm być przifasowane do kożdego podcastu.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Wartkość i efekty</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Kwadrat, historyjo abo ôbraz landszaftu</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Zaczynaj ôd teroźnyj pozycyje</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Zacznij słuchać</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Kroki dlo Apple Podcasts, Spotify, Pocket Casts i inkszych</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Zatrzymaj i zamyń tyn tajlik. Up Dalij ôstowo.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Stop w naturalnyj przerwie zamiast w ôkreślōnym czasie.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Magazynowanie</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Strumiyń</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Stream na danych mobilnych?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Zasugerowane foldery</string>
+    <string name="brink_ui_support_be9194" formatted="false">Podpora</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">To je na razie</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Tajlik niy mōg sie załadować. Twoja bibliotyka je niyzmiyniōno.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Piyrsze dwie akcyje pokozujōm sie na ekranie notyfikacyje i blokady. Android Auto może pokozać wiyncyj.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Grany tajlik i Up Next sōm dycki utrzimane.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Wydowca niy zawarł notatek ô tajliku.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Transkrypt ôd wydowcy niy zawiyro czytelnego tekstu. Notatki do tajlikōw sōm durch dostympne.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Tymat</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Tyn tajlik niy ma już dostympny we twojij bibliotyce.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">To je srogo lista. Brink importuje jedyn podcast na roz. Skōńczōne abonamenty sōm utrzimowane, jeźli sztopniesz; zaś ôtworz plik, coby sprōbować niyskōńczōnych wpisōw.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Tyn wydowca niy dostarczo transkryptu we swojim kanale. Durch możesz czytać notatki ôd tajliku.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Tyn wydowca niy zawarł znakōw rozdziałōw do tego tajliku.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Tyn przedstawiynie</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Czas ôszczyndziōny</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Wigety ekranu dōmowego ôd Tint Brink ze pōmocōm farbōw tapetōw</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Tytuł</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Dzisiej</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Nojlepsze przedstawiynia w tym roku</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Śledź ôszczyndzōny czas, dziynne ôsłuchanie i nojlepsze programy na tym maszinie. Zapisane postympy i istniyjōnce statystyki sōm utrzimowane.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transkrypt</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Transkrypcyjo niy mogła sie załadować</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Wyciōng ôd transkryptu</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Prziciyń cisza</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Sprōbuj inkszego programu, gościa abo tymatu.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Wyłōncz, coby ôtworzyć szczegōły tajliku. Przitrzimaj wiersz, coby zmiynić porzōndek w ôbōch trybach.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Wyłōncz, coby pokozać grafika podcastu</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Rozarchiwizuj wszyske tajliki</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Ôdarchiwizowanie</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Niyprzedstawiōne</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">W ôpaczności do wybranych</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Niygrane</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Dalij</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Dalij</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">W gōra Dalszy zamówiynie</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">W gōra Dalszy przewijanie</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Do piyńciu minut jako audio, wideo, karta abo link</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Użyj ôdnośnika</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Użyj maksimum aby tak dugo jak minimum.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Użyj domyślnych danych aplikacyje</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Użyj domyślnych warōnkōw aplikacyje abo ôbiyraj prawidła do tego przedstawiynio.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Użyj roztōmajtyj wartkości i efektōw do tego podcastu</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Użyj porzōndku bibliotycznego</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Użyj ôstatnigo czasomierza przed spaniym</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Używo ustawiyń necu autōmatycznego pobiyranio i baterije</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Zwiynkszynie głosu</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Farby tapety do widgetōw</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Ôstrzegaj przed streamingu na danych mobilnych</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Strōna internetowo</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Co je uratowane</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Co sie wyrōżniało?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Kej ôsiōngniynto granica</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kej Up Next sie kōńczy, kōntynuuj ôdtworzanie dalszego niyôdtworzōnego tajliku z programu, listy ôdtworzynio, pobrań abo listy Polubiōnych, z kerych ôstatni roz ôdtworzōłeś</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">W czasie ôdtworzanio audio i Brink je ôdewrzōny</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi ino</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Szyroki widget ôdtworzacza</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Kompaktowy ôdtworzak</string>
+    <string name="brink_ui_widget_description" formatted="false">Wznow podcast, zatrzymaj abo przeskocz bez ôtworzynio Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Kōntrole ôdtworzanio</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Z notatkami</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Robiōm z Google Drive....</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Możesz zawrzić tyn arkusz w czasie kōntynuowanio kōntrole.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Teroźne ôdtworzynie, Up Next, pobrania i historyjo ôsłuchowanio ôstowajōm niyzmiyniōne.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Twoje tajliki, ściōngniyńcia, zakładki i historyjo ôsłuchowanio ôstowajōm w bibliotyce.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Ôglōndane programy, tajliki i ściōngniyńcia ôstowajōm we twojij bibliotyce. Inteligentne listy ôdtworzynio, co używajōm tego katalogu, muszōm być nojprzōd edytowane.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Twoja skrzynka ôdbiorczo</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Twoja bibliotyka niy mogła sie załadować. Twoje uratowane chwile sōm utrzimane.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Twoja bibliotyka je przechowywano na tym urzōndzyniu. Zapisz kopijo zapasowo w Google Drive, coby ôdzyskać ja na inkszym Android telefōnie.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Twoja bibliotyka funguje poza linijōm. Pōłōncz Google Drive w Kopiji zapasowyj Bibliotyki, coby zapisać kopijo ôdzyskanio do inkszyj Android telefōnu.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Twoje miano</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Nastympne dobre posłuchanie zaczyno sie tu</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Piyrwyjszo kolejka pokozuje sie tutaj po usuniyńciu, wyczyszczyniu, zortowaniu abo zastōmpiyniu tajlikōw.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Twoja kolejka je czysto</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Twoje zapisane tajliki pokożōm sie tutaj.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Historyjo wyszukowań na tym telefōnie bydzie usuniynto.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Twoje nojlepsze programy</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Twoje tymaty</string>
+    <string name="brink_youtube_empty">Dlo tego zdrzōdła niy sōm dostympne żodne zweryfikowane filmy.</string>
+    <string name="brink_youtube_link_label">YouTube kanał, lista ôdtworzynio abo link wideo</string>
+    <string name="brink_youtube_lookup">Szczyrc w gōra</string>
+    <string name="brink_youtube_open">Ôtworz w YouTube</string>
+    <string name="brink_youtube_open_link">Ôtwōrz ôdnośnik YouTube</string>
+    <string name="brink_youtube_podcasts">Podkasty na YouTube</string>
+    <string name="brink_youtube_see_all">Zobŏcz wszyske</string>
+    <string name="brink_youtube_show_less">Pokaż mynij</string>
+    <string name="brink_youtube_unavailable">Katalog wideo je teroz niedostympny.</string>
+</resources>

@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d ori</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d isele</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d iṣẹju</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d tẹle awọn ifihan</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d adarọ-ese</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Tẹle awọn adarọ-ese %d diẹ sii</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Ṣe agbewọle awọn adarọ-ese %d</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Mu awọn koko-ọrọ %d diẹ sii</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Ṣe ayẹwo awọn adarọ-ese %d ti a rii ninu faili yii.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">Awọn sikirinisoti %1$d ko le ka.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d isele</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Pade dì</string>
+    <string name="brink_apple_access_active">Brink+ pada</string>
+    <string name="brink_apple_access_check">Ṣayẹwo Brink+ wiwọle</string>
+    <string name="brink_apple_access_checking">Ṣiṣayẹwo Brink+…</string>
+    <string name="brink_apple_access_detail">Lo akọọlẹ Apple kanna ti o lo lati wọle si Brink lori iPhone.</string>
+    <string name="brink_apple_access_no_purchase">A kò rí ríra Brink+ kankan fún Àkọọ́lẹ̀ Apple yìí. Lórí iPhone rẹ, ṣí Brink nígbà tí o ti wọlé pẹ̀lú rẹ̀, kí o sì tẹ Restore Purchases nínú ètò Account. Lẹ́yìn náà ṣàyẹ̀wò lẹ́ẹ̀kan sí i níbí.</string>
+    <string name="brink_apple_access_sign_out">Jade kuro ni Apple ni Brink</string>
+    <string name="brink_apple_access_title">Brink+ lati iPhone</string>
+    <string name="brink_apple_access_reason">Ṣé o ti lo Brink lórí iPhone? Wọlé pẹ̀lú Apple láti tọ́jú Brink+ kí o sì mú ilé-ìkàwé rẹ wá.</string>
+    <string name="brink_apple_access_unavailable">Brink ko le ṣayẹwo rira rẹ. Gbiyanju lẹẹkansi nigbati o ba wa lori ayelujara.</string>
+    <string name="brink_apple_check_sign_in">Ṣayẹwo Apple wiwọle</string>
+    <string name="brink_apple_check_transfer_and_access">Ṣayẹwo ìkàwé ati Brink+</string>
+    <string name="brink_apple_checking_sign_in">Ṣiṣayẹwo iwọle Apple…</string>
+    <string name="brink_apple_sign_in">Wọle pẹlu Apple</string>
+    <string name="brink_apple_sign_in_expired">Iwọle rẹ Brink ti pari. Wọle pẹlu Apple lẹẹkansi.</string>
+    <string name="brink_apple_sign_in_retry">Wọle Apple ko pari. Jọwọ gbiyanju lẹẹkansi.</string>
+    <string name="brink_apple_sign_in_unavailable">Wọle Apple ko si ni bayi. Jọwọ gbiyanju lẹẹkansi.</string>
+    <string name="brink_apple_sign_in_waiting">Pari wíwọlé pẹlu Apple ninu ẹrọ aṣawakiri rẹ, lẹhinna pada si Brink.</string>
+    <string name="brink_apple_signed_in">Wọle pẹlu Apple</string>
+    <string name="brink_assistant_description">Wa awọn iṣẹlẹ ni Brink, ṣakoso Up Next, fi awọn igbasilẹ ati awọn bukumaaki pamọ, ṣakoso ṣiṣiṣẹsẹhin, ati ṣeto aago oorun.</string>
+    <string name="brink_assistant_playback_channel">Awọn ibeere ṣiṣiṣẹsẹhin</string>
+    <string name="brink_assistant_playback_message">Fọwọ ba ifitonileti Brink lati ṣii iṣẹlẹ naa, lẹhinna tẹ Ṣiṣẹ.</string>
+    <string name="brink_assistant_playback_title">Ṣii iṣẹlẹ ni Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive n tọju awọn ẹda ikọkọ ti awọn ifihan ti o tẹle, awọn ayanfẹ, Next Next, awọn akojọ orin, awọn bukumaaki, ilọsiwaju gbigbọ ati awọn iṣiro, profaili rẹ, ati awọn ayanfẹ. Awọn akọsilẹ ifihan isele pada wa lati ifunni adarọ ese kọọkan lẹhin imupadabọ, ati pe o le tun ṣe igbasilẹ awọn iṣẹlẹ. Tan awọn afẹyinti ohun ti a ko wọle lati fi awọn faili tirẹ pamọ.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Ṣe afẹyinti ohun ti a ko wọle</string>
+    <string name="brink_backup_include_audio_detail">Ṣe igbasilẹ awọn faili ti o gbe wọle si ibi ipamọ Google Drive ikọkọ rẹ. Awọn ẹya afẹyinti ti o wa tẹlẹ tọju awọn ẹda wọn ti o ba pa eyi.</string>
+    <string name="brink_backup_restore_section">Mu pada</string>
+    <string name="brink_backup_save_section">Ṣe afẹyinti</string>
+    <string name="brink_bedtime_auto_restart">Tun bẹrẹ nigbati mo bẹrẹ</string>
+    <string name="brink_bedtime_auto_restart_help">Tun bẹrẹ nigba ti o ba tun ṣiṣiṣẹsẹhin pada laarin iṣẹju kan lẹhin ti akoko ibusun ba pari.</string>
+    <string name="brink_bedtime_change_timer">Yi aago</string>
+    <string name="brink_bedtime_chapter">Awọn ipin</string>
+    <string name="brink_bedtime_chapter_count">ipin ka</string>
+    <string name="brink_bedtime_custom_duration">Aṣa akoko</string>
+    <string name="brink_bedtime_decrease">Ilọkuro %1$s</string>
+    <string name="brink_bedtime_duration_range">1 si 240 iṣẹju</string>
+    <string name="brink_bedtime_enter_chapters">Iye àwọn orí (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Nọmba awọn iṣẹlẹ (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Iṣẹju (1–240)</string>
+    <string name="brink_bedtime_episode">Awọn iṣẹlẹ</string>
+    <string name="brink_bedtime_episode_count">iṣiro isele</string>
+    <string name="brink_bedtime_extend">+ %1$d iṣẹju</string>
+    <string name="brink_bedtime_increase">Ilọsi %1$s</string>
+    <string name="brink_bedtime_minutes">Iṣẹju</string>
+    <string name="brink_bedtime_no_chapters">Awọn aago ipin wa nigbati iṣẹlẹ yii ni awọn ipin.</string>
+    <string name="brink_bedtime_no_episode">Yan iṣẹlẹ kan lati bẹrẹ Akoko Isunsun.</string>
+    <string name="brink_bedtime_options">Awọn aṣayan aago</string>
+    <string name="brink_bedtime_pause_after">Duro ṣiṣiṣẹsẹhin lẹhin</string>
+    <string name="brink_bedtime_preset">%1$d iṣẹju</string>
+    <string name="brink_bedtime_remaining">%1$s ti o ku</string>
+    <string name="brink_bedtime_restart_current">Tun aago lọwọlọwọ bẹrẹ</string>
+    <string name="brink_bedtime_shake">Gbọn lati tun bẹrẹ</string>
+    <string name="brink_bedtime_shake_help">Tun kika ti nṣiṣe lọwọ to si iye atilẹba rẹ nipa gbigbọn foonu rẹ.</string>
+    <string name="brink_bedtime_shake_unavailable">Tun bẹrẹ gbigbọn ko si lori ẹrọ yii.</string>
+    <string name="brink_bedtime_start">Bẹrẹ aago</string>
+    <string name="brink_bedtime_timer_running">Aago nṣiṣẹ</string>
+    <string name="brink_bedtime_turn_off">Paa</string>
+    <string name="brink_bedtime_update">Aago imudojuiwọn</string>
+    <string name="brink_bottom_player">Isalẹ Lilọ kiri</string>
+    <string name="brink_car_download_episode">Download isele</string>
+    <string name="brink_car_queue_last">Fi si opin Up Next</string>
+    <string name="brink_car_queue_next">Play tókàn</string>
+    <string name="brink_card_cover">Ideri</string>
+    <string name="brink_card_editorial">Olootu</string>
+    <string name="brink_card_format">Ọna kika</string>
+    <string name="brink_card_minimal">Kekere</string>
+    <string name="brink_card_preparing">Ngbaradi awotẹlẹ…</string>
+    <string name="brink_card_preview">Pin awotẹlẹ kaadi</string>
+    <string name="brink_card_retry_preview">Tun awotẹlẹ</string>
+    <string name="brink_card_split">Pin</string>
+    <string name="brink_card_style">Ara</string>
+    <string name="brink_continue_empty">Ko si ohun ti o pari idaji</string>
+    <string name="brink_continue_empty_support">Awọn iṣẹlẹ ti o bẹrẹ yoo han nibi ni kete ti o ba lọ si nkan miiran.</string>
+    <string name="brink_continue_in_progress">Ni Ilọsiwaju</string>
+    <string name="brink_continue_remove">Yọọ kuro lati Tẹsiwaju gbigbọ</string>
+    <string name="brink_design_about_show">Nipa ifihan yii</string>
+    <string name="brink_design_all_categories">Gbogbo isori</string>
+    <string name="brink_design_clear_category">Ko àlẹmọ: %1$s</string>
+    <string name="brink_design_discover_podcasts">Ṣawari awọn adarọ-ese</string>
+    <string name="brink_design_listening_time">Akoko gbigbọ</string>
+    <string name="brink_design_open_show_details">Ṣii awọn alaye ifihan</string>
+    <string name="brink_design_retry_artwork">Tun iṣẹ-ọnà gbiyanju</string>
+    <string name="brink_design_search_options">Awọn aṣayan wiwa</string>
+    <string name="brink_design_search_placeholder">Wa awọn adarọ-ese tabi awọn iṣẹlẹ</string>
+    <string name="brink_design_search_shows">Awọn ifihan</string>
+    <string name="brink_design_waiting">Nduro</string>
+    <string name="brink_design_welcome">Kaabo si Brink</string>
+    <string name="brink_design_welcome_detail">Ṣawari awọn adarọ-ese ti iwọ yoo nifẹ, tẹsiwaju pẹlu awọn iṣafihan ayanfẹ rẹ, ki o jẹ ki gbogbo eniyan tẹtisi tirẹ.</string>
+    <string name="brink_empty_archived">Ko si awọn iṣẹlẹ ti a fi pamọ</string>
+    <string name="brink_empty_archived_support">Ṣe igbasilẹ iṣẹlẹ kan lati inu akojọ aṣayan rẹ lati wa nibi.</string>
+    <string name="brink_empty_bookmarks">Ko si awọn bukumaaki sibẹsibẹ</string>
+    <string name="brink_empty_bookmarks_search_support">Gbiyanju iṣẹlẹ miiran, akiyesi, yiyan, tabi àlẹmọ.</string>
+    <string name="brink_empty_bookmarks_support">Fi bukumaaki kun ninu ẹrọ orin lati pada si akoko yẹn.</string>
+    <string name="brink_empty_clear_filters">Ko awọn asẹ kuro</string>
+    <string name="brink_empty_completed">Ko si awọn iṣẹlẹ ti o pari</string>
+    <string name="brink_empty_completed_support">Awọn iṣẹlẹ ti o pari tabi samisi bi a ti tẹtisi han nibi.</string>
+    <string name="brink_empty_discover">Ko si adarọ-ese lati fihan</string>
+    <string name="brink_empty_discover_support">Tuntun lati ṣayẹwo fun awọn adarọ-ese, tabi wa ifihan pẹlu orukọ.</string>
+    <string name="brink_empty_downloads">Ko si awọn igbasilẹ sibẹsibẹ</string>
+    <string name="brink_empty_downloads_active">Ko si awọn igbasilẹ ti nlọ lọwọ</string>
+    <string name="brink_empty_downloads_all">Ṣe afihan gbogbo awọn igbasilẹ</string>
+    <string name="brink_empty_downloads_failed">Ko si awọn igbasilẹ ti o kuna</string>
+    <string name="brink_empty_downloads_offline">Ko si isele ti o fipamọ ni aisinipo</string>
+    <string name="brink_empty_downloads_search">Ko si awọn igbasilẹ ti o baamu</string>
+    <string name="brink_empty_downloads_support">Fọwọ ba Ṣe igbasilẹ lori iṣẹlẹ lakoko ori ayelujara lati fipamọ fun gbigbọ aisinipo.</string>
+    <string name="brink_empty_expected_releases">Ko si awọn idasilẹ ti n bọ</string>
+    <string name="brink_empty_files">Ko si ohun agbewọle lati wọle</string>
+    <string name="brink_empty_files_support">Ṣe agbewọle faili ohun afetigbọ lati tẹtisi rẹ ni Brink.</string>
+    <string name="brink_empty_in_progress">Ko si awọn iṣẹlẹ ti nlọ lọwọ</string>
+    <string name="brink_empty_in_progress_support">Awọn iṣẹlẹ ti o bẹrẹ gbigbọ lati han nibi.</string>
+    <string name="brink_empty_inbox_checking">Ṣiṣayẹwo awọn ifihan atẹle rẹ…</string>
+    <string name="brink_empty_inbox_filters">Ko si awọn iṣẹlẹ ti o baamu awọn asẹ wọnyi</string>
+    <string name="brink_empty_inbox_priority">Ko si awọn idasilẹ lati awọn ifihan ayo</string>
+    <string name="brink_empty_inbox_priority_support">Samisi ifihan atẹle bi pataki lati rii awọn iṣẹlẹ tuntun rẹ nibi.</string>
+    <string name="brink_empty_inbox_today">Ko si awọn idasilẹ loni</string>
+    <string name="brink_empty_inbox_week">Ko si awọn idasilẹ ni ọsẹ yii</string>
+    <string name="brink_empty_inbox_window">Ko si awọn idasilẹ aipẹ</string>
+    <string name="brink_empty_inbox_window_support">Awọn iṣẹlẹ tuntun lati awọn adarọ-ese ti o tẹle han nibi.</string>
+    <string name="brink_empty_inbox_yesterday">Ko si awọn idasilẹ lana</string>
+    <string name="brink_empty_internet_settings">Awọn eto Intanẹẹti</string>
+    <string name="brink_empty_liked">Ko si awọn iṣẹlẹ ti o nifẹ</string>
+    <string name="brink_empty_liked_support">Bi isele lati wa nibi.</string>
+    <string name="brink_empty_offline">Ko si isopọ Ayelujara</string>
+    <string name="brink_empty_offline_chapters">Sopọ si intanẹẹti lati gbe awọn asami ipin fun iṣẹlẹ yii.</string>
+    <string name="brink_empty_offline_inbox">Sopọ lati ṣayẹwo awọn adarọ-ese ti o tẹle fun awọn iṣẹlẹ tuntun.</string>
+    <string name="brink_empty_offline_onboarding">Sopọ si intanẹẹti lati wa awọn adarọ-ese tabi awọn didaba fifuye.</string>
+    <string name="brink_empty_offline_saved_results">Nfihan ti o fipamọ ati awọn abajade ti kojọpọ tẹlẹ. Sopọ fun diẹ ẹ sii.</string>
+    <string name="brink_empty_offline_search">Sopọ si intanẹẹti lati wa awọn adarọ-ese ati awọn iṣẹlẹ diẹ sii. O tun le wa ile-ikawe ti o fipamọ.</string>
+    <string name="brink_empty_offline_show">Sopọ si intanẹẹti lati ṣajọpọ awọn iṣẹlẹ lati adarọ-ese yii.</string>
+    <string name="brink_empty_offline_show_saved">Sopọ lati sọ adarọ-ese yii sọtun. Awọn iṣẹlẹ ti a fipamọ si tun wa.</string>
+    <string name="brink_empty_offline_transcript">Sopọ si intanẹẹti lati ṣajọpọ iwe afọwọkọ yii.</string>
+    <string name="brink_empty_offline_youtube">Sopọ si intanẹẹti lati kojọpọ awọn fidio lati YouTube.</string>
+    <string name="brink_empty_onboarding_support">Wa adarọ-ese nipasẹ orukọ tabi gbiyanju awọn aba ikojọpọ lẹẹkansi.</string>
+    <string name="brink_empty_onboarding_unavailable">Ko si adarọ-ese ti a daba</string>
+    <string name="brink_empty_playlist">Akojọ orin yi ṣofo</string>
+    <string name="brink_empty_playlist_support">Lo akojọ aṣayan isele lati fi kun si akojọ orin yii.</string>
+    <string name="brink_empty_playlists">Ko si awọn akojọ orin sibẹsibẹ</string>
+    <string name="brink_empty_queue">Up Next sofo</string>
+    <string name="brink_empty_queue_search">Ko si awọn iṣẹlẹ ti o baamu ni Up Next</string>
+    <string name="brink_empty_recent_listening">Ko si gbigbọ laipe</string>
+    <string name="brink_empty_recent_listening_support">Tẹtisi iṣẹlẹ kan lati rii iṣẹ ṣiṣe lati awọn ọjọ 30 to kẹhin nibi.</string>
+    <string name="brink_empty_search_support">Gbiyanju wiwa ti o yatọ tabi ko aaye wiwa kuro.</string>
+    <string name="brink_empty_settings">Ko si awọn eto ibaramu</string>
+    <string name="brink_empty_show_episodes">Ko si isele to wa</string>
+    <string name="brink_empty_show_load_failed">Ko le kojọpọ awọn iṣẹlẹ</string>
+    <string name="brink_empty_show_refresh_failed">Ko le sọ awọn iṣẹlẹ sọtun</string>
+    <string name="brink_empty_smart_playlist">Ko si awọn iṣẹlẹ ti o baamu awọn ofin wọnyi</string>
+    <string name="brink_empty_smart_playlist_support">Ṣatunkọ awọn ofin tabi tẹle awọn ifihan diẹ sii. Awọn iṣẹlẹ ti o baamu yoo han laifọwọyi.</string>
+    <string name="brink_empty_youtube_unavailable">Ko le kojọpọ awọn fidio</string>
+    <string name="brink_episode_listening_progress">Ilọsiwaju gbigbọ isele</string>
+    <string name="brink_episode_play_from">Ṣiṣẹ lati %1$s</string>
+    <string name="brink_episode_season_number">Akoko %1$d</string>
+    <string name="brink_history_empty_detail">Awọn iṣẹlẹ han nibi lẹhin ti o bẹrẹ gbigbọ.</string>
+    <string name="brink_history_episodes">Isele ni itan</string>
+    <string name="brink_history_more">Kojọpọ diẹ sii · %1$d ti %2$d</string>
+    <string name="brink_history_no_episodes">Ko si itan gbigbọ sibẹsibẹ</string>
+    <string name="brink_history_search_empty">Gbiyanju akọle isele tabi orukọ adarọ-ese.</string>
+    <string name="brink_history_search_failed">Itan gbigbọ ko le ṣe fifuye.</string>
+    <string name="brink_history_undated">Ọjọ gbigbọ ti a ko mọ</string>
+    <string name="brink_history_yesterday">Lana</string>
+    <string name="brink_home_filter_priority">Ni ayo</string>
+    <string name="brink_home_filter_releases">Ajọ awọn idasilẹ</string>
+    <string name="brink_home_filter_this_week">Ose yi</string>
+    <string name="brink_home_filter_yesterday">Lana</string>
+    <string name="brink_inbox_expected_empty">Ko si awọn idasilẹ ti a nireti loni tabi ọla.</string>
+    <string name="brink_inbox_expected_explanation">Awọn iṣiro lo itan idasilẹ aipẹ ti awọn ifihan ti o tẹle.</string>
+    <string name="brink_inbox_expected_no_follows">Tẹle adarọ-ese kan lati rii awọn idasilẹ ti n bọ.</string>
+    <string name="brink_inbox_expected_releases">Awọn idasilẹ ti a reti</string>
+    <string name="brink_inbox_expected_today">O ti ṣe yẹ loni</string>
+    <string name="brink_inbox_expected_tomorrow">O ti ṣe yẹ ọla</string>
+    <string name="brink_inbox_released_today">Tu silẹ loni</string>
+    <string name="brink_iphone_backup_confirm">Ṣe agbewọle ile-ikawe iPhone yii bi?</string>
+    <string name="brink_iphone_backup_detail">Yan faili .brinkbackup ti o jade lati Brink lori iPhone.</string>
+    <string name="brink_iphone_backup_import">Gbe wọle iPhone afẹyinti</string>
+    <string name="brink_iphone_backup_reading">Kika iPhone afẹyinti…</string>
+    <string name="brink_iphone_backup_summary">Afẹyinti yii ni awọn ifihan %1$d, %2$d awọn iṣẹlẹ, %3$d awọn akojọ orin ati awọn bukumaaki %4$d. Awọn nkan ti a ko wọle yoo wa ni afikun si ile-ikawe lọwọlọwọ rẹ. Awọn faili ohun le ṣe igbasilẹ lẹẹkansii.</string>
+    <string name="brink_iphone_transfer_check">Ṣayẹwo fun iPhone ìkàwé</string>
+    <string name="brink_iphone_transfer_import">Gbe wọle lati iPhone</string>
+    <string name="brink_iphone_transfer_missing">Lórí iPhone rẹ, ṣí App Settings → Import &amp; Export → Move to Android láti fi fáìlì ilé-ìkàwé pamọ́. Dà á kọ sí fóònù yìí, lẹ́yìn náà yàn án níbí.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink ko le ṣayẹwo fun ile-ikawe iPhone rẹ. Gbiyanju lẹẹkansi nigbati o ba wa lori ayelujara.</string>
+    <string name="brink_label_add_at">Fi kun %1$s</string>
+    <string name="brink_label_archive_all">Ṣàpamọ́ gbogbo rẹ̀ (%1$d)</string>
+    <string name="brink_label_archive_episodes">Archive %1$d isele?</string>
+    <string name="brink_label_archive_these_and_older">Ṣafipamọ iwọnyi ati agbalagba (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d awọn iṣẹlẹ ti o wa</string>
+    <string name="brink_label_brink_action">Brink igbese</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Awọn ṣiṣe alabapin ti o pari ti wa ni ipamọ. Gbe faili wọle lẹẹkansi lati tun gbiyanju; tẹlẹ wọnyi ti wa ni skipped.</string>
+    <string name="brink_label_customize_inbox">Ṣe akanṣe Apo-iwọle</string>
+    <string name="brink_label_delete">Paarẹ %1$s?</string>
+    <string name="brink_label_downloaded">%1$d gbaa lati ayelujara</string>
+    <string name="brink_label_episode_artwork">Iṣẹ ọna isele: %1$s</string>
+    <string name="brink_label_episodes">%1$d isele</string>
+    <string name="brink_label_episodes_2">%1$s isele</string>
+    <string name="brink_label_filters">Ajọ</string>
+    <string name="brink_label_group">Ẹgbẹ</string>
+    <string name="brink_label_hide_played">Tọju ti ndun</string>
+    <string name="brink_label_hide_show_from_inbox">Tọju ifihan lati Apo-iwọle</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ko ṣe igbasilẹ. Sisanwọle nlo data alagbeka.</string>
+    <string name="brink_label_length_genre_filters">Gigun &amp; awọn asẹ oriṣi</string>
+    <string name="brink_label_link_at">Ọna asopọ ni %1$s</string>
+    <string name="brink_label_load_more">Kojọpọ diẹ sii</string>
+    <string name="brink_label_load_more_episodes_of">Kojọpọ awọn iṣẹlẹ diẹ sii · %1$d ti %2$d</string>
+    <string name="brink_label_load_more_of">Kojọpọ diẹ sii · %1$d ti %2$d</string>
+    <string name="brink_label_load_more_of_shown">Fifuye diẹ sii · %1$d ti %2$d han</string>
+    <string name="brink_label_load_more_releases_of">Kojọpọ awọn idasilẹ diẹ sii · %1$d ti %2$s</string>
+    <string name="brink_label_min">%1$s iṣẹju</string>
+    <string name="brink_label_move_to_bottom">Gbe si isalẹ</string>
+    <string name="brink_label_move_to_top">Gbe si oke</string>
+    <string name="brink_label_new">Tuntun</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ko si Sonos agbohunsoke ri. Rii daju pe foonu wa lori kanna Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d ti %2$d ṣayẹwo · %3$d tẹle · %4$d ko si</string>
+    <string name="brink_label_page">Oju-iwe %1$d</string>
+    <string name="brink_label_played_inactive">Ti ṣiṣẹ: %1$s · Aiṣiṣẹ: %2$s</string>
+    <string name="brink_label_podcast_import">agbewọle adarọ ese</string>
+    <string name="brink_label_preview_of_the_first_episodes">Awotẹlẹ ti akọkọ %1$d isele</string>
+    <string name="brink_label_releases_from">Awọn idasilẹ lati</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Yọ %1$s ati ohun rẹ kuro ni ẹrọ yii. Eyi ko le ṣe atunṣe.</string>
+    <string name="brink_label_remove_from">Yọ kuro lati %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Yọ awọn ẹda aisinipo kuro fun awọn iṣẹlẹ %1$d ti a yan. Awọn ẹda ti n ṣiṣẹ lọwọlọwọ tabi ni Up Next ti wa ni ipamọ. Awọn iṣẹlẹ ati awọn akoko ti a fipamọ duro ni ile-ikawe rẹ.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Yọ %1$d awọn iṣẹlẹ idaduro. Iṣẹlẹ iṣere n ṣiṣẹ, ati pe o le mu atokọ naa pada lati itan isinyi.</string>
+    <string name="brink_label_rows">Awọn ori ila</string>
+    <string name="brink_label_saved_at">Ti fipamọ ni %1$s</string>
+    <string name="brink_label_saved_moments">%1$d ti o ti fipamọ asiko</string>
+    <string name="brink_label_search_again">Wa lẹẹkansi</string>
+    <string name="brink_label_seconds">%1$s - %2$s · %3$s aaya</string>
+    <string name="brink_label_select_episodes">Yan awọn iṣẹlẹ</string>
+    <string name="brink_label_selected">%1$d ti a ti yan</string>
+    <string name="brink_label_share_podcasts">Pin %1$d adarọ-ese</string>
+    <string name="brink_label_show">Fihan</string>
+    <string name="brink_label_shuffle_up_next">Daarapọmọra Up Next</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos n san ohun afetigbọ akede taara. Idinku ipalọlọ ati igbelaruge iwọn didun lo lori foonu yii nikan.</string>
+    <string name="brink_label_sort">Too</string>
+    <string name="brink_label_speaker_controls">Awọn iṣakoso agbọrọsọ</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Awọn agbọrọsọ lori eyi Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Duro ati tẹsiwaju lori foonu</string>
+    <string name="brink_label_stop_import">Duro agbewọle</string>
+    <string name="brink_label_unhide">Yọọ kuro</string>
+    <string name="brink_label_use_mobile_data">Lo data alagbeka</string>
+    <string name="brink_library_add_shows">Ṣatunkọ folda lati yan iru awọn adarọ-ese ti o han nibi.</string>
+    <string name="brink_library_add_suggested">Ṣafikun Awọn folda ti a daba</string>
+    <string name="brink_library_badge_latest">Iṣẹlẹ tuntun</string>
+    <string name="brink_library_badge_unfinished">Awọn iṣẹlẹ ti ko pari: %1$s</string>
+    <string name="brink_library_badge_unplayed">Awọn iṣẹlẹ ti a ko ṣe: %1$s</string>
+    <string name="brink_library_caught_up">Gbogbo mu soke</string>
+    <string name="brink_library_caught_up_detail">Awọn ifihan yoo pada wa nigbati wọn ba ni iṣẹlẹ tuntun kan.</string>
+    <string name="brink_library_compact_grid">Àkójọpọ̀ kékeré</string>
+    <string name="brink_library_create_all_folders">Ṣẹda gbogbo %1$d</string>
+    <string name="brink_library_create_folder">Ṣẹda Folda</string>
+    <string name="brink_library_create_group">Ṣe akojọpọ awọn adarọ-ese atẹle rẹ ninu folda kan.</string>
+    <string name="brink_library_default_view">Wiwo aiyipada</string>
+    <string name="brink_library_delete_named_folder">Paarẹ \"%1$s\"?</string>
+    <string name="brink_library_display_options">Ifilelẹ adarọ ese, too, ati awọn aṣayan baaji</string>
+    <string name="brink_library_edit_folder">Ṣatunkọ Folda</string>
+    <string name="brink_library_empty_folder">Ko si ifihan ninu folda yii</string>
+    <string name="brink_library_find_follows">Wa awọn adarọ-ese lati bẹrẹ kikọ ile-ikawe rẹ.</string>
+    <string name="brink_library_folder_actions">Awọn iṣẹ folda</string>
+    <string name="brink_library_folder_selected_count">Awọn ifihan · %1$d ti a ti yan</string>
+    <string name="brink_library_hide_played">Tọju Awọn ifihan Ti ndun</string>
+    <string name="brink_library_large_grid">Àkójọpọ̀ ńlá</string>
+    <string name="brink_library_liked">Fẹran</string>
+    <string name="brink_library_move_down">Gbe %1$s si isalẹ</string>
+    <string name="brink_library_move_to_top">Gbe %1$s si oke</string>
+    <string name="brink_library_move_up">Gbe %1$s soke</string>
+    <string name="brink_library_no_folders">Ko si awọn folda sibẹsibẹ</string>
+    <string name="brink_library_no_follows">Ko si awọn ifihan atẹle</string>
+    <string name="brink_library_no_matches">Ko si ibaamu</string>
+    <string name="brink_library_no_suggestions">Ko si awọn imọran folda titun</string>
+    <string name="brink_library_reorder_folders">Tun awọn folda</string>
+    <string name="brink_library_reorder_shows">Tunto Awọn ifihan</string>
+    <string name="brink_library_search_empty">Ko si ifihan atẹle tabi awọn ibaamu folda “%1$s”.</string>
+    <string name="brink_library_selected">Ti yan</string>
+    <string name="brink_library_share_shows">Pin Awọn ifihan</string>
+    <string name="brink_library_show_played">Ṣafihan Awọn iṣafihan Ti Aṣere</string>
+    <string name="brink_library_sort_by">Sa pelu</string>
+    <string name="brink_library_suggestions_empty">Awọn aba yoo han nigbati awọn ifihan ti a ko fi silẹ pin ipin kan.</string>
+    <string name="brink_library_your_podcasts">Awọn adarọ-ese rẹ</string>
+    <string name="brink_link_accounts">Darapọ mọ awọn iroyin Google ati Apple</string>
+    <string name="brink_link_already_linked">Ọkan ninu awọn akọọlẹ wọnyi ti ni ọna asopọ ile-ikawe tẹlẹ. Ge asopọ yẹn ṣaaju yiyan akọọlẹ miiran.</string>
+    <string name="brink_link_apple_account">Apple Account</string>
+    <string name="brink_link_apple_signed_in">Wọle pẹlu Apple</string>
+    <string name="brink_link_checking_apple">Ṣiṣayẹwo iwọle Apple…</string>
+    <string name="brink_link_disconnect">Ge asopọ ìkàwé</string>
+    <string name="brink_link_disconnect_detail">Android ati iPhone yoo da pinpin awọn ayipada. Awọn ile-ikawe ti o fipamọ ati awọn afẹyinti duro wa.</string>
+    <string name="brink_link_open_iphone">Awọn iroyin ti sopọ mọ. Lori iPhone rẹ, ṣii Brink Eto akọọlẹ ki o yan Ṣiṣẹpọ pẹlu Android.</string>
+    <string name="brink_link_sign_in_both">Wọle pẹlu Google ati Apple lati pin ile-ikawe Brink rẹ pẹlu iPhone.</string>
+    <string name="brink_link_title">Muṣiṣẹpọ pẹlu iPhone</string>
+    <string name="brink_link_unavailable">Brink ko le ṣayẹwo ọna asopọ ile-ikawe rẹ. Gbiyanju lẹẹkansi nigbati o ba wa lori ayelujara.</string>
+    <string name="brink_link_verify_apple">Ṣayẹwo Apple wiwọle</string>
+    <string name="brink_local_network_allow">Gba aaye wiwọle nẹtiwọki agbegbe</string>
+    <string name="brink_local_network_description">Sopọ si Sonos awọn agbohunsoke ati awọn adarọ-ese ti gbalejo lori rẹ Wi-Fi.</string>
+    <string name="brink_nav_inbox">Apo-iwọle</string>
+    <string name="brink_notification_refresh_channel">Itupalẹ adarọ ese</string>
+    <string name="brink_notification_refresh_progress">%1$d ti %2$d fihan</string>
+    <string name="brink_notification_refreshing">Awọn adarọ-ese onitura</string>
+    <string name="brink_notification_reminder_body">Awọn adarọ-ese rẹ ati Up Next ti ṣetan nigbati o ba wa.</string>
+    <string name="brink_notification_reminder_channel">Awọn olurannileti gbigbọ</string>
+    <string name="brink_notification_reminder_title">Akoko fun kan ti o dara gbọ</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Fagilee</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink ko le ri awọn ifihan to. Tun sopọ lati gbiyanju lẹẹkansi.</string>
+    <string name="brink_onboarding_choose">Ṣe igbasilẹ OPML faili</string>
+    <string name="brink_onboarding_choose_different">Yan faili ti o yatọ</string>
+    <string name="brink_onboarding_clear_search">Ko wiwa kuro</string>
+    <string name="brink_onboarding_continue_empty">Tẹsiwaju laisi atẹle</string>
+    <string name="brink_onboarding_continue_library">Tẹsiwaju pẹlu lọwọlọwọ ìkàwé</string>
+    <string name="brink_onboarding_dismiss">Yọọ kuro</string>
+    <string name="brink_onboarding_done">Ti ṣe</string>
+    <string name="brink_onboarding_error">Nkankan ti ko tọ. Gbiyanju lẹẹkansi.</string>
+    <string name="brink_onboarding_following">Awọn atẹle</string>
+    <string name="brink_onboarding_google">Tẹsiwaju pẹlu Google</string>
+    <string name="brink_onboarding_guest">Tesiwaju bi alejo</string>
+    <string name="brink_onboarding_import_action">gbe wọle</string>
+    <string name="brink_onboarding_import_detail">Mu awọn adarọ-ese ti o tẹle tẹlẹ lati Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d ti %2$d ṣayẹwo</string>
+    <string name="brink_onboarding_import_skip">Rekọja fun bayi</string>
+    <string name="brink_onboarding_import_summary">%1$d tẹle · %2$d tẹlẹ tẹle · %3$d ko si</string>
+    <string name="brink_onboarding_import_title">Mu awọn ifihan rẹ wa si Brink</string>
+    <string name="brink_onboarding_importing">N ṣe agbewọle awọn adarọ-ese…</string>
+    <string name="brink_onboarding_intro_detail">Brink ṣe iranlọwọ fun ọ lati tẹtisi daradara, ṣafipamọ awọn akoko pataki pẹlu awọn akọsilẹ, ati ṣawari kini lati ṣe atẹle ti o da lori awọn ifẹ rẹ.</string>
+    <string name="brink_onboarding_intro_title">Awọn adarọ-ese, gbogbo wọn ni aye kan.</string>
+    <string name="brink_onboarding_no_feeds_saved">Diẹ ninu awọn adarọ-ese ko le tẹle. Gbiyanju lẹẹkansi tabi yan awọn ifihan miiran.</string>
+    <string name="brink_onboarding_opml_card_detail">Yan faili ṣiṣe alabapin ti o jade lati Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Bawo ni MO ṣe gba faili OPML kan?</string>
+    <string name="brink_onboarding_opml_help_footnote">Faili OPML mu awọn ifihan atẹle rẹ wa. Awọn ere ere ati awọn ipo gbigbọ ko gbe siwaju.</string>
+    <string name="brink_onboarding_opml_help_title">Ṣe okeere OPML faili</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Tẹ ni kia kia gbe wọle &amp; si ilẹ okeere OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Ṣii Pocket Casts ki o tẹ Profaili ni kia kia.</string>
+    <string name="brink_onboarding_pocket_return">Pada si Brink ki o si tẹ Faili OPML ni kia kia.</string>
+    <string name="brink_onboarding_pocket_save">Yan Fipamọ faili ki o tọju faili OPML sori ẹrọ rẹ.</string>
+    <string name="brink_onboarding_pocket_settings">Fọwọ ba jia Eto.</string>
+    <string name="brink_onboarding_reading">Awọn ṣiṣe alabapin kika…</string>
+    <string name="brink_onboarding_replay_detail">Yan awọn ifẹ rẹ ki o wa awọn adarọ-ese tuntun lati tẹle.</string>
+    <string name="brink_onboarding_results">Awọn abajade wiwa</string>
+    <string name="brink_onboarding_retry">Gbiyanju lẹẹkansi</string>
+    <string name="brink_onboarding_return_to_picks">Pada si awọn yiyan adarọ-ese</string>
+    <string name="brink_onboarding_review">Atunwo ṣiṣe alabapin</string>
+    <string name="brink_onboarding_saving">Nfipamọ awọn yiyan rẹ…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Wa awọn ifihan lati awọn sikirinisoti ti ile-ikawe Pocket Casts rẹ.</string>
+    <string name="brink_onboarding_screenshot_choose">Yan awọn sikirinisoti</string>
+    <string name="brink_onboarding_screenshot_choose_again">Yan oriṣiriṣi awọn sikirinisoti</string>
+    <string name="brink_onboarding_screenshot_heading">Gbe wọle lati awọn sikirinisoti</string>
+    <string name="brink_onboarding_screenshot_instructions">Yan awọn sikirinisoti ti ile-ikawe Pocket Casts rẹ. Brink n wo awọn akọle ifihan ti o le ka.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Ko si ifihan ti o baamu. Gbiyanju awọn sikirinisoti pẹlu awọn orukọ ifihan kikun han.</string>
+    <string name="brink_onboarding_screenshot_read_as">Ka bi %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink ko le ka awọn sikirinisoti wọnyẹn. Yan awọn aworan oriṣiriṣi ki o tun gbiyanju lẹẹkansi.</string>
+    <string name="brink_onboarding_screenshot_review">Atunwo ibaamu</string>
+    <string name="brink_onboarding_screenshot_review_detail">Yan awọn ifihan ti o fẹ tẹle.</string>
+    <string name="brink_onboarding_screenshot_scanning">N wa awọn orukọ adarọ-ese…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Ni Pocket Casts, ṣii Awọn adarọ-ese, tẹ ni kia kia akojọ aṣayan-aami-mẹta, lẹhinna yan Akojọ labẹ Ifilelẹ.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Jeki ifihan awọn orukọ ni kikun han. O le yan to awọn sikirinisoti 10.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink ka awọn aworan lori ẹrọ yii o si lo awọn orukọ ifihan ti o ṣeeṣe fun wiwa liana.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Ṣe ayẹwo awọn ere-kere ki o yan eyiti o fihan lati tẹle.</string>
+    <string name="brink_onboarding_screenshot_title">Gbe awọn sikirinisoti</string>
+    <string name="brink_onboarding_screenshot_unavailable">Wiwa adarọ ese ko si. Tun sopọ ki o gbiyanju lẹẹkansi.</string>
+    <string name="brink_onboarding_search">Wa awọn adarọ-ese</string>
+    <string name="brink_onboarding_search_empty">Ko si adarọ-ese ti a rii. Gbiyanju wiwa miiran.</string>
+    <string name="brink_onboarding_see_all">Wo gbogbo</string>
+    <string name="brink_onboarding_setup">Ṣiṣeto awọn adarọ-ese rẹ</string>
+    <string name="brink_onboarding_signing_in">Wọlé…</string>
+    <string name="brink_onboarding_start">Bẹrẹ gbigbọ</string>
+    <string name="brink_onboarding_suggestions">Yan awọn adarọ-ese lati tẹle</string>
+    <string name="brink_onboarding_suggestions_detail">Tẹle awọn ifihan diẹ lati bẹrẹ. Ifunni rẹ dagba ni ayika wọn.</string>
+    <string name="brink_onboarding_tap_to_continue">Fọwọ ba nibikibi lati tẹsiwaju</string>
+    <string name="brink_onboarding_top_chart">Top ni %1$s</string>
+    <string name="brink_onboarding_topics">Yan ohun ti o nifẹ</string>
+    <string name="brink_onboarding_topics_detail">Fọwọ ba awọn koko-ọrọ ti o dun bi iwọ. Brink tẹsiwaju ikẹkọ bi o ṣe ngbọ.</string>
+    <string name="brink_open_show">Ṣii ifihan</string>
+    <string name="brink_playback_audio">Iyara &amp; ohun</string>
+    <string name="brink_playback_autoplay">Jeki ndun lẹhin Up Next</string>
+    <string name="brink_playback_custom_audio">Ṣe akanṣe iyara &amp; ohun</string>
+    <string name="brink_playback_custom_skip">Ṣe akanṣe awọn bọtini foo</string>
+    <string name="brink_playback_defaults_summary">Lo nipasẹ awọn adarọ-ese ti o tẹle awọn aiyipada app.</string>
+    <string name="brink_playback_episode_boundaries">Laarin kọọkan isele</string>
+    <string name="brink_playback_interruptions">Idilọwọ</string>
+    <string name="brink_playback_notifications">Nigbati iwifunni ba ndun</string>
+    <string name="brink_playback_player_display">Ifihan ẹrọ orin</string>
+    <string name="brink_playback_podcast_scope">Adarọ ese yii</string>
+    <string name="brink_playback_resume">Dapada sẹhin lẹhin idaduro</string>
+    <string name="brink_playback_resume_help">Tun ohun kekere kan ṣiṣẹ lẹhin ti o ti daduro fun iṣẹju 5 tabi ju bẹẹ lọ.</string>
+    <string name="brink_playback_resume_rewind">Dapada sẹhin nigbati o bẹrẹ</string>
+    <string name="brink_playback_seconds">%1$d iṣẹju-aaya</string>
+    <string name="brink_playback_start_resume">Bibẹrẹ &amp; bẹrẹ</string>
+    <string name="brink_playback_using_audio_defaults">Nlo iyara app, gige ipalọlọ ati igbelaruge ohun.</string>
+    <string name="brink_playback_using_skip_defaults">App aiyipada: pada %1$d iṣẹju-aaya, siwaju %2$d iṣẹju-aaya.</string>
+    <string name="brink_player_classic">Alailẹgbẹ</string>
+    <string name="brink_player_classic_description">Oṣere kekere lilefoofo loke igi lilọ kiri.</string>
+    <string name="brink_player_episode_notes">Awọn akọsilẹ isele</string>
+    <string name="brink_player_episode_video">Fidio isele</string>
+    <string name="brink_player_move_earlier">Gbe %1$s ni iṣaaju</string>
+    <string name="brink_player_move_later">Gbe %1$s nigbamii</string>
+    <string name="brink_player_move_to_top_of_more">Gbe %1$s si oke ti Die e sii</string>
+    <string name="brink_player_position">Sisisẹsẹhin ipo</string>
+    <string name="brink_player_prioritize_more_actions">Ṣe iṣaaju awọn iṣe diẹ sii</string>
+    <string name="brink_player_prioritize_more_actions_hint">Yan iru ọna abuja wo ni yoo han akọkọ ni Die e sii.</string>
+    <string name="brink_player_speed_description">Sisisẹsẹhin iyara, %1$s igba</string>
+    <string name="brink_player_strip">Iho ẹrọ orin</string>
+    <string name="brink_player_strip_description">Docked ni isalẹ igi lilọ kiri ni iwapọ awọn ipalemo aworan.</string>
+    <string name="brink_podcast_settings_alerts">Titun isele titaniji</string>
+    <string name="brink_podcast_settings_archive_rules">Eyi ti isele to pamosi</string>
+    <string name="brink_podcast_settings_archive_summary">Tọju ere tabi awọn iṣẹlẹ agbalagba</string>
+    <string name="brink_podcast_settings_custom_list">Ṣe akanṣe akojọ isele</string>
+    <string name="brink_podcast_settings_display_summary">Too ati ẹgbẹ isele</string>
+    <string name="brink_podcast_settings_downloads_summary">Awọn igbasilẹ aifọwọyi ati awọn opin isele</string>
+    <string name="brink_podcast_settings_episode_list">Akojọ isele</string>
+    <string name="brink_podcast_settings_list_defaults">App aiyipada: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Ṣafikun ọna abuja adarọ ese</string>
+    <string name="brink_podcast_settings_pin_summary">Ṣii adarọ-ese yii lati iboju ile rẹ</string>
+    <string name="brink_podcast_settings_playback_summary">Iyara, ohun ati mbẹ</string>
+    <string name="brink_podcast_settings_playlists_summary">Fi adarọ-ese yii sinu awọn akojọ orin ọlọgbọn</string>
+    <string name="brink_podcast_settings_priority">Ṣe iṣaaju lori Ile</string>
+    <string name="brink_podcast_settings_queue_summary">Ṣafikun awọn iṣẹlẹ tuntun si Up Next</string>
+    <string name="brink_podcast_settings_sort_group">Tito lẹsẹsẹ &amp; akojọpọ</string>
+    <string name="brink_podcast_settings_title">Awọn eto adarọ-ese</string>
+    <string name="brink_preview_show">Ifihan awotẹlẹ</string>
+    <string name="brink_profile_choose_photo">Yan fọto</string>
+    <string name="brink_profile_edit_photo">Ṣatunkọ Fọto profaili</string>
+    <string name="brink_profile_listened_for">O ti gbọ</string>
+    <string name="brink_profile_photo_failed">Fọto profaili rẹ ko le wa ni fipamọ. Gbiyanju lẹẹkansi pẹlu fọto lati ile-ikawe rẹ.</string>
+    <string name="brink_profile_photo_picker_failed">Oluyan aworan ko le ṣii. Gbiyanju lẹẹkansi.</string>
+    <string name="brink_profile_remove_photo">Yọ fọto kuro</string>
+    <string name="brink_profile_system_notifications">Awọn iwifunni eto</string>
+    <string name="brink_profile_theme">Imọlẹ &amp; Ipo dudu</string>
+    <string name="brink_profile_view_stats">Wo awọn iṣiro gbigbọ</string>
+    <string name="brink_publisher_ad_skip">Rekọja ipolowo ti samisi olutẹjade</string>
+    <string name="brink_publisher_ad_undo">Mu ipolowo fo kuro</string>
+    <string name="brink_queue_hide_search">Tọju wiwa</string>
+    <string name="brink_queue_history_add_missing">Ṣafikun awọn iṣẹlẹ ti o padanu</string>
+    <string name="brink_queue_history_replace">Rọpo Up Next</string>
+    <string name="brink_queue_history_replace_description">Awọn iṣẹlẹ ti o fipamọ yoo rọpo awọn iṣẹlẹ idaduro. Isele ere rẹ duro si ibi ti o wa.</string>
+    <string name="brink_queue_history_replace_title">Ropo rẹ Up Next isinyi?</string>
+    <string name="brink_queue_open_inbox">Ṣii Apo-iwọle</string>
+    <string name="brink_queue_play_time">Ṣiṣẹ · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s osi</string>
+    <string name="brink_queue_search">Wa Up Next</string>
+    <string name="brink_queue_search_count">%1$d ti %2$d isele baramu</string>
+    <string name="brink_queue_search_failed">Up Next ko le ṣe wadii</string>
+    <string name="brink_queue_search_hint">Ṣe afihan, iṣẹlẹ, tabi akọsilẹ</string>
+    <string name="brink_queue_searching">Ṣiṣawari Next…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s mọ</string>
+    <string name="brink_queue_time_left">%1$s · %2$s osi</string>
+    <string name="brink_search_bookmarks">Wa awọn bukumaaki</string>
+    <string name="brink_search_collection">Wa awọn iṣẹlẹ</string>
+    <string name="brink_search_downloads">Wa awọn igbasilẹ</string>
+    <string name="brink_search_languages">Wa awọn ede</string>
+    <string name="brink_search_settings">Awọn eto wiwa</string>
+    <string name="brink_select_shown">Yan han</string>
+    <string name="brink_settings_home_sections">Ile Awọn apakan</string>
+    <string name="brink_settings_update_preferences">Imudojuiwọn Awọn ayanfẹ</string>
+    <string name="brink_show_listened">%1$s ti %2$s gbọ</string>
+    <string name="brink_show_listened_unknown_duration">%1$s gbọ</string>
+    <string name="brink_sleep_timer_notification">Brink aago orun</string>
+    <string name="brink_sleep_timer_remaining">Akoko to ku</string>
+    <string name="brink_stats_all_time">Ni gbogbo igba</string>
+    <string name="brink_stats_load_failed">Awọn iṣiro gbigbọ ko le ṣajọpọ.</string>
+    <string name="brink_stats_since">Niwon %1$s</string>
+    <string name="brink_stats_this_year">Odun yi</string>
+    <string name="brink_strip_loading">Nkojọpọ ṣiṣiṣẹsẹhin</string>
+    <string name="brink_strip_more_actions">Awọn iṣe ṣiṣiṣẹsẹhin diẹ sii</string>
+    <string name="brink_strip_open_player">Ṣii ẹrọ orin fun %1$s</string>
+    <string name="brink_strip_skip_back">Pada %1$d iṣẹju-aaya</string>
+    <string name="brink_strip_skip_forward">Siwaju %1$d iṣẹju-aaya</string>
+    <string name="brink_strip_timer_off">Aago kuro</string>
+    <string name="brink_strip_timer_on">Aago lori</string>
+    <string name="brink_sync_checking">Ṣiṣayẹwo Google Drive fun ile-ikawe rẹ…</string>
+    <string name="brink_sync_continue_offline">Tesiwaju nigba ti amuṣiṣẹpọ wa ni isunmọtosi</string>
+    <string name="brink_sync_failed">Google amuṣiṣẹpọ ko le pari. Ile-ikawe agbegbe ti wa ni ipamọ lori foonu yii.</string>
+    <string name="brink_sync_no_backup">Ko si ile-ikawe ti a fipamọ sinu akọọlẹ Google yii sibẹsibẹ</string>
+    <string name="brink_sync_now">Muṣiṣẹpọ ni bayi</string>
+    <string name="brink_sync_off">Google ìkàwé ìsiṣẹpọ wa ni pipa</string>
+    <string name="brink_sync_reconnect">Wọle lẹẹkansi lati bẹrẹ imuṣiṣẹpọ Google pada</string>
+    <string name="brink_sync_restored">Ile-ikawe ti a tun pada lati Google Drive</string>
+    <string name="brink_sync_saved">Ile-ikawe ti muṣiṣẹpọ</string>
+    <string name="brink_sync_title">Google ìkàwé ìsiṣẹpọ</string>
+    <string name="brink_sync_waiting">Awọn ayipada wa nduro lati muṣiṣẹpọ</string>
+    <string name="brink_sync_wifi">Nduro fun Wi-Fi lati muṣiṣẹpọ ile-ikawe rẹ</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 ọjọ seyin</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">A gbigba ti ara rẹ</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Ifitonileti idakẹjẹ lakoko Brink ṣayẹwo awọn adarọ-ese. Nilo awọn iwifunni lati gba laaye.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Ifihan kan le wa ninu folda kan.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Nipa</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Iroyin fun iyara ṣiṣiṣẹsẹhin ni akoko ti o ku ẹrọ orin</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Awọn iṣe</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Ṣafikun bukumaaki lati pada si aami akoko gangan tabi fi akọsilẹ pamọ.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Ṣafikun awọn iṣẹlẹ si Up Next lati awọn akojọ aṣayan wọn.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Ṣafikun awọn idasilẹ ọjọ iwaju lati awọn adarọ-ese ti o yan. Awọn iṣẹlẹ to wa ko ṣe afikun nigbati o ba mu ofin ṣiṣẹ.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Ṣafikun awọn faili ti a ko wọle si Soke Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Ṣafikun awọn iṣẹlẹ tuntun</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Ṣafikun awọn idari ṣiṣiṣẹsẹhin ati awọn ipa-ọna taara si ile-ikawe rẹ.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Ṣafikun ifihan si iboju ile</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Fi si opin Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Fi kun si akojọ orin</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Fi kun si isinyi</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Ṣatunṣe akoko ti o ku</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">To ti ni ilọsiwaju</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Lẹhin awọn wakati 24. Ntọju awọn ẹda afọwọṣe, awọn ayanfẹ, awọn bukumaaki ati Soke Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Lẹhin awọn wakati 24. Ntọju awọn igbasilẹ afọwọṣe, awọn ayanfẹ, awọn bukumaaki ati awọn iṣẹlẹ ni Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Gbogbo</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Gbogbo tẹle fihan</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Gbogbo awọn adarọ-ese</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Gba ibi ipamọ aladaaṣe laaye lati ni awọn iṣẹlẹ ti o nifẹ si</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Gba awọn ofin igbasilẹ abẹlẹ laaye</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Ti lo Brink tẹlẹ? Pada rẹ ìkàwé</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Bakannaa tun awọn eto atokọ isele ti aṣa ṣe nigba iyipada aiyipada</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Nigbagbogbo fihan Up Next ni dudu awọn awọ</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Aṣayan ṣofo pẹlu gbogbo awọn ifihan atẹle.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Iranti yiyan lori foonu yii; ifijiṣẹ le jẹ idaduro nipasẹ Android awọn iṣakoso batiri.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Eyikeyi folda</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">App aami</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Ede App</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Ẹya ohun elo, ẹrọ, awọn eto ati log app aipẹ. Ko si adarọ-ese tabi itan gbigbọ.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Ifarahan</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Ti a lo si awọn adarọ-ese laisi awọn eto aṣa</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Kan si awọn igbasilẹ laifọwọyi</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Kan si awọn igbasilẹ afọwọṣe tuntun</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Kan si ifitonileti media, iboju titiipa ati Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Waye</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Waye awọn ayipada si</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Kan si awọn adarọ-ese ti o wa tẹlẹ</string>
+    <string name="brink_ui_archive_534112" formatted="false">Ile ifipamọ…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Ifipamọ</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Ṣe ifipamọ gbogbo awọn iṣẹlẹ ti a ṣiṣẹ…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archive ati idaduro</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Isele pamosi?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Ile ifipamọ pamọ awọn iṣẹlẹ ati yọkuro awọn ẹda aisinipo kuro. Itan gbigbọ ati awọn akoko ti o fipamọ duro.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Archive aláìṣiṣẹmọ isele</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Archive dun ere</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Awọn iṣẹlẹ ti a pamosi ti wa ni pamọ lati ifunni rẹ. Awọn ẹda aisinipo ati awọn titẹ sii ti isinyi ti wa ni kuro; itan gbigbọ, awọn ayanfẹ ati awọn bukumaaki wa ni fipamọ.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Archives awọn ere isele ati ki o yoo nigbamii ti ọkan</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Ṣeto aṣẹ aṣa…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Iṣẹ ọna ati awọn iṣakoso ṣiṣiṣẹsẹhin</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Iṣẹ ọna loju iboju titiipa</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Beere ṣaaju ṣiṣe isele ti ko ṣe igbasilẹ</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Olohun ati awọn agekuru fidio ni a ṣe lori foonu yii o le gba iṣẹju diẹ fun awọn iṣẹlẹ ṣiṣanwọle.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Awọn ipa ohun</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Ohùn rọra rọra nigba iṣẹju-aaya marun ti o kẹhin.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Aifọwọyi fi opin si</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Ifipamọ aifọwọyi</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Gbigba lati ayelujara laifọwọyi</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Laifọwọyi pamosi ntọju awọn ti isiyi isele, Up Next ati awọn bukumaaki. Awọn iṣẹlẹ ti o tun pada jẹ aabo lati opin isele.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Awọn afẹyinti aifọwọyi lo asopọ ti ko ni iwọn</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Awọn afẹyinti aifọwọyi yoo da duro. Awọn afẹyinti awọsanma ti o wa tẹlẹ ati ile-ikawe agbegbe yoo wa ni ipamọ.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Iwọn igbasilẹ aifọwọyi fun ifihan</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Awọn igbasilẹ aifọwọyi</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Awọn igbasilẹ aifọwọyi lori Wi-Fi nikan</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Awọn afẹyinti Drive laifọwọyi yoo da duro lori foonu yii. Ile-ikawe rẹ nibi ati awọn afẹyinti rẹ ni Google Drive ti wa ni ipamọ.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Awọn igbasilẹ akojọ orin aifọwọyi</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Awọn eto isinyi aladaaṣe ko le ṣe fifuye.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Laifọwọyi ofin pa lọwọlọwọ isele, Up Next ati awọn bukumaaki. Awọn iṣẹlẹ ti o nifẹ si wa ni ipamọ ayafi ti o ba ṣiṣẹ loke. Unarchiving ṣe atunṣe hihan lai ṣe igbasilẹ lẹẹkansi.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Laifọwọyi Up Next</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Laifọwọyi Up Next adarọ-ese</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Iṣẹ adaṣe n duro de batiri ati ibi ipamọ to peye. Android le fa idaduro rẹ. Kaṣe ṣiṣanwọle jẹ igba diẹ; lo Gbigba lati ayelujara fun ẹda aisinipo ti o fipamọ.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Tẹle adarọ-ese laifọwọyi nigbati o ba ṣiṣẹ ọkan ninu awọn iṣẹlẹ rẹ</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Aṣeṣe adaṣe</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Awọn idasilẹ ti o wa lati awọn ifihan ti o tẹle.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Pada</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Pada si ẹrọ orin</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Pada si awọn akojọ orin</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Pada si itan isinyi</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Pada si awọn eto</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Pada si Eto</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Pada lati kaabo</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Ṣe afẹyinti laifọwọyi</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Ṣe afẹyinti ni bayi</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Baajii</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Akoko ibusun</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Awọn iṣakoso akoko ibusun ko si lakoko ti ile-ikawe rẹ n ṣe ikojọpọ tabi mimu-pada sipo.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Ohun ìmúdájú bukumaaki</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Akọsilẹ bukumaaki</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Awọn bukumaaki</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink ṣe igbasilẹ iṣẹlẹ kọọkan ti o fipamọ lẹẹkansi si ipo tuntun ati yọ ẹda atijọ kuro. Awọn iṣẹlẹ ṣiṣanwọle titi ẹda tuntun wọn yoo pari.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink fun Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink ko ni awọn akọọlẹ, ipolowo, atupale tabi ipasẹ. Ile-ikawe rẹ, itan gbigbọ ati awọn iṣiro duro lori foonu yii;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink duro dudu, funfun ati grẹy; iṣẹ ọna pese awọ.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink aaye ayelujara</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Kaṣe gbogbo isele lakoko ṣiṣanwọle</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Fagilee</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Fagilee isele</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Akọle (aṣayan)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kaadi ati fidio kika</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kaadi, QR tabi agekuru</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Yi aago</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Awọn iyipada kan si adarọ-ese yii</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Awọn ipin</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Ṣayẹwo fun awọn iṣẹlẹ tuntun fun awọn titaniji, Up Next laifọwọyi ati awọn igbasilẹ. Ṣiṣii ifihan nigbagbogbo n sọ ọ di mimọ.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Yan a Brink Android afẹyinti</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Yan akojọpọ kan lati Ile-ikawe.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Yan akoko titun tabi ipari</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Yan tito tẹlẹ tabi ṣeto kika aṣa.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Yan folda</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Yan bii akoko Isunsun yoo bẹrẹ lẹẹkansi.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Yan bii ẹrọ orin ti fo sẹhin ati siwaju.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Yan awọn aaye arin fun adarọ ese yii</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Yan faili OPML.</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Yan awọn adarọ-ese</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Yan awọn ọna abuja ati aṣẹ wọn. Awọn miiran duro labẹ Die e sii.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Yan awọn ifihan</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Yan awọn ifihan lati awọn eto iṣafihan wọn. Awọn igbasilẹ ti o wa tẹlẹ wa ni ipamọ nigbati opin yii ba yipada.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Yan bọtini ila akọkọ ati ra isinyi akọkọ. Ṣiṣere titọ ati awọn iṣe isinyi wa ni Die e sii.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Yan ohun iṣẹlẹ tuntun ati gbigbọn ni awọn eto Android.</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Yan awọn koko-ọrọ lati sọ wiwa di ti ara ẹni</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Yan to awọn adarọ-ese 100. Awọn olugba le gbe faili OPML yii wọle; o ni awọn ọna asopọ kikọ sii ko si si itan gbigbọ.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Yan to awọn bọtini mẹta lori awọn iwifunni iṣẹlẹ iṣẹlẹ tuntun.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Yan ibi ti awọn idasilẹ ọjọ iwaju lati adarọ-ese yii yoo han.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Yan iru awọn akojọ orin ijafafa pẹlu awọn iṣẹlẹ lati inu ifihan yii.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Nu awọn gbigba lati ayelujara laifọwọyi ṣiṣẹ</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Ko o</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Ko gbogbo rẹ kuro</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Ko kaṣe iṣẹ ọna kuro</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Ko wiwa bukumaaki kuro</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Ko itan-akọọlẹ kuro</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Ko itan isinyi kuro</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Ko itan isinyi kuro?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Ko awọn iwadii aipẹ kuro?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Ko wiwa kuro</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Ko kaṣe ṣiṣanwọle kuro</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Ko wiwa tiransikiripiti kuro</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Ko Up Next</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Ko soke Next?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Pa awọn bukumaaki</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Pa ẹrọ orin</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Pade wiwa</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Pade yiyan</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Pa ifihan awọn bukumaaki</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Àwọ̀</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Iwapọ ẹrọ ailorukọ</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Sopọ Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Tesiwaju</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Tesiwaju gbigbọ</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Tẹsiwaju iṣẹlẹ rẹ lọwọlọwọ</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Sisisẹsẹhin tẹsiwaju</string>
+    <string name="brink_ui_create_475949" formatted="false">Ṣẹda</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Ṣẹda folda ni Library akọkọ.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Ṣẹda akojọ orin afọwọṣe ni Ile-ikawe ni akọkọ.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Ṣẹda ati ṣafikun</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Ṣẹda agekuru</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Ipin lọwọlọwọ</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Isele lọwọlọwọ</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Aago lọwọlọwọ</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Awọn iṣe media aṣa</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Ilana aṣa</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Sisisẹsẹhin aṣa</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Aṣa foo awọn aaye arin</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Olurannileti gbigbọ ojoojumọ</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Nipa awọn iṣẹju 15 lẹhin awọn ayipada, pẹlu ojoojumọ, nigbati Android gba iṣẹ abẹlẹ laaye</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dudu Up Next</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Lilo data</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Pa awọn igbasilẹ rẹ nipasẹ ipo gbigbọ</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Pa awọn igbasilẹ ti o jẹ</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Paarẹ</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Pa awọn faili rẹ lẹhin ti ndun</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Pa folda rẹ</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Pa faili yii rẹ bi?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Ede ẹrọ</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Ge asopọ</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Ge asopọ Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Ge asopọ Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Iwari ki o si wa agbegbe</string>
+    <string name="brink_ui_display_34e108" formatted="false">Ifihan</string>
+    <string name="brink_ui_done_11a676" formatted="false">Ti ṣe</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Ṣe igbasilẹ gbogbo rẹ…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Gba lati ayelujara</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Ṣe igbasilẹ iṣẹlẹ tuntun nigbati o tẹle</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Gbigba lati ayelujara opin</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Ṣe igbasilẹ awọn iṣẹlẹ tuntun</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Ṣe igbasilẹ ni bayi · gba data alagbeka laaye</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Ṣe igbasilẹ awọn akojọ orin laifọwọyi</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Ṣe igbasilẹ adarọ-ese ati iṣẹ ọna isele lẹẹkansi</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Ṣe igbasilẹ Up Next laifọwọyi</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Ṣe igbasilẹ Up Next</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Ṣe igbasilẹ nigbati o tẹle</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Awọn igbasilẹ</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Awọn igbasilẹ lori data alagbeka</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Awọn ọna abuja gbigba lati ayelujara</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Iye akoko</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Awọn iwe aṣẹ aṣẹ iye akoko fun akoko ti a ti tẹtisi tẹlẹ.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Ṣatunkọ orukọ</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Pari ṣiṣiṣẹsẹhin</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Awọn iṣe isele</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Episode &amp; ipin ipari</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Awọn alaye isele</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Ifilelẹ isele</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Episode ọna asopọ</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Awọn akojọ isele</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Awọn akọsilẹ isele</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Awọn akọsilẹ isele ko le fifuye. Ile-ikawe ti o fipamọ ko yipada.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Episode kana bọtini</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Isele ko si</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Isele ko si ni ile-ikawe yii. Aami akoko rẹ ati akọsilẹ ti wa ni ipamọ.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Awọn iṣẹlẹ</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Awọn iṣẹlẹ lati gbogbo awọn adarọ-ese</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Awọn iṣẹlẹ imudojuiwọn laifọwọyi bi ile-ikawe rẹ ṣe yipada.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Faagun ẹrọ orin nigbati o yan iṣẹlẹ kan</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Si ilẹ okeere ati afẹyinti</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Ṣe okeere faili afẹyinti</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Esi</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Awọn yiyan rilara, ṣiṣiṣẹsẹhin ati awọn akoko ti o fipamọ</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Ṣayẹwo faili</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Wa adarọ-ese atẹle</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Wa awọn faili ti o ti pari ati mimu-pada sipo awọn ọna asopọ aisinipo</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Wa ninu iwe afọwọkọ</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Wa awọn adarọ-ese</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Wa awọn faili adarọ-ese ti o pari ati mu awọn ọna asopọ aisinipo wọn pada. Ohun ti wa ni ipamọ lori ẹrọ yi; ohunkohun ti wa ni gbaa lati ayelujara tabi paarẹ.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Pari iṣẹlẹ yii ki o mu eyi ti o tẹle ni Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Ṣe atunṣe awọn igbasilẹ</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Orukọ folda</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Awọn folda</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Tẹle</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Tẹle adarọ-ese kan lati rii awọn idasilẹ ninu Apo-iwọle rẹ.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Tẹle ifihan kan lati ṣafikun si folda yii.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Tẹle kikọ sii RSS.</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Tẹle gbogbo adarọ-ese ni faili ṣiṣe alabapin ti okeere</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Tẹle ṣiṣiṣẹsẹhin</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Tẹle awọn ifihan ti o ṣere</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Awọn ifihan atẹle, awọn ayanfẹ, Next Next, awọn akojọ orin, awọn bukumaaki, ilọsiwaju gbigbọ, profaili, ati awọn ayanfẹ. Awọn igbasilẹ ohun ati awọn faili ohun ti ko wọle duro lori foonu rẹ. Awọn afẹyinti jẹ data app ikọkọ ninu rẹ Google Drive; wọn ko muṣiṣẹpọ pẹlu iCloud tabi dapọ awọn ayipada laarin awọn ẹrọ.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Awọn atẹle</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Gba itaniji nigbati ifihan yii ba tu iṣẹlẹ kan jade</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Lọ lati fihan</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive awọn afẹyinti ati awọn faili imularada to ṣee gbe</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Ẹgbẹ isele</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Awọn afihan ẹgbẹ ti a ko fi silẹ ti o pin ẹka kan. Ko si ohun ti o yipada titi o fi ṣẹda folda kan.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Awọn itọsọna ati awọn alaye olubasọrọ</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Awọn esi Haptic</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Nini wahala?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Awọn iṣakoso agbekọri</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Egba Mi O</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Iranlọwọ lori ayelujara</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Tọju iwifunni nigbati o da duro</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Tọju awọn iṣẹlẹ ti o yan, yọ awọn adakọ aisinipo wọn kuro ki o yọ wọn kuro ni Up Next. Awọn ti isiyi isele ti wa ni pa. Awọn ayanfẹ, awọn bukumaaki ati itan gbigbọ wa ni fipamọ. Unarchiving ko ṣe igbasilẹ lẹẹkansi.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Tọju iṣẹlẹ yii ki o yọ igbasilẹ rẹ kuro ati titẹ sii Up Next ti o duro de. Ipo gbigbọ, awọn ayanfẹ ati awọn bukumaaki wa ni fipamọ. Isele ti o wa lọwọlọwọ wa ni ipamọ.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Tọju iṣẹlẹ yii, yọ ẹda aisinipo rẹ kuro ki o yọkuro lati Up Next. Awọn ti isiyi isele ti wa ni pa. Awọn ayanfẹ, awọn bukumaaki ati itan gbigbọ wa ni fipamọ.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Itan</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Ile</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Iboju ile</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Bawo ni Brink ṣe n kapa alaye rẹ</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">gbe wọle</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Ṣe agbewọle ohun afetigbọ</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Gbe wọle lati miiran app</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Faili OPML gbe wọle</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Gbe wọle OPML lati ọna asopọ kan</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Akowọle adarọ ese</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Gbe awọn adarọ-ese wọle</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Ni ilọsiwaju</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Fi awọn iṣẹlẹ ti a fipamọ sinu</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Fi awọn iṣẹlẹ ti a fi pamọ sinu atokọ Awọn iṣẹlẹ ifihan kọọkan nipasẹ aiyipada</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Fi awọn iṣẹlẹ ti o nifẹ si</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Ṣafikun awọn ere iṣere nigba lilọ kiri lori awọn iṣẹlẹ ifihan ni Android Auto tabi Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Jogun aṣẹ too aiyipada ati akojọpọ</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Ibẹrẹ ṣiṣiṣẹsẹhin oye</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Awọn anfani</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intoro, outro &amp; bere</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Tọju ẹda ti isele lọwọlọwọ ati Up Next bi akojọ orin kan. Up Next ara ko ni yi.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Tọju ẹda faili kan</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Pa titun isele</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Jeki iboju gbigbọn</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Jeki ipo igbọran iṣẹlẹ yii</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Jeki akoko yii</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Jeki rẹ ìkàwé pẹlu nyin</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Awọn ọjọ 30 kẹhin</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Afẹyinti aṣeyọri kẹhin</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Ìfilélẹ</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Fi atunyẹwo silẹ lori Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Jẹ ki ẹnikan ṣayẹwo iṣẹlẹ yii</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Afẹyinti Library</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Ile-ikawe</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Awọn iwe-aṣẹ ati awọn akiyesi fun sọfitiwia orisun ṣiṣi ti o wa ninu Brink. Awọn faili orisun ti o wa pẹlu wa ni isalẹ.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Awọn iwe-aṣẹ ati awọn ijẹwọ orisun</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Bi a ti yan</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Awọn iṣẹlẹ ti o fẹran nikan</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Ifilelẹ fun ifihan</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Orukọ akojọ</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Tẹtisi awọn iṣẹlẹ diẹ ati awọn ifihan oke rẹ yoo han nibi.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Ti gbo</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Akoko olurannileti gbigbọ</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Akoko gbigbọ pẹlu itan gbigbọ foonu yii. Akoko ti o fipamọ ni a ka lati igba ti awọn iṣiro bẹrẹ. Awọn iṣiro kii ṣe apakan ti awọn afẹyinti.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Apapọ gbigbọ, akoko ti o fipamọ ati atunṣe ọdun rẹ bẹrẹ lẹẹkansi lati odo. Itan gbigbọ ti wa ni ipamọ.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Kojọpọ awọn adarọ-ese diẹ sii</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Nkojọpọ awọn ipin…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Nkojọpọ iwe atẹjade atẹjade…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Ṣe akojọ orin kan pẹlu ọwọ, tabi lo awọn ofin lati jẹ ki ọkan di ọjọ.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Ṣe awọn ohun idakẹjẹ rọrun lati gbọ</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Jẹ ki awọn ohun idakẹjẹ rọrun lati gbọ</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Ṣakoso awọn igbasilẹ</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Afọwọṣe afọmọ</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Awọn igbasilẹ afọwọṣe lo eto data-alagbeka loke</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Awọn igbasilẹ afọwọṣe lo eto data alagbeka ni Ibi ipamọ &amp; lilo data</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Samisi bi dun</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Samisi dun</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Samisi lai ṣere</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Awọn iṣẹju to pọju</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Ilana igbese media</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Iṣẹju iṣẹju</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Awọn iṣe diẹ sii</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Die e sii</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Diẹ yara fun isele alaye</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Pupọ awọn ohun elo adarọ-ese le ṣe okeere si okeere OPML faili kikojọ awọn ifihan ti o tẹle. Brink tẹle gbogbo ifihan ninu rẹ.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Gbe</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Gbe ni iṣaaju</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Gbe awọn igbasilẹ ti o wa tẹlẹ</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Gbe nigbamii</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Gbe fihan soke tabi isalẹ. Awọn ifihan tuntun darapọ mọ opin.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Gbigbe ifihan kan nibi yọkuro kuro ninu folda iṣaaju rẹ.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Oruko</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Ohun elo abinibi 3 Expressive · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">New isele išë</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Awọn iṣẹlẹ tuntun</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">New folda</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Akojọ orin titun</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Awọn idasilẹ titun</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Opo tuntun</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Ogbohun tuntun ti a ko wọle darapọ mọ opin isinyin rẹ</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Iroyin ati iranlọwọ</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Bọtini atẹle</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Next isele</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Ko si awọn ipin ti a pese</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Ko si isele baramu.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Ko si awọn bukumaaki ti o baamu</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Ko si ọrọ ti o baamu</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Ko si iwe afọwọkọ akede</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Ko si awọn ayipada isinku ti o fipamọ sibẹsibẹ</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Ko si iwe afọwọkọ ti o le ka</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Ko si esi</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Ko si</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ko bayi</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Ko si nkankan nibi sibẹsibẹ</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Awọn iwifunni</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Awọn iwifunni ati awọn iṣakoso media</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Bayi ti ndun</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">ti gbigbọ</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Paa ntọju awọn igbasilẹ ti awọn iṣẹlẹ ti o nifẹ</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Gbigbọ aisinipo</string>
+    <string name="brink_ui_older_03281c" formatted="false">Agbalagba</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Awọn abajade ori ayelujara ko si</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Nikan lori Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Nikan yọ awọn ti o ti fipamọ snapshots; isinyi lọwọlọwọ rẹ duro ko yipada.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Nikan nigba gbigba agbara</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Ṣii awọn iṣẹlẹ ti o fipamọ sori ẹrọ yii</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Ṣii Ile-ikawe</string>
+    <string name="brink_ui_open_player" formatted="false">Ṣii ẹrọ orin</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Ṣii ẹrọ orin nigbati ṣiṣiṣẹsẹhin bẹrẹ</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Ṣii awọn iwe-aṣẹ orisun</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Ṣii Up Next</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Iṣẹlẹ ṣiṣi…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Ṣii ni akoko yii ni Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">iyan. Brink ko ni olupin: akọọlẹ rẹ duro lori foonu yii, ati awọn afẹyinti lọ si folda ikọkọ nikan ninu Drive rẹ.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Bere fun</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Lẹẹmọ adirẹsi wẹẹbu kan ti o nṣiṣẹ faili OPML kan</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Sinmi</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Ti ara ẹni lẹẹkansi</string>
+    <string name="brink_ui_play_436e61" formatted="false">Ṣiṣẹ</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Mu ohun orin kukuru ṣiṣẹ nigbati bukumaaki agbekọri ti wa ni fipamọ</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Play isele</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Play kẹhin</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Play titun</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Play tókàn</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Mu ṣiṣẹ lori awọn iwifunni</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Mu Up Next lori tẹ ni kia kia</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Mu fidio ṣiṣẹ bi ohun</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Sisisẹsẹhin</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Sisisẹsẹhin yipada. Gbiyanju ṣiṣi awọn iṣe wọnyi lẹẹkansi.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Sisisẹsẹhin, awọn igbasilẹ ati awọn ayanfẹ</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Awọn iṣoro ṣiṣiṣẹsẹhin</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Awọn eto ṣiṣiṣẹsẹhin ko si lakoko ti ile-ikawe rẹ n ṣe ikojọpọ tabi mimu-pada sipo.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Awọn eto ṣiṣiṣẹsẹhin</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Sisisẹsẹhin iyara</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Sisisẹsẹhin duro laifọwọyi nigbati aago yi ba pari.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Ti ṣere</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Elere</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Awọn ọna abuja ẹrọ orin</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Orukọ akojọ orin</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Awọn akojọ orin</string>
+    <string name="brink_ui_podcast_show" formatted="false">Ifihan adarọ ese</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Fẹ adarọ-ese yii ni carousel Ile</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Awotẹlẹ</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Awọn bọtini iṣaaju ati atẹle lori awọn agbekọri, awọn ọkọ ayọkẹlẹ ati awọn ẹrọ Bluetooth.</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Awọn aṣẹ iṣaaju ati atẹle lo si gbogbo adarọ-ese, pẹlu Bluetooth awọn ẹrọ.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Bọtini iṣaaju</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Ni ayo wiwa išedede</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Ifihan ayo</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Asiri</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Ilana asiri</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profaili</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Akede ọna asopọ ati ki o kan Brink ọna asopọ</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Nẹtiwọọki olutẹjade</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR koodu</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Itan ti isinyi</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Itan ti isinyi ko le fifuye. Ti isinyi lọwọlọwọ ko yipada.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Ibere ​​ibere</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Oṣuwọn Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Awọn ayipada to ṣẹṣẹ</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">to šẹšẹ awọrọojulówo</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Ti ṣe iṣeduro nipasẹ iṣafihan yii</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Ṣe igbasilẹ awọn iṣiro igbọran alaye</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Gbigbasilẹ</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Bọsipọ ti tẹlẹ ìkàwé</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Tuntun</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Tun gbogbo iṣẹ-ọnà ṣe</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Tuntun ni bayi</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Sọ awọn adarọ-ese ni abẹlẹ</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Tuntun ifihan</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Awọn ifihan isọdọtun</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Tuntun lati ṣayẹwo akọọlẹ yii fun awọn ile-ikawe Brink ti o fipamọ.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Akoko olurannileti</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Yọ awọn igbasilẹ kuro</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Yọ awọn igbasilẹ kuro…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Yọ gbogbo isele idaduro kuro. Awọn ere isele duro, ati isinyi itan ntọju a daakọ.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Yọ kuro lati Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Yọ ohun ti a ko wọle kuro ni kete ti o ti dun si opin</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Yọ awọn igbasilẹ ti o yan kuro?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Yọ ifitonileti media kuro lakoko ti ṣiṣiṣẹsẹhin duro</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Fun lorukọ mii faili</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Tun akojọ orin lorukọ</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Ṣe atunṣe awọn iṣẹlẹ idaduro lakoko titọju iṣẹlẹ lọwọlọwọ ati ipo ṣiṣiṣẹsẹhin. Dogba tabi aimọ iye pa wọn isinyi ibere.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Tun kaabo ati iṣeto koko</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Ropo Up Next?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Tunto</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Ṣe atunto awọn iṣiro gbigbọ?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Tunto si aiyipada</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Tun awọn aṣayan bẹrẹ</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Tun aago iṣaaju bẹrẹ</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Mu afẹyinti ile-ika pada pada</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Mu faili afẹyinti pada</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Mu pada lati Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Mu pada ìkàwé</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Pada isinyi</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Pada rẹ ìkàwé</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Nmu ile-ikawe rẹ pada…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Tun bẹrẹ gbigbọ</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Bẹrẹ ọna abuja gbigbọran bẹrẹ</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Tun pada sẹhin</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Idaduro</string>
+    <string name="brink_ui_retry_942087" formatted="false">Tun gbiyanju</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Tun awọn alaye isele gbiyanju</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Tun awọn iṣẹlẹ ikojọpọ</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Tun gbiyanju wiwa lori ayelujara</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Tun ṣiṣiṣẹsẹhin gbiyanju</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Pada sẹhin iṣẹju 10 lẹhin idaduro iṣẹju 5, 15 lẹhin wakati kan ati 30 lẹhin ọjọ kan</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Pada sẹhin iṣẹju 5 lẹhin idaduro to gun ju ọgbọn aaya 30 lọ</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS kikọ sii</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Fipamọ</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Fi ẹda kan pamọ</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Fipamọ bi akojọ orin</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Ṣafipamọ awọn igbasilẹ titun si</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Ṣafipamọ awọn idasilẹ tuntun laifọwọyi. Awọn iṣẹlẹ ti o wa tẹlẹ duro bi wọn ṣe jẹ.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Ṣafipamọ awọn iṣẹlẹ ti ila fun gbigbọ aisinipo</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Ṣafipamọ iṣẹlẹ tuntun nigbati o tẹle ifihan kan</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Ṣafipamọ iṣẹlẹ tuntun nigbati o tẹle ifihan kan</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Ṣafipamọ iyokù isele ṣiṣanwọle si ibi ipamọ igba diẹ fun gbigbọ didan. Nlo Wi-Fi ayafi ti awọn igbasilẹ data alagbeka wa ni titan.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Fipamọ si Google Drive rẹ ki o mu pada nigbati o ba yipada awọn foonu Android. Brink ntọju awọn afẹyinti tuntun mẹta rẹ.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Awọn igbasilẹ ti a fipamọ duro lori ẹrọ yii. Kaṣe ṣiṣanwọle jẹ igba diẹ.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Akoko ti o fipamọ</string>
+    <string name="brink_ui_search_49c266" formatted="false">Wa</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Wa awọn folda</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Wa awọn adarọ-ese laaye ati ile-ikawe rẹ</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Ṣewadii awọn akọsilẹ, awọn ipin tabi awọn iṣẹlẹ</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Iwadi fihan</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Wa lati wa awọn folda diẹ sii.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Wa lati wa awọn ifihan diẹ sii.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Wa awọn adarọ-ese rẹ</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Yan</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Yan isele</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Yan han (to 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Eto</string>
+    <string name="brink_ui_share_29887a" formatted="false">Pinpin</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Pin ohun</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Pin kaadi</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Pin awọn iwadii aisan</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Pin isele</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Pin awọn adarọ-ese folda</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Pin ọna asopọ</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Pin akojọ adarọ ese</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Pin QR koodu</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Pin fidio</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Kuru awọn idaduro ki o jẹ ki awọn ohun idakẹjẹ rọrun lati gbọ.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Kuru awọn idaduro ipalọlọ lakoko gbigbọ</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Ṣe afihan awọn iṣe bii iyara ati Samisi bi a ṣe dun lẹgbẹẹ awọn idari ṣiṣiṣẹsẹhin</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Ṣe afihan ti o wa ni ipamọ</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Ṣe afihan awọn iṣẹlẹ ti a fi pamọ</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Ṣe afihan iṣẹ ọna isele ni iwifunni media, iboju titiipa ati ifihan ọkọ ayọkẹlẹ. Waye lati nigbamii ti isele.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Ṣe afihan, agbalejo, alejo, tabi koko</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Ṣe afihan awọn adarọ-ese diẹ sii</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Fihan lori ẹrọ orin</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Ṣe afihan awọn iṣẹlẹ ti o dun ninu ọkọ ayọkẹlẹ naa</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Ṣe afihan ilọsiwaju isọdọtun</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Ṣe afihan awọn eto</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Ṣe afihan fo sẹhin ati siwaju. Paa lati ṣafihan isele iṣaaju ati atẹle dipo.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">ifowosi jada</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Ṣe jade ni Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Wọle pẹlu Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Rekọja pada</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Rekọja awọn bọtini</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Rekọja awọn iṣakoso</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Rekọja fidio iyipada ni awọn adarọ-ese fidio lati fi data ati batiri pamọ</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Rekọja siwaju</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Rekọja iforo</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Rekọja outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Rekọja ipalọlọ</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Lilọra ṣugbọn wiwa gangan ni diẹ ninu awọn faili MP3. Kan si awọn tókàn isele ti kojọpọ.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Awọn akojọ orin Smart</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Awọn fọto fọto ti o fipamọ ṣaaju awọn iyipada isinyin. Mimu-pada sipo rọpo Up Next lakoko titọju iṣẹlẹ ti isiyi ati ipo ṣiṣiṣẹsẹhin rẹ.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Diẹ ninu awọn faili ko le rii daju pe o ti pari. Wọn pa wọn mọ.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">To isele</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Ohun ati gbigbọn</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Iyara ati awọn ipa ohun</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Iyara ati awọn ipa ohun le jẹ adani fun adarọ-ese kọọkan.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Iyara ati awọn ipa</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Square, itan tabi aworan ala-ilẹ</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Bẹrẹ ni ipo lọwọlọwọ</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Bẹrẹ gbigbọ</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Awọn igbesẹ fun Apple Podcasts, Spotify, Pocket Casts ati awọn miiran</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Duro ati ki o pa isele yii. Up Next duro.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Duro ni isinmi adayeba dipo akoko ti a ṣeto.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Ibi ipamọ</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">ṣiṣanwọle</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Sisanwọle lori data alagbeka?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Awọn folda ti o ni imọran</string>
+    <string name="brink_ui_support_be9194" formatted="false">Atilẹyin</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Iyẹn ni fun bayi</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Iṣẹlẹ ko le fifuye. Ile-ikawe rẹ ko yipada.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Awọn iṣe meji akọkọ han ninu iwifunni ati iboju titiipa. Android Auto le ṣe afihan diẹ sii.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Awọn ere isele ati Up Next ti wa ni nigbagbogbo pa.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Olutẹwe naa ko pẹlu awọn akọsilẹ iṣẹlẹ.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Tiransikiripiti olutẹjade ko ni ọrọ ti a le ka ninu. Awọn akọsilẹ isele ṣi wa.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Akori</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Iṣẹlẹ yii ko si ninu ile-ikawe rẹ mọ.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Eyi jẹ atokọ nla kan. Brink ṣe agbewọle adarọ-ese kan ni akoko kan. Awọn ṣiṣe alabapin ti o pari ti wa ni ipamọ ti o ba duro; tun faili naa ṣii lati tun gbiyanju awọn titẹ sii ti ko pari.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Olutẹwe yii ko pese iwe afọwọkọ ninu kikọ sii rẹ. O tun le ka awọn akọsilẹ isele.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Atẹwe yii ko tii pẹlu awọn asami ipin fun iṣẹlẹ yii.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Ifihan yii</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Akoko ti o ti fipamọ</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Awọn ẹrọ ailorukọ iboju ile Tint Brink pẹlu awọn awọ ogiri rẹ</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Akọle</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Loni</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Top fihan odun yi</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Akoko orin ti o fipamọ, gbigbọ ojoojumọ ati awọn ifihan oke lori ẹrọ yii. Ilọsiwaju ti a fipamọ ati awọn iṣiro to wa ti wa ni ipamọ.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Tiransikiripiti</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Tiransikiripiti ko le fifuye</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Tiransikiripiti yiyan</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Gee ipalọlọ</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Gbiyanju ifihan miiran, alejo, tabi koko.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Paa lati ṣii awọn alaye isele. Mu kana lati tunto ni boya ipo.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Paa lati ṣafihan iṣẹ-ọnà adarọ-ese dipo</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Ṣe igbasilẹ gbogbo awọn iṣẹlẹ</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Unpamosi</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Ti ko fi silẹ</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Ko dabi yiyan</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Ti ko dun</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Up tókàn</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Next ibere</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up Next ra</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Titi di iṣẹju marun bi ohun, fidio, kaadi tabi ọna asopọ kan</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Lo ọna asopọ kan</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Lo o pọju o kere ju niwọn igba ti o kere julọ.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Lo awọn aiyipada app</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Lo awọn aiyipada app tabi yan awọn ofin fun iṣafihan yii.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Lo oriṣiriṣi iyara ati awọn ipa fun adarọ ese yii</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Lo ibere ikawe</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Lo aago Isunsun rẹ kẹhin</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Nlo nẹtiwọọki igbasilẹ aladaaṣe rẹ ati awọn eto batiri</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Igbega ohun</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Awọn awọ ogiri fun awọn ẹrọ ailorukọ</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Kilọ ṣaaju ṣiṣanwọle lori data alagbeka</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Aaye ayelujara</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Ohun ti o ti fipamọ</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Kini o duro jade?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Nigbati iye to ba de</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Nigbati Up Next ba pari, tẹsiwaju ṣiṣere iṣẹlẹ ti ko dun ti o tẹle lati show, atokọ orin, Awọn igbasilẹ tabi atokọ ti o fẹran ti o ṣere kẹhin lati</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Lakoko ti ohun afetigbọ n ṣiṣẹ ati Brink wa ni sisi</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi nikan</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget ẹrọ orin</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · iwapọ player</string>
+    <string name="brink_ui_widget_description" formatted="false">Pada adarọ-ese rẹ bẹrẹ, sinmi, tabi fo laisi ṣiṣi Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Sisisẹsẹhin idari</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Pẹlu awọn akọsilẹ</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Nṣiṣẹ pẹlu Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">O le tii dì yii nigba ti ayẹwo tẹsiwaju.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Sisisẹsẹhin lọwọlọwọ rẹ, Ni atẹle, awọn igbasilẹ ati itan-igbọran duro ko yipada.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Awọn iṣẹlẹ rẹ, awọn igbasilẹ, awọn bukumaaki ati itan igbọran duro ni ile-ikawe.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Awọn ifihan atẹle rẹ, awọn iṣẹlẹ ati awọn igbasilẹ duro ni ile-ikawe rẹ. Awọn akojọ orin Smart ti nlo folda yii gbọdọ jẹ satunkọ ni akọkọ.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Apo-iwọle rẹ</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ile-ikawe rẹ ko le ṣajọpọ. Awọn akoko ti o fipamọ ni a tọju.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Ile-ikawe rẹ ti wa ni ipamọ sori ẹrọ yii. Ṣafipamọ afẹyinti ni Google Drive lati gba pada lori foonu Android miiran.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Rẹ ìkàwé ṣiṣẹ offline. Sopọ Google Drive ni Afẹyinti Library lati fi ẹda imularada pamọ fun foonu Android miiran.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Orukọ rẹ</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Tẹtisi ti o dara atẹle rẹ bẹrẹ nibi</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Ti isinyi ti tẹlẹ rẹ han nibi lẹhin yiyọ kuro, imukuro, yiyan tabi rọpo awọn iṣẹlẹ.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Ti isinyi rẹ ko o</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Awọn iṣẹlẹ ti o fipamọ yoo han nibi.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Itan wiwa rẹ lori foonu yii yoo yọkuro.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Awọn ifihan oke rẹ</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Awọn koko-ọrọ rẹ</string>
+    <string name="brink_youtube_empty">Ko si awọn fidio ti a rii daju fun orisun yii.</string>
+    <string name="brink_youtube_link_label">YouTube ikanni, akojọ orin, tabi ọna asopọ fidio</string>
+    <string name="brink_youtube_lookup">Wa</string>
+    <string name="brink_youtube_open">Ṣii ni YouTube</string>
+    <string name="brink_youtube_open_link">Ṣii ọna asopọ YouTube.</string>
+    <string name="brink_youtube_podcasts">Awọn adarọ-ese lori YouTube</string>
+    <string name="brink_youtube_see_all">Wo gbogbo</string>
+    <string name="brink_youtube_show_less">Ṣe afihan kere si</string>
+    <string name="brink_youtube_unavailable">Katalogi fidio ko si ni bayi.</string>
+</resources>

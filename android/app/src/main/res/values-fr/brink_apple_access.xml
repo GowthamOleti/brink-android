@@ -4,9 +4,10 @@
     <string name="brink_apple_check_sign_in">Vérifier la connexion avec Apple</string>
     <string name="brink_apple_sign_in">Se connecter avec Apple</string>
     <string name="brink_apple_access_title">Brink+ depuis l’iPhone</string>
+    <string name="brink_apple_access_reason">Vous utilisiez Brink sur iPhone ? Connectez-vous avec Apple pour garder Brink+ et transférer votre bibliothèque.</string>
     <string name="brink_apple_access_detail">Utilisez le même compte Apple que pour vous connecter à Brink sur iPhone.</string>
     <string name="brink_apple_access_active">Brink+ restauré</string>
-    <string name="brink_apple_access_no_purchase">Aucun achat Brink+ associé. Sur iPhone, ouvrez votre profil et choisissez « Use Brink+ on Android ». Vérifiez ensuite votre accès ici.</string>
+    <string name="brink_apple_access_no_purchase">Aucun achat Brink+ trouvé pour ce compte Apple. Sur votre iPhone, ouvrez Brink en étant connecté avec ce compte, puis touchez « Restaurer les achats » dans les réglages du compte. Vérifiez ensuite de nouveau ici.</string>
     <string name="brink_apple_access_check">Vérifier l’accès à Brink+</string>
     <string name="brink_apple_access_checking">Vérification de Brink+…</string>
     <string name="brink_apple_access_sign_out">Déconnecter le compte Apple de Brink</string>

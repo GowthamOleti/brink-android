@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d فصلونه</item>
+        <item quantity="one">%d فصل</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d قسطونه</item>
+        <item quantity="one">%d قسط</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d دقیقې</item>
+        <item quantity="one">%d دقیقه</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d تعقیب شو</item>
+        <item quantity="one">%d تعقیب شو</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d پوډکاسټونه</item>
+        <item quantity="one">%d پوډکاسټ</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">%d نور پوډکاسټونه تعقیب کړئ</item>
+        <item quantity="one">%d نور پوډکاسټ تعقیب کړئ</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">%d پوډکاسټونه وارد کړئ</item>
+        <item quantity="one">%d پوډکاسټ وارد کړئ</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">%d نور موضوعات غوره کړئ</item>
+        <item quantity="one">%d نور موضوع غوره کړئ</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">په دې فایل کې موندل شوي %d پوډکاسټونه بیاکتنه وکړئ.</item>
+        <item quantity="one">په دې فایل کې موندل شوي %d پوډکاسټ بیاکتنه وکړئ.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d سکرین شاټونه لوستل کیدی نشي.</item>
+        <item quantity="one">%1$d سکرین شاټ لوستل کیدی نشي.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d قسطونه</item>
+        <item quantity="one">%d قسط</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">پاڼه بنده کړه</string>
+    <string name="brink_apple_access_active">Brink+ رغول</string>
+    <string name="brink_apple_access_check">چک Brink+ لاسرسی</string>
+    <string name="brink_apple_access_checking">چک کول Brink+…</string>
+    <string name="brink_apple_access_detail">هماغه ایپل حساب وکاروئ چې تاسو یې په Brink کې iPhone ته د ننوتلو لپاره کاروئ.</string>
+    <string name="brink_apple_access_no_purchase">د دې Apple حساب لپاره د Brink+ هېڅ پېرود ونه موندل شو. په خپل iPhone کې، په داسې حال کې چې په دې حساب ننوتي یاست Brink پرانیزئ او د Account په تنظیماتو کې Restore Purchases ټک کړئ. بیا دلته بیا وګورئ.</string>
+    <string name="brink_apple_access_sign_out">په Brink کې د ایپل څخه لاسلیک کول</string>
+    <string name="brink_apple_access_title">Brink+ له iPhone څخه</string>
+    <string name="brink_apple_access_reason">آیا تاسو په iPhone کې Brink کارولی؟ د Apple سره ننوځئ ترڅو Brink+ وساتئ او خپل کتابتون راوړئ.</string>
+    <string name="brink_apple_access_unavailable">Brink نشي کولی ستاسو پیرود چیک کړي. بیا هڅه وکړئ کله چې تاسو آنلاین یاست.</string>
+    <string name="brink_apple_check_sign_in">د ایپل لاسلیک چیک کړئ</string>
+    <string name="brink_apple_check_transfer_and_access">کتابتون چیک کړئ او Brink+</string>
+    <string name="brink_apple_checking_sign_in">د ایپل ننوتل چیک کول…</string>
+    <string name="brink_apple_sign_in">د ایپل سره لاسلیک وکړئ</string>
+    <string name="brink_apple_sign_in_expired">ستاسو Brink د ننوتلو موده پای ته رسیدلې ده. بیا د ایپل سره لاسلیک وکړئ.</string>
+    <string name="brink_apple_sign_in_retry">د ایپل ننوتل پای ته ونه رسیدل. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_apple_sign_in_unavailable">د ایپل لاسلیک اوس مهال شتون نلري. مهرباني وکړئ بیا هڅه وکړئ.</string>
+    <string name="brink_apple_sign_in_waiting">په خپل براوزر کې د ایپل سره لاسلیک کول پای ته ورسوئ، بیا بیرته Brink ته ورشئ.</string>
+    <string name="brink_apple_signed_in">د ایپل سره لاسلیک شوی</string>
+    <string name="brink_assistant_description">په Brink کې قسطونه ومومئ، یو بل تنظیم کړئ، ډاونلوډونه او بک مارکونه خوندي کړئ، پلے بیک کنټرول کړئ، او د خوب وخت تنظیم کړئ.</string>
+    <string name="brink_assistant_playback_channel">د پلی بیک غوښتنې</string>
+    <string name="brink_assistant_playback_message">د قسط خلاصولو لپاره Brink خبرتیا ټایپ کړئ ، بیا پلی فشار ورکړئ.</string>
+    <string name="brink_assistant_playback_title">په Brink کې خلاص قسط</string>
+    <string name="brink_backup_cloud_included">Google Drive د هغه خپرونو شخصي کاپي ساتي چې تاسو یې تعقیب کوئ، خوښوي، راتلونکی، پلی لیستونه، بک مارکونه، د اوریدلو پرمختګ او احصایې، ستاسو پروفایل، او غوره توبونه. د قسط نمایش نوټونه د بیا رغولو وروسته د هر پوډکاسټ فیډ څخه بیرته راځي، او تاسو کولی شئ قسطونه بیا ډاونلوډ کړئ. د خپلو فایلونو خوندي کولو لپاره وارد شوي آډیو بیک اپ فعال کړئ.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">وارد شوي آډیو بیک اپ کړئ</string>
+    <string name="brink_backup_include_audio_detail">هغه فایلونه اپلوډ کړئ چې تاسو یې خپل شخصي Google Drive ذخیره کې واردوئ. موجوده بیک اپ نسخې د دوی کاپي ساتي که تاسو دا بند کړئ.</string>
+    <string name="brink_backup_restore_section">بیا رغول</string>
+    <string name="brink_backup_save_section">بیک اپ</string>
+    <string name="brink_bedtime_auto_restart">بیا پیل کړئ کله چې زه بیا پیل کړم</string>
+    <string name="brink_bedtime_auto_restart_help">بیا پیل کړئ کله چې تاسو د خوب وخت پای ته رسیدو وروسته په یوه دقیقه کې پلے بیک بیا پیل کړئ.</string>
+    <string name="brink_bedtime_change_timer">ټایمر بدل کړئ</string>
+    <string name="brink_bedtime_chapter">فصلونه</string>
+    <string name="brink_bedtime_chapter_count">د څپرکی شمیره</string>
+    <string name="brink_bedtime_custom_duration">دودیز وخت</string>
+    <string name="brink_bedtime_decrease">کمول %1$s</string>
+    <string name="brink_bedtime_duration_range">له 1 څخه تر 240 دقیقو پورې</string>
+    <string name="brink_bedtime_enter_chapters">د فصلونو شمیر (1-240)</string>
+    <string name="brink_bedtime_enter_episodes">د قسطونو شمیر (1-240)</string>
+    <string name="brink_bedtime_enter_minutes">دقیقې (1-240)</string>
+    <string name="brink_bedtime_episode">قسطونه</string>
+    <string name="brink_bedtime_episode_count">د قسط شمیره</string>
+    <string name="brink_bedtime_extend">+%1$d دقیقې</string>
+    <string name="brink_bedtime_increase">زیاتوالی %1$s</string>
+    <string name="brink_bedtime_minutes">دقیقې</string>
+    <string name="brink_bedtime_no_chapters">د څپرکي ټایمر شتون لري کله چې دا قسط فصلونه ولري.</string>
+    <string name="brink_bedtime_no_episode">د خوب وخت پیل کولو لپاره یوه قسط غوره کړئ.</string>
+    <string name="brink_bedtime_options">د ټیمر اختیارونه</string>
+    <string name="brink_bedtime_pause_after">وروسته پلی بیک ودروئ</string>
+    <string name="brink_bedtime_preset">%1$d دقیقې</string>
+    <string name="brink_bedtime_remaining">پاتې دی %1$s</string>
+    <string name="brink_bedtime_restart_current">اوسنی ټایمر بیا پیل کړئ</string>
+    <string name="brink_bedtime_shake">د بیا پیل کولو لپاره وخورئ</string>
+    <string name="brink_bedtime_shake_help">د خپل تلیفون په شاک کولو سره خپل اصلي مودې ته د فعال شمیرنې بیا تنظیم کړئ.</string>
+    <string name="brink_bedtime_shake_unavailable">د شاک بیا پیل کول په دې وسیله شتون نلري.</string>
+    <string name="brink_bedtime_start">ټایمر پیل کړئ</string>
+    <string name="brink_bedtime_timer_running">ټایمر چلول</string>
+    <string name="brink_bedtime_turn_off">بندول</string>
+    <string name="brink_bedtime_update">ټایمر تازه کړئ</string>
+    <string name="brink_bottom_player">لاندې نیویگیشن</string>
+    <string name="brink_car_download_episode">قسط ډاونلوډ کړئ</string>
+    <string name="brink_car_queue_last">د راتلونکي په پای کې اضافه کړئ</string>
+    <string name="brink_car_queue_next">بل لوبه وکړئ</string>
+    <string name="brink_card_cover">پوښ</string>
+    <string name="brink_card_editorial">اداریه</string>
+    <string name="brink_card_format">بڼه</string>
+    <string name="brink_card_minimal">لږترلږه</string>
+    <string name="brink_card_preparing">مخکتنه چمتو کول…</string>
+    <string name="brink_card_preview">د کارت مخکتنه شریک کړئ</string>
+    <string name="brink_card_retry_preview">د بیاکتنې هڅه وکړئ</string>
+    <string name="brink_card_split">ویشل</string>
+    <string name="brink_card_style">سټایل</string>
+    <string name="brink_continue_empty">هیڅ شی نیم بشپړ نه دی</string>
+    <string name="brink_continue_empty_support">هغه قسطونه چې تاسو یې پیل کوئ دلته به ښکاره شي کله چې تاسو بل څه ته لاړشئ.</string>
+    <string name="brink_continue_in_progress">د پرمختګ په حال کې</string>
+    <string name="brink_continue_remove">د اوریدلو ته دوام ورکولو څخه لرې کړئ</string>
+    <string name="brink_design_about_show">د دې نندارې په اړه</string>
+    <string name="brink_design_all_categories">ټول کټګورۍ</string>
+    <string name="brink_design_clear_category">پاک فلټر: %1$s</string>
+    <string name="brink_design_discover_podcasts">پوډکاسټونه کشف کړئ</string>
+    <string name="brink_design_listening_time">د اوریدلو وخت</string>
+    <string name="brink_design_open_show_details">د نندارې توضیحات خلاص کړئ</string>
+    <string name="brink_design_retry_artwork">د هنر کار بیا هڅه وکړئ</string>
+    <string name="brink_design_search_options">د لټون اختیارونه</string>
+    <string name="brink_design_search_placeholder">پوډکاسټونه یا قسطونه وپلټئ</string>
+    <string name="brink_design_search_shows">ښیې</string>
+    <string name="brink_design_waiting">انتظار</string>
+    <string name="brink_design_welcome">ښه راغلاست Brink</string>
+    <string name="brink_design_welcome_detail">پوډکاسټونه ومومئ چې تاسو به یې خوښ کړئ، د خپلو غوره خپرونو سره وساتئ، او هر یو اوریدل خپل ځان جوړ کړئ.</string>
+    <string name="brink_empty_archived">هیڅ آرشیف شوي قسطونه نشته</string>
+    <string name="brink_empty_archived_support">دلته د موندلو لپاره د دې مینو څخه یوه قسط آرشیف کړئ.</string>
+    <string name="brink_empty_bookmarks">تراوسه هیڅ بک مارک نشته</string>
+    <string name="brink_empty_bookmarks_search_support">بله قسط، یادښت، اقتباس، یا فلټر هڅه وکړئ.</string>
+    <string name="brink_empty_bookmarks_support">دې شیبې ته د بیرته راستنیدو لپاره په پلیر کې یو بک مارک اضافه کړئ.</string>
+    <string name="brink_empty_clear_filters">فلټرونه پاک کړئ</string>
+    <string name="brink_empty_completed">هیڅ بشپړ شوي قسطونه ندي</string>
+    <string name="brink_empty_completed_support">هغه قسطونه چې تاسو یې پای ته ورسوئ یا د لیست شوي په توګه په نښه کړئ دلته څرګندیږي.</string>
+    <string name="brink_empty_discover">د ښودلو لپاره هیڅ پوډکاسټ نشته</string>
+    <string name="brink_empty_discover_support">د پوډکاسټونو د کتلو لپاره تازه کړئ، یا د نوم په واسطه د نندارې لټون وکړئ.</string>
+    <string name="brink_empty_downloads">تر اوسه هیڅ ډاونلوډ نه دی شوی</string>
+    <string name="brink_empty_downloads_active">هیڅ ډاونلوډ په پرمختګ کې دی</string>
+    <string name="brink_empty_downloads_all">ټول ډاونلوډونه وښایاست</string>
+    <string name="brink_empty_downloads_failed">هیڅ ناکام ډاونلوډونه</string>
+    <string name="brink_empty_downloads_offline">هیڅ قسطونه په آفلاین کې خوندي شوي ندي</string>
+    <string name="brink_empty_downloads_search">هیڅ مطابقت نلري ډاونلوډونه</string>
+    <string name="brink_empty_downloads_support">د آنلاین په وخت کې په یوه قسط کې ډاونلوډ ټایپ کړئ ترڅو د آفلاین اوریدلو لپاره یې خوندي کړئ.</string>
+    <string name="brink_empty_expected_releases">هیڅ راتلونکی ریلیز نشته</string>
+    <string name="brink_empty_files">نه وارد شوی آډیو</string>
+    <string name="brink_empty_files_support">په Brink کې د اوریدلو لپاره یو آډیو فایل وارد کړئ.</string>
+    <string name="brink_empty_in_progress">هیڅ قسط په پرمختګ کې نشته</string>
+    <string name="brink_empty_in_progress_support">هغه قسطونه چې تاسو یې اوریدل پیل کړئ دلته څرګندیږي.</string>
+    <string name="brink_empty_inbox_checking">ستاسو د تعقیب شوونو چک کول ...</string>
+    <string name="brink_empty_inbox_filters">هیڅ قسط د دې فلټرونو سره سمون نلري</string>
+    <string name="brink_empty_inbox_priority">د لومړیتوب نمایشونو څخه هیڅ ریلیز نشته</string>
+    <string name="brink_empty_inbox_priority_support">تعقیب شوې خپرونه د لومړیتوب په توګه په نښه کړئ ترڅو دلته یې نوي قسطونه وګورئ.</string>
+    <string name="brink_empty_inbox_today">نن ورځ هیڅ خپرونه نشته</string>
+    <string name="brink_empty_inbox_week">پدې اونۍ کې هیڅ خپرونه نشته</string>
+    <string name="brink_empty_inbox_window">هیڅ وروستي خپاره شوي ندي</string>
+    <string name="brink_empty_inbox_window_support">د پوډکاسټونو نوي قسطونه چې تاسو یې تعقیب کړئ دلته څرګندیږي.</string>
+    <string name="brink_empty_inbox_yesterday">پرون هیڅ ریلیز نه شو</string>
+    <string name="brink_empty_internet_settings">د انټرنیټ ترتیبات</string>
+    <string name="brink_empty_liked">هیڅ نه خوښ شوي قسطونه</string>
+    <string name="brink_empty_liked_support">دلته د موندلو لپاره د یوې پیښې په څیر.</string>
+    <string name="brink_empty_offline">د انټرنیټ پیوستون نشته</string>
+    <string name="brink_empty_offline_chapters">د دې قسط لپاره د څپرکي مارکرونو پورته کولو لپاره انټرنیټ سره وصل شئ.</string>
+    <string name="brink_empty_offline_inbox">د نوي قسطونو لپاره خپل تعقیب شوي پوډکاسټ چیک کولو لپاره وصل شئ.</string>
+    <string name="brink_empty_offline_onboarding">د پوډکاسټونو لټون یا بار وړاندیزونو لپاره انټرنیټ سره وصل شئ.</string>
+    <string name="brink_empty_offline_saved_results">خوندي شوي او دمخه بار شوي پایلې ښیې. د نورو لپاره اړیکه ونیسئ.</string>
+    <string name="brink_empty_offline_search">د نورو پوډکاسټونو او قسطونو لټون لپاره انټرنیټ سره وصل شئ. تاسو اوس هم کولی شئ خپل خوندي شوی کتابتون وپلټئ.</string>
+    <string name="brink_empty_offline_show">د دې پوډکاسټ څخه قسطونو پورته کولو لپاره انټرنیټ سره وصل شئ.</string>
+    <string name="brink_empty_offline_show_saved">د دې پوډکاسټ تازه کولو لپاره وصل شئ. خوندي شوي قسطونه لاهم شتون لري.</string>
+    <string name="brink_empty_offline_transcript">د دې لیږد د پورته کولو لپاره انټرنیټ سره وصل شئ.</string>
+    <string name="brink_empty_offline_youtube">د YouTube څخه ویډیوګانو پورته کولو لپاره انټرنیټ سره وصل شئ.</string>
+    <string name="brink_empty_onboarding_support">د نوم پوډکاسټ لپاره لټون وکړئ یا د وړاندیزونو بارولو هڅه وکړئ.</string>
+    <string name="brink_empty_onboarding_unavailable">هیڅ وړاندیز شوی پوډکاسټ نشته</string>
+    <string name="brink_empty_playlist">دا پلی لیست خالي دی</string>
+    <string name="brink_empty_playlist_support">د دې پلې لیست کې د اضافه کولو لپاره د قسط مینو وکاروئ.</string>
+    <string name="brink_empty_playlists">تر اوسه هیڅ پلی لیست نشته</string>
+    <string name="brink_empty_queue">بل وروسته خالي دی</string>
+    <string name="brink_empty_queue_search">په راتلونکی کې هیڅ مطابقت نلري</string>
+    <string name="brink_empty_recent_listening">هیڅ وروستي اوریدل ندي</string>
+    <string name="brink_empty_recent_listening_support">دلته د تیرو 30 ورځو فعالیت لیدلو لپاره یوه قسط واورئ.</string>
+    <string name="brink_empty_search_support">د مختلف لټون هڅه وکړئ یا د لټون ساحه پاکه کړئ.</string>
+    <string name="brink_empty_settings">هیڅ مطابقت نلري</string>
+    <string name="brink_empty_show_episodes">هیڅ قسط شتون نلري</string>
+    <string name="brink_empty_show_load_failed">قسطونه نشي پورته کولی</string>
+    <string name="brink_empty_show_refresh_failed">قسطونه ریفریش نشو کولی</string>
+    <string name="brink_empty_smart_playlist">هیڅ قسط د دې قواعدو سره سمون نلري</string>
+    <string name="brink_empty_smart_playlist_support">قواعد سم کړئ یا نور نندارتونونه تعقیب کړئ. مطابقت لرونکي پیښې په اوتومات ډول څرګندیږي.</string>
+    <string name="brink_empty_youtube_unavailable">ویډیوګانې نشي پورته کولی</string>
+    <string name="brink_episode_listening_progress">د قسط اوریدلو پرمختګ</string>
+    <string name="brink_episode_play_from">له %1$s څخه لوبه وکړئ</string>
+    <string name="brink_episode_season_number">فصل %1$d</string>
+    <string name="brink_history_empty_detail">قسطونه د اوریدلو پیل کولو وروسته دلته څرګندیږي.</string>
+    <string name="brink_history_episodes">په تاریخ کې پیښې</string>
+    <string name="brink_history_more">نور پورته کړئ · %1$d د %2$d</string>
+    <string name="brink_history_no_episodes">تراوسه د اوریدلو تاریخ نشته</string>
+    <string name="brink_history_search_empty">د قسط سرلیک یا پوډکاسټ نوم هڅه وکړئ.</string>
+    <string name="brink_history_search_failed">د اوریدلو تاریخ نشي پورته کولی.</string>
+    <string name="brink_history_undated">د اوریدلو نیټه نامعلومه ده</string>
+    <string name="brink_history_yesterday">پرون</string>
+    <string name="brink_home_filter_priority">لومړیتوب</string>
+    <string name="brink_home_filter_releases">فلټر ریلیز</string>
+    <string name="brink_home_filter_this_week">دا اونۍ</string>
+    <string name="brink_home_filter_yesterday">پرون</string>
+    <string name="brink_inbox_expected_empty">نن یا سبا د خوشې کیدو تمه نه کیږي.</string>
+    <string name="brink_inbox_expected_explanation">اټکلونه د هغه شوونو وروستي خپریدو تاریخ کاروي چې تاسو یې تعقیب کوئ.</string>
+    <string name="brink_inbox_expected_no_follows">د دې راتلونکي ریلیزونو لیدو لپاره پوډکاسټ تعقیب کړئ.</string>
+    <string name="brink_inbox_expected_releases">تمه شوي خوشې کول</string>
+    <string name="brink_inbox_expected_today">نن ورځ تمه کیږي</string>
+    <string name="brink_inbox_expected_tomorrow">سبا په تمه</string>
+    <string name="brink_inbox_released_today">نن خپور شو</string>
+    <string name="brink_iphone_backup_confirm">دا iPhone کتابتون وارد کړئ؟</string>
+    <string name="brink_iphone_backup_detail">د Brink څخه په iPhone کې صادر شوي .brinkbackup فایل غوره کړئ.</string>
+    <string name="brink_iphone_backup_import">واردول iPhone بیک اپ</string>
+    <string name="brink_iphone_backup_reading">لوستل iPhone بیک اپ…</string>
+    <string name="brink_iphone_backup_summary">دا بیک اپ %1$d نندارې، %2$d قسطونه، %3$d پلی لیستونه او %4$d بک مارکونه لري. وارد شوي توکي به ستاسو اوسني کتابتون کې اضافه شي. آډیو فایلونه بیا ډاونلوډ کیدی شي.</string>
+    <string name="brink_iphone_transfer_check">د iPhone کتابتون لپاره وګورئ</string>
+    <string name="brink_iphone_transfer_import">له iPhone څخه واردول</string>
+    <string name="brink_iphone_transfer_missing">د کتابتون د فایل د خوندي کولو لپاره په خپل iPhone کې App Settings → Import &amp; Export → Move to Android پرانیزئ. هغه دې تلیفون ته کاپي کړئ، بیا یې دلته وټاکئ.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink نشي کولی ستاسو iPhone کتابتون چیک کړي. بیا هڅه وکړئ کله چې تاسو آنلاین یاست.</string>
+    <string name="brink_label_add_at">په %1$s کې اضافه کړئ</string>
+    <string name="brink_label_archive_all">ټول آرشیف کړئ (%1$d)</string>
+    <string name="brink_label_archive_episodes">آرشیف %1$d قسطونه؟</string>
+    <string name="brink_label_archive_these_and_older">دا او زاړه آرشیف کړئ (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d شته قسطونه</string>
+    <string name="brink_label_brink_action">Brink عمل</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">بشپړ شوي ګډونونه ساتل کیږي. د بیا هڅه کولو لپاره بیا فایل وارد کړئ؛ موجوده تعقیبونه پریښودل شوي.</string>
+    <string name="brink_label_customize_inbox">انباکس تنظیم کړئ</string>
+    <string name="brink_label_delete">ړنګول %1$s؟</string>
+    <string name="brink_label_downloaded">%1$d ډاونلوډ شوی</string>
+    <string name="brink_label_episode_artwork">د هنري آثارو برخه: %1$s</string>
+    <string name="brink_label_episodes">%1$d قسطونه</string>
+    <string name="brink_label_episodes_2">%1$s قسطونه</string>
+    <string name="brink_label_filters">فلټرونه</string>
+    <string name="brink_label_group">ګروپ</string>
+    <string name="brink_label_hide_played">پټ لوبه وکړه</string>
+    <string name="brink_label_hide_show_from_inbox">د انباکس څخه خپرونه پټ کړئ</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ډاونلوډ شوی نه دی. جریان د ګرځنده ډیټا کاروي.</string>
+    <string name="brink_label_length_genre_filters">اوږدوالی او ژانر فلټرونه</string>
+    <string name="brink_label_link_at">لینک %1$s</string>
+    <string name="brink_label_load_more">نور پورته کړئ</string>
+    <string name="brink_label_load_more_episodes_of">نور قسطونه لوډ کړئ · %1$d د %2$d</string>
+    <string name="brink_label_load_more_of">نور پورته کړئ · %1$d د %2$d</string>
+    <string name="brink_label_load_more_of_shown">نور پورته کړئ · %1$d د %2$d ښودل شوي</string>
+    <string name="brink_label_load_more_releases_of">نور ریلیزونه پورته کړئ · %1$d د %2$s</string>
+    <string name="brink_label_min">%1$s دقیقې</string>
+    <string name="brink_label_move_to_bottom">لاندې ته حرکت وکړئ</string>
+    <string name="brink_label_move_to_top">پورته ته لاړ شه</string>
+    <string name="brink_label_new">نوی</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">هیڅ Sonos وینا کونکي ونه موندل شول. ډاډ ترلاسه کړئ چې دا تلیفون په ورته Wi-Fi کې دی.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d د %2$d چک شوي · %3$d تعقیب شوي · %4$d شتون نلري</string>
+    <string name="brink_label_page">پاڼه %1$d</string>
+    <string name="brink_label_played_inactive">لوبیدلی: %1$s · غیر فعاله: %2$s</string>
+    <string name="brink_label_podcast_import">د پوډکاسټ واردات</string>
+    <string name="brink_label_preview_of_the_first_episodes">د لومړي %1$d قسطونو کتنه</string>
+    <string name="brink_label_releases_from">څخه خپریږي</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">له دې وسیلې څخه %1$s او د هغې آډیو لرې کړئ. دا نه شي ختمېدای.</string>
+    <string name="brink_label_remove_from">لرې کول %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">تر %1$d غوره شوي قسطونو لپاره آفلاین کاپي لرې کړئ. هغه کاپي چې اوس مهال لوبې کوي یا په راتلونکي کې ساتل کیږي. قسطونه او خوندي شوي شیبې ستاسو په کتابتون کې پاتې کیږي.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">لرې کړئ %1$d د انتظار پیښې. د لوبې کولو قسط لوبې ته دوام ورکوي، او تاسو کولی شئ لیست د قطار تاریخ څخه بحال کړئ.</string>
+    <string name="brink_label_rows">قطارونه</string>
+    <string name="brink_label_saved_at">په %1$s کې خوندي شوی</string>
+    <string name="brink_label_saved_moments">%1$d خوندي شوي شېبې</string>
+    <string name="brink_label_search_again">بیا لټون وکړئ</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s ثانیې</string>
+    <string name="brink_label_select_episodes">قسطونه غوره کړئ</string>
+    <string name="brink_label_selected">%1$d ټاکل شوی</string>
+    <string name="brink_label_share_podcasts">شریکول %1$d پوډکاسټونه</string>
+    <string name="brink_label_show">ښودل</string>
+    <string name="brink_label_shuffle_up_next">په بله بدله کړئ</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos د خپرونکي آډیو مستقیم جریان کوي. د سکوت ټرمینګ او حجم وده یوازې په دې تلیفون کې پلي کیږي.</string>
+    <string name="brink_label_sort">ترتیب</string>
+    <string name="brink_label_speaker_controls">د سپیکر کنټرول</string>
+    <string name="brink_label_speakers_on_this_wi_fi">په دې اړه ويناوال Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">ودریږئ او تلیفون ته دوام ورکړئ</string>
+    <string name="brink_label_stop_import">واردات بند کړئ</string>
+    <string name="brink_label_unhide">پټول</string>
+    <string name="brink_label_use_mobile_data">د موبایل ډیټا وکاروئ</string>
+    <string name="brink_library_add_shows">فولډر سم کړئ ترڅو غوره کړئ چې کوم پوډکاسټونه دلته څرګندیږي.</string>
+    <string name="brink_library_add_suggested">وړاندیز شوي فولډر اضافه کړئ</string>
+    <string name="brink_library_badge_latest">نوی قسط</string>
+    <string name="brink_library_badge_unfinished">نامکمل قسطونه: %1$s</string>
+    <string name="brink_library_badge_unplayed">نه لوبول شوي قسطونه: %1$s</string>
+    <string name="brink_library_caught_up">ټول ونیول شول</string>
+    <string name="brink_library_caught_up_detail">نندارې بیرته راځي کله چې دوی نوې قسط ولري.</string>
+    <string name="brink_library_compact_grid">لنډ جال</string>
+    <string name="brink_library_create_all_folders">ټول جوړ کړئ %1$d</string>
+    <string name="brink_library_create_folder">فولډر جوړ کړئ</string>
+    <string name="brink_library_create_group">خپل تعقیب شوي پوډکاسټونه په فولډر کې ګروپ کړئ.</string>
+    <string name="brink_library_default_view">ډیفالټ لید</string>
+    <string name="brink_library_delete_named_folder">\"%1$s\" حذف کړئ؟</string>
+    <string name="brink_library_display_options">د پوډکاسټ ترتیب، ترتیب، او بیج انتخابونه</string>
+    <string name="brink_library_edit_folder">فولډر ایډیټ کړئ</string>
+    <string name="brink_library_empty_folder">په دې فولډر کې هیڅ نه ښکاري</string>
+    <string name="brink_library_find_follows">د خپل کتابتون جوړولو پیل کولو لپاره پوډکاسټونه ومومئ.</string>
+    <string name="brink_library_folder_actions">د فولډر کړنې</string>
+    <string name="brink_library_folder_selected_count">شوز · %1$d غوره شوی</string>
+    <string name="brink_library_hide_played">لوبې شوي نندارې پټ کړئ</string>
+    <string name="brink_library_large_grid">لوی جال</string>
+    <string name="brink_library_liked">خوښ شوی</string>
+    <string name="brink_library_move_down">لاندې %1$s حرکت وکړئ</string>
+    <string name="brink_library_move_to_top">حرکت %1$s پورته ته</string>
+    <string name="brink_library_move_up">پورته %1$s پورته کړئ</string>
+    <string name="brink_library_no_folders">تر اوسه هیڅ فولډر نشته</string>
+    <string name="brink_library_no_follows">هیڅ تعقیب شوي نه دي</string>
+    <string name="brink_library_no_matches">هیڅ لوبه نشته</string>
+    <string name="brink_library_no_suggestions">د نوي فولډر وړاندیزونه نشته</string>
+    <string name="brink_library_reorder_folders">فولډر بیا تنظیم کړئ</string>
+    <string name="brink_library_reorder_shows">بیا تنظیم شو</string>
+    <string name="brink_library_search_empty">هیڅ تعقیب شو یا فولډر د \"%1$s\" سره سمون نه خوري.</string>
+    <string name="brink_library_selected">ټاکل شوی</string>
+    <string name="brink_library_share_shows">شریک شو</string>
+    <string name="brink_library_show_played">لوبې شوي نندارې ښودل</string>
+    <string name="brink_library_sort_by">په ترتیب سره</string>
+    <string name="brink_library_suggestions_empty">وړاندیزونه څرګندیږي کله چې غیر ثبت شوي نندارې یوه کټګوري شریکوي.</string>
+    <string name="brink_library_your_podcasts">ستاسو پوډکاسټونه</string>
+    <string name="brink_link_accounts">د ایپل او ګوګل حسابونه لینک کړئ</string>
+    <string name="brink_link_already_linked">یو له دې حسابونو څخه دمخه د کتابتون لینک لري. د بل حساب غوره کولو دمخه دا لینک منحل کړئ.</string>
+    <string name="brink_link_apple_account">د ایپل حساب</string>
+    <string name="brink_link_apple_signed_in">د ایپل سره لاسلیک شوی</string>
+    <string name="brink_link_checking_apple">د ایپل ننوتل چیک کول…</string>
+    <string name="brink_link_disconnect">د کتابتون لینک قطع کړئ</string>
+    <string name="brink_link_disconnect_detail">Android او iPhone به د بدلونونو شریکولو مخه ونیسي. ستاسو خوندي شوي کتابتونونه او بیک اپ شتون لري.</string>
+    <string name="brink_link_open_iphone">حسابونه تړل شوي. په خپل iPhone کې، د Brink حساب ترتیبات خلاص کړئ او د Android سره همغږي غوره کړئ.</string>
+    <string name="brink_link_sign_in_both">د ګوګل او ایپل سره لاسلیک کړئ ترڅو خپل Brink کتابتون له iPhone سره شریک کړئ.</string>
+    <string name="brink_link_title">سره همغږي iPhone</string>
+    <string name="brink_link_unavailable">Brink ستاسو د کتابتون لینک نشي چیک کولی. بیا هڅه وکړئ کله چې تاسو آنلاین یاست.</string>
+    <string name="brink_link_verify_apple">د ایپل لاسلیک چیک کړئ</string>
+    <string name="brink_local_network_allow">محلي شبکې ته اجازه ورکړئ</string>
+    <string name="brink_local_network_description">ستاسو په Wi-Fi کې کوربه شوي Sonos سپیکرو او پوډکاسټونو سره وصل شئ.</string>
+    <string name="brink_nav_inbox">انباکس</string>
+    <string name="brink_notification_refresh_channel">پوډکاسټ تازه کول</string>
+    <string name="brink_notification_refresh_progress">%1$d د %2$d نندارې</string>
+    <string name="brink_notification_refreshing">تازه کول پوډکاسټونه</string>
+    <string name="brink_notification_reminder_body">ستاسو پوډکاسټونه او اپ نیکسټ چمتو دي کله چې تاسو یاست.</string>
+    <string name="brink_notification_reminder_channel">د اوریدلو یادونه</string>
+    <string name="brink_notification_reminder_title">د ښه اوریدلو لپاره وخت</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">لغوه کړئ</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink کافي نندارې ونه موندلې. د بیا هڅه کولو لپاره بیا وصل شئ.</string>
+    <string name="brink_onboarding_choose">اپلوډ OPML فایل</string>
+    <string name="brink_onboarding_choose_different">یو بل فایل غوره کړئ</string>
+    <string name="brink_onboarding_clear_search">پاک لټون</string>
+    <string name="brink_onboarding_continue_empty">پرته له تعقیب کولو ته دوام ورکړئ</string>
+    <string name="brink_onboarding_continue_library">د اوسني کتابتون سره دوام ورکړئ</string>
+    <string name="brink_onboarding_dismiss">ګوښه کول</string>
+    <string name="brink_onboarding_done">ترسره شو</string>
+    <string name="brink_onboarding_error">یو څه غلط شو. بیا هڅه وکړئ.</string>
+    <string name="brink_onboarding_following">تعقیب</string>
+    <string name="brink_onboarding_google">د ګوګل سره دوام ورکړئ</string>
+    <string name="brink_onboarding_guest">د میلمه په توګه ادامه ورکړئ</string>
+    <string name="brink_onboarding_import_action">واردول</string>
+    <string name="brink_onboarding_import_detail">هغه پوډکاسټونه راوړئ چې تاسو دمخه د Pocket Casts څخه تعقیب کوئ.</string>
+    <string name="brink_onboarding_import_progress">%1$d د %2$d چک شوي</string>
+    <string name="brink_onboarding_import_skip">د اوس لپاره پریږدئ</string>
+    <string name="brink_onboarding_import_summary">%1$d تعقیب شوی · %2$d دمخه تعقیب شوی · %3$d شتون نلري</string>
+    <string name="brink_onboarding_import_title">خپلې خپرونې Brink ته راوړئ</string>
+    <string name="brink_onboarding_importing">د پوډکاسټونو واردول…</string>
+    <string name="brink_onboarding_intro_detail">Brink تاسو سره مرسته کوي چې ښه واورئ ، مهمې شیبې د نوټونو سره خوندي کړئ ، او ومومئ چې ستاسو د ګټو پراساس بل څه لوبه وکړئ.</string>
+    <string name="brink_onboarding_intro_title">پوډکاسټونه، ټول په یو ځای کې.</string>
+    <string name="brink_onboarding_no_feeds_saved">ځینې ​​پوډکاسټونه نشي تعقیب کیدی. بیا هڅه وکړئ یا نورې نندارې غوره کړئ.</string>
+    <string name="brink_onboarding_opml_card_detail">د Pocket Casts څخه صادر شوي د ګډون فایل غوره کړئ.</string>
+    <string name="brink_onboarding_opml_help">زه څنګه یو OPML فایل ترلاسه کولی شم؟</string>
+    <string name="brink_onboarding_opml_help_footnote">یو OPML فایل ستاسو تعقیب شوي نندارې ته راوړي. لوبې شوي قسطونه او د اوریدلو موقعیتونه نه تیریږي.</string>
+    <string name="brink_onboarding_opml_help_title">د OPML فایل صادر کړئ</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">د وارداتو او صادراتو ټایپ کړئ OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Pocket Casts خلاص کړئ او پروفایل ټایپ کړئ.</string>
+    <string name="brink_onboarding_pocket_return">بیرته Brink ته ورشئ او د اپلوډ OPML فایل ټایپ کړئ.</string>
+    <string name="brink_onboarding_pocket_save">د فایل خوندي کول غوره کړئ او OPML فایل په خپل وسیله وساتئ.</string>
+    <string name="brink_onboarding_pocket_settings">د ترتیباتو ګیر ټایپ کړئ.</string>
+    <string name="brink_onboarding_reading">د ګډون لوستل…</string>
+    <string name="brink_onboarding_replay_detail">خپلې ګټې غوره کړئ او د تعقیب لپاره نوي پوډکاسټونه ومومئ.</string>
+    <string name="brink_onboarding_results">د لټون پایلې</string>
+    <string name="brink_onboarding_retry">بیا هڅه وکړئ</string>
+    <string name="brink_onboarding_return_to_picks">بیرته پوډکاسټ انتخابونو ته</string>
+    <string name="brink_onboarding_review">د ګډون بیاکتنه</string>
+    <string name="brink_onboarding_saving">ستاسو انتخابونه خوندي کول…</string>
+    <string name="brink_onboarding_screenshot_card_detail">د خپل Pocket Casts کتابتون د سکرین شاټونو څخه نندارې ومومئ.</string>
+    <string name="brink_onboarding_screenshot_choose">سکرین شاټونه غوره کړئ</string>
+    <string name="brink_onboarding_screenshot_choose_again">مختلف سکرین شاټونه غوره کړئ</string>
+    <string name="brink_onboarding_screenshot_heading">د سکرین شاټونو څخه وارد کړئ</string>
+    <string name="brink_onboarding_screenshot_instructions">د خپل Pocket Casts کتابتون سکرین شاټونه غوره کړئ. Brink د خپرونې سرلیکونه ګوري چې لوستل کیدی شي.</string>
+    <string name="brink_onboarding_screenshot_no_matches">هیڅ نندارې سره سمون نه خوري. د بشپړ شو نومونو لیدلو سره د سکرین شاټونو هڅه وکړئ.</string>
+    <string name="brink_onboarding_screenshot_read_as">په توګه ولولئ %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink نشي کولی دا سکرین شاټونه ولولي. مختلف عکسونه غوره کړئ او بیا هڅه وکړئ.</string>
+    <string name="brink_onboarding_screenshot_review">د سیالیو بیاکتنه</string>
+    <string name="brink_onboarding_screenshot_review_detail">هغه نندارې غوره کړئ چې تاسو یې تعقیب غواړئ.</string>
+    <string name="brink_onboarding_screenshot_scanning">د پوډکاسټ نومونو په لټه کې…</string>
+    <string name="brink_onboarding_screenshot_tip_library">په Pocket Casts کې، پوډکاسټونه خلاص کړئ، د درې نقطو مینو کې ټایپ کړئ، بیا د ترتیب لاندې لیست غوره کړئ.</string>
+    <string name="brink_onboarding_screenshot_tip_names">د نندارې نومونه په بشپړه توګه ښکاره وساتئ. تاسو کولی شئ تر 10 پورې سکرین شاټونه وټاکئ.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink په دې وسیله انځورونه لولي او د ډایرکټر لټون لپاره احتمالي نومونه کاروي.</string>
+    <string name="brink_onboarding_screenshot_tip_review">د میچونو بیاکتنه وکړئ او غوره کړئ چې کوم ښکارندوی تعقیب شي.</string>
+    <string name="brink_onboarding_screenshot_title">سکرین شاټونه پورته کړئ</string>
+    <string name="brink_onboarding_screenshot_unavailable">د پوډکاسټ لټون شتون نلري. بیا وصل کړئ او بیا هڅه وکړئ.</string>
+    <string name="brink_onboarding_search">پوډکاسټونه وپلټئ</string>
+    <string name="brink_onboarding_search_empty">هیڅ پوډکاسټ ونه موندل شو. د بل لټون هڅه وکړئ.</string>
+    <string name="brink_onboarding_see_all">ټول وګورئ</string>
+    <string name="brink_onboarding_setup">خپل پوډکاسټونه تنظیم کړئ</string>
+    <string name="brink_onboarding_signing_in">لاسلیک کول…</string>
+    <string name="brink_onboarding_start">اوریدل پیل کړئ</string>
+    <string name="brink_onboarding_suggestions">د تعقیب لپاره پوډکاسټونه غوره کړئ</string>
+    <string name="brink_onboarding_suggestions_detail">د پیل کولو لپاره یو څو نندارې تعقیب کړئ. ستاسو خواړه د دوی شاوخوا وده کوي.</string>
+    <string name="brink_onboarding_tap_to_continue">د دوام لپاره هرچیرې ټایپ کړئ</string>
+    <string name="brink_onboarding_top_chart">په سر کې %1$s</string>
+    <string name="brink_onboarding_topics">هغه څه غوره کړئ چې تاسو یې خوښوي</string>
+    <string name="brink_onboarding_topics_detail">هغه موضوعات ټایپ کړئ چې ستاسو په څیر غږیږي. Brink لکه څنګه چې تاسو اورئ زده کول دوام لري.</string>
+    <string name="brink_open_show">خلاص شو</string>
+    <string name="brink_playback_audio">سرعت او غږ</string>
+    <string name="brink_playback_autoplay">له پورته وروسته لوبې ته دوام ورکړئ</string>
+    <string name="brink_playback_custom_audio">سرعت او غږ تنظیم کړئ</string>
+    <string name="brink_playback_custom_skip">د سکیپ بټنونه تنظیم کړئ</string>
+    <string name="brink_playback_defaults_summary">د پوډکاسټونو لخوا کارول کیږي چې د ایپ ډیفالټ تعقیبوي.</string>
+    <string name="brink_playback_episode_boundaries">په هره برخه کې</string>
+    <string name="brink_playback_interruptions">مداخلې</string>
+    <string name="brink_playback_notifications">کله چې یو خبرتیا پلی شي</string>
+    <string name="brink_playback_player_display">د لوبغاړو نندارې</string>
+    <string name="brink_playback_podcast_scope">دا پوډکاسټ</string>
+    <string name="brink_playback_resume">د وقفې وروسته بیرته راوباسئ</string>
+    <string name="brink_playback_resume_help">وروسته له دې چې تاسو د 5 دقیقو یا ډیر وخت لپاره وقف شوي یو کوچنی آډیو بیا غږ کړئ.</string>
+    <string name="brink_playback_resume_rewind">د بیا پیل کولو پر مهال بیرته وګرځوئ</string>
+    <string name="brink_playback_seconds">%1$d ثانیه</string>
+    <string name="brink_playback_start_resume">پیل او بیا پیل کول</string>
+    <string name="brink_playback_using_audio_defaults">د اپلیکیشن سرعت، چوپتیا او غږ وده کاروي.</string>
+    <string name="brink_playback_using_skip_defaults">د اپلیکیشن ډیفالټ: شاته %1$d ثانیه، مخکی %2$d ثانیه.</string>
+    <string name="brink_player_classic">کلاسیک</string>
+    <string name="brink_player_classic_description">د نیویګیشن بار څخه پورته مینی پلیر تیریږي.</string>
+    <string name="brink_player_episode_notes">د قسط یادښتونه</string>
+    <string name="brink_player_episode_video">د قسط ویډیو</string>
+    <string name="brink_player_move_earlier">حرکت %1$s مخکې</string>
+    <string name="brink_player_move_later">حرکت %1$s وروسته</string>
+    <string name="brink_player_move_to_top_of_more">حرکت %1$s د More سر ته</string>
+    <string name="brink_player_position">د پلی بیک موقعیت</string>
+    <string name="brink_player_prioritize_more_actions">نورو کړنو ته لومړیتوب ورکړئ</string>
+    <string name="brink_player_prioritize_more_actions_hint">غوره کړئ کوم شارټ کټونه لومړی په نور کې څرګندیږي.</string>
+    <string name="brink_player_speed_description">د پلی بیک سرعت، %1$s ځله</string>
+    <string name="brink_player_strip">د لوبغاړي پټه</string>
+    <string name="brink_player_strip_description">په کمپیکٹ پورټریټ ترتیبونو کې د نیویګیشن بار لاندې ډاک شوی.</string>
+    <string name="brink_podcast_settings_alerts">د نوي قسط خبرتیاوې</string>
+    <string name="brink_podcast_settings_archive_rules">کوم قسطونه آرشیف کړئ</string>
+    <string name="brink_podcast_settings_archive_summary">لوبې شوي یا زاړه پیښې پټ کړئ</string>
+    <string name="brink_podcast_settings_custom_list">د قسط لیست تنظیم کړئ</string>
+    <string name="brink_podcast_settings_display_summary">ترتیب او ډله ایز قسطونه</string>
+    <string name="brink_podcast_settings_downloads_summary">اتومات ډاونلوډونه او د قسط محدودیتونه</string>
+    <string name="brink_podcast_settings_episode_list">د قسطونو لیست</string>
+    <string name="brink_podcast_settings_list_defaults">د اپلیکیشن ډیفالټ: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">د پوډکاسټ شارټ کټ اضافه کړئ</string>
+    <string name="brink_podcast_settings_pin_summary">دا پوډکاسټ د خپل کور سکرین څخه خلاص کړئ</string>
+    <string name="brink_podcast_settings_playback_summary">سرعت، غږ او چپه کول</string>
+    <string name="brink_podcast_settings_playlists_summary">دا پوډکاسټ په سمارټ پلی لیستونو کې شامل کړئ</string>
+    <string name="brink_podcast_settings_priority">کور ته لومړیتوب ورکړئ</string>
+    <string name="brink_podcast_settings_queue_summary">په راتلونکي کې نوي قسطونه اضافه کړئ</string>
+    <string name="brink_podcast_settings_sort_group">ترتیب او ګروپ کول</string>
+    <string name="brink_podcast_settings_title">د پوډکاسټ تنظیمات</string>
+    <string name="brink_preview_show">مخکتنه ننداره</string>
+    <string name="brink_profile_choose_photo">عکس غوره کړئ</string>
+    <string name="brink_profile_edit_photo">د پروفایل عکس ایډیټ کړئ</string>
+    <string name="brink_profile_listened_for">تاسو یې اوریدلي دي</string>
+    <string name="brink_profile_photo_failed">ستاسو د پروفایل عکس خوندي نه شو. د خپل کتابتون څخه د عکس سره بیا هڅه وکړئ.</string>
+    <string name="brink_profile_photo_picker_failed">د عکس غوره کونکی خلاص نشو. بیا هڅه وکړئ.</string>
+    <string name="brink_profile_remove_photo">عکس لرې کړئ</string>
+    <string name="brink_profile_system_notifications">د سیسټم خبرتیاوې</string>
+    <string name="brink_profile_theme">رڼا او تیاره حالت</string>
+    <string name="brink_profile_view_stats">د اوریدلو احصایې وګورئ</string>
+    <string name="brink_publisher_ad_skip">د خپرونکي په نښه شوي اعلان پریږدئ</string>
+    <string name="brink_publisher_ad_undo">د اعلان پریښودل بیرته راګرځول</string>
+    <string name="brink_queue_hide_search">لټون پټ کړئ</string>
+    <string name="brink_queue_history_add_missing">ورک شوي قسطونه اضافه کړئ</string>
+    <string name="brink_queue_history_replace">بیا ځای په ځای کړئ</string>
+    <string name="brink_queue_history_replace_description">خوندي شوي قسطونه به د انتظار قسطونه بدل کړي. ستاسو د لوبې برخه پاتې کیږي چیرې چې دا ده.</string>
+    <string name="brink_queue_history_replace_title">خپل راتلونکی قطار بدل کړئ؟</string>
+    <string name="brink_queue_open_inbox">ان باکس خلاص کړئ</string>
+    <string name="brink_queue_play_time">لوبه · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s پاتې</string>
+    <string name="brink_queue_search">بل لټون</string>
+    <string name="brink_queue_search_count">%1$d د %2$d قسطونو سره سمون خوري</string>
+    <string name="brink_queue_search_failed">Up Next ونه پلټل شي</string>
+    <string name="brink_queue_search_hint">ښودل، قسط یا یادښت</string>
+    <string name="brink_queue_searching">بل پسې لټون کول…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s پیژندل شوی</string>
+    <string name="brink_queue_time_left">%1$s · %2$s پاتې</string>
+    <string name="brink_search_bookmarks">د بک مارکونو لټون</string>
+    <string name="brink_search_collection">د پیښو لټون</string>
+    <string name="brink_search_downloads">ډاونلوډونه وپلټئ</string>
+    <string name="brink_search_languages">ژبې لټون</string>
+    <string name="brink_search_settings">د لټون ترتیبات</string>
+    <string name="brink_select_shown">ښودل شوی انتخاب</string>
+    <string name="brink_settings_home_sections">د کور برخې</string>
+    <string name="brink_settings_update_preferences">غوره توبونه تازه کړئ</string>
+    <string name="brink_show_listened">%1$s د %2$s لیست شوی</string>
+    <string name="brink_show_listened_unknown_duration">%1$s اوریدلي</string>
+    <string name="brink_sleep_timer_notification">Brink د خوب وخت</string>
+    <string name="brink_sleep_timer_remaining">پاتې وخت</string>
+    <string name="brink_stats_all_time">ټول وخت</string>
+    <string name="brink_stats_load_failed">د اوریدلو احصایې نشي پورته کیدی.</string>
+    <string name="brink_stats_since">له %1$s</string>
+    <string name="brink_stats_this_year">سږ کال</string>
+    <string name="brink_strip_loading">د پلې بیک بار کول</string>
+    <string name="brink_strip_more_actions">نور پلے بیک کړنې</string>
+    <string name="brink_strip_open_player">د %1$s لپاره خلاص لوبغاړی</string>
+    <string name="brink_strip_skip_back">شاته %1$d ثانیې</string>
+    <string name="brink_strip_skip_forward">فارورډ %1$d ثانیې</string>
+    <string name="brink_strip_timer_off">ټایمر بند</string>
+    <string name="brink_strip_timer_on">ټایمر آن</string>
+    <string name="brink_sync_checking">ستاسو د کتابتون لپاره Google Drive چک کول ...</string>
+    <string name="brink_sync_continue_offline">دوام ورکړئ پداسې حال کې چې همغږي پاتې وي</string>
+    <string name="brink_sync_failed">د ګوګل همغږي پای ته ونه رسیده. ستاسو محلي کتابتون په دې تلیفون کې خوندي شوی.</string>
+    <string name="brink_sync_no_backup">په دې ګوګل حساب کې تر اوسه کوم کتابتون خوندي شوی نه دی</string>
+    <string name="brink_sync_now">همدا اوس همغږي کړئ</string>
+    <string name="brink_sync_off">د ګوګل کتابتون همغږي بنده ده</string>
+    <string name="brink_sync_reconnect">د ګوګل ترکیب بیا پیلولو لپاره بیا ننوتل</string>
+    <string name="brink_sync_restored">کتابتون له Google Drive څخه بیارغول شوی</string>
+    <string name="brink_sync_saved">کتابتون همغږي شو</string>
+    <string name="brink_sync_title">د ګوګل کتابتون ترکیب</string>
+    <string name="brink_sync_waiting">د همغږي کیدو په انتظار کې بدلونونه شتون لري</string>
+    <string name="brink_sync_wifi">ستاسو د کتابتون همغږي کولو لپاره Wi-Fi ته انتظار کول</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">۳۰ ورځې وړاندې</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">ستاسو خپل ټولګه</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">یو خاموش خبرتیا پداسې حال کې چې Brink پوډکاسټونه ګوري. خبرتیاو ته اړتیا لري چې اجازه ورکړل شي.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">یو نندارتون په یو فولډر کې کیدی شي.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">په اړه</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">د لوبغاړي په پاتې وخت کې د پلی بیک سرعت حساب وکړئ</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">کړنې</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">خپل دقیق مهال ویش ته د بیرته راستنیدو لپاره یو بک مارک اضافه کړئ یا یادداشت خوندي کړئ.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">د دوی له مینو څخه Up Next ته قسطونه اضافه کړئ.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">د ټاکل شوي پوډکاسټونو څخه راتلونکي ریلیزونه اضافه کړئ. موجوده قسطونه نه اضافه کیږي کله چې تاسو یو قانون فعال کړئ.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">وارد شوي فایلونه په راتلونکي کې اضافه کړئ</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">نوي قسطونه اضافه کړئ</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">خپل کتابتون ته د پلے بیک کنټرولونه او مستقیم لارې اضافه کړئ.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">د کور سکرین ته ننداره اضافه کړئ</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">د راتلونکي په پای کې اضافه کړئ</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">په پلی لیست کې اضافه کړئ</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">په کتار کې شامل کړئ</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">پاتې وخت تنظیم کړئ</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">پرمختللی</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">د 24 ساعتونو وروسته. لاسي کاپيونه، خوښونه، بک مارکونه او راتلونکی ساتي.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">د 24 ساعتونو وروسته. لاسي ډاونلوډونه ، خوښونه ، بک مارکونه او قسطونه په راتلونکي کې ساتي.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">ټول</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">ټول تعقیب شوي نندارې</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">ټول پوډکاسټونه</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">اتوماتیک آرشیف ته اجازه ورکړئ چې هغه قسطونه شامل کړئ چې تاسو یې خوښوي</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">د شاليد ډاونلوډ قواعدو ته اجازه ورکړئ</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">مخکې له دې Brink کاروئ؟ خپل کتابتون بحال کړئ</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">د دودیز قسط لیست تنظیمات هم تنظیم کړئ کله چې ډیفالټ بدل کړئ</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">تل په تیاره رنګونو کې راتلونکی ښکاره کړئ</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">په خالي انتخاب کې ټول تعقیب شوي نندارې شاملې دي.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">په دې تلیفون کې اختیاري یادونه؛ تحویلي ممکن د بیټرۍ کنټرول Android لخوا وځنډول شي.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">هر فولډر</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">اپلیکیشن</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">د اپلیکیشن آئیکن</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">د اپلیکیشن ژبه</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">د اپلیکیشن نسخه ، وسیله ، تنظیمات او وروستي ایپ لاګ. هیڅ پوډکاسټ یا اوریدلو تاریخ نشته.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">بڼه</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">د دودیز ترتیباتو پرته په پوډکاسټونو کې پلي شوی</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">په اتوماتیک ډاونلوډونو باندې تطبیق کیږي</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">د نوي لاسي ډاونلوډونو لپاره پلي کیږي</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">د رسنیو خبرتیا، لاک سکرین او Android Auto ته تطبیق کیږي.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">درخواست وکړئ</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">بدلونونه پلي کړئ</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">په موجوده پوډکاسټونو کې پلي کړئ</string>
+    <string name="brink_ui_archive_534112" formatted="false">آرشیف…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">آرشیف</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">ټول پلی شوي قسطونه آرشیف کړئ…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">آرشیف او ساتل</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">آرشیف قسط؟</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">آرشیف قسطونه پټوي او آفلاین کاپي لرې کوي. د تاریخ اوریدل او خوندي شوي شیبې پاتې کیږي.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">غیر فعال قسطونه آرشیف کړئ</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">آرشیف لوبې شوي قسطونه</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">آرشیف شوي قسطونه ستاسو د فیډ څخه پټ دي. آفلاین کاپي او د کتار پاتې ننوتل لیرې شوي؛ د اوریدلو تاریخ، خوښونه او بک مارکونه خوندي پاتې کیږي.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">د لوبې برخه آرشیف کوي او بله لوبه کوي</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">دودیز نظم ترتیب کړئ…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">د هنر کار او پلے بیک کنټرولونه</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">په لاک سکرین کې هنري کار</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">د یوې قسط لوبې کولو دمخه پوښتنه وکړئ چې ډاونلوډ شوی نه وي</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">په دې تلیفون کې آډیو او ویډیو کلپونه جوړ شوي او کولی شي د خپریدو پیښو لپاره یوه شیبه وخت ونیسي.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">آډیو اغیزې</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">آډیو په وروستیو پنځو ثانیو کې په نرمۍ سره له مینځه ځي.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">د اتومات اضافه حد</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">اتومات آرشیف</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">اتومات کښته کول</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">اتوماتیک آرشیف اوسنۍ قسط، راتلونکی او بک مارکونه ساتي. بحال شوي قسطونه د قسط حد څخه خوندي دي.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">اتوماتیک بیک اپ یو غیر متمرکز پیوستون کاروي</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">اتوماتیک بیک اپ به ودریږي. ستاسو موجوده کلاوډ بیک اپ او ځایی کتابتون به وساتل شي.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">په هر نندارتون کې د اتوماتیک ډاونلوډ محدودیت</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">اتوماتیک ډاونلوډونه</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">یوازې په Wi-Fi کې اتوماتیک ډاونلوډونه</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">د اتوماتیک ډرایو بیک اپ به پدې تلیفون کې ودریږي. دلته ستاسو کتابتون او ستاسو بیک اپ په Google Drive کې ساتل کیږي.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">د اتوماتیک پلی لیست ډاونلوډونه</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">د اتوماتیک قطار ترتیبات نشي پورته کیدی.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">اتوماتیک مقررات اوسنۍ قسط، راتلونکی او بک مارکونه ساتي. خوښ شوي قسطونه ساتل کیږي پرته لدې چې پورته فعال شوي وي. غیر آرشیف کول د بیا ډاونلوډ کولو پرته لید بیرته راګرځوي.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">اتوماتیک راتلونکی</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">اتوماتیک راتلونکی پوډکاسټونه</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">اتوماتیک کار د کافي بیټرۍ او ذخیره کولو لپاره انتظار کوي. Android کیدای شي دا وځنډوي. د جریان کیچ لنډمهاله ده؛ د خوندي شوي آفلاین کاپي لپاره ډاونلوډ وکاروئ.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">په اوتومات ډول یو پوډکاسټ تعقیب کړئ کله چې تاسو د هغې یوه قسط لوبوئ</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">اتوماتیک</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">د خپرونو څخه شتون لري چې تاسو یې تعقیب کوئ.</string>
+    <string name="brink_ui_back_76900f" formatted="false">شاته</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">بېرته لوبغاړي ته</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">بیرته پلی لیستونو ته</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">بېرته د کتار تاریخ ته</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">بیرته ترتیباتو ته</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">بیرته ترتیباتو ته</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">بیرته ښه راغلاست ته</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">په اتوماتيک ډول بیک اپ</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">اوس بیک اپ کړئ</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">برجونه</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">د خوب وخت</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">د خوب وخت کنټرولونه شتون نلري پداسې حال کې چې ستاسو کتابتون د بارولو یا رغولو په حال کې وي.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">د بک مارک تایید غږ</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">یادښت بک مارک</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">بک مارکونه</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink هر خوندي شوی قسط بیا نوي ځای ته ډاونلوډ کوي او زاړه کاپي لرې کوي. قسطونه تر هغه وخته پورې جریان لري چې د دوی نوې کاپي پای ته ورسیږي.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink د Android لپاره</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink هیڅ حسابونه، اعلانونه، تحلیلونه یا تعقیب نلري. ستاسو کتابتون، د اوریدلو تاریخ او احصایې په دې تلیفون کې پاتې کیږي؛</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink تور، سپین او خړ پاتې کیږي. هنري کار رنګ ورکوي.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink ویب پاڼه</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">د جریان کولو پرمهال ټوله قسط کیش کړئ</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">لغوه کړئ</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">قسط لغوه کړئ</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">سرلیک (اختیاري)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">د کارت او ویډیو بڼه</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">کارت، QR یا کلپ</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">ټایمر بدل کړئ</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">بدلونونه په دې پوډکاسټ کې پلي کیږي</string>
+    <string name="brink_ui_chapters_983137" formatted="false">فصلونه</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">د خبرتیاو لپاره د نوي قسطونو لپاره وګورئ، اتوماتیک Up Next او ډاونلوډونه. د نندارې پرانستل تل دا تازه کوي.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">یو Brink Android بیک اپ غوره کړئ</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">د کتابتون څخه یوه ټولګه غوره کړئ.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">نوې موده یا پای غوره کړئ</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">یو پری سیټ غوره کړئ یا دودیز شمیرنه تنظیم کړئ.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">فولډر غوره کړئ</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">غوره کړئ چې څنګه د خوب وخت بیا پیل شي.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">غوره کړئ چې لوبغاړی څومره شاته او مخکې ځي.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">د دې پوډکاسټ لپاره وقفې غوره کړئ</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML فایل غوره کړئ</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">پوډکاسټونه غوره کړئ</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">شارټ کټ او د دوی ترتیب غوره کړئ. نور د نور لاندې پاتې کیږي.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">نندارې غوره کړئ</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">د دوی د نندارې ترتیباتو څخه نندارې غوره کړئ. موجوده ډاونلوډونه ساتل کیږي کله چې دا حد بدل شي.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">د اصلي قطار تڼۍ او د لومړي کتار سویپ غوره کړئ. واضح پلی او قطار کړنې په نور کې پاتې دي.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">په Android ترتیباتو کې د نوي قسط غږ او وایبریشن غوره کړئ</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">د کشف شخصي کولو لپاره موضوعات غوره کړئ</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">تر 100 پوډکاسټونه غوره کړئ. ترلاسه کونکي کولی شي دا OPML فایل وارد کړي؛ دا د فیډ لینکونه او د اوریدلو تاریخ نلري.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">د نوي قسط خبرتیاوو کې تر دریو پورې تڼۍ غوره کړئ.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">غوره کړئ چیرې چې د دې پوډکاسټ څخه راتلونکي ریلیزونه څرګندیږي.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">غوره کړئ چې کوم سمارټ پلی لیستونه د دې نندارې څخه قسطونه شاملوي.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">د لوبو اتوماتیک ډاونلوډونه پاک کړئ</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">روښانه</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">ټول پاک کړئ</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">د هنري کار کیچ پاک کړئ</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">د بک مارک لټون پاک کړئ</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">تاریخ پاک کړئ</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">د کتار تاریخ پاک کړئ</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">د کتار تاریخ پاک کړئ؟</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">وروستي لټونونه پاک کړئ؟</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">پاک لټون</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">د سټرینګ کیچ پاک کړئ</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">د لیږد لټون پاک کړئ</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">بل پاک کړئ</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">بل پاک کړئ؟</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">بک مارکونه بند کړئ</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">نږدې لوبغاړی</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">لټون بند کړئ</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">انتخاب بند کړئ</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">د نمایش بک مارکونه بند کړئ</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">رنګ</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">کمپیکٹ پلیر ویجټ</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">نښلول Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">ادامه ورکړئ</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">اوریدلو ته دوام ورکړئ</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">خپل اوسني قسط ته دوام ورکړئ</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">پرله پسې پلې بیک</string>
+    <string name="brink_ui_create_475949" formatted="false">جوړ کړئ</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">لومړی په کتابتون کې فولډر جوړ کړئ.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">لومړی په کتابتون کې یو لاسي پلی لیست جوړ کړئ.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">جوړ او اضافه کړئ</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">کلیپ جوړ کړئ</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">اوسنی څپرکی</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">اوسنۍ برخه</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">اوسنی ټایمر</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">د دودیزو رسنیو کړنې</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">دودیز امر</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">دودیز پلې بیک</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">د ګمرک پریښودو وقفې</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">د ورځني اوریدلو یادونه</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">د بدلونونو څخه شاوخوا 15 دقیقې، او هره ورځ، کله چې Android د شالید کار ته اجازه ورکوي</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">تیاره راتلونکی</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">د معلوماتو کارول</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">د اوریدلو حالت له لارې ډاونلوډونه حذف کړئ</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">هغه ډاونلوډونه حذف کړئ چې دي</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">ړنګول</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">د لوبې کولو وروسته فایلونه حذف کړئ</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">فولډر ړنګ کړئ</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">دا فایل ړنګ کړئ؟</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">د وسیلې ژبه</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">منحل کول</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">قطع کول Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">قطع کول Google Drive؟</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">سیمه کشف او لټون وکړئ</string>
+    <string name="brink_ui_display_34e108" formatted="false">ښودل</string>
+    <string name="brink_ui_done_11a676" formatted="false">ترسره شو</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">ټول ډاونلوډ کړئ…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">ډاونلوډ کړئ</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">وروستی قسط ډاونلوډ کړئ کله چې تعقیب کړئ</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">د کښته کولو حد</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">نوي قسطونه ډاونلوډ کړئ</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">همدا اوس ډاونلوډ کړئ · د ګرځنده ډیټا اجازه ورکړئ</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">پلی لیستونه په اوتومات ډول ډاونلوډ کړئ</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">پوډکاسټ او د قسط هنر کار بیا ډاونلوډ کړئ</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Up Next په اتوماتيک ډول ډاونلوډ کړئ</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">پورته پورته ډاونلوډ کړئ</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">کله چې تعقیب کړئ ډاونلوډ کړئ</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">ډاونلوډونه</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">په ګرځنده ډیټا کې ډاونلوډونه</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">شارټ کټ ډاونلوډ کوي</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">موده</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">د مودې امرونه د هغه وخت حساب کوي چې دمخه اوریدل شوي.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">نوم سمول</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">پلے بیک پای ته ورسوئ</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">د قسط کړنې</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">قسط او د څپرکی پای</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">د قسط جزیات</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">د قسط حد</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">د قسط لینک</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">د قسطونو لیست</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">د قسط یادښتونه</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">د قسط یادښتونه نشي پورته کولی. ستاسو خوندي شوی کتابتون نه بدلیدونکی دی.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">د قسط قطار تڼۍ</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">قسط شتون نلري</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">قسط په دې کتابتون کې شتون نلري. ستاسو د مهال ویش او یادښت ساتل کیږي.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">قسطونه</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">د ټولو پوډکاسټونو څخه قسطونه</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">قسطونه په اوتومات ډول تازه کیږي لکه څنګه چې ستاسو کتابتون بدلیږي.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">لوبغاړی پراخ کړئ کله چې تاسو یوه قسط غوره کړئ</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">صادرات او بیک اپ</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">د بیک اپ فایل صادر کړئ</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">فیډبیک</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">انتخابونه، پلې بیک او خوندي شوي شیبې احساس کړئ</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">د دوتنې چک</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">یو تعقیب شوی پوډکاسټ ومومئ</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">بشپړ شوي فایلونه ومومئ او آفلاین لینکونه بحال کړئ</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">په نقل کې ومومئ</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">پوډکاسټونه ومومئ</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">بشپړ شوي پوډکاسټ فایلونه ومومئ او د دوی آفلاین لینکونه بحال کړئ. آډیو په دې وسیله ساتل کیږي؛ هیڅ شی ډاونلوډ یا حذف شوی نه دی.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">دا قسط پای ته ورسوئ او بل یې په Up Next کې پلی کړئ</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">ډاونلوډونه سم کړئ</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">د فولډر نوم</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">فولډر</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">تعقیب کړئ</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">پوډکاسټ تعقیب کړئ ترڅو خپل ان باکس کې د هغې ریلیزونه وګورئ.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">په دې فولډر کې د اضافه کولو لپاره یو نندارتون تعقیب کړئ.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">یو RSS فیډ تعقیب کړئ</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">په صادر شوي ګډون فایل کې هر پوډکاسټ تعقیب کړئ</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">پلے بیک تعقیب کړئ</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">هغه ښکارندوی تعقیب کړئ چې تاسو یې لوبوي</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">تعقیب شوي شوونه، خوښونه، پورته راتلونکی، پلی لیستونه، بک مارکونه، د اوریدلو پرمختګ، پروفایل، او غوره توبونه. آډیو ډاونلوډونه او وارد شوي آډیو فایلونه ستاسو په تلیفون کې پاتې کیږي. بیک اپ ستاسو په Google Drive کې د شخصي ایپ ډیټا دي؛ دوی د آی کلود سره همغږي نه کوي یا د وسیلو ترمینځ بدلونونه یوځای کوي.</string>
+    <string name="brink_ui_following_344b42" formatted="false">تعقیب</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">خبرتیا ترلاسه کړئ کله چې دا خپرونه یوه قسط خپروي</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">نندارې ته لاړ شئ</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive بیک اپ او د پورټ ایبل ریکوری فایلونه</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">ډله ایزې پیښې</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ګروپ نه ثبت شوی شو چې یوه کټګوري شریکوي. هیڅ شی نه بدلیږي تر هغه چې تاسو یو فولډر جوړ کړئ.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">لارښود او د اړیکو توضیحات</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">هپټیک غبرګون</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">ستونزه لرئ؟</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">د هیډفون کنټرولونه</string>
+    <string name="brink_ui_help_b79cac" formatted="false">مرسته</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">په ویب کې مرسته وکړئ</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">خبرتیا پټ کړئ کله چې ودرول شي</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">غوره شوي قسطونه پټ کړئ، د دوی آفلاین کاپيونه لیرې کړئ او له Up Next څخه یې لیرې کړئ. اوسنۍ قسط ساتل کیږي. لایکونه، بک مارکونه او د اوریدلو تاریخ خوندي پاتې کیږي. له آرشیف څخه خلاصول بیا ډاونلوډ نه کوي.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">دا قسط پټ کړئ او ډاونلوډ یې کړئ او د راتلونکي ننوتلو انتظار یې لرې کړئ. د اوریدلو حالت، خوښونه او بک مارکونه خوندي پاتې کیږي. اوسنۍ قسط ساتل کیږي.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">دا قسط پټ کړئ، د هغې آفلاین کاپي لیرې کړئ او له Up Next څخه یې لرې کړئ. اوسنۍ قسط ساتل کیږي. لایکونه، بک مارکونه او د اوریدلو تاریخ خوندي پاتې کیږي.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">تاریخ</string>
+    <string name="brink_ui_home_3a7869" formatted="false">کور</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">کور سکرین</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">څنګه Brink ستاسو معلومات اداره کوي</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">واردول</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">آډیو وارد کړئ</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">له بل اپلیکیشن څخه وارد کړئ</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">واردول OPML فایل</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">د لینک څخه وارد کړئ OPML</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">د پوډکاسټ لیست وارد کړئ</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">پوډکاسټونه وارد کړئ</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">د پرمختګ په حال کې</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">آرشیف شوي قسطونه شامل کړئ</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">د ډیفالټ په واسطه د هرې نندارې د قسطونو لیست کې آرشیف شوي قسطونه شامل کړئ</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">خوښ شوي قسطونه شامل کړئ</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">لوبې شوي قسطونه شامل کړئ کله چې په Android Auto یا آټوموټیو کې د نندارې د قسطونو لټون کول</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">د ډیفالټ ترتیب ترتیب او ګروپینګ میراث کړئ</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">هوښیار پلے بیک بیا پیلول</string>
+    <string name="brink_ui_interests_756aae" formatted="false">ګټو</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">تعارف، بهر او بیا پیلول</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">د اوسني قسط یوه کاپي وساتئ او د بل لیست په توګه. Up Next پخپله بدلون نه کوي.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">د فایل کاپي وساتئ</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">وروستي قسطونه وساتئ</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">سکرین ویښ وساتئ</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">د دې قسط اوریدلو موقعیت وساتئ</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">دا شیبه وساتئ</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">خپل کتابتون له ځانه سره وساتئ</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">وروستۍ 30 ورځې</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">وروستی بریالی بیک اپ</string>
+    <string name="brink_ui_layout_a51190" formatted="false">ترتیب</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">په ګوګل پلی کې بیاکتنه پریږدئ</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">اجازه راکړئ چې یو څوک دا قسط سکین کړي</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">د کتابتون بیک اپ</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">کتابتون</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">د خلاصې سرچینې سافټویر لپاره جوازونه او خبرتیاوې په Brink کې شاملې دي. شامل شوي سرچینې فایلونه لاندې شتون لري.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">جوازونه او د سرچینې اعترافونه</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">لکه غوره شوی</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">یوازې د خوښې قسطونه</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">د هرې نندارې حد</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">د لیست نوم</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">یو څو قسطونه واورئ او ستاسو غوره خپرونې به دلته ښکاره شي.</string>
+    <string name="brink_ui_listened_320591" formatted="false">اوریدلي</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">د یادولو وخت اوریدل</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">د اوریدلو وخت کې د دې تلیفون اوریدلو تاریخ شامل دی. خوندي شوی وخت له هغه وخت څخه شمیرل کیږي کله چې احصایې پیل شوې. احصایې د بیک اپ برخه ندي.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">د اوریدلو مجموعه، وخت خوندي شوی او ستاسو کلنۍ بیاکتنه بیا له صفر څخه پیل کیږي. د اوریدلو تاریخ ساتل کیږي.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">نور پوډکاسټونه پورته کړئ</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">فصلونه لوډیږي…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">د خپرونکي لیږد لوډ کول…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">د لاس په واسطه یو پلی لیست جوړ کړئ، یا د یو تازه ساتلو لپاره قواعد وکاروئ.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">خاموش غږونه د اوریدلو لپاره اسانه کړئ</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">خاموش غږونه د اوریدلو لپاره اسانه کړئ</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">ډاونلوډونه اداره کړئ</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">لاسي پاکول</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">لاسي ډاونلوډونه پورته د ګرځنده ډیټا ترتیب کاروي</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">لاسي ډاونلوډونه د ذخیره کولو او ډیټا کارولو کې د ګرځنده ډیټا ترتیب کاروي</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">د لوبې په توګه نښه کړئ</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">مارک لوبه وکړه</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">نښه نه لوبیدل</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">اعظمي دقیقې</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">د رسنیو د عمل امر</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">دقیقې</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">نور عملونه</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">نور</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">د قسط معلوماتو لپاره نور خونه</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">ډیری پوډکاسټ ایپس کولی شي د OPML فایل صادر کړي چې تاسو یې تعقیبوي. Brink په دې کې هره خپرونه تعقیبوي.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">حرکت</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">مخکې حرکت وکړئ</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">موجوده ډاونلوډونه حرکت وکړئ</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">وروسته حرکت وکړئ</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">حرکت پورته یا ښکته ښیې. نوې نندارې پای ته رسیږي.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">دلته د نندارې حرکت کول دا د خپل پخواني فولډر څخه لرې کوي.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">نوم</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">اصلي مواد 3 څرګندونکی · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">د نوي قسط کړنې</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">نوي قسطونه</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">نوی فولډر</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">نوی پلی لیست</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">نوي خپرونه</string>
+    <string name="brink_ui_newer_718c45" formatted="false">نوي</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">نوی وارد شوی آډیو ستاسو د قطار په پای کې یوځای کیږي</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">خبرونه او مرسته</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">بل تڼۍ</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">راتلونکی قسط</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">هیڅ فصلونه ندي ورکړل شوي</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">هیڅ قسطونه سمون نلري.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">هیڅ سمون لرونکي بک مارکونه نشته</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">کوم متن سره سمون نه خوري</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">د خپرونکي لیږد نشته</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">تر اوسه د کتار بدلون نه دی خوندي شوی</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">د لوستلو وړ نقل نشته</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">هیڅ پایلې نلري</string>
+    <string name="brink_ui_none_dc937b" formatted="false">هیڅ نه</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">اوس نه</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">دلته تر اوسه هیڅ نشته</string>
+    <string name="brink_ui_notifications_788011" formatted="false">خبرتیاوې</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">خبرتیاوې او د رسنیو کنټرول</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">اوس لوبه کوي</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">اوریدل</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">د هغه قسطونو ډاونلوډونه بند ساتي چې تاسو یې خوښوي</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">آف لائن اوریدل</string>
+    <string name="brink_ui_older_03281c" formatted="false">زوړ</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">آنلاین پایلې شتون نلري</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">یوازې په Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">یوازې خوندي شوي عکسونه لرې کوي؛ ستاسو اوسنی کتار پر ځای پاتې دی.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">یوازې د چارج کولو پرمهال</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">په دې وسیله خوندي شوي قسطونه خلاص کړئ</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">کتابتون خلاص کړئ</string>
+    <string name="brink_ui_open_player" formatted="false">خلاص لوبغاړی</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">کله چې پلی بیک پیل شي پلیر خلاص کړئ</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">د خلاصې سرچینې جوازونه</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">بل پرانیزئ</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">د پرانستلو برخه…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">په دې وخت کې په Brink کې خلاصیږي</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">اختیاري. Brink هیڅ سرور نلري: ستاسو حساب په دې تلیفون کې پاتې کیږي، او بیک اپ یوازې ستاسو په ډرایو کې شخصي فولډر ته ځي.</string>
+    <string name="brink_ui_order_6be090" formatted="false">امر</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">یو ویب پته پیسټ کړئ چې د OPML فایل خدمت کوي</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">وقفه</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">بیا شخصي کول</string>
+    <string name="brink_ui_play_436e61" formatted="false">لوبې</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">یو لنډ ټون غږ کړئ کله چې د هیډفون بک مارک خوندي شي</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">قسط پلی کړئ</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">وروستی لوبه وکړئ</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">وروستی لوبه وکړئ</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">بل لوبه وکړئ</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">خبرتیاوې پلی کړئ</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">په نل کې د بل سره لوبه وکړئ</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">ویډیو د آډیو په توګه پلی کړئ</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">پلې بیک</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">پلے بیک بدل شو. د دې کړنو بیا خلاصولو هڅه وکړئ.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">پلی بیک، ډاونلوډونه او غوره توبونه</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">د پلې بیک ستونزې</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">د پلے بیک ترتیبات شتون نلري پداسې حال کې چې ستاسو کتابتون پورته کیږي یا بحال کیږي.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">د پلی بیک ترتیبات</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">د پلی بیک سرعت</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">پلے بیک په اوتومات ډول ودریږي کله چې دا ټایمر پای ته ورسیږي.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">لوبه وکړه</string>
+    <string name="brink_ui_player_64aee8" formatted="false">لوبغاړی</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">د لوبغاړو لنډیز</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">د پلی لیست نوم</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">پلی لیستونه</string>
+    <string name="brink_ui_podcast_show" formatted="false">پوډکاسټ خپرونه</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">دا پوډکاسټ په کور کیروسیل کې غوره کړئ</string>
+    <string name="brink_ui_preview_324b13" formatted="false">مخکتنه</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">په هیډفونونو، موټرو او Bluetooth وسیلو کې مخکینی او راتلونکی بټن</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">مخکینی او راتلونکی حکمونه په هر پوډکاسټ کې پلي کیږي، په شمول Bluetooth وسایل.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">پخوانۍ تڼۍ</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">دقت په لټه کې لومړیتوب ورکړئ</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">د لومړیتوب ننداره</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">محرمیت</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">د محرمیت پالیسي</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">پروفایل</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">د خپرونکي لینک او یو Brink لینک</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">د خپرونکي شبکه</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR کوډ</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">د کتار تاریخ</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">د کتار تاریخ نشي پورته کولی. ستاسو اوسنی قطار بدل شوی نه دی.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">د قطار ترتیب</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">نرخ Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">وروستي بدلونونه</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">وروستي لټونونه</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">د دې نندارې لخوا وړاندیز شوی</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">د اوریدلو تفصیلي احصایې ثبت کړئ</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">ثبت کول</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">پخوانی کتابتون بیرته ترلاسه کړئ</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">تازه کړئ</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">ټول هنرونه تازه کړئ</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">اوس تازه کړئ</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">په شاليد کې پوډکاسټونه تازه کړئ</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">ریفریش شو</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">ریفریش شو</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">د خوندي شوي Brink کتابتونونو لپاره دا حساب چک کولو لپاره تازه کړئ.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">د یادونې وخت</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">ډاونلوډونه لرې کړئ</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">ډاونلوډونه لرې کړئ…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">د انتظار هره پیښه لرې کړئ. د لوبې برخه پاتې کیږي، او د کتار تاریخ یوه کاپي ساتي.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">له پورته څخه لرې کړئ</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">وارد شوي آډیو لرې کړئ یوځل چې دا پای ته پلی شي</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">غوره شوي ډاونلوډونه لرې کړئ؟</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">د میډیا خبرتیا لرې کړئ پداسې حال کې چې پلے بیک بند شوی وي</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">د فایل نوم بدل کړئ</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">د پلی لیست نوم بدل کړئ</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">د اوسني قسط او پلے بیک حالت ساتلو پرمهال د انتظار قسطونه بیا تنظیموي. مساوي یا نامعلوم ارزښتونه د قطار ترتیب ساتي.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">ښه راغلاست او د موضوع ترتیب تکرار کړئ</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">بل ځای بدل کړئ؟</string>
+    <string name="brink_ui_reset_daee76" formatted="false">بیا تنظیم کړئ</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">د اوریدلو احصایې بیا تنظیم کړئ؟</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">ډیفالټ ته بیا تنظیم کړئ</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">د بیا پیل کولو اختیارونه</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">پخوانی ټایمر بیا پیل کړئ</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">د کتابتون بیک اپ بحال کړئ</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">د بیک اپ فایل بحال کړئ</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">له ډرایو څخه بیرته راګرځول</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">کتابتون بیا رغول</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">قطار بیا رغول</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">خپل کتابتون بحال کړئ</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">ستاسو کتابتون بیا رغول…</string>
+    <string name="brink_ui_resume_listening" formatted="false">اوریدل بیا پیل کړئ</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">د اوریدلو شارټ کټ بیا پیل کړئ</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">بیرته راګرځول پیل کړئ</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">ساتل</string>
+    <string name="brink_ui_retry_942087" formatted="false">بیا هڅه وکړئ</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">د قسط جزییات بیا هڅه وکړئ</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">د قسطونو بارولو بیا هڅه وکړئ</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">آنلاین لټون بیا هڅه وکړئ</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">د پلې بیک بیا هڅه وکړئ</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">د 5 دقیقو وقفې وروسته 10 ثانیې بیرته راوباسئ، 15 یو ساعت وروسته او 30 د ورځې وروسته</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">د 30 ثانیو څخه اوږد وقفې وروسته 5 ثانیې بیرته راوباسئ</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS تغذیه</string>
+    <string name="brink_ui_save_1509f5" formatted="false">خوندي کړئ</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">یوه کاپي خوندي کړئ</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">د پلی لیست په توګه خوندي کړئ</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">نوي ډاونلوډونه په کې خوندي کړئ</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">نوي ریلیزونه په اوتومات ډول خوندي کړئ. موجوده قسطونه لکه څنګه چې دوی دي پاتې کیږي.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">د آف لائن اوریدلو لپاره قطار شوي قسطونه خوندي کړئ</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">وروستی قسط خوندي کړئ کله چې تاسو یوه خپرونه تعقیب کړئ</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">کله چې تاسو یوه خپرونه تعقیب کړئ نو وروستۍ قسط خوندي کړئ</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">د خپریدو پاتې برخه د سم اوریدو لپاره لنډمهاله ذخیره کې خوندي کړئ. کاروي Wi-Fi پرته لدې چې د ګرځنده ډیټا ډاونلوډونه روان وي.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">په خپل Google Drive کې خوندي کړئ او کله چې تاسو Android تلیفونونه بدل کړئ بیرته راګرځئ. Brink ستاسو درې وروستي بیک اپ ساتي.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">خوندي شوي ډاونلوډونه په دې وسیله پاتې کیږي. د جریان کیچ لنډمهاله ده.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">خوندي شوی شیبه</string>
+    <string name="brink_ui_search_49c266" formatted="false">لټون</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">د فولډرو لټون</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">ژوندی پوډکاسټونه او خپل کتابتون وپلټئ</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">یادښتونه، اقتباسونه یا قسطونه وپلټئ</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">لټون ښيي</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">د نورو فولډرو موندلو لپاره لټون وکړئ.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">د نورو نندارتونونو موندلو لپاره لټون وکړئ.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">خپل پوډکاسټونه وپلټئ</string>
+    <string name="brink_ui_select_2a7802" formatted="false">وټاکئ</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">قسط غوره کړئ</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">ښودل شوي غوره کړئ (تر 100 پورې)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">ترتیبات</string>
+    <string name="brink_ui_share_29887a" formatted="false">شریکول</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">غږ شریک کړئ</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">شریک کارت</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">تشخیص شریک کړئ</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">قسط شریک کړئ</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">د فولډر پوډکاسټونه شریک کړئ</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">لینک شریک کړئ</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">د پوډکاسټ لیست شریک کړئ</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">شریک کړئ QR کوډ</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">ویډیو شریکه کړئ</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">وقفې لنډ کړئ او د غږونو اوریدل اسانه کړئ.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">د اوریدلو پرمهال خاموش وقفې لنډ کړئ</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">کړنې وښایاست لکه سرعت او نښه لکه څنګه چې د پلې بیک کنټرولونو سره نږدې لوبیدلی</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">آرشیف شوی ښودل</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">آرشیف شوي قسطونه وښایاست</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">د میډیا خبرتیا ، لاک سکرین او د موټر نندارې کې د قسط هنر کار وښایاست. د راتلونکي قسط څخه پلي کیږي.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">وښایاست، کوربه، میلمه، یا موضوع</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">نور پوډکاسټونه وښایاست</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">په لوبغاړي کې ښودل</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">په موټر کې لوبې شوي قسطونه وښایاست</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">د تازه کولو پرمختګ ښکاره کړئ</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">ترتیبات ښکاره کړئ</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">وښایاست شاته او مخکی. د دې پرځای د مخکینۍ او راتلونکي قسط ښودلو لپاره بند کړئ.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">ننوتل</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">د ګوګل څخه لاسلیک کول؟</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">د ګوګل سره لاسلیک شوی</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">شاته پریږده</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">تڼۍ پریږدئ</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">کنټرول پریږدئ</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">د ډیټا او بیټرۍ خوندي کولو لپاره په ویډیو پوډکاسټونو کې ویډیو کوډ کول پریږدئ</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">مخته لاړ شه</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">تعارف پریږدئ</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">بهر پریږدئ</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">چوپتیا پریږده</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">په ځینو MP3 فایلونو کې ورو مګر دقیق لټون. د بار شوي راتلونکي قسط لپاره پلي کیږي.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">سمارټ پلی لیستونه</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">د کتار د بدلون څخه دمخه عکسونه خوندي شوي. بیا رغونه د اوسني قسط او د هغې د پلې بیک حالت ساتلو په وخت کې د اپ نیکټ ځای نیسي.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">ځینې ​​فایلونه د بشپړیدو په توګه تایید شوي ندي. دوی بې بدله ساتل شوي وو.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">قسطونه ترتیب کړئ</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">غږ او وایبریشن</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">سرعت او غږیز اغیزې</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">سرعت او آډیو اغیزې د هر پوډکاسټ لپاره تنظیم کیدی شي.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">سرعت او اغیزې</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">مربع، کیسه یا منظره انځور</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">په اوسني موقعیت کې پیل کړئ</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">اوریدل پیل کړئ</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">د Apple Podcasts، Spotify، Pocket Casts او نورو لپاره ګامونه</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">دا پیښه ودروئ او بند کړئ. راتلونکی پاتې کیږي.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">د ټاکل شوي وخت پرځای په طبیعي وقفه کې ودریږئ.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">ذخیره کول</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">جریان</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">د ګرځنده ډیټا جریان؟</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">وړاندیز شوي فولډر</string>
+    <string name="brink_ui_support_be9194" formatted="false">ملاتړ</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">دا د اوس لپاره دی</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">قسط نشي پورته کولی. ستاسو کتابتون بدل نه دی.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">لومړۍ دوه کړنې په خبرتیا او لاک سکرین کې څرګندیږي. Android Auto کولی شي نور ښکاره کړي.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">د لوبې کولو قسط او راتلونکی پورته تل ساتل کیږي.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">خپرونکي د قسط یادښتونه ندي شامل کړي.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">د خپرونکي لیږد هیڅ د لوستلو وړ متن نلري. د قسط یادښتونه لاهم شتون لري.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">موضوع</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">دا قسط نور ستاسو په کتابتون کې شتون نلري.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">دا یو لوی لیست دی. Brink په یو وخت کې یو پوډکاسټ واردوي. بشپړ شوي ګډونونه ساتل کیږي که تاسو ودریږئ؛ د نامکمل ننوتلو بیا هڅه کولو لپاره فایل خلاص کړئ.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">دا خپرونکی په خپل فیډ کې لیږد نه وړاندې کوي. تاسو اوس هم د قسط یادښتونه لوستلی شئ.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">دې خپرونکي د دې برخې لپاره د څپرکي نښه کونکي ندي شامل کړي.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">دا ننداره</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">وخت خوندي شو</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">د Brink د کور سکرین ویجټونه ستاسو د وال پیپر رنګونو سره رنګ کړئ</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">عنوان</string>
+    <string name="brink_ui_today_2b065c" formatted="false">نن</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">سږکال غوره نندارې</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">په دې وسیله خوندي شوي وخت، ورځني اوریدل او غوره خپرونې تعقیب کړئ. خوندي شوي پرمختګ او موجوده احصایې ساتل کیږي.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">نقل</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">ټرانسکریټ نشي پورته کولی</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">اقتباس نقل</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">چوپتیا کمه کړه</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">بله ننداره، میلمه، یا موضوع هڅه وکړئ.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">د قسط توضیحاتو خلاصولو لپاره بند کړئ. په هر حالت کې د بیا تنظیم کولو لپاره قطار ونیسئ.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">پرځای یې د پوډکاسټ هنر کار ښودلو لپاره بند کړئ</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">ټول قسطونه غیر آرشیف کړئ</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">بې آرشیف</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">بې اسناده</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">د ټاکل شوي برعکس</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">نه لوبیدلی</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">بل پورته</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">بل پورته</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">راتلونکی امر</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">پورته بل سوائپ</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">تر پنځو دقیقو پورې د آډیو، ویډیو، کارت یا لینک په توګه</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">یو لینک وکاروئ</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">حد اقل حد اقل حد اقل وکاروئ.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">د اپلیکیشن ډیفالټ وکاروئ</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">د ایپ ډیفالټ وکاروئ یا د دې نندارې لپاره مقررات غوره کړئ.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">د دې پوډکاسټ لپاره مختلف سرعت او اغیزې وکاروئ</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">د کتابتون ترتیب وکاروئ</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">خپل د خوب وخت وروستی وخت وکاروئ</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">ستاسو د اتوماتیک ډاونلوډ شبکه او د بیټرۍ تنظیمات کاروي</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">د غږ وده</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">د ویجټونو لپاره د وال پیپر رنګونه</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">د ګرځنده ډیټا له خپریدو دمخه خبرداری ورکړئ</string>
+    <string name="brink_ui_website_b5a229" formatted="false">ویب پاڼه</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">هغه څه چې ژغورل کیږي</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">څه ښکاره شول؟</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">کله چې حد ته ورسیږي</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">کله چې اپ نیکسټ پای ته ورسیږي، د نندارې، پلی لیست، ډاونلوډ یا خوښ شوي لیست څخه بل نه پلی شوی قسط لوبولو ته دوام ورکړئ چې تاسو وروستی ځل لوبیدلی</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">پداسې حال کې چې آډیو غږیږي او Brink خلاص دی</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi یوازې</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">پراخه پلیر ویجټ</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · تړون لوبغاړی</string>
+    <string name="brink_ui_widget_description" formatted="false">خپل پوډکاسټ بیا پیل کړئ، وقف کړئ، یا پرته له خلاصولو Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · د پلې بیک کنټرولونه</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">د یادښتونو سره</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">د Google Drive سره کار کول ...</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">تاسو کولی شئ دا پاڼه بنده کړئ پداسې حال کې چې چک دوام لري.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">ستاسو اوسنی پلے بیک، د پورته کولو، ډاونلوډ او اوریدلو تاریخ بدله پاتې کیږي.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">ستاسو قسطونه، ډاونلوډونه، بک مارکونه او د اوریدلو تاریخ په کتابتون کې پاتې کیږي.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">ستاسو تعقیب شوي خپرونې، قسطونه او ډاونلوډونه ستاسو په کتابتون کې پاتې کیږي. د دې فولډر په کارولو سره سمارټ پلی لیستونه باید لومړی ترمیم شي.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">ستاسو ان باکس</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">ستاسو کتابتون نشي پورته کولی. ستاسو خوندي شوي شیبې ساتل کیږي.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">ستاسو کتابتون په دې وسیله زیرمه شوی. په Google Drive کې بیک اپ خوندي کړئ ترڅو په بل Android تلیفون کې یې بیرته ترلاسه کړئ.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">ستاسو کتابتون آفلاین کار کوي. د بل Android تلیفون لپاره د بیا رغونې کاپي خوندي کولو لپاره د کتابتون بیک اپ کې Google Drive وصل کړئ.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">ستاسو نوم</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">ستاسو راتلونکی ښه اوریدل دلته پیل کیږي</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">ستاسو پخوانۍ کتار دلته د قسطونو له لرې کولو، پاکولو، ترتیب کولو یا بدلولو وروسته ښکاري.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">ستاسو قطار روښانه دی</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">ستاسو خوندي شوي قسطونه به دلته ښکاره شي.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">په دې تلیفون کې ستاسو د لټون تاریخ به لرې شي.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">ستاسو غوره نندارې</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">ستاسو موضوعات</string>
+    <string name="brink_youtube_empty">د دې سرچینې لپاره هیڅ تایید شوي ویډیو شتون نلري.</string>
+    <string name="brink_youtube_link_label">YouTube چینل، پلی لیست، یا ویډیو لینک</string>
+    <string name="brink_youtube_lookup">لټون</string>
+    <string name="brink_youtube_open">په YouTube کې پرانیستل شو</string>
+    <string name="brink_youtube_open_link">یو YouTube لینک خلاص کړئ</string>
+    <string name="brink_youtube_podcasts">پوډکاسټونه YouTube</string>
+    <string name="brink_youtube_see_all">ټول وګورئ</string>
+    <string name="brink_youtube_show_less">لږ ښودل</string>
+    <string name="brink_youtube_unavailable">د ویډیو کتلاګ اوس شتون نلري.</string>
+</resources>

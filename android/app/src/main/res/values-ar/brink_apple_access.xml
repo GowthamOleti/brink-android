@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">تسجيل الدخول باستخدام Apple</string>
     <string name="brink_apple_access_title">Brink+ من iPhone</string>
+    <string name="brink_apple_access_reason">هل استخدمت Brink على iPhone؟ سجّل الدخول باستخدام Apple للاحتفاظ بـ Brink+ ونقل مكتبتك.</string>
     <string name="brink_apple_access_detail">استخدم حساب Apple نفسه الذي تستخدمه لتسجيل الدخول إلى Brink على iPhone.</string>
     <string name="brink_apple_access_active">تمت استعادة Brink+</string>
-    <string name="brink_apple_access_no_purchase">لا توجد عملية شراء مرتبطة بـ Brink+. على iPhone، افتح الملف الشخصي واختر «Use Brink+ on Android». ثم تحقّق من إمكانية الوصول هنا.</string>
+    <string name="brink_apple_access_no_purchase">لم يتم العثور على عملية شراء Brink+ لحساب Apple هذا. على iPhone، افتح Brink وأنت مسجّل الدخول به، ثم اضغط «استعادة عمليات الشراء» في إعدادات «الحساب». بعد ذلك تحقّق مجددًا هنا.</string>
     <string name="brink_apple_access_check">التحقّق من إمكانية الوصول إلى Brink+</string>
     <string name="brink_apple_access_checking">جارٍ التحقّق من Brink+…</string>
     <string name="brink_apple_access_sign_out">تسجيل الخروج من حساب Apple في Brink</string>

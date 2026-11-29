@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d kaflar</item>
+        <item quantity="one">%d kafli</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d þættir</item>
+        <item quantity="one">%d þáttur</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d mínútur</item>
+        <item quantity="one">%d mínútu</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d sýningar á eftir</item>
+        <item quantity="one">%d sýning á eftir</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podcast</item>
+        <item quantity="one">%d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Fylgstu með %d hlaðvörpum í viðbót</item>
+        <item quantity="one">Fylgstu með %d podcast í viðbót</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Flytja inn %d podcast</item>
+        <item quantity="one">Flytja inn %d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Veldu %d efni í viðbót</item>
+        <item quantity="one">Veldu %d efni í viðbót</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Skoðaðu %d hlaðvörp sem finnast í þessari skrá.</item>
+        <item quantity="one">Skoðaðu %d hlaðvarpið sem fannst í þessari skrá.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">Ekki var hægt að lesa %1$d skjámyndir.</item>
+        <item quantity="one">Ekki var hægt að lesa %1$d skjámynd.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d þættir</item>
+        <item quantity="one">%d þáttur</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Lokaðu blaði</string>
+    <string name="brink_apple_access_active">Brink+ endurheimt</string>
+    <string name="brink_apple_access_check">Athugaðu Brink+ aðgang</string>
+    <string name="brink_apple_access_checking">Athugar Brink+…</string>
+    <string name="brink_apple_access_detail">Notaðu sama Apple reikning og þú notar til að skrá þig inn á Brink á iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Engin Brink+ kaup fundust fyrir þennan Apple-reikning. Opnaðu Brink á iPhone á meðan þú ert innskráð/ur með honum og ýttu á Restore Purchases í Account-stillingum. Athugaðu síðan aftur hér.</string>
+    <string name="brink_apple_access_sign_out">Skráðu þig út úr Apple í Brink</string>
+    <string name="brink_apple_access_title">Brink+ frá iPhone</string>
+    <string name="brink_apple_access_reason">Notaðirðu Brink á iPhone? Skráðu þig inn með Apple til að halda Brink+ og flytja safnið þitt yfir.</string>
+    <string name="brink_apple_access_unavailable">Brink gat ekki athugað kaupin þín. Reyndu aftur þegar þú ert nettengdur.</string>
+    <string name="brink_apple_check_sign_in">Athugaðu Apple innskráningu</string>
+    <string name="brink_apple_check_transfer_and_access">Athugaðu bókasafn og Brink+</string>
+    <string name="brink_apple_checking_sign_in">Athugar Apple innskráningu...</string>
+    <string name="brink_apple_sign_in">Skráðu þig inn með Apple</string>
+    <string name="brink_apple_sign_in_expired">Brink innskráningin þín er útrunnin. Skráðu þig inn með Apple aftur.</string>
+    <string name="brink_apple_sign_in_retry">Apple innskráningu lauk ekki. Vinsamlegast reyndu aftur.</string>
+    <string name="brink_apple_sign_in_unavailable">Apple innskráning er ekki tiltæk eins og er. Vinsamlegast reyndu aftur.</string>
+    <string name="brink_apple_sign_in_waiting">Ljúktu við að skrá þig inn með Apple í vafranum þínum og farðu síðan aftur í Brink.</string>
+    <string name="brink_apple_signed_in">Skráður inn með Apple</string>
+    <string name="brink_assistant_description">Finndu þætti í Brink, stjórnaðu Up Next, vistaðu niðurhal og bókamerki, stjórnaðu spilun og stilltu svefntímamæli.</string>
+    <string name="brink_assistant_playback_channel">Beiðnir um spilun</string>
+    <string name="brink_assistant_playback_message">Pikkaðu á Brink tilkynninguna til að opna þáttinn, ýttu síðan á Play.</string>
+    <string name="brink_assistant_playback_title">Opinn þáttur í Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive geymir einkaafrit af þáttum sem þú fylgist með, líkar við, Up Next, lagalista, bókamerki, framvindu hlustunar og tölfræði, prófílinn þinn og kjörstillingar. Athugasemdir um þætti koma aftur úr straumi hvers podcasts eftir endurheimt og þú getur hlaðið niður þáttum aftur. Kveiktu á innfluttum hljóðafritum til að vista þínar eigin skrár.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Taktu öryggisafrit af innfluttu hljóði</string>
+    <string name="brink_backup_include_audio_detail">Hladdu upp skrám sem þú flytur inn í einkageymsluna þína Google Drive. Núverandi afritaútgáfur geyma eintök sín ef þú slekkur á þessu.</string>
+    <string name="brink_backup_restore_section">Endurheimta</string>
+    <string name="brink_backup_save_section">Afritaðu</string>
+    <string name="brink_bedtime_auto_restart">Endurræsa þegar ég held áfram</string>
+    <string name="brink_bedtime_auto_restart_help">Endurræstu þegar þú heldur spilun áfram innan einni mínútu eftir að háttatíma lýkur.</string>
+    <string name="brink_bedtime_change_timer">Breyta tímamæli</string>
+    <string name="brink_bedtime_chapter">kaflar</string>
+    <string name="brink_bedtime_chapter_count">kaflatalning</string>
+    <string name="brink_bedtime_custom_duration">Sérsniðinn tími</string>
+    <string name="brink_bedtime_decrease">Lækka %1$s</string>
+    <string name="brink_bedtime_duration_range">1 til 240 mínútur</string>
+    <string name="brink_bedtime_enter_chapters">Fjöldi kafla (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Fjöldi þátta (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Fundargerðir (1–240)</string>
+    <string name="brink_bedtime_episode">Þættir</string>
+    <string name="brink_bedtime_episode_count">þáttafjöldi</string>
+    <string name="brink_bedtime_extend">+%1$d mín</string>
+    <string name="brink_bedtime_increase">Auka %1$s</string>
+    <string name="brink_bedtime_minutes">Fundargerð</string>
+    <string name="brink_bedtime_no_chapters">Kaflateljarar eru tiltækir þegar þessi þáttur inniheldur kafla.</string>
+    <string name="brink_bedtime_no_episode">Veldu þátt til að hefja háttatíma.</string>
+    <string name="brink_bedtime_options">Tímamælir valkostir</string>
+    <string name="brink_bedtime_pause_after">Gera hlé á spilun á eftir</string>
+    <string name="brink_bedtime_preset">%1$d mín</string>
+    <string name="brink_bedtime_remaining">%1$s eftir</string>
+    <string name="brink_bedtime_restart_current">Endurræstu núverandi tímamæli</string>
+    <string name="brink_bedtime_shake">Hristið til að endurræsa</string>
+    <string name="brink_bedtime_shake_help">Endurstilltu virka niðurtalningu í upphaflega lengd með því að hrista símann.</string>
+    <string name="brink_bedtime_shake_unavailable">Hristaendurræsing er ekki tiltæk í þessu tæki.</string>
+    <string name="brink_bedtime_start">Byrja tímamælir</string>
+    <string name="brink_bedtime_timer_running">Tímamælir í gangi</string>
+    <string name="brink_bedtime_turn_off">Slökktu á</string>
+    <string name="brink_bedtime_update">Uppfæra tímamælir</string>
+    <string name="brink_bottom_player">Botnleiðsögn</string>
+    <string name="brink_car_download_episode">Sækja þáttinn</string>
+    <string name="brink_car_queue_last">Bæta við endann á Up Next</string>
+    <string name="brink_car_queue_next">Spila næst</string>
+    <string name="brink_card_cover">Kápa</string>
+    <string name="brink_card_editorial">Ritstjórn</string>
+    <string name="brink_card_format">Snið</string>
+    <string name="brink_card_minimal">Lágmarks</string>
+    <string name="brink_card_preparing">Undirbýr forskoðun...</string>
+    <string name="brink_card_preview">Deila forskoðun korta</string>
+    <string name="brink_card_retry_preview">Reyndu aftur forskoðun</string>
+    <string name="brink_card_split">Skipta</string>
+    <string name="brink_card_style">Stíll</string>
+    <string name="brink_continue_empty">Ekkert hálfklárt</string>
+    <string name="brink_continue_empty_support">Þættir sem þú byrjar munu birtast hér þegar þú ferð yfir í eitthvað annað.</string>
+    <string name="brink_continue_in_progress">Í vinnslu</string>
+    <string name="brink_continue_remove">Fjarlægja úr Halda áfram að hlusta</string>
+    <string name="brink_design_about_show">Um þessa sýningu</string>
+    <string name="brink_design_all_categories">Allir flokkar</string>
+    <string name="brink_design_clear_category">Hreinsa síu: %1$s</string>
+    <string name="brink_design_discover_podcasts">Uppgötvaðu podcast</string>
+    <string name="brink_design_listening_time">Hlustunartími</string>
+    <string name="brink_design_open_show_details">Opna upplýsingar um sýningu</string>
+    <string name="brink_design_retry_artwork">Reyndu listaverk aftur</string>
+    <string name="brink_design_search_options">Leitarmöguleikar</string>
+    <string name="brink_design_search_placeholder">Leitaðu að hlaðvörpum eða þáttum</string>
+    <string name="brink_design_search_shows">Sýningar</string>
+    <string name="brink_design_waiting">Bíður</string>
+    <string name="brink_design_welcome">Velkomin í Brink</string>
+    <string name="brink_design_welcome_detail">Uppgötvaðu podcast sem þú munt elska, fylgstu með uppáhaldsþáttunum þínum og gerðu hverja hlustun að þinni.</string>
+    <string name="brink_empty_archived">Engir þættir í geymslu</string>
+    <string name="brink_empty_archived_support">Settu þátt í geymslu af valmyndinni til að finna hann hér.</string>
+    <string name="brink_empty_bookmarks">Engin bókamerki ennþá</string>
+    <string name="brink_empty_bookmarks_search_support">Prófaðu annan þátt, athugasemd, útdrátt eða síu.</string>
+    <string name="brink_empty_bookmarks_support">Bættu við bókamerki í spilaranum til að fara aftur á það augnablik.</string>
+    <string name="brink_empty_clear_filters">Hreinsaðu síur</string>
+    <string name="brink_empty_completed">Engir kláraðir þættir</string>
+    <string name="brink_empty_completed_support">Þættir sem þú klárar eða merkir sem hlustað er birtast hér.</string>
+    <string name="brink_empty_discover">Engin hlaðvörp til að sýna</string>
+    <string name="brink_empty_discover_support">Endurnýjaðu til að leita að hlaðvörpum eða leitaðu að þætti með nafni.</string>
+    <string name="brink_empty_downloads">Ekkert niðurhal ennþá</string>
+    <string name="brink_empty_downloads_active">Ekkert niðurhal í gangi</string>
+    <string name="brink_empty_downloads_all">Sýna allt niðurhal</string>
+    <string name="brink_empty_downloads_failed">Ekkert misheppnað niðurhal</string>
+    <string name="brink_empty_downloads_offline">Engir þættir vistaðir án nettengingar</string>
+    <string name="brink_empty_downloads_search">Ekkert samsvarandi niðurhal</string>
+    <string name="brink_empty_downloads_support">Pikkaðu á Hlaða niður þætti á netinu til að vista hann til að hlusta án nettengingar.</string>
+    <string name="brink_empty_expected_releases">Engar væntanlegar útgáfur</string>
+    <string name="brink_empty_files">Ekkert innflutt hljóð</string>
+    <string name="brink_empty_files_support">Flyttu inn hljóðskrá til að hlusta á hana í Brink.</string>
+    <string name="brink_empty_in_progress">Engir þættir í gangi</string>
+    <string name="brink_empty_in_progress_support">Þættir sem þú byrjar að hlusta á birtast hér.</string>
+    <string name="brink_empty_inbox_checking">Athugar þættina sem þú fylgist með...</string>
+    <string name="brink_empty_inbox_filters">Engir þættir passa við þessar síur</string>
+    <string name="brink_empty_inbox_priority">Engar útgáfur frá forgangssýningum</string>
+    <string name="brink_empty_inbox_priority_support">Merktu þátt sem fylgt er eftir sem forgang til að sjá nýja þætti hans hér.</string>
+    <string name="brink_empty_inbox_today">Engar útgáfur í dag</string>
+    <string name="brink_empty_inbox_week">Engar útgáfur í þessari viku</string>
+    <string name="brink_empty_inbox_window">Engar nýlegar útgáfur</string>
+    <string name="brink_empty_inbox_window_support">Nýir þættir úr hlaðvörpum sem þú fylgist með birtast hér.</string>
+    <string name="brink_empty_inbox_yesterday">Engar útgáfur í gær</string>
+    <string name="brink_empty_internet_settings">Internetstillingar</string>
+    <string name="brink_empty_liked">Engir þættir sem líkaði við</string>
+    <string name="brink_empty_liked_support">Líkaðu við þátt til að finna hann hér.</string>
+    <string name="brink_empty_offline">Engin nettenging</string>
+    <string name="brink_empty_offline_chapters">Tengstu við internetið til að hlaða kaflamerkjum fyrir þennan þátt.</string>
+    <string name="brink_empty_offline_inbox">Tengstu til að athuga podcast sem þú hefur fylgst með fyrir nýja þætti.</string>
+    <string name="brink_empty_offline_onboarding">Tengstu við internetið til að leita að hlaðvörpum eða hlaða uppástungum.</string>
+    <string name="brink_empty_offline_saved_results">Sýnir vistaðar og áður hlaðnar niðurstöður. Tengstu til að fá meira.</string>
+    <string name="brink_empty_offline_search">Tengstu við internetið til að leita að fleiri hlaðvörpum og þáttum. Þú getur samt leitað í vistuðu bókasafninu þínu.</string>
+    <string name="brink_empty_offline_show">Tengstu við internetið til að hlaða þáttum úr þessu hlaðvarpi.</string>
+    <string name="brink_empty_offline_show_saved">Tengstu til að endurnýja þetta hlaðvarp. Vistaðir þættir eru enn tiltækir.</string>
+    <string name="brink_empty_offline_transcript">Tengstu við internetið til að hlaða þessu afriti.</string>
+    <string name="brink_empty_offline_youtube">Tengstu við internetið til að hlaða myndböndum frá YouTube.</string>
+    <string name="brink_empty_onboarding_support">Leitaðu að hlaðvarpi eftir nafni eða reyndu að hlaða uppástungur aftur.</string>
+    <string name="brink_empty_onboarding_unavailable">Engar tillögur um podcast</string>
+    <string name="brink_empty_playlist">Þessi spilunarlisti er tómur</string>
+    <string name="brink_empty_playlist_support">Notaðu valmynd þáttar til að bæta honum við þennan spilunarlista.</string>
+    <string name="brink_empty_playlists">Engir lagalistar ennþá</string>
+    <string name="brink_empty_queue">Up Next er tómt</string>
+    <string name="brink_empty_queue_search">Engir samsvarandi þættir í Up Next</string>
+    <string name="brink_empty_recent_listening">Engin nýleg hlustun</string>
+    <string name="brink_empty_recent_listening_support">Hlustaðu á þátt til að sjá virkni síðustu 30 daga hér.</string>
+    <string name="brink_empty_search_support">Prófaðu aðra leit eða hreinsaðu leitarsvæðið.</string>
+    <string name="brink_empty_settings">Engar samsvarandi stillingar</string>
+    <string name="brink_empty_show_episodes">Engir þættir í boði</string>
+    <string name="brink_empty_show_load_failed">Ekki tókst að hlaða þáttum</string>
+    <string name="brink_empty_show_refresh_failed">Ekki tókst að endurnýja þætti</string>
+    <string name="brink_empty_smart_playlist">Engir þættir passa við þessar reglur</string>
+    <string name="brink_empty_smart_playlist_support">Breyttu reglunum eða fylgdu fleiri sýningum. Samsvarandi þættir birtast sjálfkrafa.</string>
+    <string name="brink_empty_youtube_unavailable">Ekki tókst að hlaða myndskeiðum</string>
+    <string name="brink_episode_listening_progress">Framfarir í hlustun þáttar</string>
+    <string name="brink_episode_play_from">Spila frá %1$s</string>
+    <string name="brink_episode_season_number">Tímabil %1$d</string>
+    <string name="brink_history_empty_detail">Þættir birtast hér eftir að þú byrjar að hlusta.</string>
+    <string name="brink_history_episodes">Þættir í sögu</string>
+    <string name="brink_history_more">Hlaða meira · %1$d af %2$d</string>
+    <string name="brink_history_no_episodes">Enginn hlustunarsaga ennþá</string>
+    <string name="brink_history_search_empty">Prófaðu titil þáttar eða heiti podcasts.</string>
+    <string name="brink_history_search_failed">Ekki tókst að hlaða hlustunarferli.</string>
+    <string name="brink_history_undated">Óþekktur hlustunardagur</string>
+    <string name="brink_history_yesterday">Í gær</string>
+    <string name="brink_home_filter_priority">Forgangur</string>
+    <string name="brink_home_filter_releases">Síuútgáfur</string>
+    <string name="brink_home_filter_this_week">Í þessari viku</string>
+    <string name="brink_home_filter_yesterday">Í gær</string>
+    <string name="brink_inbox_expected_empty">Ekki er búist við útgáfum í dag eða á morgun.</string>
+    <string name="brink_inbox_expected_explanation">Áætlanir nota nýlega útgáfuferil þáttanna sem þú fylgist með.</string>
+    <string name="brink_inbox_expected_no_follows">Fylgdu hlaðvarpi til að sjá væntanlegar útgáfur þess.</string>
+    <string name="brink_inbox_expected_releases">Væntanlegar útgáfur</string>
+    <string name="brink_inbox_expected_today">Væntanlegur í dag</string>
+    <string name="brink_inbox_expected_tomorrow">Væntanlegur á morgun</string>
+    <string name="brink_inbox_released_today">Gefið út í dag</string>
+    <string name="brink_iphone_backup_confirm">Flytja inn þetta iPhone bókasafn?</string>
+    <string name="brink_iphone_backup_detail">Veldu .brinkbackup skrána sem flutt var út úr Brink á iPhone.</string>
+    <string name="brink_iphone_backup_import">Flytja inn iPhone öryggisafrit</string>
+    <string name="brink_iphone_backup_reading">Les iPhone öryggisafrit...</string>
+    <string name="brink_iphone_backup_summary">Þetta öryggisafrit inniheldur %1$d þætti, %2$d þætti, %3$d lagalista og %4$d bókamerki. Innfluttum hlutum verður bætt við núverandi bókasafn þitt. Hægt er að hlaða niður hljóðskrám aftur.</string>
+    <string name="brink_iphone_transfer_check">Athugaðu fyrir iPhone bókasafn</string>
+    <string name="brink_iphone_transfer_import">Flytja inn frá iPhone</string>
+    <string name="brink_iphone_transfer_missing">Opnaðu App Settings → Import &amp; Export → Move to Android á iPhone til að vista safnskrá. Afritaðu hana yfir á þennan síma og veldu hana svo hér.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink gat ekki leitað að iPhone bókasafninu þínu. Reyndu aftur þegar þú ert nettengdur.</string>
+    <string name="brink_label_add_at">Bæta við á %1$s</string>
+    <string name="brink_label_archive_all">Geymdu allt (%1$d)</string>
+    <string name="brink_label_archive_episodes">Geyma %1$d þætti?</string>
+    <string name="brink_label_archive_these_and_older">Geymdu þetta og eldri (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d þættir í boði</string>
+    <string name="brink_label_brink_action">Brink aðgerð</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Lokuðum áskriftum er haldið. Flyttu skrána inn aftur til að reyna aftur; núverandi fylgir er sleppt.</string>
+    <string name="brink_label_customize_inbox">Sérsníða pósthólf</string>
+    <string name="brink_label_delete">Eyða %1$s?</string>
+    <string name="brink_label_downloaded">%1$d niðurhalað</string>
+    <string name="brink_label_episode_artwork">Þáttur listaverk: %1$s</string>
+    <string name="brink_label_episodes">%1$d þættir</string>
+    <string name="brink_label_episodes_2">%1$s þættir</string>
+    <string name="brink_label_filters">Síur</string>
+    <string name="brink_label_group">Hópur</string>
+    <string name="brink_label_hide_played">Fela spilað</string>
+    <string name="brink_label_hide_show_from_inbox">Fela sýningu úr pósthólfinu</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s er ekki hlaðið niður. Straumspilun notar farsímagögn.</string>
+    <string name="brink_label_length_genre_filters">Lengdar- og tegundasíur</string>
+    <string name="brink_label_link_at">Tengill á %1$s</string>
+    <string name="brink_label_load_more">Hlaða meira</string>
+    <string name="brink_label_load_more_episodes_of">Hlaða fleiri þáttum · %1$d af %2$d</string>
+    <string name="brink_label_load_more_of">Hlaða meira · %1$d af %2$d</string>
+    <string name="brink_label_load_more_of_shown">Hlaða meira · %1$d af %2$d sýnd</string>
+    <string name="brink_label_load_more_releases_of">Hlaða fleiri útgáfum · %1$d af %2$s</string>
+    <string name="brink_label_min">%1$s mín</string>
+    <string name="brink_label_move_to_bottom">Færa til botns</string>
+    <string name="brink_label_move_to_top">Færa efst</string>
+    <string name="brink_label_new">Nýtt</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Engir Sonos hátalarar fundust. Gakktu úr skugga um að þessi sími sé á sama Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d af %2$d athugað · %3$d fylgt · %4$d ekki tiltækt</string>
+    <string name="brink_label_page">Síða %1$d</string>
+    <string name="brink_label_played_inactive">Spilað: %1$s · Óvirkt: %2$s</string>
+    <string name="brink_label_podcast_import">Podcast innflutningur</string>
+    <string name="brink_label_preview_of_the_first_episodes">Forsýning á fyrstu %1$d þáttunum</string>
+    <string name="brink_label_releases_from">Útgáfur frá</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Fjarlægðu %1$s og hljóð þess úr þessu tæki. Þetta er ekki hægt að afturkalla.</string>
+    <string name="brink_label_remove_from">Fjarlægja úr %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Fjarlægðu afrit án nettengingar fyrir allt að %1$d valda þætti. Afrit sem eru í spilun eða í Up Next eru geymd. Þættir og vistuð augnablik eru í bókasafninu þínu.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Fjarlægðu %1$d biðþætti. Spilunarþátturinn heldur áfram að spila og þú getur endurheimt listann úr biðröðsögu.</string>
+    <string name="brink_label_rows">Raðir</string>
+    <string name="brink_label_saved_at">Vistað á %1$s</string>
+    <string name="brink_label_saved_moments">%1$d vistuð augnablik</string>
+    <string name="brink_label_search_again">Leitaðu aftur</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s sekúndur</string>
+    <string name="brink_label_select_episodes">Veldu þætti</string>
+    <string name="brink_label_selected">%1$d valinn</string>
+    <string name="brink_label_share_podcasts">Deildu %1$d hlaðvörpum</string>
+    <string name="brink_label_show">Sýna</string>
+    <string name="brink_label_shuffle_up_next">Stokka næst</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streymir hljóði útgefanda beint. Þögn klipping og hljóðstyrksaukning eiga aðeins við á þessum síma.</string>
+    <string name="brink_label_sort">Raða</string>
+    <string name="brink_label_speaker_controls">Hátalarastýringar</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Hátalarar um þetta Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Stöðvaðu og haltu áfram í síma</string>
+    <string name="brink_label_stop_import">Hættu innflutningi</string>
+    <string name="brink_label_unhide">Sýna</string>
+    <string name="brink_label_use_mobile_data">Notaðu farsímagögn</string>
+    <string name="brink_library_add_shows">Breyttu möppunni til að velja hvaða podcast birtast hér.</string>
+    <string name="brink_library_add_suggested">Bæta við fyrirhuguðum möppum</string>
+    <string name="brink_library_badge_latest">Nýr þáttur</string>
+    <string name="brink_library_badge_unfinished">Ókláraðir þættir: %1$s</string>
+    <string name="brink_library_badge_unplayed">Óspilaðir þættir: %1$s</string>
+    <string name="brink_library_caught_up">Allir náðu</string>
+    <string name="brink_library_caught_up_detail">Þættir koma aftur þegar þeir eru með nýjan þátt.</string>
+    <string name="brink_library_compact_grid">Þétt rúðunet</string>
+    <string name="brink_library_create_all_folders">Búðu til allt %1$d</string>
+    <string name="brink_library_create_folder">Búa til möppu</string>
+    <string name="brink_library_create_group">Flokkaðu podcast sem þú hefur fylgst með í möppu.</string>
+    <string name="brink_library_default_view">Sjálfgefin útsýni</string>
+    <string name="brink_library_delete_named_folder">Eyða „%1$s“?</string>
+    <string name="brink_library_display_options">Valkostir podcast útlits, flokkunar og merkja</string>
+    <string name="brink_library_edit_folder">Breyta möppu</string>
+    <string name="brink_library_empty_folder">Engar sýningar í þessari möppu</string>
+    <string name="brink_library_find_follows">Finndu hlaðvörp til að byrja að byggja upp bókasafnið þitt.</string>
+    <string name="brink_library_folder_actions">Möppuaðgerðir</string>
+    <string name="brink_library_folder_selected_count">Sýnir · %1$d valin</string>
+    <string name="brink_library_hide_played">Fela spilaða þætti</string>
+    <string name="brink_library_large_grid">Stórt rúðunet</string>
+    <string name="brink_library_liked">Líkaði við</string>
+    <string name="brink_library_move_down">Færðu %1$s niður</string>
+    <string name="brink_library_move_to_top">Færðu %1$s efst</string>
+    <string name="brink_library_move_up">Færðu %1$s upp</string>
+    <string name="brink_library_no_folders">Engar möppur ennþá</string>
+    <string name="brink_library_no_follows">Engar sýningar fylgt eftir</string>
+    <string name="brink_library_no_matches">Engar samsvörun</string>
+    <string name="brink_library_no_suggestions">Engar tillögur um nýjar möppur</string>
+    <string name="brink_library_reorder_folders">Endurraða möppum</string>
+    <string name="brink_library_reorder_shows">Endurraða sýningum</string>
+    <string name="brink_library_search_empty">Engin sýning eða mappa sem fylgt er eftir samsvarar „%1$s“.</string>
+    <string name="brink_library_selected">Valið</string>
+    <string name="brink_library_share_shows">Deila sýningum</string>
+    <string name="brink_library_show_played">Sýna spilaða þætti</string>
+    <string name="brink_library_sort_by">Raða eftir</string>
+    <string name="brink_library_suggestions_empty">Tillögur birtast þegar óskráðar sýningar deila flokki.</string>
+    <string name="brink_library_your_podcasts">Podcastin þín</string>
+    <string name="brink_link_accounts">Tengdu Apple og Google reikninga</string>
+    <string name="brink_link_already_linked">Einn þessara reikninga er nú þegar með bókasafnstengil. Aftengdu þennan tengil áður en þú velur annan reikning.</string>
+    <string name="brink_link_apple_account">Apple reikningur</string>
+    <string name="brink_link_apple_signed_in">Skráður inn með Apple</string>
+    <string name="brink_link_checking_apple">Athugar Apple innskráningu...</string>
+    <string name="brink_link_disconnect">Aftengdu bókasafnstengil</string>
+    <string name="brink_link_disconnect_detail">Android og iPhone hætta að deila breytingum. Vistuð bókasöfn þín og afrit eru tiltæk.</string>
+    <string name="brink_link_open_iphone">Reikningar tengdir. Á iPhone, opnaðu Brink reikningsstillingar og veldu Sync with Android.</string>
+    <string name="brink_link_sign_in_both">Skráðu þig inn með Google og Apple til að deila Brink bókasafninu þínu með iPhone.</string>
+    <string name="brink_link_title">Samstilla við iPhone</string>
+    <string name="brink_link_unavailable">Brink gat ekki athugað bókasafnstengilinn þinn. Reyndu aftur þegar þú ert nettengdur.</string>
+    <string name="brink_link_verify_apple">Athugaðu Apple innskráningu</string>
+    <string name="brink_local_network_allow">Leyfa aðgang að staðarneti</string>
+    <string name="brink_local_network_description">Tengstu við Sonos hátalara og hlaðvarp sem hýst er á Wi-Fi þínum.</string>
+    <string name="brink_nav_inbox">Innhólf</string>
+    <string name="brink_notification_refresh_channel">Podcast endurnýjun</string>
+    <string name="brink_notification_refresh_progress">%1$d af %2$d sýningum</string>
+    <string name="brink_notification_refreshing">Hressandi podcast</string>
+    <string name="brink_notification_reminder_body">Podcastin þín og Up Next eru tilbúin þegar þú ert það.</string>
+    <string name="brink_notification_reminder_channel">Áminningar um hlustun</string>
+    <string name="brink_notification_reminder_title">Kominn tími á góða hlustun</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Hætta við</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink fann ekki nóg af sýningum. Tengdu aftur til að reyna aftur.</string>
+    <string name="brink_onboarding_choose">Hladdu upp OPML skrá</string>
+    <string name="brink_onboarding_choose_different">Veldu aðra skrá</string>
+    <string name="brink_onboarding_clear_search">Hreinsa leit</string>
+    <string name="brink_onboarding_continue_empty">Haltu áfram án þess að fylgja</string>
+    <string name="brink_onboarding_continue_library">Haltu áfram með núverandi bókasafn</string>
+    <string name="brink_onboarding_dismiss">Segja frá</string>
+    <string name="brink_onboarding_done">Búið</string>
+    <string name="brink_onboarding_error">Eitthvað fór úrskeiðis. Reyndu aftur.</string>
+    <string name="brink_onboarding_following">Á eftir</string>
+    <string name="brink_onboarding_google">Haltu áfram með Google</string>
+    <string name="brink_onboarding_guest">Haltu áfram sem gestur</string>
+    <string name="brink_onboarding_import_action">Innflutningur</string>
+    <string name="brink_onboarding_import_detail">Komdu með hlaðvörp sem þú fylgist nú þegar með frá Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d af %2$d athugað</string>
+    <string name="brink_onboarding_import_skip">Slepptu í bili</string>
+    <string name="brink_onboarding_import_summary">%1$d fylgt · %2$d þegar fylgt · %3$d ekki tiltækt</string>
+    <string name="brink_onboarding_import_title">Komdu með þættina þína til Brink</string>
+    <string name="brink_onboarding_importing">Flytur inn hlaðvarp...</string>
+    <string name="brink_onboarding_intro_detail">Brink hjálpar þér að hlusta betur, vista mikilvæg augnablik með glósum og uppgötva hvað þú átt að spila næst út frá áhugamálum þínum.</string>
+    <string name="brink_onboarding_intro_title">Podcast, allt á einum stað.</string>
+    <string name="brink_onboarding_no_feeds_saved">Ekki var hægt að fylgjast með sumum hlaðvörpum. Reyndu aftur eða veldu aðra þætti.</string>
+    <string name="brink_onboarding_opml_card_detail">Veldu áskriftarskrá sem flutt er út úr Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Hvernig fæ ég OPML skrá?</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML skrá kemur með sýningar sem þú hefur fylgt eftir. Spilaðir þættir og hlustunarstaða ganga ekki yfir.</string>
+    <string name="brink_onboarding_opml_help_title">Flytja út OPML skrá</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Pikkaðu á Flytja inn og flytja út OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Opnaðu Pocket Casts og pikkaðu á Snið.</string>
+    <string name="brink_onboarding_pocket_return">Farðu aftur í Brink og pikkaðu á Hladdu upp OPML skrá.</string>
+    <string name="brink_onboarding_pocket_save">Veldu Vista skrá og haltu OPML skránni í tækinu þínu.</string>
+    <string name="brink_onboarding_pocket_settings">Bankaðu á Stillingar gír.</string>
+    <string name="brink_onboarding_reading">Les áskriftir…</string>
+    <string name="brink_onboarding_replay_detail">Veldu áhugamál þín og finndu ný podcast til að fylgjast með.</string>
+    <string name="brink_onboarding_results">Leitarniðurstöður</string>
+    <string name="brink_onboarding_retry">Reyndu aftur</string>
+    <string name="brink_onboarding_return_to_picks">Aftur í hlaðvarpsval</string>
+    <string name="brink_onboarding_review">Skoðaðu áskriftir</string>
+    <string name="brink_onboarding_saving">Vistar val þitt…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Finndu sýningar úr skjámyndum af Pocket Casts bókasafninu þínu.</string>
+    <string name="brink_onboarding_screenshot_choose">Veldu skjámyndir</string>
+    <string name="brink_onboarding_screenshot_choose_again">Veldu mismunandi skjámyndir</string>
+    <string name="brink_onboarding_screenshot_heading">Flytja inn frá skjámyndum</string>
+    <string name="brink_onboarding_screenshot_instructions">Veldu skjámyndir af Pocket Casts bókasafninu þínu. Brink flettir upp sýningartitlunum sem það getur lesið.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Engar sýningar passa saman. Prófaðu skjámyndir þar sem öll sýningarnöfnin eru sýnileg.</string>
+    <string name="brink_onboarding_screenshot_read_as">Lesa sem %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink gat ekki lesið þessar skjámyndir. Veldu aðrar myndir og reyndu aftur.</string>
+    <string name="brink_onboarding_screenshot_review">Farið yfir leiki</string>
+    <string name="brink_onboarding_screenshot_review_detail">Veldu þættina sem þú vilt fylgjast með.</string>
+    <string name="brink_onboarding_screenshot_scanning">Er að leita að nöfnum podcasts…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Í Pocket Casts, opnaðu Podcast, pikkaðu á þriggja punkta valmyndina og veldu síðan Listi undir Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Haltu sýningarnöfnum að fullu sýnileg. Þú getur valið allt að 10 skjámyndir.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink les myndirnar á þessu tæki og notar líklega sýningarnöfn fyrir möppuleitina.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Farðu yfir leiki og veldu hvaða sýningar á að fylgja.</string>
+    <string name="brink_onboarding_screenshot_title">Hladdu upp skjámyndum</string>
+    <string name="brink_onboarding_screenshot_unavailable">Podcast leit er ekki tiltæk. Tengdu aftur og reyndu aftur.</string>
+    <string name="brink_onboarding_search">Leitaðu að hlaðvörpum</string>
+    <string name="brink_onboarding_search_empty">Engin hlaðvörp fundust. Prófaðu aðra leit.</string>
+    <string name="brink_onboarding_see_all">Sjá allt</string>
+    <string name="brink_onboarding_setup">Að setja upp podcastin þín</string>
+    <string name="brink_onboarding_signing_in">Skráir sig inn...</string>
+    <string name="brink_onboarding_start">Byrjaðu að hlusta</string>
+    <string name="brink_onboarding_suggestions">Veldu podcast til að fylgjast með</string>
+    <string name="brink_onboarding_suggestions_detail">Fylgstu með nokkrum sýningum til að byrja. Fóðrið þitt vex í kringum þá.</string>
+    <string name="brink_onboarding_tap_to_continue">Pikkaðu hvar sem er til að halda áfram</string>
+    <string name="brink_onboarding_top_chart">Efst í %1$s</string>
+    <string name="brink_onboarding_topics">Veldu það sem þú elskar</string>
+    <string name="brink_onboarding_topics_detail">Pikkaðu á efnin sem hljóma eins og þú. Brink heldur áfram að læra á meðan þú hlustar.</string>
+    <string name="brink_open_show">Opin sýning</string>
+    <string name="brink_playback_audio">Hraði &amp; hljóð</string>
+    <string name="brink_playback_autoplay">Haltu áfram að spila eftir Up Next</string>
+    <string name="brink_playback_custom_audio">Sérsníddu hraða og hljóð</string>
+    <string name="brink_playback_custom_skip">Sérsníddu sleppa hnappa</string>
+    <string name="brink_playback_defaults_summary">Notað af hlaðvörpum sem fylgja sjálfgefnum forritum.</string>
+    <string name="brink_playback_episode_boundaries">Innan hvers þáttar</string>
+    <string name="brink_playback_interruptions">Truflanir</string>
+    <string name="brink_playback_notifications">Þegar tilkynning spilar</string>
+    <string name="brink_playback_player_display">Spilaraskjár</string>
+    <string name="brink_playback_podcast_scope">Þetta podcast</string>
+    <string name="brink_playback_resume">Spóla til baka eftir hlé</string>
+    <string name="brink_playback_resume_help">Spilaðu smá hljóð eftir að þú hefur verið í bið í 5 mínútur eða lengur.</string>
+    <string name="brink_playback_resume_rewind">Spóla til baka þegar haldið er áfram</string>
+    <string name="brink_playback_seconds">%1$d sek</string>
+    <string name="brink_playback_start_resume">Byrja &amp; halda áfram</string>
+    <string name="brink_playback_using_audio_defaults">Notar hraða appsins, þagnarklippingu og radduppörvun.</string>
+    <string name="brink_playback_using_skip_defaults">Sjálfgefið forrit: aftur %1$d sek, áfram %2$d sek.</string>
+    <string name="brink_player_classic">Klassískt</string>
+    <string name="brink_player_classic_description">Fljótandi smáspilari fyrir ofan siglingastikuna.</string>
+    <string name="brink_player_episode_notes">Athugasemdir um þátt</string>
+    <string name="brink_player_episode_video">Þáttur myndband</string>
+    <string name="brink_player_move_earlier">Færa %1$s fyrr</string>
+    <string name="brink_player_move_later">Færa %1$s síðar</string>
+    <string name="brink_player_move_to_top_of_more">Færðu %1$s efst á Meira</string>
+    <string name="brink_player_position">Afspilunarstaða</string>
+    <string name="brink_player_prioritize_more_actions">Forgangsraða Fleiri aðgerðum</string>
+    <string name="brink_player_prioritize_more_actions_hint">Veldu hvaða flýtileiðir birtast fyrst í Meira.</string>
+    <string name="brink_player_speed_description">Spilunarhraði, %1$s sinnum</string>
+    <string name="brink_player_strip">Player Strip</string>
+    <string name="brink_player_strip_description">Fengið fyrir neðan siglingastikuna í þéttum andlitsmyndum.</string>
+    <string name="brink_podcast_settings_alerts">Viðvaranir um nýja þætti</string>
+    <string name="brink_podcast_settings_archive_rules">Hvaða þætti á að geyma</string>
+    <string name="brink_podcast_settings_archive_summary">Fela spilaða eða eldri þætti</string>
+    <string name="brink_podcast_settings_custom_list">Sérsníddu þáttalista</string>
+    <string name="brink_podcast_settings_display_summary">Raða og flokka þætti</string>
+    <string name="brink_podcast_settings_downloads_summary">Sjálfvirk niðurhal og þáttatakmörk</string>
+    <string name="brink_podcast_settings_episode_list">Þáttalisti</string>
+    <string name="brink_podcast_settings_list_defaults">Sjálfgefið forrit: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Bæta við podcast flýtileið</string>
+    <string name="brink_podcast_settings_pin_summary">Opnaðu þetta hlaðvarp frá heimaskjánum þínum</string>
+    <string name="brink_podcast_settings_playback_summary">Hraði, hljóð og yfirferð</string>
+    <string name="brink_podcast_settings_playlists_summary">Settu þetta hlaðvarp með í snjallspilunarlistum</string>
+    <string name="brink_podcast_settings_priority">Forgangsraðaðu á Home</string>
+    <string name="brink_podcast_settings_queue_summary">Bættu nýjum þáttum við Up Next</string>
+    <string name="brink_podcast_settings_sort_group">Flokkun og flokkun</string>
+    <string name="brink_podcast_settings_title">Podcast stillingar</string>
+    <string name="brink_preview_show">Forsýning</string>
+    <string name="brink_profile_choose_photo">Veldu mynd</string>
+    <string name="brink_profile_edit_photo">Breyta prófílmynd</string>
+    <string name="brink_profile_listened_for">Þú hefur hlustað eftir</string>
+    <string name="brink_profile_photo_failed">Ekki var hægt að vista prófílmyndina þína. Reyndu aftur með mynd úr safninu þínu.</string>
+    <string name="brink_profile_photo_picker_failed">Myndavalið gat ekki opnað. Reyndu aftur.</string>
+    <string name="brink_profile_remove_photo">Fjarlægja mynd</string>
+    <string name="brink_profile_system_notifications">Kerfistilkynningar</string>
+    <string name="brink_profile_theme">Ljós og dökk stilling</string>
+    <string name="brink_profile_view_stats">Skoða hlustunartölfræði</string>
+    <string name="brink_publisher_ad_skip">Slepptu útgefandamerktri auglýsingu</string>
+    <string name="brink_publisher_ad_undo">Afturkalla auglýsingasleppingu</string>
+    <string name="brink_queue_hide_search">Fela leit</string>
+    <string name="brink_queue_history_add_missing">Bæta við þáttum sem vantar</string>
+    <string name="brink_queue_history_replace">Skipta út Næst</string>
+    <string name="brink_queue_history_replace_description">Vistuðu þættirnir koma í stað biðþáttanna. Þátturinn þinn sem spilar er áfram þar sem hann er.</string>
+    <string name="brink_queue_history_replace_title">Skipta um upp næstu biðröð?</string>
+    <string name="brink_queue_open_inbox">Opnaðu Inbox</string>
+    <string name="brink_queue_play_time">Spila · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s fór</string>
+    <string name="brink_queue_search">Leitaðu næst</string>
+    <string name="brink_queue_search_count">%1$d af %2$d þáttum passa saman</string>
+    <string name="brink_queue_search_failed">Ekki var hægt að leita í Up Next</string>
+    <string name="brink_queue_search_hint">Sýning, þáttur eða athugasemd</string>
+    <string name="brink_queue_searching">Leitar næst…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s þekkt</string>
+    <string name="brink_queue_time_left">%1$s · %2$s eftir</string>
+    <string name="brink_search_bookmarks">Leitaðu að bókamerkjum</string>
+    <string name="brink_search_collection">Leita að þáttum</string>
+    <string name="brink_search_downloads">Leitaðu að niðurhali</string>
+    <string name="brink_search_languages">Leitaðu að tungumálum</string>
+    <string name="brink_search_settings">Leitarstillingar</string>
+    <string name="brink_select_shown">Veldu sýnt</string>
+    <string name="brink_settings_home_sections">Heimadeildir</string>
+    <string name="brink_settings_update_preferences">Uppfærðu kjörstillingar</string>
+    <string name="brink_show_listened">%1$s af %2$s hlustuðu</string>
+    <string name="brink_show_listened_unknown_duration">%1$s hlustaði</string>
+    <string name="brink_sleep_timer_notification">Brink svefnmælir</string>
+    <string name="brink_sleep_timer_remaining">Tími sem eftir er</string>
+    <string name="brink_stats_all_time">Alla tíð</string>
+    <string name="brink_stats_load_failed">Ekki tókst að hlaða hlustunartölfræði.</string>
+    <string name="brink_stats_since">Síðan %1$s</string>
+    <string name="brink_stats_this_year">Í ár</string>
+    <string name="brink_strip_loading">Hleður spilun</string>
+    <string name="brink_strip_more_actions">Fleiri spilunaraðgerðir</string>
+    <string name="brink_strip_open_player">Opinn leikmaður fyrir %1$s</string>
+    <string name="brink_strip_skip_back">Til baka %1$d sekúndur</string>
+    <string name="brink_strip_skip_forward">Áfram %1$d sekúndur</string>
+    <string name="brink_strip_timer_off">Slökkt á tímamæli</string>
+    <string name="brink_strip_timer_on">Kveikt á tímamælir</string>
+    <string name="brink_sync_checking">Athugar Google Drive fyrir bókasafnið þitt...</string>
+    <string name="brink_sync_continue_offline">Haltu áfram á meðan samstilling er í bið</string>
+    <string name="brink_sync_failed">Google samstillingu gat ekki lokið. Staðbundið bókasafn þitt er vistað í þessum síma.</string>
+    <string name="brink_sync_no_backup">Það er ekkert vistað bókasafn á þessum Google reikningi ennþá</string>
+    <string name="brink_sync_now">Samstilltu núna</string>
+    <string name="brink_sync_off">Slökkt er á Google bókasafnssamstillingu</string>
+    <string name="brink_sync_reconnect">Skráðu þig inn aftur til að halda Google samstillingu áfram</string>
+    <string name="brink_sync_restored">Bókasafn endurreist frá Google Drive</string>
+    <string name="brink_sync_saved">Bókasafn samstillt</string>
+    <string name="brink_sync_title">Google bókasafn samstilling</string>
+    <string name="brink_sync_waiting">Það eru breytingar sem bíða samstillingar</string>
+    <string name="brink_sync_wifi">Bíður eftir að Wi-Fi samstillir bókasafnið þitt</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 dögum síðan</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Safn af þínu eigin</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Hljóðlát tilkynning á meðan Brink skoðar podcast. Krefst þess að tilkynningar séu leyfðar.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Sýning getur verið í einni möppu.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Um</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Taktu tillit til spilunarhraða á þeim tíma sem eftir er</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Aðgerðir</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Bættu við bókamerki til að fara aftur í nákvæman tímastimpil eða vista athugasemd.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Bættu þáttum við Up Next úr valmyndum þeirra.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Bættu við framtíðarútgáfum frá völdum podcastum. Núverandi þáttum er ekki bætt við þegar þú virkjar reglu.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Bættu innfluttum skrám við Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Bættu við nýjum þáttum</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Bættu spilunarstýringum og beinum leiðum við bókasafnið þitt.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Bættu sýningu við heimaskjáinn</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Bæta við endann á Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Bæta við spilunarlista</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Bæta við biðröð</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Stilltu tímann sem eftir er</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Ítarlegri</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Eftir 24 klst. Geymir handvirk afrit, líkar við, bókamerki og Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Eftir 24 klst. Geymir handvirkt niðurhal, líkar við, bókamerki og þætti í Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Allt</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Allar sýningar fylgdu</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Öll podcast</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Leyfa sjálfvirkri geymslu að innihalda þætti sem þér líkaði við</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Leyfa reglur um niðurhal í bakgrunni</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Notarðu nú þegar Brink? Endurheimtu bókasafnið þitt</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Endurstilltu einnig sérsniðnar þáttalistastillingar þegar þú breytir sjálfgefnum</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Sýndu alltaf Up Next í dökkum litum</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Autt úrval inniheldur allar sýningar sem fylgt er eftir.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Valfrjáls áminning í þessum síma; Android rafhlöðustýringar geta seinkað afhendingu.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Hvaða mappa sem er</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">App táknmynd</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Tungumál apps</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">App útgáfa, tæki, stillingar og nýleg forritaskrá. Engin hlaðvörp eða hlustunarferill.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Útlit</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Notað á hlaðvörp án sérsniðna stillinga</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Gildir um sjálfvirkt niðurhal</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Á við um nýtt handvirkt niðurhal</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Á við um fjölmiðlatilkynningu, lásskjá og Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Sækja um</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Notaðu breytingar á</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Sækja um núverandi podcast</string>
+    <string name="brink_ui_archive_534112" formatted="false">Geymdu…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Skjalasafn</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Settu alla spilaða þætti í geymslu...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Skjalasafn og varðveisla</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Geymsluþátt?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Skjalasafn felur þætti og fjarlægir afrit án nettengingar. Hlustunarsaga og vistuð augnablik eru áfram.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Geymdu óvirka þætti í geymslu</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Skjalasafn spilaðir þættir</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Þættir í geymslu eru faldir í straumnum þínum. Ótengd afrit og biðröðfærslur eru fjarlægðar; hlustunarferill, líkar og bókamerki haldast vistuð.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Geymir spilunarþáttinn í geymslu og spilar næsta</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Raða sérsniðinni röð…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Listaverk og spilunarstýringar</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Listaverk á lásskjá</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Spyrðu áður en þú spilar þátt sem er ekki niðurhalaður</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Hljóð- og myndinnskot eru gerð í þessum síma og geta tekið smá stund fyrir streymda þætti.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Hljóðbrellur</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Hljóð dofnar varlega á síðustu fimm sekúndunum.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Takmörk fyrir sjálfvirkt bæta við</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Sjálfvirk skjalasafn</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Sjálfvirk niðurhal</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Sjálfvirk skjalasafn geymir núverandi þátt, Up Next og bókamerki. Endurheimtir þættir eru verndaðir gegn þáttatakmörkunum.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Sjálfvirk afritun notar ómælda tengingu</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Sjálfvirk afritun mun hætta. Núverandi afrit af skýinu þínu og staðbundnu bókasafni verður haldið.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Sjálfvirk niðurhalsmörk á hverja sýningu</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Sjálfvirk niðurhal</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Sjálfvirk niðurhal aðeins á Wi-Fi</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Sjálfvirk afrit af Drive stöðvast í þessum síma. Bókasafnið þitt hér og afritin þín í Google Drive eru geymd.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Sjálfvirk niðurhal lagalista</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Ekki tókst að hlaða sjálfvirkar biðröðstillingar.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Sjálfvirkar reglur halda núverandi þætti, Up Next og bókamerkjum. Þættir sem líkar við eru geymdir nema virkjað sé hér að ofan. Að taka úr geymslu endurheimtir sýnileika án þess að hlaða niður aftur.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Sjálfvirkt upp næst</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Sjálfvirk Up Next podcast</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Sjálfvirk vinna bíður eftir fullnægjandi rafhlöðu og geymslu. Android getur tafið það. Straumskyndiminni er tímabundið; notaðu Niðurhal til að vista eintak án nettengingar.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Fylgstu sjálfkrafa með hlaðvarpi þegar þú spilar einn af þáttum þess</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Sjálfvirk spilun</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Tiltækar útgáfur frá þáttum sem þú fylgist með.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Til baka</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Aftur í spilara</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Aftur í spilunarlista</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Aftur í biðröðsögu</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Til baka í stillingar</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Til baka í Stillingar</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Aftur í velkominn</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Afritaðu sjálfkrafa</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Afritaðu núna</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Merki</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">háttatími</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Stýringar fyrir háttatíma eru ekki tiltækar á meðan safnið þitt er að hlaðast eða endurheimta.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Bókamerkja staðfestingarhljóð</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Bókamerkja athugasemd</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Bókamerki</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink sækir hvern vistaðan þátt aftur á nýja staðinn og fjarlægir gamla eintakið. Þættir streyma þangað til nýja eintakinu þeirra lýkur.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink fyrir Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink hefur enga reikninga, auglýsingar, greiningar eða rakningar. Bókasafnið þitt, hlustunarferill og tölfræði eru áfram í þessum síma;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink helst svart, hvítt og grátt; listaverk gefa litinn.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink vefsíða</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Skyndiminni allan þáttinn meðan á streymi stendur</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Hætta við</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Hætta við þætti</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Skjátexti (valfrjálst)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kort og myndbandssnið</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kort, QR eða klemmu</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Breyta tímamæli</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Breytingar eiga við um þetta hlaðvarp</string>
+    <string name="brink_ui_chapters_983137" formatted="false">kaflar</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Leitaðu að nýjum þáttum fyrir viðvaranir, sjálfvirka Up Next og niðurhal. Að opna sýningu endurnærir hana alltaf.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Veldu Brink Android öryggisafrit</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Veldu safn úr bókasafni.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Veldu nýja lengd eða lok</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Veldu forstillingu eða stilltu sérsniðna niðurtalningu.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Veldu möppu</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Veldu hvernig háttatími byrjar aftur.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Veldu hversu langt leikmaður hoppar fram og til baka.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Veldu millibil fyrir þetta hlaðvarp</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Veldu OPML skrá</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Veldu podcast</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Veldu flýtileiðir og röð þeirra. Aðrir halda sig undir Meira.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Veldu sýningar</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Veldu þætti úr sýningarstillingum þeirra. Núverandi niðurhal er haldið þegar þessi mörk breytast.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Veldu aðalröðunarhnappinn og strjúktu fyrstu röðina. Augljósar aðgerðir í spilun og biðröð eru áfram í Meira.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Veldu hljóð og titring nýja þáttarins í stillingum Android</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Veldu efni til að sérsníða uppgötvun</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Veldu allt að 100 podcast. Viðtakendur geta flutt inn þessa OPML skrá; það inniheldur straumtengla og engan hlustunarferil.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Veldu allt að þrjá hnappa á tilkynningum um nýjan þátt.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Veldu hvar framtíðarútgáfur frá þessu podcasti birtast.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Veldu hvaða snjallspilunarlistar innihalda þætti úr þessum þætti.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Hreinsaðu upp spilað sjálfvirkt niðurhal</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Hreinsa</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Hreinsaðu allt</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Hreinsaðu skyndiminni listaverka</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Hreinsaðu bókamerkjaleit</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Hreinsa sögu</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Hreinsaðu biðröðsögu</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Hreinsa biðraðarferil?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Hreinsa nýlegar leitir?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Hreinsa leit</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Hreinsaðu skyndiminni fyrir streymi</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Hreinsa afritsleit</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Hreinsa upp næst</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Hreinsa upp næst?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Lokaðu bókamerkjum</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Náinn leikmaður</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Lokaðu leit</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Lokaðu vali</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Lokaðu sýna bókamerki</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Litur</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Fyrirferðarlítil spilagræja</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Tengdu Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Halda áfram</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Haltu áfram að hlusta</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Haltu áfram núverandi þætti þínum</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Stöðug spilun</string>
+    <string name="brink_ui_create_475949" formatted="false">Búa til</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Búðu til möppu í Library fyrst.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Búðu til handvirkan lagalista í bókasafni fyrst.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Búa til og bæta við</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Búðu til bút</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Núverandi kafli</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Núverandi þáttur</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Núverandi tímamælir</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Sérsniðnar fjölmiðlaaðgerðir</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Sérsniðin röð</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Sérsniðin spilun</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Sérsniðin sleppt bil</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Dagleg hlustunaráminning</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Um það bil 15 mínútum eftir breytingar, auk daglega, þegar Android leyfir bakgrunnsvinnu</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Next</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Gagnanotkun</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Eyða niðurhali með hlustunarstöðu</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Eyða niðurhalum sem eru</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Eyða</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Eyða skrám eftir að hafa spilað</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Eyða möppu</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Eyða þessari skrá?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Tungumál tækisins</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Aftengjast</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Aftengdu Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Aftengja Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Uppgötvaðu og leitaðu svæði</string>
+    <string name="brink_ui_display_34e108" formatted="false">Skjár</string>
+    <string name="brink_ui_done_11a676" formatted="false">Búið</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Sækja allt…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Sækja</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Sæktu nýjasta þáttinn þegar þú fylgist með</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Takmörk niðurhals</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Sækja nýja þætti</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Sækja núna · leyfa farsímagögn</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Sækja lagalista sjálfkrafa</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Hlaða niður hlaðvarpi og listaverkum aftur</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Sækja Up Next sjálfkrafa</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Sækja Up Next</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Sækja þegar þú fylgist með</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Niðurhal</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Niðurhal á farsímagögnum</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Sækja flýtileið</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Lengd</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Lengdarpantanir taka til tíma sem þegar hefur verið hlustað á.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Breyta nafni</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Ljúka spilun</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Aðgerðir þátta</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Þáttur og kaflalok</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Upplýsingar um þátt</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Takmörk þátta</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Tengill á þátt</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Þáttalistar</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Athugasemdir um þátt</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Ekki tókst að hlaða þáttarglósur. Vistað bókasafn þitt er óbreytt.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Hnappur fyrir þáttaröð</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Þáttur ekki tiltækur</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Þáttur er ekki tiltækur á þessu safni. Tímastimpillinn þinn og athugasemd eru geymd.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Þættir</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Þættir úr öllum podcastum</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Þættir uppfærast sjálfkrafa þegar safnið þitt breytist.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Stækkaðu spilarann ​​þegar þú velur þátt</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Útflutningur og öryggisafrit</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Flytja út öryggisafrit</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Endurgjöf</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Finndu val, spilun og vistuðum augnablikum</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Skráarathugun</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Finndu podcast sem fylgt er eftir</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Finndu fullgerðar skrár og endurheimtu tengla án nettengingar</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Finndu í afriti</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Finndu podcast</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Finnur fullgerðar netvarpsskrár og endurheimtir tengla án nettengingar. Hljóð er haldið á þessu tæki; ekkert er hlaðið niður eða eytt.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Ljúktu við þennan þátt og spilaðu þann næsta í Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Laga niðurhal</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Nafn möppu</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Möppur</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Fylgstu með</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Fylgdu hlaðvarpi til að sjá útgáfur þess í pósthólfinu þínu.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Fylgdu sýningu til að bæta henni við þessa möppu.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Fylgstu með RSS straumi</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Fylgstu með hverju netvarpi í útfluttri áskriftarskrá</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Fylgstu með spilun</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Fylgstu með sýningum sem þú spilar</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Sýningar sem þú hefur fylgst með, líkar við, Up Next, lagalista, bókamerki, framvindu hlustunar, prófíl og óskir. Hljóð niðurhal og innfluttar hljóðskrár verða áfram í símanum þínum. Afrit eru einkaforritsgögn í Google Drive; þeir samstilla ekki við iCloud eða sameina breytingar á milli tækja.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Á eftir</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Fáðu tilkynningu þegar þessi þáttur gefur út þátt</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Farðu á sýningu</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive öryggisafrit og flytjanlegar endurheimtarskrár</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Hópþættir</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Óskráðir þættir hópa sem deila flokki. Ekkert breytist fyrr en þú býrð til möppu.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Leiðbeiningar og tengiliðaupplýsingar</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Happísk endurgjöf</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Áttu í vandræðum?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Stjórntæki fyrir heyrnartól</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Hjálp</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Hjálp á vefnum</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Fela tilkynningu þegar hlé er gert</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Fela valda þætti, fjarlægðu ónettengda afrit þeirra og fjarlægðu þá úr Up Next. Núverandi þáttur er geymdur. Líkar við, bókamerki og hlustunarferill eru vistaðir. Afskráning hleður ekki niður aftur.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Fela þennan þátt og fjarlægja niðurhal hans og bíður Up Next færslu. Hlustunarstaða, líkar og bókamerki haldast vistuð. Núverandi þáttur er geymdur.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Fela þennan þátt, fjarlægðu ónettengda eintak hans og fjarlægðu hann úr Up Next. Núverandi þáttur er geymdur. Líkar við, bókamerki og hlustunarferill eru vistaðir.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Saga</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Heim</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Heimaskjár</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Hvernig Brink meðhöndlar upplýsingarnar þínar</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Innflutningur</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Flytja inn hljóð</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Flytja inn úr öðru forriti</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Flytja inn OPML skrá</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Flytja inn OPML af tengli</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Flytja inn podcast lista</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Flytja inn podcast</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Í vinnslu</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Láttu geymda þætti fylgja með</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Settu geymda þætti með í þáttalista hvers þáttar sjálfgefið</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Láttu þætti sem líkar við</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Hafa spilaða þætti með þegar þú skoðar þætti þáttar í Android Auto eða Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Erfa sjálfgefna röðun og flokkun</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Greindur spilun að nýju</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Áhugamál</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro og ferilskrá</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Geymdu afrit af núverandi þætti og Up Next sem lagalista. Up Next sjálft breytist ekki.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Geymdu afrit af skrá</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Geymdu nýjustu þættina</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Haltu skjánum vakandi</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Haltu hlustunarstöðu þessa þáttar</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Haltu þessu augnabliki</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Hafðu bókasafnið þitt með þér</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Síðustu 30 dagar</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Síðasta árangursríka öryggisafrit</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Skipulag</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Skildu eftir umsögn á Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Leyfðu einhverjum að skanna þennan þátt</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Afritun bókasafns</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Bókasafn</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Leyfi og tilkynningar fyrir opinn hugbúnað innifalinn í Brink. Meðfylgjandi frumskrár eru fáanlegar hér að neðan.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Leyfi og heimildaviðurkenningar</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Eins og valið</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Aðeins þættir sem líkaði við</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Hámark á hverja sýningu</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Nafn lista</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Hlustaðu á nokkra þætti og helstu þættirnir þínir munu birtast hér.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Hlustaði</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Áminningartími hlustunar</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Hlustunartími inniheldur hlustunarferil þessa síma. Sparnaður tími er talinn frá því tölfræði byrjaði. Tölfræði er ekki hluti af afritum.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Hlustunartölur, sparaður tími og árleg samantekt þín byrja aftur frá núlli. Hlustunarsaga er geymd.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Hlaða inn fleiri hlaðvörpum</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Hleður kafla...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Hleður uppskrift útgefanda...</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Búðu til lagalista í höndunum eða notaðu reglur til að halda honum uppfærðum.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Gerðu hljóðlátar raddir auðveldari að heyra</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Gerðu hljóðlátari raddir auðveldari að heyra</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Stjórna niðurhali</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Handvirk hreinsun</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Handvirkt niðurhal notar farsímagagnastillinguna hér að ofan</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Handvirkt niðurhal notar farsímagagnastillinguna í Geymsla og gagnanotkun</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Merktu sem spilað</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark lék</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Merki óspilað</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Hámark mínútur</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Aðgerðarskipun fjölmiðla</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Mínútur</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Fleiri aðgerðir</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Meira</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Meira pláss fyrir upplýsingar um þætti</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Flest netvarpsforrit geta flutt út OPML skrá sem sýnir þættina sem þú fylgist með. Brink fylgist með hverri sýningu í henni.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Færa</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Færðu fyrr</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Færa núverandi niðurhal</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Flyttu síðar</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Færa birtist upp eða niður. Nýjar sýningar bætast við í lokin.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Ef sýning er flutt hingað er hún fjarlægð úr fyrri möppu.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Nafn</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Efni 3 Tjáandi · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Aðgerðir í nýjum þætti</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nýir þættir</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Ný mappa</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Nýr lagalisti</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Nýjar útgáfur</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Nýrri</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Nýlega innflutt hljóð bætist við enda biðröðarinnar</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Fréttir og hjálp</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Næsta hnappur</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Næsti þáttur</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Engir kaflar veittir</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Engir þættir passa saman.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Engin samsvarandi bókamerki</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Enginn samsvarandi texti</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Ekkert afrit útgefanda</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Engar biðröðbreytingar vistaðar ennþá</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Ekkert læsilegt afrit</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Engar niðurstöður</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Engin</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ekki núna</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Ekkert hérna ennþá</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Tilkynningar</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Tilkynningar og fjölmiðlastýringar</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Nú spilar</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">af því að hlusta</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Slökkt heldur niðurhali á þáttum sem þér líkaði við</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Hlustun án nettengingar</string>
+    <string name="brink_ui_older_03281c" formatted="false">Eldri</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Niðurstöður á netinu ekki tiltækar</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Aðeins á Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Fjarlægir aðeins vistaðar skyndimyndir; Núverandi biðröð þín helst óbreytt.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Aðeins meðan á hleðslu stendur</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Opna þætti sem vistaðir eru á þessu tæki</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Opna bókasafn</string>
+    <string name="brink_ui_open_player" formatted="false">Opinn leikmaður</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Opnaðu spilarann ​​þegar spilun hefst</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Opinn uppspretta leyfi</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Opnaðu næst</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Opnar þáttur…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Opnar á þessari stundu í Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Valfrjálst. Brink hefur enga netþjóna: reikningurinn þinn verður áfram á þessum síma og afrit fara aðeins í einkamöppu á Drive.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Panta</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Límdu veffang sem þjónar OPML skrá</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Gera hlé</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Sérsníða aftur</string>
+    <string name="brink_ui_play_436e61" formatted="false">Spila</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Spilaðu stuttan tón þegar bókamerki heyrnartóla er vistað</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Spila þátt</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Spila síðast</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Spilaðu nýjasta</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Spila næst</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Spilaðu yfir tilkynningar</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Spilaðu næst á smell</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Spila myndband sem hljóð</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Spilun</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Spilun breytt. Reyndu að opna þessar aðgerðir aftur.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Spilun, niðurhal og óskir</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Spilunarvandamál</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Spilunarstillingar eru ekki tiltækar á meðan safnið þitt er að hlaðast eða endurheimta.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Spilunarstillingar</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Spilunarhraði</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Spilun stöðvast sjálfkrafa þegar þessum tímamæli lýkur.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Spilað</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Leikmaður</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Flýtivísar leikmanna</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Nafn lagalista</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Lagalistar</string>
+    <string name="brink_ui_podcast_show" formatted="false">Podcast þáttur</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Frekar þetta podcast í Home hringekjunni</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Forskoðun</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Fyrri og næsta takkar á heyrnartólum, bílum og Bluetooth tækjum</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Fyrri og næstu skipanir eiga við um hvert netvarp, þar með talið Bluetooth tæki.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Fyrri hnappur</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Forgangsraða leita nákvæmni</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Forgangssýning</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Persónuvernd</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Persónuverndarstefna</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Prófíll</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Útgefandatengil og Brink tengill</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Net útgefenda</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR kóða</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Biðröð saga</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Ekki tókst að hlaða biðröðsögu. Núverandi biðröð þín er óbreytt.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Röð röð</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Verð Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Nýlegar breytingar</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Nýlegar leitir</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Mælt er með af þessari sýningu</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Taktu upp nákvæma hlustunartölfræði</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Upptaka</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Endurheimtu fyrra bókasafn</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Endurnýja</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Endurnýjaðu öll listaverk</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Endurnýjaðu núna</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Endurnýjaðu podcast í bakgrunni</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Fríska sýning</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Frískar sýningar</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Endurnýjaðu til að athuga með vistuð Brink söfn á þessum reikningi.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Áminningartími</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Fjarlægðu niðurhal</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Fjarlægja niðurhal...</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Fjarlægðu alla biðþætti. Spilunarþátturinn er áfram og biðraðarsaga geymir afrit.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Fjarlægja úr Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Fjarlægðu innflutt hljóð þegar það hefur verið spilað til enda</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Fjarlægja valin niðurhal?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Fjarlægðu fjölmiðlatilkynninguna á meðan hlé er gert á spilun</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Endurnefna skrá</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Endurnefna lagalista</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Endurraða biðþætti á meðan núverandi þætti og spilunarstöðu haldast. Jöfn eða óþekkt gildi halda röð sinni í röð.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Endurtaktu velkominn og umræðuefnið</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Skipta út næst?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Endurstilla</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Endurstilla hlustunartölfræði?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Endurstilla í sjálfgefið</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Endurræsa valkostir</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Endurræstu fyrri tímamæli</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Endurheimtu afrit af bókasafni</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Endurheimtu öryggisafrit</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Endurheimta frá Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Endurheimta bókasafn</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Endurheimta biðröð</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Endurheimtu bókasafnið þitt</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Endurheimtir bókasafnið þitt...</string>
+    <string name="brink_ui_resume_listening" formatted="false">Haltu áfram að hlusta</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Halda áfram að hlusta flýtileið</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Haltu áfram að spóla til baka</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Varðveisla</string>
+    <string name="brink_ui_retry_942087" formatted="false">Reyndu aftur</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Reyndu aftur upplýsingar um þátt</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Reyndu aftur að hlaða þáttum</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Reyndu aftur netleit</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Reyndu að spila aftur</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Spóla 10 sekúndur til baka eftir 5 mínútna hlé, 15 eftir klukkutíma og 30 eftir dag</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Spóla 5 sekúndur til baka eftir lengri hlé en 30 sekúndur</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS fæða</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Vista</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Vistaðu afrit</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Vista sem lagalista</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Vista nýtt niðurhal til</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Vista nýjar útgáfur sjálfkrafa. Núverandi þættir haldast eins og þeir eru.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Vistaðu þætti í biðröð til að hlusta án nettengingar</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Vistaðu nýjasta þáttinn þegar þú fylgist með þætti</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Vistaðu nýjasta þáttinn þegar þú fylgist með þætti</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Vistaðu afganginn af streymdum þætti í tímabundna geymslu fyrir mýkri hlustun. Notar Wi-Fi nema kveikt sé á niðurhali farsímagagna.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Vistaðu á Google Drive og endurheimtu þegar þú skiptir um Android síma. Brink geymir þrjú nýjustu afritin þín.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Vistað niðurhal er áfram á þessu tæki. Skyndiminni streymisins er tímabundið.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Vistað augnablik</string>
+    <string name="brink_ui_search_49c266" formatted="false">Leita</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Leitaðu í möppum</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Leitaðu að hlaðvörpum í beinni og bókasafninu þínu</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Leitaðu að athugasemdum, brotum eða þáttum</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Leitarsýningar</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Leitaðu til að finna fleiri möppur.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Leitaðu til að finna fleiri sýningar.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Leitaðu að hlaðvörpunum þínum</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Veldu</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Veldu þátt</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Veldu sýndar (allt að 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Stillingar</string>
+    <string name="brink_ui_share_29887a" formatted="false">Deila</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Deildu hljóði</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Deila korti</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Deildu greiningu</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Deila þætti</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Deildu möppu podcast</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Deila hlekk</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Deila podcast lista</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Deila QR kóða</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Deildu myndbandi</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Styttu hlé og gerðu hljóðlátari raddir auðveldari að heyra.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Styttu hljóðar hlé á meðan þú hlustar</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Sýna aðgerðir eins og hraða og Merkja sem spiluð við hlið spilunarstýringa</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Sýna í geymslu</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Sýna geymda þætti</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Sýndu listaverk úr þættinum í fjölmiðlatilkynningunni, lásskjánum og bílskjánum. Gildir frá og með næsta þætti.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Sýning, gestgjafi, gestur eða efni</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Sýna fleiri hlaðvarp</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Sýna á spilaranum</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Sýndu spilaðir þættir í bílnum</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Sýna framvindu endurnýjunar</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Sýna stillingar</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Sýna sleppa fram og til baka. Slökktu á til að sýna fyrri og næsta þátt í staðinn.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Skráðu þig út</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Skráðu þig út af Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Skráður inn með Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Slepptu til baka</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Slepptu hnappum</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Slepptu stjórntækjum</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Slepptu afkóðun myndskeiða í myndbandshlaðvörpum til að spara gögn og rafhlöðu</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Hoppaðu áfram</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Slepptu inngangi</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Slepptu outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Slepptu þögninni</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Hægari en nákvæm leit í sumum MP3 skrám. Gildir fyrir næsta þátt sem er hlaðinn.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Snjallir lagalistar</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Skyndimyndir vistaðar fyrir breytingar á röð. Endurheimt kemur í stað Up Next á meðan núverandi þætti og spilunarstöðu hans er haldið áfram.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Ekki var hægt að staðfesta að sumar skrár væru fullbúnar. Þeim var haldið óbreyttum.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Raða þáttum</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Hljóð og titringur</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Hraði og hljóðáhrif</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Hægt er að aðlaga hraða og hljóðáhrif fyrir hvert hlaðvarp.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Hraði og áhrif</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Ferningur, saga eða landslagsmynd</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Byrjaðu á núverandi stöðu</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Byrjaðu að hlusta</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Skref fyrir Apple Podcasts, Spotify, Pocket Casts og fleiri</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Stöðvaðu og lokaðu þessum þætti. Upp Næsta gistir.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Stöðvaðu í náttúrulegu hléi í stað ákveðins tíma.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Geymsla</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Straumur</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Strauma á farsímagögnum?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Möppur sem mælt er með</string>
+    <string name="brink_ui_support_be9194" formatted="false">Stuðningur</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Það er það í bili</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Ekki tókst að hlaða þættinum. Bókasafnið þitt er óbreytt.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Fyrstu tvær aðgerðirnar birtast á tilkynninga- og læsaskjánum. Android Auto getur sýnt meira.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Leikþátturinn og Up Next eru alltaf geymdir.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Útgefandinn hefur ekki tekið þátt í athugasemdum.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Afrit útgefanda inniheldur engan læsanlegur texta. Þáttur eru enn tiltækar.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Þema</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Þessi þáttur er ekki lengur tiltækur á safninu þínu.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Þetta er stór listi. Brink flytur inn eitt podcast í einu. Lokið áskrift er haldið ef þú hættir; opnaðu skrána aftur til að reyna aftur ókláraðar færslur.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Þessi útgefandi gefur ekki uppskrift í straumnum sínum. Þú getur enn lesið athugasemdir þáttarins.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Þessi útgefandi hefur ekki sett kaflamerki fyrir þennan þátt.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Þessi sýning</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Tími vistaður</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brink heimaskjágræjurnar með veggfóðurslitunum þínum</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Titill</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Í dag</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Helstu sýningar í ár</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Fylgstu með vistuðum tíma, daglegri hlustun og helstu sýningum á þessu tæki. Vistað framvindu og núverandi tölfræði er haldið.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Afrit</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Afrit gat ekki hlaðið</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Útdráttur afrita</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Klipptu þögnina</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Prófaðu annan þátt, gest eða umræðuefni.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Slökktu á til að opna upplýsingar um þátt. Haltu inni röð til að endurraða í hvorum ham sem er.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Slökktu á til að sýna listaverk hlaðvarpsins í staðinn</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Taktu alla þætti úr geymslu</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Taka úr geymslu</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Óskráður</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Ólíkt völdum</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Óspilað</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Næst</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Upp Næst</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Upp Næsta pöntun</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Upp Næst strjúktu</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Allt að fimm mínútur sem hljóð, mynd, kort eða hlekkur</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Notaðu tengil</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Notaðu hámark að minnsta kosti eins lengi og lágmarkið.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Notaðu sjálfgefnar stillingar forrita</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Notaðu sjálfgefið forrit eða veldu reglur fyrir þessa sýningu.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Notaðu mismunandi hraða og áhrif fyrir þetta podcast</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Notaðu bókasafnspöntun</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Notaðu síðasta háttatímateljarann ​​þinn</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Notar sjálfvirkt niðurhalsnet og rafhlöðustillingar</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Rödduppörvun</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Veggfóðurslitir fyrir búnað</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Viðvörun áður en streymt er á farsímagögnum</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Vefsíða</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Hvað er bjargað</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Hvað stóð upp úr?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Þegar mörkunum er náð</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Þegar Up Next lýkur skaltu halda áfram að spila næsta óspilaða þátt úr þættinum, spilunarlistanum, niðurhals- eða líkaðalistanum sem þú spilaðir síðast af</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Á meðan hljóð er í spilun og Brink er opið</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi aðeins</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Breiðspilaragræja</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Fyrirferðarlítill spilari</string>
+    <string name="brink_ui_widget_description" formatted="false">Haltu áfram podcastinu þínu, gerðu hlé eða slepptu því án þess að opna Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Spilunarstýringar</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Með nótum</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Að vinna með Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Þú getur lokað þessu blaði á meðan athugunin heldur áfram.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Núverandi spilun þín, Up Next, niðurhal og hlustunarferill haldast óbreyttur.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Þættirnir þínir, niðurhal, bókamerki og hlustunarferill eru á bókasafninu.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Þættirnir þínir, þættirnir og niðurhalið sem þú hefur fylgst með verða áfram á bókasafninu þínu. Fyrst verður að breyta snjallspilunarlistum sem nota þessa möppu.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Innhólfið þitt</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ekki tókst að hlaða bókasafnið þitt. Vistað augnablik þín eru geymd.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Bókasafnið þitt er vistað á þessu tæki. Vistaðu öryggisafrit í Google Drive til að endurheimta það í öðrum Android síma.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Bókasafnið þitt virkar án nettengingar. Tengdu Google Drive í Library Backup til að vista endurheimtarafrit fyrir annan Android síma.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Nafnið þitt</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Næsta góða hlustun þín byrjar hér</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Fyrri röð þín birtist hér eftir að þú hefur fjarlægt, hreinsað, flokkað eða skipt út þáttum.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Biðröð þín er hrein</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Vistaðir þættir þínir munu birtast hér.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Leitarferillinn þinn á þessum síma verður fjarlægður.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Helstu sýningar þínar</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Þín efni</string>
+    <string name="brink_youtube_empty">Engin staðfest myndbönd eru tiltæk fyrir þennan uppruna.</string>
+    <string name="brink_youtube_link_label">YouTube rás, spilunarlista eða myndbandstengil</string>
+    <string name="brink_youtube_lookup">Horfðu upp</string>
+    <string name="brink_youtube_open">Opið í YouTube</string>
+    <string name="brink_youtube_open_link">Opnaðu YouTube tengil</string>
+    <string name="brink_youtube_podcasts">Podcast á YouTube</string>
+    <string name="brink_youtube_see_all">Sjá allt</string>
+    <string name="brink_youtube_show_less">Sýna minna</string>
+    <string name="brink_youtube_unavailable">Vídeóskráin er ekki tiltæk eins og er.</string>
+</resources>

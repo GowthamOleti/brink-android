@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">Logg på med Apple</string>
     <string name="brink_apple_access_title">Brink+ fra iPhone</string>
+    <string name="brink_apple_access_reason">Brukte du Brink på iPhone? Logg på med Apple for å beholde Brink+ og ta med deg biblioteket.</string>
     <string name="brink_apple_access_detail">Bruk samme Apple-konto som du bruker til å logge på Brink på iPhone.</string>
     <string name="brink_apple_access_active">Brink+ er gjenopprettet</string>
-    <string name="brink_apple_access_no_purchase">Ingen tilknyttede Brink+-kjøp. Åpne profilen på iPhone og velg «Use Brink+ on Android». Sjekk deretter tilgangen her.</string>
+    <string name="brink_apple_access_no_purchase">Fant ikke noe Brink+-kjøp for denne Apple-kontoen. Åpne Brink på iPhone mens du er logget på med den, og trykk på «Gjenopprett kjøp» i kontoinnstillingene. Sjekk deretter på nytt her.</string>
     <string name="brink_apple_access_check">Sjekk tilgang til Brink+</string>
     <string name="brink_apple_access_checking">Sjekker Brink+ …</string>
     <string name="brink_apple_access_sign_out">Logg av Apple i Brink</string>

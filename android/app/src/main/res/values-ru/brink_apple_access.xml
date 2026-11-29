@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">Вход с Apple</string>
     <string name="brink_apple_access_title">Brink+ с iPhone</string>
+    <string name="brink_apple_access_reason">Пользовались Brink на iPhone? Войдите через Apple, чтобы сохранить Brink+ и перенести медиатеку.</string>
     <string name="brink_apple_access_detail">Используйте тот же Аккаунт Apple, с которым вы входите в Brink на iPhone.</string>
     <string name="brink_apple_access_active">Доступ к Brink+ восстановлен</string>
-    <string name="brink_apple_access_no_purchase">Нет привязанной покупки Brink+. Откройте профиль на iPhone и выберите «Use Brink+ on Android». Затем проверьте доступ здесь.</string>
+    <string name="brink_apple_access_no_purchase">Для этого Аккаунта Apple не найдена покупка Brink+. На iPhone откройте Brink, войдя с этим аккаунтом, и нажмите «Восстановить покупки» в настройках учётной записи. Затем проверьте ещё раз здесь.</string>
     <string name="brink_apple_access_check">Проверить доступ к Brink+</string>
     <string name="brink_apple_access_checking">Проверяем Brink+…</string>
     <string name="brink_apple_access_sign_out">Выйти из аккаунта Apple в Brink</string>

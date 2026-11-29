@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d kapitulura</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d epizode</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d minutură</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d śerutne sikavimata</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podkastǎ</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Palal %d maj but podcastură</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Importisaren %d podkastǎ</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Alosar %d maj but teme</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Dikh e %d podcastura save arakhen pes anθ-o kadava lil.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d skrinshotura nashti te ginaven pes.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d epizode</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Phandav o lil</string>
+    <string name="brink_apple_access_active">Brink+ restaurime</string>
+    <string name="brink_apple_access_check">Dikh Brink+ akceso</string>
+    <string name="brink_apple_access_checking">Kontrola Brink+…</string>
+    <string name="brink_apple_access_detail">Keren buti e saste Apple Kontosa so keren buti te xramosaren tumen ko Brink ko iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Na arakhlam ni jekh kinipe Brink+ vaś kado Apple Account. Pe ćo iPhone, puter o Brink kana san prinzardo kadale kontosa thaj čhuv o vast pe Restore Purchases andre Account settings. Palal dikh pale kathe.</string>
+    <string name="brink_apple_access_sign_out">Xramosar avri katar o Apple anθ-o Brink</string>
+    <string name="brink_apple_access_title">Brink+ katar iPhone</string>
+    <string name="brink_apple_access_reason">Labardan o Brink pe iPhone? Prinzarde tut le Apple-esa te ačhol tuke o Brink+ thaj te anes ći biblioteka.</string>
+    <string name="brink_apple_access_unavailable">Brink nashti te dikhel tumaro bikinipe. Zumav pale kana san online.</string>
+    <string name="brink_apple_check_sign_in">Dikh o Apple-esqo xramosaripen</string>
+    <string name="brink_apple_check_transfer_and_access">Dikh e biblioteka thaj Brink+</string>
+    <string name="brink_apple_checking_sign_in">Dikhindoj o Apple-esqo xramosaripen…</string>
+    <string name="brink_apple_sign_in">Xramosar tut anθ-o Apple</string>
+    <string name="brink_apple_sign_in_expired">Tumaro Brink registracia nakhlas. Keren registracia pale ko Apple.</string>
+    <string name="brink_apple_sign_in_retry">O Apple-esqo xramosaripen na agorisardas. Mangav tumen te zumaven pale.</string>
+    <string name="brink_apple_sign_in_unavailable">O Apple-esqo xramosaripen na si akana. Mangav tumen te zumaven pale.</string>
+    <string name="brink_apple_sign_in_waiting">Agorisar te xramosares tut anθ-o Apple anθ-o tiro brovzèro, palal kodoja irinen tut k-o Brink.</string>
+    <string name="brink_apple_signed_in">Xramosardo and-o Apple</string>
+    <string name="brink_assistant_description">Arakh e epizode anθ-o Brink, źutil Up Next, garav e teleśarimata thaj e lila, kontrolisar o khelipe, thaj thov jekh vaxt vaś o sovipen.</string>
+    <string name="brink_assistant_playback_channel">Mangimata vash o khelipe</string>
+    <string name="brink_assistant_playback_message">Thov o Brink notifikàcia te putres o epizodo, palal kodoja thov o Play.</string>
+    <string name="brink_assistant_playback_title">Putardi epizoda anθ-o Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive garavel privatne kopije katar e śovura save śunen len, so si tumen drago, Up Next, playlists, bookmarks, progreso thaj statistike katar o aśunipen, tumaro profilo thaj preferencie. E epizode e sikavipnaske notacie aven palpale katar sako podcastosko feed palal o restauracia, thaj śaj te re-tele tele e epizode. Thov e importirime audio backup-ura te garaves tire fileura.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Ker backup e importirime audiosko</string>
+    <string name="brink_backup_include_audio_detail">Thov e lilǎ save importisares anθ-o tiro privatno Google Drive xramosaripen. E egzistuime backup verzie garaven pire kopije te phandaves akava.</string>
+    <string name="brink_backup_restore_section">Laćharel</string>
+    <string name="brink_backup_save_section">Bare up</string>
+    <string name="brink_bedtime_auto_restart">Restartuinav kana ka lav pale</string>
+    <string name="brink_bedtime_auto_restart_help">Restartuin kana ka astaren o khelipe ano jekh minuti palo agoripe e Bedtime.</string>
+    <string name="brink_bedtime_change_timer">Paruv o vaxt</string>
+    <string name="brink_bedtime_chapter">Kapitulora</string>
+    <string name="brink_bedtime_chapter_count">gin e kotorenqo</string>
+    <string name="brink_bedtime_custom_duration">Personalizirime vràma</string>
+    <string name="brink_bedtime_decrease">Te tiknjarel pes %1$s</string>
+    <string name="brink_bedtime_duration_range">1 źi ka 240 minutură</string>
+    <string name="brink_bedtime_enter_chapters">Gin e kapitolengo (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">O gin e epizodenqo (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Minute (1–240)</string>
+    <string name="brink_bedtime_episode">Epizode</string>
+    <string name="brink_bedtime_episode_count">gin e epizodenqo</string>
+    <string name="brink_bedtime_extend">+%1$d min</string>
+    <string name="brink_bedtime_increase">Vazdel %1$s</string>
+    <string name="brink_bedtime_minutes">Verbàlo procèso</string>
+    <string name="brink_bedtime_no_chapters">E ćàsurǎ e ćàsurenqe si laćhe kana kadaja epizòda si la ćàsurǎ.</string>
+    <string name="brink_bedtime_no_episode">Alosar jekh epizoda te kezdis o Bedtime.</string>
+    <string name="brink_bedtime_options">Opciě pal-o vaxt</string>
+    <string name="brink_bedtime_pause_after">Pauza e reprodukciaki palal</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s so ačhilo</string>
+    <string name="brink_bedtime_restart_current">Restartuin o akanutno vaxt</string>
+    <string name="brink_bedtime_shake">Thov te ćhives pale</string>
+    <string name="brink_bedtime_shake_help">Resetisaren jekh aktivo ginavipen palpale pe peski originalno vrama kana ćhiven tumaro telefono.</string>
+    <string name="brink_bedtime_shake_unavailable">O starto e ćhivipnasko na si disponibilo pe akava aparato.</string>
+    <string name="brink_bedtime_start">O vaxt e startosqo</string>
+    <string name="brink_bedtime_timer_running">O vaxt kerel buti</string>
+    <string name="brink_bedtime_turn_off">Te phandel pes</string>
+    <string name="brink_bedtime_update">O vaxt e aktualizàciaqo</string>
+    <string name="brink_bottom_player">Navigacia telal</string>
+    <string name="brink_car_download_episode">Te lel pes o epizodo</string>
+    <string name="brink_car_queue_last">Thov ko agor e Up Next</string>
+    <string name="brink_car_queue_next">Khelen maj dur</string>
+    <string name="brink_card_cover">Ućharel</string>
+    <string name="brink_card_editorial">Editoriàlo</string>
+    <string name="brink_card_format">Formato</string>
+    <string name="brink_card_minimal">Minimalno</string>
+    <string name="brink_card_preparing">Gatisarav o angluno dikhipen…</string>
+    <string name="brink_card_preview">Ulav o angluno dikhipe e kartengo</string>
+    <string name="brink_card_retry_preview">Zumav pale o angluno dikhipen</string>
+    <string name="brink_card_split">Ulavel</string>
+    <string name="brink_card_style">Stìlo</string>
+    <string name="brink_continue_empty">Khanchi dopash-kerdo</string>
+    <string name="brink_continue_empty_support">E epizode save kezdis ka sikaven pes kate kana ka džas pe vareso aver.</string>
+    <string name="brink_continue_in_progress">Ande progreso</string>
+    <string name="brink_continue_remove">Te lel pes katar o Aśunipen maj dur</string>
+    <string name="brink_design_about_show">Palal kadava śov</string>
+    <string name="brink_design_all_categories">Sa e kategorie</string>
+    <string name="brink_design_clear_category">Ćhivdo filtro: %1$s</string>
+    <string name="brink_design_discover_podcasts">Arakh podcastură</string>
+    <string name="brink_design_listening_time">O vaxt e aśunipnasqo</string>
+    <string name="brink_design_open_show_details">Puter e detalura e sikavipnaske</string>
+    <string name="brink_design_retry_artwork">Probisar pale artoski buti</string>
+    <string name="brink_design_search_options">Roden opcie</string>
+    <string name="brink_design_search_placeholder">Roden podcastura vaj epizode</string>
+    <string name="brink_design_search_shows">Sikavel</string>
+    <string name="brink_design_waiting">Aźukerindoj</string>
+    <string name="brink_design_welcome">Bahtale avile ko Brink</string>
+    <string name="brink_design_welcome_detail">Arakh podcastura save ka kames, aźukeren tumare maj drago emisije, thaj keren svako aśundipe tumaro.</string>
+    <string name="brink_empty_archived">Naj arxivirime epizode</string>
+    <string name="brink_empty_archived_support">Arxivisar jekh epizoda katar lesko menu te arakhes la kate.</string>
+    <string name="brink_empty_bookmarks">Akana naj lila</string>
+    <string name="brink_empty_bookmarks_search_support">Probisar aver epizoda, nota, kotor, vaj filtro.</string>
+    <string name="brink_empty_bookmarks_support">Thov jekh bookmark ano khelutno te irinel pes ko odova momento.</string>
+    <string name="brink_empty_clear_filters">Xasaren e filtre</string>
+    <string name="brink_empty_completed">Naj agorisarde epizode</string>
+    <string name="brink_empty_completed_support">E epizode save agorisares vaj markerdan sar aśunde sikaven pes kate.</string>
+    <string name="brink_empty_discover">Naj podcastura te sikaven</string>
+    <string name="brink_empty_discover_support">Refresh te dikhes e podcastura, vaj te rodes jekh show po anav.</string>
+    <string name="brink_empty_downloads">Akana na si te lel pes tele</string>
+    <string name="brink_empty_downloads_active">Na si te lel pes tele</string>
+    <string name="brink_empty_downloads_all">Sikav sa le teleshutimata</string>
+    <string name="brink_empty_downloads_failed">Naj bi laćhe teleśajimata</string>
+    <string name="brink_empty_downloads_offline">Na sas epizode garavde bi-internetoske</string>
+    <string name="brink_empty_downloads_search">Naj sa jekh teleshutimata</string>
+    <string name="brink_empty_downloads_support">Klikisar Download jekh epizoda kana san online te arakhes la te aśunes les avri.</string>
+    <string name="brink_empty_expected_releases">Naj avutne avridimata</string>
+    <string name="brink_empty_files">Naj importirime audio</string>
+    <string name="brink_empty_files_support">Importisaren jekh audio lil te aśunen les anθ-o Brink.</string>
+    <string name="brink_empty_in_progress">Naj epizode ande progreso</string>
+    <string name="brink_empty_in_progress_support">E epizode save ka aśunes te sikaven pes kate.</string>
+    <string name="brink_empty_inbox_checking">Dikhindoj tumare śajutne śajutnimata…</string>
+    <string name="brink_empty_inbox_filters">Ni jekh epizoda na maladjol kadale filtrenca</string>
+    <string name="brink_empty_inbox_priority">Naj avridipe katar prioritetno sikavipe</string>
+    <string name="brink_empty_inbox_priority_support">Markisaren jekh śerutno śov sar prioritèta te dikhen lesqe neve epizòde kathe.</string>
+    <string name="brink_empty_inbox_today">Naj avridipe avdive</string>
+    <string name="brink_empty_inbox_week">Naj avridimata akava kurko</string>
+    <string name="brink_empty_inbox_window">Naj neve avridimata</string>
+    <string name="brink_empty_inbox_window_support">Neve epizode katar podcastura save śaj te śunen sikaven pes kathe.</string>
+    <string name="brink_empty_inbox_yesterday">Na sas mukhle arakhadive</string>
+    <string name="brink_empty_internet_settings">Internetoske paramètrură</string>
+    <string name="brink_empty_liked">Naj drago epizode</string>
+    <string name="brink_empty_liked_support">Sar epizoda te arakhes la kate.</string>
+    <string name="brink_empty_offline">Naj internetoski konekcia</string>
+    <string name="brink_empty_offline_chapters">Konektirinen tumen ko interneto te shaj te thon o markeribe e kapituloske vash akava epizodo.</string>
+    <string name="brink_empty_offline_inbox">Konektirinen tumen te dikhen tumare podcastura save si tumen palal neve epizode.</string>
+    <string name="brink_empty_offline_onboarding">Konektirinen tumen ko interneto te roden podcastura ja te den sugestie.</string>
+    <string name="brink_empty_offline_saved_results">Sikavel e garavde thaj maj anglal pherdo rezultatura. Konektirinen tumen vaś maj but.</string>
+    <string name="brink_empty_offline_search">Konektirinen tumen ko interneto te roden maj but podcastura thaj epizode. Tu śaj te rodes inke tiri garavdi biblioteka.</string>
+    <string name="brink_empty_offline_show">Konektirinen tumen ko interneto te shaj te lacharen epizode kotar akava podkast.</string>
+    <string name="brink_empty_offline_show_saved">Ker konekcia te laćhares kadava podkàsto. E garavde epizode si inke disponibilo.</string>
+    <string name="brink_empty_offline_transcript">Konektirinen tumen ko interneto te śaj te ćhiven kadava transkripto.</string>
+    <string name="brink_empty_offline_youtube">Konektirinen tumen ko interneto te śaj te ćhiven videora katar YouTube.</string>
+    <string name="brink_empty_onboarding_support">Roden jekh podcast po anav vaj zumaven te thoven sugestie pale.</string>
+    <string name="brink_empty_onboarding_unavailable">Na si sugerime podkastǎ</string>
+    <string name="brink_empty_playlist">Akaja playlista si prazdno</string>
+    <string name="brink_empty_playlist_support">Ker buti e epizodaqo menu te thoves les anθ-i kadaja playlista.</string>
+    <string name="brink_empty_playlists">Akana naj playliste</string>
+    <string name="brink_empty_queue">Up Next si prazdno</string>
+    <string name="brink_empty_queue_search">Naj epizode save si phangle ko Up Next</string>
+    <string name="brink_empty_recent_listening">Naj nevo aśundipe</string>
+    <string name="brink_empty_recent_listening_support">Shunen jekh epizoda te dikhen aktiviteto katar e palune 30 djes kate.</string>
+    <string name="brink_empty_search_support">Probisar aver rodipe vaj ćhiv o rodipnasko than.</string>
+    <string name="brink_empty_settings">Naj paramètrură save malaven pen</string>
+    <string name="brink_empty_show_episodes">Naj epizode disponibilo</string>
+    <string name="brink_empty_show_load_failed">Nashti te lav e epizode</string>
+    <string name="brink_empty_show_refresh_failed">Nashti te fresh-inav e epizode</string>
+    <string name="brink_empty_smart_playlist">Ni jekh epizoda na malavel pes kadale règulença</string>
+    <string name="brink_empty_smart_playlist_support">Editisaren e regule vaj śunen maj but śovură. E epizode save malaven pes sikaven pes automatikane.</string>
+    <string name="brink_empty_youtube_unavailable">Nashti te lav videora</string>
+    <string name="brink_episode_listening_progress">Progreso e aśunipnasqo e epizòdosqo</string>
+    <string name="brink_episode_play_from">Khelen katar %1$s</string>
+    <string name="brink_episode_season_number">Sezona %1$d</string>
+    <string name="brink_history_empty_detail">E epizode sikaven pes kate kana kezdis te aśunes.</string>
+    <string name="brink_history_episodes">Epizode anθ-i història</string>
+    <string name="brink_history_more">Thov maj but · %1$d katar %2$d</string>
+    <string name="brink_history_no_episodes">Akana naj historija e aśundimaski</string>
+    <string name="brink_history_search_empty">Probisar o anav e epizodaqo vaj o anav e podcastosqo.</string>
+    <string name="brink_history_search_failed">I historija e aśundimaski naśti te pherel pes.</string>
+    <string name="brink_history_undated">Na pindžardi data e aśundipnaski</string>
+    <string name="brink_history_yesterday">Iз</string>
+    <string name="brink_home_filter_priority">Prioritèto</string>
+    <string name="brink_home_filter_releases">Filtre avridimata</string>
+    <string name="brink_home_filter_this_week">Kado kurko</string>
+    <string name="brink_home_filter_yesterday">Iз</string>
+    <string name="brink_inbox_expected_empty">Na aźukerel pes avridipen avdive vaj tehara.</string>
+    <string name="brink_inbox_expected_explanation">E estimacie keren buti e maj palune avridipnaske historijasa e emisienqi save śunen len.</string>
+    <string name="brink_inbox_expected_no_follows">Palal jekh podcast te dikhes lesqe avutne avridimata.</string>
+    <string name="brink_inbox_expected_releases">Aźukerde avridimata</string>
+    <string name="brink_inbox_expected_today">Aźukerel pes avdive</string>
+    <string name="brink_inbox_expected_tomorrow">Aźukerel pes tehara</string>
+    <string name="brink_inbox_released_today">Mukhlino avdive</string>
+    <string name="brink_iphone_backup_confirm">Importisaren kadaja iPhone biblioteka?</string>
+    <string name="brink_iphone_backup_detail">Alosar o .brinkbackup lil eksportirime katar Brink pe iPhone.</string>
+    <string name="brink_iphone_backup_import">Importisaren iPhone backup</string>
+    <string name="brink_iphone_backup_reading">Xramosaripen iPhone backup...</string>
+    <string name="brink_iphone_backup_summary">Akava backup si les %1$d sikavimata, %2$d epizode, %3$d playliste thaj %4$d lila. Le importirime artiklura ka aven thodine ki tumari akanutni biblioteka. Le audio filea śaj te aven tele line pale.</string>
+    <string name="brink_iphone_transfer_check">Dikh iPhone biblioteka</string>
+    <string name="brink_iphone_transfer_import">Importo katar iPhone</string>
+    <string name="brink_iphone_transfer_missing">Pe ćo iPhone, puter App Settings → Import &amp; Export → Move to Android te garaves jekh fajlo la bibliotekako. Kopisar les pe kado telefono, palal alosar les kathe.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink nashti te dikhel tumari iPhone biblioteka. Zumav pale kana san online.</string>
+    <string name="brink_label_add_at">Thov ko %1$s</string>
+    <string name="brink_label_archive_all">Arxivo sa (%1$d)</string>
+    <string name="brink_label_archive_episodes">Arxivo %1$d epizode?</string>
+    <string name="brink_label_archive_these_and_older">Arxiv kadala thaj maj purane (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d epizode save si disponibile</string>
+    <string name="brink_label_brink_action">Brink akcia</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Le pherdo abonentura si garavde. Importisaren o lil pale te zumaven pale; e egzistuime śerutne si ćhivde.</string>
+    <string name="brink_label_customize_inbox">Personalizirinen o Inbox</string>
+    <string name="brink_label_delete">Te xasares %1$s?</string>
+    <string name="brink_label_downloaded">%1$d tele lino</string>
+    <string name="brink_label_episode_artwork">Epizoda artwork: %1$s</string>
+    <string name="brink_label_episodes">%1$d epizode</string>
+    <string name="brink_label_episodes_2">%1$s epizode</string>
+    <string name="brink_label_filters">Filtre</string>
+    <string name="brink_label_group">Grùpo</string>
+    <string name="brink_label_hide_played">Garav khelilo</string>
+    <string name="brink_label_hide_show_from_inbox">Garav o sikavipen katar o Inbox</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s na si tele lino. O streaming kerel buti e mobilno datasa.</string>
+    <string name="brink_label_length_genre_filters">Lungipe thaj źanrosqe filtrură</string>
+    <string name="brink_label_link_at">Link ko %1$s</string>
+    <string name="brink_label_load_more">Thov maj but</string>
+    <string name="brink_label_load_more_episodes_of">Thov maj but epizode · %1$d katar %2$d</string>
+    <string name="brink_label_load_more_of">Thov maj but · %1$d katar %2$d</string>
+    <string name="brink_label_load_more_of_shown">Thov maj but · %1$d katar %2$d sikavdo</string>
+    <string name="brink_label_load_more_releases_of">Thov maj but avridimata · %1$d katar %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Dža tele</string>
+    <string name="brink_label_move_to_top">Dža opre</string>
+    <string name="brink_label_new">Nevo</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Na arakhline Sonos vorbitora. Sigurisare tut kaj akava telefono si pe sa kodo Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d katar %2$d kontrolisardo · %3$d śerdino · %4$d na-i disponibilo</string>
+    <string name="brink_label_page">rig %1$d</string>
+    <string name="brink_label_played_inactive">Kheldo: %1$s · Inaktivno: %2$s</string>
+    <string name="brink_label_podcast_import">Importo e podcastosqo</string>
+    <string name="brink_label_preview_of_the_first_episodes">Anglal dikhipe e anglune %1$d epizodengo</string>
+    <string name="brink_label_releases_from">Muklimata katar</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Te lel pes o %1$s thaj lesko audio katar akava aparato. Akava nashti te ovel kerdo.</string>
+    <string name="brink_label_remove_from">Te lel pes katar %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Te lel pes o offline kopia źi ka %1$d alosarde epizode. E kopije save akana khelen pes ja ko Up Next si garavde. E epizode thaj e garavde momentura ačhon ande tumari biblioteka.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Te lel pes %1$d epizode save aźukeren. O epizodo savo khelel pes źal maj dur te khelel pes, thaj śaj te laćhares i lista katar i historija e rèndoski.</string>
+    <string name="brink_label_rows">Riga</string>
+    <string name="brink_label_saved_at">Garavdo ko %1$s</string>
+    <string name="brink_label_saved_moments">%1$d arakhle momentura</string>
+    <string name="brink_label_search_again">Roden pale</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s sekunde</string>
+    <string name="brink_label_select_episodes">Alosar epizode</string>
+    <string name="brink_label_selected">%1$d alosardo</string>
+    <string name="brink_label_share_podcasts">Ulaven %1$d podcastură</string>
+    <string name="brink_label_show">Spektàkulo</string>
+    <string name="brink_label_shuffle_up_next">Shuffle Up Next</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos sikavel o audio e publikàtoresqo direkto. O ćhivipen e ćhibăqo thaj o vazdipen e glasosqo si numaj pe kadava telefono.</string>
+    <string name="brink_label_sort">Tìpo</string>
+    <string name="brink_label_speaker_controls">Kontrole e vorbitoreske</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Vorbitora pe akava Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Ačhav thaj źa maj dur po telefono</string>
+    <string name="brink_label_stop_import">Ačhav o importo</string>
+    <string name="brink_label_unhide">Putar garavdo</string>
+    <string name="brink_label_use_mobile_data">Ker buti e mobilno datasa</string>
+    <string name="brink_library_add_shows">Editisaren o folderi te alosaren save podcastura sikaven pes kate.</string>
+    <string name="brink_library_add_suggested">Thov sugerime folderura</string>
+    <string name="brink_library_badge_latest">Nevo epizodo</string>
+    <string name="brink_library_badge_unfinished">Epizode bi agorisarde: %1$s</string>
+    <string name="brink_library_badge_unplayed">Epizode bi khelde: %1$s</string>
+    <string name="brink_library_caught_up">Sa astarde</string>
+    <string name="brink_library_caught_up_detail">E emisije irinen pes kana si len nevo epizodo.</string>
+    <string name="brink_library_compact_grid">Kompakto grido</string>
+    <string name="brink_library_create_all_folders">Keren sa %1$d</string>
+    <string name="brink_library_create_folder">Keren o folder</string>
+    <string name="brink_library_create_group">Grupisaren tumare podcastură save si len palal len anθ-jekh folder.</string>
+    <string name="brink_library_default_view">Dikhipen sar defaulto</string>
+    <string name="brink_library_delete_named_folder">Te xasares “%1$s”?</string>
+    <string name="brink_library_display_options">Podcast-esqo ladavipen, rangǎripen thaj opciě pal-o badge</string>
+    <string name="brink_library_edit_folder">Editisaren o Folder</string>
+    <string name="brink_library_empty_folder">Na sikavel pes anθ-o kadava lil</string>
+    <string name="brink_library_find_follows">Arakh podcastura te kezdis te keres tiri Biblioteka.</string>
+    <string name="brink_library_folder_actions">Akcie e folderesqe</string>
+    <string name="brink_library_folder_selected_count">Sikavel · %1$d alosardo</string>
+    <string name="brink_library_hide_played">Garav e khelde śovură</string>
+    <string name="brink_library_large_grid">Baro grido</string>
+    <string name="brink_library_liked">Kamav</string>
+    <string name="brink_library_move_down">Thov %1$s tele</string>
+    <string name="brink_library_move_to_top">Thov %1$s opral</string>
+    <string name="brink_library_move_up">Thov %1$s opre</string>
+    <string name="brink_library_no_folders">Akana naj folderura</string>
+    <string name="brink_library_no_follows">Naj śerutne sikavimata</string>
+    <string name="brink_library_no_matches">Naj matchura</string>
+    <string name="brink_library_no_suggestions">Naj neve sugestie pal-e folderură</string>
+    <string name="brink_library_reorder_folders">Reordinisaren e Folderura</string>
+    <string name="brink_library_reorder_shows">Reorder e sikavimata</string>
+    <string name="brink_library_search_empty">Ni jekh śerutno sikavipe vaj foldero na malavel pes “%1$s”.</string>
+    <string name="brink_library_selected">Alosardo</string>
+    <string name="brink_library_share_shows">Ulaven e sikavimata</string>
+    <string name="brink_library_show_played">Show Khelime Shovura</string>
+    <string name="brink_library_sort_by">Rangosar palal</string>
+    <string name="brink_library_suggestions_empty">E sugestije sikaven pes kana e bi-arkivirime sikavimata ulaven jekh kategoria.</string>
+    <string name="brink_library_your_podcasts">Tumare podkastǎ</string>
+    <string name="brink_link_accounts">Xramosar e Apple thaj Google kontàktură</string>
+    <string name="brink_link_already_linked">Jekh katar kadala kontàktură si les aba jekh bibliotekaqo phanglipe. Deskonektisaren kodo phanglipe anglal te alosaren aver konto.</string>
+    <string name="brink_link_apple_account">Apple Konto</string>
+    <string name="brink_link_apple_signed_in">Xramosardo and-o Apple</string>
+    <string name="brink_link_checking_apple">Dikhindoj o Apple-esqo xramosaripen…</string>
+    <string name="brink_link_disconnect">Deskonektisaren o phanglipe e bibliotekaqo</string>
+    <string name="brink_link_disconnect_detail">Android thaj iPhone ka ačhon te ulaven e paruvimata. Tumare garavde biblioteke thaj backup-ura ačhon disponibilo.</string>
+    <string name="brink_link_open_iphone">Kontura phangle. Pe tumaro iPhone, putaren Brink Kontosqe paramètrură thaj alosaren Sinkronizacia e Android.</string>
+    <string name="brink_link_sign_in_both">Keren registracia ko Google thaj Apple te ulaven tumari Brink biblioteka iPhone.</string>
+    <string name="brink_link_title">Sinkronizirime e iPhone</string>
+    <string name="brink_link_unavailable">Brink nashti te dikhel o linko tumare bibliotekako. Zumav pale kana san online.</string>
+    <string name="brink_link_verify_apple">Dikh o Apple-esqo xramosaripen</string>
+    <string name="brink_local_network_allow">Mukh te avel akceso ki lokalno mreža</string>
+    <string name="brink_local_network_description">Konektirinen tumen e Sonos vorbitorenca thaj e podcasturenca save si phangle pe tumaro Wi-Fi.</string>
+    <string name="brink_nav_inbox">Inbox</string>
+    <string name="brink_notification_refresh_channel">Podcast refresh</string>
+    <string name="brink_notification_refresh_progress">%1$d katar %2$d sikavel</string>
+    <string name="brink_notification_refreshing">Podkastǎ laćhe</string>
+    <string name="brink_notification_reminder_body">Tumare podcastura thaj Up Next si gata kana san.</string>
+    <string name="brink_notification_reminder_channel">Aśunipnasqe xatărimata</string>
+    <string name="brink_notification_reminder_title">Vrama te aśunes laćhes</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Anulisarel</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink nashti te arakhel dosta showura. Konektisaren pale te zumaven pale.</string>
+    <string name="brink_onboarding_choose">Thov OPML lil</string>
+    <string name="brink_onboarding_choose_different">Alosar aver lil</string>
+    <string name="brink_onboarding_clear_search">Keren rodipe</string>
+    <string name="brink_onboarding_continue_empty">Dža maj dur bi te źas palal</string>
+    <string name="brink_onboarding_continue_library">Ker maj dur e akanutni biblioteka</string>
+    <string name="brink_onboarding_dismiss">Del avri</string>
+    <string name="brink_onboarding_done">Kerdo</string>
+    <string name="brink_onboarding_error">Vareso gelo bilačhe. Zumav pale.</string>
+    <string name="brink_onboarding_following">Palal</string>
+    <string name="brink_onboarding_google">Dža maj dur e Google-eça</string>
+    <string name="brink_onboarding_guest">Te źas maj dur sar gosti</string>
+    <string name="brink_onboarding_import_action">Impòrto</string>
+    <string name="brink_onboarding_import_detail">Anen e podcastura saven tumen aba śunen len katar Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d katar %2$d kontrolisarde</string>
+    <string name="brink_onboarding_import_skip">Nakhav akana</string>
+    <string name="brink_onboarding_import_summary">%1$d palal · %2$d aba palal · %3$d na-i disponibilo</string>
+    <string name="brink_onboarding_import_title">Anen tumare śovura k-o Brink</string>
+    <string name="brink_onboarding_importing">Importirindoj podkastǎ…</string>
+    <string name="brink_onboarding_intro_detail">Brink aźutil tut te aśunes maj miśto, te arakhes importantne momentură le notenca, thaj te arakhes so te kheles maj dur bazirime pe tire interesură.</string>
+    <string name="brink_onboarding_intro_title">Podkaste, sa ko jekh than.</string>
+    <string name="brink_onboarding_no_feeds_saved">Nesave podkastǎ naśti te aven śerdine. Zumav pale vaj alosar aver showura.</string>
+    <string name="brink_onboarding_opml_card_detail">Alosar jekh abonentosko lil avri dino katar Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Sar te lav jekh OPML lil?</string>
+    <string name="brink_onboarding_opml_help_footnote">Jekh OPML lil anel tumare śerutne sikavimata. E khelde epizode thaj e aśundimaske pozicie na inkren pes.</string>
+    <string name="brink_onboarding_opml_help_title">Exportisaren jekh OPML lil</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Klikni Import &amp; Export OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Puter Pocket Casts thaj thov o Profilo.</string>
+    <string name="brink_onboarding_pocket_return">Iriv tut k-o Brink thaj thov o lil Upload OPML.</string>
+    <string name="brink_onboarding_pocket_save">Alosar Save file thaj garav o OPML file pe tiro aparato.</string>
+    <string name="brink_onboarding_pocket_settings">Klikni pe o paramètrură.</string>
+    <string name="brink_onboarding_reading">Te ginavav abonentura…</string>
+    <string name="brink_onboarding_replay_detail">Alosar tire interesura thaj arakh neve podcastura te śunen len.</string>
+    <string name="brink_onboarding_results">Rodipaske rezultatura</string>
+    <string name="brink_onboarding_retry">Zumav pale</string>
+    <string name="brink_onboarding_return_to_picks">Palal k-e podkastoske alosarimata</string>
+    <string name="brink_onboarding_review">Dikh e abonentură</string>
+    <string name="brink_onboarding_saving">Te garavav tumare alosarimata…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Arakh e sikavimata katar e ekranura katar tiri Pocket Casts biblioteka.</string>
+    <string name="brink_onboarding_screenshot_choose">Alosar e ekranesqe snimke</string>
+    <string name="brink_onboarding_screenshot_choose_again">Alosar diferentne ekranura</string>
+    <string name="brink_onboarding_screenshot_heading">Importisaren katar e ekranura</string>
+    <string name="brink_onboarding_screenshot_instructions">Alosar e skrinśutura katar tiri Pocket Casts biblioteka. Brink dikhel e titlora e emisienqe save śaj te ginavel.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Ni jekh sikavipe na sas malado. Probisar te keres screenshotura e sa e anavencar e sikavipnaske dikhline.</string>
+    <string name="brink_onboarding_screenshot_read_as">Gin sar %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink nashti te ginavel kodola ekranura. Alosar aver patretura thaj zumav pale.</string>
+    <string name="brink_onboarding_screenshot_review">Dikh e matchura</string>
+    <string name="brink_onboarding_screenshot_review_detail">Alosar e emisie save kames te śunes len.</string>
+    <string name="brink_onboarding_screenshot_scanning">Rodav anava e podcastosqe...</string>
+    <string name="brink_onboarding_screenshot_tip_library">Ano Pocket Casts, putaren o Podcast, tiknjaren o trin-punktosko menu, palo odova alosaren Lista telal o Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Te arakhen pes e anava e showengo pherdo dikhline. Tu śaj te alosares źi ka 10 skrinsòtură.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink ginavel e imaźură pe kadava aparato thaj utilizil e śajutne anava vaś o rodipen anθ-o direktoriumo.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Dikh e matchura thaj alosar save sikavimata ka aven palal.</string>
+    <string name="brink_onboarding_screenshot_title">Thov ekranesqe snimke</string>
+    <string name="brink_onboarding_screenshot_unavailable">O rodipe ano podcast nane dostapna. Konektisaren pale thaj zumaven pale.</string>
+    <string name="brink_onboarding_search">Roden podcastură</string>
+    <string name="brink_onboarding_search_empty">Na arakhlem podcastura. Probisar aver rodipe.</string>
+    <string name="brink_onboarding_see_all">Dikh sa</string>
+    <string name="brink_onboarding_setup">Keren tumare podcastură</string>
+    <string name="brink_onboarding_signing_in">Te xramosares tut...</string>
+    <string name="brink_onboarding_start">Počmin te aśunes</string>
+    <string name="brink_onboarding_suggestions">Alosar podcastura te śunes len</string>
+    <string name="brink_onboarding_suggestions_detail">Palal nesave śovura te śaj te astaren. Tumaro xabe barol krujal lende.</string>
+    <string name="brink_onboarding_tap_to_continue">Klikni pe sako than te źas maj dur</string>
+    <string name="brink_onboarding_top_chart">O maj baro %1$s</string>
+    <string name="brink_onboarding_topics">Alosar so kames</string>
+    <string name="brink_onboarding_topics_detail">Thov e teme save aśunen sar tu. Brink źal maj dur te siklǒl sar te aśunes.</string>
+    <string name="brink_open_show">Putardo sikavipen</string>
+    <string name="brink_playback_audio">I zor thaj o avazi</string>
+    <string name="brink_playback_autoplay">Te kheles maj dur palal o Up Next</string>
+    <string name="brink_playback_custom_audio">Personalizirinen i zor thaj o avazi</string>
+    <string name="brink_playback_custom_skip">Personalizirinen e butona te nakhen</string>
+    <string name="brink_playback_defaults_summary">Kodo si utilizirime katar e podkastǎ save śunen e app-esqe defaulturǎ.</string>
+    <string name="brink_playback_episode_boundaries">And-o sako epizodo</string>
+    <string name="brink_playback_interruptions">Interrupcie</string>
+    <string name="brink_playback_notifications">Kana jekh notifikàcia khelel pes</string>
+    <string name="brink_playback_player_display">Dikhipe e khelutnengo</string>
+    <string name="brink_playback_podcast_scope">Akava podkast</string>
+    <string name="brink_playback_resume">Palal jekh pauza</string>
+    <string name="brink_playback_resume_help">Xramosar pale jekh tikno audio palal so sas tut pauza 5 minutură vaj maj but.</string>
+    <string name="brink_playback_resume_rewind">Te ćhives palpale kana źas maj dur</string>
+    <string name="brink_playback_seconds">%1$d sek</string>
+    <string name="brink_playback_start_resume">Te astarel pes thaj te astarel pes pale</string>
+    <string name="brink_playback_using_audio_defaults">Kerel buti e app-esqi zor, ćhivipen e ćućipnasqo thaj vazdipen e glasosqo.</string>
+    <string name="brink_playback_using_skip_defaults">App standardo: palpale %1$d sek, angle %2$d sek.</string>
+    <string name="brink_player_classic">Klasikano</string>
+    <string name="brink_player_classic_description">O mini-khelipe savo phirel opral e navigaciaki bar.</string>
+    <string name="brink_player_episode_notes">Note pal-o epizodo</string>
+    <string name="brink_player_episode_video">Epizoda video</string>
+    <string name="brink_player_move_earlier">Phiraven %1$s maj anglal</string>
+    <string name="brink_player_move_later">Phiraven %1$s maj palal</string>
+    <string name="brink_player_move_to_top_of_more">Phiravel %1$s opre ko Maj but</string>
+    <string name="brink_player_position">Pozicia e reprodukciaqi</string>
+    <string name="brink_player_prioritize_more_actions">Prioritizirinen maj but akcie</string>
+    <string name="brink_player_prioritize_more_actions_hint">Alosar save skurto droma sikaven pes maj anglal ko Maj but.</string>
+    <string name="brink_player_speed_description">I zor e reprodukciaqi, %1$s drom</string>
+    <string name="brink_player_strip">Strip e khelutneski</string>
+    <string name="brink_player_strip_description">Thovdo telal o navigaciako bar ano kompaktno portretno aranžmano.</string>
+    <string name="brink_podcast_settings_alerts">Neve epizode alarmura</string>
+    <string name="brink_podcast_settings_archive_rules">Save epizode te arxivisaren</string>
+    <string name="brink_podcast_settings_archive_summary">Garav khelde vaj maj purane epizode</string>
+    <string name="brink_podcast_settings_custom_list">Personalizirinen i lista e epizodenqi</string>
+    <string name="brink_podcast_settings_display_summary">Te ćhiven thaj te grupisaren e epizode</string>
+    <string name="brink_podcast_settings_downloads_summary">Automatikane tele cirdimata thaj limitura e epizodenqe</string>
+    <string name="brink_podcast_settings_episode_list">Lista e epizodenqi</string>
+    <string name="brink_podcast_settings_list_defaults">App defaults: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Thov o podcast skurto drom</string>
+    <string name="brink_podcast_settings_pin_summary">Puter kadava podcast katar tiro angluno ekrano</string>
+    <string name="brink_podcast_settings_playback_summary">I zor, o avazi thaj o nakhavipe</string>
+    <string name="brink_podcast_settings_playlists_summary">Thov kadava podkàsto anθ-e śukar liste</string>
+    <string name="brink_podcast_settings_priority">Prioritisar o kher</string>
+    <string name="brink_podcast_settings_queue_summary">Thov neve epizode ko Up Next</string>
+    <string name="brink_podcast_settings_sort_group">Sortiripe thaj grupiripe</string>
+    <string name="brink_podcast_settings_title">Podcast-esqe paramètrură</string>
+    <string name="brink_preview_show">Preview show</string>
+    <string name="brink_profile_choose_photo">Alosar i fotografia</string>
+    <string name="brink_profile_edit_photo">Keren paruvipe e profilosqo</string>
+    <string name="brink_profile_listened_for">Tu aśundes</string>
+    <string name="brink_profile_photo_failed">Tumaro profilosko foto nashti te avel garavdo. Probisar pale jekh fotografia katar tiri biblioteka.</string>
+    <string name="brink_profile_photo_picker_failed">O alosaripe e fotografenqo naśti te putarel pes. Zumav pale.</string>
+    <string name="brink_profile_remove_photo">Te lel pes i fotografia</string>
+    <string name="brink_profile_system_notifications">Notifikàcie pal-o sistemo</string>
+    <string name="brink_profile_theme">Modo śukar thaj kalo</string>
+    <string name="brink_profile_view_stats">Dikh e statistike pal-o aśunipen</string>
+    <string name="brink_publisher_ad_skip">Nakhav o reklamo markisardo katar o publikatoro</string>
+    <string name="brink_publisher_ad_undo">Keren o nakhavipen e reklamengo</string>
+    <string name="brink_queue_hide_search">Garav o rodipe</string>
+    <string name="brink_queue_history_add_missing">Thov epizode save xasajle</string>
+    <string name="brink_queue_history_replace">Te paruves maj dur</string>
+    <string name="brink_queue_history_replace_description">E garavde epizode ka len o than e epizodengo save aźukeren. Tumaro khelipesko epizodo ačhol kote so si.</string>
+    <string name="brink_queue_history_replace_title">Te paruves tiri Up Next rènda?</string>
+    <string name="brink_queue_open_inbox">Puter o Inbox</string>
+    <string name="brink_queue_play_time">Khelipe · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s mukhlo</string>
+    <string name="brink_queue_search">Roden maj dur</string>
+    <string name="brink_queue_search_count">%1$d katar %2$d epizode malaven pes</string>
+    <string name="brink_queue_search_failed">Up Next nashti te rodel pes</string>
+    <string name="brink_queue_search_hint">Sikav, epizoda, vaj nota</string>
+    <string name="brink_queue_searching">Rodav maj dur…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s pinʒardo</string>
+    <string name="brink_queue_time_left">%1$s · %2$s mukhlo</string>
+    <string name="brink_search_bookmarks">Roden e bookmarkura</string>
+    <string name="brink_search_collection">Roden epizode</string>
+    <string name="brink_search_downloads">Roden tele tele</string>
+    <string name="brink_search_languages">Roden ćhiba</string>
+    <string name="brink_search_settings">Roden paramètrură</string>
+    <string name="brink_select_shown">Alosar sikavdo</string>
+    <string name="brink_settings_home_sections">Kherutne kotora</string>
+    <string name="brink_settings_update_preferences">Nevizacia e Preferencienqi</string>
+    <string name="brink_show_listened">%1$s katar %2$s aśunde</string>
+    <string name="brink_show_listened_unknown_duration">%1$s aśunde</string>
+    <string name="brink_sleep_timer_notification">Brink sobaqo vaxt</string>
+    <string name="brink_sleep_timer_remaining">Vrama so ačhilo</string>
+    <string name="brink_stats_all_time">Sa e vrama</string>
+    <string name="brink_stats_load_failed">E statistike pal-o aśunipen naśti te aven pherdo.</string>
+    <string name="brink_stats_since">Desar %1$s</string>
+    <string name="brink_stats_this_year">Kado bersh</string>
+    <string name="brink_strip_loading">Te ćhivel pes o khelipe</string>
+    <string name="brink_strip_more_actions">Maj but akcie vaś o khelipe</string>
+    <string name="brink_strip_open_player">Putar o khelutno vaś %1$s</string>
+    <string name="brink_strip_skip_back">Palal %1$d sekunde</string>
+    <string name="brink_strip_skip_forward">Angle %1$d sekunde</string>
+    <string name="brink_strip_timer_off">O vaxt phandlo</string>
+    <string name="brink_strip_timer_on">O vaxt pe</string>
+    <string name="brink_sync_checking">Dikhindoj Google Drive vaś tumari biblioteka…</string>
+    <string name="brink_sync_continue_offline">Ker maj dur kana o sinkronizàcia si aźukerdo</string>
+    <string name="brink_sync_failed">O Google sinkronizàcia naśti te agorisarel pes. Tumari lokalno biblioteka si garavdi pe akava telefono.</string>
+    <string name="brink_sync_no_backup">Akana naj garavdi biblioteka anθ-o kadava Google konto</string>
+    <string name="brink_sync_now">Sinkronizirinen akana</string>
+    <string name="brink_sync_off">O Google bibliotekaqo sinkronizàcia si phandlo</string>
+    <string name="brink_sync_reconnect">Xramosar tut pale te śaj te źas maj dur e Google-esqi sinhronizacia</string>
+    <string name="brink_sync_restored">Biblioteka restaurime katar Google Drive</string>
+    <string name="brink_sync_saved">Biblioteka sinhronizirime</string>
+    <string name="brink_sync_title">Sinkronizacia e Google bibliotekaqi</string>
+    <string name="brink_sync_waiting">Si paruvimata save aźukeren te aven sinkronizirime</string>
+    <string name="brink_sync_wifi">Aźukerel Wi-Fi te sinhronizil tumari biblioteka</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 divesa anglal</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Jekh kolekcia tumari</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Jekh ćući notifikàcia kana Brink dikhel e podcastură. Trubul te oven mukhle e notifikàcie.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Jekh śov śaj te avel anθ-jekh folder.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Palal</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Te lel pes sama pal-i zor e khelipesqi anθ-o vaxt savo ačhilo e khelutnesqo</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Akcie</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Thov jekh bookmark te irinel pes ko lesko ćaćutno vaxt vaj te garavel pes jekh nota.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Thov epizode ko Up Next kotar olengere menuja.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Thov avutne avridimata katar alosarde podcastura. E epizode save si akana na si thodine kana aktivisaren jekh regula.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Thov importirime lilura ko Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Thov neve epizode</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Thov kontrole e reprodukciake thaj direktno droma ki tumari biblioteka.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Thov sikavipe ko angluno ekran</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Thov ko agor e Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Thov ki lista e baśalipnasqi</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Thov ki rènda</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Keren o vaxt savo ačhilo</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Modèrno</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Palal 24 òre. Te arakhel manualno kopije, likes, bookmarks thaj Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Palal 24 òre. Te arakhel manualno teleshutimata, likes, bookmarks thaj epizode ando Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Savorre</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Sa le śerutne śovura</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Sa le podkastǎ</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Mukh o automatikano arxivo te inkludil epizode save tuke si drago</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Mukh e règule vaś o śerdipen e fundosqo</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Akana hasnis Brink? Restaurisar tiri biblioteka</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Vi te resen e personalizirime epizodenqe paramètrură kana paruves jekh defaulto</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Sajekh sikaven Up Next ande kale kolorura</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Jekh bi-lačhi selekcia inćarel sa e śajutne śajutnimata.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Jekh opcionalno akharimos pe akava telefono; o ladavipen śaj te avel ćhinavdo katar Android kontrole e baterienqe.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Savi godi folder</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Ikona e aplikaciaqi</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Ćhib e aplikaciaqi</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Verzia e aplikaciaqi, aparaturǎ, paramètrură thaj nevo lil e aplikaciaqo. Naj podcastura vaj historija e aśundimaski.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Inklipen</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Aplicirime pe podcastura bi personalizirime paramètrurenqo</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Aplikisarel pes vaś e automatikane teleśardimata</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Aplikisarel pes vaś neve manuàlo teleśajimata</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Aplikacia si pe medijaki notifikacia, phandipe e ekranosko thaj Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Aplikisarel</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Keren paruvimata k-o</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Ker aplikàcia vaś e egzistuime podcastură</string>
+    <string name="brink_ui_archive_534112" formatted="false">Arhìva…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Arhìva</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Arxivisar sa e khelde epizode...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arxivo thaj arakhipnasqo</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Arxivo epizoda?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">O arxivo garavel e epizode thaj lel avri e offline kopije. Aśunindoj i història thaj e garavde momentură ačhon.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Arxivisar e bi-aktivne epizode</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Arxivo khelde epizode</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">E arxivirime epizode si garavde katar tumaro feed. E kopie bi-line thaj e lila save aźukeren pen si ćhivde; aśundipnaski historija, likes thaj bookmarks ačhon garavde.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Arkiviril o khelipesko epizodo thaj khelel o aver</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Keren personalizirime òrdino…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Artoske butja thaj kontrole vash o khelipe</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Arto pe ekrano phandlo</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Phuč anglal te kheles jekh epizoda savi na si tele ingerdi</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Le audio thaj video klipura si kerde pe akava telefono thaj shaj te len jekh momento vash streamime epizode.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Audio efektura</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">O audio xasarel pes tikno kotar e palune pandž sekunde.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Auto-add limit</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Auto arxivo</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Auto teleśardipen</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">O automatikano arxivo garavel o akanutno epizodo, Up Next thaj e lila. E epizode save si restaurime si garavde katar o limito e epizodengo.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Le automatikane backup-ura keren buti bi-metirime konekciasa</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Le automatikane backup-ura ka ačhon. Tumare egzistuime cloud backups thaj lokalno biblioteka ka oven garavde.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Automatikano limito vaś o teleśaripen vaś jekh śov</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Automatikane tele ćhivimata</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Automatikane teleśajimata numaj pe Wi-Fi</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">E automatikane Drive backup-ura ka ačhon pe akava telefono. Tumari biblioteka kate thaj tumare backup-ura ando Google Drive si garavde.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Automatikane tele ćhivimata e playlistenqe</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Le automatikane paramètrură le rèndosqe naśti te aven putarde.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Le automatikane regule inkren o akanutno epizodo, Up Next thaj le lila. E epizode save si drago si garavde numaj kana si aktivirime opral. O avri-arxiviripe kerel te ovel o dikhipe bizo te lel pes pale.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatikano Up Next</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatikane Up Next podkastǎ</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">E automatikani buti aźukerel adekvatno baterija thaj garavipe. Android śaj te ćhivel les maj palal. O streaming cache si temporarno; utilizin o Download vaś jekh garavdi offline kopia.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Automatikane śunen jekh podkàsto kana khelen jekh anθar lesqe epizòde</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Disponibilno avridimata katar e emisije save śunen len.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Palal</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Iriv ko khelutno</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Palal k-e playliste</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Iriv palpale ki historija e rèndoski</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Palal k-e paramètrură</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Iriv palpale k-e paramètrură</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Palal o baxtagor</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Keren backup automatikane</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Keren palpale akana</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Badges</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Vrama te soves</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Le kontrole vash o soba si bi-disponibilno kana tumari biblioteka si te pherdol vaj te kerel restauracia.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">O avazi e konfirmaciaqo e lilaqo</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Nota vaś o xramosaripen</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Le lila</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink tele lel sako garavdo epizodo pale ki nevi rig thaj lel e purani kopia. E epizode sikaven pes źi kana agorisarel pes lenqi nevi kopia.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink vaś Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink naj les kontàktură, reklame, analìze vaj śerdipen. Tumari biblioteka, historija e aśundimaski thaj statistike ačhon pe akava telefono;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink ačhel kalo, parno thaj parno; artoski buti del o rang.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink webrig</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Gav sa e epizoda kana keres streaming</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Anulisarel</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Anulisar o epizodo</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Titlo (opcionalo)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Karte thaj video formato</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Karta, QR vaj klip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Paruv o vaxt</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">E paruvimata si kerdine pe akava podcast</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Kapitulora</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Dikh neve epizode vash alarmura, automatikano Up Next thaj teleshutimata. Te putares jekh śov sajekh freshkerel les.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Alosar jekh Brink Android backup</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Alosar jekh kolekcia katar e Biblioteka.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Alosar jekh nevi duripe vaj agor</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Alosar jekh preset vaj thov jekh personalizirime ginavipe.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Alosar o lil</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Alosar sar o Bedtime kezdisarel pes pale.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Alosar kobor dur o khelutno ushtel angle thaj angle.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Alosar intervalura vaś kadava podkàsto</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Alosar OPML lil</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Alosar podcastură</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Alosar le skurto droma thaj lengo òrdino. Aver ačhon telal o More.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Alosar e sikavimata</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Alosar e showura katar lenge show settingura. E egzistuime teleshutimata si garavde kana akava limito paruvel pes.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Alosar o butono e anglune rigaqo thaj o angluno rigaqo ćhivipen. Eksplicitno khelipe thaj akcie ki rènda ačhile anθ-o Maj but.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Alosar o nevo epizodo zvuko thaj vibracia ande Android settingura</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Alosar e teme te personaliziris o arakhipen</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Alosar źi ka 100 podkastǎ. Le recipientia śaj te importisaren kadava OPML lil; si les linkura e feed-eske thaj naj historija e aśundipnaski.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Alosar dži ko trin butona pe notifikacie e neve epizodenqe.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Alosar kote ka sikaven pes avutne avridipa kotar akava podcast.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Alosar save inteligentne playlistǎ si len epizode katar kadava śov.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Thov e khelde automatikane teleshutimata</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Klàro</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Xasaren sa</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Xasaren o garavipen e artoske butăqo</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Xasaren o rodipen e lilaqo</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Klaro historija</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Xasar e historija e rèndoski</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Te ćhivel pes i història e rèndoski?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Te nakhaves e maj palune rodimata?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Keren rodipe</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Te ćhivel pes o streaming cache</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Rodipe e transkriptosqo klaro</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Xasar maj dur</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Te ćhives maj dur?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Phande le bookmarkura</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Paśe khelutne</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Phandav o rodipen</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Phande selekcia</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Phande sikaven e bookmarkura</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Rang</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompakto khelutno widget</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Konektisaren Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Kerel maj dur</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Shunen maj dur</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Ker maj dur tiro akanutno epizodo</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Kontinuime khelipe</string>
+    <string name="brink_ui_create_475949" formatted="false">Kerel</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Ker jekh folderi ki Biblioteka anglal.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Keren jekh manualno playlista ki Biblioteka anglal.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Keren thaj thoven</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Keren klipo</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Akanutno kotor</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Aktualno epizoda</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Aktualno vaxt</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Personalizuime medijake akcie</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Personalizirime òrdino</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Personalizirimo khelipe</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Intervalura pal-o nakhavipen personalizirime</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Sakodivesutno aśundipen</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Karing 15 minutura palal e paruvimata, plus sakodives, kana Android del śajsaripen te kerel buti anθ-o fundo</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Next</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Uźaripen e datengo</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Te xasarel pes o teleshutipe palal o statuso e aśunipnasqo</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Xasaren tele le teleshutimata save si</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Ćhinel</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Xasaren e lilǎ palal o khelipe</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Xasaren o lil</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Te xasares kadava lil?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Ćhib e aparaturěnqi</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Deskonektisaren</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Deskonektisaren Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Te deskonektisares Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Arakh thaj rode regiono</string>
+    <string name="brink_ui_display_34e108" formatted="false">Sikavel</string>
+    <string name="brink_ui_done_11a676" formatted="false">Kerdo</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Telecharge sa…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Ćućărel</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Telecharger o maj paluno epizodo kana śunen</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Limito vaś o teleśajvipen</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Telecharge neve epizode</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Telecharge akana · mukh mobilno data</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Telecharder e playliste automatikane</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Telecharger o podcast thaj o arto e epizodako pale</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Te lel pes o maj dur automatikane</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Te lel pes maj dur</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Telecharge kana śunen</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Teleśarimata</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Te lel pes tele pe mobilno data</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Skurto drom te lel pes tele</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Inkeripen</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Le òrdine pal-i duràcia si len o vaxt savo si aba aśundo.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Keren o anav</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Agorisar o khelipe</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">E epizodaqe akcie</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Epizoda thaj o agor e kapitulosko</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Epizodosqe detalură</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Limita e epizodenqi</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Epizodaqo phanglipe</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Epizodenqe liste</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Note pal-o epizodo</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">E epizodake nota nashti te pherdol. Tumari garavdi biblioteka si bi paruvdi.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Buti e epizodaqo</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Epizoda na si laćhi</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Epizoda na si disponibilo ki akaja biblioteka. Tumaro vaxt thaj nota si garavde.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Epizode</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Epizode katar sa e podcastura</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">E epizode si aktualizime automatikane kana tumari biblioteka paruvel pes.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Barjaren o khelutno kana alosaren jekh epizoda</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Exporto thaj backup</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Exportisaren o lil e backup-esqo</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Opìnia</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Haćaren e selekcie, o khelipe thaj e garavde momentura</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Kontrola e lilăqi</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Arakh jekh podcast savo si palal</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Arakh pherde lilǎ thaj restaurisar le phanglimata bi-internetǎqe</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Arakh anθ-o transkripto</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Arakh podcastura</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Arakhel pherdo podkastoske dokumentura thaj restauril lenge offline linkura. O audio si garavdo pe akava aparato; khanci na si tele lino vaj xasardo.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Agorisar kadava epizodo thaj kheles o aver anθ-o Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Laćharen e teleśajimata</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">O anav e folderosqo</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Folderura</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Зal palal</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Palal jekh podcast te dikhes lesqe avridimata anθ-o tiro Inbox.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Palal jekh śov te thoves les anθ-o kadava lil.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Palal jekh RSS rig</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Palal svako podkàsto anθ-o jekh exportisardo lil e abonentosqo</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Palal o khelipe</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Palal e śovura save khelen</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Le śajutne śajutnimata, likes, Up Next, playlists, bookmarks, progreso le aśunipnasqo, profilo thaj preferènce. Le audio teleshutimata thaj importirime audio fileura ačhon pe tumaro telefono. Le backupura si privatno app data ande tumaro Google Drive; von na sinhronizirinen pes e iCloud-esa vaj na keren jekhipe e paruvipnaske maškar e aparatura.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Palal</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Te lel pes jekh alarmo kana akava śov ka del avri jekh epizoda</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Dža te sikaves</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive backups thaj portabilno rekuperaciake lila</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Grupake epizode</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Grupa bi-arkivirime sikavel so ulavel jekh kategoria. Khanchi na paruvel pes źi kana na keres jekh folder.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Guide thaj kontaktoske detalura</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptikano śerutno</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Si tut problemo?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Kontrole e śereske</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Del vast</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Aźutipen po web</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Garav i notifikàcia kana si pauza</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Garaven alosarde epizode, len lenqe offline kopie thaj len len katar o Up Next. O akanutno epizodo si garavdo. Le likes, bookmarks thaj aśundipnaski historija ačhon garavde. O avri-arxiviripe na śaj te lel pes pale.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Garav akava epizodo thaj lel lesko teleshutipe thaj o aźukerdo Up Next lil. O statuso e aśunipnasqo, e likes thaj e bookmarkura ačhon garavde. O akanutno epizodo si garavdo.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Garav kadava epizodo, lel lesqi offline kopia thaj lel les katar o Up Next. O akanutno epizodo si garavdo. Le likes, bookmarks thaj aśundipnaski historija ačhon garavde.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Història</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Khere</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">O angluno ekran</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Sar Brink kerel buti tumare informaciencar</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Impòrto</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Importisaren o audio</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Importisaren katar aver app</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Importisaren OPML lil</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Importisaren OPML katar jekh phanglipe</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Importisaren e podkastoski lista</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Importisaren podkastǎ</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Ande progreso</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Thov e arxivirime epizode</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Thov e arxivirime epizode ki lista e epizodenqi anθ-e svako śov sar defaulto</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Thov e epizode save si drago</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Inkludisar e khelde epizode kana dikhes e epizode e show-esqe anθ-o Android Auto vaj anθ-o Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Te lel pes o òrdino thaj e grupàciaqo śerutno</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Inteligentno putardipe e reprodukciako</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Interesură</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; CV</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Te arakhes jekh kopia e akanutne epizodaki thaj Up Next sar playlist. O Up Next korkori na paruvel pes.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Te arakhes jekh kopia e lilăqi</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Te arakhen maj palune epizode</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Te arakhel pes o ekran uśtilo</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Te arakhel pes i pozicia e aśundipnaski kadale epizodaqi</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Te arakhes kadava momento</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Te inkeres tiri biblioteka tusa</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">palune 30 divesa</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">O paluno suksesutno backup</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Skèma</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Mukh jekh recenzia pe Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Mukh varekas te dikhel akava epizodo</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Bibliotekaqo Backup</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Bibliotèka</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Licence thaj notifikàcie vaś o softwèro putardo-źanglimasko si and-o Brink. Le źanglimata save si andre si telal.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licence thaj źanglimata pal-o źanglipe</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Sar alosardo</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Numaj e epizode save si drago</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limito pe śov</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Anav e listaqo</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Shunen nesave epizode thaj tumare maj lache emisije ka sikaven pes kate.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Aśundem</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">O vaxt te akhares o aśunipen</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">O vaxt e aśunipnasqo inćarel i història e aśunipnasqi kadale telefonosqi. O vaxt savo si garavdo si ginavdo katar o vaxt kana e statistike astarde. E statistike na si kotor katar e backup-ura.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">E śundǎripnasqe totalură, o vaxt xramosardo thaj tumaro berśesqo rezumàto astaren pale katar o nulo. E aśundipnaski historija si garavdi.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Thov maj but podcastură</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Te ćhivav e kapitulura...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Te ćhivel pes o transkripto e publikatoresqo...</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Keren jekh playlist vastesa, vaj hasnin e regule te inkren jekh up-to-date.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Keren maj lokho te aśunen pes e ćuće glasura</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Keren maj lokho glasura te aśunen pes</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Keren o menadžmento le teleshutimata</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manualo thovipen</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Le manualno tele cirdimata hasnin o paramètro mobilo-data opral</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manualno tele cirdimata hasnin o mobilno-dataqo paramètro anθ-o Storage &amp; data use</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Marka sar khelilo</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">O Mark khelilo</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">O Mark na khelel pes</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Maj but minutură</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Mediengo akciaqo òrdino</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minutura</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Maj but akcie</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Maj but</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Maj but than vash informacie vash e epizode</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Maj but podcast apps śaj te exportisaren jekh OPML lil savo sikavel e śovura save śunen len. Brink śunel svako śov ande leste.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Paruvel o than</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Dža maj anglal</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Phiraven e egzistuime teleshutimata</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Dža maj palal</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">O phiripe sikavel pes opre vaj tele. Neve showa aven ko agor.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Te ćhives jekh śov kathe, ćhivel les avri katar lesqo angluno folder.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Anav</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Expressive · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Neve epizodenge akcie</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Neve epizode</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Nevo lil</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Nevi playlista</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Neve avridimata</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Maj nevo</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">O nevo importirimo audio avela ko agor tumare rangosko</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Nevimata thaj zutipe</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">O buton palal</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Aver epizoda</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Na si dino kapitulo</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Ni jekh epizoda na malavel pes.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Na si phangle lila</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Naj jekh teksto savo malavel pes</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Naj publikaciaqo transkripto</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Akana na sas garavde paruvimata anθ-i rènda</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Naj śaj te ginavel pes o transkripto</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Naj rezultatura</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Konik</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Na akana</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Akana khanci nane</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Notifikàcie</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notifikacie thaj kontrole e mediengo</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Akana khelav</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">te aśunes</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off garavel tele e epizode save si tumenqe drago</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offline aśunipen</string>
+    <string name="brink_ui_older_03281c" formatted="false">Maj phuro</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">E rezultatura online na si disponibilo</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Numaj pe Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Numaj lel tele e garavde snapshotura; tumari akanutni rènda ačhel bi te paruvel pes.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Numaj kana si o charge</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Putar e epizode save si garavde pe akava aparato</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Puterdi Biblioteka</string>
+    <string name="brink_ui_open_player" formatted="false">Puterdo khelutno</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Putar o khelutno kana o khelipe kezdisarel</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Licencie putarde źanglimaske</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Puter maj dur</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">O angluno epizodo…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Puterdǒl anθ-o kadava momento anθ-o Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Opcionàlo. Brink naj les serverura: tumaro konto ačhel pe akava telefono, thaj e backup-ura džan numaj ko privatno folderi ko tumaro Drive.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Komànda</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Thov jekh web adresa savi del jekh OPML lil</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Pàuza</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Personalizirinen pale</string>
+    <string name="brink_ui_play_436e61" formatted="false">Khelel pes</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Khelen jekh skurto tono kana si garavdo o bookmark e śerutnengo</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Khelen epizoda</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Khelen o paluno</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Khelen maj palunes</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Khelen maj dur</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Khelen upral e notifikàcie</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Khelen Up Next pe tap</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Dikhen o video sar audio</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Playback</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">O khelipe paruvdo. Zumav te putares kadala akcie pale.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Reproducipe, tele cirdimata thaj preferenciji</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Problemura e reprodukciaqe</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Le paramètrură pal-o reprodukcia si bi-laćhe kana tumari biblioteka si te ćhivel pes vaj te kerel pes i restauracia.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Paramètrură pal-i reprodukcia</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">I zor e reprodukciaqi</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">O khelipe ačhol automatikane kana agoril pes o vaxt.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Kheldo</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Khelutno</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Le khelutneske skurto droma</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Anav e playlist-esqo</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Playlists</string>
+    <string name="brink_ui_podcast_show" formatted="false">Podkasto sikavel</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Preferin kadava podkàsto anθ-o Kheresqo karuselo</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Anglal dikhipe</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Anglune thaj avutne butona pe šune, mašine thaj Bluetooth aparatura</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">E anglune thaj e avutne komande si aplikime pe sako podcast, inkluzivno Bluetooth aparatura.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">O buton anglal</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioritizisar te rodes e ćaćutnipen</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioriteto sikavipe</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Intimitèto</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Politika pal-i privatnipe</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profìlo</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Link e publikatoresqo thaj jekh Brink link</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Publikatorengo netvorko</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR kodo</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Historia e rèndoski</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">I historija e rèndoski naśti te ćhivel pes. Tumari akanutni rènda si bi paruvdi.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Òrdino anθ-o rèndo</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Rate Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Palune paruvimata</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Palune rodimata</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Rekomenduime katar akava śov</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Xramosaren detalura pal-e aśunipnasqe statistike</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Rekordàcia</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Te arakhel pes i angluni biblioteka</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Refresh</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Refresh sa e artoske butja</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Refresh akana</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Keren o nevo podkàsto anθ-o fundo</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Refresh show</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Refresh e sikavimata</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Refresh te dikhes kadava konto vaś e garavde Brink biblioteke.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Vrama te bistrel pes</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Te lel pes tele tele</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Te lel pes tele e teleshutimata…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Te lel pes sako epizoda so aźukerel pes. O khelipesko epizodo ačhol, thaj e historija e rigaki inkrel jekh kopia.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Te lel pes katar o Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Te lel pes o importirime audio kana si baśaldo źi ko agor</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Te lel pes o alosardo teleshutipe?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Te lel pes o medijako notifikàcia kana o khelipe si pauza</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Paruv o anav e lilăqo</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Paruv o anav e playlist-esqo</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Reordinel e epizode save aźukerel pes, arakhindoj o akanutno epizodo thaj o stàto e reprodukciaqo. Egalutne vaj bipinʒarde valutură inkren pengo rèndo.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Keren palem o baxtagor thaj o aranźaripen e tèmaqo</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Te paruves maj dur?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Reset</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Reset e aśunipnasqe statistike?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Reset ko standardo</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Opcie vaś o restarto</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Restartuin o angluno vaxt</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Restaurisar jekh backup e bibliotekaqo</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Restaurisaren o lil e backup-esqo</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Restauracia katar o Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Restauracia e bibliotekaqi</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Restaurisar o rèndo</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Restaurisar tiri biblioteka</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Te laćharav tumari biblioteka...</string>
+    <string name="brink_ui_resume_listening" formatted="false">Te aśunes maj dur</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">O skurto drom te aśunes maj dur</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Rezume palpale</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Retència</string>
+    <string name="brink_ui_retry_942087" formatted="false">Zumav pale</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Probisar pale e epizodake detalura</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Zumav pale te thoves e epizode</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Zumav pale te rodes online</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Zumav pale te kheles</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Te ćhivel pes palpale 10 sekunde palal jekh 5-minutengo pauza, 15 palal jekh ćàso thaj 30 palal jekh dives</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Te ćhivel pes palpale 5 sekunde palal jekh pauza maj lungo sar 30 sekunde</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS xabe</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Xastral</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Xramosar jekh kopia</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Xramosar sar playlist</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Xramosar neve teleśajimata anθ-o</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Xramosar neve avridimata automatikane. E egzistuime epizode ačhon sar si.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Xramosar e epizode anθ-o rèndo vaś te aśunes len avri</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Xramosar o maj paluno epizodo kana śunes jekh śov</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Xramosar o maj nevo epizodo kana śunes jekh śov</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Garav o resto e streamime epizodaqo anθ-o temporarno than vaś te aśunes maj miśto. Utilizil Wi-Fi numaj kana si phangle e mobilno-data.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Xramosar anθ-o tiro Google Drive thaj laćhares kana paruves Android telefonură. Brink garavel tumare trin maj palune backupura.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Le garavde teleshutimata ačhon pe akava aparato. O streaming cache si temporarno.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Arakhlo momento</string>
+    <string name="brink_ui_search_49c266" formatted="false">Rodel</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Roden folderura</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Roden live podcastura thaj tumari biblioteka</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Roden nota, kotora vaj epizode</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Rodipe sikavel</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Roden te arakhen maj but folderura.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Roden te arakhen maj but showura.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Roden tumare podcastură</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Alosarel</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Alosar o epizodo</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Alosar sikavdo (dži ko 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Paramètrură</string>
+    <string name="brink_ui_share_29887a" formatted="false">Ulavel</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Ulaven o audio</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Ulav e karte</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Ulaven e diagnoze</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Ulaven o epizodo</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Ulaven e podcastură anθ-o lil</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Ulav o linko</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Ulaven lista e podcastenqi</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Ulaven QR kodo</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Ulaven o video</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Skurtin e pauza thaj keren e maj tikne glasura maj lokho te aśunen pes.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Skurtisar e ćuće pauze kana aśunes</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Sikav akcie sar so si i zor thaj Mark sar si khelindo paše e kontrole e khelimaske</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Sikav o arxivirime</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Sikav e arxivirime epizode</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Sikav e epizodake artoske butja ki mediaki notifikacia, phandipe e ekranosko thaj e mašinako displei. Aplikisarel pes katar o avutno epizodo.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Sikav, gazda, gazda, vaj tema</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Sikav maj but podcastura</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Sikav pe khelutno</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Sikav khelde epizode ano mašino</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Sikav o progreso e fresh-esqo</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Sikav e paramètrură</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Sikav o nakhavipe angle thaj angle. Phande te sikaves o angluno thaj o avutno epizodo.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Xramosar avri</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Te ikljove kotar o Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Xramosardo andre ko Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Nakhav palpale</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Nakhaven butona</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Nakhen e kontrole</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Na dekodisarel o video ano video podcastia te arakhes data thaj baterija</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Dža angle</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Nakhav o intro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Nakhav avri</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Nakhav o ćućipen</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Maj tikno numaj ekzakto rodipen anθ-e varesave MP3 lilǎ. Aplikisarel pes ko avutno epizodo pherdo.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Inteligentne playliste</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snapshots save si garavde anglal o paruvipe e rèndaqo. O restauracia lel o than e Up Next-esqo, arakhindoj o akanutno epizodo thaj lesqo stàto e reprodukciaqo.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Nesave lilǎ naśti te aven verifikuime sar pherdo. Von sas garavde bi te paruven pes.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Keren e epizode</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Zvuko thaj vibracia</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">E efektura e zorake thaj e audio</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">E zor thaj e audio efektura śaj te aven personalizirime vaś svako podcast.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">I zor thaj e efektura</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Kvadrato, paramiči vaj peisažo image</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Počmin katar akanutni pozicia</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Počmin te aśunes</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Paśa vaś Apple Podcasts, Spotify, Pocket Casts thaj aver</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Ačhav thaj phandav akava epizodo. O Next ačhol.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Ačhav ko naturalno pauza na ko vakti savo si dino.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Depòzito</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Thavdel</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Stream pe mobilno data?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Sugerime folderura</string>
+    <string name="brink_ui_support_be9194" formatted="false">Vastdinipen</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Akana si sa</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">O epizodo nashti te pherdol. Tumari biblioteka si bi paruvdi.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">E anglune duj akcie sikaven pes ano notifikàcia thaj ano phandipe e ekranosqo. Android Auto śaj te sikavel maj but.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">O khelipesko epizodo thaj o Up Next si sajekh garavde.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">O publikatori na thovdas e nota e epizodake.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">O transkripto e publikatoresqo na si les nisave xramosardo tèksto. E epizodaqe nota si inke disponibilo.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Tèma</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Akava epizodo nane maj but ki tumari biblioteka.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Akava si bari lista. Brink importisarel jekh podkàsto anθ-o jekh vaxt. Le pherdo abonentura si garavde te ačhes; putaren pale o lil te zumaven pale e na agorisarde lila.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Akava publikatori na del transkripcia ano piro feed. Tu śaj te ginaves e nota e epizodenqe.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Akava publikàtoro na thovdas e markerǎ e kotorenqe vaś kadava epizòdo.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Akava show</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Vrama arakhli</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brink-esqe widgetură anθ-o ekrano anθ-o kher e kolorenθar tumare tapetosqe</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Tìtulo</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Avdĭves</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Maj laćhe sikavimata kadale berśesqe</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Traden o vaxt savo si arakhlo, o aśunipen sakodivesutno thaj o maj laćhe śovura pe akava aparato. O garavdo progreso thaj e egzistuime statistike si garavde.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transkripto</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">O transkripto nashti te pherdol</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Transkripciaqo kotor</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Te ćhines o ćućipen</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Probisar aver śov, gostura, vaj tema.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Phande te putares e detalura e epizodake. Te inkeres jekh rèndo te òrdines anθ-e svako modèlo.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Te phandel pes te sikavel pes o arto e podcastosko</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Te na arxiv sa e epizode</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Te na arxivisares</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Bi-arkivirime</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Na sar alosardo</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Na khelilo</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Maj dur</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Maj dur</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Opre Aver òrdino</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Opre Aver ćhivipen</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Ji ko pandž minutia sar audio, video, kartica ja linko</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Ker buti e linkosa</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Utilizisar o maj baro sar o maj tikno.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Utilizisar e app-esqe standardură</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Ker buti e app-esqe standardurenqe vaj alosar e règule vaś kadava śov.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Keren buti diferentno zor thaj efektura vash akava podcast</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Keren buti e bibliotekaqe rèndoça</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Ker buti e palune Bedtime timer-esa</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Kerel buti e automatikane teleshardipnaske netvorkoske thaj e baterijake paramètrurenqe</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">O vazdipen e glasosqo</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Kolorura e tapeturenqe vaś e widgetură</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Avertisar anglal te keres streaming pe mobilno data</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Webrig</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">So si garavdo</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">So si maj importanto?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Kana o limito si reslo</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Kana agorisarel pes o Up Next, źan maj dur te khelen o aver na-khelindo epizodo katar o śov, playlist, Downloads vaj Liked list katar so khelde o paluno drom</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Kana o audio khelel pes thaj Brink si putardo</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi numaj</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widgeto vaś o baro khelutno</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Kompakto khelutno</string>
+    <string name="brink_ui_widget_description" formatted="false">Ker maj dur o podcast, pauza, vaj nakhav bi te putares Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Kontrole pal-o khelipe</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Sa e nota</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Kerdem buti e Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Tu śaj te phandes kadava lil źi kana o kontrolo źal maj dur.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Tumaro akanutno khelipe, Up Next, teleshutimata thaj aśundipnaski historija ačhon bi te paruven pes.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Tumare epizode, teleshutimata, bookmarkura thaj aśundipnaski historija ačhon ande biblioteka.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Tumare śajutne śerutne, epizòde thaj teleśarimata ačhon anθ-i tumari biblioteka. Le inteligentne playliste save keren buti kadale folderosa trubun te aven editirime anglal.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Tumaro Inbox</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Tumari biblioteka nashti te pherdol. Tumare garavde momentura si garavde.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Tumari biblioteka si garavdi pe akava aparato. Xramosar jekh backup anθ-o Google Drive te śaj te arakhes les anθ-o aver Android telefono.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Tumari biblioteka kerel buti offline. Konektisaren Google Drive an-o Library Backup te garaven jekh rekuperaciaqi kopia vaś aver Android telefono.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Tiro anav</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Tumaro avutno laćho aśunipen astarel pes kathe</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Tumari angluni rènda sikavel pes kathe palal o ćhivipen, o ćhivipen, o ćhivipen vaj o paruvipen e epizodenqo.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Tumari rènda si putardi</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Tumare garavde epizode ka sikaven pes kate.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Tumari rodipnaski historija pe akava telefono ka ovel ćhudini.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Tumare maj laćhe sikavimata</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Tumare tème</string>
+    <string name="brink_youtube_empty">Naj verifikuime videora save si disponibile vash akava suro.</string>
+    <string name="brink_youtube_link_label">YouTube kanalo, playlista, vaj video linko</string>
+    <string name="brink_youtube_lookup">Dikh opre</string>
+    <string name="brink_youtube_open">Putardo anθ-o YouTube</string>
+    <string name="brink_youtube_open_link">Puter jekh YouTube phanglipe</string>
+    <string name="brink_youtube_podcasts">Podkaste pe YouTube</string>
+    <string name="brink_youtube_see_all">Dikh sa</string>
+    <string name="brink_youtube_show_less">Sikav maj tikno</string>
+    <string name="brink_youtube_unavailable">O video katalogo naj akana.</string>
+</resources>

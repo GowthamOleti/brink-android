@@ -1,0 +1,1186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d pennad</item>
+        <item quantity="one">%d pennad</item>
+        <item quantity="two">%d bennad</item>
+        <item quantity="few">%d pennad</item>
+        <item quantity="many">%d pennad</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d rann</item>
+        <item quantity="one">%d rann</item>
+        <item quantity="two">%d rann</item>
+        <item quantity="few">%d rann</item>
+        <item quantity="many">%d rann</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d munutenn</item>
+        <item quantity="one">%d vunutenn</item>
+        <item quantity="two">%d vunutenn</item>
+        <item quantity="few">%d munutenn</item>
+        <item quantity="many">%d munutenn</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d abadenn heuliet</item>
+        <item quantity="one">%d abadenn heuliet</item>
+        <item quantity="two">%d abadenn heuliet</item>
+        <item quantity="few">%d abadenn heuliet</item>
+        <item quantity="many">%d abadenn heuliet</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podkast</item>
+        <item quantity="one">%d podkast</item>
+        <item quantity="two">%d podkast</item>
+        <item quantity="few">%d podkast</item>
+        <item quantity="many">%d podkast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Heuliañ %d podkast all</item>
+        <item quantity="one">Heuliañ %d podkast all</item>
+        <item quantity="two">Heuliañ %d podkast all</item>
+        <item quantity="few">Heuliañ %d podkast all</item>
+        <item quantity="many">Heuliañ %d podkast ouzhpenn</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Enporzhiañ %d podkast</item>
+        <item quantity="one">Enporzhiañ %d podkast</item>
+        <item quantity="two">Enporzhiañ %d podkast</item>
+        <item quantity="few">Enporzhiañ %d podkast</item>
+        <item quantity="many">Enporzhiañ %d podkast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Dibab %d danvez all</item>
+        <item quantity="one">Dibabit %d danvez all</item>
+        <item quantity="two">Dibabit %d danvez all</item>
+        <item quantity="few">Dibabit %d danvez all</item>
+        <item quantity="many">Dibabit %d danvez ouzhpenn</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Adwelet an %d podkast a gaver er restr-mañ.</item>
+        <item quantity="one">Adwelet ar podkast %d a gaver er restr-mañ.</item>
+        <item quantity="two">Adwelet an %d podkast a gaver er restr-mañ.</item>
+        <item quantity="few">Adwelet an %d podkast a gaver er restr-mañ.</item>
+        <item quantity="many">Adwelet ar %d podkast a gaver er restr-mañ.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d skramm n\'hallont ket bezañ lennet.</item>
+        <item quantity="one">%1$d skramm n\'hall ket bezañ lennet.</item>
+        <item quantity="two">%1$d skramm n\'hallont ket bezañ lennet.</item>
+        <item quantity="few">%1$d skramm n\'hallont ket bezañ lennet.</item>
+        <item quantity="many">%1$d skramm n\'haller ket lenn.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d rann</item>
+        <item quantity="one">%d rann</item>
+        <item quantity="two">%d rann</item>
+        <item quantity="few">%d rann</item>
+        <item quantity="many">%d rann</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Serriñ ar follenn</string>
+    <string name="brink_apple_access_active">Brink+ adsavet</string>
+    <string name="brink_apple_access_check">Gwiriit mont e-barzh Brink+</string>
+    <string name="brink_apple_access_checking">O gwiriañ Brink+…</string>
+    <string name="brink_apple_access_detail">Implijit ar memes kont Apple a implijit evit kevreañ ouzh Brink war iPhone.</string>
+    <string name="brink_apple_access_no_purchase">N\'eus bet kavet prenadenn Brink+ ebet evit ar gont Apple-mañ. War hoc\'h iPhone, digorit Brink en ur vezañ kevreet gant ar gont-se ha pouezit war Restore Purchases e arventennoù Account. Gwiriit en-dro amañ goude.</string>
+    <string name="brink_apple_access_sign_out">Digevreañ ouzh Apple e Brink</string>
+    <string name="brink_apple_access_title">Brink+ eus iPhone</string>
+    <string name="brink_apple_access_reason">Implijet ho peus Brink war iPhone? Kevreit gant Apple evit mirout Brink+ ha degas ho levraoueg.</string>
+    <string name="brink_apple_access_unavailable">Brink n\'hall ket gwiriañ ho prenadenn. Klaskit en-dro pa viot enlinenn.</string>
+    <string name="brink_apple_check_sign_in">Gwiriit kevreadur Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Gwiriit al levraoueg ha Brink+</string>
+    <string name="brink_apple_checking_sign_in">O gwiriañ an enskrivadur Apple...</string>
+    <string name="brink_apple_sign_in">Kevreañ gant Apple</string>
+    <string name="brink_apple_sign_in_expired">Diamzeret eo ho kennaskañ Brink. En em lugañ gant Apple en-dro.</string>
+    <string name="brink_apple_sign_in_retry">N\'eo ket echuet an enskrivadur Apple. Klaskit en-dro mar plij.</string>
+    <string name="brink_apple_sign_in_unavailable">N\'haller ket kennaskañ Apple evit ar mare. Klaskit en-dro mar plij.</string>
+    <string name="brink_apple_sign_in_waiting">Echuit da gevreañ gant Apple en ho merdeer, ha distreiñ da Brink.</string>
+    <string name="brink_apple_signed_in">Kevreet gant Apple</string>
+    <string name="brink_assistant_description">Kavout rannoù e Brink, merañ Up Next, enrollañ ar pellgargadennoù hag ar sinedoù, kontrolliñ ar c\'hoari, ha lakaat un amzer kousket.</string>
+    <string name="brink_assistant_playback_channel">Goulennoù lenn</string>
+    <string name="brink_assistant_playback_message">Pouezit war ar gemennadenn Brink evit digeriñ an abadenn, ha pouezit war C\'hoari.</string>
+    <string name="brink_assistant_playback_title">Digor eo an abadenn e Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive a vir skouerennoù prevez eus an abadennoù a heuliit, ar pezh a blij deoc\'h, an Up Next, ar rolloù-c\'hoari, ar sinedoù, an araokadennoù hag ar stadegoù selaou, ho profil hag ho penndibaboù. Notennoù an abadennoù a zeu en-dro eus pep podkast goude un adderaouekaat, ha gallout a rit adpellgargañ an abadennoù. Gweredekaat ar gwarezoù kleweled enporzhiet evit enrollañ ho restroù personel.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Enrollañ ar son enporzhiet</string>
+    <string name="brink_backup_include_audio_detail">Kargañ ar restroù enporzhiet ganeoc\'h en ho stokañ Google Drive prevez. Ar stummoù enrollañ zo anezho dija a vir o eiladennoù ma vez diweredekaet an dra-se.</string>
+    <string name="brink_backup_restore_section">Assevel</string>
+    <string name="brink_backup_save_section">Enrollañ</string>
+    <string name="brink_bedtime_auto_restart">Adloc\'hañ pa adkrogin</string>
+    <string name="brink_bedtime_auto_restart_help">Adloc\'hit pa vo adkroget gant ar c\'hoari e-barzh ur vunutenn goude ma vo echuet Bedtime.</string>
+    <string name="brink_bedtime_change_timer">Cheñch amzer</string>
+    <string name="brink_bedtime_chapter">Pennadoù</string>
+    <string name="brink_bedtime_chapter_count">niver a chabistroù</string>
+    <string name="brink_bedtime_custom_duration">Eur personelaet</string>
+    <string name="brink_bedtime_decrease">Digreskiñ %1$s</string>
+    <string name="brink_bedtime_duration_range">1 da 240 munutenn</string>
+    <string name="brink_bedtime_enter_chapters">Niver a bennadoù (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Niver a rannoù (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Munutennoù (1–240)</string>
+    <string name="brink_bedtime_episode">Rannoù</string>
+    <string name="brink_bedtime_episode_count">niver a rannoù</string>
+    <string name="brink_bedtime_extend">+%1$d min</string>
+    <string name="brink_bedtime_increase">Kreskiñ %1$s</string>
+    <string name="brink_bedtime_minutes">Munutoù</string>
+    <string name="brink_bedtime_no_chapters">Amzeroù pennadoù a c\'haller kaout pa vez pennadoù en abadenn-mañ.</string>
+    <string name="brink_bedtime_no_episode">Dibabit un abadenn evit kregiñ gant Bedtime.</string>
+    <string name="brink_bedtime_options">Dibarzhioù amzer</string>
+    <string name="brink_bedtime_pause_after">Paouez gant ar c\'hoari goude</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s a chom</string>
+    <string name="brink_bedtime_restart_current">Adloc\'hañ an horolaj bremanel</string>
+    <string name="brink_bedtime_shake">Hejañ evit adloc\'hañ</string>
+    <string name="brink_bedtime_shake_help">Adderaouekaat ur c\'hontadennoù oberiant d\'e amzer orin en ur hejañ ho pellgomzer.</string>
+    <string name="brink_bedtime_shake_unavailable">N\'eo ket hegerz an adloc\'hañ dre hejañ war an dafariad-mañ.</string>
+    <string name="brink_bedtime_start">Amzer loc\'hañ</string>
+    <string name="brink_bedtime_timer_running">Amzer o vont en-dro</string>
+    <string name="brink_bedtime_turn_off">Lazhañ</string>
+    <string name="brink_bedtime_update">Amzer hizivaat</string>
+    <string name="brink_bottom_player">Merdeiñ en traoñ</string>
+    <string name="brink_car_download_episode">Pellgargañ an abadenn</string>
+    <string name="brink_car_queue_last">Ouzhpennañ da benn Up Next</string>
+    <string name="brink_car_queue_next">C\'hoari war-lerc\'h</string>
+    <string name="brink_card_cover">Goleiñ</string>
+    <string name="brink_card_editorial">Pennad embann</string>
+    <string name="brink_card_format">Furmaozañ</string>
+    <string name="brink_card_minimal">Izelañ</string>
+    <string name="brink_card_preparing">O prientiñ ar rakweledenn...</string>
+    <string name="brink_card_preview">Rannañ rakweledenn ar gartenn</string>
+    <string name="brink_card_retry_preview">Klaskit en-dro ar rakweledenn</string>
+    <string name="brink_card_split">Dispartiañ</string>
+    <string name="brink_card_style">Stil</string>
+    <string name="brink_continue_empty">Netra hanter-echu</string>
+    <string name="brink_continue_empty_support">An abadennoù a grogit ganeoc\'h a zeuio war wel amañ ur wech ma\'z it war-zu un dra bennak all.</string>
+    <string name="brink_continue_in_progress">O vont war-raok</string>
+    <string name="brink_continue_remove">Dilemel eus Kenderc\'hel da selaou</string>
+    <string name="brink_design_about_show">Diwar-benn an abadenn-mañ</string>
+    <string name="brink_design_all_categories">An holl rummadoù</string>
+    <string name="brink_design_clear_category">Sil sklaer : %1$s</string>
+    <string name="brink_design_discover_podcasts">Dizoloit ar podkastoù</string>
+    <string name="brink_design_listening_time">Amzer da selaou</string>
+    <string name="brink_design_open_show_details">Digeriñ munudoù an abadenn</string>
+    <string name="brink_design_retry_artwork">Klask en-dro oberenn arzel</string>
+    <string name="brink_design_search_options">Dibarzhioù klask</string>
+    <string name="brink_design_search_placeholder">Klask podkastoù pe rannoù</string>
+    <string name="brink_design_search_shows">Abadennoù</string>
+    <string name="brink_design_waiting">O chortoz</string>
+    <string name="brink_design_welcome">Degemer mat e Brink</string>
+    <string name="brink_design_welcome_detail">Dizoloit podkastoù a blijo deoc\'h, chomit war-lerc\'h ho abadennoù karetañ, ha lakait pep selaou da vezañ ho hini.</string>
+    <string name="brink_empty_archived">Rann diellaouet ebet</string>
+    <string name="brink_empty_archived_support">Diellaouit un abadenn eus he roll evit he c\'havout amañ.</string>
+    <string name="brink_empty_bookmarks">Sined ebet c\'hoazh</string>
+    <string name="brink_empty_bookmarks_search_support">Klaskit un abadenn, un notenn, un tamm pe ur sil all.</string>
+    <string name="brink_empty_bookmarks_support">Ouzhpennit ur sined er c\'hoarier evit distreiñ d\'ar mare-se.</string>
+    <string name="brink_empty_clear_filters">Diverkañ ar siloù</string>
+    <string name="brink_empty_completed">Rann ebet echuet</string>
+    <string name="brink_empty_completed_support">An abadennoù a echuit pe merket evel selaouet a zeu war wel amañ.</string>
+    <string name="brink_empty_discover">Podkast ebet da ziskouez</string>
+    <string name="brink_empty_discover_support">Hizivaat evit gwiriañ ar podkastoù, pe klask un abadenn dre hec\'h anv.</string>
+    <string name="brink_empty_downloads">Pellgargadur ebet c\'hoazh</string>
+    <string name="brink_empty_downloads_active">Pellgargadenn ebet o vont war-raok</string>
+    <string name="brink_empty_downloads_all">Diskouez an holl bellgargadurioù</string>
+    <string name="brink_empty_downloads_failed">Pellgargadenn c\'hwitet ebet</string>
+    <string name="brink_empty_downloads_offline">Rann ebet enrollet ezlinenn</string>
+    <string name="brink_empty_downloads_search">Pellgargadennoù heñvel ebet</string>
+    <string name="brink_empty_downloads_support">Klikit war Pellgargañ un abadenn pa\'z oc\'h enlinenn evit he enrollañ evit he selaou ezlinenn.</string>
+    <string name="brink_empty_expected_releases">Embann ebet da zont</string>
+    <string name="brink_empty_files">Son enporzhiet ebet</string>
+    <string name="brink_empty_files_support">Enporzhiañ ur restr kleweled evit he selaou e Brink.</string>
+    <string name="brink_empty_in_progress">Rann ebet o vont war-raok</string>
+    <string name="brink_empty_in_progress_support">An abadennoù a grogit da selaou a zeu war wel amañ.</string>
+    <string name="brink_empty_inbox_checking">O gwiriañ ho abadennoù heuliet...</string>
+    <string name="brink_empty_inbox_filters">Rann ebet a glot gant ar siloù-mañ</string>
+    <string name="brink_empty_inbox_priority">Embann ebet eus an abadennoù pennañ</string>
+    <string name="brink_empty_inbox_priority_support">Merkit un abadenn heuliet evel pennaenn evit gwelet he rannoù nevez amañ.</string>
+    <string name="brink_empty_inbox_today">Embannet ebet hiziv</string>
+    <string name="brink_empty_inbox_week">Embannet ebet ar sizhun-mañ</string>
+    <string name="brink_empty_inbox_window">Embannadur nevez ebet</string>
+    <string name="brink_empty_inbox_window_support">Rannoù nevez eus ar podkastoù a heuliit a zeu war wel amañ.</string>
+    <string name="brink_empty_inbox_yesterday">Embannet ebet dec\'h</string>
+    <string name="brink_empty_internet_settings">Arventennoù Internet</string>
+    <string name="brink_empty_liked">Rann ebet plijet</string>
+    <string name="brink_empty_liked_support">Evel un abadenn evit kavout anezhañ amañ.</string>
+    <string name="brink_empty_offline">Kennask internet ebet</string>
+    <string name="brink_empty_offline_chapters">Kevreit ouzh internet evit kargañ merkoù pennadoù evit an abadenn-mañ.</string>
+    <string name="brink_empty_offline_inbox">Kevreit evit gwiriañ ho podkastoù heuliet evit kaout rannoù nevez.</string>
+    <string name="brink_empty_offline_onboarding">Kevreit ouzh internet evit klask podkastoù pe kargañ alioù.</string>
+    <string name="brink_empty_offline_saved_results">O tiskouez an disoc\'hoù enrollet ha karget a-raok. Kevreit evit gouzout hiroc\'h.</string>
+    <string name="brink_empty_offline_search">Kevreit ouzh internet evit klask muioc\'h a podkastoù hag a rannoù. Gallout a rit c\'hoazh klask en ho levraoueg enrollet.</string>
+    <string name="brink_empty_offline_show">Kevreit ouzh internet evit kargañ rannoù eus ar podkast-mañ.</string>
+    <string name="brink_empty_offline_show_saved">Kevreit evit nevesaat ar podkast-mañ. An abadennoù enrollet a c\'haller kaout c\'hoazh.</string>
+    <string name="brink_empty_offline_transcript">Kevreit ouzh internet evit kargañ an treuzskrivadur-mañ.</string>
+    <string name="brink_empty_offline_youtube">Kevreit ouzh internet evit kargañ videoioù diwar YouTube.</string>
+    <string name="brink_empty_onboarding_support">Klask ur podkast dre e anv pe klask kargañ alioù en-dro.</string>
+    <string name="brink_empty_onboarding_unavailable">Podkast kinniget ebet</string>
+    <string name="brink_empty_playlist">Goullo eo ar roll-c\'hoari-mañ</string>
+    <string name="brink_empty_playlist_support">Implijit meni un abadenn evit e ouzhpennañ d\'ar roll-c\'hoari-mañ.</string>
+    <string name="brink_empty_playlists">Roll-c\'hoari ebet c\'hoazh</string>
+    <string name="brink_empty_queue">Goullo eo Up Next</string>
+    <string name="brink_empty_queue_search">Rann ebet a glot gant Up Next</string>
+    <string name="brink_empty_recent_listening">Selaou nevez ebet</string>
+    <string name="brink_empty_recent_listening_support">Selaouit un abadenn evit gwelet obererezhioù an 30 devezh diwezhañ amañ.</string>
+    <string name="brink_empty_search_support">Klaskit un enklask all pe skarzhit ar vaezienn enklask.</string>
+    <string name="brink_empty_settings">Arventennoù heñvel ebet</string>
+    <string name="brink_empty_show_episodes">Rann ebet hegerz</string>
+    <string name="brink_empty_show_load_failed">N\'haller ket kargañ an abadennoù</string>
+    <string name="brink_empty_show_refresh_failed">N\'haller ket freskaat an abadennoù</string>
+    <string name="brink_empty_smart_playlist">Rann ebet a glot gant ar reolennoù-se</string>
+    <string name="brink_empty_smart_playlist_support">Kemmañ ar reolennoù pe heuliañ muioc\'h a abadennoù. An abadennoù a glot a zeu war wel ent emgefre.</string>
+    <string name="brink_empty_youtube_unavailable">N\'haller ket kargañ videoioù</string>
+    <string name="brink_episode_listening_progress">Araokadennoù selaou an abadenn</string>
+    <string name="brink_episode_play_from">C\'hoari adalek %1$s</string>
+    <string name="brink_episode_season_number">Koulzad %1$d</string>
+    <string name="brink_history_empty_detail">Dont a ra an abadennoù amañ goude ma krogit da selaou.</string>
+    <string name="brink_history_episodes">Abadennoù en istor</string>
+    <string name="brink_history_more">Kargañ muioc\'h · %1$d eus %2$d</string>
+    <string name="brink_history_no_episodes">Istor selaou ebet c\'hoazh</string>
+    <string name="brink_history_search_empty">Klaskit titl un abadenn pe un anv podkast.</string>
+    <string name="brink_history_search_failed">N\'eo ket bet gallet kargañ an istor selaou.</string>
+    <string name="brink_history_undated">Deiziad selaou dianav</string>
+    <string name="brink_history_yesterday">Dec\'h</string>
+    <string name="brink_home_filter_priority">Priorelezh</string>
+    <string name="brink_home_filter_releases">Embannadurioù sil</string>
+    <string name="brink_home_filter_this_week">Ar sizhun-mañ</string>
+    <string name="brink_home_filter_yesterday">Dec\'h</string>
+    <string name="brink_inbox_expected_empty">N\'eus embannadur ebet hiziv pe warc\'hoazh.</string>
+    <string name="brink_inbox_expected_explanation">Ar prizioù a implij istor embannadurioù diwezhañ an abadennoù a heuliit.</string>
+    <string name="brink_inbox_expected_no_follows">Heuliit ur podkast evit gwelet e embannadurioù da zont.</string>
+    <string name="brink_inbox_expected_releases">Embannadurioù gortozet</string>
+    <string name="brink_inbox_expected_today">Gortozet hiziv</string>
+    <string name="brink_inbox_expected_tomorrow">Gortozet warc\'hoazh</string>
+    <string name="brink_inbox_released_today">Embannet hiziv</string>
+    <string name="brink_iphone_backup_confirm">Enporzhiañ al levraoueg iPhone-mañ ?</string>
+    <string name="brink_iphone_backup_detail">Dibabit ar restr .brinkbackup ezporzhiet eus Brink war iPhone.</string>
+    <string name="brink_iphone_backup_import">Enporzhiañ iPhone gwareziñ</string>
+    <string name="brink_iphone_backup_reading">O lenn ar gwarez iPhone...</string>
+    <string name="brink_iphone_backup_summary">Er gwarez-mañ e kaver %1$d abadenn, %2$d rann, %3$d rolloù-c\'hoari ha %4$d sinedoù. Ouzhpennet e vo an elfennoù enporzhiet d\'ho levraoueg bremanel. Gallout a reer pellgargañ restroù kleweled en-dro.</string>
+    <string name="brink_iphone_transfer_check">Gwiriit al levraoueg iPhone</string>
+    <string name="brink_iphone_transfer_import">Enporzhiañ eus iPhone</string>
+    <string name="brink_iphone_transfer_missing">War hoc\'h iPhone, digorit App Settings → Import &amp; Export → Move to Android evit enrollañ ur restr levraoueg. Eilit anezhi war ar pellgomzer-mañ, ha dibabit anezhi amañ goude.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink n\'hall ket gwiriañ ho levraoueg iPhone. Klaskit en-dro pa viot enlinenn.</string>
+    <string name="brink_label_add_at">Ouzhpennañ e %1$s</string>
+    <string name="brink_label_archive_all">Diell an holl (%1$d)</string>
+    <string name="brink_label_archive_episodes">Diellaouiñ %1$d rannoù ?</string>
+    <string name="brink_label_archive_these_and_older">Diellaouiñ ar re-mañ hag ar re goshoc\'h (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d rannoù a c\'haller kaout</string>
+    <string name="brink_label_brink_action">Brink ober</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Miret e vez an enskrivadurioù klokaet. Enporzhiañ ar restr en-dro evit klask en-dro; lezet e vez an heuliadoù zo anezho dija.</string>
+    <string name="brink_label_customize_inbox">Personelaat ar voest-degemer</string>
+    <string name="brink_label_delete">Dilemel %1$s ?</string>
+    <string name="brink_label_downloaded">%1$d pellgarget</string>
+    <string name="brink_label_episode_artwork">Oberenn an abadenn : %1$s</string>
+    <string name="brink_label_episodes">%1$d rann</string>
+    <string name="brink_label_episodes_2">%1$s rann</string>
+    <string name="brink_label_filters">Siloù</string>
+    <string name="brink_label_group">Strollad</string>
+    <string name="brink_label_hide_played">Kuzhat c\'hoariet</string>
+    <string name="brink_label_hide_show_from_inbox">Kuzhat an abadenn diouzh ar voest-degemer</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s n\'eo ket bet pellgarget. Ar streaming a implij roadennoù hezoug.</string>
+    <string name="brink_label_length_genre_filters">Siloù hirder ha rummadoù</string>
+    <string name="brink_label_link_at">Liamm e %1$s</string>
+    <string name="brink_label_load_more">Kargañ muioc\'h</string>
+    <string name="brink_label_load_more_episodes_of">Kargañ muioc\'h a rannoù · %1$d eus %2$d</string>
+    <string name="brink_label_load_more_of">Kargañ muioc\'h · %1$d eus %2$d</string>
+    <string name="brink_label_load_more_of_shown">Kargañ muioc\'h · %1$d eus %2$d diskouezet</string>
+    <string name="brink_label_load_more_releases_of">Kargañ muioc\'h a embannadurioù · %1$d eus %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Dilec\'hiañ d\'an traoñ</string>
+    <string name="brink_label_move_to_top">Dilec\'hiañ war-zu an nec\'h</string>
+    <string name="brink_label_new">Nevez</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos komzer ebet bet kavet. Gwiriit emañ ar pellgomzer-mañ war an hevelep Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d eus %2$d gwiriet · %3$d heuliet · %4$d didalvoudek</string>
+    <string name="brink_label_page">Pajenn %1$d</string>
+    <string name="brink_label_played_inactive">C\'hoariet : %1$s · Diweredekaet : %2$s</string>
+    <string name="brink_label_podcast_import">Enporzhiañ podkastoù</string>
+    <string name="brink_label_preview_of_the_first_episodes">Rakweledenn ar pennadoù kentañ %1$d</string>
+    <string name="brink_label_releases_from">Embannet eus</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Dilemel %1$s hag e son diouzh an dafariad-mañ. Ne c\'haller ket distreiñ.</string>
+    <string name="brink_label_remove_from">Dilemel diouzh %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Dilemel an eiladennoù ezlinenn evit betek %1$d rann diuzet. Miret e vez an eilskridoù o vezañ c\'hoariet bremañ pe e Up Next. Chom a ra an abadennoù hag ar mareoù enrollet en ho levraoueg.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Dilemel %1$d rannoù gortoz. Kenderc\'hel a ra an abadenn da vezañ c\'hoariet, ha gallout a rit adderaouekaat ar roll diwar istor ar c\'hiz.</string>
+    <string name="brink_label_rows">Renkennadoù</string>
+    <string name="brink_label_saved_at">Enrollet e %1$s</string>
+    <string name="brink_label_saved_moments">%1$d mareoù enrollet</string>
+    <string name="brink_label_search_again">Klask en-dro</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s eilenn</string>
+    <string name="brink_label_select_episodes">Dibab rannoù</string>
+    <string name="brink_label_selected">%1$d dibabet</string>
+    <string name="brink_label_share_podcasts">Rannañ podkastoù %1$d</string>
+    <string name="brink_label_show">Diskouez</string>
+    <string name="brink_label_shuffle_up_next">Meskañ war-lerc\'h</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos a skign kleweled an embanner war-eeun. War ar pellgomzer-mañ hepken e vez arveret an digreskiñ sioulder hag ar c\'hresk volum.</string>
+    <string name="brink_label_sort">Seurt</string>
+    <string name="brink_label_speaker_controls">Kontrolloù ar c\'homzer</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Prezegennerien war an dra-se Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Paouez ha kenderc\'hel gant ar pellgomz</string>
+    <string name="brink_label_stop_import">Paouez da enporzhiañ</string>
+    <string name="brink_label_unhide">Diguzhat</string>
+    <string name="brink_label_use_mobile_data">Implijout roadennoù hezoug</string>
+    <string name="brink_library_add_shows">Kemmañ an teuliad evit dibab peseurt podkastoù a zeu war wel amañ.</string>
+    <string name="brink_library_add_suggested">Ouzhpennañ teuliadoù kinniget</string>
+    <string name="brink_library_badge_latest">Abadenn nevez</string>
+    <string name="brink_library_badge_unfinished">Rannoù diechu : %1$s</string>
+    <string name="brink_library_badge_unplayed">Rannoù hep c\'hoari : %1$s</string>
+    <string name="brink_library_caught_up">An holl tapet</string>
+    <string name="brink_library_caught_up_detail">Dont a ra an abadennoù en-dro pa vez un abadenn nevez ganto.</string>
+    <string name="brink_library_compact_grid">Gril stank</string>
+    <string name="brink_library_create_all_folders">Krouiñ an holl %1$d</string>
+    <string name="brink_library_create_folder">Krouiñ un teuliad</string>
+    <string name="brink_library_create_group">Strollañ ho podkastoù heuliet en ur renkell.</string>
+    <string name="brink_library_default_view">Gwel dre ziouer</string>
+    <string name="brink_library_delete_named_folder">Dilemel “%1$s”?</string>
+    <string name="brink_library_display_options">Dibarzhioù tresañ, renkañ ha badge ar podkast</string>
+    <string name="brink_library_edit_folder">Kemmañ an teuliad</string>
+    <string name="brink_library_empty_folder">Diskouezadeg ebet er renkell-mañ</string>
+    <string name="brink_library_find_follows">Klask podkastoù evit kregiñ da sevel ho Levraoueg.</string>
+    <string name="brink_library_folder_actions">Oberoù an teuliad</string>
+    <string name="brink_library_folder_selected_count">Diskouezadegoù · %1$d dibabet</string>
+    <string name="brink_library_hide_played">Kuzhat an abadennoù c\'hoariet</string>
+    <string name="brink_library_large_grid">Gril bras</string>
+    <string name="brink_library_liked">Plijet</string>
+    <string name="brink_library_move_down">Dilec\'hiañ %1$s war-zu an traoñ</string>
+    <string name="brink_library_move_to_top">Dilec\'hiañ %1$s war-zu an nec\'h</string>
+    <string name="brink_library_move_up">Dilec\'hiañ %1$s war-zu an nec\'h</string>
+    <string name="brink_library_no_folders">Teuliad ebet c\'hoazh</string>
+    <string name="brink_library_no_follows">Abadenn heuliet ebet</string>
+    <string name="brink_library_no_matches">Heñvel ebet</string>
+    <string name="brink_library_no_suggestions">Kinnig teuliad nevez ebet</string>
+    <string name="brink_library_reorder_folders">Adlakaat an teuliadoù</string>
+    <string name="brink_library_reorder_shows">Adurzhiañ an abadennoù</string>
+    <string name="brink_library_search_empty">Diskouezadeg heuliet ebet pe teuliad ebet a glot gant “%1$s”.</string>
+    <string name="brink_library_selected">Dibabet</string>
+    <string name="brink_library_share_shows">Rannañ abadennoù</string>
+    <string name="brink_library_show_played">Abadennoù c\'hoariet</string>
+    <string name="brink_library_sort_by">Urzhiañ hervez</string>
+    <string name="brink_library_suggestions_empty">Dont a ra ar c\'hinnigoù war wel pa vez rannet ur rummad gant an abadennoù nann-degemeret.</string>
+    <string name="brink_library_your_podcasts">Ho podkastoù</string>
+    <string name="brink_link_accounts">Liammañ kontoù Apple ha Google</string>
+    <string name="brink_link_already_linked">Unan eus ar c\'hontoù-mañ en deus ul liamm levraoueg dija. Distagit al liamm-se a-raok dibab ur gont all.</string>
+    <string name="brink_link_apple_account">Kont Apple</string>
+    <string name="brink_link_apple_signed_in">Kevreet gant Apple</string>
+    <string name="brink_link_checking_apple">O gwiriañ an enskrivadur Apple...</string>
+    <string name="brink_link_disconnect">Diskenn al liamm levraoueg</string>
+    <string name="brink_link_disconnect_detail">Android ha iPhone a baouezo da rannañ ar c\'hemmoù. Chom a ra ho levraouegoù enrollet hag ho gwareziñ hegerz.</string>
+    <string name="brink_link_open_iphone">Kontoù liammet. War ho iPhone, digorit arventennoù ar gont Brink ha dibabit Sinkronelaat gant Android.</string>
+    <string name="brink_link_sign_in_both">En em lugañ gant Google hag Apple evit rannañ ho levraoueg Brink gant iPhone.</string>
+    <string name="brink_link_title">Sinkronelaat gant iPhone</string>
+    <string name="brink_link_unavailable">Brink n\'hall ket gwiriañ ho liamm levraoueg. Klaskit en-dro pa viot enlinenn.</string>
+    <string name="brink_link_verify_apple">Gwiriit kevreadur Apple</string>
+    <string name="brink_local_network_allow">Aotren mont e-barzh ar rouedad lec\'hel</string>
+    <string name="brink_local_network_description">Kevreit ouzh Sonos prezegennerien ha podkastoù degemeret war ho Wi-Fi.</string>
+    <string name="brink_nav_inbox">Poest degemer</string>
+    <string name="brink_notification_refresh_channel">Freskaat ar podkast</string>
+    <string name="brink_notification_refresh_progress">%1$d eus %2$d a ziskouez</string>
+    <string name="brink_notification_refreshing">Podkastoù fresk</string>
+    <string name="brink_notification_reminder_body">Prest e vo ho podkastoù hag Up Next pa vo prest.</string>
+    <string name="brink_notification_reminder_channel">Eñvorennoù da selaou</string>
+    <string name="brink_notification_reminder_title">Poent eo selaou mat</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Nullañ</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink n\'halle ket kavout abadennoù a-walc\'h. Adkevreit evit klask en-dro.</string>
+    <string name="brink_onboarding_choose">Kargañ ar restr OPML</string>
+    <string name="brink_onboarding_choose_different">Dibabit ur restr all</string>
+    <string name="brink_onboarding_clear_search">Diverkañ ar c\'hlask</string>
+    <string name="brink_onboarding_continue_empty">Kenderc\'hel hep heuliañ</string>
+    <string name="brink_onboarding_continue_library">Kenderc\'hel gant al levraoueg bremanel</string>
+    <string name="brink_onboarding_dismiss">Disteurel</string>
+    <string name="brink_onboarding_done">Graet</string>
+    <string name="brink_onboarding_error">Un dra bennak a zo aet fall. Klaskit en-dro.</string>
+    <string name="brink_onboarding_following">Da-heul</string>
+    <string name="brink_onboarding_google">Kenderc\'hel gant Google</string>
+    <string name="brink_onboarding_guest">Kenderc\'hel evel gouestlet</string>
+    <string name="brink_onboarding_import_action">Enporzhiañ</string>
+    <string name="brink_onboarding_import_detail">Degas ar podkastoù a heuliit dija eus Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d eus %2$d gwiriet</string>
+    <string name="brink_onboarding_import_skip">Dilezel evit ar mare</string>
+    <string name="brink_onboarding_import_summary">%1$d heuliet · %2$d heuliet dija · %3$d n\'haller ket heuliañ</string>
+    <string name="brink_onboarding_import_title">Kasit ho abadennoù da Brink</string>
+    <string name="brink_onboarding_importing">Enporzhiañ podkastoù...</string>
+    <string name="brink_onboarding_intro_detail">Brink a sikour ac\'hanoc\'h da selaou gwelloc\'h, da enrollañ mareoù pouezus gant notennoù, ha da zizoleiñ petra c\'hoari da c\'houde diouzh ho c\'hoantoù.</string>
+    <string name="brink_onboarding_intro_title">Podkastoù, holl en ul lec\'h.</string>
+    <string name="brink_onboarding_no_feeds_saved">Ne c\'haller ket heuliañ podkastoù zo. Klaskit en-dro pe dibabit abadennoù all.</string>
+    <string name="brink_onboarding_opml_card_detail">Dibabit ur restr enskrivadurioù ezporzhiet diwar Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Penaos kaout ur restr OPML ?</string>
+    <string name="brink_onboarding_opml_help_footnote">Ur restr OPML a zegas an abadennoù heuliet ganeoc\'h. An abadennoù c\'hoariet hag ar savlec\'hioù selaou ne dremenont ket.</string>
+    <string name="brink_onboarding_opml_help_title">Ezporzhiañ ur restr OPML</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Pouezit war Enporzhiañ hag ezporzhiañ OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Digeriñ Pocket Casts ha pouezañ war Profil.</string>
+    <string name="brink_onboarding_pocket_return">Distreiñ da Brink ha pouezañ war Kargañ ar restr OPML.</string>
+    <string name="brink_onboarding_pocket_save">Dibabit Enrollañ ar restr ha mirout ar restr OPML war ho trevnad.</string>
+    <string name="brink_onboarding_pocket_settings">Pouezit war ar c\'heflusker Arventennoù.</string>
+    <string name="brink_onboarding_reading">O lenn ar c\'houmanantoù...</string>
+    <string name="brink_onboarding_replay_detail">Dibabit hoc\'h interestoù ha kavit podkastoù nevez da heuliañ.</string>
+    <string name="brink_onboarding_results">Disoc\'hoù ar c\'hlask</string>
+    <string name="brink_onboarding_retry">Klaskit en-dro</string>
+    <string name="brink_onboarding_return_to_picks">Distreiñ d\'ar podkastoù</string>
+    <string name="brink_onboarding_review">Adwelet ar c\'houmanantoù</string>
+    <string name="brink_onboarding_saving">Enrollañ ho tibaboù...</string>
+    <string name="brink_onboarding_screenshot_card_detail">Kavout abadennoù diwar skeudennoù eus ho levraoueg Pocket Casts.</string>
+    <string name="brink_onboarding_screenshot_choose">Dibab skeudennoù skramm</string>
+    <string name="brink_onboarding_screenshot_choose_again">Dibab skeudennoù skramm disheñvel</string>
+    <string name="brink_onboarding_screenshot_heading">Enporzhiañ diwar skeudennoù skramm</string>
+    <string name="brink_onboarding_screenshot_instructions">Dibabit skeudennoù eus ho levraoueg Pocket Casts. Brink a glask titloù an abadennoù a c\'hell lenn.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Abadenn ebet heñvel. Klaskit tennañ skeudennoù gant anvioù an abadennoù klok.</string>
+    <string name="brink_onboarding_screenshot_read_as">Lenn evel %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink n\'halle ket lenn ar skeudennoù-se. Dibabit skeudennoù disheñvel ha klaskit en-dro.</string>
+    <string name="brink_onboarding_screenshot_review">Adwelet ar c\'hemmoù</string>
+    <string name="brink_onboarding_screenshot_review_detail">Dibabit an abadennoù a fell deoc\'h heuliañ.</string>
+    <string name="brink_onboarding_screenshot_scanning">O klask anvioù podkastoù...</string>
+    <string name="brink_onboarding_screenshot_tip_library">E Pocket Casts, digorit Podkastoù, pouezit war al lañser teir poent, ha dibabit Roll dindan Lakaat.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Lakaat anvioù an abadennoù da vezañ gwelet penn-da-benn. Gallout a rit dibab betek 10 skramm.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink a lenn ar skeudennoù war an dafariad-mañ hag a implij anvioù diskouez evit klask ar c\'havlec\'h.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Adwelet ar c\'hoarioù ha dibab peseurt abadennoù da heul.</string>
+    <string name="brink_onboarding_screenshot_title">Pellgargañ skeudennoù skramm</string>
+    <string name="brink_onboarding_screenshot_unavailable">N\'eus ket tu da glask dre podkastoù. Adkevreit ha klaskit en-dro.</string>
+    <string name="brink_onboarding_search">Klask podkastoù</string>
+    <string name="brink_onboarding_search_empty">Podkast ebet bet kavet. Klaskit un enklask all.</string>
+    <string name="brink_onboarding_see_all">Gwelet an holl</string>
+    <string name="brink_onboarding_setup">O sevel ho podkastoù</string>
+    <string name="brink_onboarding_signing_in">En em lugañ...</string>
+    <string name="brink_onboarding_start">Kregiñ da selaou</string>
+    <string name="brink_onboarding_suggestions">Dibabit podkastoù da heuliañ</string>
+    <string name="brink_onboarding_suggestions_detail">Heuliañ un nebeud abadennoù evit kregiñ. Kreskiñ a ra ho boued tro-dro dezho.</string>
+    <string name="brink_onboarding_tap_to_continue">Pouezit e pep lec\'h evit kenderc\'hel</string>
+    <string name="brink_onboarding_top_chart">E penn %1$s</string>
+    <string name="brink_onboarding_topics">Dibabit ar pezh a blij deoc\'h</string>
+    <string name="brink_onboarding_topics_detail">Pouezit war an danvezioù a seblant bezañ deoc\'h. Brink a gendalc\'h da zeskiñ e-keit ma selaouer.</string>
+    <string name="brink_open_show">Digeriñ an abadenn</string>
+    <string name="brink_playback_audio">Tizh ha son</string>
+    <string name="brink_playback_autoplay">Kenderc\'hel da c\'hoari goude Up Next</string>
+    <string name="brink_playback_custom_audio">Personelaat an tizh hag ar son</string>
+    <string name="brink_playback_custom_skip">Personelaat ar boutonoù dilezel</string>
+    <string name="brink_playback_defaults_summary">Implijet gant podkastoù a heuilh arventennoù dre ziouer an arload.</string>
+    <string name="brink_playback_episode_boundaries">E-barzh pep rann</string>
+    <string name="brink_playback_interruptions">Troc\'hoù</string>
+    <string name="brink_playback_notifications">Pa vez skignet ur gemennadenn</string>
+    <string name="brink_playback_player_display">Diskouezadeg ar c\'hoarier</string>
+    <string name="brink_playback_podcast_scope">Ar podkast-mañ</string>
+    <string name="brink_playback_resume">Distreiñ goude un ehan</string>
+    <string name="brink_playback_resume_help">Adc\'hoari un tamm son goude bezañ bet paouezet e-pad 5 munutenn pe muioc\'h.</string>
+    <string name="brink_playback_resume_rewind">Distreiñ en-dro pa adkregiñ</string>
+    <string name="brink_playback_seconds">%1$d eilenn</string>
+    <string name="brink_playback_start_resume">Kregiñ &amp; adkregiñ</string>
+    <string name="brink_playback_using_audio_defaults">Implijout a ra tizh an arload, troc\'hañ ar sioulder ha kreñvaat ar vouezh.</string>
+    <string name="brink_playback_using_skip_defaults">Arventennoù dre ziouer an arload : en-dro %1$d eilenn, war-raok %2$d eilenn.</string>
+    <string name="brink_player_classic">Klasel</string>
+    <string name="brink_player_classic_description">Lenner bihan o nijal a-us d\'ar varrenn merdeiñ.</string>
+    <string name="brink_player_episode_notes">Notennoù an abadenn</string>
+    <string name="brink_player_episode_video">Video an abadenn</string>
+    <string name="brink_player_move_earlier">Dilec\'hiañ %1$s a-raok</string>
+    <string name="brink_player_move_later">Dilec\'hiañ %1$s diwezhatoc\'h</string>
+    <string name="brink_player_move_to_top_of_more">Dilec\'hiañ %1$s betek penn Muioc\'h</string>
+    <string name="brink_player_position">Lec\'hiadur ar c\'hoari</string>
+    <string name="brink_player_prioritize_more_actions">Lakaat muioc\'h a oberoù da gentañ</string>
+    <string name="brink_player_prioritize_more_actions_hint">Dibabit peseurt berradennoù a zeu war wel da gentañ e Muioc\'h.</string>
+    <string name="brink_player_speed_description">Tizh ar c\'hoari, %1$s gwech</string>
+    <string name="brink_player_strip">Bandenn ar c\'hoarier</string>
+    <string name="brink_player_strip_description">Staget dindan ar varrenn merdeiñ e tresoù poltredoù bihan.</string>
+    <string name="brink_podcast_settings_alerts">Kemennadennoù rann nevez</string>
+    <string name="brink_podcast_settings_archive_rules">Peseurt rannoù da enrollañ</string>
+    <string name="brink_podcast_settings_archive_summary">Kuzhat rannoù c\'hoariet pe koshoc\'h</string>
+    <string name="brink_podcast_settings_custom_list">Personelaat roll an abadennoù</string>
+    <string name="brink_podcast_settings_display_summary">Renkañ ha strollañ an abadennoù</string>
+    <string name="brink_podcast_settings_downloads_summary">Pellgargadennoù emgefre ha bevennoù an abadennoù</string>
+    <string name="brink_podcast_settings_episode_list">Roll an abadennoù</string>
+    <string name="brink_podcast_settings_list_defaults">Arventennoù dre ziouer : %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Ouzhpennañ berradennoù podkast</string>
+    <string name="brink_podcast_settings_pin_summary">Digeriñ ar podkast-mañ diwar ho skramm pennañ</string>
+    <string name="brink_podcast_settings_playback_summary">Tizh, son ha lammat</string>
+    <string name="brink_podcast_settings_playlists_summary">Lakaat ar podkast-mañ e rolloù-c\'hoari splann</string>
+    <string name="brink_podcast_settings_priority">Lakaat ar penn-kentañ war an ti</string>
+    <string name="brink_podcast_settings_queue_summary">Ouzhpennañ rannoù nevez da Up Next</string>
+    <string name="brink_podcast_settings_sort_group">Urzhiañ ha strollañ</string>
+    <string name="brink_podcast_settings_title">Arventennoù ar podkast</string>
+    <string name="brink_preview_show">Diskouez rakwelet</string>
+    <string name="brink_profile_choose_photo">Dibab al luc\'hskeudenn</string>
+    <string name="brink_profile_edit_photo">Kemmañ luc\'hskeudenn ar profil</string>
+    <string name="brink_profile_listened_for">Selaouet hoc\'h eus evit</string>
+    <string name="brink_profile_photo_failed">N\'eus ket bet gallet enrollañ ho skeudenn profil. Klaskit en-dro gant ul luc\'hskeudenn eus ho levraoueg.</string>
+    <string name="brink_profile_photo_picker_failed">N\'hall ket an dibaber luc\'hskeudennoù digeriñ. Klaskit en-dro.</string>
+    <string name="brink_profile_remove_photo">Dilemel al luc\'hskeudenn</string>
+    <string name="brink_profile_system_notifications">Kemennadennoù ar reizhiad</string>
+    <string name="brink_profile_theme">Mod gouloù ha teñval</string>
+    <string name="brink_profile_view_stats">Gwelet ar stadegoù selaou</string>
+    <string name="brink_publisher_ad_skip">Dilezel ar bruderezh merket gant an embanner</string>
+    <string name="brink_publisher_ad_undo">Dilemel ar bruderezh</string>
+    <string name="brink_queue_hide_search">Kuzhat ar c\'hlask</string>
+    <string name="brink_queue_history_add_missing">Ouzhpennañ rannoù mankout</string>
+    <string name="brink_queue_history_replace">Erlec\'hiañ war-lerc\'h</string>
+    <string name="brink_queue_history_replace_description">An abadennoù enrollet a gemero plas an abadennoù o c\'hortoz. Chom a ra ho rann c\'hoari e-lec\'h m\'emañ.</string>
+    <string name="brink_queue_history_replace_title">Erlec\'hiañ ho renk Up Next ?</string>
+    <string name="brink_queue_open_inbox">Digeriñ ar voest degemer</string>
+    <string name="brink_queue_play_time">C\'hoari · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s a-gleiz</string>
+    <string name="brink_queue_search">Klask war-lerc\'h</string>
+    <string name="brink_queue_search_count">%1$d eus %2$d rannoù a glot</string>
+    <string name="brink_queue_search_failed">War-lerc\'h n\'haller ket klask</string>
+    <string name="brink_queue_search_hint">Abadenn, rann pe notenn</string>
+    <string name="brink_queue_searching">O klask war-lerc\'h...</string>
+    <string name="brink_queue_time_known">%1$s · %2$s anavezet</string>
+    <string name="brink_queue_time_left">%1$s · %2$s a-gleiz</string>
+    <string name="brink_search_bookmarks">Klask ar sinedoù</string>
+    <string name="brink_search_collection">Klask rannoù</string>
+    <string name="brink_search_downloads">Klask pellgargadennoù</string>
+    <string name="brink_search_languages">Klask yezhoù</string>
+    <string name="brink_search_settings">Arventennoù ar c\'hlask</string>
+    <string name="brink_select_shown">Dibabit diskouezet</string>
+    <string name="brink_settings_home_sections">Rannoù degemer</string>
+    <string name="brink_settings_update_preferences">Hizivaat ar penndibaboù</string>
+    <string name="brink_show_listened">%1$s eus %2$s a selaouas</string>
+    <string name="brink_show_listened_unknown_duration">%1$s selaouet</string>
+    <string name="brink_sleep_timer_notification">Brink amzer kousket</string>
+    <string name="brink_sleep_timer_remaining">Amzer a chom</string>
+    <string name="brink_stats_all_time">A-hed an amzer</string>
+    <string name="brink_stats_load_failed">N\'eo ket bet gallet kargañ ar stadegoù selaou.</string>
+    <string name="brink_stats_since">Abaoe %1$s</string>
+    <string name="brink_stats_this_year">Ar bloaz-mañ</string>
+    <string name="brink_strip_loading">O kargañ ar c\'hoari</string>
+    <string name="brink_strip_more_actions">Muioc\'h a oberoù lenn</string>
+    <string name="brink_strip_open_player">Digeriñ al lenner evit %1$s</string>
+    <string name="brink_strip_skip_back">En-dro %1$d eilenn</string>
+    <string name="brink_strip_skip_forward">War-raok %1$d eilenn</string>
+    <string name="brink_strip_timer_off">Diweredekaet an amzer</string>
+    <string name="brink_strip_timer_on">Amzer war</string>
+    <string name="brink_sync_checking">O gwiriañ Google Drive evit ho levraoueg...</string>
+    <string name="brink_sync_continue_offline">Kenderc\'hel e-keit m\'emañ ar sinkronelaat o c\'hortoz</string>
+    <string name="brink_sync_failed">N\'hall ket sinkronelaat Google echuiñ. Enrollet eo ho levraoueg lec\'hel war ar pellgomzer-mañ.</string>
+    <string name="brink_sync_no_backup">N\'eus levraoueg enrollet ebet er gont Google-mañ c\'hoazh</string>
+    <string name="brink_sync_now">Sinkronelaat bremañ</string>
+    <string name="brink_sync_off">Diweredekaet eo sinkronelaat al levraoueg Google</string>
+    <string name="brink_sync_reconnect">En em lugañ en-dro evit adkregiñ gant sinkronelaat Google</string>
+    <string name="brink_sync_restored">Levraoueg adkempennet adalek Google Drive</string>
+    <string name="brink_sync_saved">Sinkronisaet eo al levraoueg</string>
+    <string name="brink_sync_title">Sinkronelaat levraoueg Google</string>
+    <string name="brink_sync_waiting">Kemmoù zo o c\'hortoz bezañ sinkronisaet</string>
+    <string name="brink_sync_wifi">O c\'hortoz ma vo sinkronelaet ho levraoueg gant Wi-Fi</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 devezh zo</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Un dastumad deoc\'h hoc\'h-unan</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Ur gemennadenn sioul e-keit ma vez Brink o gwiriañ ar podkastoù. Ret eo d\'ar c\'hemennadennoù bezañ aotreet.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Un abadenn a c\'hell bezañ en ur renkell.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Diwar-benn</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Kontañ tizh ar c\'hoari e-pad amzer a chom d\'ar c\'hoarier</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Oberoù</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Ouzhpennit ur sined evit distreiñ d\'e eur resis pe enrollañ un notenn.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Ouzhpennañ rannoù da Up Next diwar o mennozhioù.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Ouzhpennañ embannadurioù da zont eus podkastoù dibabet. Ne vez ket ouzhpennet an abadennoù zo anezho dija pa vez gweredekaet ur reolenn.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Ouzhpennañ restroù enporzhiet da Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Ouzhpennañ rannoù nevez</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Ouzhpennit kontrolloù lenn ha hentoù kas d\'ho levraoueg.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Ouzhpennañ diskouezadeg d\'ar skramm pennañ</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Ouzhpennañ da benn Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Ouzhpennañ d\'ar roll c\'hoari</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Ouzhpennañ d\'ar renk</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Adreizhañ an amzer a chom</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Araokaet</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Goude 24 eurvezh. Mirout a ra an eiladennoù dre zorn, ar likeoù, ar sinedoù hag an Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Goude 24 eurvezh. Mirout a ra ar pellgargadennoù dre zorn, ar likeoù, ar sinedoù hag an abadennoù e Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Holl</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">An holl abadennoù heuliet</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">An holl podkastoù</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Aotren an dielloù emgefre evit lakaat an abadennoù plijet ganeoc\'h</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Aotren reolennoù pellgargañ an drekleur</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Implijout a rit Brink dija ? Adderaouekaat ho levraoueg</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Adderaouekaat ivez arventennoù roll an abadennoù personelaet pa vez kemmet un elfenn dre ziouer</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Diskouez bepred War-lerc\'h e livioù teñval</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Un dibab goullo a endalc\'h an holl abadennoù heuliet.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Ur soñj dibar war ar pellgomzer-mañ ; gallout a ra an degas bezañ distaget gant kontrolloù ar pilenn Android.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Ne vern peseurt teuliad</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Arlun an arload</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Yezh an arload</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Stumm an arload, an dafariad, arventennoù ha marilh an arload diwezhañ. Podkast ebet pe istor selaou ebet.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Tres</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Arveret evit podkastoù hep arventennoù personelaet</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Talvezout a ra evit ar pellgargadennoù emgefre</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Talvezout a ra evit pellgargadennoù dre zorn nevez</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Talvezout a ra evit ar c\'hemennadennoù media, ar skramm prennañ ha Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Lakaat e anv</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Arverañ ar c\'hemmoù da</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Lakaat da dalvezout evit ar podkastoù zo anezho dija</string>
+    <string name="brink_ui_archive_534112" formatted="false">Diell…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Diell</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Diellaouiñ an holl rannoù c\'hoariet...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Dielloù ha mirout</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Diellaouiñ an abadenn ?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Kuzhat a ra an dielloù rannoù ha tennañ a ra an eiladennoù ezlinenn. Chom a ra an istor selaou hag ar mareoù enrollet.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Diellaouiñ an abadennoù diweredekaet</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">An abadennoù c\'hoariet en dielloù</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Kuzhet eo an abadennoù diellaouet diouzh ho stlennvon. Dilamet e vez an eiladennoù ezlinenn hag an enrolladennoù e-barzh ar renk ; chom a ra enrollet istor ar selaou, ar likeoù hag ar sinedoù.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Diellaouiñ a ra an abadenn c\'hoari ha c\'hoari an hini da heul</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Aozañ ur gourc\'hemenn personelaet...</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Oberennoù arzel ha kontrolloù leurenniñ</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Oberennoù war ar skramm prennañ</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Goulennit a-raok c\'hoari un abadenn n\'eo ket bet pellgarget</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Savet e vez ar c\'hlipoù kleweled ha video war ar pellgomzer-mañ ha gallout a reont padout ur pennadig evit an abadennoù skignet.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Efedoù kleweled</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Digreskiñ a ra ar son tamm-ha-tamm e-kerzh ar pemp eilenn ziwezhañ.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Bevenn ouzhpennañ emgefre</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Diell emgefre</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Pellgargañ emgefre</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">An dielloù emgefre a vir an abadenn bremañ, War-lerc\'h hag ar sinedoù. Gwarezet eo an abadennoù adsavet diouzh bevenn an abadennoù.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">An enrolladennoù emgefre a implij ur c\'hennask hep muzuliañ</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Paouez a raio an enrolladennoù emgefre. Miret e vo ho gwarezoù cloud hag ho levraoueg lec\'hel.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Bevenn pellgargañ emgefre dre abadenn</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Pellgargadennoù emgefre</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Pellgargadennoù emgefre war Wi-Fi hepken</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Paouez a raio ar gwareziñ emgefre war ar pellgomzer-mañ. Miret eo ho levraoueg amañ hag ho gwarezoù e Google Drive.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Pellgargadennoù rolloù-c\'hoari emgefre</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">N\'eo ket bet gallet kargañ arventennoù ar c\'hiz emgefre.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Reolennoù emgefre a vir an abadenn bremanel, War-lerc\'h hag ar sinedoù. Miret e vez an abadennoù plijet nemet pa vezont gweredekaet a-us. Diarc\'hwelañ a adlaka ar gweled hep pellgargañ en-dro.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">War-lerc\'h emgefre</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podkastoù war-lerc\'h emgefre</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Al labour emgefre a c\'hortoz ur pilenn hag ur stokañ a-walc\'h. Android a c\'hellfe e zistreiñ. Da c\'hortoz eo ar c\'hrubuilh skignañ ; arverit Pellgargañ evit un eiladenn ezlinenn enrollet.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Heuliañ ur podkast ent emgefre pa vez skignet unan eus e rannoù</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">C\'hoari emgefre</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Embannadurioù a c\'haller kaout diwar an abadennoù a heuliit.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Kein</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Distreiñ d\'ar c\'hoarier</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Distreiñ d\'ar rolloù c\'hoari</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Distreiñ d\'an istor renkoù</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Distreiñ d\'an arventennoù</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Distreiñ d\'an arventennoù</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Distreiñ da zegemer</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Enrollañ ent emgefre</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Enrollañ bremañ</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Badjoù</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Eur kousket</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">N\'eo ket hegerz ar c\'hontrolloù a-raok kousket e-keit ma vez ho levraoueg o kargañ pe o adderaouekaat.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Son kadarnaat ar sinedoù</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Notenn ar sinedoù</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Sinedoù</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink a bellgarg pep rann enrollet en-dro el lec\'hiadur nevez ha tennañ a ra an eiladenn gozh. Skignet e vez an abadennoù betek ma vo echuet o eiladenn nevez.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink evit Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink n\'en deus kont ebet, bruderezh, dielfennadur pe heuliañ. Chom a ra ho levraoueg, ho istor selaou hag ho stadegoù war ar pellgomzer-mañ ;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink a chom du, gwenn ha gris ; an oberennoù arzel a ginnig al liv.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink lec\'hienn</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Enrollet an abadenn a-bezh e-pad ar streaming</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Nullañ</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Nullañ an abadenn</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Titl (dibar)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Furmad kartenn ha video</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kartenn, QR pe c\'hlip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Cheñch amzer</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Kemmoù a dalvez evit ar podkast-mañ</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Pennadoù</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Sellit ouzh rannoù nevez evit kaout kemennadennoù, Up Next emgefre ha pellgargadennoù. Digeriñ un abadenn a freska anezhi bepred.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Dibabit un enrolladenn Brink Android</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Dibabit un dastumad eus al levraoueg.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Dibab un padelezh pe un dibenn nevez</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Dibabit ur preset pe arventennit ur c\'hontadennoù personelaet.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Dibab an teuliad</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Dibabit penaos e krogo Bedtime en-dro.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Dibabit pegen pell e lam ar c\'hoarier war-gil hag war-gil.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Dibabit etrefasoù evit ar podkast-mañ</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Dibabit ar restr OPML</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Dibab podkastoù</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Dibabit an hentoù berr hag o urzh. Lod all a chom dindan More.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Dibab abadennoù</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Dibabit abadennoù diouzh o arventennoù abadenn. Miret e vez ar pellgargadurioù zo pa cheñch ar vevenn-mañ.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Dibabit ar bouton linenn bennañ hag ar c\'hentañ riklañ. C\'hoari splann ha oberoù renkañ a chom e Muioc\'h.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Dibabit ar son hag ar vibradur eus an abadenn nevez en arventennoù Android</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Dibab danvezioù evit personelaat an dizoloadennoù</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Dibabit betek 100 podkast. Ar reseverien a c\'hall enporzhiañ ar restr OPML-mañ ; ennañ ez eus liammoù stlennvon ha n\'eus istor selaou ebet.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Dibabit betek tri bouton evit kemennadennoù an abadennoù nevez.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Dibabit pelec\'h e vo embannet embannadurioù ar podkast-mañ da zont.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Dibabit peseurt rolloù-c\'hoari splann a endalc\'h rannoù eus an abadenn-mañ.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Naetaat ar pellgargadennoù emgefre c\'hoariet</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Sklaer</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Diverkañ an holl</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Diverkañ ar c\'hrubuilh oberennoù arzel</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Diverkañ ar c\'hlask sinedoù</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Sklaeraat an istor</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Diverkañ istor ar renkoù</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Diverkañ istor ar renkoù ?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Diverkañ an enklaskoù diwezhañ ?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Diverkañ ar c\'hlask</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Diverkañ ar c\'hrubuilh skignañ</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Klask treuzskrivadur sklaer</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Diverkañ da c\'houde</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Sklaeraat da c\'houde ?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Serriñ ar sinedoù</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">C\'hoarier tost</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Serriñ ar c\'hlask</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Serriñ an diuzad</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Serriñ ar sinedoù diskouez</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Liv</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widget lenner bihan</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Kevreañ Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Kenderc\'hel</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Kenderc\'hel da selaou</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Kenderc\'hel gant ho rann bremañ</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Lennadur dibaouez</string>
+    <string name="brink_ui_create_475949" formatted="false">Krouiñ</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Krouit ur renkell el levraoueg da gentañ.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Krouit ur roll c\'hoari dre zorn el levraoueg da gentañ.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Krouiñ hag ouzhpennañ</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Krouiñ ur c\'hlip</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Pennad bremañ</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Rann vremañ</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Amzer bremanel</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Oberoù mediaoù personelaet</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Urzhiañ personelaet</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">C\'hoari personelaet</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Etrefasoù lammat personelaet</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Soñj da selaou pemdeziek</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">War-dro 15 munutenn goude ar c\'hemmoù, mui bemdez, pa aotre Android al labour en-dro</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Teñvalaat war-lerc\'h</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Implij ar roadennoù</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Dilemel ar pellgargadennoù dre statud ar selaou</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Dilemel ar pellgargadurioù a zo</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Dilemel</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Dilemel ar restroù goude bezañ c\'hoariet</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Dilemel an teuliad</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Dilemel ar restr-mañ ?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Yezh an dafariad</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Digennaskañ</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Diskenn Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Distaoliñ Google Drive ?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Dizoloiñ ha klask ar rannvro</string>
+    <string name="brink_ui_display_34e108" formatted="false">Dispakañ</string>
+    <string name="brink_ui_done_11a676" formatted="false">Graet</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Pellgargañ an holl...</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Pellgargañ</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Pellgargañ an abadenn ziwezhañ pa heuliit</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Bevenn pellgargañ</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Pellgargañ rannoù nevez</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Pellgargañ bremañ · aotren ar roadennoù hezoug</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Pellgargañ rolloù-c\'hoari ent emgefre</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Pellgargañ ar podkastoù hag ar pennadoù en-dro</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Pellgargañ war-lerc\'h ent emgefre</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Pellgargañ war-lerc\'h</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Pellgargañ pa heuliit</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Pellgargadennoù</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Pellgargadennoù war roadennoù hezoug</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Berradennoù pellgargañ</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Pad</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ar gourc\'hemennoù padelezh a gont evit an amzer selaouet dija.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Kemmañ an anv</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Echuiñ gant ar c\'hoari</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Oberoù an abadenn</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Dibenn an abadenn hag ar pennad</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">munudoù an abadenn</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Bevenn an abadennoù</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Liamm an abadenn</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Rolloù rannoù</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Notennoù an abadenn</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">N\'eo ket bet gallet kargañ notennoù an abadenn. Digemm eo ho levraoueg enrollet.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Boton renk an abadennoù</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">An abadenn n\'eo ket hegerz</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">N\'eus ket eus an abadenn el levraoueg-mañ. Miret e vez ho timbroù amzer hag ho notenn.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Rannoù</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Rannoù eus an holl podkastoù</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Hizivaat a ra an abadennoù ent emgefre pa cheñch ho levraoueg.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Astennit al lenner pa zibabit un abadenn</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Ezporzhiañ ha gwareziñ</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Ezporzhiañ restr enrollañ</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Distro</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Dibaboù, c\'hoari ha mareoù enrollet</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Gwiriañ ar restr</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Kavout ur podkast heuliet</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Kavout restroù klokaet ha adderaouekaat al liammoù ezlinenn</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Kavout en treuzskrivadur</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Kavout podkastoù</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Kavout a ra restroù podkastoù klokaet ha adtapout o liammoù ezlinenn. Miret eo ar son war an dafariad-mañ ; ne vez pellgarget pe diverket netra.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Echuit an abadenn-mañ ha c\'hoariit an hini da heul e Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Reizhañ ar pellgargadennoù</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Anv an teuliad</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Teuliadoù</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Heuliañ</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Heuliañ ur podkast evit gwelet e embannadurioù en ho poest-degemer.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Heuliañ un abadenn evit he lakaat er renkell-mañ.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Heuliañ ur stlennvon RSS</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Heuliañ pep podkast en ur restr enskrivañ ezporzhiet</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Heuliañ ar c\'hoari</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Heuliañ an abadennoù a c\'hoariit</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Abadennoù heuliet, plijadurioù, War-lerc\'h, rolloù-c\'hoari, sinedoù, mont en-dro ar selaou, profil ha pennaennoù. Chom a ra ar pellgargadennoù kleweled hag ar restroù kleweled enporzhiet war ho pellgomzer. Roadennoù prevez an arload en ho Google Drive eo ar gwarezoù; ne sinkronisaont ket gant iCloud pe ne voent ket kendeuzet kemmoù etre ardivinkoù.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Da-heul</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Kaout ur gemennadenn pa vo embannet un abadenn gant an abadenn-mañ</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Mont da ziskouez</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive gwareziñ ha restroù adtapout hezoug</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Rannoù strollet</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Strollañ an abadennoù hep restr a rann ur rummad. Ne cheñch netra betek ma vo krouet ur renkell ganeoc\'h.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Titouroù ha titouroù darempred</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Evezhiadenn haptek</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Kudennoù ho peus ?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Kontrolloù ar c\'hefluskerioù</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Sikour</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Skoazell war ar Genrouedad</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Kuzhat ar c\'hemennadenn pa vez paouezet</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Kuzhat an abadennoù dibabet, lemel o eiladennoù ezlinenn ha lemel anezho eus Up Next. Miret eo an abadenn bremañ. Chom a ra ar likeoù, ar sinedoù hag an istor selaou enrollet. Ne vez ket pellgarget an diarc\'hwelioù en-dro.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Kuzhat an abadenn-mañ ha lemel he pellgargadenn hag an enskrivadur war-lerc\'h a c\'hortozer. Statud ar selaou, ar blijadur hag ar sinedoù a chom enrollet. Miret eo an abadenn bremañ.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Kuzhat an abadenn-mañ, tennit he eiladenn ezlinenn ha tennit anezhi eus Up Next. Miret eo an abadenn bremañ. Chom a ra ar likeoù, ar sinedoù hag an istor selaou enrollet.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Istor</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Ti</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Skramm degemer</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Penaos e ra Brink gant ho titouroù</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Enporzhiañ</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Enporzhiañ kleweled</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Enporzhiañ diwar un arload all</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Enporzhiañ ar restr OPML</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Enporzhiañ OPML diouzh ul liamm</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Enporzhiañ roll ar podkastoù</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Enporzhiañ podkastoù</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">O vont war-raok</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Enlakaat an abadennoù diellaouet</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Enlakaat rannoù diellaouet e roll rannoù pep abadenn dre ziouer</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Lakaat an abadennoù plijet</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Lakaat an abadennoù c\'hoariet pa vez merdeet abadennoù un abadenn e Android Auto pe Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Hêrezh an urzh renkañ hag ar strollañ dre ziouer</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Adkregiñ gant ar c\'hoari en un doare speredek</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Dedennoù</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intrudu, dibenn &amp; teuliad</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Mirout un eiladenn eus an abadenn bremañ hag eus Up Next evel roll-c\'hoari. Up Next e-unan ne cheñch ket.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Mirout un eiladenn restr</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Mirout an abadennoù diwezhañ</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Mirout ar skramm dihun</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Mirout plas selaou an abadenn-mañ</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Derc\'hel ar mare-mañ</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Dalc\'hit ho levraoueg ganeoc\'h</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">30 devezh diwezhañ</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">An enrolladenn ziwezhañ bet kaset da benn</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Kinkladur</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Lezel ur burutelladenn war Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Lakaat unan bennak da skaniñ an abadenn-mañ</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Gwareziñ al levraoueg</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Levraoueg</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Aotreoù ha kemennadennoù evit ar meziantoù digor e-barzh Brink. Ar restroù tarzh enlakaet a c\'haller kaout amañ dindan.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Aotreoù ha testenioù mammenn</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Evel dibabet</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Rannoù plijet hepken</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Bevenn dre abadenn</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Anv ar roll</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Selaouit un nebeud rannoù hag ho abadennoù pennañ a zeuio war wel amañ.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Selaouet</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Amzer da zerc\'hel soñj eus ar selaou</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">An amzer selaou a endalc\'h istor selaou ar pellgomzer-mañ. Kontet e vez an amzer enrollet adalek ar mare ma krog ar stadegoù. N\'eo ket ar stadegoù ul lodenn eus ar gwareziñ.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">An hollad selaou, an amzer espernet hag ho diverrañ bloaziek a grog en-dro adalek mann. Miret e vez an istor selaou.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Kargañ muioc\'h a podkastoù</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">O kargañ pennadoù...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">O kargañ treuzskrivadur an embanner...</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Sevel ur roll c\'hoari gant an dorn, pe implijout reolennoù evit mirout unan hizivaet.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Lakaat ar mouezhioù sioul da vezañ aesoc\'h da glevet</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Lakaat ar mouezhioù siouloc\'h da vezañ aesoc\'h da glevet</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Merañ ar pellgargadurioù</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Naetaat dre zorn</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ar pellgargadennoù dre zorn a implij an arventennoù roadennoù hezoug a-us</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ar pellgargadennoù dre zorn a implij an arventennoù roadennoù hezoug e Stokañ &amp; implij roadennoù</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Merkañ evel c\'hoariet</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark a c\'hoarie</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark dic\'hoariet</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Munudoù uhelañ</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Urzh ober ar mediaoù</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Munutennoù munut</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Muioc\'h a oberoù</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Muioc\'h</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Muioc\'h a blas evit titouroù diwar-benn an abadennoù</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">An darn vrasañ eus an arloadoù podkast a c\'hall ezporzhiañ ur restr OPML a roll an abadennoù a heuliit. Brink a heuilh pep abadenn ennañ.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Fiñval</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Dilec\'hiañ abretoc\'h</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Dilec\'hiañ ar pellgargadennoù zo anezho dija</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Dilec\'hiañ diwezhatoc\'h</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Dilec\'hiañ a ziskouez war-zu an nec\'h pe war-zu an traoñ. Abadennoù nevez a zeu d\'ar fin.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Dilec\'hiañ un abadenn amañ a ziverk anezhi diouzh he renkell kent.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Anv</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Dafar orin 3 eztaol · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Obererezhioù rann nevez</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Rannoù nevez</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Teuliad nevez</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Roll c\'hoari nevez</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Embannadurioù nevez</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Nevesoc\'h</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Ar son nevez enporzhiet a gemer perzh e dibenn ho renk</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Keleier ha sikour</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Boton da heul</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Rann war-lerc\'h</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Pennad ebet kinniget</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">N\'eus rann ebet a glot.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Sined ebet a glot</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Testenn ebet a glot</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Treuzskrivadur embanner ebet</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">N\'eus bet enrollet kemm ebet c\'hoazh</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Treuzskrivadur lennus ebet</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Disoc\'h ebet</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Hini ebet</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ket bremañ</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Netra amañ c\'hoazh</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Kemennadennoù</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Kemennadennoù ha kontrolloù media</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">C\'hoari a ran bremañ</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">da selaou</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Diweredekaet e vez pellgargadennoù an abadennoù plijet ganeoc\'h</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Selaou ezlinenn</string>
+    <string name="brink_ui_older_03281c" formatted="false">Koshoc\'h</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Disoc\'hoù enlinenn n\'int ket hegerz</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">War Wi-Fi hepken</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Dilemel a ra ar skeudennoù enrollet hepken ; chom a ra ho renkadur bremanel hep cheñch.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">E-pad ar c\'hargañ hepken</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Digeriñ an abadennoù enrollet war an dafariad-mañ</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Levraoueg digor</string>
+    <string name="brink_ui_open_player" formatted="false">Lenner digor</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Digeriñ al lenner pa grogo ar c\'hoari</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Aotreoù tarzh digor</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Digeriñ war-lerc\'h</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Rann digoradur…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Digeriñ a ra d\'ar mare-mañ e Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Diret. Brink n\'en deus servijer ebet : chom a ra ho kont war ar pellgomzer-mañ, ha mont a ra an enrolladennoù en ur renkell prevez en ho Drive hepken.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Urzhiañ</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Pegañ ur chomlec\'h web a servij ur restr OPML</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Ehan</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Personelaat en-dro</string>
+    <string name="brink_ui_play_436e61" formatted="false">Choari</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Seniñ un ton berr pa vez enrollet ur sined evit ar c\'hefluskerioù</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">C\'hoari an abadenn</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">C\'hoari da ziwezhañ</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">C\'hoari nevesañ</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">C\'hoari war-lerc\'h</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">C\'hoari war ar c\'hemennadennoù</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">C\'hoari war-lerc\'h war ar pouez</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">C\'hoari video evel kleweled</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">C\'hoari</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Cheñchet eo bet ar c\'hoari. Klaskit digeriñ an oberoù-mañ en-dro.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Leurennañ, pellgargañ ha dibaboù</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Kudennoù lenn</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">N\'eo ket hegerz arventennoù ar c\'hoari e-keit ma vez ho levraoueg o kargañ pe o adderaouekaat.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Arventennoù ar c\'hoari</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Tizh ar c\'hoari</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Paouez a ra ar c\'hoari ent emgefre pa vez echuet an horolaj-mañ.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">C\'hoariet</string>
+    <string name="brink_ui_player_64aee8" formatted="false">C\'hoarier</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Berradennoù evit ar c\'hoarierien</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Anv ar roll c\'hoari</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Rolloù-c\'hoari</string>
+    <string name="brink_ui_podcast_show" formatted="false">Abadenn podkast</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Gwelloc\'h eo deoc\'h ar podkast-mañ er c\'harr-nij</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Rakwelet</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Boutonoù a-raok ha war-lerc\'h war ar c\'hefluskerioù, ar c\'hirri hag an dafar Bluetooth</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Ar c\'hemennadennoù a-raok hag ar c\'hemennadennoù da heul a dalvez evit pep podkast, en o zouez an urzhiataerioù Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Bouton a-raok</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Lakaat ar resisted da gentañ</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Abadenn pennañ</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Prevezded</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Politikerezh prevezded</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profil</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Liamm an embanner hag ul liamm Brink</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Rouedad an embannerien |</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR kod</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Istor ar renkoù</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">N\'hall ket kargañ istor ar renkoù. N\'eo ket bet kemmet ho renkadur bremanel.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Urzh ar renk</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Priziañ Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Kemmoù diwezhañ</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Enklaskoù diwezhañ</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Erbedet gant an abadenn-mañ</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Enrollañ ar stadegoù selaou resis</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Enrollañ</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Adtapout al levraoueg kent</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Freskaat</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Freskaat an holl oberennoù arzel</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Freskaat bremañ</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Freskaat ar podkastoù en drekleur</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Freskaat an abadenn</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Freskaat an abadennoù</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Hizivaat evit gwiriañ al levraouegoù Brink enrollet er gont-mañ.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Amzer da zegas soñj</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Dilemel ar pellgargadurioù</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Dilemel ar pellgargadurioù...</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Dilemel pep rann o c\'hortoz. Chom a ra an abadenn c\'hoari, hag istor ar renk a vir un eiladenn.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Dilemel eus Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Dilemel ar son enporzhiet ur wech c\'hoariet betek ar fin</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Dilemel ar pellgargadurioù diuzet ?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Dilemel ar c\'hemennadenn media e-keit ma vez paouezet ar c\'hoari</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Adlakaat anv ar restr</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Adlakaat anv ar roll-c\'hoari</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Adlakaat a ra an abadennoù da c\'hortoz en ur virout an abadenn bremanel hag ar stad c\'hoari. Ar gwerzhioù heñvel pe dianav a vir o urzh renkañ.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Adlavaret ar c\'hefluniadur degemer ha danvez</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Erlec\'hiañ war-lerc\'h ?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Adderaouekaat</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Adderaouekaat ar stadegoù selaou ?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Adderaouekaat d\'an dre ziouer</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Dibarzhioù adloc\'hañ</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Adloc\'hañ an horolaj kent</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Adderaouekaat un enrolladenn levraoueg</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Adderaouekaat ar restr enrollañ</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Adderaouekaat diwar Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Adderaouekaat al levraoueg</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Adderaouekaat ar renk</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Adderaouekaat ho levraoueg</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Adderaouekaat ho levraoueg...</string>
+    <string name="brink_ui_resume_listening" formatted="false">Adkregiñ da selaou</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Berradennoù adkregiñ gant ar selaou</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Adkregiñ en-dro</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Dalc\'had</string>
+    <string name="brink_ui_retry_942087" formatted="false">Adklask</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Adklask munudoù an abadenn</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Klask en-dro kargañ an abadennoù</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Klaskit klask enlinenn en-dro</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Klaskit c\'hoari en-dro</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Distreiñ 10 eilenn goude un ehan 5 munutenn, 15 goude un eurvezh ha 30 goude un devezh</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Distreiñ 5 eilenn goude un ehan hiroc\'h eget 30 eilenn</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS bouetañ</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Saveteiñ</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Enrollañ un eiladenn</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Enrollañ evel roll-c\'hoari</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Enrollañ ar pellgargadennoù nevez e</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Enrollañ embannadurioù nevez ent emgefre. Chom a ra an abadennoù zo evel m\'emaint.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Enrollañ an abadennoù renket evit selaou ezlinenn</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Enrollit an abadenn ziwezhañ pa heuliit un abadenn</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Enrollit an abadenn nevesañ pa heuliit un abadenn</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Enrollañ ar peurrest eus un abadenn skignet en ur stokañ amzerel evit selaou aesoc\'h. Implijout a ra Wi-Fi nemet pa vez gweredekaet ar pellgargadennoù roadennoù hezoug.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Enrollañ war ho Google Drive ha adderaouekaat pa cheñchit Android pellgomzer. Brink a vir ho teir gwarez diwezhañ.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Chom a ra ar pellgargadennoù enrollet war an dafariad-mañ. Da c\'hortoz eo ar c\'hrubuilh skignañ.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Moment enrollet</string>
+    <string name="brink_ui_search_49c266" formatted="false">Klask</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Klask teuliadoù</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Klask podkastoù bev hag ho levraoueg</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Klask notennoù, tammoù pe rannoù</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Klask a ziskouez</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Klask evit kavout muioc\'h a renkelloù.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Klask evit kavout muioc\'h a abadennoù.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Klask ho podkastoù</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Diuzañ</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Dibab rann</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Dibabit diskouezet (betek 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Arventennoù</string>
+    <string name="brink_ui_share_29887a" formatted="false">Rannañ</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Rannañ kleweled</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Kartenn rannañ</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Rannañ diagnostikoù</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Rannañ an abadenn</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Rannañ teuliadoù podkastoù</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Rannañ ul liamm</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Rannañ roll ar podkastoù</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Rannañ ar c\'hod QR</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Rannañ ar video</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Berraat ar paouezoù ha lakaat ar mouezhioù siouloc\'h da vezañ aesoc\'h da glevet.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Berraat ar paouezoù sioul e-pad ar selaou</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Diskouez oberoù evel tizh ha Merkañ evel c\'hoariet e-kichen ar c\'hontrolloù c\'hoari</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Diskouez an diellaouet</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Diskouez an abadennoù diellaouet</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Diskouez oberennoù an abadenn er c\'hemennadenn media, er skramm prennañ hag er skramm karr. Talvezout a ra adalek an abadenn da heul.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Diskouezadeg, aozer, pedet pe danvez</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Diskouez muioc\'h a podkastoù</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Diskouez war al lenner</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Abadenn rannoù c\'hoariet er c\'harr</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Diskouez an araokadennoù freskaat</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Diskouez an arventennoù</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Diskouez lammat en-dro hag en-dro. Lazhañ evit diskouez an abadenn a-raok hag an abadenn war-lerc\'h kentoc\'h.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Dilemel</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Mont kuit eus Google ?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Kevreet gant Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Mont en-dro</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Dilezel ar boutonoù</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Dilezel ar c\'hontrolloù</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Dilemel digodañ videoioù e podkastoù video evit enrollañ roadennoù ha pilenn</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Mont war-raok</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Dilezel an digoradur</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Dilemel an outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Dilezel ar sioulder</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Klask gorrekoc\'h met resisoc\'h e restroù MP3 zo. Talvezout a ra evit an abadenn war-lerc\'h karget.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Rolloù-c\'hoari splann</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Skeudennoù enrollet a-raok kemmoù ar renk. Adderaouekaat a gemer plas Up Next en ur virout an abadenn bremanel hag he stad c\'hoari.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Restroù zo n\'int ket bet gwiriekaet evel klok. Miret e voent hep cheñch.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Renkañ an abadennoù</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Son ha krenadenn</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Tizh ha efedoù kleweled</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">An tizh hag an efedoù kleweled a c\'haller personelaat evit pep podkast.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Tizh hag efedoù</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Skeudenn karrez, istor pe gweledva</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Kregiñ gant al lec\'h bremañ</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Kregiñ da selaou</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Pazennoù evit Apple Podcasts, Spotify, Pocket Casts hag all</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Paouez ha serriñ an abadenn-mañ. Chom a ra war-lerc\'h.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Paouez d\'un ehan naturel e-lec\'h un eur termenet.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Sanailhañ</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Froud</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Streammañ war roadennoù hezoug ?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Teuliadoù kinniget</string>
+    <string name="brink_ui_support_be9194" formatted="false">Harpañ</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Setu tout evit ar mare</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">N\'hall ket an abadenn kargañ. Ne cheñch ket ho levraoueg.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">An daou ober kentañ a zeu war wel er skramm kemennadennoù ha prennañ. Android Auto a c\'hell diskouez muioc\'h.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Miret e vez bepred an abadenn c\'hoari hag Up Next.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">N\'eo ket bet lakaet notennoù an abadenn gant an embanner.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">N\'eus testenn lennus ebet e treuzskrivadur an embanner. Notennoù an abadennoù a c\'haller kaout c\'hoazh.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Dodenn</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">N\'emañ ket an abadenn-mañ en ho levraoueg ken.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Ur roll bras eo. Brink a enporzhia ur podkast bep tro. Miret e vo ar c\'houmanantoù klokaet ma paouezit; digeriñ ar restr en-dro evit klask en-dro ar skridoù n\'int ket echuet.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Ne ginnig ket an embanner-mañ un treuzskrivadur en e stlennvon. Gallout a rit lenn notennoù an abadenn c\'hoazh.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">N\'eus ket bet lakaet merkoù pennadoù gant an embanner-mañ evit an abadenn-mañ.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">An abadenn-mañ</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Amzer espernet</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Livit widgetoù skramm degemer Brink gant livioù ho paper-moger</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Titl</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Hiziv</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Abadennoù gwellañ ar bloaz-mañ</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Heuliañ an amzer enrollet, ar selaou pemdeziek hag an abadennoù pennañ war an dafariad-mañ. Miret e vez an araokadennoù enrollet hag ar stadegoù zo anezho dija.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Treuzskrivadur</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">N\'hall ket an treuzskrivadur kargañ</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Treuzskrivadur</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Digreskiñ ar sioulder</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Klaskit un abadenn, ur c\'houviad pe un danvez all.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Lazhañ evit digeriñ munudoù an abadenn. Dalc\'hit ul linenn evit adreizhañ en eil mod pe egile.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Diweredekaat evit diskouez oberennoù ar podkast kentoc\'h</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Diarc\'hwel an holl rannoù</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Diarc\'hwel</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Dizoloet</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Er c\'hontrol d\'an diuzet</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Dic\'hoariet</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">War-lerc\'h</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">War-lerc\'h</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">War-zu an Urzh da heul</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">War-zu an nec\'h Skeudenn war-lerc\'h</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Betek pemp munutenn evel kleweled, video, ur gartenn pe ul liamm</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Implijout ul liamm</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Implijout ur c\'hementad uhelañ da nebeutañ ken hir hag ar c\'hementad izelañ.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Implijout arventennoù dre ziouer an arload</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Implijit arventennoù dre ziouer an arload pe dibabit reolennoù evit an abadenn-mañ.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Implijit tizhoù hag efedoù disheñvel evit ar podkast-mañ</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Implijout urzh al levraoueg</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Implijit ho amzervezh diwezhañ</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Implijout a ra ho rouedad pellgargañ emgefre hag ho arventennoù pilenn</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Kreñvaat ar vouezh</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Livioù ar paper-moger evit ar widgetoù</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Diwallit a-raok skignañ war ar roadennoù hezoug</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Lec\'hienn</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Ar pezh a zo savet</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Petra a oa dibar ?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Pa vez tizhet ar vevenn</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Pa vo echu Up Next, kendalc\'hit da c\'hoari an abadenn c\'hoariet da heul eus an abadenn, ar roll-c\'hoari, ar pellgargadennoù pe ar roll plijet hoc\'h eus c\'hoariet da ziwezhañ</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">E-keit ma vez sonet ar son ha ma vez digor Brink</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi hepken</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget lenner ledan</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · C\'hoarier bihan</string>
+    <string name="brink_ui_widget_description" formatted="false">Adkregiñ gant ho podkast, paouez pe lammit hep digeriñ Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Kontrolloù ar c\'hoari</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Gant notennoù</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">O labourat gant Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Gallout a rit serriñ ar follenn-mañ e-keit ma kendalc\'h ar gwiriañ.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Chom a ra ho sonerezh bremañ, War-lerc\'h, ho pellgargadennoù hag ho istor selaou hep cheñch.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Chom a ra ho pennadoù, ho pellgargadennoù, ho sinedoù hag ho istor selaou el levraoueg.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Chom a ra ho abadennoù, ho pennadoù hag ho pellgargadennoù heuliet en ho levraoueg. Ret eo kemmañ ar rolloù-c\'hoari splann a implij an teuliad-mañ da gentañ.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Ho poest degemer</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">N\'hall ket ho levraoueg kargañ. Miret eo ho mareoù enrollet.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Enrollet eo ho levraoueg war an dafariad-mañ. Enrollit ur gwarez e Google Drive evit he adtapout war ur pellgomzer Android all.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Ober a ra ho levraoueg ezlinenn. Kennaskañ Google Drive e gwarez al levraoueg evit enrollañ un eiladenn adtapout evit ur pellgomzer Android all.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Hoc\'h anv</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Kregiñ a ra ho selaou mat da zont amañ</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Diskouezet e vez ho renk kent amañ goude bezañ tennet, diverket, renket pe erlec\'hiet an abadennoù.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Sklaer eo ho renk</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Diskouezet e vo amañ ho rannoù enrollet.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Dilamet e vo ho roll enklask war ar pellgomzer-mañ.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Ho abadennoù pennañ</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Ho danvezioù</string>
+    <string name="brink_youtube_empty">N\'eus video gwiriekaet ebet evit ar vammenn-mañ.</string>
+    <string name="brink_youtube_link_label">YouTube chadenn, roll c\'hoari pe liamm video</string>
+    <string name="brink_youtube_lookup">Sellit war-zu an nec\'h</string>
+    <string name="brink_youtube_open">Digeriñ e YouTube</string>
+    <string name="brink_youtube_open_link">Digeriñ ul liamm YouTube</string>
+    <string name="brink_youtube_podcasts">Podkastoù war YouTube</string>
+    <string name="brink_youtube_see_all">Gwelet an holl</string>
+    <string name="brink_youtube_show_less">Diskouez nebeutoc\'h</string>
+    <string name="brink_youtube_unavailable">N\'eo ket hegerz ar c\'hatalog videoioù evit ar mare.</string>
+</resources>

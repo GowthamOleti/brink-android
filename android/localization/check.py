@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check committed Android strings and readiness for 40 distinct languages."""
+"""Validate Brink's packaged Android launch languages and their resource coverage."""
 import argparse
 from collections import Counter
 import json
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parent
 ANDROID = "{http://schemas.android.com/apk/res/android}"
 SRC = ROOT.parent / "app/src/main"
 FORMATS = re.compile(r"%(?:(\d+)\$)?([-#+ 0,(<]*)(?:\d+)?(?:\.\d+)?([tT][a-zA-Z]|[a-zA-Z%n])")
-RTL = {"ar", "fa", "he"}
+RTL = {"ar", "ckb", "fa", "he", "ks", "ps", "sd", "ug", "ur", "yi"}
 
 
 def signature(text):
@@ -94,7 +94,7 @@ def compare(key, default, local):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launch", action="store_true", help="Require complete resources and advertised launch languages.")
-    parser.add_argument("--missing", metavar="LANGUAGE", help="Print all missing resources for one base language, excluding drafts.")
+    parser.add_argument("--missing", metavar="LOCALE", help="Print missing packaged resources for one launch locale.")
     args = parser.parse_args()
     slate = json.loads((ROOT / "launch-languages.json").read_text())
     languages = slate["languages"]
@@ -102,13 +102,13 @@ def main():
     base_overrides = slate["translations"]
     res = SRC / "res"
     problems = []
-    if len(languages) != 40 or len(set(languages)) != 40 or any(not re.fullmatch(r"[a-z]{2,3}", tag) for tag in languages):
-        problems.append("Launch slate must specify 40 distinct base languages including English, not regional variants.")
+    if len(languages) < 40 or len(set(languages)) != len(languages) or any(not re.fullmatch(r"[a-z]{2,3}", tag) for tag in languages):
+        problems.append("Launch slate must specify at least 40 distinct base languages.")
     if "en" not in languages:
         problems.append("English must be listed as the origin language.")
     for base, tags in variants.items():
-        if base not in languages or any(not t.startswith(f"{base}-") for t in tags):
-            problems.append(f"Bad regional variants for {base}.")
+        if base not in languages or len(set(tags)) != len(tags) or any(not t.startswith(f"{base}-") for t in tags):
+            problems.append(f"Bad locale variants for {base}.")
     for base, tag in base_overrides.items():
         if tag not in variants.get(base, []):
             problems.append(f"Invalid primary edition for {base}: {tag}.")
@@ -137,38 +137,40 @@ def main():
 
     locales = localized_resources(res)
     drafts = localized_resources(ROOT / "drafts")
-    config = ET.parse(res / "xml/brink_locales.xml").getroot()
-    advertised = [node.get(ANDROID + "name") for node in config if node.tag == "locale"]
-    kotlin = (SRC / "java/club/cred/brink/BrinkAppLanguages.kt").read_text()
-    tag_list = re.search(r"val tags\s*=\s*listOf\((.*?)\)", kotlin, re.S)
-    in_app = [tag for tag in re.findall(r'"([^"]*)"', tag_list.group(1)) if tag] if tag_list else []
-    if len(advertised) != len(set(advertised)) or len(in_app) != len(set(in_app)) or set(advertised) != set(in_app):
-        problems.append("System and in-app language pickers must advertise the same unique set.")
     manifest = ET.parse(SRC / "AndroidManifest.xml").getroot()
-    if RTL & set(languages) and manifest.find("application").get(ANDROID + "supportsRtl") != "true":
+    application = manifest.find("application")
+    config_resource = application.get(ANDROID + "localeConfig", "")
+    if not config_resource.startswith("@xml/"):
+        parser.error("Manifest must declare an XML locale config.")
+    config = ET.parse(res / (config_resource.removeprefix("@") + ".xml")).getroot()
+    advertised = [node.get(ANDROID + "name") for node in config if node.tag == "locale"]
+    if len(advertised) != len(set(advertised)):
+        problems.append("The locale config must list each locale once.")
+    if RTL & set(languages) and application.get(ANDROID + "supportsRtl") != "true":
         problems.append("RTL launch languages require android:supportsRtl.")
-    if any(t != "en" and t not in locales for t in advertised):
-        problems.append("A language is advertised without a matching resource directory.")
-    if args.missing and args.missing not in languages:
-        parser.error(f"{args.missing!r} is not a base language in the launch slate")
-    ready = 0
-    for lang in languages:
-        tag = base_overrides.get(lang, lang)
-        covered = set(required) if lang == "en" else locales.get(tag, set())
+    primary_tags = {base_overrides.get(language, language) for language in languages}
+    launch_tags = primary_tags | {tag for tags in variants.values() for tag in tags}
+    if args.missing and args.missing not in launch_tags:
+        parser.error(f"{args.missing!r} is not a locale in the launch slate")
+    ready = set()
+    for tag in sorted(launch_tags):
+        covered = set(required) if tag == "en" else locales.get(tag, set())
         missing = sorted(set(required) - covered)
         drafted = drafts.get(tag, set()) - covered
         summary = "complete" if not missing else f"{len(missing)} missing"
-        print(f"{lang:3s} {len(covered):4d}/{len(required)}  {tag:6s}  "
-              f"{summary}; {len(drafted)} additional draft entries")
-        if args.missing == lang:
+        print(f"{tag:10s} {len(covered):4d}/{len(required)}  {summary}; {len(drafted)} additional draft entries")
+        if args.missing == tag:
             for kind, name in missing:
                 note = " (draft)" if (kind, name) in drafted else ""
                 print(f"  {kind}/{name}{note}")
         if not missing and tag in advertised:
-            ready += 1
+            ready.add(tag)
         if args.launch and (missing or tag not in advertised):
-            problems.append(f"{lang} ({tag}): {len(missing)} missing Android resources; {'advertised' if tag in advertised else 'not advertised'}.")
-    print(f"Resource-ready languages: {ready}/{len(languages)}; advertised locale choices: {len(advertised)}.")
+            problems.append(f"{tag}: {len(missing)} missing Android resources; {'advertised' if tag in advertised else 'not advertised'}.")
+    unexpected = set(advertised) - launch_tags
+    if unexpected:
+        problems.append(f"Advertised locales outside the launch slate: {', '.join(sorted(unexpected))}.")
+    print(f"Resource-ready languages: {len(ready & primary_tags)}/{len(languages)}; advertised locale choices: {len(advertised)}.")
     for message in problems:
         print(message, file=sys.stderr)
     return bool(problems)

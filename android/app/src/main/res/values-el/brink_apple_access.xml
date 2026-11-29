@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">Σύνδεση μέσω Apple</string>
     <string name="brink_apple_access_title">Brink+ από iPhone</string>
+    <string name="brink_apple_access_reason">Χρησιμοποιούσες το Brink στο iPhone; Συνδέσου με την Apple για να κρατήσεις το Brink+ και να μεταφέρεις τη βιβλιοθήκη σου.</string>
     <string name="brink_apple_access_detail">Χρησιμοποίησε τον ίδιο λογαριασμό Apple με τον οποίο συνδέεσαι στο Brink στο iPhone.</string>
     <string name="brink_apple_access_active">Το Brink+ αποκαταστάθηκε</string>
-    <string name="brink_apple_access_no_purchase">Δεν υπάρχει συνδεδεμένη αγορά Brink+. Στο iPhone, άνοιξε το προφίλ και επίλεξε «Use Brink+ on Android». Έπειτα, έλεγξε την πρόσβαση εδώ.</string>
+    <string name="brink_apple_access_no_purchase">Δεν βρέθηκε αγορά Brink+ για αυτόν τον λογαριασμό Apple. Στο iPhone, άνοιξε το Brink ενώ είσαι συνδεδεμένος με αυτόν και πάτησε «Επαναφορά αγορών» στις ρυθμίσεις του λογαριασμού. Μετά έλεγξε ξανά εδώ.</string>
     <string name="brink_apple_access_check">Έλεγχος πρόσβασης στο Brink+</string>
     <string name="brink_apple_access_checking">Έλεγχος Brink+…</string>
     <string name="brink_apple_access_sign_out">Αποσύνδεση του λογαριασμού Apple από το Brink</string>

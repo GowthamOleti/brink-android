@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="one">%d अध्याय</item>
+        <item quantity="other">%d अध्याय</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="one">%d एपिसोड</item>
+        <item quantity="other">%d एपिसोड</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="one">%d मिनट</item>
+        <item quantity="other">%d मिनट</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="one">%d ने शो का अनुसरण किया</item>
+        <item quantity="other">%d फॉलो किए गए शो</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="one">%d पॉडकास्ट</item>
+        <item quantity="other">%d पॉडकास्ट</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="one">%d और पॉडकास्ट का अनुसरण करें</item>
+        <item quantity="other">%d और पॉडकास्ट का अनुसरण करें</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="one">%d पॉडकास्ट आयात करें</item>
+        <item quantity="other">%d पॉडकास्ट आयात करें</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="one">%d और विषय चुनें</item>
+        <item quantity="other">%d और विषय चुनें</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="one">इस फ़ाइल में पाए गए %d पॉडकास्ट की समीक्षा करें।</item>
+        <item quantity="other">इस फ़ाइल में पाए गए %d पॉडकास्ट की समीक्षा करें।</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="one">%1$d स्क्रीनशॉट पढ़ा नहीं जा सका.</item>
+        <item quantity="other">%1$d स्क्रीनशॉट पढ़े नहीं जा सके.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="one">%d एपिसोड</item>
+        <item quantity="other">%d एपिसोड</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">शीट बंद करें</string>
+    <string name="brink_apple_access_active">Brink+ बहाल</string>
+    <string name="brink_apple_access_check">Brink+ पहुंच जांचें</string>
+    <string name="brink_apple_access_checking">जाँच हो रही है Brink+…</string>
+    <string name="brink_apple_access_detail">उसी Apple खाते का उपयोग करें जिसका उपयोग आप iPhone पर Brink में साइन इन करने के लिए करते हैं।</string>
+    <string name="brink_apple_access_no_purchase">इस Apple खाते के लिए कोई Brink+ ख़रीदारी नहीं मिली। अपने iPhone पर इस खाते से साइन इन रहते हुए Brink खोलें और खाता सेटिंग में “ख़रीदारी बहाल करें” पर टैप करें। फिर यहाँ दोबारा जाँचें।</string>
+    <string name="brink_apple_access_sign_out">Brink में एप्पल से साइन आउट करें</string>
+    <string name="brink_apple_access_title">Brink+ से iPhone</string>
+    <string name="brink_apple_access_reason">क्या आपने iPhone पर Brink इस्तेमाल किया है? Brink+ बनाए रखने और अपनी लाइब्रेरी लाने के लिए Apple से साइन इन करें।</string>
+    <string name="brink_apple_access_unavailable">Brink आपकी खरीदारी की जाँच नहीं कर सका। जब आप ऑनलाइन हों तो पुनः प्रयास करें.</string>
+    <string name="brink_apple_check_sign_in">Apple साइन-इन जांचें</string>
+    <string name="brink_apple_check_transfer_and_access">लाइब्रेरी और Brink+ की जाँच करें</string>
+    <string name="brink_apple_checking_sign_in">Apple साइन-इन की जाँच की जा रही है…</string>
+    <string name="brink_apple_sign_in">Apple से साइन इन करें</string>
+    <string name="brink_apple_sign_in_expired">आपका Brink साइन-इन समाप्त हो गया है। Apple के साथ फिर से साइन इन करें।</string>
+    <string name="brink_apple_sign_in_retry">Apple साइन-इन समाप्त नहीं हुआ। कृपया पुन: प्रयास करें।</string>
+    <string name="brink_apple_sign_in_unavailable">Apple साइन-इन अभी उपलब्ध नहीं है. कृपया पुन: प्रयास करें।</string>
+    <string name="brink_apple_sign_in_waiting">अपने ब्राउज़र में Apple के साथ साइन इन करना समाप्त करें, फिर Brink पर वापस लौटें।</string>
+    <string name="brink_apple_signed_in">Apple के साथ साइन इन किया गया</string>
+    <string name="brink_assistant_description">Brink में एपिसोड ढूंढें, अप नेक्स्ट प्रबंधित करें, डाउनलोड और बुकमार्क सहेजें, प्लेबैक नियंत्रित करें और स्लीप टाइमर सेट करें।</string>
+    <string name="brink_assistant_playback_channel">प्लेबैक अनुरोध</string>
+    <string name="brink_assistant_playback_message">एपिसोड खोलने के लिए Brink अधिसूचना पर टैप करें, फिर प्ले दबाएँ।</string>
+    <string name="brink_assistant_playback_title">Brink में खुला एपिसोड</string>
+    <string name="brink_backup_cloud_included">Google Drive आपके द्वारा अनुसरण किए जाने वाले शो, पसंद, अप नेक्स्ट, प्लेलिस्ट, बुकमार्क, सुनने की प्रगति और आंकड़े, आपकी प्रोफ़ाइल और प्राथमिकताओं की निजी प्रतियां रखता है। एपिसोड शो नोट्स प्रत्येक पॉडकास्ट के फ़ीड से पुनर्स्थापना के बाद वापस आते हैं, और आप एपिसोड को फिर से डाउनलोड कर सकते हैं। अपनी फ़ाइलें सहेजने के लिए आयातित ऑडियो बैकअप चालू करें।</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">आयातित ऑडियो का बैकअप लें</string>
+    <string name="brink_backup_include_audio_detail">जो फ़ाइलें आप आयात करते हैं उन्हें अपने निजी Google Drive संग्रहण में अपलोड करें। यदि आप इसे बंद करते हैं तो मौजूदा बैकअप संस्करण अपनी प्रतियां रखते हैं।</string>
+    <string name="brink_backup_restore_section">पुनर्स्थापित करना</string>
+    <string name="brink_backup_save_section">बैकअप लें</string>
+    <string name="brink_bedtime_auto_restart">जब मैं फिर से शुरू करूँ तो पुनः आरंभ करें</string>
+    <string name="brink_bedtime_auto_restart_help">जब आप सोने का समय समाप्त होने के एक मिनट के भीतर प्लेबैक फिर से शुरू करते हैं तो पुनः प्रारंभ करें।</string>
+    <string name="brink_bedtime_change_timer">टाइमर बदलें</string>
+    <string name="brink_bedtime_chapter">अध्याय</string>
+    <string name="brink_bedtime_chapter_count">अध्याय गिनती</string>
+    <string name="brink_bedtime_custom_duration">कस्टम समय</string>
+    <string name="brink_bedtime_decrease">कमी %1$s</string>
+    <string name="brink_bedtime_duration_range">1 से 240 मिनट</string>
+    <string name="brink_bedtime_enter_chapters">अध्यायों की संख्या (1-240)</string>
+    <string name="brink_bedtime_enter_episodes">एपिसोड की संख्या (1-240)</string>
+    <string name="brink_bedtime_enter_minutes">मिनट (1-240)</string>
+    <string name="brink_bedtime_episode">एपिसोड</string>
+    <string name="brink_bedtime_episode_count">एपिसोड गिनती</string>
+    <string name="brink_bedtime_extend">+%1$d मि</string>
+    <string name="brink_bedtime_increase">वृद्धि %1$s</string>
+    <string name="brink_bedtime_minutes">मिनट</string>
+    <string name="brink_bedtime_no_chapters">इस एपिसोड में अध्याय होने पर अध्याय टाइमर उपलब्ध होते हैं।</string>
+    <string name="brink_bedtime_no_episode">बेडटाइम शुरू करने के लिए एक एपिसोड चुनें।</string>
+    <string name="brink_bedtime_options">टाइमर विकल्प</string>
+    <string name="brink_bedtime_pause_after">इसके बाद प्लेबैक रोकें</string>
+    <string name="brink_bedtime_preset">%1$d मि</string>
+    <string name="brink_bedtime_remaining">%1$s शेष</string>
+    <string name="brink_bedtime_restart_current">वर्तमान टाइमर पुनः प्रारंभ करें</string>
+    <string name="brink_bedtime_shake">पुनः आरंभ करने के लिए हिलाएँ</string>
+    <string name="brink_bedtime_shake_help">अपने फ़ोन को हिलाकर सक्रिय उलटी गिनती को उसकी मूल अवधि पर रीसेट करें।</string>
+    <string name="brink_bedtime_shake_unavailable">इस डिवाइस पर शेक रीस्टार्ट उपलब्ध नहीं है।</string>
+    <string name="brink_bedtime_start">टाइमर प्रारंभ करें</string>
+    <string name="brink_bedtime_timer_running">टाइमर चल रहा है</string>
+    <string name="brink_bedtime_turn_off">बंद करें</string>
+    <string name="brink_bedtime_update">टाइमर अद्यतन करें</string>
+    <string name="brink_bottom_player">नीचे का नेविगेशन</string>
+    <string name="brink_car_download_episode">एपिसोड डाउनलोड करें</string>
+    <string name="brink_car_queue_last">अप नेक्स्ट के अंत में जोड़ें</string>
+    <string name="brink_car_queue_next">अगला चलाएँ</string>
+    <string name="brink_card_cover">ढकना</string>
+    <string name="brink_card_editorial">संपादकीय</string>
+    <string name="brink_card_format">फ़ॉर्मैट</string>
+    <string name="brink_card_minimal">न्यूनतम</string>
+    <string name="brink_card_preparing">पूर्वावलोकन तैयार किया जा रहा है...</string>
+    <string name="brink_card_preview">कार्ड पूर्वावलोकन साझा करें</string>
+    <string name="brink_card_retry_preview">पूर्वावलोकन पुनः प्रयास करें</string>
+    <string name="brink_card_split">विभाजित करना</string>
+    <string name="brink_card_style">शैली</string>
+    <string name="brink_continue_empty">कुछ भी अधूरा नहीं</string>
+    <string name="brink_continue_empty_support">आपके द्वारा किसी और चीज़ पर आगे बढ़ने पर आपके द्वारा शुरू किए गए एपिसोड यहां दिखाई देंगे।</string>
+    <string name="brink_continue_in_progress">अधूरे</string>
+    <string name="brink_continue_remove">सुनना जारी रखें से हटाएँ</string>
+    <string name="brink_design_about_show">इस शो के बारे में</string>
+    <string name="brink_design_all_categories">सभी श्रेणियां</string>
+    <string name="brink_design_clear_category">साफ़ फ़िल्टर: %1$s</string>
+    <string name="brink_design_discover_podcasts">पॉडकास्ट खोजें</string>
+    <string name="brink_design_listening_time">सुनने का समय</string>
+    <string name="brink_design_open_show_details">शो विवरण खोलें</string>
+    <string name="brink_design_retry_artwork">कलाकृति पुनः प्रयास करें</string>
+    <string name="brink_design_search_options">विकल्प खोजें</string>
+    <string name="brink_design_search_placeholder">पॉडकास्ट या एपिसोड खोजें</string>
+    <string name="brink_design_search_shows">शो</string>
+    <string name="brink_design_waiting">इंतज़ार में</string>
+    <string name="brink_design_welcome">Brink में आपका स्वागत है</string>
+    <string name="brink_design_welcome_detail">अपने पसंद के पॉडकास्ट खोजें, अपने पसंदीदा शो से जुड़े रहें और हर सुनने को अपना बनाएं।</string>
+    <string name="brink_empty_archived">कोई संग्रहीत एपिसोड नहीं</string>
+    <string name="brink_empty_archived_support">किसी एपिसोड को यहां खोजने के लिए उसके मेनू से संग्रहीत करें।</string>
+    <string name="brink_empty_bookmarks">अभी तक कोई बुकमार्क नहीं</string>
+    <string name="brink_empty_bookmarks_search_support">कोई अन्य एपिसोड, नोट, अंश या फ़िल्टर आज़माएँ।</string>
+    <string name="brink_empty_bookmarks_support">उस क्षण पर लौटने के लिए प्लेयर में एक बुकमार्क जोड़ें।</string>
+    <string name="brink_empty_clear_filters">फ़िल्टर साफ़ करें</string>
+    <string name="brink_empty_completed">कोई पूर्ण एपिसोड नहीं</string>
+    <string name="brink_empty_completed_support">आपके द्वारा समाप्त किए गए या सुने गए के रूप में चिह्नित किए गए एपिसोड यहां दिखाई देंगे।</string>
+    <string name="brink_empty_discover">दिखाने के लिए कोई पॉडकास्ट नहीं</string>
+    <string name="brink_empty_discover_support">पॉडकास्ट की जांच करने के लिए रीफ़्रेश करें, या नाम से कोई शो खोजें।</string>
+    <string name="brink_empty_downloads">अभी तक कोई डाउनलोड नहीं</string>
+    <string name="brink_empty_downloads_active">कोई डाउनलोड प्रगति पर नहीं है</string>
+    <string name="brink_empty_downloads_all">सभी डाउनलोड दिखाएं</string>
+    <string name="brink_empty_downloads_failed">कोई असफल डाउनलोड नहीं</string>
+    <string name="brink_empty_downloads_offline">कोई एपिसोड ऑफ़लाइन सहेजा नहीं गया</string>
+    <string name="brink_empty_downloads_search">कोई मेल खाता डाउनलोड नहीं</string>
+    <string name="brink_empty_downloads_support">किसी एपिसोड को ऑफ़लाइन सुनने के लिए सहेजने के लिए ऑनलाइन रहते हुए उस पर डाउनलोड करें पर टैप करें।</string>
+    <string name="brink_empty_expected_releases">कोई आगामी रिलीज़ नहीं</string>
+    <string name="brink_empty_files">कोई आयातित ऑडियो नहीं</string>
+    <string name="brink_empty_files_support">Brink में सुनने के लिए एक ऑडियो फ़ाइल आयात करें।</string>
+    <string name="brink_empty_in_progress">कोई एपिसोड प्रगति पर नहीं है</string>
+    <string name="brink_empty_in_progress_support">जो एपिसोड आप सुनना शुरू करते हैं वे यहां दिखाई देते हैं।</string>
+    <string name="brink_empty_inbox_checking">आपके फ़ॉलो किए गए शो की जाँच की जा रही है...</string>
+    <string name="brink_empty_inbox_filters">कोई भी एपिसोड इन फ़िल्टर से मेल नहीं खाता</string>
+    <string name="brink_empty_inbox_priority">प्राथमिकता शो से कोई रिलीज़ नहीं</string>
+    <string name="brink_empty_inbox_priority_support">किसी फ़ॉलो किए गए शो को उसके नए एपिसोड यहां देखने के लिए प्राथमिकता के रूप में चिह्नित करें।</string>
+    <string name="brink_empty_inbox_today">आज कोई रिलीज़ नहीं</string>
+    <string name="brink_empty_inbox_week">इस सप्ताह कोई रिलीज़ नहीं</string>
+    <string name="brink_empty_inbox_window">कोई हालिया रिलीज़ नहीं</string>
+    <string name="brink_empty_inbox_window_support">आपके द्वारा अनुसरण किए जाने वाले पॉडकास्ट के नए एपिसोड यहां दिखाई देंगे।</string>
+    <string name="brink_empty_inbox_yesterday">कल कोई रिलीज़ नहीं</string>
+    <string name="brink_empty_internet_settings">इंटरनेट सेटिंग्स</string>
+    <string name="brink_empty_liked">कोई पसंदीदा एपिसोड नहीं</string>
+    <string name="brink_empty_liked_support">इसे यहां ढूंढने के लिए एक एपिसोड पसंद करें।</string>
+    <string name="brink_empty_offline">कोई इंटरनेट कनेक्शन नहीं</string>
+    <string name="brink_empty_offline_chapters">इस एपिसोड के लिए अध्याय मार्कर लोड करने के लिए इंटरनेट से कनेक्ट करें।</string>
+    <string name="brink_empty_offline_inbox">नए एपिसोड के लिए अपने अनुसरण किए गए पॉडकास्ट की जांच करने के लिए कनेक्ट करें।</string>
+    <string name="brink_empty_offline_onboarding">पॉडकास्ट खोजने या सुझाव लोड करने के लिए इंटरनेट से कनेक्ट करें।</string>
+    <string name="brink_empty_offline_saved_results">सहेजे गए और पहले से लोड किए गए परिणाम दिखा रहा है। अधिक जानकारी के लिए कनेक्ट करें.</string>
+    <string name="brink_empty_offline_search">अधिक पॉडकास्ट और एपिसोड खोजने के लिए इंटरनेट से कनेक्ट करें। आप अभी भी अपनी सहेजी गई लाइब्रेरी खोज सकते हैं।</string>
+    <string name="brink_empty_offline_show">इस पॉडकास्ट से एपिसोड लोड करने के लिए इंटरनेट से कनेक्ट करें।</string>
+    <string name="brink_empty_offline_show_saved">इस पॉडकास्ट को ताज़ा करने के लिए कनेक्ट करें। सहेजे गए एपिसोड अभी भी उपलब्ध हैं.</string>
+    <string name="brink_empty_offline_transcript">इस प्रतिलेख को लोड करने के लिए इंटरनेट से कनेक्ट करें।</string>
+    <string name="brink_empty_offline_youtube">YouTube से वीडियो लोड करने के लिए इंटरनेट से कनेक्ट करें।</string>
+    <string name="brink_empty_onboarding_support">नाम से पॉडकास्ट खोजें या सुझाव फिर से लोड करने का प्रयास करें।</string>
+    <string name="brink_empty_onboarding_unavailable">कोई सुझाया गया पॉडकास्ट नहीं</string>
+    <string name="brink_empty_playlist">यह प्लेलिस्ट खाली है</string>
+    <string name="brink_empty_playlist_support">किसी एपिसोड को इस प्लेलिस्ट में जोड़ने के लिए उसके मेनू का उपयोग करें।</string>
+    <string name="brink_empty_playlists">अभी कोई प्लेलिस्ट नहीं</string>
+    <string name="brink_empty_queue">अप नेक्स्ट खाली है</string>
+    <string name="brink_empty_queue_search">अप नेक्स्ट में कोई मेल खाता एपिसोड नहीं</string>
+    <string name="brink_empty_recent_listening">हाल ही में कोई सुनवाई नहीं हुई</string>
+    <string name="brink_empty_recent_listening_support">पिछले 30 दिनों की गतिविधि देखने के लिए यहां एक एपिसोड सुनें।</string>
+    <string name="brink_empty_search_support">कोई भिन्न खोज आज़माएँ या खोज फ़ील्ड साफ़ करें।</string>
+    <string name="brink_empty_settings">कोई मेल खाती सेटिंग नहीं</string>
+    <string name="brink_empty_show_episodes">कोई एपिसोड उपलब्ध नहीं</string>
+    <string name="brink_empty_show_load_failed">एपिसोड लोड नहीं हो सके</string>
+    <string name="brink_empty_show_refresh_failed">एपिसोड ताज़ा नहीं किए जा सके</string>
+    <string name="brink_empty_smart_playlist">कोई भी एपिसोड इन नियमों से मेल नहीं खाता</string>
+    <string name="brink_empty_smart_playlist_support">नियम संपादित करें या अधिक शो का अनुसरण करें। मिलान वाले एपिसोड स्वचालित रूप से दिखाई देते हैं।</string>
+    <string name="brink_empty_youtube_unavailable">वीडियो लोड नहीं हो सके</string>
+    <string name="brink_episode_listening_progress">एपिसोड सुनने की प्रगति</string>
+    <string name="brink_episode_play_from">%1$s से खेलें</string>
+    <string name="brink_episode_season_number">सीज़न %1$d</string>
+    <string name="brink_history_empty_detail">आपके द्वारा सुनना शुरू करने के बाद एपिसोड यहां दिखाई देते हैं।</string>
+    <string name="brink_history_episodes">इतिहास में प्रसंग</string>
+    <string name="brink_history_more">अधिक लोड करें · %1$d में से %2$d</string>
+    <string name="brink_history_no_episodes">अभी तक सुनने का कोई इतिहास नहीं है</string>
+    <string name="brink_history_search_empty">किसी एपिसोड का शीर्षक या पॉडकास्ट नाम आज़माएँ।</string>
+    <string name="brink_history_search_failed">सुनने का इतिहास लोड नहीं हो सका.</string>
+    <string name="brink_history_undated">अज्ञात सुनने की तारीख</string>
+    <string name="brink_history_yesterday">कल</string>
+    <string name="brink_home_filter_priority">प्राथमिकता</string>
+    <string name="brink_home_filter_releases">फ़िल्टर रिलीज़</string>
+    <string name="brink_home_filter_this_week">इस सप्ताह</string>
+    <string name="brink_home_filter_yesterday">कल</string>
+    <string name="brink_inbox_expected_empty">आज या कल कोई रिलीज़ होने की उम्मीद नहीं है।</string>
+    <string name="brink_inbox_expected_explanation">अनुमान आपके द्वारा अनुसरण किए जाने वाले शो के हालिया रिलीज़ इतिहास का उपयोग करते हैं।</string>
+    <string name="brink_inbox_expected_no_follows">इसकी आगामी रिलीज़ देखने के लिए पॉडकास्ट का अनुसरण करें।</string>
+    <string name="brink_inbox_expected_releases">अपेक्षित रिलीज़</string>
+    <string name="brink_inbox_expected_today">आज अपेक्षित है</string>
+    <string name="brink_inbox_expected_tomorrow">कल अपेक्षित है</string>
+    <string name="brink_inbox_released_today">आज जारी किया गया</string>
+    <string name="brink_iphone_backup_confirm">इस iPhone लाइब्रेरी को आयात करें?</string>
+    <string name="brink_iphone_backup_detail">Brink से iPhone पर निर्यात की गई .ब्रिंकबैकअप फ़ाइल चुनें।</string>
+    <string name="brink_iphone_backup_import">iPhone बैकअप आयात करें</string>
+    <string name="brink_iphone_backup_reading">iPhone बैकअप पढ़ रहा है...</string>
+    <string name="brink_iphone_backup_summary">इस बैकअप में %1$d शो, %2$d एपिसोड, %3$d प्लेलिस्ट और %4$d बुकमार्क शामिल हैं। आयातित आइटम आपकी वर्तमान लाइब्रेरी में जोड़ दिए जाएंगे। ऑडियो फ़ाइलें दोबारा डाउनलोड की जा सकती हैं.</string>
+    <string name="brink_iphone_transfer_check">iPhone लाइब्रेरी की जाँच करें</string>
+    <string name="brink_iphone_transfer_import">iPhone से आयात करें</string>
+    <string name="brink_iphone_transfer_missing">अपने iPhone पर लाइब्रेरी फ़ाइल सेव करने के लिए ऐप सेटिंग्स → इंपोर्ट और एक्सपोर्ट → Move to Android खोलें। फ़ाइल को इस फ़ोन पर कॉपी करें, फिर यहाँ चुनें।</string>
+    <string name="brink_iphone_transfer_unavailable">Brink आपकी iPhone लाइब्रेरी की जाँच नहीं कर सका। जब आप ऑनलाइन हों तो पुनः प्रयास करें.</string>
+    <string name="brink_label_add_at">%1$s पर जोड़ें</string>
+    <string name="brink_label_archive_all">सभी संग्रहित करें (%1$d)</string>
+    <string name="brink_label_archive_episodes">पुरालेख %1$d एपिसोड?</string>
+    <string name="brink_label_archive_these_and_older">इन्हें और पुराने को संग्रहीत करें (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d उपलब्ध एपिसोड</string>
+    <string name="brink_label_brink_action">Brink कार्रवाई</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">पूर्ण सदस्यताएँ रखी जाती हैं. पुनः प्रयास करने के लिए फ़ाइल को दोबारा आयात करें; मौजूदा अनुसरण को छोड़ दिया गया है।</string>
+    <string name="brink_label_customize_inbox">इनबॉक्स कस्टमाइज़ करें</string>
+    <string name="brink_label_delete">%1$s हटाएं?</string>
+    <string name="brink_label_downloaded">%1$d डाउनलोड किया गया</string>
+    <string name="brink_label_episode_artwork">एपिसोड कलाकृति: %1$s</string>
+    <string name="brink_label_episodes">%1$d एपिसोड</string>
+    <string name="brink_label_episodes_2">%1$s एपिसोड</string>
+    <string name="brink_label_filters">फ़िल्टर</string>
+    <string name="brink_label_group">ग्रुप</string>
+    <string name="brink_label_hide_played">छुपकर खेला</string>
+    <string name="brink_label_hide_show_from_inbox">इनबॉक्स से शो छिपाएँ</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s डाउनलोड नहीं हुआ है। स्ट्रीमिंग मोबाइल डेटा का उपयोग करती है।</string>
+    <string name="brink_label_length_genre_filters">लंबाई और शैली फ़िल्टर</string>
+    <string name="brink_label_link_at">%1$s पर लिंक करें</string>
+    <string name="brink_label_load_more">और लोड करें</string>
+    <string name="brink_label_load_more_episodes_of">अधिक एपिसोड लोड करें · %1$d में से %2$d</string>
+    <string name="brink_label_load_more_of">अधिक लोड करें · %1$d में से %2$d</string>
+    <string name="brink_label_load_more_of_shown">अधिक लोड करें · %1$d में से %2$d दिखाया गया है</string>
+    <string name="brink_label_load_more_releases_of">अधिक रिलीज़ लोड करें · %2$s में से %1$d</string>
+    <string name="brink_label_min">%1$s मि</string>
+    <string name="brink_label_move_to_bottom">नीचे की ओर ले जाएँ</string>
+    <string name="brink_label_move_to_top">शीर्ष पर जाएँ</string>
+    <string name="brink_label_new">नया</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">कोई Sonos स्पीकर नहीं मिला। सुनिश्चित करें कि यह फ़ोन उसी Wi-Fi पर है।</string>
+    <string name="brink_label_of_checked_followed_unavailable">%2$d में से %1$d की जाँच की गई · %3$d का अनुसरण किया गया · %4$d अनुपलब्ध</string>
+    <string name="brink_label_page">पेज %1$d</string>
+    <string name="brink_label_played_inactive">खेला गया: %1$s · निष्क्रिय: %2$s</string>
+    <string name="brink_label_podcast_import">पॉडकास्ट आयात</string>
+    <string name="brink_label_preview_of_the_first_episodes">पहले %1$d एपिसोड का पूर्वावलोकन</string>
+    <string name="brink_label_releases_from">से जारी</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">इस डिवाइस से %1$s और उसका ऑडियो हटा दें। इसे पूर्ववत नहीं किया जा सकता.</string>
+    <string name="brink_label_remove_from">%1$s से हटाएँ</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">%1$d तक चयनित एपिसोड के लिए ऑफ़लाइन प्रतियां हटाएं। वर्तमान में चल रही या अप नेक्स्ट में प्रतियाँ रखी जाती हैं। एपिसोड और सहेजे गए क्षण आपकी लाइब्रेरी में रहते हैं।</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d प्रतीक्षारत एपिसोड हटाएँ। चल रहा एपिसोड चलता रहता है, और आप कतार इतिहास से सूची को पुनर्स्थापित कर सकते हैं।</string>
+    <string name="brink_label_rows">पंक्तियाँ</string>
+    <string name="brink_label_saved_at">%1$s पर सहेजा गया</string>
+    <string name="brink_label_saved_moments">%1$d सहेजे गए क्षण</string>
+    <string name="brink_label_search_again">पुनः खोजें</string>
+    <string name="brink_label_seconds">%1$s - %2$s · %3$s सेकंड</string>
+    <string name="brink_label_select_episodes">एपिसोड चुनें</string>
+    <string name="brink_label_selected">%1$d चयनित</string>
+    <string name="brink_label_share_podcasts">%1$d पॉडकास्ट साझा करें</string>
+    <string name="brink_label_show">शो</string>
+    <string name="brink_label_shuffle_up_next">प्लेबैक कतार को शफ़ल करें</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos प्रकाशक के ऑडियो को सीधे स्ट्रीम करता है। साइलेंस ट्रिमिंग और वॉल्यूम बूस्ट केवल इस फ़ोन पर लागू होता है।</string>
+    <string name="brink_label_sort">क्रम</string>
+    <string name="brink_label_speaker_controls">स्पीकर नियंत्रण</string>
+    <string name="brink_label_speakers_on_this_wi_fi">इस पर वक्ता Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">रुकें और फ़ोन पर बात जारी रखें</string>
+    <string name="brink_label_stop_import">आयात बंद करो</string>
+    <string name="brink_label_unhide">दिखाएँ</string>
+    <string name="brink_label_use_mobile_data">मोबाइल डेटा का उपयोग करें</string>
+    <string name="brink_library_add_shows">यह चुनने के लिए फ़ोल्डर संपादित करें कि कौन सा पॉडकास्ट यहां दिखाई देगा।</string>
+    <string name="brink_library_add_suggested">सुझाए गए फ़ोल्डर जोड़ें</string>
+    <string name="brink_library_badge_latest">नई कड़ी</string>
+    <string name="brink_library_badge_unfinished">अधूरे एपिसोड: %1$s</string>
+    <string name="brink_library_badge_unplayed">न चलाए गए एपिसोड: %1$s</string>
+    <string name="brink_library_caught_up">अब कुछ बाक़ी नहीं</string>
+    <string name="brink_library_caught_up_detail">शो तब वापस आते हैं जब उनके पास कोई नया एपिसोड होता है।</string>
+    <string name="brink_library_compact_grid">कॉम्पैक्ट ग्रिड</string>
+    <string name="brink_library_create_all_folders">सभी बनाएँ %1$d</string>
+    <string name="brink_library_create_folder">फ़ोल्डर बनाएँ</string>
+    <string name="brink_library_create_group">अपने फ़ॉलो किए गए पॉडकास्ट को एक फ़ोल्डर में समूहित करें।</string>
+    <string name="brink_library_default_view">डिफ़ॉल्ट व्यू</string>
+    <string name="brink_library_delete_named_folder">\"%1$s\" हटाएं?</string>
+    <string name="brink_library_display_options">पॉडकास्ट लेआउट, क्रम और बैज के विकल्प</string>
+    <string name="brink_library_edit_folder">फ़ोल्डर एडिट करें</string>
+    <string name="brink_library_empty_folder">इस फ़ोल्डर में कोई शो नहीं</string>
+    <string name="brink_library_find_follows">अपनी लाइब्रेरी का निर्माण शुरू करने के लिए पॉडकास्ट ढूंढें।</string>
+    <string name="brink_library_folder_actions">फ़ोल्डर क्रियाएँ</string>
+    <string name="brink_library_folder_selected_count">शो · %1$d चयनित</string>
+    <string name="brink_library_hide_played">सुने हुए शो छिपाएँ</string>
+    <string name="brink_library_large_grid">बड़ा ग्रिड</string>
+    <string name="brink_library_liked">पसंद किए</string>
+    <string name="brink_library_move_down">%1$s को नीचे ले जाएँ</string>
+    <string name="brink_library_move_to_top">%1$s को शीर्ष पर ले जाएँ</string>
+    <string name="brink_library_move_up">%1$s ऊपर ले जाएँ</string>
+    <string name="brink_library_no_folders">अभी तक कोई फ़ोल्डर नहीं</string>
+    <string name="brink_library_no_follows">कोई फ़ॉलो किया गया शो नहीं</string>
+    <string name="brink_library_no_matches">कोई मेल नहीं</string>
+    <string name="brink_library_no_suggestions">कोई नया फ़ोल्डर सुझाव नहीं</string>
+    <string name="brink_library_reorder_folders">फ़ोल्डर का क्रम बदलें</string>
+    <string name="brink_library_reorder_shows">शो का क्रम बदलें</string>
+    <string name="brink_library_search_empty">कोई भी फ़ॉलो किया गया शो या फ़ोल्डर \"%1$s\" से मेल नहीं खाता।</string>
+    <string name="brink_library_selected">चयनित</string>
+    <string name="brink_library_share_shows">शो साझा करें</string>
+    <string name="brink_library_show_played">सुने हुए शो दिखाएँ</string>
+    <string name="brink_library_sort_by">क्रम</string>
+    <string name="brink_library_suggestions_empty">सुझाव तब प्रकट होते हैं जब अनफ़िल्टर्ड शो एक श्रेणी साझा करते हैं।</string>
+    <string name="brink_library_your_podcasts">आपके पॉडकास्ट</string>
+    <string name="brink_link_accounts">Apple और Google खाते लिंक करें</string>
+    <string name="brink_link_already_linked">इनमें से एक खाते में पहले से ही एक लाइब्रेरी लिंक है। दूसरा खाता चुनने से पहले उस लिंक को डिस्कनेक्ट कर दें।</string>
+    <string name="brink_link_apple_account">एप्पल खाता</string>
+    <string name="brink_link_apple_signed_in">Apple के साथ साइन इन किया गया</string>
+    <string name="brink_link_checking_apple">Apple साइन-इन की जाँच की जा रही है…</string>
+    <string name="brink_link_disconnect">लाइब्रेरी लिंक डिस्कनेक्ट करें</string>
+    <string name="brink_link_disconnect_detail">Android और iPhone परिवर्तन साझा करना बंद कर देंगे। आपकी सहेजी गई लाइब्रेरी और बैकअप उपलब्ध रहते हैं।</string>
+    <string name="brink_link_open_iphone">खाते जुड़े हुए हैं. अपने iPhone पर, Brink खाता सेटिंग खोलें और Android के साथ सिंक करें चुनें।</string>
+    <string name="brink_link_sign_in_both">अपनी Brink लाइब्रेरी को iPhone के साथ साझा करने के लिए Google और Apple के साथ साइन इन करें।</string>
+    <string name="brink_link_title">iPhone के साथ सिंक करें</string>
+    <string name="brink_link_unavailable">Brink आपकी लाइब्रेरी लिंक की जाँच नहीं कर सका। जब आप ऑनलाइन हों तो पुनः प्रयास करें.</string>
+    <string name="brink_link_verify_apple">Apple साइन-इन जांचें</string>
+    <string name="brink_local_network_allow">स्थानीय प्रसार के उपयोग की अनुमति दें</string>
+    <string name="brink_local_network_description">अपने Wi-Fi पर होस्ट किए गए Sonos स्पीकर और पॉडकास्ट से कनेक्ट करें।</string>
+    <string name="brink_nav_inbox">इनबॉक्स</string>
+    <string name="brink_notification_refresh_channel">पॉडकास्ट ताज़ा करें</string>
+    <string name="brink_notification_refresh_progress">जाँचे गए पॉडकास्ट: %1$d / %2$d</string>
+    <string name="brink_notification_refreshing">ताज़ा पॉडकास्ट</string>
+    <string name="brink_notification_reminder_body">जब आप हों तो आपके पॉडकास्ट और अप नेक्स्ट तैयार हैं।</string>
+    <string name="brink_notification_reminder_channel">श्रवण अनुस्मारक</string>
+    <string name="brink_notification_reminder_title">अच्छे से सुनने का समय</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">रद्द करें</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink पर्याप्त शो नहीं मिल सके। पुनः प्रयास करने के लिए पुनः कनेक्ट करें.</string>
+    <string name="brink_onboarding_choose">OPML फ़ाइल अपलोड करें</string>
+    <string name="brink_onboarding_choose_different">कोई भिन्न फ़ाइल चुनें</string>
+    <string name="brink_onboarding_clear_search">खोज साफ़ करें</string>
+    <string name="brink_onboarding_continue_empty">अनुसरण किए बिना जारी रखें</string>
+    <string name="brink_onboarding_continue_library">वर्तमान लाइब्रेरी के साथ जारी रखें</string>
+    <string name="brink_onboarding_dismiss">खारिज करें</string>
+    <string name="brink_onboarding_done">हो गया</string>
+    <string name="brink_onboarding_error">कुछ गलत हो गया। पुनः प्रयास करें।</string>
+    <string name="brink_onboarding_following">फ़ॉलो कर रहे हैं</string>
+    <string name="brink_onboarding_google">Google के साथ जारी रखें</string>
+    <string name="brink_onboarding_guest">गेस्ट के रूप में जारी रखें</string>
+    <string name="brink_onboarding_import_action">इंपोर्ट करें</string>
+    <string name="brink_onboarding_import_detail">Pocket Casts से वे पॉडकास्ट लाएँ जिनका आप पहले से ही अनुसरण कर रहे हैं।</string>
+    <string name="brink_onboarding_import_progress">%2$d में से %1$d की जाँच की गई</string>
+    <string name="brink_onboarding_import_skip">अभी के लिए छोड़ दे</string>
+    <string name="brink_onboarding_import_summary">%1$d फ़ॉलो किया गया · %2$d पहले ही फ़ॉलो किया जा चुका है · %3$d अनुपलब्ध</string>
+    <string name="brink_onboarding_import_title">अपने शो Brink में लाएँ</string>
+    <string name="brink_onboarding_importing">पॉडकास्ट आयात किया जा रहा है…</string>
+    <string name="brink_onboarding_intro_detail">Brink आपको बेहतर सुनने, नोट्स के साथ महत्वपूर्ण क्षणों को सहेजने और आपकी रुचि के आधार पर यह पता लगाने में मदद करता है कि आगे क्या खेलना है।</string>
+    <string name="brink_onboarding_intro_title">पॉडकास्ट, सभी एक ही स्थान पर।</string>
+    <string name="brink_onboarding_no_feeds_saved">कुछ पॉडकास्ट का अनुसरण नहीं किया जा सका. पुनः प्रयास करें या अन्य शो चुनें।</string>
+    <string name="brink_onboarding_opml_card_detail">Pocket Casts से निर्यात की गई सदस्यता फ़ाइल चुनें।</string>
+    <string name="brink_onboarding_opml_help">मुझे OPML फ़ाइल कैसे मिलेगी?</string>
+    <string name="brink_onboarding_opml_help_footnote">एक OPML फ़ाइल आपके फ़ॉलो किए गए शो लाती है। खेले गए एपिसोड और सुनने की स्थिति आगे नहीं बढ़ती।</string>
+    <string name="brink_onboarding_opml_help_title">एक OPML फ़ाइल निर्यात करें</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">आयात और निर्यात OPML पर टैप करें।</string>
+    <string name="brink_onboarding_pocket_profile">Pocket Casts खोलें और प्रोफ़ाइल टैप करें।</string>
+    <string name="brink_onboarding_pocket_return">Brink पर लौटें और OPML फ़ाइल अपलोड करें पर टैप करें।</string>
+    <string name="brink_onboarding_pocket_save">फ़ाइल सहेजें चुनें और OPML फ़ाइल को अपने डिवाइस पर रखें।</string>
+    <string name="brink_onboarding_pocket_settings">सेटिंग्स गियर टैप करें.</string>
+    <string name="brink_onboarding_reading">सदस्यताएँ पढ़ रहा है…</string>
+    <string name="brink_onboarding_replay_detail">अपनी रुचियां चुनें और अनुसरण करने के लिए नए पॉडकास्ट ढूंढें।</string>
+    <string name="brink_onboarding_results">खोज के परिणाम</string>
+    <string name="brink_onboarding_retry">फिर कोशिश करें</string>
+    <string name="brink_onboarding_return_to_picks">पॉडकास्ट चयन पर वापस जाएँ</string>
+    <string name="brink_onboarding_review">सदस्यताओं की समीक्षा करें</string>
+    <string name="brink_onboarding_saving">आपकी पसंद सहेजी जा रही है...</string>
+    <string name="brink_onboarding_screenshot_card_detail">अपनी Pocket Casts लाइब्रेरी के स्क्रीनशॉट से शो ढूंढें।</string>
+    <string name="brink_onboarding_screenshot_choose">स्क्रीनशॉट चुनें</string>
+    <string name="brink_onboarding_screenshot_choose_again">अलग-अलग स्क्रीनशॉट चुनें</string>
+    <string name="brink_onboarding_screenshot_heading">स्क्रीनशॉट से इंपोर्ट करें</string>
+    <string name="brink_onboarding_screenshot_instructions">अपनी Pocket Casts लाइब्रेरी के स्क्रीनशॉट चुनें। Brink उन शो शीर्षकों को देखता है जिन्हें वह पढ़ सकता है।</string>
+    <string name="brink_onboarding_screenshot_no_matches">कोई शो मेल नहीं खाता. पूरे शो के दृश्यमान नामों वाले स्क्रीनशॉट आज़माएँ।</string>
+    <string name="brink_onboarding_screenshot_read_as">%1$s के रूप में पढ़ें</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink उन स्क्रीनशॉट को नहीं पढ़ सका। अलग-अलग छवियाँ चुनें और पुनः प्रयास करें।</string>
+    <string name="brink_onboarding_screenshot_review">मैचों की समीक्षा करें</string>
+    <string name="brink_onboarding_screenshot_review_detail">उन शो का चयन करें जिनका आप अनुसरण करना चाहते हैं।</string>
+    <string name="brink_onboarding_screenshot_scanning">पॉडकास्ट नाम खोजे जा रहे हैं…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Pocket Casts में, पॉडकास्ट खोलें, तीन-बिंदु मेनू पर टैप करें, फिर लेआउट के तहत सूची चुनें।</string>
+    <string name="brink_onboarding_screenshot_tip_names">शो के नाम पूरी तरह दृश्यमान रखें. आप अधिकतम 10 स्क्रीनशॉट चुन सकते हैं.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink इस डिवाइस पर छवियों को पढ़ता है और निर्देशिका खोज के लिए संभावित शो नामों का उपयोग करता है।</string>
+    <string name="brink_onboarding_screenshot_tip_review">मैचों की समीक्षा करें और चुनें कि कौन सा शो फ़ॉलो करना है।</string>
+    <string name="brink_onboarding_screenshot_title">स्क्रीनशॉट अपलोड करें</string>
+    <string name="brink_onboarding_screenshot_unavailable">पॉडकास्ट खोज अनुपलब्ध है. पुन: कनेक्ट करें और पुनः प्रयास करें.</string>
+    <string name="brink_onboarding_search">पॉडकास्ट खोजें</string>
+    <string name="brink_onboarding_search_empty">कोई पॉडकास्ट नहीं मिला. दूसरी खोज का प्रयास करें.</string>
+    <string name="brink_onboarding_see_all">सभी देखें</string>
+    <string name="brink_onboarding_setup">अपना पॉडकास्ट सेट करना</string>
+    <string name="brink_onboarding_signing_in">इन कर रहे हैं…</string>
+    <string name="brink_onboarding_start">सुनना शुरू करें</string>
+    <string name="brink_onboarding_suggestions">फ़ॉलो करने के लिए पॉडकास्ट चुनें</string>
+    <string name="brink_onboarding_suggestions_detail">आरंभ करने के लिए कुछ शो का अनुसरण करें। आपका चारा उनके आसपास बढ़ता है।</string>
+    <string name="brink_onboarding_tap_to_continue">जारी रखने के लिए कहीं भी टैप करें</string>
+    <string name="brink_onboarding_top_chart">%1$s में शीर्ष पर</string>
+    <string name="brink_onboarding_topics">जो पसंद है वो चुनें</string>
+    <string name="brink_onboarding_topics_detail">जो विषय आपके जैसे लगें उन्हें टैप करें। Brink सुनते-सुनते सीखता रहता है।</string>
+    <string name="brink_open_show">शो खोलें</string>
+    <string name="brink_playback_audio">गति और ध्वनि</string>
+    <string name="brink_playback_autoplay">अप नेक्स्ट के बाद खेलना जारी रखें</string>
+    <string name="brink_playback_custom_audio">गति और ध्वनि को अनुकूलित करें</string>
+    <string name="brink_playback_custom_skip">स्किप बटन को अनुकूलित करें</string>
+    <string name="brink_playback_defaults_summary">पॉडकास्ट द्वारा उपयोग किया जाता है जो ऐप डिफ़ॉल्ट का पालन करता है।</string>
+    <string name="brink_playback_episode_boundaries">प्रत्येक एपिसोड के भीतर</string>
+    <string name="brink_playback_interruptions">व्यवधान</string>
+    <string name="brink_playback_notifications">जब कोई अधिसूचना चलती है</string>
+    <string name="brink_playback_player_display">खिलाड़ी का प्रदर्शन</string>
+    <string name="brink_playback_podcast_scope">यह पॉडकास्ट</string>
+    <string name="brink_playback_resume">एक विराम के बाद रिवाइंड करें</string>
+    <string name="brink_playback_resume_help">5 मिनट या उससे अधिक समय तक रुकने के बाद थोड़ा ऑडियो दोबारा चलाएं।</string>
+    <string name="brink_playback_resume_rewind">पुनः प्रारंभ करते समय रिवाइंड करें</string>
+    <string name="brink_playback_seconds">%1$d सेकंड</string>
+    <string name="brink_playback_start_resume">शुरू करना और फिर से शुरू करना</string>
+    <string name="brink_playback_using_audio_defaults">ऐप की गति, साइलेंस ट्रिमिंग और वॉयस बूस्ट का उपयोग करता है।</string>
+    <string name="brink_playback_using_skip_defaults">ऐप डिफ़ॉल्ट: पीछे %1$d सेकंड, आगे %2$d सेकंड।</string>
+    <string name="brink_player_classic">क्लासिक</string>
+    <string name="brink_player_classic_description">नेविगेशन बार के ऊपर फ्लोटिंग मिनी-प्लेयर।</string>
+    <string name="brink_player_episode_notes">एपिसोड के नोट्स</string>
+    <string name="brink_player_episode_video">एपिसोड का वीडियो</string>
+    <string name="brink_player_move_earlier">%1$s को पहले ले जाएँ</string>
+    <string name="brink_player_move_later">%1$s बाद में हटें</string>
+    <string name="brink_player_move_to_top_of_more">%1$s को मोर के शीर्ष पर ले जाएँ</string>
+    <string name="brink_player_position">प्लेबैक स्थिति</string>
+    <string name="brink_player_prioritize_more_actions">अधिक कार्यों को प्राथमिकता दें</string>
+    <string name="brink_player_prioritize_more_actions_hint">चुनें कि कौन से शॉर्टकट अधिक में पहले दिखाई देंगे।</string>
+    <string name="brink_player_speed_description">प्लेबैक गति, %1$s बार</string>
+    <string name="brink_player_strip">प्लेयर स्ट्रिप</string>
+    <string name="brink_player_strip_description">कॉम्पैक्ट पोर्ट्रेट लेआउट में नेविगेशन बार के नीचे डॉक किया गया।</string>
+    <string name="brink_podcast_settings_alerts">नए एपिसोड के अलर्ट</string>
+    <string name="brink_podcast_settings_archive_rules">कौन से एपिसोड संग्रहित करने हैं</string>
+    <string name="brink_podcast_settings_archive_summary">खेले गए या पुराने एपिसोड छिपाएँ</string>
+    <string name="brink_podcast_settings_custom_list">एपिसोड सूची को अनुकूलित करें</string>
+    <string name="brink_podcast_settings_display_summary">एपिसोड को क्रमबद्ध और समूहित करें</string>
+    <string name="brink_podcast_settings_downloads_summary">स्वचालित डाउनलोड और एपिसोड सीमाएँ</string>
+    <string name="brink_podcast_settings_episode_list">एपिसोड सूची</string>
+    <string name="brink_podcast_settings_list_defaults">ऐप डिफ़ॉल्ट: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">पॉडकास्ट शॉर्टकट जोड़ें</string>
+    <string name="brink_podcast_settings_pin_summary">इस पॉडकास्ट को अपनी होम स्क्रीन से खोलें</string>
+    <string name="brink_podcast_settings_playback_summary">गति, ध्वनि और लंघन</string>
+    <string name="brink_podcast_settings_playlists_summary">इस पॉडकास्ट को स्मार्ट प्लेलिस्ट में शामिल करें</string>
+    <string name="brink_podcast_settings_priority">घर को प्राथमिकता दें</string>
+    <string name="brink_podcast_settings_queue_summary">नए एपिसोड “अगला” में जोड़ें</string>
+    <string name="brink_podcast_settings_sort_group">छंटाई और समूहीकरण</string>
+    <string name="brink_podcast_settings_title">पॉडकास्ट सेटिंग्स</string>
+    <string name="brink_preview_show">पूर्वावलोकन शो</string>
+    <string name="brink_profile_choose_photo">तस्विर का चयन करो</string>
+    <string name="brink_profile_edit_photo">प्रोफ़ाइल फ़ोटो संपादित करें</string>
+    <string name="brink_profile_listened_for">आपने अब तक सुना</string>
+    <string name="brink_profile_photo_failed">आपकी प्रोफ़ाइल फ़ोटो सहेजी नहीं जा सकी. अपनी लाइब्रेरी से एक फोटो के साथ पुनः प्रयास करें।</string>
+    <string name="brink_profile_photo_picker_failed">फ़ोटो पिकर नहीं खुल सका. पुनः प्रयास करें।</string>
+    <string name="brink_profile_remove_photo">फ़ोटो हटाएँ</string>
+    <string name="brink_profile_system_notifications">सिस्टम सूचनाएं</string>
+    <string name="brink_profile_theme">लाइट और डार्क मोड</string>
+    <string name="brink_profile_view_stats">सुनने के आँकड़े देखें</string>
+    <string name="brink_publisher_ad_skip">प्रकाशक-चिह्नित विज्ञापन छोड़ें</string>
+    <string name="brink_publisher_ad_undo">विज्ञापन छोड़ें पूर्ववत करें</string>
+    <string name="brink_queue_hide_search">खोज छिपाएँ</string>
+    <string name="brink_queue_history_add_missing">छूटे हुए एपिसोड जोड़ें</string>
+    <string name="brink_queue_history_replace">“अगला” बदलें</string>
+    <string name="brink_queue_history_replace_description">सहेजे गए एपिसोड प्रतीक्षारत एपिसोड की जगह ले लेंगे। आपका चल रहा एपिसोड वहीं रहता है जहां वह है।</string>
+    <string name="brink_queue_history_replace_title">अपनी अगली कतार बदलें?</string>
+    <string name="brink_queue_open_inbox">इनबॉक्स खोलें</string>
+    <string name="brink_queue_play_time">चलायें · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s बायां</string>
+    <string name="brink_queue_search">“अगला” में खोजें</string>
+    <string name="brink_queue_search_count">%1$d में से %2$d एपिसोड मेल खाते हैं</string>
+    <string name="brink_queue_search_failed">अप नेक्स्ट को खोजा नहीं जा सका</string>
+    <string name="brink_queue_search_hint">दिखाएँ, एपिसोड, या नोट</string>
+    <string name="brink_queue_searching">आगे खोज रहे हैं...</string>
+    <string name="brink_queue_time_known">%1$s · %2$s ज्ञात</string>
+    <string name="brink_queue_time_left">%1$s · %2$s बाएँ</string>
+    <string name="brink_search_bookmarks">बुकमार्क खोजें</string>
+    <string name="brink_search_collection">एपिसोड खोजें</string>
+    <string name="brink_search_downloads">डाउनलोड खोजें</string>
+    <string name="brink_search_languages">भाषाएँ खोजें</string>
+    <string name="brink_search_settings">सेटिंग खोजें</string>
+    <string name="brink_select_shown">दिखाए गए का चयन करें</string>
+    <string name="brink_settings_home_sections">होम सेक्शन</string>
+    <string name="brink_settings_update_preferences">प्राथमिकताएँ अपडेट करें</string>
+    <string name="brink_show_listened">%1$s में से %2$s को सुना गया</string>
+    <string name="brink_show_listened_unknown_duration">%1$s सुना</string>
+    <string name="brink_sleep_timer_notification">Brink स्लीप टाइमर</string>
+    <string name="brink_sleep_timer_remaining">शेष समय</string>
+    <string name="brink_stats_all_time">पूरे समय</string>
+    <string name="brink_stats_load_failed">सुनने के आँकड़े लोड नहीं हो सके.</string>
+    <string name="brink_stats_since">%1$s से</string>
+    <string name="brink_stats_this_year">इस साल</string>
+    <string name="brink_strip_loading">प्लेबैक लोड हो रहा है</string>
+    <string name="brink_strip_more_actions">अधिक प्लेबैक क्रियाएँ</string>
+    <string name="brink_strip_open_player">%1$s के लिए ओपन प्लेयर</string>
+    <string name="brink_strip_skip_back">पीछे %1$d सेकंड</string>
+    <string name="brink_strip_skip_forward">आगे %1$d सेकंड</string>
+    <string name="brink_strip_timer_off">घड़ी बंद हो गई है</string>
+    <string name="brink_strip_timer_on">पर घड़ी</string>
+    <string name="brink_sync_checking">आपकी लाइब्रेरी के लिए Google Drive की जाँच की जा रही है...</string>
+    <string name="brink_sync_continue_offline">सिंक लंबित रहने तक जारी रखें</string>
+    <string name="brink_sync_failed">Google समन्वयन समाप्त नहीं हो सका. आपकी स्थानीय लाइब्रेरी इस फ़ोन पर सहेजी गई है.</string>
+    <string name="brink_sync_no_backup">इस Google खाते में अभी तक कोई सहेजी गई लाइब्रेरी नहीं है</string>
+    <string name="brink_sync_now">अभी सिंक करें</string>
+    <string name="brink_sync_off">Google लाइब्रेरी सिंक बंद है</string>
+    <string name="brink_sync_reconnect">Google सिंक फिर से शुरू करने के लिए फिर से साइन इन करें</string>
+    <string name="brink_sync_restored">Google Drive से लाइब्रेरी बहाल की गई</string>
+    <string name="brink_sync_saved">लाइब्रेरी सिंक हो गई</string>
+    <string name="brink_sync_title">गूगल लाइब्रेरी सिंक</string>
+    <string name="brink_sync_waiting">ऐसे परिवर्तन हैं जो समन्वयन की प्रतीक्षा कर रहे हैं</string>
+    <string name="brink_sync_wifi">आपकी लाइब्रेरी को सिंक करने के लिए Wi-Fi की प्रतीक्षा की जा रही है</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 दिन पहले</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">आपका अपना एक संग्रह</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink पॉडकास्ट की जांच करते समय एक शांत अधिसूचना। सूचनाओं की अनुमति आवश्यक है.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">एक शो एक फ़ोल्डर में हो सकता है.</string>
+    <string name="brink_ui_about_4efca0">परिचय</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">खिलाड़ी के शेष समय में प्लेबैक गति का हिसाब रखें</string>
+    <string name="brink_ui_actions_ff8059">ऐक्शन</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">उसके सटीक टाइमस्टैम्प पर लौटने या नोट सहेजने के लिए एक बुकमार्क जोड़ें।</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">उनके मेनू से अप नेक्स्ट में एपिसोड जोड़ें।</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">चयनित पॉडकास्ट से भावी रिलीज़ जोड़ें। जब आप कोई नियम सक्षम करते हैं तो मौजूदा एपिसोड नहीं जोड़े जाते हैं।</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">आयातित फ़ाइलें अप नेक्स्ट में जोड़ें</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">नए एपिसोड जोड़ें</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">अपनी लाइब्रेरी में प्लेबैक नियंत्रण और सीधे मार्ग जोड़ें।</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">होम स्क्रीन पर शो जोड़ें</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">अप नेक्स्ट के अंत में जोड़ें</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">प्लेलिस्ट में जोड़ें</string>
+    <string name="brink_ui_add_to_queue_34b25c">क्यू में जोड़ें</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">शेष समय समायोजित करें</string>
+    <string name="brink_ui_advanced_9f088d">उन्नत</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 घंटे के बाद. मैन्युअल प्रतियां, लाइक, बुकमार्क और अप नेक्स्ट रखता है।</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 घंटे के बाद. अप नेक्स्ट में मैन्युअल डाउनलोड, लाइक, बुकमार्क और एपिसोड रखता है।</string>
+    <string name="brink_ui_all_a52ace">सभी</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">सभी ने शो का अनुसरण किया</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">सभी पॉडकास्ट</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">आपके पसंदीदा एपिसोड को शामिल करने के लिए स्वचालित संग्रह की अनुमति दें</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">पृष्ठभूमि डाउनलोड नियमों की अनुमति दें</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">पहले से ही Brink का उपयोग कर रहे हैं? अपनी लाइब्रेरी पुनर्स्थापित करें</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">डिफ़ॉल्ट बदलते समय कस्टम एपिसोड सूची सेटिंग्स भी रीसेट करें</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">अप नेक्स्ट को हमेशा गहरे रंगों में दिखाएं</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">एक खाली चयन में अनुसरण किए गए सभी शो शामिल हैं।</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">इस फ़ोन पर एक वैकल्पिक अनुस्मारक; Android बैटरी नियंत्रण के कारण डिलीवरी में देरी हो सकती है।</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">कोई भी फ़ोल्डर</string>
+    <string name="brink_ui_app_0d04bf">ऐप</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">ऐप आइकन</string>
+    <string name="brink_ui_app_language_b8352b">ऐप की भाषा</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">ऐप संस्करण, डिवाइस, सेटिंग्स और हालिया ऐप लॉग। कोई पॉडकास्ट या सुनने का इतिहास नहीं।</string>
+    <string name="brink_ui_appearance_3907fa">दिखावट</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">कस्टम सेटिंग्स के बिना पॉडकास्ट पर लागू</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">स्वचालित डाउनलोड पर लागू होता है</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">नए मैन्युअल डाउनलोड पर लागू होता है</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">मीडिया अधिसूचना, लॉक स्क्रीन और Android Auto पर लागू होता है।</string>
+    <string name="brink_ui_apply_31e392" formatted="false">आवेदन करना</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">में परिवर्तन लागू करें</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">मौजूदा पॉडकास्ट पर लागू करें</string>
+    <string name="brink_ui_archive_534112" formatted="false">पुरालेख…</string>
+    <string name="brink_ui_archive_66f480">आर्काइव</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">खेले गए सभी एपिसोड को संग्रहीत करें...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">पुरालेख एवं प्रतिधारण</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">पुरालेख प्रकरण?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">पुरालेख एपिसोड छुपाता है और ऑफ़लाइन प्रतियां हटा देता है। सुनने का इतिहास और सहेजे गए क्षण बने रहें।</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">निष्क्रिय एपिसोड संग्रहित करें</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">खेले गए एपिसोड को संग्रहीत करें</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">संग्रहीत एपिसोड आपके फ़ीड से छिपे हुए हैं। ऑफ़लाइन प्रतियां और लंबित कतार प्रविष्टियाँ हटा दी जाती हैं; सुनने का इतिहास, पसंद और बुकमार्क सहेजे रहते हैं।</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">चल रहे एपिसोड को संग्रहीत करता है और अगला एपिसोड चलाता है</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">कस्टम ऑर्डर व्यवस्थित करें…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">कलाकृति और प्लेबैक नियंत्रण</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">लॉक स्क्रीन पर कलाकृति</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">कोई ऐसा एपिसोड चलाने से पहले पूछें जो डाउनलोड न हुआ हो</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">इस फोन पर ऑडियो और वीडियो क्लिप बनाए जाते हैं और स्ट्रीम किए गए एपिसोड में कुछ समय लग सकता है।</string>
+    <string name="brink_ui_audio_effects_6f8bfb">ऑडियो इफ़ेक्ट</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">अंतिम पाँच सेकंड के दौरान ऑडियो धीरे-धीरे फीका पड़ जाता है।</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">स्वतः-जोड़ने की सीमा</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">स्वतः संग्रह</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">स्वतः डाउनलोड</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">स्वचालित संग्रह वर्तमान एपिसोड, अप नेक्स्ट और बुकमार्क रखता है। पुनर्स्थापित एपिसोड एपिसोड सीमा से सुरक्षित हैं।</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">स्वचालित बैकअप एक अनमीटर्ड कनेक्शन का उपयोग करते हैं</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">स्वचालित बैकअप बंद हो जाएंगे. आपके मौजूदा क्लाउड बैकअप और स्थानीय लाइब्रेरी रखी जाएंगी।</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">प्रति शो स्वचालित डाउनलोड सीमा</string>
+    <string name="brink_ui_automatic_downloads_349326">अपने-आप होने वाले डाउनलोड</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">केवल Wi-Fi पर स्वचालित डाउनलोड</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">इस फ़ोन पर स्वचालित ड्राइव बैकअप बंद हो जाएगा. आपकी लाइब्रेरी यहां और आपके बैकअप Google Drive में रखे गए हैं।</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">स्वचालित प्लेलिस्ट डाउनलोड</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">स्वचालित कतार सेटिंग लोड नहीं हो सकीं.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">स्वचालित नियम वर्तमान एपिसोड, अप नेक्स्ट और बुकमार्क्स को बनाए रखते हैं। पसंद किए गए एपिसोड तब तक रखे जाते हैं जब तक कि ऊपर सक्षम न किया गया हो। पुनः डाउनलोड किए बिना संग्रह को अनारक्षित करने से दृश्यता बहाल हो जाती है।</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">स्वचालित ऊपर अगला</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">स्वचालित अप नेक्स्ट पॉडकास्ट</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">स्वचालित कार्य पर्याप्त बैटरी और भंडारण की प्रतीक्षा करता है। Android इसमें देरी हो सकती है। स्ट्रीमिंग कैश अस्थायी है; सहेजी गई ऑफ़लाइन प्रतिलिपि के लिए डाउनलोड का उपयोग करें।</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">जब आप पॉडकास्ट का कोई एक एपिसोड चलाते हैं तो स्वचालित रूप से उसका अनुसरण करें</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">स्वत: प्ले</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23">आपके फ़ॉलो किए शो की उपलब्ध रिलीज़।</string>
+    <string name="brink_ui_back_76900f">वापस</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">खिलाड़ी पर वापस जाएँ</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">प्लेलिस्ट पर वापस जाएँ</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">कतार इतिहास पर वापस जाएँ</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">सेटिंग्स पर वापस जाएँ</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">सेटिंग्स पर वापस जाएँ</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">स्वागत के लिए वापस</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">स्वचालित रूप से बैकअप लें</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">अब समर्थन देना</string>
+    <string name="brink_ui_badges_185d8e">बैज</string>
+    <string name="brink_ui_bedtime_57f8d3">सोने का समय</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">जब आपकी लाइब्रेरी लोड हो रही है या पुनर्स्थापित हो रही है तो सोने के समय पर नियंत्रण उपलब्ध नहीं है।</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">बुकमार्क पुष्टिकरण ध्वनि</string>
+    <string name="brink_ui_bookmark_note_cefaf2">बुकमार्क नोट</string>
+    <string name="brink_ui_bookmarks_96316f">बुकमार्क</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink प्रत्येक सहेजे गए एपिसोड को फिर से नए स्थान पर डाउनलोड करता है और पुरानी प्रतिलिपि हटा देता है। एपिसोड तब तक स्ट्रीम होते हैं जब तक उनकी नई कॉपी ख़त्म नहीं हो जाती।</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink के लिए Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink का कोई खाता, विज्ञापन, विश्लेषण या ट्रैकिंग नहीं है। आपकी लाइब्रेरी, सुनने का इतिहास और आँकड़े इस फ़ोन पर रहते हैं;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink काला, सफ़ेद और भूरा रहता है; कलाकृति रंग प्रदान करती है।</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink वेबसाइट</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">स्ट्रीमिंग के दौरान पूरे एपिसोड को कैश करें</string>
+    <string name="brink_ui_cancel_19766e">रद्द करें</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">एपिसोड रद्द करें</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">कैप्शन (वैकल्पिक)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">कार्ड और वीडियो प्रारूप</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">कार्ड, QR या क्लिप</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">टाइमर बदलें</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">इस पॉडकास्ट पर परिवर्तन लागू होते हैं</string>
+    <string name="brink_ui_chapters_983137">अध्याय</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">अलर्ट, स्वचालित अप नेक्स्ट और डाउनलोड के लिए नए एपिसोड की जाँच करें। किसी शो को खोलना हमेशा उसे ताज़ा कर देता है।</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">एक Brink Android बैकअप चुनें</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">लाइब्रेरी से एक संग्रह चुनें.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">एक नई अवधि या समाप्ति चुनें</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">एक प्रीसेट चुनें या एक कस्टम उलटी गिनती सेट करें।</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">फोल्डर को चुनो</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">चुनें कि सोने का समय फिर से कैसे शुरू होता है।</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">चुनें कि खिलाड़ी कितनी दूर तक पीछे और आगे की ओर कूदता है।</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">इस पॉडकास्ट के लिए अंतराल चुनें</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML फ़ाइल चुनें</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">पॉडकास्ट चुनें</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">शॉर्टकट और उनका क्रम चुनें. अन्य लोग मोर के अंतर्गत रहते हैं।</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">शो चुनें</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">उनकी शो सेटिंग से शो चुनें। इस सीमा में परिवर्तन होने पर मौजूदा डाउनलोड रखे जाते हैं।</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">मुख्य पंक्ति बटन चुनें और पहली कतार स्वाइप करें। स्पष्ट प्ले और कतार क्रियाएँ अधिक में रहती हैं।</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android सेटिंग्स में नए एपिसोड की ध्वनि और कंपन चुनें</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">खोज को वैयक्तिकृत करने के लिए विषय चुनें</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">100 पॉडकास्ट तक चुनें। प्राप्तकर्ता इस OPML फ़ाइल को आयात कर सकते हैं; इसमें फ़ीड लिंक और कोई सुनने का इतिहास नहीं है।</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">नए एपिसोड की सूचनाओं पर अधिकतम तीन बटन चुनें।</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">चुनें कि इस पॉडकास्ट के भावी रिलीज़ कहाँ दिखाई देंगे।</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">चुनें कि कौन सी स्मार्ट प्लेलिस्ट में इस शो के एपिसोड शामिल हैं।</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">चलाए गए स्वचालित डाउनलोड साफ़ करें</string>
+    <string name="brink_ui_clear_83b12c">साफ़ करें</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">सभी साफ करें</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">कलाकृति कैश साफ़ करें</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">बुकमार्क खोज साफ़ करें</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">इतिहास मिटा दें</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">कतार इतिहास साफ़ करें</string>
+    <string name="brink_ui_clear_queue_history_dc8880">क्यू इतिहास साफ़ करें?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">हाल की खोजें साफ़ करें?</string>
+    <string name="brink_ui_clear_search_3b7ea5">खोज साफ़ करें</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">स्ट्रीमिंग कैश साफ़ करें</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">प्रतिलेख खोज साफ़ करें</string>
+    <string name="brink_ui_clear_up_next_c7598e">क्यू साफ़ करें</string>
+    <string name="brink_ui_clear_up_next_d4dec0">अपना क्यू साफ़ करें?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">बुकमार्क बंद करें</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">प्लेयर बंद करें</string>
+    <string name="brink_ui_close_search_55656b">खोज बंद करें</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">चयन बंद करें</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">शो बुकमार्क बंद करें</string>
+    <string name="brink_ui_colour_3a9dfa">रंग</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">कॉम्पैक्ट प्लेयर विजेट</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">कनेक्ट करें Google Drive</string>
+    <string name="brink_ui_continue_31fbef">जारी रखें</string>
+    <string name="brink_ui_continue_listening_7d9d58">सुनना जारी रखें</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">अपना वर्तमान एपिसोड जारी रखें</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">निरंतर प्लेबैक</string>
+    <string name="brink_ui_create_475949">बनाएँ</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">सबसे पहले लाइब्रेरी में एक फोल्डर बनाएं।</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">पहले लाइब्रेरी में एक मैन्युअल प्लेलिस्ट बनाएं।</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">बनाएं और जोड़ें</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">क्लिप बनाएं</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">वर्तमान अध्याय</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">वर्तमान प्रकरण</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">वर्तमान टाइमर</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">कस्टम मीडिया क्रियाएँ</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">कस्टम ऑर्डर</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">कस्टम प्लेबैक</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">कस्टम स्किप अंतराल</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">दैनिक सुनने का अनुस्मारक</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">परिवर्तनों के बाद लगभग 15 मिनट, साथ ही दैनिक, जब Android पृष्ठभूमि कार्य की अनुमति देता है</string>
+    <string name="brink_ui_dark_up_next_f0c399">डार्क “अगला”</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">डेटा उपयोग में लाया गया</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">सुनने की स्थिति के आधार पर डाउनलोड हटाएँ</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">जो डाउनलोड हैं उन्हें हटा दें</string>
+    <string name="brink_ui_delete_e2d0a5">हटाएँ</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">खेलने के बाद फ़ाइलें हटाएँ</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">फ़ोल्डर हटाएँ</string>
+    <string name="brink_ui_delete_this_file_ee4e10">यह फ़ाइल हटाएँ?</string>
+    <string name="brink_ui_device_language_1dd661">डिवाइस की भाषा</string>
+    <string name="brink_ui_disconnect_acfc5b">डिस्कनेक्ट करें</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">डिस्कनेक्ट करें Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Google Drive डिस्कनेक्ट करें?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">क्षेत्र खोजें और खोजें</string>
+    <string name="brink_ui_display_34e108" formatted="false">प्रदर्शन</string>
+    <string name="brink_ui_done_11a676">हो गया</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">सभी डाउनलोड करें…</string>
+    <string name="brink_ui_download_d6eafe">डाउनलोड करें</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">अनुसरण करते समय नवीनतम एपिसोड डाउनलोड करें</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">डाउनलोड सीमा</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">नए एपिसोड डाउनलोड करें</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">अभी डाउनलोड करें · मोबाइल डेटा की अनुमति दें</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">प्लेलिस्ट स्वचालित रूप से डाउनलोड करें</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">पॉडकास्ट और एपिसोड आर्टवर्क फिर से डाउनलोड करें</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">अप नेक्स्ट को स्वचालित रूप से डाउनलोड करें</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">अगला डाउनलोड करें</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">अनुसरण करते समय डाउनलोड करें</string>
+    <string name="brink_ui_downloads_d5fdc1">डाउनलोड</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">मोबाइल डेटा पर डाउनलोड</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">डाउनलोड शॉर्टकट</string>
+    <string name="brink_ui_duration_4fc52a">अवधि</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">अवधि के आदेश पहले ही सुने गए समय को ध्यान में रखते हैं।</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">नाम संपादित करें</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">प्लेबैक समाप्त करें</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">प्रकरण क्रियाएँ</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">एपिसोड और अध्याय का अंत</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">एपिसोड विवरण</string>
+    <string name="brink_ui_episode_limit_a8e22c">एपिसोड की सीमा</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">एपिसोड लिंक</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">एपिसोड सूचियाँ</string>
+    <string name="brink_ui_episode_notes_8ef7ac">एपिसोड के नोट्स</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">एपिसोड नोट्स लोड नहीं हो सके. आपकी सहेजी गई लाइब्रेरी अपरिवर्तित है.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">एपिसोड पंक्ति बटन</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">एपिसोड अनुपलब्ध</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">एपिसोड इस लाइब्रेरी में उपलब्ध नहीं है. आपका टाइमस्टैम्प और नोट रखा जाता है।</string>
+    <string name="brink_ui_episodes_83f972">एपिसोड</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">सभी पॉडकास्ट के एपिसोड</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">आपकी लाइब्रेरी बदलते ही एपिसोड स्वचालित रूप से अपडेट हो जाते हैं।</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">जब आप कोई एपिसोड चुनें तो प्लेयर का विस्तार करें</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">निर्यात और बैकअप</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">बैकअप फ़ाइल निर्यात करें</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">प्रतिक्रिया</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">चयन, प्लेबैक और सहेजे गए क्षणों को महसूस करें</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">फाइल की जांच</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">फ़ॉलो किया गया पॉडकास्ट ढूंढें</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">पूरी की गई फ़ाइलें ढूंढें और ऑफ़लाइन लिंक पुनर्स्थापित करें</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">प्रतिलेख में खोजें</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">पॉडकास्ट ढूंढें</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">पूर्ण पॉडकास्ट फ़ाइलें ढूँढता है और उनके ऑफ़लाइन लिंक पुनर्स्थापित करता है। ऑडियो इस डिवाइस पर रखा जाता है; कुछ भी डाउनलोड या हटाया नहीं गया है.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">इस एपिसोड को समाप्त करें और अगला एपिसोड अप नेक्स्ट में चलाएं</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">डाउनलोड ठीक करें</string>
+    <string name="brink_ui_folder_name_14d34e">फ़ोल्डर का नाम</string>
+    <string name="brink_ui_folders_c4d6bb">फ़ोल्डर</string>
+    <string name="brink_ui_follow_641d1e">फ़ॉलो करें</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">अपने इनबॉक्स में पॉडकास्ट की रिलीज़ देखने के लिए उसका अनुसरण करें।</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">इस फ़ोल्डर में जोड़ने के लिए किसी शो का अनुसरण करें.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS फ़ीड का अनुसरण करें</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">निर्यातित सदस्यता फ़ाइल में प्रत्येक पॉडकास्ट का अनुसरण करें</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">प्लेबैक का पालन करें</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">आपके द्वारा खेले जाने वाले शो का अनुसरण करें</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">फ़ॉलो किए गए शो, पसंद, अप नेक्स्ट, प्लेलिस्ट, बुकमार्क, सुनने की प्रगति, प्रोफ़ाइल और प्राथमिकताएँ। ऑडियो डाउनलोड और आयातित ऑडियो फ़ाइलें आपके फ़ोन पर रहती हैं। बैकअप आपके Google Drive में निजी ऐप डेटा हैं; वे iCloud के साथ सिंक नहीं होते हैं या डिवाइसों के बीच परिवर्तनों को मर्ज नहीं करते हैं।</string>
+    <string name="brink_ui_following_344b42">फ़ॉलो कर रहे हैं</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">जब यह शो कोई एपिसोड जारी करे तो अलर्ट प्राप्त करें</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">दिखाने के लिए जाओ</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive बैकअप और पोर्टेबल पुनर्प्राप्ति फ़ाइलें</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">समूह एपिसोड</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ग्रुप अनफ़िल्ड दिखाता है कि एक श्रेणी साझा करें। जब तक आप कोई फ़ोल्डर नहीं बनाते तब तक कुछ भी नहीं बदलता।</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">मार्गदर्शिकाएँ और संपर्क विवरण</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">हैप्टिक राय</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">परेशानी हो रही है?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">हेडफ़ोन नियंत्रण</string>
+    <string name="brink_ui_help_b79cac" formatted="false">मदद</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">वेब पर सहायता</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">रुकने पर अधिसूचना छिपाएँ</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">चयनित एपिसोड छुपाएं, उनकी ऑफ़लाइन प्रतियां हटाएं और उन्हें अप नेक्स्ट से हटा दें। वर्तमान प्रकरण रखा गया है. पसंद, बुकमार्क और सुनने का इतिहास सहेजा जाता है। अनआर्काइव करने से दोबारा डाउनलोड नहीं होता.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">इस एपिसोड को छुपाएं और इसके डाउनलोड और लंबित अप नेक्स्ट प्रविष्टि को हटा दें। सुनने की स्थिति, पसंद और बुकमार्क सहेजे रहते हैं। वर्तमान प्रकरण रखा गया है.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">इस एपिसोड को छुपाएं, इसकी ऑफ़लाइन कॉपी हटाएं और इसे अप नेक्स्ट से हटा दें। वर्तमान प्रकरण रखा गया है. पसंद, बुकमार्क और सुनने का इतिहास सहेजा जाता है।</string>
+    <string name="brink_ui_history_0e7696">इतिहास</string>
+    <string name="brink_ui_home_3a7869">होम</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">होम स्क्रीन</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brink आपकी जानकारी को कैसे संभालता है</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b">इंपोर्ट करें</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">ऑडियो आयात करें</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">किसी अन्य ऐप से आयात करें</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">OPML फ़ाइल आयात करें</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">एक लिंक से OPML आयात करें</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">पॉडकास्ट सूची आयात करें</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">पॉडकास्ट आयात करें</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">प्रगति पर है</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">संग्रहीत एपिसोड शामिल करें</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">प्रत्येक शो की एपिसोड सूची में डिफ़ॉल्ट रूप से संग्रहीत एपिसोड शामिल करें</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">पसंद किए गए एपिसोड शामिल करें</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Android Auto या ऑटोमोटिव में किसी शो के एपिसोड ब्राउज़ करते समय खेले गए एपिसोड शामिल करें</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">डिफ़ॉल्ट सॉर्ट क्रम और समूहन इनहेरिट करें</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">बुद्धिमान प्लेबैक पुनः आरंभ</string>
+    <string name="brink_ui_interests_756aae" formatted="false">रुचियाँ</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">परिचय, आउट्रो और बायोडाटा</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">वर्तमान एपिसोड और अप नेक्स्ट की एक प्रति प्लेलिस्ट के रूप में रखें। अप नेक्स्ट स्वयं नहीं बदलता है।</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">फ़ाइल की एक प्रति अपने पास रखें</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">नवीनतम एपिसोड रखें</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">स्क्रीन को चालू रखें</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">इस एपिसोड को सुनने की स्थिति बनाए रखें</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">इस क्षण को बनाए रखें</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">अपनी लाइब्रेरी अपने पास रखें</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">पिछले 30 दिन</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">अंतिम सफल बैकअप</string>
+    <string name="brink_ui_layout_a51190">लेआउट</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Google Play पर एक समीक्षा छोड़ें</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">किसी को इस एपिसोड को स्कैन करने दीजिए</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">लाइब्रेरी बैकअप</string>
+    <string name="brink_ui_library_dc20b3">लाइब्रेरी</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">ओपन-सोर्स सॉफ़्टवेयर के लिए लाइसेंस और नोटिस Brink में शामिल हैं। सम्मिलित स्रोत फ़ाइलें नीचे उपलब्ध हैं।</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">लाइसेंस और स्रोत स्वीकृतियाँ</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">जैसे चयनित</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">केवल एपिसोड ही पसंद आए</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">प्रति शो सीमा</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">नाम की सूचि</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">कुछ एपिसोड सुनें और आपके शीर्ष शो यहां दिखाई देंगे।</string>
+    <string name="brink_ui_listened_320591">सुना गया</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">सुनने का अनुस्मारक समय</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">सुनने के समय में इस फ़ोन का सुनने का इतिहास शामिल है। बचाए गए समय की गणना आँकड़े शुरू होने से की जाती है। आँकड़े बैकअप का हिस्सा नहीं हैं.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">सुनने का कुल योग, समय की बचत और आपका वार्षिक पुनर्कथन फिर से शून्य से शुरू होता है। सुनने का इतिहास रखा जाता है.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">अधिक पॉडकास्ट लोड करें</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">अध्याय लोड हो रहा है...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">प्रकाशक प्रतिलेख लोड हो रहा है...</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">हाथ से एक प्लेलिस्ट बनाएं, या उसे अपडेट रखने के लिए नियमों का उपयोग करें।</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">शांत आवाज़ों को सुनना आसान बनाएं</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">धीमी आवाजों को सुनना आसान बनाएं</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">डाउनलोड प्रबंधित करें</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">मैन्युअल सफ़ाई</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">मैन्युअल डाउनलोड उपरोक्त मोबाइल-डेटा सेटिंग का उपयोग करते हैं</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">मैन्युअल डाउनलोड संग्रहण और डेटा उपयोग में मोबाइल-डेटा सेटिंग का उपयोग करते हैं</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">खेला गया के रूप में चिह्नित करें</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">मार्क ने खेला</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">अनप्लेड मार्क</string>
+    <string name="brink_ui_max_minutes_b561b3">अधिकतम मिनट</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">मीडिया कार्रवाई आदेश</string>
+    <string name="brink_ui_min_minutes_e7bfeb">न्यूनतम मिनट</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">अधिक क्रियाएं</string>
+    <string name="brink_ui_more_d47d7c">अधिक</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">एपिसोड की जानकारी के लिए अधिक जगह</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">अधिकांश पॉडकास्ट ऐप्स आपके द्वारा अनुसरण किए जाने वाले शो को सूचीबद्ध करते हुए एक OPML फ़ाइल निर्यात कर सकते हैं। Brink इसमें प्रत्येक शो का अनुसरण करता है।</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">कदम</string>
+    <string name="brink_ui_move_earlier_736612">पहले ले जाएँ</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">मौजूदा डाउनलोड को स्थानांतरित करें</string>
+    <string name="brink_ui_move_later_d6e856">बाद में ले जाएँ</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">ऊपर या नीचे ले जाएँ दिखाता है. नए शो अंत में शामिल होते हैं।</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">किसी शो को यहां ले जाने से वह अपने पिछले फ़ोल्डर से हट जाता है।</string>
+    <string name="brink_ui_name_dcd1d5">नाम</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">मूल सामग्री 3 अभिव्यंजक · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">नए एपिसोड की कार्रवाइयां</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">नए एपिसोड</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">नया फ़ोल्डर</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">नई प्लेलिस्ट</string>
+    <string name="brink_ui_new_releases_136dfb">नए एपिसोड</string>
+    <string name="brink_ui_newer_718c45" formatted="false">नई</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">नया आयातित ऑडियो आपकी कतार के अंत में शामिल हो जाता है</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">समाचार और सहायता</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">अगला बटन</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">अगला एपिसोड</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">कोई अध्याय उपलब्ध नहीं कराया गया</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">कोई एपिसोड मेल नहीं खाता.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">कोई मेल खाता बुकमार्क नहीं</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">कोई मेल खाता पाठ नहीं</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">कोई प्रकाशक प्रतिलेख नहीं</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">अभी तक कोई कतार परिवर्तन सहेजा नहीं गया है</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">कोई पठनीय प्रतिलेख नहीं</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">कोई परिणाम नहीं</string>
+    <string name="brink_ui_none_dc937b" formatted="false">कोई नहीं</string>
+    <string name="brink_ui_not_now_a0e63d">अभी नहीं</string>
+    <string name="brink_ui_nothing_here_yet_49abaf">अभी यहाँ कुछ नहीं</string>
+    <string name="brink_ui_notifications_788011">सूचनाएँ</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">सूचनाएं और मीडिया नियंत्रण</string>
+    <string name="brink_ui_now_playing_0906bc">अभी चल रहा है</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">सुनने का</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">आपके द्वारा पसंद किए गए एपिसोड के डाउनलोड को बंद रखता है</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">ऑफ़लाइन सुनना</string>
+    <string name="brink_ui_older_03281c" formatted="false">पुराने</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">ऑनलाइन परिणाम अनुपलब्ध हैं</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">केवल Wi-Fi पर</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">केवल सहेजे गए स्नैपशॉट हटाता है; आपकी वर्तमान कतार अपरिवर्तित रहती है.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">केवल चार्ज करते समय</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">इस डिवाइस पर सहेजे गए एपिसोड खोलें</string>
+    <string name="brink_ui_open_library_11e903">लाइब्रेरी खोलें</string>
+    <string name="brink_ui_open_player">प्लेयर खोलें</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">प्लेबैक शुरू होने पर प्लेयर खोलें</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">ओपन सोर्स लाइसेंस</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">अगला खोलें</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">शुरुआती एपिसोड...</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">इस समय Brink में खुलता है</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">वैकल्पिक। Brink में कोई सर्वर नहीं है: आपका खाता इस फ़ोन पर रहता है, और बैकअप केवल आपके ड्राइव में एक निजी फ़ोल्डर में जाता है।</string>
+    <string name="brink_ui_order_6be090">क्रम</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">एक वेब पता चिपकाएँ जो OPML फ़ाइल परोसता है</string>
+    <string name="brink_ui_pause_858e4b">रोकें</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">पुनः वैयक्तिकृत करें</string>
+    <string name="brink_ui_play_436e61">चलाएँ</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">हेडफ़ोन बुकमार्क सहेजे जाने पर लघु स्वर बजाएं</string>
+    <string name="brink_ui_play_episode_b717b4">एपिसोड चलाएँ</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">आखिरी बार खेलें</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">नवीनतम खेलें</string>
+    <string name="brink_ui_play_next_994ffa">अगला चलाएँ</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">सूचनाओं पर खेलें</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">टैप पर अगला खेलें</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">वीडियो को ऑडियो के रूप में चलाएं</string>
+    <string name="brink_ui_playback_2db1db">प्लेबैक</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">प्लेबैक बदल गया. इन क्रियाओं को दोबारा खोलने का प्रयास करें.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">प्लेबैक, डाउनलोड और प्राथमिकताएँ</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">प्लेबैक समस्याएँ</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">जब आपकी लाइब्रेरी लोड हो रही है या पुनर्स्थापित हो रही है तो प्लेबैक सेटिंग्स अनुपलब्ध हैं।</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">प्लेबैक सेटिंग्स</string>
+    <string name="brink_ui_playback_speed_afec2b">प्लेबैक स्पीड</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">जब यह टाइमर समाप्त हो जाता है तो प्लेबैक स्वचालित रूप से बंद हो जाता है।</string>
+    <string name="brink_ui_played_900b1e">सुना गया</string>
+    <string name="brink_ui_player_64aee8">प्लेयर</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">प्लेयर शॉर्टकट</string>
+    <string name="brink_ui_playlist_name_159728">प्लेलिस्ट का नाम</string>
+    <string name="brink_ui_playlists_dcd0a4">प्लेलिस्ट</string>
+    <string name="brink_ui_podcast_show" formatted="false">पॉडकास्ट शो</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">होम कैरोसेल में इस पॉडकास्ट को प्राथमिकता दें</string>
+    <string name="brink_ui_preview_324b13" formatted="false">पूर्व दर्शन</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">हेडफ़ोन, कारों और Bluetooth उपकरणों पर पिछला और अगला बटन</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">पिछला और अगला आदेश हर पॉडकास्ट पर लागू होता है, जिसमें Bluetooth डिवाइस भी शामिल हैं।</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">पिछला बटन</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">सटीकता की तलाश को प्राथमिकता दें</string>
+    <string name="brink_ui_priority_show_cf2e34">प्राथमिकता वाला शो</string>
+    <string name="brink_ui_privacy_54a57c">गोपनीयता</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">गोपनीयता नीति</string>
+    <string name="brink_ui_profile_d696a3">प्रोफ़ाइल</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">प्रकाशक लिंक और एक Brink लिंक</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">प्रकाशक नेटवर्क</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR कोड</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">कतार का इतिहास</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">कतार इतिहास लोड नहीं हो सका. आपकी वर्तमान कतार अपरिवर्तित है.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">कतार क्रम</string>
+    <string name="brink_ui_rate_brink_caf818">Brink को रेट करें</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">हालिया बदलाव</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">हाल की खोजें</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">इस शो द्वारा अनुशंसित</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">विस्तृत श्रवण आँकड़े रिकॉर्ड करें</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">रिकॉर्डिंग</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">पिछली लाइब्रेरी पुनर्प्राप्त करें</string>
+    <string name="brink_ui_refresh_0e9161">रिफ़्रेश करें</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">सभी कलाकृति ताज़ा करें</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">अब ताज़ा करें</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">पृष्ठभूमि में पॉडकास्ट ताज़ा करें</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">रिफ्रेश शो</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">ताज़ा करें दिखाता है</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">सहेजे गए Brink पुस्तकालयों के लिए इस खाते की जाँच करने के लिए ताज़ा करें।</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">अनुस्मारक समय</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">डाउनलोड हटाएँ</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">डाउनलोड हटाएं...</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">प्रत्येक प्रतीक्षा प्रकरण को हटा दें. चल रहा एपिसोड रहता है, और कतार इतिहास एक प्रति रखता है।</string>
+    <string name="brink_ui_remove_from_up_next_357fcf">“अगला” से हटाएँ</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">आयातित ऑडियो को अंत तक चलाने के बाद हटा दें</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997">चुने हुए डाउनलोड हटाएँ?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">प्लेबैक रुकने पर मीडिया अधिसूचना हटा दें</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">फ़ाइल का नाम बदलें</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">प्लेलिस्ट का नाम बदलें</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">वर्तमान एपिसोड और प्लेबैक स्थिति को बनाए रखते हुए प्रतीक्षारत एपिसोड को पुन: व्यवस्थित करता है। समान या अज्ञात मान अपना कतार क्रम बनाए रखते हैं।</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">स्वागत और विषय सेटअप दोहराएँ</string>
+    <string name="brink_ui_replace_up_next_59007e">“अगला” बदलें?</string>
+    <string name="brink_ui_reset_daee76">रीसेट करें</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">सुनने के आँकड़े रीसेट करें?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">वितथ पर ले जाएं</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">पुनरारंभ विकल्प</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">पिछला टाइमर पुनः प्रारंभ करें</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">लाइब्रेरी बैकअप पुनर्स्थापित करें</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">बैकअप फ़ाइल पुनर्स्थापित करें</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">ड्राइव से पुनर्स्थापित करें</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">लाइब्रेरी पुनर्स्थापित करें</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">कतार पुनर्स्थापित करें</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">अपनी लाइब्रेरी पुनर्स्थापित करें</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">आपकी लाइब्रेरी पुनर्स्थापित की जा रही है...</string>
+    <string name="brink_ui_resume_listening">सुनना जारी रखें</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">शॉर्टकट सुनना फिर से शुरू करें</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">रिवाइंड फिर से शुरू करें</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">अवधारण</string>
+    <string name="brink_ui_retry_942087">फिर से कोशिश करें</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">एपिसोड विवरण पुनः प्रयास करें</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">एपिसोड लोड करने का पुनः प्रयास करें</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">ऑनलाइन खोज का पुनः प्रयास करें</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">प्लेबैक का पुनः प्रयास करें</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">5 मिनट के विराम के बाद 10 सेकंड, एक घंटे के बाद 15 सेकंड और एक दिन के बाद 30 सेकंड रिवाइंड करें</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">30 सेकंड से अधिक समय तक रुकने के बाद 5 सेकंड रिवाइंड करें</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS फ़ीड</string>
+    <string name="brink_ui_save_1509f5">सहेजें</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">एक प्रति सहेजें</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">प्लेलिस्ट के रूप में सहेजें</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">नए डाउनलोड सहेजें</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">नई रिलीज़ स्वचालित रूप से सहेजें. मौजूदा एपिसोड वैसे ही बने रहेंगे जैसे वे हैं।</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">पंक्तिबद्ध एपिसोड को ऑफ़लाइन सुनने के लिए सहेजें</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">जब आप किसी शो को फ़ॉलो करें तो नवीनतम एपिसोड सहेजें</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">जब आप किसी शो का अनुसरण करें तो नवीनतम एपिसोड सहेजें</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">सुचारु रूप से सुनने के लिए स्ट्रीम किए गए एपिसोड के शेष भाग को अस्थायी भंडारण में सहेजें। Wi-Fi का उपयोग करता है जब तक कि मोबाइल-डेटा डाउनलोड चालू न हो।</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">अपने Google Drive में सहेजें और जब आप Android फ़ोन बदलें तो पुनर्स्थापित करें। Brink आपके तीन नवीनतम बैकअप रखता है।</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">सहेजे गए डाउनलोड इस डिवाइस पर बने रहेंगे. स्ट्रीमिंग कैश अस्थायी है.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">क्षण सहेजा गया</string>
+    <string name="brink_ui_search_49c266">खोजें</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">फ़ोल्डर खोजें</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">लाइव पॉडकास्ट और अपनी लाइब्रेरी खोजें</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">नोट्स, अंश या एपिसोड खोजें</string>
+    <string name="brink_ui_search_shows_b67257">शो खोजें</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">अधिक फ़ोल्डर ढूंढने के लिए खोजें.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">अधिक शो ढूंढने के लिए खोजें.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">अपने पॉडकास्ट खोजें</string>
+    <string name="brink_ui_select_2a7802">चुनें</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">एपिसोड चुनें</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">दिखाया गया चयन करें (100 तक)</string>
+    <string name="brink_ui_settings_74a883">सेटिंग्स</string>
+    <string name="brink_ui_share_29887a">साझा करें</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">ऑडियो साझा करें</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">कार्ड साझा करें</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">निदान साझा करें</string>
+    <string name="brink_ui_share_episode_5a0321">एपिसोड साझा करें</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">फ़ोल्डर पॉडकास्ट साझा करें</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">लिंक शेयर करें</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">पॉडकास्ट सूची साझा करें</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">QR कोड साझा करें</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">वीडियो साझा करें</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">विरामों को छोटा करें और शांत आवाज़ों को सुनना आसान बनाएं।</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">सुनते समय मौन विराम को छोटा करें</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">प्लेबैक नियंत्रणों के आगे गति और \'चलाया हुआ चिह्नित करें\' जैसी क्रियाएं दिखाएं</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">संग्रहीत दिखाएँ</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">संग्रहीत एपिसोड दिखाएं</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">मीडिया अधिसूचना, लॉक स्क्रीन और कार डिस्प्ले में एपिसोड कलाकृति दिखाएं। अगले एपिसोड से लागू होता है.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1">शो, मेज़बान, अतिथि या विषय</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">अधिक पॉडकास्ट दिखाएं</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">प्लेयर पर दिखाएँ</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">कार में खेले गए एपिसोड दिखाएँ</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">ताज़ा प्रगति दिखाएँ</string>
+    <string name="brink_ui_show_settings_1be61d">शो सेटिंग्स</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">दिखाएँ, आगे और पीछे छोड़ें। इसके बजाय पिछला और अगला एपिसोड दिखाना बंद करें।</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">साइन आउट</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Google से साइन आउट करें?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google के साथ साइन इन किया गया</string>
+    <string name="brink_ui_skip_back_2876c1">पीछे जाएँ</string>
+    <string name="brink_ui_skip_buttons_28df8f">स्किप बटन</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">नियंत्रण छोड़ें</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">डेटा और बैटरी बचाने के लिए वीडियो पॉडकास्ट में वीडियो को डिकोड करना छोड़ें</string>
+    <string name="brink_ui_skip_forward_328404">आगे जाएँ</string>
+    <string name="brink_ui_skip_intro_5ee6bb">इंट्रो छोड़ें</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">बाहर निकलें</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">मौन छोड़ें</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">कुछ MP3 फ़ाइलों में धीमी लेकिन सटीक खोज। लोड किए गए अगले एपिसोड पर लागू होता है।</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">स्मार्ट प्लेलिस्ट</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">कतार बदलने से पहले स्नैपशॉट सहेजे गए। वर्तमान एपिसोड और उसकी प्लेबैक स्थिति को बनाए रखते हुए रीस्टोर अप नेक्स्ट को रिप्लेस करता है।</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">कुछ फ़ाइलों को पूर्ण के रूप में सत्यापित नहीं किया जा सका. उन्हें यथावत रखा गया.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">एपिसोड क्रमबद्ध करें</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">ध्वनि और कंपन</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">गति और ऑडियो प्रभाव</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">प्रत्येक पॉडकास्ट के लिए गति और ऑडियो प्रभाव को अनुकूलित किया जा सकता है।</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">गति और प्रभाव</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">वर्ग, कहानी या भूदृश्य छवि</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">वर्तमान स्थिति से प्रारंभ करें</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">सुनना शुरू करें</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts और अन्य के लिए चरण</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">रोकें और इस प्रकरण को बंद करें. ऊपर अगला रहता है.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">निर्धारित समय के बजाय प्राकृतिक ब्रेक पर रुकें।</string>
+    <string name="brink_ui_storage_a69c4d">स्टोरेज</string>
+    <string name="brink_ui_stream_1eec30">स्ट्रीम करें</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">मोबाइल डेटा पर स्ट्रीम करें?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">सुझाए गए फ़ोल्डर</string>
+    <string name="brink_ui_support_be9194" formatted="false">सहायता</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">अभी के लिए इतना ही</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">एपिसोड लोड नहीं हो सका. आपकी लाइब्रेरी अपरिवर्तित है.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">पहली दो क्रियाएं अधिसूचना और लॉक स्क्रीन में दिखाई देती हैं। Android Auto और अधिक दिखा सकते हैं।</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">प्लेइंग एपिसोड और अप नेक्स्ट को हमेशा रखा जाता है।</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">प्रकाशक ने एपिसोड नोट्स शामिल नहीं किए हैं।</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">प्रकाशक की प्रतिलेख में कोई पढ़ने योग्य पाठ नहीं है। एपिसोड नोट्स अभी भी उपलब्ध हैं.</string>
+    <string name="brink_ui_theme_efb52e">थीम</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">यह एपिसोड अब आपकी लाइब्रेरी में उपलब्ध नहीं है.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">यह एक बड़ी सूची है. Brink एक समय में एक पॉडकास्ट आयात करता है। यदि आप रुकते हैं तो पूर्ण सदस्यताएँ रखी जाती हैं; अधूरी प्रविष्टियों को पुनः प्रयास करने के लिए फ़ाइल को दोबारा खोलें।</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">यह प्रकाशक अपनी फ़ीड में प्रतिलेख प्रदान नहीं करता है. आप अभी भी एपिसोड नोट्स पढ़ सकते हैं।</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">इस प्रकाशक ने इस एपिसोड के लिए अध्याय मार्करों को शामिल नहीं किया है।</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">यह कार्यक्रम</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">समय की बचत हुई</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Brink के होम-स्क्रीन विजेट को अपने वॉलपेपर रंगों से रंगें</string>
+    <string name="brink_ui_title_7e8cd2">शीर्षक</string>
+    <string name="brink_ui_today_2b065c">आज</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">इस वर्ष के शीर्ष शो</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">इस डिवाइस पर बचाए गए समय, दैनिक सुनने और शीर्ष शो को ट्रैक करें। सहेजी गई प्रगति और मौजूदा आँकड़े रखे जाते हैं।</string>
+    <string name="brink_ui_transcript_721164">ट्रांसक्रिप्ट</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">प्रतिलेख लोड नहीं हो सका</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">प्रतिलेख अंश</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">चुप्पी छाँटो</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">कोई अन्य शो, अतिथि या विषय आज़माएँ।</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">एपिसोड विवरण खोलने के लिए बंद करें. किसी भी मोड में पुन: व्यवस्थित करने के लिए पंक्ति को दबाए रखें।</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">इसके बजाय पॉडकास्ट की कलाकृति दिखाने के लिए इसे बंद करें</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">सभी एपिसोड को असंग्रहीत करें</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">संग्रह से निकालें</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">गैर-श्रेणीबद्ध</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">चयनित के विपरीत</string>
+    <string name="brink_ui_unplayed_ee288d">नहीं सुने</string>
+    <string name="brink_ui_up_next_e31da5">अगला</string>
+    <string name="brink_ui_up_next_f9730e">अगला</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">अगला ऑर्डर</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">ऊपर अगला स्वाइप करें</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">ऑडियो, वीडियो, कार्ड या लिंक के रूप में पाँच मिनट तक</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">एक लिंक का प्रयोग करें</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">अधिकतम का उपयोग कम से कम तब तक करें जब तक न्यूनतम हो।</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">ऐप डिफ़ॉल्ट का उपयोग करें</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">इस शो के लिए ऐप डिफ़ॉल्ट का उपयोग करें या नियम चुनें।</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">इस पॉडकास्ट के लिए अलग-अलग गति और प्रभावों का उपयोग करें</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">लाइब्रेरी ऑर्डर का उपयोग करें</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">अपने आखिरी बेडटाइम टाइमर का उपयोग करें</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">आपके स्वचालित डाउनलोड नेटवर्क और बैटरी सेटिंग्स का उपयोग करता है</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">आवाज को बढ़ावा</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">विजेट्स के लिए वॉलपेपर रंग</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">मोबाइल डेटा पर स्ट्रीमिंग से पहले चेतावनी दें</string>
+    <string name="brink_ui_website_b5a229" formatted="false">वेबसाइट</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">क्या बचा है</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">क्या खास रहा?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">जब हद हो गयी</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">जब अप नेक्स्ट समाप्त हो जाए, तो उस शो, प्लेलिस्ट, डाउनलोड या पसंद की गई सूची से अगला न चलाया गया एपिसोड चलाना जारी रखें, जहां आपने आखिरी बार खेला था।</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">जबकि ऑडियो चल रहा है और Brink खुला है</string>
+    <string name="brink_ui_wi_fi_only_ca99bb">केवल Wi-Fi</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">वाइड प्लेयर विजेट</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · कॉम्पैक्ट प्लेयर</string>
+    <string name="brink_ui_widget_description" formatted="false">अपना पॉडकास्ट फिर से शुरू करें, रोकें, या खोले बिना छोड़ें Brink।</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · प्लेबैक नियंत्रण</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">नोट्स के साथ</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Google Drive के साथ काम करना…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">चेक जारी रहने तक आप इस शीट को बंद कर सकते हैं।</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">आपका वर्तमान प्लेबैक, अप नेक्स्ट, डाउनलोड और सुनने का इतिहास अपरिवर्तित रहेगा।</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">आपके एपिसोड, डाउनलोड, बुकमार्क और सुनने का इतिहास लाइब्रेरी में रहते हैं।</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">आपके फ़ॉलो किए गए शो, एपिसोड और डाउनलोड आपकी लाइब्रेरी में रहते हैं। इस फ़ोल्डर का उपयोग करने वाली स्मार्ट प्लेलिस्ट को पहले संपादित किया जाना चाहिए।</string>
+    <string name="brink_ui_your_inbox_a114f6">आपका इनबॉक्स</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">आपकी लाइब्रेरी लोड नहीं हो सकी. आपके सहेजे गए क्षण रखे गए हैं.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">आपकी लाइब्रेरी इस डिवाइस पर संग्रहीत है. इसे दूसरे Android फोन पर पुनर्प्राप्त करने के लिए Google Drive में बैकअप सहेजें।</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">आपकी लाइब्रेरी ऑफ़लाइन काम करती है. किसी अन्य Android फ़ोन के लिए पुनर्प्राप्ति प्रतिलिपि सहेजने के लिए लाइब्रेरी बैकअप में Google Drive कनेक्ट करें।</string>
+    <string name="brink_ui_your_name_2c6b2e">आपका नाम</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">आपका अगला अच्छा श्रवण यहीं से शुरू होता है</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">एपिसोड को हटाने, साफ़ करने, क्रमबद्ध करने या बदलने के बाद आपकी पिछली कतार यहां दिखाई देती है।</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">आपकी कतार स्पष्ट है</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">आपके सहेजे गए एपिसोड यहां दिखाई देंगे.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">इस फ़ोन पर आपका खोज इतिहास हटा दिया जाएगा.</string>
+    <string name="brink_ui_your_top_shows_f81924">आपके टॉप शो</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">आपके विषय</string>
+    <string name="brink_youtube_empty">इस स्रोत के लिए कोई सत्यापित वीडियो उपलब्ध नहीं है।</string>
+    <string name="brink_youtube_link_label">YouTube चैनल, प्लेलिस्ट, या वीडियो लिंक</string>
+    <string name="brink_youtube_lookup">ऊपर देखो</string>
+    <string name="brink_youtube_open">YouTube में खोलें</string>
+    <string name="brink_youtube_open_link">एक YouTube लिंक खोलें</string>
+    <string name="brink_youtube_podcasts">YouTube पर पॉडकास्ट</string>
+    <string name="brink_youtube_see_all">सभी देखें</string>
+    <string name="brink_youtube_show_less">कम दिखाओ</string>
+    <string name="brink_youtube_unavailable">वीडियो कैटलॉग अभी उपलब्ध नहीं है.</string>
+</resources>

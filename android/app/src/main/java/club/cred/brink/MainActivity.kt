@@ -52,6 +52,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         BrinkArtworkSwatchStore.warm(this)
+        BrinkAppLanguages.migrateLegacySelection(this)
         pendingLaunch = if (savedInstanceState == null) parseLaunch(intent)
             else BrinkLaunchRequestState.restore(savedInstanceState)
         pendingImport = if (savedInstanceState == null) BrinkIncomingPodcastLists.parse(intent)

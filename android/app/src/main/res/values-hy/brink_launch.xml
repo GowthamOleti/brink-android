@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="one">%d գլուխ</item>
+        <item quantity="other">%d գլուխ</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="one">%d դրվագ</item>
+        <item quantity="other">%d դրվագ</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="one">%d րոպե</item>
+        <item quantity="other">%d րոպե</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="one">%d հետևել է շոուին</item>
+        <item quantity="other">Հետևել է %d շոու</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="one">%d podcast</item>
+        <item quantity="other">%d փոդքասթ</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="one">Հետևեք ևս %d փոդքաստին</item>
+        <item quantity="other">Հետևեք ևս %d փոդքասթներին</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="one">Ներմուծեք %d փոդքաստ</item>
+        <item quantity="other">Ներմուծեք %d փոդքասթ</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="one">Ընտրեք ևս %d թեմա</item>
+        <item quantity="other">Ընտրեք ևս %d թեմա</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="one">Դիտեք այս ֆայլում հայտնաբերված %d փոդքաստը:</item>
+        <item quantity="other">Դիտեք այս ֆայլում հայտնաբերված %d փոդքասթները:</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="one">%1$d սքրինշոթ չհաջողվեց կարդալ:</item>
+        <item quantity="other">%1$d սքրինշոթ չհաջողվեց կարդալ:</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="one">%d դրվագ</item>
+        <item quantity="other">%d դրվագ</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Փակել թերթիկը</string>
+    <string name="brink_apple_access_active">Brink+ վերականգնված</string>
+    <string name="brink_apple_access_check">Ստուգեք Brink+ հասանելիությունը</string>
+    <string name="brink_apple_access_checking">Ստուգվում է Brink+…</string>
+    <string name="brink_apple_access_detail">Օգտագործեք նույն Apple հաշիվը, որն օգտագործում եք Brink մուտք գործելու համար iPhone-ով:</string>
+    <string name="brink_apple_access_no_purchase">Այս Apple հաշվի համար Brink+ գնում չի գտնվել։ Ձեր iPhone-ում բացեք Brink-ը՝ մուտք գործած լինելով այս հաշվով, և Account կարգավորումներում հպեք Restore Purchases։ Այնուհետև կրկին ստուգեք այստեղ։</string>
+    <string name="brink_apple_access_sign_out">Դուրս եկեք Apple-ից Brink-ում</string>
+    <string name="brink_apple_access_title">Brink+ iPhone-ից</string>
+    <string name="brink_apple_access_reason">Օգտագործե՞լ եք Brink-ը iPhone-ում։ Մուտք գործեք Apple-ով, որպեսզի պահպանեք Brink+-ը և տեղափոխեք ձեր գրադարանը։</string>
+    <string name="brink_apple_access_unavailable">Brink-ը չկարողացավ ստուգել ձեր գնումը: Նորից փորձեք, երբ առցանց լինեք:</string>
+    <string name="brink_apple_check_sign_in">Ստուգեք Apple-ի մուտքը</string>
+    <string name="brink_apple_check_transfer_and_access">Ստուգեք գրադարանը և Brink+</string>
+    <string name="brink_apple_checking_sign_in">Apple-ի մուտքի ստուգում…</string>
+    <string name="brink_apple_sign_in">Մուտք գործեք Apple-ով</string>
+    <string name="brink_apple_sign_in_expired">Ձեր Brink մուտքի ժամկետը սպառվել է: Նորից մուտք գործեք Apple-ով:</string>
+    <string name="brink_apple_sign_in_retry">Apple-ի մուտքն ավարտված չէ: Խնդրում ենք կրկին փորձել:</string>
+    <string name="brink_apple_sign_in_unavailable">Apple-ի մուտքն անհասանելի է այս պահին: Խնդրում ենք կրկին փորձել:</string>
+    <string name="brink_apple_sign_in_waiting">Ավարտեք մուտքը Apple-ի հետ ձեր բրաուզերում, այնուհետև վերադարձեք Brink:</string>
+    <string name="brink_apple_signed_in">Մուտք գործեց Apple-ի հետ</string>
+    <string name="brink_assistant_description">Գտեք դրվագներ Brink-ում, կառավարեք Up Next-ը, պահեք ներբեռնումները և էջանիշները, վերահսկեք նվագարկումը և սահմանեք քնի ժամաչափ:</string>
+    <string name="brink_assistant_playback_channel">Նվագարկման հարցումներ</string>
+    <string name="brink_assistant_playback_message">Հպեք Brink ծանուցմանը դրվագը բացելու համար, այնուհետև սեղմեք Play:</string>
+    <string name="brink_assistant_playback_title">Բաց դրվագ Brink-ում</string>
+    <string name="brink_backup_cloud_included">Google Drive-ը պահում է այն հաղորդումների, որոնց հետևում եք, հավանումները, «Հաջորդը», երգացանկերը, էջանիշները, լսումների առաջընթացը և վիճակագրությունը, ձեր պրոֆիլը և նախապատվությունները: Դրվագների շոուի նշումները վերականգնվելուց հետո վերադառնում են յուրաքանչյուր փոդքաստի հոսքից, և դուք կարող եք նորից ներբեռնել դրվագները: Միացրեք ներմուծված աուդիո կրկնօրինակները՝ ձեր սեփական ֆայլերը պահելու համար:</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Պահուստավորեք ներմուծված աուդիո</string>
+    <string name="brink_backup_include_audio_detail">Վերբեռնեք ձեր ներմուծած ֆայլերը ձեր անձնական Google Drive պահեստում: Առկա պահուստային տարբերակները պահում են իրենց պատճենները, եթե անջատեք սա:</string>
+    <string name="brink_backup_restore_section">Վերականգնել</string>
+    <string name="brink_backup_save_section">Կրկնօրինակեք</string>
+    <string name="brink_bedtime_auto_restart">Վերագործարկեք, երբ վերսկսեմ</string>
+    <string name="brink_bedtime_auto_restart_help">Վերագործարկեք, երբ վերսկսեք նվագարկումը «Bedtime»-ի ավարտից հետո մեկ րոպեի ընթացքում:</string>
+    <string name="brink_bedtime_change_timer">Փոխել ժամանակաչափը</string>
+    <string name="brink_bedtime_chapter">Գլուխներ</string>
+    <string name="brink_bedtime_chapter_count">գլուխների քանակը</string>
+    <string name="brink_bedtime_custom_duration">Պատվերով ժամանակ</string>
+    <string name="brink_bedtime_decrease">Նվազում %1$s</string>
+    <string name="brink_bedtime_duration_range">1-ից 240 րոպե</string>
+    <string name="brink_bedtime_enter_chapters">Գլուխների քանակը (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Դրվագների քանակը (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Րոպեներ (1–240)</string>
+    <string name="brink_bedtime_episode">Դրվագներ</string>
+    <string name="brink_bedtime_episode_count">դրվագների հաշվարկ</string>
+    <string name="brink_bedtime_extend">+%1$d ր</string>
+    <string name="brink_bedtime_increase">Բարձրացնել %1$s</string>
+    <string name="brink_bedtime_minutes">Րոպեներ</string>
+    <string name="brink_bedtime_no_chapters">Գլուխների ժամանակաչափերը հասանելի են, երբ այս դրվագն ունի գլուխներ:</string>
+    <string name="brink_bedtime_no_episode">Ընտրեք դրվագ՝ «Քնելու ժամը» սկսելու համար:</string>
+    <string name="brink_bedtime_options">Ժամաչափի ընտրանքներ</string>
+    <string name="brink_bedtime_pause_after">Դադարեցնել նվագարկումը հետո</string>
+    <string name="brink_bedtime_preset">%1$d ր</string>
+    <string name="brink_bedtime_remaining">%1$s մնացել է</string>
+    <string name="brink_bedtime_restart_current">Վերագործարկեք ընթացիկ ժամաչափը</string>
+    <string name="brink_bedtime_shake">Թափահարել՝ վերագործարկելու համար</string>
+    <string name="brink_bedtime_shake_help">Վերականգնեք ակտիվ հետհաշվարկը մինչև դրա սկզբնական տևողությունը՝ թափահարելով ձեր հեռախոսը:</string>
+    <string name="brink_bedtime_shake_unavailable">Թափահարման վերագործարկումն անհասանելի է այս սարքում:</string>
+    <string name="brink_bedtime_start">Սկսել ժամանակաչափը</string>
+    <string name="brink_bedtime_timer_running">Ժամաչափը աշխատում է</string>
+    <string name="brink_bedtime_turn_off">Անջատեք</string>
+    <string name="brink_bedtime_update">Թարմացնել ժամանակաչափը</string>
+    <string name="brink_bottom_player">Ներքևի նավարկություն</string>
+    <string name="brink_car_download_episode">Ներբեռնեք դրվագ</string>
+    <string name="brink_car_queue_last">Ավելացրե՛ք Up Next-ի վերջում</string>
+    <string name="brink_car_queue_next">Խաղացեք հաջորդը</string>
+    <string name="brink_card_cover">Ծածկույթ</string>
+    <string name="brink_card_editorial">Խմբագրական</string>
+    <string name="brink_card_format">Ձևաչափ</string>
+    <string name="brink_card_minimal">Նվազագույն</string>
+    <string name="brink_card_preparing">Նախադիտման նախապատրաստում…</string>
+    <string name="brink_card_preview">Կիսեք քարտի նախադիտումը</string>
+    <string name="brink_card_retry_preview">Կրկին փորձեք նախադիտումը</string>
+    <string name="brink_card_split">Պառակտում</string>
+    <string name="brink_card_style">Ոճ</string>
+    <string name="brink_continue_empty">Ոչինչ կիսատ</string>
+    <string name="brink_continue_empty_support">Ձեր սկսած դրվագները կհայտնվեն այստեղ, երբ անցնեք այլ բանի:</string>
+    <string name="brink_continue_in_progress">Ընթացքի մեջ</string>
+    <string name="brink_continue_remove">Հեռացնել Շարունակել լսելուց</string>
+    <string name="brink_design_about_show">Այս շոուի մասին</string>
+    <string name="brink_design_all_categories">Բոլոր կատեգորիաները</string>
+    <string name="brink_design_clear_category">Մաքրել զտիչը՝ %1$s</string>
+    <string name="brink_design_discover_podcasts">Բացահայտեք փոդքասթները</string>
+    <string name="brink_design_listening_time">Լսելու ժամանակը</string>
+    <string name="brink_design_open_show_details">Բացեք ցուցադրման մանրամասները</string>
+    <string name="brink_design_retry_artwork">Կրկին փորձեք արվեստի գործը</string>
+    <string name="brink_design_search_options">Որոնման ընտրանքներ</string>
+    <string name="brink_design_search_placeholder">Որոնեք փոդքաստներ կամ դրվագներ</string>
+    <string name="brink_design_search_shows">Ցույց է տալիս</string>
+    <string name="brink_design_waiting">Սպասում</string>
+    <string name="brink_design_welcome">Բարի գալուստ Brink</string>
+    <string name="brink_design_welcome_detail">Բացահայտեք փոդքասթերը, որոնք ձեզ դուր կգան, հետևեք ձեր սիրած հաղորդումներին և դարձրեք յուրաքանչյուր լսում ձեր սեփականը:</string>
+    <string name="brink_empty_archived">Արխիվացված դրվագներ չկան</string>
+    <string name="brink_empty_archived_support">Արխիվացրեք մի դրվագ իր ընտրացանկից՝ այն այստեղ գտնելու համար:</string>
+    <string name="brink_empty_bookmarks">Դեռևս էջանիշեր չկան</string>
+    <string name="brink_empty_bookmarks_search_support">Փորձեք մեկ այլ դրվագ, նշում, հատված կամ զտիչ:</string>
+    <string name="brink_empty_bookmarks_support">Այդ պահը վերադառնալու համար նվագարկիչում ավելացրեք էջանիշ:</string>
+    <string name="brink_empty_clear_filters">Մաքրել զտիչները</string>
+    <string name="brink_empty_completed">Ավարտված դրվագներ չկան</string>
+    <string name="brink_empty_completed_support">Այն դրվագները, որոնք ավարտում եք կամ նշում եք որպես լսված, հայտնվում են այստեղ:</string>
+    <string name="brink_empty_discover">Փոդքաստներ չկան ցուցադրելու համար</string>
+    <string name="brink_empty_discover_support">Թարմացրեք՝ փոդքասթերը ստուգելու համար կամ որոնեք շոու անունով:</string>
+    <string name="brink_empty_downloads">Ներբեռնումներ դեռ չկան</string>
+    <string name="brink_empty_downloads_active">Ներբեռնումներ չկան</string>
+    <string name="brink_empty_downloads_all">Ցուցադրել բոլոր ներբեռնումները</string>
+    <string name="brink_empty_downloads_failed">Չհաջողված ներբեռնումներ չկան</string>
+    <string name="brink_empty_downloads_offline">Անցանց պահված դրվագներ չկան</string>
+    <string name="brink_empty_downloads_search">Համապատասխան ներբեռնումներ չկան</string>
+    <string name="brink_empty_downloads_support">Հպեք Ներբեռնել դրվագի վրա, երբ առցանց եք՝ այն պահելու համար անցանց լսելու համար:</string>
+    <string name="brink_empty_expected_releases">Առաջիկա թողարկումներ չկան</string>
+    <string name="brink_empty_files">Ներմուծված աուդիո չկա</string>
+    <string name="brink_empty_files_support">Ներմուծեք աուդիո ֆայլ՝ այն Brink-ով լսելու համար:</string>
+    <string name="brink_empty_in_progress">Դրվագներ չկան</string>
+    <string name="brink_empty_in_progress_support">Այն դրվագները, որոնք դուք սկսում եք լսել, հայտնվում են այստեղ:</string>
+    <string name="brink_empty_inbox_checking">Ստուգվում է ձեր հետևած հաղորդումները…</string>
+    <string name="brink_empty_inbox_filters">Ոչ մի դրվագ չի համապատասխանում այս զտիչներին</string>
+    <string name="brink_empty_inbox_priority">Առաջնահերթ շոուներից թողարկումներ չկան</string>
+    <string name="brink_empty_inbox_priority_support">Նշեք հաջորդ շոուն որպես առաջնահերթություն՝ դրա նոր դրվագներն այստեղ տեսնելու համար:</string>
+    <string name="brink_empty_inbox_today">Այսօր թողարկումներ չկան</string>
+    <string name="brink_empty_inbox_week">Այս շաբաթ թողարկումներ չկան</string>
+    <string name="brink_empty_inbox_window">Վերջին թողարկումներ չկան</string>
+    <string name="brink_empty_inbox_window_support">Նոր դրվագներ փոդքաստներից, որոնց հետևում եք, հայտնվում են այստեղ:</string>
+    <string name="brink_empty_inbox_yesterday">Երեկ ոչ մի թողարկում</string>
+    <string name="brink_empty_internet_settings">Ինտերնետի կարգավորումներ</string>
+    <string name="brink_empty_liked">Հավանած դրվագներ չկան</string>
+    <string name="brink_empty_liked_support">Հավանել դրվագ՝ այն այստեղ գտնելու համար:</string>
+    <string name="brink_empty_offline">Ինտերնետ կապ չկա</string>
+    <string name="brink_empty_offline_chapters">Այս դրվագի համար գլխի ցուցիչները բեռնելու համար միացեք ինտերնետին:</string>
+    <string name="brink_empty_offline_inbox">Միացեք՝ ստուգելու ձեր հետևած փոդքաստները նոր դրվագների համար:</string>
+    <string name="brink_empty_offline_onboarding">Միացեք համացանցին՝ փոդքաստներ որոնելու կամ առաջարկներ բեռնելու համար:</string>
+    <string name="brink_empty_offline_saved_results">Ցուցադրվում են պահպանված և նախկինում բեռնված արդյունքները: Միացեք ավելիին:</string>
+    <string name="brink_empty_offline_search">Միացեք համացանցին՝ ավելի շատ փոդքաստներ և դրվագներ որոնելու համար: Դուք դեռ կարող եք որոնել ձեր պահված գրադարանը:</string>
+    <string name="brink_empty_offline_show">Միացեք համացանցին՝ այս փոդքաստից դրվագներ բեռնելու համար:</string>
+    <string name="brink_empty_offline_show_saved">Միացեք՝ այս փոդքաստը թարմացնելու համար: Պահված դրվագները դեռ հասանելի են:</string>
+    <string name="brink_empty_offline_transcript">Այս տառադարձումը բեռնելու համար միացեք համացանցին:</string>
+    <string name="brink_empty_offline_youtube">YouTube-ից տեսանյութեր բեռնելու համար միացեք ինտերնետին:</string>
+    <string name="brink_empty_onboarding_support">Որոնեք փոդքաստ անունով կամ փորձեք նորից բեռնել առաջարկներ:</string>
+    <string name="brink_empty_onboarding_unavailable">Առաջարկվող փոդքաստներ չկան</string>
+    <string name="brink_empty_playlist">Այս երգացանկը դատարկ է</string>
+    <string name="brink_empty_playlist_support">Օգտագործեք դրվագների ընտրացանկը՝ այն այս երգացանկին ավելացնելու համար:</string>
+    <string name="brink_empty_playlists">Դեռևս չկան երգացանկ</string>
+    <string name="brink_empty_queue">Up Next-ը դատարկ է</string>
+    <string name="brink_empty_queue_search">Համապատասխան դրվագներ չկան Up Next-ում</string>
+    <string name="brink_empty_recent_listening">Վերջին լսումներ չկան</string>
+    <string name="brink_empty_recent_listening_support">Լսեք դրվագ՝ վերջին 30 օրվա գործունեությունը տեսնելու համար այստեղ:</string>
+    <string name="brink_empty_search_support">Փորձեք այլ որոնում կամ մաքրեք որոնման դաշտը:</string>
+    <string name="brink_empty_settings">Համապատասխան պարամետրեր չկան</string>
+    <string name="brink_empty_show_episodes">Դրվագներ չկան</string>
+    <string name="brink_empty_show_load_failed">Չհաջողվեց բեռնել դրվագները</string>
+    <string name="brink_empty_show_refresh_failed">Չհաջողվեց թարմացնել դրվագները</string>
+    <string name="brink_empty_smart_playlist">Ոչ մի դրվագ չի համապատասխանում այս կանոններին</string>
+    <string name="brink_empty_smart_playlist_support">Խմբագրեք կանոնները կամ հետևեք ավելի շատ շոուների: Համապատասխան դրվագները հայտնվում են ավտոմատ կերպով:</string>
+    <string name="brink_empty_youtube_unavailable">Չհաջողվեց բեռնել տեսանյութերը</string>
+    <string name="brink_episode_listening_progress">Դրվագ լսելու առաջընթաց</string>
+    <string name="brink_episode_play_from">Խաղալ %1$s-ից</string>
+    <string name="brink_episode_season_number">Սեզոն %1$d</string>
+    <string name="brink_history_empty_detail">Դրվագները հայտնվում են այստեղ լսելուց հետո:</string>
+    <string name="brink_history_episodes">Դրվագներ պատմության մեջ</string>
+    <string name="brink_history_more">Բեռնել ավելին · %1$d %2$d-ից</string>
+    <string name="brink_history_no_episodes">Լսելու պատմություն դեռ չկա</string>
+    <string name="brink_history_search_empty">Փորձեք դրվագի վերնագիրը կամ փոդքասթի անունը:</string>
+    <string name="brink_history_search_failed">Լսելու պատմությունը չհաջողվեց բեռնել:</string>
+    <string name="brink_history_undated">Լսման անհայտ ամսաթիվ</string>
+    <string name="brink_history_yesterday">Երեկ</string>
+    <string name="brink_home_filter_priority">Առաջնահերթություն</string>
+    <string name="brink_home_filter_releases">Զտիչի թողարկումները</string>
+    <string name="brink_home_filter_this_week">Այս շաբաթ</string>
+    <string name="brink_home_filter_yesterday">Երեկ</string>
+    <string name="brink_inbox_expected_empty">Այսօր կամ վաղը թողարկումներ չեն սպասվում:</string>
+    <string name="brink_inbox_expected_explanation">Հաշվարկներն օգտագործում են ձեր հետևած շոուների վերջին թողարկումների պատմությունը:</string>
+    <string name="brink_inbox_expected_no_follows">Հետևեք փոդքաստին՝ դրա առաջիկա թողարկումները տեսնելու համար:</string>
+    <string name="brink_inbox_expected_releases">Սպասվող թողարկումներ</string>
+    <string name="brink_inbox_expected_today">Սպասվում է այսօր</string>
+    <string name="brink_inbox_expected_tomorrow">Սպասվում է վաղը</string>
+    <string name="brink_inbox_released_today">Թողարկվել է այսօր</string>
+    <string name="brink_iphone_backup_confirm">Ներմուծե՞լ այս iPhone գրադարանը:</string>
+    <string name="brink_iphone_backup_detail">Ընտրեք .brinkbackup ֆայլը, որն արտահանվում է Brink-ից iPhone-ից:</string>
+    <string name="brink_iphone_backup_import">Ներմուծեք iPhone կրկնօրինակում</string>
+    <string name="brink_iphone_backup_reading">Կարդում է iPhone պահուստավորումը…</string>
+    <string name="brink_iphone_backup_summary">Այս կրկնօրինակը պարունակում է %1$d հաղորդում, %2$d դրվագ, %3$d երգացանկ և %4$d էջանիշ: Ներմուծված տարրերը կավելացվեն ձեր ընթացիկ գրադարանում: Աուդիո ֆայլերը կարող են կրկին ներբեռնվել:</string>
+    <string name="brink_iphone_transfer_check">Ստուգեք iPhone գրադարանի համար</string>
+    <string name="brink_iphone_transfer_import">Ներմուծում iPhone-ից</string>
+    <string name="brink_iphone_transfer_missing">Ձեր iPhone-ում բացեք App Settings → Import &amp; Export → Move to Android՝ գրադարանի ֆայլ պահելու համար։ Պատճենեք այն այս հեռախոսում, ապա ընտրեք այստեղ։</string>
+    <string name="brink_iphone_transfer_unavailable">Brink-ը չկարողացավ ստուգել ձեր iPhone գրադարանը: Նորից փորձեք, երբ առցանց լինեք:</string>
+    <string name="brink_label_add_at">Ավելացնել %1$s</string>
+    <string name="brink_label_archive_all">Արխիվացնել բոլորը (%1$d)</string>
+    <string name="brink_label_archive_episodes">Արխիվե՞լ %1$d դրվագները։</string>
+    <string name="brink_label_archive_these_and_older">Արխիվացնել այս և ավելի հին (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d հասանելի դրվագներ</string>
+    <string name="brink_label_brink_action">Brink գործողություն</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Ավարտված բաժանորդագրությունները պահպանվում են: Կրկին ներմուծեք ֆայլը՝ նորից փորձելու համար; առկա հետևորդները բաց են թողնվում:</string>
+    <string name="brink_label_customize_inbox">Անհատականացրեք մուտքի արկղը</string>
+    <string name="brink_label_delete">Ջնջե՞լ %1$s-ը:</string>
+    <string name="brink_label_downloaded">%1$d ներբեռնված է</string>
+    <string name="brink_label_episode_artwork">Էպիզոդի գեղարվեստական ​​գործ՝ %1$s</string>
+    <string name="brink_label_episodes">%1$d դրվագներ</string>
+    <string name="brink_label_episodes_2">%1$s դրվագներ</string>
+    <string name="brink_label_filters">Զտիչներ</string>
+    <string name="brink_label_group">Խումբ</string>
+    <string name="brink_label_hide_played">Թաքցնել խաղացել է</string>
+    <string name="brink_label_hide_show_from_inbox">Թաքցնել հաղորդումը Inbox-ից</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s-ը ներբեռնված չէ: Հեռարձակումն օգտագործում է բջջային տվյալներ:</string>
+    <string name="brink_label_length_genre_filters">Երկարության և ժանրի զտիչներ</string>
+    <string name="brink_label_link_at">Հղումը՝ %1$s</string>
+    <string name="brink_label_load_more">Բեռնել ավելին</string>
+    <string name="brink_label_load_more_episodes_of">Բեռնել ավելի շատ դրվագներ · %1$d %2$d-ից</string>
+    <string name="brink_label_load_more_of">Բեռնել ավելին · %1$d %2$d-ից</string>
+    <string name="brink_label_load_more_of_shown">Բեռնել ավելին · %1$d %2$d-ից ցուցադրված է</string>
+    <string name="brink_label_load_more_releases_of">Բեռնել ավելի շատ թողարկումներ · %1$d %2$s-ից</string>
+    <string name="brink_label_min">%1$s ր</string>
+    <string name="brink_label_move_to_bottom">Տեղափոխեք ներքև</string>
+    <string name="brink_label_move_to_top">Տեղափոխել վերև</string>
+    <string name="brink_label_new">Նոր</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos բարձրախոսներ չեն գտնվել: Համոզվեք, որ այս հեռախոսը նույնն է Wi-Fi:</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d-ը %2$d-ից ստուգված է · %3$d հետևել է · %4$d անհասանելի է</string>
+    <string name="brink_label_page">Էջ %1$d</string>
+    <string name="brink_label_played_inactive">Խաղացել է՝ %1$s · Ոչ ակտիվ՝ %2$s</string>
+    <string name="brink_label_podcast_import">Փոդքասթի ներմուծում</string>
+    <string name="brink_label_preview_of_the_first_episodes">Առաջին %1$d դրվագների նախադիտում</string>
+    <string name="brink_label_releases_from">Ազատումներից</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Հեռացրեք %1$s-ը և դրա ձայնագրությունը այս սարքից: Սա հնարավոր չէ հետարկել:</string>
+    <string name="brink_label_remove_from">Հեռացնել %1$s-ից</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Հեռացրեք մինչև %1$d ընտրված դրվագների անցանց պատճենները: Ներկայումս նվագարկվող կամ Up Next-ի պատճենները պահվում են: Դրվագները և պահված պահերը մնում են ձեր գրադարանում:</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Հեռացնել %1$d սպասման դրվագները: Նվագարկվող դրվագը շարունակվում է, և դուք կարող եք վերականգնել ցուցակը հերթերի պատմությունից:</string>
+    <string name="brink_label_rows">Շարքեր</string>
+    <string name="brink_label_saved_at">Պահպանված է %1$s</string>
+    <string name="brink_label_saved_moments">%1$d պահված պահեր</string>
+    <string name="brink_label_search_again">Նորից փնտրեք</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s վայրկյան</string>
+    <string name="brink_label_select_episodes">Ընտրեք դրվագներ</string>
+    <string name="brink_label_selected">%1$d ընտրված</string>
+    <string name="brink_label_share_podcasts">Կիսվեք %1$d փոդքասթներով</string>
+    <string name="brink_label_show">Ցույց տալ</string>
+    <string name="brink_label_shuffle_up_next">Խառնել հաջորդը</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ուղիղ հեռարձակում է հրատարակչի աուդիոը: Լռության կրճատումը և ձայնի բարձրացումը կիրառվում են միայն այս հեռախոսի վրա:</string>
+    <string name="brink_label_sort">Տեսակավորել</string>
+    <string name="brink_label_speaker_controls">Բարձրախոսի կառավարում</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Այս մասին խոսողներ Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Դադարեցրեք և շարունակեք հեռախոսով</string>
+    <string name="brink_label_stop_import">Դադարեցրեք ներմուծումը</string>
+    <string name="brink_label_unhide">Բացահայտել</string>
+    <string name="brink_label_use_mobile_data">Օգտագործեք բջջային տվյալները</string>
+    <string name="brink_library_add_shows">Խմբագրեք թղթապանակը՝ ընտրելու, թե որ փոդքասթները կհայտնվեն այստեղ:</string>
+    <string name="brink_library_add_suggested">Ավելացնել առաջարկվող թղթապանակներ</string>
+    <string name="brink_library_badge_latest">Նոր դրվագ</string>
+    <string name="brink_library_badge_unfinished">Անավարտ դրվագներ՝ %1$s</string>
+    <string name="brink_library_badge_unplayed">Չնվագարկված դրվագներ՝ %1$s</string>
+    <string name="brink_library_caught_up">Բոլորը բռնեցին</string>
+    <string name="brink_library_caught_up_detail">Շոուները վերադառնում են, երբ նոր դրվագ ունեն:</string>
+    <string name="brink_library_compact_grid">Կոմպակտ ցանց</string>
+    <string name="brink_library_create_all_folders">Ստեղծել բոլորը %1$d</string>
+    <string name="brink_library_create_folder">Ստեղծել Թղթապանակ</string>
+    <string name="brink_library_create_group">Խմբավորեք ձեր հետևած փոդքաստները թղթապանակում:</string>
+    <string name="brink_library_default_view">Կանխադրված դիտում</string>
+    <string name="brink_library_delete_named_folder">Ջնջե՞լ «%1$s»-ը:</string>
+    <string name="brink_library_display_options">Փոդքասթի դասավորության, տեսակավորման և նշանակի ընտրանքներ</string>
+    <string name="brink_library_edit_folder">Խմբագրել թղթապանակը</string>
+    <string name="brink_library_empty_folder">Այս թղթապանակում ցուցադրություններ չկան</string>
+    <string name="brink_library_find_follows">Գտեք փոդքաստներ՝ ձեր գրադարանը կառուցելու համար:</string>
+    <string name="brink_library_folder_actions">Թղթապանակի գործողություններ</string>
+    <string name="brink_library_folder_selected_count">Ցույց է տալիս · %1$d ընտրված է</string>
+    <string name="brink_library_hide_played">Թաքցնել խաղացված հաղորդումները</string>
+    <string name="brink_library_large_grid">Մեծ ցանց</string>
+    <string name="brink_library_liked">Հավանել է</string>
+    <string name="brink_library_move_down">Տեղափոխել %1$s ներքև</string>
+    <string name="brink_library_move_to_top">Տեղափոխեք %1$s վերև</string>
+    <string name="brink_library_move_up">Տեղափոխել %1$s վերև</string>
+    <string name="brink_library_no_folders">Թղթապանակներ դեռ չկան</string>
+    <string name="brink_library_no_follows">Հետևյալ շոուներ չկան</string>
+    <string name="brink_library_no_matches">Համընկնումներ չկան</string>
+    <string name="brink_library_no_suggestions">Նոր թղթապանակների առաջարկներ չկան</string>
+    <string name="brink_library_reorder_folders">Վերադասավորեք թղթապանակները</string>
+    <string name="brink_library_reorder_shows">Վերադասավորեք շոուները</string>
+    <string name="brink_library_search_empty">«%1$s»-ին հաջորդող շոու կամ թղթապանակ չի համապատասխանում:</string>
+    <string name="brink_library_selected">Ընտրված է</string>
+    <string name="brink_library_share_shows">Համօգտագործել շոուներ</string>
+    <string name="brink_library_show_played">Ցույց տալ խաղացած շոուները</string>
+    <string name="brink_library_sort_by">Դասավորել ըստ</string>
+    <string name="brink_library_suggestions_empty">Առաջարկությունները հայտնվում են, երբ չպատկերված շոուները կիսում են կատեգորիան:</string>
+    <string name="brink_library_your_podcasts">Ձեր փոդքասթները</string>
+    <string name="brink_link_accounts">Կապեք Apple-ի և Google-ի հաշիվները</string>
+    <string name="brink_link_already_linked">Այս հաշիվներից մեկն արդեն ունի գրադարանի հղում: Անջատեք այդ հղումը՝ այլ հաշիվ ընտրելուց առաջ:</string>
+    <string name="brink_link_apple_account">Apple հաշիվ</string>
+    <string name="brink_link_apple_signed_in">Մուտք գործեց Apple-ի հետ</string>
+    <string name="brink_link_checking_apple">Apple-ի մուտքի ստուգում…</string>
+    <string name="brink_link_disconnect">Անջատել գրադարանի հղումը</string>
+    <string name="brink_link_disconnect_detail">Android և iPhone փոփոխությունները կդադարեցնեն համօգտագործումը: Ձեր պահված գրադարաններն ու կրկնօրինակները մնում են հասանելի:</string>
+    <string name="brink_link_open_iphone">Հաշիվները կապված են: Ձեր iPhone-ում բացեք Brink Հաշվի կարգավորումները և ընտրեք Համաժամեցում Android-ի հետ:</string>
+    <string name="brink_link_sign_in_both">Մուտք գործեք Google-ի և Apple-ի միջոցով՝ ձեր Brink գրադարանը iPhone-ի հետ կիսելու համար:</string>
+    <string name="brink_link_title">Համաժամեցում iPhone-ի հետ</string>
+    <string name="brink_link_unavailable">Brink-ը չկարողացավ ստուգել ձեր գրադարանի հղումը: Նորից փորձեք, երբ առցանց լինեք:</string>
+    <string name="brink_link_verify_apple">Ստուգեք Apple-ի մուտքը</string>
+    <string name="brink_local_network_allow">Թույլատրել տեղական ցանցի մուտքը</string>
+    <string name="brink_local_network_description">Միացեք Sonos բարձրախոսներին և փոդքաստներին, որոնք տեղակայված են ձեր Wi-Fi-ում:</string>
+    <string name="brink_nav_inbox">Մուտքի արկղ</string>
+    <string name="brink_notification_refresh_channel">Փոդքասթի թարմացում</string>
+    <string name="brink_notification_refresh_progress">%1$d %2$d շոուներից</string>
+    <string name="brink_notification_refreshing">Թարմացնող փոդքասթեր</string>
+    <string name="brink_notification_reminder_body">Ձեր փոդքասթները և Up Next-ը պատրաստ են, երբ դուք պատրաստ լինեք:</string>
+    <string name="brink_notification_reminder_channel">Լսելու հիշեցումներ</string>
+    <string name="brink_notification_reminder_title">Լավ լսելու ժամանակն է</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Չեղարկել</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink չկարողացավ գտնել բավարար շոուներ: Նորից միացեք՝ նորից փորձելու համար:</string>
+    <string name="brink_onboarding_choose">Վերբեռնեք OPML ֆայլը</string>
+    <string name="brink_onboarding_choose_different">Ընտրեք այլ ֆայլ</string>
+    <string name="brink_onboarding_clear_search">Մաքրել որոնումը</string>
+    <string name="brink_onboarding_continue_empty">Շարունակեք առանց հետևելու</string>
+    <string name="brink_onboarding_continue_library">Շարունակեք ընթացիկ գրադարանով</string>
+    <string name="brink_onboarding_dismiss">Հեռացնել</string>
+    <string name="brink_onboarding_done">Կատարված է</string>
+    <string name="brink_onboarding_error">Սխալ առաջացավ։ Նորից փորձեք:</string>
+    <string name="brink_onboarding_following">Հետևելով</string>
+    <string name="brink_onboarding_google">Շարունակեք Google-ի հետ</string>
+    <string name="brink_onboarding_guest">Շարունակեք որպես հյուր</string>
+    <string name="brink_onboarding_import_action">Ներմուծում</string>
+    <string name="brink_onboarding_import_detail">Բերեք այն փոդքասթները, որոնք դուք արդեն հետևում եք Pocket Casts-ից:</string>
+    <string name="brink_onboarding_import_progress">%1$d-ը %2$d-ից ստուգված է</string>
+    <string name="brink_onboarding_import_skip">Առայժմ բաց թողեք</string>
+    <string name="brink_onboarding_import_summary">%1$d հետևել է · %2$d արդեն հետևել · %3$d անհասանելի է</string>
+    <string name="brink_onboarding_import_title">Բերեք ձեր շոուները Brink</string>
+    <string name="brink_onboarding_importing">Փոդքաստների ներմուծում…</string>
+    <string name="brink_onboarding_intro_detail">Brink-ն օգնում է ձեզ ավելի լավ լսել, պահպանել կարևոր պահերը նշումներով և պարզել, թե ինչ խաղալ հետո՝ ելնելով ձեր հետաքրքրություններից:</string>
+    <string name="brink_onboarding_intro_title">Փոդքաստներ՝ բոլորը մեկ տեղում:</string>
+    <string name="brink_onboarding_no_feeds_saved">Որոշ փոդքաստների չհաջողվեց հետևել: Կրկին փորձեք կամ ընտրեք այլ հաղորդումներ:</string>
+    <string name="brink_onboarding_opml_card_detail">Ընտրեք Pocket Casts-ից արտահանված բաժանորդագրությունների ֆայլը:</string>
+    <string name="brink_onboarding_opml_help">Ինչպե՞ս կարող եմ ստանալ OPML ֆայլ:</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML ֆայլը ներկայացնում է ձեր հետևած շոուները: Նվագարկված դրվագները և լսելու դիրքերը չեն փոխվում:</string>
+    <string name="brink_onboarding_opml_help_title">Արտահանել OPML ֆայլ</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Կտտացրեք Ներմուծում և արտահանում OPML:</string>
+    <string name="brink_onboarding_pocket_profile">Բացեք Pocket Casts և կտտացրեք «Պրոֆիլ»:</string>
+    <string name="brink_onboarding_pocket_return">Վերադարձեք Brink և կտտացրեք Վերբեռնել OPML ֆայլը:</string>
+    <string name="brink_onboarding_pocket_save">Ընտրեք Save file-ը և պահեք OPML ֆայլը ձեր սարքում:</string>
+    <string name="brink_onboarding_pocket_settings">Կտտացրեք Կարգավորումների հանդերձանքին:</string>
+    <string name="brink_onboarding_reading">Բաժանորդագրությունների ընթերցում…</string>
+    <string name="brink_onboarding_replay_detail">Ընտրեք ձեր հետաքրքրությունները և գտեք նոր փոդքաստներ, որոնց հետևում եք:</string>
+    <string name="brink_onboarding_results">Որոնման արդյունքներ</string>
+    <string name="brink_onboarding_retry">Նորից փորձեք</string>
+    <string name="brink_onboarding_return_to_picks">Վերադառնալ փոդքասթի ընտրանքներին</string>
+    <string name="brink_onboarding_review">Վերանայեք բաժանորդագրությունները</string>
+    <string name="brink_onboarding_saving">Պահվում են ձեր ընտրածները…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Գտեք հաղորդումներ ձեր Pocket Casts գրադարանի սքրինշոթներից:</string>
+    <string name="brink_onboarding_screenshot_choose">Ընտրեք սքրինշոթներ</string>
+    <string name="brink_onboarding_screenshot_choose_again">Ընտրեք տարբեր սքրինշոթներ</string>
+    <string name="brink_onboarding_screenshot_heading">Ներմուծում սքրինշոթներից</string>
+    <string name="brink_onboarding_screenshot_instructions">Ընտրեք ձեր Pocket Casts գրադարանի սքրինշոթները: Brink փնտրում է շոուների վերնագրերը, որոնք կարող են կարդալ:</string>
+    <string name="brink_onboarding_screenshot_no_matches">Ոչ մի շոու չի համընկնում: Փորձեք սքրինշոթներ, որտեղ տեսանելի են ցուցադրման ամբողջական անունները:</string>
+    <string name="brink_onboarding_screenshot_read_as">Կարդացվել է որպես %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink-ը չկարողացավ կարդալ այդ սքրինշոթերը: Ընտրեք տարբեր պատկերներ և նորից փորձեք:</string>
+    <string name="brink_onboarding_screenshot_review">Վերանայել համընկնումները</string>
+    <string name="brink_onboarding_screenshot_review_detail">Ընտրեք այն հաղորդումները, որոնց ցանկանում եք հետևել:</string>
+    <string name="brink_onboarding_screenshot_scanning">Փնտրվում են փոդքաստների անուններ…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Pocket Casts-ում բացեք Podcasts-ը, հպեք երեք կետանոց ընտրացանկին, այնուհետև Layout-ում ընտրեք Ցուցակ:</string>
+    <string name="brink_onboarding_screenshot_tip_names">Պահպանեք ցուցադրությունների անունները լիովին տեսանելի: Դուք կարող եք ընտրել մինչև 10 սքրինշոթ:</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink-ը կարդում է այս սարքի պատկերները և օգտագործում է հավանական ցուցադրական անուններ գրացուցակի որոնման համար:</string>
+    <string name="brink_onboarding_screenshot_tip_review">Վերանայեք համընկնումները և ընտրեք, թե որ ցուցադրություններին եք հետևելու:</string>
+    <string name="brink_onboarding_screenshot_title">Վերբեռնեք սքրինշոթներ</string>
+    <string name="brink_onboarding_screenshot_unavailable">Փոդքաստի որոնումն անհասանելի է: Կրկին միացեք և նորից փորձեք:</string>
+    <string name="brink_onboarding_search">Փոդքաստների որոնում</string>
+    <string name="brink_onboarding_search_empty">Փոդքասթներ չեն գտնվել: Փորձեք մեկ այլ որոնում:</string>
+    <string name="brink_onboarding_see_all">Տես բոլորը</string>
+    <string name="brink_onboarding_setup">Ձեր փոդքաստների կարգավորումը</string>
+    <string name="brink_onboarding_signing_in">Մուտք գործել…</string>
+    <string name="brink_onboarding_start">Սկսեք լսել</string>
+    <string name="brink_onboarding_suggestions">Ընտրեք փոդքաստներ, որոնք պետք է հետևեն</string>
+    <string name="brink_onboarding_suggestions_detail">Սկսելու համար հետևեք մի քանի հաղորդումների: Ձեր հոսքը աճում է նրանց շուրջ:</string>
+    <string name="brink_onboarding_tap_to_continue">Շարունակելու համար հպեք ցանկացած վայրում</string>
+    <string name="brink_onboarding_top_chart">Լավագույնը %1$s-ում</string>
+    <string name="brink_onboarding_topics">Ընտրեք այն, ինչ սիրում եք</string>
+    <string name="brink_onboarding_topics_detail">Հպեք այն թեմաներին, որոնք ձեզ նման են: Brink շարունակում է սովորել, երբ դուք լսում եք:</string>
+    <string name="brink_open_show">Բաց շոու</string>
+    <string name="brink_playback_audio">Արագություն և ձայն</string>
+    <string name="brink_playback_autoplay">Շարունակեք խաղալ Up Next-ից հետո</string>
+    <string name="brink_playback_custom_audio">Անհատականացրեք արագությունը և ձայնը</string>
+    <string name="brink_playback_custom_skip">Անհատականացրեք բաց թողնելու կոճակները</string>
+    <string name="brink_playback_defaults_summary">Օգտագործվում է փոդքաստների կողմից, որոնք հետևում են հավելվածի կանխադրված պարամետրերին:</string>
+    <string name="brink_playback_episode_boundaries">Յուրաքանչյուր դրվագի շրջանակներում</string>
+    <string name="brink_playback_interruptions">Ընդհատումներ</string>
+    <string name="brink_playback_notifications">Երբ ծանուցում է խաղում</string>
+    <string name="brink_playback_player_display">Խաղացողի ցուցադրում</string>
+    <string name="brink_playback_podcast_scope">Այս podcast</string>
+    <string name="brink_playback_resume">Դադարից հետո հետ շրջեք</string>
+    <string name="brink_playback_resume_help">Կրկնեք մի փոքր ձայնագրություն 5 րոպե կամ ավելի դադարից հետո:</string>
+    <string name="brink_playback_resume_rewind">Վերսկսելիս հետ շրջեք</string>
+    <string name="brink_playback_seconds">%1$d վրկ</string>
+    <string name="brink_playback_start_resume">Սկսում և վերսկսում</string>
+    <string name="brink_playback_using_audio_defaults">Օգտագործում է հավելվածի արագությունը, լռության կրճատումը և ձայնի ուժեղացումը:</string>
+    <string name="brink_playback_using_skip_defaults">Հավելվածի լռելյայնությունները՝ հետ %1$d վրկ, առաջ %2$d վրկ:</string>
+    <string name="brink_player_classic">Դասական</string>
+    <string name="brink_player_classic_description">Լողացող մինի-նվագարկիչ՝ նավիգացիոն տողի վերևում:</string>
+    <string name="brink_player_episode_notes">Դրվագի նշումներ</string>
+    <string name="brink_player_episode_video">Դրվագ տեսանյութ</string>
+    <string name="brink_player_move_earlier">Տեղափոխել %1$s ավելի վաղ</string>
+    <string name="brink_player_move_later">Տեղափոխել %1$s ավելի ուշ</string>
+    <string name="brink_player_move_to_top_of_more">Տեղափոխեք %1$s-ը More-ի վերև</string>
+    <string name="brink_player_position">Նվագարկման դիրքը</string>
+    <string name="brink_player_prioritize_more_actions">Առաջնահերթություն տվեք ավելի շատ գործողություններ</string>
+    <string name="brink_player_prioritize_more_actions_hint">Ընտրեք, թե որ դյուրանցումները հայտնվեն առաջինը «Ավելին» բաժնում:</string>
+    <string name="brink_player_speed_description">Նվագարկման արագություն, %1$s անգամ</string>
+    <string name="brink_player_strip">Player Strip</string>
+    <string name="brink_player_strip_description">Կցված է նավարկության սանդղակի տակ՝ կոմպակտ դիմանկարային դասավորություններում:</string>
+    <string name="brink_podcast_settings_alerts">Նոր դրվագների ահազանգեր</string>
+    <string name="brink_podcast_settings_archive_rules">Որ դրվագները արխիվացնել</string>
+    <string name="brink_podcast_settings_archive_summary">Թաքցնել նվագարկված կամ ավելի հին դրվագները</string>
+    <string name="brink_podcast_settings_custom_list">Անհատականացրեք դրվագների ցանկը</string>
+    <string name="brink_podcast_settings_display_summary">Տեսակավորել և խմբակային դրվագները</string>
+    <string name="brink_podcast_settings_downloads_summary">Ավտոմատ ներբեռնումներ և դրվագների սահմանափակումներ</string>
+    <string name="brink_podcast_settings_episode_list">Դրվագների ցանկ</string>
+    <string name="brink_podcast_settings_list_defaults">Հավելվածի կանխադրվածները՝ %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Ավելացնել փոդքասթի դյուրանցում</string>
+    <string name="brink_podcast_settings_pin_summary">Բացեք այս փոդքաստը ձեր հիմնական էկրանից</string>
+    <string name="brink_podcast_settings_playback_summary">Արագություն, ձայն և շրջանցում</string>
+    <string name="brink_podcast_settings_playlists_summary">Ներառեք այս փոդքաստը խելացի երգացանկերում</string>
+    <string name="brink_podcast_settings_priority">Առաջնահերթություն տվեք տանը</string>
+    <string name="brink_podcast_settings_queue_summary">Ավելացնել նոր դրվագներ Up Next-ում</string>
+    <string name="brink_podcast_settings_sort_group">Տեսակավորում և խմբավորում</string>
+    <string name="brink_podcast_settings_title">Փոդքաստի կարգավորումներ</string>
+    <string name="brink_preview_show">Նախադիտման ցուցադրություն</string>
+    <string name="brink_profile_choose_photo">Ընտրեք լուսանկար</string>
+    <string name="brink_profile_edit_photo">Խմբագրել պրոֆիլի լուսանկարը</string>
+    <string name="brink_profile_listened_for">Դուք լսել եք</string>
+    <string name="brink_profile_photo_failed">Ձեր պրոֆիլի լուսանկարը չհաջողվեց պահել: Կրկին փորձեք ձեր գրադարանի լուսանկարով:</string>
+    <string name="brink_profile_photo_picker_failed">Լուսանկարների ընտրիչը չհաջողվեց բացել: Նորից փորձեք:</string>
+    <string name="brink_profile_remove_photo">Հեռացնել լուսանկարը</string>
+    <string name="brink_profile_system_notifications">Համակարգի ծանուցումներ</string>
+    <string name="brink_profile_theme">Թեթև և մութ ռեժիմ</string>
+    <string name="brink_profile_view_stats">Դիտեք լսումների վիճակագրությունը</string>
+    <string name="brink_publisher_ad_skip">Բաց թողնել հրատարակչի կողմից նշված գովազդը</string>
+    <string name="brink_publisher_ad_undo">Հետարկել գովազդի բաց թողնելը</string>
+    <string name="brink_queue_hide_search">Թաքցնել որոնումը</string>
+    <string name="brink_queue_history_add_missing">Ավելացնել բաց թողնված դրվագներ</string>
+    <string name="brink_queue_history_replace">Փոխարինեք հաջորդը</string>
+    <string name="brink_queue_history_replace_description">Պահված դրվագները կփոխարինեն սպասողական դրվագներին: Ձեր նվագարկվող դրվագը մնում է այնտեղ, որտեղ կա:</string>
+    <string name="brink_queue_history_replace_title">Փոխարինե՞լ ձեր Up Next հերթը:</string>
+    <string name="brink_queue_open_inbox">Բացեք Մուտքի արկղը</string>
+    <string name="brink_queue_play_time">Խաղալ · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s մնացել է</string>
+    <string name="brink_queue_search">Որոնել Հաջորդը</string>
+    <string name="brink_queue_search_count">%1$d %2$d դրվագներից համընկնում են</string>
+    <string name="brink_queue_search_failed">Up Next-ը չհաջողվեց որոնել</string>
+    <string name="brink_queue_search_hint">Ցույց, դրվագ կամ նշում</string>
+    <string name="brink_queue_searching">Որոնում է հաջորդը…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s հայտնի</string>
+    <string name="brink_queue_time_left">%1$s · %2$s մնացել է</string>
+    <string name="brink_search_bookmarks">Որոնեք էջանիշներ</string>
+    <string name="brink_search_collection">Որոնեք դրվագներ</string>
+    <string name="brink_search_downloads">Որոնել ներլցումներ</string>
+    <string name="brink_search_languages">Լեզուների որոնում</string>
+    <string name="brink_search_settings">Որոնման կարգավորումներ</string>
+    <string name="brink_select_shown">Ընտրեք ցուցադրված</string>
+    <string name="brink_settings_home_sections">Գլխավոր Բաժիններ</string>
+    <string name="brink_settings_update_preferences">Թարմացնել նախապատվությունները</string>
+    <string name="brink_show_listened">%1$s-ը %2$s-ից լսված է</string>
+    <string name="brink_show_listened_unknown_duration">%1$s լսեց</string>
+    <string name="brink_sleep_timer_notification">Brink քնի ժամանակաչափ</string>
+    <string name="brink_sleep_timer_remaining">Մնացած ժամանակ</string>
+    <string name="brink_stats_all_time">Ամբողջ ժամանակ</string>
+    <string name="brink_stats_load_failed">Լսելու վիճակագրությունը չհաջողվեց բեռնել:</string>
+    <string name="brink_stats_since">Քանի որ %1$s</string>
+    <string name="brink_stats_this_year">Այս տարի</string>
+    <string name="brink_strip_loading">Նվագարկումը բեռնվում է</string>
+    <string name="brink_strip_more_actions">Նվագարկման ավելի շատ գործողություններ</string>
+    <string name="brink_strip_open_player">Բաց նվագարկիչ %1$s-ի համար</string>
+    <string name="brink_strip_skip_back">Հետ %1$d վայրկյան</string>
+    <string name="brink_strip_skip_forward">Փոխանցել %1$d վայրկյան</string>
+    <string name="brink_strip_timer_off">Ժամաչափը անջատված է</string>
+    <string name="brink_strip_timer_on">Ժամաչափը միացված է</string>
+    <string name="brink_sync_checking">Ստուգվում է Google Drive-ը ձեր գրադարանի համար…</string>
+    <string name="brink_sync_continue_offline">Շարունակեք, քանի դեռ համաժամացումը սպասվում է</string>
+    <string name="brink_sync_failed">Google-ի համաժամացումը չհաջողվեց ավարտել: Ձեր տեղական գրադարանը պահված է այս հեռախոսում:</string>
+    <string name="brink_sync_no_backup">Այս Google հաշվում դեռ պահպանված գրադարան չկա</string>
+    <string name="brink_sync_now">Համաժամեցեք հիմա</string>
+    <string name="brink_sync_off">Google գրադարանի համաժամացումը անջատված է</string>
+    <string name="brink_sync_reconnect">Նորից մուտք գործեք՝ Google-ի համաժամացումը վերսկսելու համար</string>
+    <string name="brink_sync_restored">Գրադարանը վերականգնվել է Google Drive-ից</string>
+    <string name="brink_sync_saved">Գրադարանը համաժամացվել է</string>
+    <string name="brink_sync_title">Google գրադարանի համաժամեցում</string>
+    <string name="brink_sync_waiting">Կան փոփոխություններ, որոնք սպասում են համաժամացման</string>
+    <string name="brink_sync_wifi">Սպասում է, որ Wi-Fi-ը համաժամացնի ձեր գրադարանը</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 օր առաջ</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Ձեր սեփական հավաքածուն</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Հանգիստ ծանուցում, երբ Brink ստուգում է փոդքաստները: Պահանջում է թույլատրել ծանուցումները:</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Շոուն կարող է լինել մեկ թղթապանակում:</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Մոտ</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Հաշվի առեք նվագարկման արագությունը խաղացողի մնացած ժամանակում</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Գործողություններ</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Ավելացրեք էջանիշ՝ իր ճշգրիտ ժամանակացույցին վերադառնալու կամ նշում պահելու համար:</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Ավելացնել դրվագներ Up Next-ին իրենց մենյուներից:</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Ավելացնել ապագա թողարկումներ ընտրված փոդքաստներից: Առկա դրվագները չեն ավելացվում, երբ միացնում եք կանոնը:</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Ներմուծված ֆայլերը ավելացրեք Up Next-ում</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Ավելացնել նոր դրվագներ</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Ավելացրեք նվագարկման կառավարներ և ուղիղ երթուղիներ դեպի ձեր գրադարան:</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Ավելացրեք շոու հիմնական էկրանին</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Ավելացրե՛ք Up Next-ի վերջում</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Ավելացնել երգացանկին</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Ավելացնել հերթում</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Կարգավորեք մնացած ժամանակը</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Ընդլայնված</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 ժամ հետո. Պահպանում է ձեռքով պատճեններ, հավանումներ, էջանիշեր և Up Next:</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 ժամ հետո. Պահում է ձեռքով ներբեռնումներ, հավանումներ, էջանիշեր և դրվագներ Up Next-ում:</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Բոլորը</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Բոլոր հաջորդած շոուները</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Բոլոր փոդքասթները</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Թույլատրել ավտոմատ արխիվին ներառել ձեր հավանած դրվագները</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Թույլատրել ֆոնային ներբեռնման կանոնները</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Արդեն օգտագործե՞լ եք Brink: Վերականգնել ձեր գրադարանը</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Վերականգնել նաև դրվագների ցանկի անհատական ​​կարգավորումները՝ լռելյայն փոխելիս</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Միշտ ցուցադրեք Up Next մուգ գույներով</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Դատարկ ընտրությունը ներառում է բոլոր հաջորդող շոուները:</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">կամընտիր հիշեցում այս հեռախոսի վրա; առաքումը կարող է հետաձգվել Android մարտկոցի կառավարմամբ:</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Ցանկացած թղթապանակ</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">Հավելված</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Հավելվածի պատկերակ</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Հավելվածի լեզուն</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Հավելվածի տարբերակը, սարքը, կարգավորումները և հավելվածի վերջին գրանցամատյանը: Փոդքաստներ կամ լսումների պատմություն չկան:</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Արտաքին տեսք</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Կիրառվում է փոդքաստների վրա՝ առանց հատուկ կարգավորումների</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Կիրառվում է ավտոմատ ներբեռնումների համար</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Կիրառվում է նոր ձեռքով ներբեռնումների համար</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Կիրառվում է լրատվամիջոցների ծանուցման, կողպէկրանի և Android Auto վրա:</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Դիմել</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Կիրառել փոփոխությունները</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Կիրառել առկա փոդքասթներին</string>
+    <string name="brink_ui_archive_534112" formatted="false">Արխիվ…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Արխիվ</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Արխիվացնել բոլոր խաղացված դրվագները…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Արխիվ և պահպանում</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Արխիվացնե՞լ դրվագը</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Արխիվը թաքցնում է դրվագները և հեռացնում անցանց պատճենները: Լսելու պատմությունը և պահված պահերը մնում են:</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Արխիվացնել ոչ ակտիվ դրվագները</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Արխիվը նվագարկեց դրվագները</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Արխիվացված դրվագները թաքցված են ձեր լրահոսից: Անցանց պատճենները և սպասվող հերթի գրառումները հեռացվում են. լսումների պատմությունը, հավանումները և էջանիշները պահպանվում են:</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Արխիվացնում է նվագարկվող դրվագը և նվագարկում հաջորդը</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Պատվերի ձևակերպում…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Արվեստի ստեղծագործության և նվագարկման կառավարում</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Արվեստի գործեր կողպէկրանին</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Հարցրեք նախքան չներբեռնված դրվագ խաղալը</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Աուդիո և տեսահոլովակները պատրաստվում են այս հեռախոսով և կարող են մի պահ տևել հեռարձակվող դրվագների համար:</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Աուդիո էֆեկտներ</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Վերջին հինգ վայրկյանի ընթացքում ձայնը մեղմորեն մարում է:</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Ավտոմատ ավելացման սահմանաչափ</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Ավտոարխիվ</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Ավտոմատ ներբեռնում</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Ավտոմատ արխիվը պահում է ընթացիկ դրվագը, Հաջորդը և էջանիշները: Վերականգնված դրվագները պաշտպանված են դրվագների սահմանաչափից:</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Ավտոմատ կրկնօրինակումներն օգտագործում են անսահմանափակ կապ</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Ավտոմատ կրկնօրինակումները կդադարեն: Ձեր առկա ամպային կրկնօրինակները և տեղական գրադարանը կպահվեն:</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Ավտոմատ ներբեռնման սահմանափակում յուրաքանչյուր ցուցադրության համար</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Ավտոմատ ներբեռնումներ</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Ավտոմատ ներբեռնումներ միայն Wi-Fi-ով</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Drive-ի ավտոմատ պահուստավորումն այս հեռախոսում կդադարեցվի: Այստեղ ձեր գրադարանը և Google Drive պահուստային պատճենները պահվում են:</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Երգացանկի ավտոմատ ներբեռնումներ</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Հերթի ավտոմատ կարգավորումները չհաջողվեց բեռնել:</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Ավտոմատ կանոնները պահպանում են ընթացիկ դրվագը, Հաջորդը և էջանիշները: Հավանած դրվագները պահվում են, եթե վերևում միացված չեն: Ապաարխիվացումը վերականգնում է տեսանելիությունը՝ առանց նորից ներբեռնելու:</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Ավտոմատ Up Next</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Ավտոմատ Up Next podcasts</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Ավտոմատ աշխատանքը սպասում է համապատասխան մարտկոցի և պահեստավորման: Android կարող է հետաձգել այն: Հոսքային քեշը ժամանակավոր է. օգտագործեք Ներբեռնումը պահված օֆլայն պատճենի համար:</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Ավտոմատ հետևեք փոդքաստին, երբ նվագարկում եք դրա դրվագներից մեկը</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Ավտոմատ նվագարկում</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Հասանելի թողարկումներ այն շոուներից, որոնց հետևում եք:</string>
+    <string name="brink_ui_back_76900f" formatted="false">Ետ</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Վերադարձ դեպի խաղացող</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Վերադարձ դեպի երգացանկ</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Վերադառնալ հերթերի պատմությանը</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Վերադարձ դեպի կարգավորումներ</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Վերադառնալ Կարգավորումներ</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Վերադառնալ ողջունելու</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Ավտոմատ կրկնօրինակում</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Կրկնօրինակեք հիմա</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Կրծքանշաններ</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Քնելու ժամ</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Քնելու ժամի կարգավորումներն անհասանելի են, մինչ ձեր գրադարանը բեռնվում կամ վերականգնվում է:</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Էջանիշի հաստատման ձայն</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Էջանիշ նշում</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Էջանիշեր</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink-ը ներբեռնում է յուրաքանչյուր պահված դրվագ նորից նոր վայրում և հեռացնում հին պատճենը: Դրվագները հեռարձակվում են, մինչև ավարտվի դրանց նոր պատճենը:</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink Android-ի համար</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink-ը չունի հաշիվներ, գովազդ, վերլուծություն կամ հետագծում: Ձեր գրադարանը, լսումների պատմությունը և վիճակագրությունը մնում են այս հեռախոսում.</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink մնում է սև, սպիտակ և մոխրագույն; արվեստի գործն ապահովում է գույնը:</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink կայք</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Քեշել ամբողջ դրվագը հեռարձակման ընթացքում</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Չեղարկել</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Չեղարկել դրվագը</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Վերնագիր (ըստ ցանկության)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Քարտի և վիդեո ձևաչափ</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Քարտ, QR կամ տեսահոլովակ</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Փոխել ժամանակաչափը</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Փոփոխությունները վերաբերում են այս փոդքաստին</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Գլուխներ</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Ստուգեք նոր դրվագների մասին ահազանգերի, ավտոմատ Up Next և ներբեռնումների համար: Շոու բացելը միշտ թարմացնում է այն:</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Ընտրեք Brink Android կրկնօրինակը</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Ընտրեք հավաքածու գրադարանից:</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Ընտրեք նոր տեւողություն կամ ավարտ</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Ընտրեք նախադրված կամ սահմանեք հատուկ հետհաշվարկ:</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Ընտրեք թղթապանակ</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Ընտրեք, թե ինչպես է նորից սկսել «Bedtime»-ը:</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Ընտրեք, թե որքան հեռու է խաղացողը ցատկում հետ և առաջ:</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Ընտրեք ընդմիջումներ այս փոդքասթի համար</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Ընտրեք OPML ֆայլը</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Ընտրեք փոդքաստներ</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Ընտրեք դյուրանցումները և դրանց հերթականությունը: Մյուսները մնում են More-ի տակ:</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Ընտրեք շոուներ</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Ընտրեք շոուներ իրենց շոուի կարգավորումներից: Առկա ներբեռնումները պահպանվում են, երբ այս սահմանաչափը փոխվում է:</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Ընտրեք հիմնական տողի կոճակը և առաջին հերթի սահեցրեք: Բացահայտ Play-ի և հերթագրման գործողությունները մնում են More-ում:</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android կարգավորումներում ընտրեք նոր դրվագի ձայնը և թրթռումը</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Ընտրեք թեմաներ՝ բացահայտումն անհատականացնելու համար</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Ընտրեք մինչև 100 փոդքասթ: Ստացողները կարող են ներմուծել այս OPML ֆայլը; այն պարունակում է թարմացվող բովանդակության հղումներ և լսումների պատմություն չկա:</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Ընտրեք մինչև երեք կոճակ նոր դրվագի ծանուցումների վրա:</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Ընտրեք, թե որտեղ կհայտնվեն այս փոդքաստից ապագա թողարկումները:</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Ընտրեք, թե որ խելացի երգացանկերը ներառեն այս շոուի դրվագները:</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Մաքրել խաղացված ավտոմատ ներբեռնումները</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Պարզ</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Մաքրել բոլորը</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Մաքրել արվեստի գործերի քեշը</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Մաքրել էջանիշների որոնումը</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Մաքրել պատմությունը</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Մաքրել հերթերի պատմությունը</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Մաքրե՞լ հերթերի պատմությունը:</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Մաքրե՞լ վերջին որոնումները:</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Մաքրել որոնումը</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Մաքրել հոսքային քեշը</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Մաքրել տառադարձության որոնումը</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Մաքրել Հաջորդը</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Մաքրե՞լ հաջորդը:</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Փակել էջանիշները</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Փակ խաղացող</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Փակել որոնումը</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Փակել ընտրությունը</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Փակել ցուցադրման էջանիշները</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Գույն</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Կոմպակտ նվագարկչի վիջեթ</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Միացնել Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Շարունակեք</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Շարունակեք լսել</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Շարունակեք ձեր ընթացիկ դրվագը</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Շարունակական նվագարկումը</string>
+    <string name="brink_ui_create_475949" formatted="false">Ստեղծել</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Գրադարանում նախ թղթապանակ ստեղծեք:</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Նախ՝ Գրադարանում ձեռքով ստեղծեք երգացանկ:</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Ստեղծել և ավելացնել</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Ստեղծել հոլովակ</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Ընթացիկ գլուխ</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Ընթացիկ դրվագ</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Ընթացիկ ժամաչափ</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Պատվերով մեդիա գործողություններ</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Պատվերով պատվեր</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Պատվերով նվագարկում</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Պատվերով բաց թողնելու ընդմիջումներով</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Ամենօրյա լսելու հիշեցում</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Փոփոխություններից մոտ 15 րոպե հետո, գումարած ամեն օր, երբ Android-ը թույլ է տալիս ֆոնային աշխատանքը</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Հաջորդը</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Տվյալների օգտագործումը</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Ջնջել ներբեռնումները՝ լսելու կարգավիճակը</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Ջնջել ներբեռնումները, որոնք կան</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Ջնջել</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Ջնջել ֆայլերը խաղալուց հետո</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Ջնջել թղթապանակը</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Ջնջե՞լ այս ֆայլը</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Սարքի լեզուն</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Անջատել</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Անջատել Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Անջատե՞լ Google Drive-ը:</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Բացահայտեք և որոնեք տարածաշրջանը</string>
+    <string name="brink_ui_display_34e108" formatted="false">Ցուցադրել</string>
+    <string name="brink_ui_done_11a676" formatted="false">Կատարված է</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Ներբեռնեք բոլոր…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Բեռնել</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Ներբեռնեք վերջին դրվագը, երբ հետևեք</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Ներբեռնման սահմանաչափ</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Ներբեռնեք նոր դրվագներ</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Ներբեռնեք հիմա · թույլատրել բջջային տվյալները</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Ներբեռնեք երգացանկերը ավտոմատ կերպով</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Կրկին ներբեռնեք փոդքաստ և դրվագային ստեղծագործություն</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Ներբեռնեք Up Next ինքնաբերաբար</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Ներբեռնեք Հաջորդը</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Ներբեռնեք, երբ հետևում եք</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Ներբեռնումներ</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Ներբեռնումներ բջջային տվյալների վրա</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Ներբեռնումների դյուրանցում</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Տևողությունը</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Տևողության պատվերները հաշվում են արդեն լսված ժամանակը:</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Խմբագրել անունը</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Ավարտել նվագարկումը</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Դրվագների գործողություններ</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Դրվագների և գլուխների վերջավորություններ</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Դրվագի մանրամասները</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Դրվագների սահմանաչափը</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Դրվագի հղում</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Դրվագների ցուցակներ</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Դրվագի նշումներ</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Չհաջողվեց բեռնել դրվագի նշումները: Ձեր պահված գրադարանն անփոփոխ է:</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Դրվագների շարքի կոճակ</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Դրվագն անհասանելի է</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Դրվագն անհասանելի է այս գրադարանում: Ձեր ժամադրոշմը և նշումը պահպանվում են:</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Դրվագներ</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Դրվագներ բոլոր փոդքաստներից</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Դրվագները թարմացվում են ավտոմատ կերպով, երբ ձեր գրադարանը փոխվում է:</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Ընդարձակեք նվագարկիչը, երբ ընտրեք դրվագ</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Արտահանում և կրկնօրինակում</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Արտահանել կրկնօրինակ ֆայլը</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Հետադարձ կապ</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Զգացեք ընտրությունը, նվագարկումը և պահված պահերը</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Ֆայլի ստուգում</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Գտեք հետևող փոդքաստ</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Գտեք ավարտված ֆայլերը և վերականգնեք անցանց հղումները</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Գտեք արտագրության մեջ</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Գտեք փոդքաստներ</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Գտնում է ավարտված podcast ֆայլերը և վերականգնում դրանց անցանց հղումները: Ձայնը պահվում է այս սարքում. ոչինչ չի ներբեռնվում կամ ջնջվում:</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Ավարտեք այս դրվագը և նվագարկեք հաջորդը Up Next-ում</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Ուղղել ներբեռնումները</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Թղթապանակի անվանումը</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Թղթապանակներ</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Հետևեք</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Հետևեք փոդքաստին՝ դրա թողարկումները ձեր Մուտքի արկղում տեսնելու համար:</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Հետևեք շոուին՝ այն այս թղթապանակում ավելացնելու համար:</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Հետևեք RSS հոսքին</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Հետևեք յուրաքանչյուր փոդքաստին արտահանված բաժանորդագրության ֆայլում</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Հետևեք նվագարկմանը</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Հետևեք ցուցադրություններին, որոնք խաղում եք</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Հետևյալ հաղորդումներ, հավանումներ, Up Next, երգացանկեր, էջանիշեր, լսումների առաջընթաց, պրոֆիլ և նախապատվություններ: Աուդիո ներբեռնումները և ներմուծված աուդիո ֆայլերը մնում են ձեր հեռախոսում: Կրկնօրինակները անձնական հավելվածի տվյալներ են ձեր Google Drive-ում; դրանք չեն համաժամացվում iCloud-ի հետ կամ չեն միացնում փոփոխությունները սարքերի միջև:</string>
+    <string name="brink_ui_following_344b42" formatted="false">Հետևելով</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Ստացեք ծանուցում, երբ այս հաղորդումը թողարկի դրվագ</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Գնացեք ցույց տալու</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive կրկնօրինակումներ և շարժական վերականգնման ֆայլեր</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Խմբային դրվագներ</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Խմբի չներկայացված շոուներ, որոնք կիսում են կատեգորիա: Ոչինչ չի փոխվում, քանի դեռ չեք ստեղծել թղթապանակ:</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Ուղեցույցներ և կոնտակտային տվյալներ</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Հապտիկ արձագանք</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Դժվարություններ ունե՞ք:</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Ականջակալների կառավարում</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Օգնություն</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Օգնություն համացանցում</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Թաքցնել ծանուցումը, երբ դադար է</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Թաքցնել ընտրված դրվագները, հեռացնել դրանց անցանց պատճենները և հեռացնել դրանք Up Next-ից: Ներկայիս դրվագը պահպանվում է։ Հավանումները, էջանիշները և լսումների պատմությունը պահպանվում են: Ապաարխիվացումը նորից չի ներբեռնվում:</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Թաքցրեք այս դրվագը և հեռացրեք դրա ներբեռնումը և սպասող «Հաջորդ» գրառումը: Լսելու կարգավիճակը, հավանումները և էջանիշները պահպանվում են: Ներկայիս դրվագը պահպանվում է։</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Թաքցնել այս դրվագը, հեռացնել դրա անցանց պատճենը և հեռացնել այն Up Next-ից: Ներկայիս դրվագը պահպանվում է։ Հավանումները, էջանիշները և լսումների պատմությունը պահպանվում են:</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Պատմություն</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Տուն</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Հիմնական էկրան</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Ինչպես է Brink-ը մշակում ձեր տեղեկությունները</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Ներմուծում</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Ներմուծեք աուդիո</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Ներմուծել մեկ այլ հավելվածից</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Ներմուծեք OPML ֆայլ</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Ներմուծեք OPML հղումից</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Ներմուծեք փոդքաստների ցուցակը</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Ներմուծեք փոդքաստներ</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Ընթացքի մեջ է</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Ներառեք արխիվացված դրվագները</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Լռելյայն ներառեք արխիվացված դրվագները յուրաքանչյուր շոուի դրվագների ցանկում</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Ներառեք հավանած դրվագները</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Ներառեք նվագարկված դրվագները Android Auto կամ Ավտոմոբիլային ծրագրերում շոուի դրվագները դիտելիս</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Ժառանգել կանխադրված տեսակավորման կարգը և խմբավորումը</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Խելացի նվագարկման վերսկսում</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Հետաքրքրություններ</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Ներածություն, արտագնա և ռեզյումե</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Պահպանեք ընթացիկ դրվագի և Up Next-ի պատճենը որպես երգացանկ: Up Next ինքնին չի փոխվում:</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Պահպանեք ֆայլի պատճենը</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Պահպանեք վերջին դրվագները</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Էկրանը արթուն պահեք</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Պահպանեք այս դրվագի լսելու դիրքը</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Պահպանեք այս պահը</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Պահեք ձեր գրադարանը ձեզ հետ</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Վերջին 30 օրը</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Վերջին հաջող կրկնօրինակում</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Դասավորություն</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Կարծիք թողեք Google Play-ում</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Թող ինչ-որ մեկը սկանավորի այս դրվագը</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Գրադարանի կրկնօրինակում</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Գրադարան</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Լիցենզիաներ և ծանուցումներ բաց կոդով ծրագրային ապահովման համար, որոնք ներառված են Brink-ում: Ներառված աղբյուրի ֆայլերը հասանելի են ստորև:</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Լիցենզիաներ և աղբյուրների հաստատում</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Ընտրվածի նման</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Միայն հավանած դրվագները</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Սահմանափակում մեկ շոուի համար</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Ցուցակի անունը</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Լսեք մի քանի դրվագ, և ձեր լավագույն հաղորդումները կհայտնվեն այստեղ:</string>
+    <string name="brink_ui_listened_320591" formatted="false">Լսեց</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Լսելու հիշեցման ժամանակը</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Լսելու ժամանակը ներառում է այս հեռախոսի լսումների պատմությունը: Պահպանված ժամանակը հաշվվում է վիճակագրության մեկնարկի պահից: Վիճակագրությունը պահուստավորման մաս չէ:</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Լսելու ընդհանուր գումարները, խնայված ժամանակը և ձեր տարեկան ամփոփումը նորից սկսում են զրոյից: Լսելու պատմությունը պահպանվում է:</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Բեռնել ավելի շատ փոդքաստներ</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Գլուխների բեռնում…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Հրատարակչի տառադարձումը բեռնվում է…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Ձեռքով պատրաստեք երգացանկ կամ օգտագործեք կանոններ՝ այն թարմացնելու համար:</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Դարձրեք հանգիստ ձայները ավելի հեշտ լսելի</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Դարձրեք ավելի հանգիստ ձայներ ավելի հեշտ լսելի</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Կառավարեք ներբեռնումները</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Ձեռքով մաքրում</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ձեռքով ներբեռնումները օգտագործում են վերը նշված բջջային տվյալների կարգավորումը</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ձեռքով ներբեռնումները օգտագործում են «Պահպանման և տվյալների օգտագործում» բաժնում բջջային տվյալների կարգավորումը</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Նշել որպես նվագարկված</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Մարկը խաղաց</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Նշեք՝ չխաղացված</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Առավելագույն րոպե</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Լրատվամիջոցների գործողությունների հրաման</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min րոպե</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Ավելի շատ գործողություններ</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Ավելին</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Ավելի շատ տեղ դրվագի մասին տեղեկությունների համար</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Փոդքաստ հավելվածների մեծ մասը կարող է արտահանել OPML ֆայլ, որը թվարկում է այն հաղորդումները, որոնց հետևում եք: Brink հետեւում է դրա յուրաքանչյուր շոուի:</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Տեղափոխել</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Շարժվեք ավելի վաղ</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Տեղափոխեք առկա ներբեռնումները</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Տեղափոխեք ավելի ուշ</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Շարժումը ցույց է տալիս վեր կամ վար: Նոր շոուները միանում են ավարտին։</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Շոուն այստեղ տեղափոխելը այն կհեռացնի իր նախորդ պանակից:</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Անուն</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Մայրենի նյութ 3 Արտահայտիչ · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Նոր դրվագ գործողություններ</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Նոր դրվագներ</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Նոր թղթապանակ</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Նոր երգացանկ</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Նոր թողարկումներ</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Ավելի նոր</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Նոր ներմուծված աուդիոը միանում է ձեր հերթի ավարտին</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Նորություններ և օգնություն</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Հաջորդ կոճակը</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Հաջորդ դրվագը</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Գլուխներ չեն տրամադրվել</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Ոչ մի դրվագ չի համընկնում:</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Համապատասխան էջանիշեր չկան</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Համապատասխան տեքստ չկա</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Հրատարակչի տառադարձում չկա</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Հերթի փոփոխություններ դեռ չեն պահպանվել</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Ընթեռնելի տեքստ չկա</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Ոչ մի արդյունք</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Ոչ մեկը</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ոչ հիմա</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Այստեղ դեռ ոչինչ</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Ծանուցումներ</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Ծանուցումներ և լրատվամիջոցների վերահսկում</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Այժմ խաղում</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">լսելու</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Անջատված պահում է ձեր հավանած դրվագների ներբեռնումները</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Անցանց լսում</string>
+    <string name="brink_ui_older_03281c" formatted="false">Ավելի հին</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Առցանց արդյունքներն անհասանելի են</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Միայն Wi-Fi-ում</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Հեռացնում է միայն պահպանված նկարները; ձեր ընթացիկ հերթը մնում է անփոփոխ:</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Միայն լիցքավորման ժամանակ</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Բացեք այս սարքում պահված դրվագները</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Բացեք գրադարանը</string>
+    <string name="brink_ui_open_player" formatted="false">Բացեք նվագարկիչը</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Բացեք նվագարկիչը, երբ նվագարկումը սկսվի</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Բաց կոդով լիցենզիաներ</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Բացեք Հաջորդը</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Բացման դրվագ…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Բացվում է այս պահին Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Ընտրովի: Brink-ը սերվերներ չունի. ձեր հաշիվը մնում է այս հեռախոսում, և պահուստավորումները գնում են միայն ձեր Drive-ի մասնավոր պանակ:</string>
+    <string name="brink_ui_order_6be090" formatted="false">Պատվիրել</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Տեղադրեք վեբ հասցե, որը սպասարկում է OPML ֆայլ</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Դադար</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Անհատականացրեք կրկին</string>
+    <string name="brink_ui_play_436e61" formatted="false">Խաղալ</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Նվագարկեք կարճ հնչերանգ, երբ պահվում է ականջակալի էջանիշը</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Նվագարկել դրվագ</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Խաղացեք վերջինը</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Խաղալ ամենավերջին</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Խաղացեք հաջորդը</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Խաղացեք ծանուցումների միջոցով</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Play Up Next-ը հպումով</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Նվագարկեք տեսանյութը որպես աուդիո</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Նվագարկում</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Նվագարկումը փոխվել է: Փորձեք նորից բացել այս գործողությունները:</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Նվագարկում, ներբեռնումներ և նախապատվություններ</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Նվագարկման խնդիրներ</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Նվագարկման կարգավորումներն անհասանելի են, մինչ ձեր գրադարանը բեռնվում կամ վերականգնվում է:</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Նվագարկման կարգավորումներ</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Նվագարկման արագություն</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Նվագարկումն ավտոմատ կերպով դադարում է, երբ այս ժամաչափն ավարտվի:</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Խաղացել է</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Խաղացող</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Խաղացողի դյուրանցումներ</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Երգացանկի անվանումը</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Երգացանկեր</string>
+    <string name="brink_ui_podcast_show" formatted="false">Պոդքաստ շոու</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Նախընտրեք այս փոդքաստը Տնային կարուսելում</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Նախադիտում</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Նախորդ և հաջորդ կոճակներ ականջակալների, մեքենաների և Bluetooth սարքերի վրա</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Նախորդ և հաջորդ հրամանները կիրառվում են յուրաքանչյուր փոդքաստի, ներառյալ Bluetooth սարքերի համար:</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Նախորդ կոճակը</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Առաջնահերթություն տվեք որոնման ճշգրտությանը</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Առաջնահերթ ցուցադրություն</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Գաղտնիություն</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Գաղտնիության քաղաքականություն</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Անձնագիր</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Հրատարակչի հղում և Brink հղում</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Հրատարակիչների ցանց</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR կոդը</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Հերթի պատմություն</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Հերթի պատմությունը չհաջողվեց բեռնել: Ձեր ընթացիկ հերթը անփոփոխ է:</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Հերթի կարգը</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Գնահատել Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Վերջին փոփոխությունները</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Վերջին որոնումները</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Առաջարկվում է այս շոուի կողմից</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Գրանցեք լսելու մանրամասն վիճակագրություն</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Ձայնագրում</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Վերականգնել նախորդ գրադարանը</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Թարմացնել</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Թարմացրեք բոլոր ստեղծագործությունները</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Թարմացրեք հիմա</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Թարմացրեք փոդքաստները հետին պլանում</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Թարմացնել շոուն</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Թարմացնել շոուները</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Թարմացրեք՝ այս հաշիվը պահպանված Brink գրադարանների համար ստուգելու համար:</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Հիշեցման ժամանակը</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Հեռացնել ներբեռնումները</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Հեռացնել ներբեռնումները…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Հեռացրեք սպասման յուրաքանչյուր դրվագ: Նվագարկվող դրվագը մնում է, իսկ հերթերի պատմությունը պահպանում է պատճենը:</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Հեռացնել Up Next-ից</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Հեռացրեք ներմուծված աուդիոն, երբ այն մինչև վերջ նվագարկվի</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Հեռացնե՞լ ընտրված ներբեռնումները:</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Հեռացրեք լրատվամիջոցների ծանուցումը, երբ նվագարկումը դադարեցված է</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Վերանվանել ֆայլը</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Վերանվանել երգացանկը</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Վերադասավորում է սպասման դրվագները՝ պահպանելով ընթացիկ դրվագը և նվագարկումը: Հավասար կամ անհայտ արժեքները պահպանում են իրենց հերթի հերթականությունը:</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Կրկնեք ողջույնը և թեմայի կարգավորումը</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Փոխարինե՞լ հաջորդը:</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Վերականգնել</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Վերականգնե՞լ լսումների վիճակագրությունը:</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Վերականգնել լռելյայն</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Վերագործարկեք ընտրանքները</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Վերագործարկեք նախորդ ժամանակաչափը</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Վերականգնել գրադարանի կրկնօրինակը</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Վերականգնել կրկնօրինակ ֆայլը</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Վերականգնել Drive-ից</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Վերականգնել գրադարանը</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Վերականգնել հերթը</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Վերականգնել ձեր գրադարանը</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Ձեր գրադարանը վերականգնվում է…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Վերսկսել լսելը</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Վերսկսել լսելու դյուրանցումը</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Վերսկսել հետ վերադարձը</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Պահպանում</string>
+    <string name="brink_ui_retry_942087" formatted="false">Կրկին փորձեք</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Կրկին փորձեք դրվագի մանրամասները</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Կրկին փորձեք բեռնել դրվագները</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Կրկին փորձեք առցանց որոնում</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Կրկին փորձեք նվագարկումը</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Հետ շրջել 10 վայրկյան 5 րոպե դադարից հետո, 15՝ մեկ ժամ և 30 օր հետո</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">30 վայրկյանից ավելի դադարից հետո ետ շրջեք 5 վայրկյան</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS feed</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Պահպանել</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Պահպանեք պատճենը</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Պահել որպես երգացանկ</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Պահպանեք նոր ներբեռնումները</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Պահպանեք նոր թողարկումները ավտոմատ կերպով: Առկա դրվագները մնում են այնպիսին, ինչպիսին կան:</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Պահպանեք հերթագրված դրվագները անցանց լսելու համար</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Պահպանեք վերջին դրվագը, երբ հետևում եք շոուն</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Պահպանեք նորագույն դրվագը, երբ հետևում եք շոուն</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Հեռարձակվող դրվագի մնացած մասը պահեք ժամանակավոր պահեստում՝ ավելի հարթ լսելու համար: Օգտագործում է Wi-Fi-ը, եթե բջջային տվյալների ներբեռնումը միացված չէ:</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Պահեք ձեր Google Drive-ում և վերականգնեք, երբ փոխեք Android հեռախոսը: Brink-ը պահում է ձեր երեք վերջին կրկնօրինակները:</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Պահված ներբեռնումները մնում են այս սարքում: Հոսքային քեշը ժամանակավոր է:</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Պահված պահը</string>
+    <string name="brink_ui_search_49c266" formatted="false">Որոնում</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Թղթապանակների որոնում</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Որոնեք կենդանի փոդքաստներ և ձեր գրադարանը</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Որոնեք նշումներ, հատվածներ կամ դրվագներ</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Որոնումը ցույց է տալիս</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Որոնեք ավելի շատ թղթապանակներ գտնելու համար:</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Որոնեք ավելի շատ հաղորդումներ գտնելու համար:</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Որոնեք ձեր փոդքաստները</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Ընտրել</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Ընտրեք դրվագ</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Ընտրեք ցուցադրված (մինչև 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Կարգավորումներ</string>
+    <string name="brink_ui_share_29887a" formatted="false">Կիսվել</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Կիսվեք աուդիոով</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Կիսեք քարտը</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Կիսվեք ախտորոշմամբ</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Կիսվեք դրվագով</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Համօգտագործեք թղթապանակի փոդքաստները</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Կիսվել հղումով</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Կիսվեք փոդքասթների ցանկով</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Share QR կոդը</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Կիսվեք տեսանյութով</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Կրճատեք դադարները և հեշտացրեք ավելի հանգիստ ձայները:</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Լսելիս կարճացրեք լուռ դադարները</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Ցույց տալ այնպիսի գործողությունները, ինչպիսիք են արագությունը և նշեք որպես նվագարկված նվագարկման հսկիչների կողքին</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Ցուցադրել արխիվացված</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Ցույց տալ արխիվացված դրվագները</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Ցույց տալ դրվագների նկարները լրատվամիջոցների ծանուցման, կողպէկրանի և մեքենայի ցուցադրման մեջ: Կիրառվում է հաջորդ դրվագից։</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Ցույց տալ, հաղորդավար, հյուր կամ թեմա</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Ցույց տալ ավելի շատ փոդքաստներ</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Ցույց տալ խաղացողի վրա</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Ցույց տալ խաղացված դրվագները մեքենայում</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Ցույց տալ թարմացման առաջընթացը</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Ցույց տալ կարգավորումները</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Ցույց տալ բաց թողնել հետ և առաջ: Անջատեք՝ փոխարենը նախորդ և հաջորդ դրվագները ցուցադրելու համար:</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Դուրս գալ</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Դուրս գալ Google-ից</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Մուտք եք գործել Google-ով</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Բաց թողնել հետ</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Բաց թողնել կոճակները</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Բաց թողնել հսկիչները</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Բաց թողեք տեսանյութի վերծանումը վիդեո փոդքաստներում՝ տվյալների և մարտկոցը խնայելու համար</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Բաց թողնել առաջ</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Բաց թողնել ներածությունը</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Բաց թողնել outro-ն</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Բաց թողնել լռությունը</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Ավելի դանդաղ, բայց ճշգրիտ որոնում որոշ MP3 ֆայլերում: Կիրառվում է բեռնված հաջորդ դրվագի համար:</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Խելացի երգացանկեր</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Պատկերները պահվել են նախքան հերթի փոփոխությունները: Վերականգնումը փոխարինում է «Վերջին հաջորդը»՝ պահպանելով ընթացիկ դրվագը և դրա նվագարկման վիճակը:</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Որոշ ֆայլեր չհաջողվեց ստուգել որպես ամբողջական: Դրանք պահվել են անփոփոխ։</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Տեսակավորել դրվագները</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Ձայն և թրթռում</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Արագություն և աուդիո էֆեկտներ</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Արագությունը և աուդիո էֆեկտները կարող են հարմարեցվել յուրաքանչյուր փոդքաստի համար:</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Արագություն և էֆեկտներ</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Քառակուսի, պատմություն կամ լանդշաֆտային պատկեր</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Սկսեք ընթացիկ դիրքից</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Սկսեք լսել</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Քայլեր Apple Podcasts, Spotify, Pocket Casts և այլոց համար</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Դադարեցրեք և փակեք այս դրվագը: Up Next մնում է:</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Սահմանված ժամանակի փոխարեն կանգ առեք բնական ընդմիջման վրա:</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Պահպանում</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Հոսք</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Հեռարձակե՞լ բջջային ինտերնետով:</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Առաջարկվող թղթապանակներ</string>
+    <string name="brink_ui_support_be9194" formatted="false">Աջակցություն</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Առայժմ վերջ</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Դրվագը չհաջողվեց բեռնել: Ձեր գրադարանն անփոփոխ է:</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Առաջին երկու գործողությունները հայտնվում են ծանուցման և կողպման էկրանում: Android Auto կարող է ավելին ցույց տալ:</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Նվագարկվող դրվագը և Up Next միշտ պահվում են:</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Հրատարակիչը դրվագների նշումներ չի ներառել:</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Հրատարակչի սղագրությունը ընթեռնելի տեքստ չի պարունակում: Դրվագների նշումները դեռ հասանելի են:</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Թեմա</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Այս դրվագն այլևս հասանելի չէ ձեր գրադարանում:</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Սա մեծ ցուցակ է: Brink ներմուծում է մեկ փոդքաստ: Ավարտված բաժանորդագրությունները պահպանվում են, եթե դադարեցնեք. նորից բացեք ֆայլը՝ անավարտ գրառումները նորից փորձելու համար:</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Այս հրատարակիչը չի տրամադրում տառադարձում իր հոսքում: Դուք դեռ կարող եք կարդալ դրվագի նշումները:</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Այս հրատարակիչը չի ներառել գլուխների նշիչներ այս դրվագի համար:</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Այս շոուն</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Խնայված ժամանակ</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Ներկացրեք Brink-ի հիմնական էկրանի վիջեթները ձեր պաստառների գույներով</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Վերնագիր</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Այսօր</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Այս տարվա լավագույն շոուները</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Հետևեք խնայված ժամանակը, ամենօրյա լսումները և լավագույն հաղորդումները այս սարքում: Պահպանված առաջընթացը և առկա վիճակագրությունը պահպանվում են:</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Սղագրություն</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Տառադարձումը չհաջողվեց բեռնել</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Սղագրության քաղվածք</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Կտրեք լռությունը</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Փորձեք մեկ այլ հաղորդում, հյուր կամ թեմա:</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Անջատեք դրվագի մանրամասները բացելու համար: Պահեք տող՝ ցանկացած ռեժիմում վերադասավորելու համար:</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Անջատեք՝ փոխարենը փոդքասթի նկարը ցուցադրելու համար</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Ապաարխիվացնել բոլոր դրվագները</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Ապաարխիվացնել</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Չներկայացված</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Ի տարբերություն ընտրվածի</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Չխաղված</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Հաջորդը</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Հաջորդը</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Վերև Հաջորդ պատվերը</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Վերև Հաջորդ սահեցրեք</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Մինչև հինգ րոպե որպես աուդիո, վիդեո, քարտ կամ հղում</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Օգտագործեք հղում</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Օգտագործեք առավելագույնը առնվազն այնքան ժամանակ, որքան նվազագույնը:</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Օգտագործեք հավելվածի կանխադրված կարգավորումները</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Օգտագործեք հավելվածների կանխադրված կարգավորումները կամ ընտրեք կանոններ այս շոուի համար:</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Օգտագործեք տարբեր արագություն և էֆեկտներ այս փոդքասթի համար</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Օգտագործեք գրադարանի պատվերը</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Օգտագործեք ձեր վերջին քնելու ժամաչափը</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Օգտագործում է ձեր ավտոմատ ներբեռնման ցանցը և մարտկոցի կարգավորումները</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Ձայնի ուժեղացում</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Պաստառների գույներ վիդջեթների համար</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Զգուշացրեք բջջային տվյալների հոսքից առաջ</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Կայք</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Այն, ինչ պահպանվել է</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Ինչն էր աչքի ընկնում.</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Երբ սահմանը հասնում է</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Երբ Up Next-ն ավարտվի, շարունակեք նվագարկել հաջորդ չնվագարկված դրվագը շոուի, երգացանկից, ներբեռնումների կամ հավանածների ցանկից, որտեղից վերջին անգամ խաղացել եք։</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Մինչ աուդիոն նվագարկվում է և Brink բաց է</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi միայն</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Լայն նվագարկչի վիջեթ</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Կոմպակտ նվագարկիչ</string>
+    <string name="brink_ui_widget_description" formatted="false">Վերսկսեք ձեր փոդքաստը, դադարեցրեք կամ բաց թողեք առանց բացելու Brink:</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Նվագարկման կառավարում</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Նշումներով</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Աշխատում է Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Դուք կարող եք փակել այս թերթիկը, քանի դեռ ստուգումը շարունակվում է:</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ձեր ընթացիկ նվագարկումը, Up Next, ներբեռնումների և լսումների պատմությունը մնում են անփոփոխ:</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Ձեր դրվագները, ներբեռնումները, էջանիշները և լսումների պատմությունը մնում են գրադարանում:</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Ձեր հետևած հաղորդումները, դրվագները և ներբեռնումները մնում են ձեր գրադարանում: Այս թղթապանակն օգտագործող խելացի երգացանկերը նախ պետք է խմբագրվեն:</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Ձեր մուտքի արկղը</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ձեր գրադարանը չհաջողվեց բեռնել: Ձեր պահված պահերը պահվում են:</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Ձեր գրադարանը պահվում է այս սարքում: Պահպանեք կրկնօրինակը Google Drive-ում՝ այն վերականգնելու համար մեկ այլ Android հեռախոսի վրա:</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Ձեր գրադարանն աշխատում է անցանց: Միացրեք Google Drive-ը գրադարանի կրկնօրինակում` վերականգնման պատճենը մեկ այլ Android հեռախոսի համար պահելու համար:</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Ձեր անունը</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Ձեր հաջորդ լավ լսումը սկսվում է այստեղ</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Ձեր նախորդ հերթը հայտնվում է այստեղ դրվագները հեռացնելուց, մաքրելուց, տեսակավորելուց կամ փոխարինելուց հետո:</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Ձեր հերթը պարզ է</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Ձեր պահված դրվագները կհայտնվեն այստեղ:</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Ձեր որոնման պատմությունն այս հեռախոսում կհեռացվի:</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Ձեր լավագույն ցուցադրությունները</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Ձեր թեմաները</string>
+    <string name="brink_youtube_empty">Այս աղբյուրի համար հաստատված տեսանյութեր չկան:</string>
+    <string name="brink_youtube_link_label">YouTube ալիք, երգացանկ կամ տեսանյութի հղում</string>
+    <string name="brink_youtube_lookup">Նայեք վերև</string>
+    <string name="brink_youtube_open">Բացել է YouTube</string>
+    <string name="brink_youtube_open_link">Բացեք YouTube հղումը</string>
+    <string name="brink_youtube_podcasts">Փոդքաստներ YouTube-ում</string>
+    <string name="brink_youtube_see_all">Տես բոլորը</string>
+    <string name="brink_youtube_show_less">Ցույց տալ ավելի քիչ</string>
+    <string name="brink_youtube_unavailable">Տեսանյութերի կատալոգն այս պահին անհասանելի է:</string>
+</resources>

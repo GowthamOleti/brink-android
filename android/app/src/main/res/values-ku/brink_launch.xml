@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d beş</item>
+        <item quantity="one">%d beş</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d episodes</item>
+        <item quantity="one">%d episode</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d deqîqe</item>
+        <item quantity="one">%d minute</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d nîşan dide</item>
+        <item quantity="one">%d li pey nîşanê</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podcast</item>
+        <item quantity="one">%d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">%d podcastên din bişopînin</item>
+        <item quantity="one">%d podcastek din bişopînin</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Import %d podcasts</item>
+        <item quantity="one">Import %d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">%d mijarên din hilbijêrin</item>
+        <item quantity="one">%d mijarek din hilbijêrin</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">%d podkastên ku di vê pelê de hatine dîtin binirxînin.</item>
+        <item quantity="one">%d podkasta ku di vê pelê de hatî dîtin binihêrin.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d dîmenên dîmen nehatin xwendin.</item>
+        <item quantity="one">%1$d dîmenderê nehat xwendin.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d episodes</item>
+        <item quantity="one">%d episode</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Pelê bigire</string>
+    <string name="brink_apple_access_active">Brink+ hat restorekirin</string>
+    <string name="brink_apple_access_check">Kontrol bike Brink+ gihîştina</string>
+    <string name="brink_apple_access_checking">Brink+…</string>
+    <string name="brink_apple_access_detail">Hesabê Apple-ê ya ku hûn bikar tînin bikar bînin ku hûn têkevin Brink li ser iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Ji bo vê Hesabê Apple tu kirîna Brink+ nehat dîtin. Li ser iPhone-a xwe, dema ku bi vî hesabî ketî Brink veke û di mîhengên Account de li ser Restore Purchases bitikîne. Paşê li vir dîsa kontrol bike.</string>
+    <string name="brink_apple_access_sign_out">Di Brink de ji Apple derkeve</string>
+    <string name="brink_apple_access_title">Brink+ ji iPhone</string>
+    <string name="brink_apple_access_reason">Te Brink li ser iPhone bi kar anî? Bi Apple re têkeve da ku Brink+ biparêzî û pirtûkxaneya xwe bînî.</string>
+    <string name="brink_apple_access_unavailable">Brink nekarî kirîna we kontrol bike. Dema ku hûn serhêl in dîsa biceribînin.</string>
+    <string name="brink_apple_check_sign_in">Têketina Apple-ê kontrol bikin</string>
+    <string name="brink_apple_check_transfer_and_access">Pirtûkxaneyê û Brink+ kontrol bikin</string>
+    <string name="brink_apple_checking_sign_in">Kontrolkirina têketina Apple…</string>
+    <string name="brink_apple_sign_in">Bi Apple re têkevin</string>
+    <string name="brink_apple_sign_in_expired">Têketina te Brink qediya. Dîsa bi Apple re têkevin.</string>
+    <string name="brink_apple_sign_in_retry">Têketina Apple neqediya. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_apple_sign_in_unavailable">Têketina Apple-ê niha ne berdest e. Ji kerema xwe dîsa biceribîne.</string>
+    <string name="brink_apple_sign_in_waiting">Têketinê bi Apple-ê re di geroka xwe de biqedînin, dûv re vegerin Brink.</string>
+    <string name="brink_apple_signed_in">Bi Apple re têketin</string>
+    <string name="brink_assistant_description">Di Brink de beşan bibînin, Up Next îdare bikin, dakêşan û nîşangiran hilînin, lîstin kontrol bikin, û demjimêrek xewê saz bikin.</string>
+    <string name="brink_assistant_playback_channel">Daxwazên Playback</string>
+    <string name="brink_assistant_playback_message">Daxuyaniya Brink bikirtînin da ku beşê vekin, dûv re Play bikirtînin.</string>
+    <string name="brink_assistant_playback_title">Beşa veke li Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive kopiyên taybet ên pêşandanên ku hûn dişopînin, ecibandin, Next Next, lîsteyên lîstikê, nîşangir, pêşkeftin û statîstîkên guhdarîkirinê, profîla we, û vebijarkên we digire. Nîşaneyên pêşandana beşê piştî vesazkirinê ji nûvekirina her podcastê vedigerin, û hûn dikarin beşan ji nû ve dakêşin. Piştgiriyên bihîstwerî yên îthalkirî çalak bikin da ku pelên xwe hilînin.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Dengê îthalkirî paşve hilînin</string>
+    <string name="brink_backup_include_audio_detail">Pelên ku hûn vediguhezînin li hilana xweya Google Drive ya taybet bar bikin. Ger hûn vê yekê qut bikin guhertoyên paşvekêşana heyî kopiyên xwe diparêzin.</string>
+    <string name="brink_backup_restore_section">Nûvdekirin</string>
+    <string name="brink_backup_save_section">Vegere</string>
+    <string name="brink_bedtime_auto_restart">Dema ku ez ji nû ve dest pê bikim</string>
+    <string name="brink_bedtime_auto_restart_help">Dema ku hûn di nav yek hûrdemê de piştî ku Demjimêra razanê biqede, ji nû ve dest pê bikin.</string>
+    <string name="brink_bedtime_change_timer">Demjimêr biguherînin</string>
+    <string name="brink_bedtime_chapter">Beşên</string>
+    <string name="brink_bedtime_chapter_count">hejmara beşa</string>
+    <string name="brink_bedtime_custom_duration">dem Custom</string>
+    <string name="brink_bedtime_decrease">Kêmkirin %1$s</string>
+    <string name="brink_bedtime_duration_range">1 heta 240 hûrdem</string>
+    <string name="brink_bedtime_enter_chapters">Hejmara beşan (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Hejmara beşan (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Deqe (1–240)</string>
+    <string name="brink_bedtime_episode">Episodes</string>
+    <string name="brink_bedtime_episode_count">hejmara episode</string>
+    <string name="brink_bedtime_extend">+%1$d min</string>
+    <string name="brink_bedtime_increase">Zêdekirin %1$s</string>
+    <string name="brink_bedtime_minutes">Minutes</string>
+    <string name="brink_bedtime_no_chapters">Dema ku ev beş beş hene, demjimêrên beşê hene.</string>
+    <string name="brink_bedtime_no_episode">Ji bo destpêkirina Demjimêra razanê, episodeek hilbijêrin.</string>
+    <string name="brink_bedtime_options">Vebijarkên timer</string>
+    <string name="brink_bedtime_pause_after">Piştî lêdanê rawestînin</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s maye</string>
+    <string name="brink_bedtime_restart_current">Demjimêra heyî ji nû ve bidin destpêkirin</string>
+    <string name="brink_bedtime_shake">Ji bo ji nû ve destpêkirinê bihejînin</string>
+    <string name="brink_bedtime_shake_help">Bi hejandina têlefona xwe ve jimartinek çalak li ser dirêjahiya wê ya orjînal vegerînin.</string>
+    <string name="brink_bedtime_shake_unavailable">Li ser vê cîhazê ji nû ve destpêkirina Shake ne berdest e.</string>
+    <string name="brink_bedtime_start">Demjimêr dest pê bike</string>
+    <string name="brink_bedtime_timer_running">Timer dixebite</string>
+    <string name="brink_bedtime_turn_off">Temirandin</string>
+    <string name="brink_bedtime_update">Demjimêr nûve bikin</string>
+    <string name="brink_bottom_player">Navîgasyon Bottom</string>
+    <string name="brink_car_download_episode">Beşa dakêşanê</string>
+    <string name="brink_car_queue_last">Zêde bikin dawiya Up Next</string>
+    <string name="brink_car_queue_next">Play next</string>
+    <string name="brink_card_cover">Lihêv</string>
+    <string name="brink_card_editorial">Edîtorî</string>
+    <string name="brink_card_format">Çap</string>
+    <string name="brink_card_minimal">Minimal</string>
+    <string name="brink_card_preparing">Amadekirina pêşdîtinê…</string>
+    <string name="brink_card_preview">Pêşdîtina kartê parve bikin</string>
+    <string name="brink_card_retry_preview">Pêşdîtina ji nû ve biceribîne</string>
+    <string name="brink_card_split">Qelişandin</string>
+    <string name="brink_card_style">Awayî</string>
+    <string name="brink_continue_empty">Tiştek nîvco ne</string>
+    <string name="brink_continue_empty_support">Episodên ku hûn dest pê dikin dê li vir xuya bibin gava ku hûn derbasî tiştek din bibin.</string>
+    <string name="brink_continue_in_progress">Ez teslîm nabim</string>
+    <string name="brink_continue_remove">Ji Guhdarîkirinê Berdewam Bikin</string>
+    <string name="brink_design_about_show">Li ser vê nîşanê</string>
+    <string name="brink_design_all_categories">Hemû kategoriyan</string>
+    <string name="brink_design_clear_category">Parzûna paqij: %1$s</string>
+    <string name="brink_design_discover_podcasts">Podcastan kifş bikin</string>
+    <string name="brink_design_listening_time">Dema guhdarîkirinê</string>
+    <string name="brink_design_open_show_details">Agahiyên nîşanê vekin</string>
+    <string name="brink_design_retry_artwork">Karê hunerî ji nû ve biceribîne</string>
+    <string name="brink_design_search_options">Vebijêrkên lêgerînê</string>
+    <string name="brink_design_search_placeholder">Li podcast an beşan bigerin</string>
+    <string name="brink_design_search_shows">Nîşan dide</string>
+    <string name="brink_design_waiting">Li benda</string>
+    <string name="brink_design_welcome">Bi xêr hatî Brink</string>
+    <string name="brink_design_welcome_detail">Podcastên ku hûn ê jê hez bikin kifş bikin, bi pêşandanên xweyên bijare re bimeşin, û her guhdarî bikin ya xwe.</string>
+    <string name="brink_empty_archived">No episodes arşîvkirin</string>
+    <string name="brink_empty_archived_support">Episodek ji menuya wê arşîv bikin da ku li vir bibînin.</string>
+    <string name="brink_empty_bookmarks">Hê nîşanker tune</string>
+    <string name="brink_empty_bookmarks_search_support">Beşek din, têbînî, jêgirtin, an parzûnek din biceribîne.</string>
+    <string name="brink_empty_bookmarks_support">Di lîstikvanê de nîşanek zêde bikin da ku vegerin wê gavê.</string>
+    <string name="brink_empty_clear_filters">Parzûnên paqij bikin</string>
+    <string name="brink_empty_completed">No episodes qedandiye</string>
+    <string name="brink_empty_completed_support">Beşên ku hûn diqedînin an wekî guhdarîkirî nîşan didin li vir xuya dikin.</string>
+    <string name="brink_empty_discover">Podcast tune ku nîşan bide</string>
+    <string name="brink_empty_discover_support">Nûve bikin da ku hûn podcastan kontrol bikin, an li pêşandanek bi navê bigerin.</string>
+    <string name="brink_empty_downloads">Hê dakêşan tune</string>
+    <string name="brink_empty_downloads_active">Tu dakêşan di pêş de tune</string>
+    <string name="brink_empty_downloads_all">Hemî dakêşan nîşan bide</string>
+    <string name="brink_empty_downloads_failed">Daxistinên têkçûyî tune</string>
+    <string name="brink_empty_downloads_offline">No episodes offline xilas kirin</string>
+    <string name="brink_empty_downloads_search">Daxistinên hevber tune</string>
+    <string name="brink_empty_downloads_support">Di dema serhêl de li ser dakêşanê bikirtînin da ku wê ji bo guhdarîkirina negirêdayî hilînin.</string>
+    <string name="brink_empty_expected_releases">No weşanên pêşeroj</string>
+    <string name="brink_empty_files">No audio imported</string>
+    <string name="brink_empty_files_support">Ji bo guhdarîkirina wê di Brink de pelek dengî derxînin.</string>
+    <string name="brink_empty_in_progress">No episodes li pêş</string>
+    <string name="brink_empty_in_progress_support">Beşên ku hûn dest bi guhdarîkirinê dikin li vir xuya dikin.</string>
+    <string name="brink_empty_inbox_checking">Kontrolkirina pêşandanên weyên şopandin…</string>
+    <string name="brink_empty_inbox_filters">Tu episodes bi van parzûnan re hev nagirin</string>
+    <string name="brink_empty_inbox_priority">Ji pêşandanên pêşîn tu berdan</string>
+    <string name="brink_empty_inbox_priority_support">Ji bo dîtina beşên wê yên nû li vir pêşandanek li pey xwe wekî pêşîn nîşan bikin.</string>
+    <string name="brink_empty_inbox_today">Îro serbestberdan tune</string>
+    <string name="brink_empty_inbox_week">Di vê hefteyê de serbestberdan tune</string>
+    <string name="brink_empty_inbox_window">No weşanên dawî</string>
+    <string name="brink_empty_inbox_window_support">Beşên nû yên ji podcastên ku hûn dişopînin li vir xuya dibin.</string>
+    <string name="brink_empty_inbox_yesterday">No serbestberdana duh</string>
+    <string name="brink_empty_internet_settings">Mîhengên Înternetê</string>
+    <string name="brink_empty_liked">Beşên ecibandî tune</string>
+    <string name="brink_empty_liked_support">Mîna serpêhatiyek ku hûn li vir bibînin.</string>
+    <string name="brink_empty_offline">Girêdana înternetê tune</string>
+    <string name="brink_empty_offline_chapters">Bi înternetê ve girêdin da ku nîşankerên beşê ji bo vê beşê bar bikin.</string>
+    <string name="brink_empty_offline_inbox">Têkilî bikin ku ji bo beşên nû podcastên xweyên şopîner kontrol bikin.</string>
+    <string name="brink_empty_offline_onboarding">Ji bo lêgerîna podcastan an pêşniyarên barkirinê bi înternetê ve girêdin.</string>
+    <string name="brink_empty_offline_saved_results">Encamên tomarkirî û berê hatine barkirin nîşan dide. Ji bo bêtir girêdan.</string>
+    <string name="brink_empty_offline_search">Ji bo lêgerîna bêtir podcast û beşan bi înternetê ve girêdin. Hûn hîn jî dikarin li pirtûkxaneya xweya tomarkirî bigerin.</string>
+    <string name="brink_empty_offline_show">Ji bo barkirina beşan ji vê podcastê bi înternetê ve girêdin.</string>
+    <string name="brink_empty_offline_show_saved">Têkilî bikin ku vê podcastê nûve bikin. Beşên tomarkirî hîn jî berdest in.</string>
+    <string name="brink_empty_offline_transcript">Ji bo barkirina vê transkriptê bi înternetê ve girêdin.</string>
+    <string name="brink_empty_offline_youtube">Ji bo barkirina vîdyoyên ji YouTube bi înternetê ve girêdin.</string>
+    <string name="brink_empty_onboarding_support">Bi navî li podcastek bigerin an ji nû ve barkirina pêşniyaran biceribînin.</string>
+    <string name="brink_empty_onboarding_unavailable">Podcastên pêşniyarkirî tune</string>
+    <string name="brink_empty_playlist">Ev lîsteya lîstikê vala ye</string>
+    <string name="brink_empty_playlist_support">Pêşekek beşê bikar bînin da ku wê li vê lîsteya lîstikê zêde bikin.</string>
+    <string name="brink_empty_playlists">Hîn lîsteyên lîstikê tune</string>
+    <string name="brink_empty_queue">Up Next vala ye</string>
+    <string name="brink_empty_queue_search">Di Up Next de beşên hevber tune</string>
+    <string name="brink_empty_recent_listening">Guhdariya dawî tune</string>
+    <string name="brink_empty_recent_listening_support">Ji bo dîtina çalakiya 30 rojên paşîn li vir li beşekê guhdarî bikin.</string>
+    <string name="brink_empty_search_support">Lêgerînek cûda biceribînin an qada lêgerînê paqij bikin.</string>
+    <string name="brink_empty_settings">Mîhengên lihevhatî tune</string>
+    <string name="brink_empty_show_episodes">No episodes berdest in</string>
+    <string name="brink_empty_show_load_failed">Nekarî beşan bar bike</string>
+    <string name="brink_empty_show_refresh_failed">Nekarî beşan nûve bike</string>
+    <string name="brink_empty_smart_playlist">Tu episodes bi van qaîdeyên hev</string>
+    <string name="brink_empty_smart_playlist_support">Qaîdeyan biguherînin an pêşandanên bêtir bişopînin. Beşên hevberkirî bixweber xuya dibin.</string>
+    <string name="brink_empty_youtube_unavailable">Vîdyoyan nehat barkirin</string>
+    <string name="brink_episode_listening_progress">Pêşveçûna guhdariya Episode</string>
+    <string name="brink_episode_play_from">Play ji %1$s</string>
+    <string name="brink_episode_season_number">Demsal %1$d</string>
+    <string name="brink_history_empty_detail">Piştî ku hûn dest bi guhdarîkirinê dikin, beş li vir xuya dibin.</string>
+    <string name="brink_history_episodes">Episodes di dîrokê de</string>
+    <string name="brink_history_more">Zêdetir bar bike · %1$d ji %2$d</string>
+    <string name="brink_history_no_episodes">Dîroka guhdarîkirinê hîn tune</string>
+    <string name="brink_history_search_empty">Sernavek an navê podcastê biceribînin.</string>
+    <string name="brink_history_search_failed">Dîroka guhdarîkirinê nekarî bar bike.</string>
+    <string name="brink_history_undated">Dîroka guhdarîkirinê nenas</string>
+    <string name="brink_history_yesterday">Do</string>
+    <string name="brink_home_filter_priority">Pêşeyî</string>
+    <string name="brink_home_filter_releases">berdan Parzûna</string>
+    <string name="brink_home_filter_this_week">Vê hefteyê</string>
+    <string name="brink_home_filter_yesterday">Do</string>
+    <string name="brink_inbox_expected_empty">Îro û sibê tu serbestberdan nayê hêvî kirin.</string>
+    <string name="brink_inbox_expected_explanation">Texmîn dîroka berdana dawî ya pêşandanên ku hûn dişopînin bikar tînin.</string>
+    <string name="brink_inbox_expected_no_follows">podcastek bişopînin da ku weşanên wê yên pêşerojê bibînin.</string>
+    <string name="brink_inbox_expected_releases">Belavokên Hêvîdarkirî</string>
+    <string name="brink_inbox_expected_today">Tê payîn îro</string>
+    <string name="brink_inbox_expected_tomorrow">Tê payîn sibê</string>
+    <string name="brink_inbox_released_today">îro hat berdan</string>
+    <string name="brink_iphone_backup_confirm">Vê pirtûkxaneyê iPhone derxînin?</string>
+    <string name="brink_iphone_backup_detail">Pelê .brinkbackup ku ji Brink li ser iPhone hatî hinardekirin hilbijêrin.</string>
+    <string name="brink_iphone_backup_import">Import iPhone hilanînê</string>
+    <string name="brink_iphone_backup_reading">Xwendina iPhone hilanînê…</string>
+    <string name="brink_iphone_backup_summary">Di vê hilanînê de %1$d pêşandan, %2$d beş, %3$d lîsteyên lîstikê û %4$d nîşangir hene. Tiştên îthalkirî dê li pirtûkxaneya weya heyî werin zêdekirin. Pelên dengî dikarin dîsa werin daxistin.</string>
+    <string name="brink_iphone_transfer_check">Ji bo pirtûkxaneya iPhone kontrol bikin</string>
+    <string name="brink_iphone_transfer_import">Import ji iPhone</string>
+    <string name="brink_iphone_transfer_missing">Li ser iPhone-a xwe, App Settings → Import &amp; Export → Move to Android veke da ku pelekî pirtûkxaneyê tomar bikî. Wê li vê telefonê kopî bike, paşê li vir hilbijêre.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink nikarî pirtûkxaneya iPhone we kontrol bike. Dema ku hûn serhêl in dîsa biceribînin.</string>
+    <string name="brink_label_add_at">Li %1$s zêde bike</string>
+    <string name="brink_label_archive_all">Arşîva hemûyan (%1$d)</string>
+    <string name="brink_label_archive_episodes">Arşîv %1$d beşan?</string>
+    <string name="brink_label_archive_these_and_older">Arşîvkirina van û kevntir (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d beşên berdest</string>
+    <string name="brink_label_brink_action">Brink çalakî</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Aboneyên qedandî têne parastin. Ji bo ji nû ve biceribîne pelê careke din derxîne; şopên heyî têne paşguh kirin.</string>
+    <string name="brink_label_customize_inbox">Inboxê xweş bikin</string>
+    <string name="brink_label_delete">%1$s jê bibe?</string>
+    <string name="brink_label_downloaded">%1$d daxistin</string>
+    <string name="brink_label_episode_artwork">Xebata hunerî ya Episode: %1$s</string>
+    <string name="brink_label_episodes">%1$d beş</string>
+    <string name="brink_label_episodes_2">%1$s beş</string>
+    <string name="brink_label_filters">Parzûnên</string>
+    <string name="brink_label_group">Kom</string>
+    <string name="brink_label_hide_played">Veşêre lîstiye</string>
+    <string name="brink_label_hide_show_from_inbox">Pêşandana ji Inboxê veşêre</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s nayê daxistin. Streaming daneyên mobîl bikar tîne.</string>
+    <string name="brink_label_length_genre_filters">Parzûnên dirêj û celeb</string>
+    <string name="brink_label_link_at">Girêdana li %1$s</string>
+    <string name="brink_label_load_more">Zêdetir barkirin</string>
+    <string name="brink_label_load_more_episodes_of">Beşên zêdetir bar bike · %1$d ji %2$d</string>
+    <string name="brink_label_load_more_of">Zêdetir bar bike · %1$d ji %2$d</string>
+    <string name="brink_label_load_more_of_shown">Zêdetir bar bike · %1$d ji %2$d nîşan dan</string>
+    <string name="brink_label_load_more_releases_of">Zêdetir berdan bar bike · %1$d ji %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Biçe jêr</string>
+    <string name="brink_label_move_to_top">Biçe serî</string>
+    <string name="brink_label_new">Nşh</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Tu Sonos axaftvan nehat dîtin. Piştrast bikin ku ev têlefon li ser heman Wi-Fi ye.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d ji %2$d hate kontrol kirin · %3$d şopandin · %4$d tune</string>
+    <string name="brink_label_page">Rûpel %1$d</string>
+    <string name="brink_label_played_inactive">Hat lîstin: %1$s · Neçalak: %2$s</string>
+    <string name="brink_label_podcast_import">Import podcast</string>
+    <string name="brink_label_preview_of_the_first_episodes">Pêşdîtina beşên yekem %1$d</string>
+    <string name="brink_label_releases_from">Serbest ji</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">%1$s û dengê wê ji vê cîhazê rake. Ev nayê betalkirin.</string>
+    <string name="brink_label_remove_from">Rake ji %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Ji bo %1$d beşên hilbijartî kopiyên negirêdayî rakin. Kopiyên ku niha têne lîstin an jî di Up Next de têne girtin. Episode û kêliyên rizgarkirî di pirtûkxaneya we de dimînin.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Beşên li benda %1$d rakin. Beşa lîstikê lîstin berdewam dike, û hûn dikarin navnîşê ji dîroka dorê vegerînin.</string>
+    <string name="brink_label_rows">Rêz</string>
+    <string name="brink_label_saved_at">Li %1$s hatiye tomarkirin</string>
+    <string name="brink_label_saved_moments">%1$d kêliyên xilas kirin</string>
+    <string name="brink_label_search_again">Dîsa bigerin</string>
+    <string name="brink_label_seconds">%1$s - %2$s · %3$s çirke</string>
+    <string name="brink_label_select_episodes">Beşan hilbijêrin</string>
+    <string name="brink_label_selected">%1$d hilbijartin</string>
+    <string name="brink_label_share_podcasts">Share %1$d podcasts</string>
+    <string name="brink_label_show">Rêdan</string>
+    <string name="brink_label_shuffle_up_next">Veguhere Next</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos dengê weşanger rasterast diherike. Kurtkirina bêdeng û zêdekirina deng tenê li ser vê têlefonê tê sepandin.</string>
+    <string name="brink_label_sort">Jiberhevxistin</string>
+    <string name="brink_label_speaker_controls">Axaftvan kontrol dike</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Axaftvan li ser vê Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Bi telefonê raweste û berdewam bike</string>
+    <string name="brink_label_stop_import">Import rawestînin</string>
+    <string name="brink_label_unhide">Veveşêre</string>
+    <string name="brink_label_use_mobile_data">Daneyên mobîl bikar bînin</string>
+    <string name="brink_library_add_shows">Peldankê biguherînin da ku hilbijêrin ka kîjan podcast li vir xuya dibin.</string>
+    <string name="brink_library_add_suggested">Peldankên Pêşniyar zêde bikin</string>
+    <string name="brink_library_badge_latest">Beşa nû</string>
+    <string name="brink_library_badge_unfinished">Beşên neqediyayî: %1$s</string>
+    <string name="brink_library_badge_unplayed">Beşên nelîstin: %1$s</string>
+    <string name="brink_library_caught_up">Hemû girtin</string>
+    <string name="brink_library_caught_up_detail">Nîşan vedigere dema ku ew episodeek nû hebe.</string>
+    <string name="brink_library_compact_grid">Tora kompakt</string>
+    <string name="brink_library_create_all_folders">Hemî biafirîne %1$d</string>
+    <string name="brink_library_create_folder">Peldanka çêbikin</string>
+    <string name="brink_library_create_group">Podcastên xwe yên şopîner di peldankekê de kom bikin.</string>
+    <string name="brink_library_default_view">Pêşniyara Bingehîn</string>
+    <string name="brink_library_delete_named_folder">\"%1$s\" jê bibe?</string>
+    <string name="brink_library_display_options">Vebijarkên sêwirana podcast, cûrbecûr û nîşanan</string>
+    <string name="brink_library_edit_folder">Peldanka biguherîne</string>
+    <string name="brink_library_empty_folder">Di vê peldankê de nîşan tune</string>
+    <string name="brink_library_find_follows">Ji bo destpêkirina avakirina Pirtûkxaneya xwe podcastan bibînin.</string>
+    <string name="brink_library_folder_actions">Çalakiyên peldankê</string>
+    <string name="brink_library_folder_selected_count">Nîşan dide · %1$d hilbijartî</string>
+    <string name="brink_library_hide_played">Pêşandanên Played Veşêre</string>
+    <string name="brink_library_large_grid">Tora mezin</string>
+    <string name="brink_library_liked">Ecibandin</string>
+    <string name="brink_library_move_down">Biçe %1$s xwarê</string>
+    <string name="brink_library_move_to_top">Bigerin %1$s berbi jor</string>
+    <string name="brink_library_move_up">Move %1$s jor</string>
+    <string name="brink_library_no_folders">Hê peldank tune</string>
+    <string name="brink_library_no_follows">Nîşaneyên şopandin tune</string>
+    <string name="brink_library_no_matches">Ne maçên</string>
+    <string name="brink_library_no_suggestions">Pêşniyarên peldanka nû tune</string>
+    <string name="brink_library_reorder_folders">Peldankan Re Order</string>
+    <string name="brink_library_reorder_shows">Reorder Shows</string>
+    <string name="brink_library_search_empty">Tu pêşandan an peldanka \"%1$s\" li hev nayê.</string>
+    <string name="brink_library_selected">Hilbijartin</string>
+    <string name="brink_library_share_shows">Share Shows</string>
+    <string name="brink_library_show_played">Show Played Shows</string>
+    <string name="brink_library_sort_by">Sort By</string>
+    <string name="brink_library_suggestions_empty">Pêşniyar dema ku pêşandanên nepelkirî kategoriyek parve dikin xuya dibin.</string>
+    <string name="brink_library_your_podcasts">Podcastên we</string>
+    <string name="brink_link_accounts">Hesabên Apple û Google girêdin</string>
+    <string name="brink_link_already_linked">Yek ji van hesaban jixwe girêdanek pirtûkxaneyê heye. Berî ku hesabek din hilbijêrin wê girêdanê qut bikin.</string>
+    <string name="brink_link_apple_account">Hesabê Apple</string>
+    <string name="brink_link_apple_signed_in">Bi Apple re têketin</string>
+    <string name="brink_link_checking_apple">Kontrolkirina têketina Apple…</string>
+    <string name="brink_link_disconnect">Girêdana pirtûkxaneyê qut bike</string>
+    <string name="brink_link_disconnect_detail">Android û iPhone dê parvekirina guhertinan rawestînin. Pirtûkxane û paşvekêşên we yên hilanîn berdest dimînin.</string>
+    <string name="brink_link_open_iphone">Hesabên girêdayî. Li ser iPhone xwe, mîhengên hesabê Brink vekin û bi Android re Syncê hilbijêrin.</string>
+    <string name="brink_link_sign_in_both">Bi Google û Apple re têkevinê da ku pirtûkxaneya Brink xwe bi iPhone re parve bikin.</string>
+    <string name="brink_link_title">Bi iPhone re hevdeng bikin</string>
+    <string name="brink_link_unavailable">Brink nekarî girêdana pirtûkxaneya we kontrol bike. Dema ku hûn serhêl in dîsa biceribînin.</string>
+    <string name="brink_link_verify_apple">Têketina Apple-ê kontrol bikin</string>
+    <string name="brink_local_network_allow">Destûrê bide gihîştina tora herêmî</string>
+    <string name="brink_local_network_description">Bi Sonos axaftvan û podcastên ku li ser Wi-Fi-ya we têne mêvandar kirin ve girêdin.</string>
+    <string name="brink_nav_inbox">Inbox</string>
+    <string name="brink_notification_refresh_channel">Nûvekirina podcastê</string>
+    <string name="brink_notification_refresh_progress">%1$d ji %2$d nîşan dide</string>
+    <string name="brink_notification_refreshing">Podcastên nûjen</string>
+    <string name="brink_notification_reminder_body">Dema ku hûn bin podcastên we û Up Next amade ne.</string>
+    <string name="brink_notification_reminder_channel">Guhdarîkirina bîranînan</string>
+    <string name="brink_notification_reminder_title">Dem ji bo guhdariyek baş</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Bişûndekirin</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink nekarî pêşandanên têra xwe bibîne. Ji nû ve girêdin da ku dîsa biceribînin.</string>
+    <string name="brink_onboarding_choose">Dosya OPML barkirin</string>
+    <string name="brink_onboarding_choose_different">Pelek cûda hilbijêrin</string>
+    <string name="brink_onboarding_clear_search">Lêgerînê paqij bike</string>
+    <string name="brink_onboarding_continue_empty">Bêyî şopandinê bidomînin</string>
+    <string name="brink_onboarding_continue_library">Bi pirtûkxaneya heyî re bidomînin</string>
+    <string name="brink_onboarding_dismiss">Berdan</string>
+    <string name="brink_onboarding_done">Kirin</string>
+    <string name="brink_onboarding_error">Tiştek xelet derket. Dubare bixebitin.</string>
+    <string name="brink_onboarding_following">Pêketînî</string>
+    <string name="brink_onboarding_google">Bi Google re berdewam bikin</string>
+    <string name="brink_onboarding_guest">Wek mêvan berdewam bikin</string>
+    <string name="brink_onboarding_import_action">Anîn</string>
+    <string name="brink_onboarding_import_detail">Podcastên ku we berê ji Pocket Casts dişopînin bînin.</string>
+    <string name="brink_onboarding_import_progress">%1$d ji %2$d kontrol kirin</string>
+    <string name="brink_onboarding_import_skip">Ji bo niha derbas bibin</string>
+    <string name="brink_onboarding_import_summary">%1$d şopandin · %2$d berê hat şopandin · %3$d tune</string>
+    <string name="brink_onboarding_import_title">Pêşandanên xwe bînin Brink</string>
+    <string name="brink_onboarding_importing">Importing podcasts…</string>
+    <string name="brink_onboarding_intro_detail">Brink ji we re dibe alîkar ku hûn çêtir guhdarî bikin, kêliyên girîng bi notan hilînin, û kifş bikin ka li gorî berjewendîyên xwe paşê çi bilîzin.</string>
+    <string name="brink_onboarding_intro_title">Podcast, hemî li yek cîhek.</string>
+    <string name="brink_onboarding_no_feeds_saved">Hin podcast nehatin şopandin. Dîsa biceribînin an pêşandanên din hilbijêrin.</string>
+    <string name="brink_onboarding_opml_card_detail">Pelek abonetiyê ya ku ji Pocket Casts hatiye derxistin hilbijêrin.</string>
+    <string name="brink_onboarding_opml_help">Ez çawa dikarim pelek OPML bistînim?</string>
+    <string name="brink_onboarding_opml_help_footnote">Pelek OPML pêşandanên weyên şopîner vedigire. Beşên hatine lîstin û pozîsyonên guhdarîkirinê bi ser nakevin.</string>
+    <string name="brink_onboarding_opml_help_title">Pelê OPML derxe</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Bikirtînin Import &amp; Export OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Pocket Casts vekin û Profîl bikirtînin.</string>
+    <string name="brink_onboarding_pocket_return">Vegere Brink û pelê Upload OPML bikirtîne.</string>
+    <string name="brink_onboarding_pocket_save">Pelê tomar bike hilbijêrin û pelê OPML li ser cîhaza xwe bihêlin.</string>
+    <string name="brink_onboarding_pocket_settings">Tap gear Settings.</string>
+    <string name="brink_onboarding_reading">Xwendina aboneyan…</string>
+    <string name="brink_onboarding_replay_detail">Berjewendiyên xwe hilbijêrin û podcastên nû bibînin ku bişopînin.</string>
+    <string name="brink_onboarding_results">Encamên lêgerînê</string>
+    <string name="brink_onboarding_retry">Dubare bixebitin</string>
+    <string name="brink_onboarding_return_to_picks">Vegere hilbijarkên podcastê</string>
+    <string name="brink_onboarding_review">Aboneyên Review</string>
+    <string name="brink_onboarding_saving">Hilbijartinên xwe tomar dike…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Pêşandan ji dîmenên pirtûkxaneya Pocket Casts xwe bibînin.</string>
+    <string name="brink_onboarding_screenshot_choose">Dîmenên dîmenan hilbijêrin</string>
+    <string name="brink_onboarding_screenshot_choose_again">Dîmenên cihêreng hilbijêrin</string>
+    <string name="brink_onboarding_screenshot_heading">Import ji screenshots</string>
+    <string name="brink_onboarding_screenshot_instructions">Dîmenên pirtûkxaneya Pocket Casts xwe hilbijêrin. Brink sernavên pêşandanê yên ku ew dikare bixwîne dinihêre.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Tu pêşandan li hev nayên. Dîmenên bi navên pêşandana tevahî xuyakirî biceribînin.</string>
+    <string name="brink_onboarding_screenshot_read_as">Bixwîne wekî %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink nikarîbû wan dîmenan bixwîne. Wêneyên cûda hilbijêrin û dîsa biceribînin.</string>
+    <string name="brink_onboarding_screenshot_review">Review maçên</string>
+    <string name="brink_onboarding_screenshot_review_detail">Pêşandanên ku hûn dixwazin bişopînin hilbijêrin.</string>
+    <string name="brink_onboarding_screenshot_scanning">Li navên podcastê digerin…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Di Pocket Casts de, Podcasts vekin, menuya sê xalî bikirtînin, dûv re Lîsteya di binê Layout de hilbijêrin.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Navên nîşanan bi tevahî xuya bikin. Hûn dikarin heya 10 dîmenan hilbijêrin.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink wêneyên li ser vê cîhazê dixwîne û ji bo lêgerîna pelrêçê navên xuyang bikar tîne.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Maçan binirxînin û kîjan nîşanan bişopînin hilbijêrin.</string>
+    <string name="brink_onboarding_screenshot_title">Wêneyên dîmenan barkirin</string>
+    <string name="brink_onboarding_screenshot_unavailable">Lêgerîna podcastê ne berdest e. Ji nû ve girêdan û dîsa biceribîne.</string>
+    <string name="brink_onboarding_search">Li podcastan bigerin</string>
+    <string name="brink_onboarding_search_empty">Tu podcast nehat dîtin. Lêgerînek din biceribîne.</string>
+    <string name="brink_onboarding_see_all">Hemî bibînin</string>
+    <string name="brink_onboarding_setup">Sazkirina podcastên xwe</string>
+    <string name="brink_onboarding_signing_in">Têkeve…</string>
+    <string name="brink_onboarding_start">Dest bi guhdarîkirinê bikin</string>
+    <string name="brink_onboarding_suggestions">Podcastên ku hûn bişopînin hilbijêrin</string>
+    <string name="brink_onboarding_suggestions_detail">Çend pêşandan bişopînin da ku dest pê bikin. Xwarina we li dora wan mezin dibe.</string>
+    <string name="brink_onboarding_tap_to_continue">Ji bo berdewamiyê li her deverê bikirtînin</string>
+    <string name="brink_onboarding_top_chart">Serê %1$s</string>
+    <string name="brink_onboarding_topics">Ya ku hûn jê hez dikin hilbijêrin</string>
+    <string name="brink_onboarding_topics_detail">Mijarên ku mîna we deng dikin bikirtînin. Brink dema ku hûn guhdarî dikin hînbûnê berdewam dike.</string>
+    <string name="brink_open_show">Pêşandan vekin</string>
+    <string name="brink_playback_audio">Lez &amp; deng</string>
+    <string name="brink_playback_autoplay">Piştî Up Next lîstin bidomînin</string>
+    <string name="brink_playback_custom_audio">Lez û deng xweş bikin</string>
+    <string name="brink_playback_custom_skip">Bişkokên derbasbûnê xweş bikin</string>
+    <string name="brink_playback_defaults_summary">Ji hêla podcastên ku pêşnumayên sepanê dişopînin têne bikar anîn.</string>
+    <string name="brink_playback_episode_boundaries">Di nav her beşê de</string>
+    <string name="brink_playback_interruptions">Astengkirin</string>
+    <string name="brink_playback_notifications">Dema ku notification dilîze</string>
+    <string name="brink_playback_player_display">Pêşandana lîstikvan</string>
+    <string name="brink_playback_podcast_scope">Ev podcast</string>
+    <string name="brink_playback_resume">Piştî rawestanekê paşde bizivirin</string>
+    <string name="brink_playback_resume_help">Piştî ku hûn ji bo 5 hûrdeman an jî dirêjtir hatine sekinandin, dengek piçûk dubare bikin.</string>
+    <string name="brink_playback_resume_rewind">Dema ku ji nû ve dest pê bike, paşde bikişîne</string>
+    <string name="brink_playback_seconds">%1$d sek</string>
+    <string name="brink_playback_start_resume">Destpêk &amp; ji nû ve dest pê kirin</string>
+    <string name="brink_playback_using_audio_defaults">Leza sepanê, qutkirina bêdeng û zêdekirina deng bikar tîne.</string>
+    <string name="brink_playback_using_skip_defaults">Pêşniyarên sepanê: paş %1$d çirk, pêş %2$d çirk.</string>
+    <string name="brink_player_classic">Classic</string>
+    <string name="brink_player_classic_description">Minî-lîstikvanek li jor barika navîgasyonê diherike.</string>
+    <string name="brink_player_episode_notes">Têbînî Episode</string>
+    <string name="brink_player_episode_video">Episode video</string>
+    <string name="brink_player_move_earlier">Move %1$s berê</string>
+    <string name="brink_player_move_later">Move %1$s paşê</string>
+    <string name="brink_player_move_to_top_of_more">Bigerin %1$s berbi jora More</string>
+    <string name="brink_player_position">helwesta Playback</string>
+    <string name="brink_player_prioritize_more_actions">Çalakiyên bêtir pêşîn bikin</string>
+    <string name="brink_player_prioritize_more_actions_hint">Hilbijêre ka kîjan kurtebir di Zêdetir de yekem xuya dibin.</string>
+    <string name="brink_player_speed_description">Leza playback, %1$s car</string>
+    <string name="brink_player_strip">Player Strip</string>
+    <string name="brink_player_strip_description">Li binê barika navîgasyonê ya di sêwiranên portreya kompakt de tê girêdan.</string>
+    <string name="brink_podcast_settings_alerts">Hişyariyên beşê nû</string>
+    <string name="brink_podcast_settings_archive_rules">Kîjan beşan ji bo arşîvkirin</string>
+    <string name="brink_podcast_settings_archive_summary">Beşên lîstin an kevntir veşêre</string>
+    <string name="brink_podcast_settings_custom_list">Lîsteya beşê xweş bikin</string>
+    <string name="brink_podcast_settings_display_summary">Rêzkirin û kom episodes</string>
+    <string name="brink_podcast_settings_downloads_summary">Daxistinên otomatîk û sînorên beşê</string>
+    <string name="brink_podcast_settings_episode_list">Lîsteya Episode</string>
+    <string name="brink_podcast_settings_list_defaults">Pêşniyarên sepanê: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Kurtenivîsa podcastê zêde bikin</string>
+    <string name="brink_podcast_settings_pin_summary">Vê podcastê ji ekrana xweya malê vekin</string>
+    <string name="brink_podcast_settings_playback_summary">Leza, deng û bazdan</string>
+    <string name="brink_podcast_settings_playlists_summary">Vê podcastê têxin nav lîsteyên lîstikên biaqil</string>
+    <string name="brink_podcast_settings_priority">Pêşî li Malê bidin</string>
+    <string name="brink_podcast_settings_queue_summary">Beşên nû li Up Next zêde bikin</string>
+    <string name="brink_podcast_settings_sort_group">Rêzkirin &amp; komkirin</string>
+    <string name="brink_podcast_settings_title">Mîhengên Podcast</string>
+    <string name="brink_preview_show">Pêşdîtin nîşan bide</string>
+    <string name="brink_profile_choose_photo">Wêne hilbijêrin</string>
+    <string name="brink_profile_edit_photo">Wêneya profîlê biguherîne</string>
+    <string name="brink_profile_listened_for">Te guhdarî kiriye</string>
+    <string name="brink_profile_photo_failed">Wêneyê profîla te nehat tomarkirin. Dîsa bi wêneyek ji pirtûkxaneya xwe biceribîne.</string>
+    <string name="brink_profile_photo_picker_failed">Hilbijêra wêneyê nikarî veke. Dubare bixebitin.</string>
+    <string name="brink_profile_remove_photo">Wêne jêbirin</string>
+    <string name="brink_profile_system_notifications">Agahiyên pergalê</string>
+    <string name="brink_profile_theme">Moda ronahî &amp; tarî</string>
+    <string name="brink_profile_view_stats">Statîstîkên guhdarîkirinê bibînin</string>
+    <string name="brink_publisher_ad_skip">Reklama nîşankirî ya weşanger derbas bikin</string>
+    <string name="brink_publisher_ad_undo">Derketina reklamê betal bike</string>
+    <string name="brink_queue_hide_search">Lêgerînê veşêre</string>
+    <string name="brink_queue_history_add_missing">Beşên winda zêde bikin</string>
+    <string name="brink_queue_history_replace">Li şûna Up Next</string>
+    <string name="brink_queue_history_replace_description">Beşên tomarkirî dê li şûna beşên li bendê bin. Beşa lîstika we li cihê ku lê ye dimîne.</string>
+    <string name="brink_queue_history_replace_title">Li şûna rêza xweya Up Next?</string>
+    <string name="brink_queue_open_inbox">Inboxê vekin</string>
+    <string name="brink_queue_play_time">Play · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s hiştin</string>
+    <string name="brink_queue_search">Search Up Next</string>
+    <string name="brink_queue_search_count">%1$d ji %2$d beşan dişibin hev</string>
+    <string name="brink_queue_search_failed">Up Next nehate lêgerîn</string>
+    <string name="brink_queue_search_hint">Nîşan, beş, an note</string>
+    <string name="brink_queue_searching">Lêgerîna Paşê…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s tê zanîn</string>
+    <string name="brink_queue_time_left">%1$s · %2$s maye</string>
+    <string name="brink_search_bookmarks">Li nîşanan bigerin</string>
+    <string name="brink_search_collection">Li beşan bigerin</string>
+    <string name="brink_search_downloads">Li dakêşanan bigerin</string>
+    <string name="brink_search_languages">Zimanan bigerin</string>
+    <string name="brink_search_settings">Mîhengên lêgerînê</string>
+    <string name="brink_select_shown">Hilbijêre nîşankirî</string>
+    <string name="brink_settings_home_sections">Beşên Malê</string>
+    <string name="brink_settings_update_preferences">Preferences Update</string>
+    <string name="brink_show_listened">%1$s ji %2$s guhdarî kir</string>
+    <string name="brink_show_listened_unknown_duration">%1$s guhdarî kir</string>
+    <string name="brink_sleep_timer_notification">Brink demjimêrê xewê</string>
+    <string name="brink_sleep_timer_remaining">Dema mayî</string>
+    <string name="brink_stats_all_time">Her dem</string>
+    <string name="brink_stats_load_failed">Amarên guhdarîkirinê nekarîn bar bikin.</string>
+    <string name="brink_stats_since">Ji ber ku %1$s</string>
+    <string name="brink_stats_this_year">Ev sal</string>
+    <string name="brink_strip_loading">Playback barkirin</string>
+    <string name="brink_strip_more_actions">More çalakiyên playback</string>
+    <string name="brink_strip_open_player">Lîstikvanê veke ji bo %1$s</string>
+    <string name="brink_strip_skip_back">Vegere %1$d çirke</string>
+    <string name="brink_strip_skip_forward">Pêş %1$d çirke</string>
+    <string name="brink_strip_timer_off">Timer off</string>
+    <string name="brink_strip_timer_on">Timer li ser</string>
+    <string name="brink_sync_checking">Kontrolkirina Google Drive ji bo pirtûkxaneya we…</string>
+    <string name="brink_sync_continue_offline">Dewam bike dema hevdengkirinê li bendê ye</string>
+    <string name="brink_sync_failed">Hevdemkirina Google bi dawî nebû. Pirtûkxaneya weya herêmî li ser vê têlefonê hatî tomarkirin.</string>
+    <string name="brink_sync_no_backup">Di vê hesabê Google de hîn pirtûkxaneyek tomarkirî tune</string>
+    <string name="brink_sync_now">Niha hevdeng bikin</string>
+    <string name="brink_sync_off">Hevdengkirina pirtûkxaneya Google neçalak e</string>
+    <string name="brink_sync_reconnect">Ji nû ve têkevinê da ku hevdengkirina Google ji nû ve dest pê bike</string>
+    <string name="brink_sync_restored">Pirtûkxane ji Google Drive hatiye restorekirin</string>
+    <string name="brink_sync_saved">Pirtûkxane hevdem kirin</string>
+    <string name="brink_sync_title">Hevdengkirina pirtûkxaneya Google</string>
+    <string name="brink_sync_waiting">Guhertin hene ku li benda hevdengkirinê ne</string>
+    <string name="brink_sync_wifi">Li bendê ne ku Wi-Fi pirtûkxaneya we hevdeng bike</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 roj berê</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Berhevokek ji xwe</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Dema ku Brink podcastan kontrol dike agahdariyek bêdeng. Pêdivî ye ku agahdarî bêne destûr kirin.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Pêşandanek dikare di yek peldankê de be.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Ji dor</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Di dema mayî ya lîstikvan de leza lîstikê hesab bikin</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Actions</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Nîşanek lê zêde bike da ku vegere dema xweya tam an notek hilîne.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Ji pêşekên wan beşan li Up Next zêde bikin.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Weşanên pêşerojê ji podcastên hilbijartî zêde bikin. Dema ku hûn qaîdeyek çalak bikin beşên heyî nayên zêdekirin.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Pelên îthalkirî li Up Next zêde bikin</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Beşên nû zêde bikin</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Kontrolên lêdanê û rêyên rasterast li pirtûkxaneya xwe zêde bikin.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Pêşandan li ser ekrana malê zêde bikin</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Zêde bikin dawiya Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Têxe lîsteya lîstikê</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Li dorê zêde bikin</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Dema mayî eyar bikin</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Pêşveçû</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Piştî 24 saetan. Kopiyên bi destan, ecibandin, nîşangir û Up Next digire.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Piştî 24 saetan. Dakêşandinên bi destan, ecibandin, nîşangir û beşan di Up Next de digire.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Gişt</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Hemî nîşan dide</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Hemû podcast</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Destûrê bide arşîva otomatîk ku beşên ku we jê hez dikin tê de bin</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Destûrê bide qaîdeyên dakêşana paşîn</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Jixwe Brink bikar tînin? Pirtûkxaneya xwe sererast bikin</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Di heman demê de gava ku pêşnumayek diguhezînin mîhengên navnîşa beşên xwerû ji nû ve bikin</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Her gav Up Next bi rengên tarî nîşan bidin</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Hilbijarkek vala hemî pêşandanên jêrîn dihewîne.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Bîranînek vebijarkî li ser vê têlefonê; radestkirin dibe ku ji hêla Android kontrolên pîlê ve dereng bibe.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Her peldankek</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">îkonê app</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Zimanê app</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Guhertoya sepanê, cîhaz, mîheng û têketina serîlêdana dawî. No podcast an dîroka guhdarîkirinê.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Xuyabûnî</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Li podcastan bêyî mîhengên xwerû tê sepandin</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Ji dakêşanên otomatîkî re derbas dibe</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Ji bo dakêşanên nû yên destan tê sepandin</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Ji bo ragihandina medyayê, kilîtkirina ekranê û Android Auto derbas dibe.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Bikaranîn</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Guherandinên li ser bicîh bikin</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Li podcastên heyî bicîh bikin</string>
+    <string name="brink_ui_archive_534112" formatted="false">Arşîv…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Arşîv</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Hemî beşên lîstin arşîv bike…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arşîv û ragirtin</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Beşa arşîvkirinê?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Arşîv beşan vedişêre û kopiyên negirêdayî radike. Guhdariya dîrokê û kêliyên rizgarkirî dimînin.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Beşên neçalak arşîv bikin</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Arşîv lîstin episodes</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Beşên arşîvkirî ji feed we veşartiye. Kopiyên negirêdayî û navnîşên dorê yên li bendê têne rakirin; dîroka guhdarîkirinê, ecibandin û nîşangir xilas dibin.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Beşa lîstikê arşîv dike û ya din dilîze</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Rêzkirina xwerû…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Kontrolên hunerî û lîstikê</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Karên hunerî li ser ekrana kilîtkirî</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Berî lîstina beşeke ku nayê daxistin bipirse</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Klîbên deng û vîdyoyê li ser vê têlefonê têne çêkirin û dikarin ji bo beşên weşandî demekî bigirin.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">bandorên deng</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Di pênc saniyeyên paşîn de deng bi nermî diherike.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Sînorê otomatîk zêde bike</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Auto arşîv</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Daxistina otomatîkî</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Arşîva otomatîkî ya heyî, Up Next û nîşangiran digire. Beşên vesazkirî ji sînorê beşê têne parastin.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Vegerandina otomatîkî pêwendiyek bêpîvan bikar tîne</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Piştgiriya otomatîkî dê raweste. Piştgiriya weya ewr a heyî û pirtûkxaneya herêmî dê bêne girtin.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Sînorê dakêşana otomatîkî ya her pêşandanê</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Daxistinên otomatîkî</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Tenê dakêşandinên otomatîkî li ser Wi-Fi</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Piştgiriya Drive-a otomatîk dê li ser vê têlefonê raweste. Pirtûkxaneya we ya li vir û paşkêşên we yên li Google Drive têne parastin.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Daxistina lîsteya lîstikê ya otomatîkî</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Mîhengên dorê yên otomatîkî nehat barkirin.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Rêgezên otomatîkî beşa heyî, Pêşveçûn û nîşangiran diparêzin. Heya ku li jor neyên aktîfkirin, beşên hezkirî têne parastin. Rakirina arşîvkirinê bêyî dakêşanê dîsa xuyangiyê vedigerîne.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Otomatîk Up Next</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Otomatîk Up Podcasts Next</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Karê otomatîk li benda baterî û hilanînek têr e. Android dibe ku dereng bike. Streaming cache demkî ye; Daxistinê ji bo kopiyek negirêdayî ya tomarkirî bikar bînin.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Gava ku hûn yek ji beşên wê dilîzin, bixweber podcastek bişopînin</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Weşanên berdest ji pêşandanên ku hûn dişopînin.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Paş</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Vegere lîstikvanê</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Vegere lîsteyên lîstikê</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Vegere dîroka dorê</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Vegere mîhengan</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Vegere Mîhengan</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Vegere bi xêr hatî</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Vegere bixweber</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Vegere niha</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Badges</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Dema razanê</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Dema ku pirtûkxaneya we tê barkirin an nûvekirin, kontrolên dema razanê ne berdest in.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Dengê erêkirina nîşankirinê</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Nîşe nîşankirin</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Bookmarks</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink her beşê tomarbûyî dîsa di cîhê nû de dadixe û kopiya kevn jê dike. Episode diherikin heya ku kopiya wan a nû biqede.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink ji bo Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink hesab, reklam, analîtîk an şopandin tune. Pirtûkxaneya we, dîroka guhdarîkirinê û statîstîkên we li ser vê têlefonê dimînin;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink reş, spî û gewr dimîne; karê hunerî reng dide.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink malpera</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Di dema weşanê de tevahiya beşê bişopîne</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Bişûndekirin</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Betal betal bike</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Sernav (vebijarkî)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Forma karta û vîdyoyê</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Qert, QR an clip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Demjimêr biguherînin</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Guhertin li ser vê podcastê derbas dibin</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Beşên</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Ji bo alerzan, otomatik Up Next û dakêşan ji bo beşên nû kontrol bikin. Vekirina pêşandanek her gav wê nû dike.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Piştgiriyek Brink Android hilbijêrin</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Ji Pirtûkxaneyê berhevokek hilbijêrin.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Demjimêrek an dawiya nû hilbijêrin</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Pêşniyarek hilbijêrin an hejmartinek xwerû destnîşan bikin.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Peldanka hilbijêre</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Vebijêrin ka Bedtime dîsa çawa dest pê dike.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Hilbijêre ka lîstikvan çiqas ber bi paş û pêş ve diçe.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Ji bo vê podcastê navberan hilbijêrin</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Pelê OPML hilbijêre</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Podcasts hilbijêrin</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Kurtebir û rêza wan hilbijêrin. Yên din di bin More bimînin.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Pêşandan hilbijêrin</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Pêşandan ji mîhengên pêşandana wan hilbijêrin. Dema ku ev sînor diguhere dakêşanên heyî têne parastin.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Bişkoka rêza sereke û pêla yekem a rêzê hilbijêrin. Çalakiyên Play û rêzê yên eşkere di More de dimînin.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Di mîhengên Android de deng û lerizîna nû-pisodê hilbijêrin</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Mijaran hilbijêrin ku vedîtinê kesane bikin</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Heya 100 podcast hilbijêrin. Wergirt dikarin vê pelê OPML îtxal bikin; ew girêdanên xwarinê û dîroka guhdarîkirinê tune.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Li ser agahdariyên serpêhatiya nû heta sê bişkokan hilbijêrin.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Hilbijartina ku weşanên pêşerojê ji vê podcastê têne xuyang kirin.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Hilbijêrin kîjan lîsteyên lîstikên biaqil beşên ji vê pêşandanê vedigirin.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Daxistinên otomatîk ên lîstinkirî paqij bikin</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Zelal</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Hemî paqij bike</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Veşartina karê hunerî paqij bike</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Lêgerîna nîşankerê paqij bike</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Dîrokê paqij bike</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Dîroka rêzê paqij bike</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Dîroka rêzê paqij bike?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Lêgerînên dawî paqij bikin?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Lêgerînê paqij bike</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Cache-ya streaming paqij bike</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Lêgerîna transkriptê paqij bike</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Paqij bike Next</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Paşê Paqij bike?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Nîşanan bigire</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Close player</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Lêgerînê bigire</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Hilbijartinê bigire</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Nîşaneyên nîşan bide girtin</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Reng</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widgeta lîstikvanê kompakt</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Girêdan Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Berdewamkirin</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Guhdarîkirinê bidomînin</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Beşa xweya niha bidomînin</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Playback Continuous</string>
+    <string name="brink_ui_create_475949" formatted="false">Xûliqandin</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Pêşî di Pirtûkxaneyê de peldankek biafirîne.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Pêşî di Pirtûkxaneyê de navnîşek lîstika destan biafirînin.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Biafirînin û lê zêde bikin</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Klîp çêkin</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Beşa heyî</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">episode niha</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Demjimêra niha</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Çalakiyên medyayê yên Custom</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Siparîşa Custom</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">playback Custom</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Navberên derbasbûna xwerû</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Bîranîna guhdariya rojane</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Nêzîkî 15 hûrdem piştî guheztinan, plus rojane, dema ku Android destûrê dide xebata paşîn</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Next</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Bikaranîna daneyan</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Bi rewşa guhdarîkirinê dakêşan jêbirin</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Daxistinên ku hene jêbirin</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Jêbirin</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Piştî lîstikê pelan jêbirin</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Peldanka jêbirin</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Vê pelê jê bibe?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Zimanê cîhazê</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Hevqetandin</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Veqetandinê Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Veqetandin Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Herêmê kifş bikin û bigerin</string>
+    <string name="brink_ui_display_34e108" formatted="false">Pêşkêşî</string>
+    <string name="brink_ui_done_11a676" formatted="false">Kirin</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Hemî dakêşin…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Download</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Dema ku dişopînin beşa herî dawî dakêşin</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Sînorê daxistinê</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Beşên nû dakêşin</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Niha dakêşin · destûr bidin daneya mobîl</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Lîsteyên lîstikê bixweber dakêşin</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Hunermendiya podcast û episode dîsa dakêşin</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Up Next bixweber dakêşin</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Download Up Next</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Dema ku dişopînin dakêşin</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Daxistin</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Daxistinên li ser daneyên mobîl</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Kurtebirra dakêşanan</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Demajok</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Fermanên demdirêj dema ku berê hatî guhdarî kirin hesab dike.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Navê biguherîne</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Dawî lêdanê</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Çalakiyên Episode</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Episode &amp; dawî beşa</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Detayên Episode</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Sînorê Episode</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Girêdana Episode</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Lîsteyên Episode</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Têbînî Episode</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Têbînîyên beşê nehat barkirin. Pirtûkxaneya weya tomarkirî nayê guhertin.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Bişkoka rêza Episode</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Episode ne berdest e</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Episode di vê pirtûkxaneyê de berdest nîne. Demjimêr û nîşeya we tê parastin.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Episodes</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Beşên ji hemî podcastan</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Gava ku pirtûkxaneya we diguhere, beşan bixweber nûve dibin.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Dema ku hûn episodek hilbijêrin lîstikvan berfireh bikin</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Export û hilanînê</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Pelê hilanînê derxe</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Feedback</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Hilbijartinan, lîstin û demên xilaskirî hîs bikin</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Kontrola pelê</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Podcastek peydakirî bibînin</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Pelên qedandî bibînin û girêdanên negirêdayî sererast bikin</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Di transkriptê de bibînin</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">podcastan bibînin</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Pelên podcastê yên qedandî dibîne û girêdanên wan ên negirêdayî sererast dike. Deng li ser vê cîhazê tê parastin; tiştek nayê daxistin an jêbirin.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Vê beşê biqedînin û ya din di Up Next de bilîzin</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Daxistinan rast bikin</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Navê peldankê</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Folders</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Pêketin</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">podcastek bişopînin da ku weşanên wê di Inboxa xwe de bibînin.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Pêşangehek bişopînin da ku wê li vê peldankê zêde bikin.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Feydeyek RSS bişopînin</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Her podcastê di pelek abonetiya hatî derhanîn de bişopînin</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Playback bişopînin</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Pêşandanên ku hûn dilîzin bişopînin</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Pêşandanên şopandin, ecibandin, Up Next, lîsteyên lîstikê, nîşangir, pêşkeftina guhdarîkirinê, profîl, û vebijarkan. Dakêşanên deng û pelên bihîstwerî yên îthalkirî li ser têlefona we dimînin. Backup daneyên serîlêdana taybet in di Google Drive we de; ew bi iCloud-ê re hevdeng nakin an guheztinên di navbera cîhazan de li hev nakin.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Pêketînî</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Dema ku ev pêşandan beşek derdixe hişyariyek bistînin</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Biçe nîşan bide</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive hilanînê û pelên hilanînê yên portable</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Beşên komê</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Koma bêpeldan nîşan dide ku kategoriyek parve dikin. Heta ku hûn peldankek çêkin tiştek nayê guhertin.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Rêber û hûrguliyên têkiliyê</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Bersiva Haptic</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Pirsgirêk heye?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Kontrolên Headphone</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Alîkarî</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Alîkarî li ser webê</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Dema ku tê rawestandin agahdarkirinê veşêre</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Beşên hilbijartî veşêrin, kopiyên wan ên negirêdayî derxînin û wan ji Up Next rakin. Beşa heyî tê parastin. Ecibandin, nîşangir û dîroka guhdarîkirinê xilas dibin. Rakirina arşîvkirinê dîsa nayê daxistin.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Vê beşê veşêrin û dakêşana wê û têketina wê ya li bendê hildin. Rewşa guhdarîkirinê, ecibandin û nîşangir xilas dibin. Beşa heyî tê parastin.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Vê beşê veşêrin, kopiya wê ya negirêdayî derxînin û ji Up Next rakin. Beşa heyî tê parastin. Ecibandin, nîşangir û dîroka guhdarîkirinê xilas dibin.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Dîrok</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Xane</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Ekrana malê</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Çawa Brink agahdariya we çawa digire</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Anîn</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Deng derxînin</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Import ji app din</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Import OPML pel</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Import OPML ji girêdanek</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Lîsteya podcastê derxînin</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">podcasts import</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Ez teslîm nabim</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Beşên arşîvkirî tê de</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Di navnîşa Episodes a her pêşandanê de ji hêla xwerû ve beşên arşîvkirî vehewînin</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Beşên ecibandî tevlî bikin</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Dema ku li beşên pêşandanekê di Android Auto an Otomotîvê de digerin, beşên lîstinkirî têxin nav xwe</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Rêz û komkirina xwerû ya birêkûpêk mîras bike</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Vegerandina lîstika aqilmend</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Interests</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Destpêk, derketin û ji nû ve</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Kopiyek ji beşa heyî û Up Next wekî navnîşek lîstikê bihêlin. Up Next bixwe nayê guhertin.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Kopiyek pelê biparêze</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Beşên herî dawî biparêzin</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Ekran hişyar bimînin</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Helwesta guhdariya vê beşê biparêzin</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Vê gavê biparêzin</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Pirtûkxaneya xwe bi we re bihêlin</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">30 rojên dawî</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Piştgiriya serkeftî ya dawîn</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Rêz</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Li ser Google Play-ê nirxandinek bihêlin</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Bila kes vê beşê bişopîne</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Pirtûkxaneya Backup</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Pirtûkxane</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Lîsans û agahdariyên ji bo nermalava çavkaniya vekirî ya di Brink de hene. Pelên çavkaniyê yên tê de li jêr hene.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Lîsans û pejirandina çavkaniyê</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Wek hilbijartî</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Tenê beşên ecibandî</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Sînor per show</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Navê navnîşê</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Li çend beşan guhdarî bikin û pêşandanên weya jorîn dê li vir xuya bibin.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Guhdarî kirin</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Dema bîranîna guhdarîkirinê</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Dema guhdarîkirinê dîroka guhdariya vê têlefonê vedihewîne. Dema tomarkirî ji dema destpêkirina statîstîkan ve tê hesibandin. Statîstîk ne beşek ji hilanînê ne.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Tevahiya guhdarîkirinê, dema ku hatî hilanîn û berhevdana weya salane dîsa ji sifirê dest pê dike. Dîroka guhdarîkirinê tê parastin.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Podcastên bêtir barkirin</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Barkirina beşan…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Nivîsandina weşanger tê barkirin…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Bi destan navnîşek lîstikê çêkin, an qaîdeyan bikar bînin da ku yek nûve bikin.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Dengên bêdeng bihîstinê hêsantir bikin</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Dengên bêdengtir bihîstinê hêsantir bikin</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Birêvebirina dakêşan</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Paqijkirina manual</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Daxistinên destan mîhenga daneya mobîl a li jor bikar tînin</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Dakêşandinên bi destan mîhenga daneya mobîl di Hilanîn û karanîna daneyê de bikar tînin</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Wek lîstin nîşan bikin</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark lîst</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark nelîstin</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Max deqîqe</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Fermana çalakiya medyayê</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min deqîqe</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Çalakiyên bêtir</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Zêde</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Zêdetir cîh ji bo agahdariya episode</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Piraniya sepanên podcastê dikarin pelek OPML ku navnîşa pêşandanên ku hûn dişopînin hinarde bikin. Brink her pêşandana wê dişopîne.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Barkirin</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Berê hereket bikin</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Dakêşanên heyî bar bikin</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Dûvre tevbigerin</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Tevger jor an xwarê nîşan dide. Pêşandanên nû tevlî dawiyê dibin.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Veguheztina pêşandanek li vir wê ji peldanka wê ya berê derdixe.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Nav</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Materyalên Xwecihî 3 Îfade · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Çalakiyên episode nû</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">beşên nû</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Peldanka nû</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Lîsteya lîstikê ya nû</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">weşanên nû</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Nûtir</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Dengê ku nû hatî îtxalkirin tevlî dawiya rêza we dibe</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Nûçe û alîkarî</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">button Next</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">episode Next</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">No beş peyda kirin</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">No episodes hev.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Nîşaneyên lihevhatî tune</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Nivîsarek lihevhatî tune</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">No transkripta weşanger</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Tu guhertinên rêzê hîn nehatine tomarkirin</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">No transkripta xwendin</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Encam tune</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Netû</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Guhê xwe nedenê</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Li vir hîn tiştek tune</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Notifications</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Agahdarî û kontrolên medyayê</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Niha dilîze</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">ya guhdarîkirinê</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off dakêşanên beşên ku we jê hez kirine digire</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Guhdariya Offline</string>
+    <string name="brink_ui_older_03281c" formatted="false">Older</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Encamên serhêl ne berdest in</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Tenê li ser Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Tenê dîmenên tomarkirî radike; dorê te yê niha nayê guhertin.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Tenê dema barkirinê</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Beşên ku li ser vê cîhazê hatine tomarkirin vekin</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Pirtûkxaneyê vekin</string>
+    <string name="brink_ui_open_player" formatted="false">Lîstikvan vekin</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Dema lîstikvan dest pê dike lîstikvan vekin</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Lîsansên çavkaniya vekirî</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Paşê vekin</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Vekirina beşê…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Di vê gavê de vedibe Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Bixwe. Brink serverek tune: Hesabê we li ser vê têlefonê dimîne, û paşvekêşan tenê diçin peldankek taybet a Drive-ya we.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Emir</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Navnîşanek malperê ya ku pelek OPML xizmetê dike binivîsin</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Mizdan</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Dîsa kesane bikin</string>
+    <string name="brink_ui_play_436e61" formatted="false">Bazî</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Dema ku nîşanek guhê tê tomar kirin dengek kurt bileyze</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">episode play</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Play dawî</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Herî dawî bilîzin</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Play next</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Li ser ragihandinan bilîzin</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Play Up Next li ser tap</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Vîdyoyê wekî deng lîstin</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Playback</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Playback hate guhertin. Biceribînin ku van çalakiyan dîsa vekin.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Playback, dakêşandin û tercîhên</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Pirsgirêkên Playback</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Dema ku pirtûkxaneya we tê barkirin an sererastkirin mîhengên lêdanê berdest nîn in.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Mîhengên lîstikê</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Leza lîstikê</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Dema ku ev demjimêr diqede, lêdan bixweber disekine.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Dilîstin</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Lîstikvan</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Kurtebirên Player</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Navê lîsteya lîstikê</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Lîsteyên lîstikê</string>
+    <string name="brink_ui_podcast_show" formatted="false">Podcast nîşan dide</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Vê podcastê di carousela Malê de tercîh bikin</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Pêşnerîn</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Bişkojkên berê û yên paşîn ên li ser guh, otomobîl û Bluetooth cîhazên</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Fermanên berê û yên paşîn li her podcastê, di nav de Bluetooth cîhazên bicîh dibin.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Bişkojka berê</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Pêşî li rastbûna lêgerînê bidin</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Pêşandana pêşîn</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Taybetî</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Siyaseta taybetîtiyê</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Tengal</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Girêdana weşanger û girêdanek Brink</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Tora weşanger</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR kod</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Dîroka rêzê</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Dîroka rêzê nehat barkirin. Doza weya niha nayê guhertin.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Fermana dorê</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Rêjeya Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Guherandinên dawî</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Lêgerînên dawî</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Ji hêla vê pêşandanê ve tê pêşniyar kirin</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Statîstîkên guhdarîkirina berfireh tomar bikin</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Girtinî</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Pirtûkxaneya berê vegerînin</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Hênikkirin</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Hemî karên hunerî nûve bikin</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Niha nûve bikin</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Di paşîn de podcastan nûve bikin</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Refresh show</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Refresh nîşan dide</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Nûve bikin da ku vê hesabê ji bo pirtûkxaneyên Brink hatine tomarkirin kontrol bikin.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Dema bîranînê</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Daxistinan jêbirin</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Dakêşanan rake…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Her beşê bendewariyê rakin. Beşa lîstikê dimîne, û dîroka rêzê kopiyek digire.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Rake ji Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Gava ku ew heya dawiyê hate lîstin, dengê îthalkirî jêbirin</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Dakêşanên hilbijartî rakin?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Dema ku lîstin rawestiyaye, agahdariya medyayê jêbirin</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Navê pelê biguherîne</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Navê lîsteya lîstikê biguherîne</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Dema ku beşa heyî û rewşa lîstikê diparêze, beşên li bendê ji nû ve rêz dike. Nirxên wekhev an nenas rêzika xwe diparêzin.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Pêşwazîkirin û sazkirina mijarê dubare bikin</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Paşê Biguherîne?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Reset</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Statîstîkên guhdarîkirinê ji nû ve bikin?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Vegerîne ser xwerû</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Vebijarkên ji nû ve bidin destpêkirin</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Demjimêra berê ji nû ve bidin destpêkirin</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Piştgiriyek pirtûkxaneyê vegerîne</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Pelê hilanînê sererast bike</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Ji Drive vegerînin</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Pirtûkxaneyê sererast bikin</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Dorê sererast bike</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Pirtûkxaneya xwe sererast bikin</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Pirtûkxaneya we vedigere…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Ji nû ve guhdarî bikin</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Kurtebirra guhdarîkirinê ji nû ve bidin destpêkirin</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Resume paşde</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Gelxwehiştinî</string>
+    <string name="brink_ui_retry_942087" formatted="false">Ji nû ve biceribîne</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Detayên episode ji nû ve biceribîne</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Ji nû ve barkirina beşan biceribîne</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Lêgerîna serhêl ji nû ve biceribîne</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Ji nû ve lêdanê biceribîne</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">10 saniye pişti rawesteka 5 deqeyan, 15 pişt saetek ü 30 pişti rojek</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">5 çirkeyan paş vegerînin piştî ku ji 30 çirkeyan dirêjtir be</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS feed</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Rizgarkirin</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Kopiyek tomar bike</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Wek lîsteya lîstikê tomar bike</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Daxistinên nû hilînin</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Veberdanên nû bixweber hilînin. Beşên heyî wekî xwe dimînin.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Ji bo guhdariya offline beşên rêzkirî hilînin</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Gava ku hûn pêşandanek dişopînin, beşa herî dawî hilînin</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Gava ku hûn pêşandanek dişopînin, beşa herî nû hilînin</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Ji bo guhdarîkirina hênik, mayî ya beşan hilanîn li hilgirtina demkî. Wi-Fi bikar tîne heya ku dakêşana daneya mobîl neyên xebitandin.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Dema ku hûn têlefonên Android diguherînin, li Google Drive xwe hilînin. Brink sê paşkêşên weyên herî paşîn digire.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Dakêşanên tomarkirî li ser vê cîhazê dimînin. Streaming cache demkî ye.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Demek xilas kirin</string>
+    <string name="brink_ui_search_49c266" formatted="false">Gerr</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Li peldankan bigerin</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Li podcastên zindî û pirtûkxaneya xwe bigerin</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Têbînî, beş an beşan bigerin</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Lêgerîn nîşan dide</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Bigerin da ku bêtir peldankan bibînin.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Bigerin ku bêtir pêşandan bibînin.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Li podcastên xwe bigerin</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Neqandin</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">episode hilbijêre</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Hilbijêre nîşankirî (heta 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Settings</string>
+    <string name="brink_ui_share_29887a" formatted="false">Par</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Deng parve bikin</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Kartê parve bikin</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Teşhîs parve bikin</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Beşê parve bikin</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Podcastên peldankê parve bikin</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Girêdanê parve bikin</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Lîsteya podcastê parve bikin</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Share QR kod</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Vîdyoyê parve bikin</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Rawestan kurt bikin û bihîstina dengên bêdeng hêsantir bikin.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Dema guhdarîkirinê rawestên bêdeng kurt bikin</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Çalakiyên wekî lezê û wekî lîstin li kêleka kontrolên lêdanê nîşan bidin</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Nîşan bide arşîvkirin</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Beşên arşîvkirî nîşan bide</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Di ragihandina medyayê, kilîtkirî û dîmendera gerîdeyê de hunera episodeyê nîşan bidin. Ji beşa paşîn tê sepandin.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Nîşan bide, mêvandar, mêvan, an mijar</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Podcastên bêtir nîşan bide</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Li ser lîstikvanê nîşan bide</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Beşên di gerîdeyê de hatine lîstin nîşan bidin</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Pêşveçûna nûvekirinê nîşan bide</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Mîhengan nîşan bide</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Vegere paş û pêş nîşan bide. Vemirîne da ku li şûna beşa berê û ya paşîn nîşan bide.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Guhê xwe nedene</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Ji Google derkeve?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Bi Google re têketin</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Vegere</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Bişkokên Skip</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Kontrolan derbas bikin</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Deşîfrekirina vîdyoyê di podcastên vîdyoyê de derbas bikin da ku dane û batterê hilînin</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Ber bi pêş ve biçin</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Skip intro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Ji derve derbas bibin</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Bêdengiyê derbas bikin</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Di hin MP3 pelan de lêgerîna hêdî lê rast. Ji bo beşa paşîn a barkirî tê sepandin.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Lîsteyên lîstikên Smart</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Beriya guheztina dorê wêneyan tomar kirin. Vegerandin dema ku beşê heyî û rewşa lîstika wê diparêze Up Next vedigire.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Hin dosya wekî temam nehatin piştrast kirin. Ew bê guhertin hatin parastin.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Beşan birêkûpêk bikin</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Deng û lerizîn</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Leza û bandorên deng</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Leza û bandorên dengî dikarin ji bo her podcastê bêne xweş kirin.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Leza û bandorên</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Meydan, çîrok an wêneyê perestgehê</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Li pozîsyona heyî dest pê bikin</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Dest bi guhdarîkirinê bikin</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Gavên ji bo Apple Podcasts, Spotify, Pocket Casts û yên din</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Vê beşê rawestîne û bigire. Up Next dimîne.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Li şûna demek diyarkirî li navberek xwezayî rawestin.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Embarkirinî</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Herrok</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Stream li ser daneyên mobîl?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Peldankên pêşniyar kirin</string>
+    <string name="brink_ui_support_be9194" formatted="false">Alîkarî</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Ji bo niha ew e</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Beş nekarî bar bike. Pirtûkxaneya we nayê guhertin.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Du kiryarên yekem di dîmendera ragihandinê û qefilandinê de xuya dibin. Android Auto dikare bêtir nîşan bide.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Beşa lîstikê û Up Next her gav têne girtin.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Weşanger notên beşê negirtiye.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Gotara weşangerê tu metnek ku tê xwendin tune ye. Têbînîyên Episode hîn jî hene.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Mijad</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Ev beş êdî di pirtûkxaneya we de tune.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Ev lîsteyek mezin e. Brink di demekê de yek podcastê derdixe. Heke hûn rawestînin abonetên qedandî têne girtin; pelê ji nû ve veke da ku ji nû ve têketinên neqediyayî biceribîne.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Ev weşanger di feyda xwe de transkrîptek peyda nake. Hûn hîn jî dikarin notên beşê bixwînin.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Vê weşanxaneyê nîşankerên beşê ji bo vê beşê nexistiye.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Ev nîşan dide</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Wext xilas kirin</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brink\'s widgets-screen home with color wallpaper te</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Nav</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Îro</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Pêşandanên herî bilind ên îsal</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Li ser vê cîhazê dema hatî hilanîn, guhdariya rojane û pêşandanên jorîn bişopînin. Pêşkeftina tomarkirî û statîstîkên heyî têne girtin.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transcript</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Nivîsar nehat barkirin</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Veguheztina veguheztinê</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Bêdengiyê qut bikin</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Pêşandan, mêvan, an mijarek din biceribîne.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Ji bo vekirina hûrguliyên beşê vekin. Rêzek bihêlin da ku di her modê de ji nû ve rêz bikin.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Vebikin ku li şûna wê hunera podcastê nîşan bidin</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Hemû beşan ji arşîv bikin</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Unarchive</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Unfiled</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Berevajî hilbijartî</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Nelîstin</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Up next</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Up Next</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Next order</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Up Next swipe</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Heta pênc hûrdeman wekî deng, vîdyo, kartek an girêdanek</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Zencîreyek bikar bînin</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Bi kêmanî heya herî kêm herî zêde bikar bînin.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Pêşniyarên sepanê bikar bînin</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Pêşniyarên sepanê bikar bînin an ji bo vê pêşandanê qaîdeyên hilbijêrin.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Ji bo vê podcastê lez û bandorên cûda bikar bînin</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Rêza pirtûkxaneyê bikar bînin</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Demjimêra xweya paşîn a Bedtime bikar bînin</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Mîhengên torê û bataryayê yên dakêşana otomatîkî bikar tîne</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Zêdekirina deng</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Rengên dîwarê ji bo widgetan</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Berî weşîna li ser daneya mobîl hişyar bikin</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Website</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Çi xilas dibe</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Çi derket holê?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Dema ku sînorê gihîştin</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Dema ku Up Next qediya, ji pêşandan, navnîşa lîstikê, dakêşandin an navnîşa hezkirî ya ku we herî dawî jê lîstiye, beşa paşîn a nelîstin bidomînin.</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Dema ku deng lê tê û Brink vekirî ye</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi tenê</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget player Wide</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Lîstikvanê kompakt</string>
+    <string name="brink_ui_widget_description" formatted="false">Podcasta xwe ji nû ve bidin destpêkirin, rawestînin, an bêyî vekirina Brink bişopînin.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Kontrolên lêdanê</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Bi notan</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Bi Google Drive re dixebitin…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Hûn dikarin vê pelê bigire dema ku kontrol berdewam dike.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Lîstika weya niha, Up Next, dakêşandin û dîroka guhdarîkirinê nayê guhertin.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Beş, dakêşandin, nîşangir û dîroka guhdariya we di pirtûkxaneyê de dimînin.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Pêşandanên weyên şopandin, beş û dakêşan di pirtûkxaneya we de dimînin. Lîsteyên lîstikên biaqil ên ku vê peldankê bikar tînin divê pêşî werin guherandin.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Inboxa we</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Pirtûkxaneya we nehat barkirin. Demên we yên rizgarkirî têne parastin.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Pirtûkxaneya we li ser vê cîhazê tê hilanîn. Piştgiriyek li Google Drive hilînin da ku wê li ser têlefonek din Android vegerînin.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Pirtûkxaneya we offline dixebite. Google Drive li Pirtûkxaneya Backup ve girêdin da ku kopiyek hilanînê ji bo têlefonek din Android hilînin.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Navê te</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Guhdariya weya baş a din li vir dest pê dike</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Dora weya berê li vir piştî rakirin, paqijkirin, rêzkirin an li şûna beşan xuya dibe.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Doza we zelal e</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Beşên we yên tomarkirî dê li vir xuya bibin.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Dîroka lêgerîna we ya li ser vê têlefonê dê were rakirin.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Serê we nîşan dide</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Mijarên we</string>
+    <string name="brink_youtube_empty">Vîdyoyên piştrastkirî ji bo vê çavkaniyê tune.</string>
+    <string name="brink_youtube_link_label">YouTube kanal, lîsteya lîstikê, an girêdana vîdyoyê</string>
+    <string name="brink_youtube_lookup">Peyda kirin</string>
+    <string name="brink_youtube_open">Di YouTube de veke</string>
+    <string name="brink_youtube_open_link">Zencîreyek YouTube veke</string>
+    <string name="brink_youtube_podcasts">Podcasts li ser YouTube</string>
+    <string name="brink_youtube_see_all">Hemî bibînin</string>
+    <string name="brink_youtube_show_less">Kêm nîşan bide</string>
+    <string name="brink_youtube_unavailable">Kataloga vîdyoyê niha ne berdest e.</string>
+</resources>

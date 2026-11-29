@@ -3,6 +3,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="brink_ui_app_language_b8352b" formatted="false">App language</string>
     <string name="brink_ui_device_language_1dd661" formatted="false">Device language</string>
+    <string name="brink_search_languages">Search languages</string>
     <string name="brink_ui_following_344b42" formatted="false">Following</string>
     <string name="brink_ui_history_0e7696" formatted="false">History</string>
     <string name="brink_ui_home_3a7869" formatted="false">Home</string>

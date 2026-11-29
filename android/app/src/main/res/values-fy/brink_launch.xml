@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d haadstikken</item>
+        <item quantity="one">%d haadstik</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d ôfleverings</item>
+        <item quantity="one">%d ôflevering</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d minuten</item>
+        <item quantity="one">%d minút</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d folge shows</item>
+        <item quantity="one">%d folge show</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podcasts</item>
+        <item quantity="one">%d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Folgje noch %d podcasts</item>
+        <item quantity="one">Folgje noch %d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Ymportearje %d podcasts</item>
+        <item quantity="one">Ymportearje %d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Kies noch %d ûnderwerpen</item>
+        <item quantity="one">Kies noch %d ûnderwerp</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Besjoch de %d podcasts fûn yn dit bestân.</item>
+        <item quantity="one">Besjoch de %d podcast fûn yn dit bestân.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d skermôfbyldings koenen net lêzen wurde.</item>
+        <item quantity="one">%1$d skermôfbylding koe net lêzen wurde.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d ôfleverings</item>
+        <item quantity="one">%d ôflevering</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Slút blêd</string>
+    <string name="brink_apple_access_active">Brink+ restaurearre</string>
+    <string name="brink_apple_access_check">Kontrolearje Brink+ tagong</string>
+    <string name="brink_apple_access_checking">Kontrolearje Brink+…</string>
+    <string name="brink_apple_access_detail">Brûk itselde Apple-akkount dat jo brûke om oan te melden by Brink op iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Gjin Brink+-oankeap fûn foar dit Apple-akkount. Iepenje Brink op dyn iPhone wylst do dermei oanmeld bist en tik op Restore Purchases yn de Account-ynstellingen. Kontrolearje it dêrnei hjir wer.</string>
+    <string name="brink_apple_access_sign_out">Utmelde by Apple yn Brink</string>
+    <string name="brink_apple_access_title">Brink+ fan iPhone</string>
+    <string name="brink_apple_access_reason">Hasto Brink op iPhone brûkt? Meld dy oan mei Apple om Brink+ te hâlden en dyn bibleteek oer te bringen.</string>
+    <string name="brink_apple_access_unavailable">Brink koe jo oankeap net kontrolearje. Besykje it nochris as jo online binne.</string>
+    <string name="brink_apple_check_sign_in">Kontrolearje Apple-oanmelding</string>
+    <string name="brink_apple_check_transfer_and_access">Kontrolearje bibleteek en Brink+</string>
+    <string name="brink_apple_checking_sign_in">Kontrolearje Apple-oanmelding...</string>
+    <string name="brink_apple_sign_in">Oanmelde mei Apple</string>
+    <string name="brink_apple_sign_in_expired">Jo Brink oanmelding is ferrûn. Oanmelde mei Apple wer.</string>
+    <string name="brink_apple_sign_in_retry">Apple-oanmelding is net klear. Besykje it nochris.</string>
+    <string name="brink_apple_sign_in_unavailable">Apple-oanmelding is no net beskikber. Besykje it nochris.</string>
+    <string name="brink_apple_sign_in_waiting">Einigje mei oanmelde by Apple yn jo blêder, en gean dan werom nei Brink.</string>
+    <string name="brink_apple_signed_in">Oanmelde mei Apple</string>
+    <string name="brink_assistant_description">Fyn ôfleverings yn Brink, beheare Up Next, bewarje downloads en blêdwizers, kontrolearje it ôfspieljen en set in slieptimer yn.</string>
+    <string name="brink_assistant_playback_channel">Playback fersiken</string>
+    <string name="brink_assistant_playback_message">Tik op de notifikaasje Brink om de ôflevering te iepenjen, druk dan op Play.</string>
+    <string name="brink_assistant_playback_title">Iepenje ôflevering yn Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive hâldt privee kopyen fan shows dy\'t jo folgje, likes, Up Next, playlists, blêdwizers, harkfoarútgong en statistiken, jo profyl en foarkar. Episode show notysjes komme werom út eltse podcast syn feed nei in weromsette, en jo kinne opnij ynlade ôfleverings. Skeakelje ymporteare audio-backups yn om jo eigen bestannen op te slaan.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Reservekopy ymporteare audio</string>
+    <string name="brink_backup_include_audio_detail">Upload bestannen dy\'t jo ymportearje nei jo privee Google Drive opslach. Besteande backupferzjes behâlde har kopyen as jo dit útsette.</string>
+    <string name="brink_backup_restore_section">Weromsette</string>
+    <string name="brink_backup_save_section">Back up</string>
+    <string name="brink_bedtime_auto_restart">Werstart as ik ferfetsje</string>
+    <string name="brink_bedtime_auto_restart_help">Op \'e nij begjinne as jo it ôfspieljen binnen ien minút nei\'t Bedtime einiget ferfetsje.</string>
+    <string name="brink_bedtime_change_timer">Feroarje timer</string>
+    <string name="brink_bedtime_chapter">Haadstikken</string>
+    <string name="brink_bedtime_chapter_count">haadstik telle</string>
+    <string name="brink_bedtime_custom_duration">Oanpaste tiid</string>
+    <string name="brink_bedtime_decrease">Ferminderje %1$s</string>
+    <string name="brink_bedtime_duration_range">1 oant 240 minuten</string>
+    <string name="brink_bedtime_enter_chapters">Oantal haadstikken (1-240)</string>
+    <string name="brink_bedtime_enter_episodes">Oantal ôfleverings (1-240)</string>
+    <string name="brink_bedtime_enter_minutes">Minuten (1-240)</string>
+    <string name="brink_bedtime_episode">Episodes</string>
+    <string name="brink_bedtime_episode_count">episode tellen</string>
+    <string name="brink_bedtime_extend">+%1$d min</string>
+    <string name="brink_bedtime_increase">Fergrutsje %1$s</string>
+    <string name="brink_bedtime_minutes">Minuten</string>
+    <string name="brink_bedtime_no_chapters">Haadstik timers binne beskikber as dizze ôflevering hat haadstikken.</string>
+    <string name="brink_bedtime_no_episode">Kies in ôflevering om Bedtime te begjinnen.</string>
+    <string name="brink_bedtime_options">Timer opsjes</string>
+    <string name="brink_bedtime_pause_after">Pause Wiedergabe na</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s oerbleaun</string>
+    <string name="brink_bedtime_restart_current">Restart hjoeddeistige timer</string>
+    <string name="brink_bedtime_shake">Shake om opnij te begjinnen</string>
+    <string name="brink_bedtime_shake_help">Stel in aktive countdown werom nei syn oarspronklike doer troch jo tillefoan te skodzjen.</string>
+    <string name="brink_bedtime_shake_unavailable">Shake-werstart is net beskikber op dit apparaat.</string>
+    <string name="brink_bedtime_start">Start timer</string>
+    <string name="brink_bedtime_timer_running">Timer rint</string>
+    <string name="brink_bedtime_turn_off">Útsette</string>
+    <string name="brink_bedtime_update">Update timer</string>
+    <string name="brink_bottom_player">Bottom Navigaasje</string>
+    <string name="brink_car_download_episode">Download ôflevering</string>
+    <string name="brink_car_queue_last">Taheakje oan ein fan Up Next</string>
+    <string name="brink_car_queue_next">Spylje folgjende</string>
+    <string name="brink_card_cover">Cover</string>
+    <string name="brink_card_editorial">Redaksje</string>
+    <string name="brink_card_format">Formaat</string>
+    <string name="brink_card_minimal">Minimaal</string>
+    <string name="brink_card_preparing">Foarbyld tariede...</string>
+    <string name="brink_card_preview">Diel kaartfoarbyld</string>
+    <string name="brink_card_retry_preview">Besykje foarbyld opnij</string>
+    <string name="brink_card_split">Spjalte</string>
+    <string name="brink_card_style">Styl</string>
+    <string name="brink_continue_empty">Neat heal klear</string>
+    <string name="brink_continue_empty_support">Ofleveringen dy\'t jo begjinne sille hjir ferskine as jo oergean nei wat oars.</string>
+    <string name="brink_continue_in_progress">Yn Progress</string>
+    <string name="brink_continue_remove">Fuortsmite fan Trochgean mei harkjen</string>
+    <string name="brink_design_about_show">Oer dizze show</string>
+    <string name="brink_design_all_categories">Alle kategoryen</string>
+    <string name="brink_design_clear_category">Filter wiskje: %1$s</string>
+    <string name="brink_design_discover_podcasts">Untdek podcasts</string>
+    <string name="brink_design_listening_time">Harktiid</string>
+    <string name="brink_design_open_show_details">Iepenje showdetails</string>
+    <string name="brink_design_retry_artwork">Besykje artwork opnij</string>
+    <string name="brink_design_search_options">Sykje opsjes</string>
+    <string name="brink_design_search_placeholder">Sykje podcasts of ôfleverings</string>
+    <string name="brink_design_search_shows">Shows</string>
+    <string name="brink_design_waiting">Wachtsje</string>
+    <string name="brink_design_welcome">Wolkom by Brink</string>
+    <string name="brink_design_welcome_detail">Untdek podcasts wêr\'t jo fan hâlde, bliuw op \'e hichte mei jo favorite shows, en meitsje elke harkje jo eigen.</string>
+    <string name="brink_empty_archived">Gjin argyfearre ôfleverings</string>
+    <string name="brink_empty_archived_support">Argivearje in ôflevering út it menu om it hjir te finen.</string>
+    <string name="brink_empty_bookmarks">Noch gjin blêdwizers</string>
+    <string name="brink_empty_bookmarks_search_support">Besykje in oare ôflevering, notysje, úttreksel of filter.</string>
+    <string name="brink_empty_bookmarks_support">Foegje in blêdwizer ta yn \'e spiler om werom te gean nei dat momint.</string>
+    <string name="brink_empty_clear_filters">Filters wiskje</string>
+    <string name="brink_empty_completed">Gjin foltôge ôfleverings</string>
+    <string name="brink_empty_completed_support">Ofleveringen dy\'t jo ôfmeitsje of markearje as harke, ferskine hjir.</string>
+    <string name="brink_empty_discover">Gjin podcasts om te sjen</string>
+    <string name="brink_empty_discover_support">Ferfarskje om te kontrolearjen op podcasts, of sykje nei in show op namme.</string>
+    <string name="brink_empty_downloads">Noch gjin downloads</string>
+    <string name="brink_empty_downloads_active">Gjin downloads oan \'e gong</string>
+    <string name="brink_empty_downloads_all">Lit alle downloads sjen</string>
+    <string name="brink_empty_downloads_failed">Gjin mislearre downloads</string>
+    <string name="brink_empty_downloads_offline">Gjin ôfleverings offline bewarre</string>
+    <string name="brink_empty_downloads_search">Gjin oerienkommende downloads</string>
+    <string name="brink_empty_downloads_support">Tik op Download op in ôflevering wylst jo online binne om it op te slaan foar offline harkjen.</string>
+    <string name="brink_empty_expected_releases">Gjin kommende releases</string>
+    <string name="brink_empty_files">Gjin ymporteare audio</string>
+    <string name="brink_empty_files_support">Ymportearje in audiobestân om it te harkjen yn Brink.</string>
+    <string name="brink_empty_in_progress">Gjin ôfleverings oan de gong</string>
+    <string name="brink_empty_in_progress_support">Hjir ferskine ôfleverings wêr\'t jo nei begjinne te harkjen.</string>
+    <string name="brink_empty_inbox_checking">Kontrolearje jo folge shows ...</string>
+    <string name="brink_empty_inbox_filters">Gjin ôfleverings oerienkomme mei dizze filters</string>
+    <string name="brink_empty_inbox_priority">Gjin releases fan prioriteit shows</string>
+    <string name="brink_empty_inbox_priority_support">Markearje in folge sjo as prioriteit om de nije ôfleverings hjir te sjen.</string>
+    <string name="brink_empty_inbox_today">Gjin releases hjoed</string>
+    <string name="brink_empty_inbox_week">Gjin releases dizze wike</string>
+    <string name="brink_empty_inbox_window">Gjin resinte releases</string>
+    <string name="brink_empty_inbox_window_support">Nije ôfleverings fan podcasts dy\'t jo folgje ferskine hjir.</string>
+    <string name="brink_empty_inbox_yesterday">Gjin releases juster</string>
+    <string name="brink_empty_internet_settings">Ynternet ynstellings</string>
+    <string name="brink_empty_liked">Gjin leuk ôfleverings</string>
+    <string name="brink_empty_liked_support">Like in ôflevering om it hjir te finen.</string>
+    <string name="brink_empty_offline">Gjin ynternetferbining</string>
+    <string name="brink_empty_offline_chapters">Ferbine mei it ynternet om haadstikmarkers foar dizze ôflevering te laden.</string>
+    <string name="brink_empty_offline_inbox">Ferbine om jo folge podcasts te kontrolearjen op nije ôfleverings.</string>
+    <string name="brink_empty_offline_onboarding">Ferbine mei it ynternet om podcasts te sykjen of suggestjes te laden.</string>
+    <string name="brink_empty_offline_saved_results">Opsleine en earder laden resultaten sjen litte. Ferbine foar mear.</string>
+    <string name="brink_empty_offline_search">Ferbine mei it ynternet om te sykjen nei mear podcasts en ôfleverings. Jo kinne noch altyd sykje yn jo bewarre bibleteek.</string>
+    <string name="brink_empty_offline_show">Ferbine mei it ynternet om ôfleverings fan dizze podcast te laden.</string>
+    <string name="brink_empty_offline_show_saved">Ferbine om dizze podcast te ferfarskjen. Opsleine ôfleverings binne noch beskikber.</string>
+    <string name="brink_empty_offline_transcript">Ferbine mei it ynternet om dizze transkripsje te laden.</string>
+    <string name="brink_empty_offline_youtube">Ferbine mei it ynternet om fideo\'s te laden fan YouTube.</string>
+    <string name="brink_empty_onboarding_support">Sykje nei in podcast op namme of besykje suggestjes opnij te laden.</string>
+    <string name="brink_empty_onboarding_unavailable">Gjin foarstelde podcasts</string>
+    <string name="brink_empty_playlist">Dizze playlist is leech</string>
+    <string name="brink_empty_playlist_support">Brûk it menu fan in ôflevering om it ta te foegjen oan dizze playlist.</string>
+    <string name="brink_empty_playlists">Noch gjin playlists</string>
+    <string name="brink_empty_queue">Up Next is leech</string>
+    <string name="brink_empty_queue_search">Gjin oerienkommende ôfleverings yn Up Next</string>
+    <string name="brink_empty_recent_listening">Gjin resint harkjen</string>
+    <string name="brink_empty_recent_listening_support">Harkje hjir nei in ôflevering om aktiviteit fan de lêste 30 dagen te sjen.</string>
+    <string name="brink_empty_search_support">Besykje in oare sykopdracht of wis it sykfjild.</string>
+    <string name="brink_empty_settings">Gjin oerienkommende ynstellings</string>
+    <string name="brink_empty_show_episodes">Gjin ôfleverings beskikber</string>
+    <string name="brink_empty_show_load_failed">Koe ôfleverings net lade</string>
+    <string name="brink_empty_show_refresh_failed">Koe ôfleverings net ferfarskje</string>
+    <string name="brink_empty_smart_playlist">Gjin ôfleverings oerienkomme mei dizze regels</string>
+    <string name="brink_empty_smart_playlist_support">Bewurkje de regels of folgje mear shows. Oerienkommende ôfleverings ferskine automatysk.</string>
+    <string name="brink_empty_youtube_unavailable">Koe fideo\'s net lade</string>
+    <string name="brink_episode_listening_progress">Episode harkjen foarútgong</string>
+    <string name="brink_episode_play_from">Spielje fan %1$s</string>
+    <string name="brink_episode_season_number">Seizoen %1$d</string>
+    <string name="brink_history_empty_detail">Episoden ferskine hjir neidat jo begjinne te harkjen.</string>
+    <string name="brink_history_episodes">Episodes yn de skiednis</string>
+    <string name="brink_history_more">Laad mear · %1$d fan %2$d</string>
+    <string name="brink_history_no_episodes">Noch gjin harkskiednis</string>
+    <string name="brink_history_search_empty">Besykje in ôfleveringtitel of podcastnamme.</string>
+    <string name="brink_history_search_failed">Harkskiednis koe net laden.</string>
+    <string name="brink_history_undated">Unbekende harkdatum</string>
+    <string name="brink_history_yesterday">Juster</string>
+    <string name="brink_home_filter_priority">Prioriteit</string>
+    <string name="brink_home_filter_releases">Filter releases</string>
+    <string name="brink_home_filter_this_week">Dizze wike</string>
+    <string name="brink_home_filter_yesterday">Juster</string>
+    <string name="brink_inbox_expected_empty">Gjin releases wurde ferwachte hjoed of moarn.</string>
+    <string name="brink_inbox_expected_explanation">Skattingen brûke de resinte releaseskiednis fan shows dy\'t jo folgje.</string>
+    <string name="brink_inbox_expected_no_follows">Folgje in podcast om de kommende releases te sjen.</string>
+    <string name="brink_inbox_expected_releases">Ferwachte Releases</string>
+    <string name="brink_inbox_expected_today">Hjoed ferwachte</string>
+    <string name="brink_inbox_expected_tomorrow">Moarn ferwachte</string>
+    <string name="brink_inbox_released_today">Hjoed útbrocht</string>
+    <string name="brink_iphone_backup_confirm">Ymportearje dizze iPhone bibleteek?</string>
+    <string name="brink_iphone_backup_detail">Kies de .brinkbackup triem eksportearre út Brink op iPhone.</string>
+    <string name="brink_iphone_backup_import">Ymportearje iPhone reservekopy</string>
+    <string name="brink_iphone_backup_reading">Lêze iPhone reservekopy ...</string>
+    <string name="brink_iphone_backup_summary">Dizze reservekopy befettet %1$d shows, %2$d ôfleverings, %3$d playlists en %4$d blêdwizers. Ymporteare items wurde tafoege oan jo hjoeddeistige bibleteek. Audiobestannen kinne opnij downloade wurde.</string>
+    <string name="brink_iphone_transfer_check">Kontrolearje foar iPhone bibleteek</string>
+    <string name="brink_iphone_transfer_import">Ymportearje fan iPhone</string>
+    <string name="brink_iphone_transfer_missing">Iepenje op dyn iPhone App Settings → Import &amp; Export → Move to Android om in bibleteekbestân te bewarjen. Kopiearje it nei dizze telefoan en kies it dan hjir.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink koe net kontrolearje foar jo iPhone bibleteek. Besykje it nochris as jo online binne.</string>
+    <string name="brink_label_add_at">Taheakje oan %1$s</string>
+    <string name="brink_label_archive_all">Alles argyfje (%1$d)</string>
+    <string name="brink_label_archive_episodes">Argyf %1$d ôfleverings?</string>
+    <string name="brink_label_archive_these_and_older">Argivearje dizze en âlder (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d beskikber ôfleverings</string>
+    <string name="brink_label_brink_action">Brink aksje</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Foltôge abonneminten wurde bewarre. Ymportearje it bestân opnij om te besykjen; besteande folget wurde oerslein.</string>
+    <string name="brink_label_customize_inbox">Postfak oanpasse</string>
+    <string name="brink_label_delete">Wiskje %1$s?</string>
+    <string name="brink_label_downloaded">%1$d ynladen</string>
+    <string name="brink_label_episode_artwork">Artwork fan ôflevering: %1$s</string>
+    <string name="brink_label_episodes">%1$d ôfleverings</string>
+    <string name="brink_label_episodes_2">%1$s ôfleverings</string>
+    <string name="brink_label_filters">Filters</string>
+    <string name="brink_label_group">Groep</string>
+    <string name="brink_label_hide_played">Hide spile</string>
+    <string name="brink_label_hide_show_from_inbox">Ferbergje show út Postfak</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s is net ynladen. Streaming brûkt mobile gegevens.</string>
+    <string name="brink_label_length_genre_filters">Lengte- en sjenrefilters</string>
+    <string name="brink_label_link_at">Keppeling oan %1$s</string>
+    <string name="brink_label_load_more">Laad mear</string>
+    <string name="brink_label_load_more_episodes_of">Laad mear ôfleverings · %1$d fan %2$d</string>
+    <string name="brink_label_load_more_of">Laad mear · %1$d fan %2$d</string>
+    <string name="brink_label_load_more_of_shown">Laad mear · %1$d fan %2$d werjûn</string>
+    <string name="brink_label_load_more_releases_of">Laad mear releases · %1$d fan %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Gean nei ûnderen</string>
+    <string name="brink_label_move_to_top">Gean nei boppe</string>
+    <string name="brink_label_new">Nij</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Gjin Sonos sprekkers fûn. Soargje derfoar dat dizze telefoan is op deselde Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d fan %2$d kontrolearre · %3$d folge · %4$d net beskikber</string>
+    <string name="brink_label_page">Side %1$d</string>
+    <string name="brink_label_played_inactive">Spile: %1$s · Ynaktyf: %2$s</string>
+    <string name="brink_label_podcast_import">Podcast ymportearje</string>
+    <string name="brink_label_preview_of_the_first_episodes">Foarbyld fan de earste %1$d ôfleverings</string>
+    <string name="brink_label_releases_from">Releases út</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Ferwiderje %1$s en syn audio fan dit apparaat. Dit kin net ûngedien makke wurde.</string>
+    <string name="brink_label_remove_from">Fuortsmite fan %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Ferwiderje offline kopyen foar maksimaal %1$d selektearre ôfleverings. Kopyen dy\'t op it stuit spylje of yn Up Next wurde bewarre. Ofleverings en bewarre mominten bliuwe yn jo bibleteek.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Fuortsmite %1$d wachtsjende ôfleverings. De spieljende ôflevering bliuwt spieljen, en jo kinne de list weromsette út wachtrige skiednis.</string>
+    <string name="brink_label_rows">Rows</string>
+    <string name="brink_label_saved_at">Opslein op %1$s</string>
+    <string name="brink_label_saved_moments">%1$d bewarre mominten</string>
+    <string name="brink_label_search_again">Sykje nochris</string>
+    <string name="brink_label_seconds">%1$s - %2$s · %3$s sekonden</string>
+    <string name="brink_label_select_episodes">Selektearje ôfleverings</string>
+    <string name="brink_label_selected">%1$d selektearre</string>
+    <string name="brink_label_share_podcasts">Diele %1$d podcasts</string>
+    <string name="brink_label_show">Lit sjen</string>
+    <string name="brink_label_shuffle_up_next">Shuffle Up Folgjende</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos streamt de audio fan de útjouwer direkt. Stilte trimmen en folumeferbettering jilde allinich op dizze tillefoan.</string>
+    <string name="brink_label_sort">Sortearje</string>
+    <string name="brink_label_speaker_controls">Speaker kontrôles</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Sprekkers op dit Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Stopje en trochgean op telefoan</string>
+    <string name="brink_label_stop_import">Stopje ymportearje</string>
+    <string name="brink_label_unhide">Unferbergje</string>
+    <string name="brink_label_use_mobile_data">Brûk mobile gegevens</string>
+    <string name="brink_library_add_shows">Bewurkje de map om te kiezen hokker podcasts hjir ferskine.</string>
+    <string name="brink_library_add_suggested">Foegje foarstelde mappen ta</string>
+    <string name="brink_library_badge_latest">Nije ôflevering</string>
+    <string name="brink_library_badge_unfinished">Net foltôge ôfleverings: %1$s</string>
+    <string name="brink_library_badge_unplayed">Net spile ôfleverings: %1$s</string>
+    <string name="brink_library_caught_up">Allegear ynhelle</string>
+    <string name="brink_library_caught_up_detail">Shows komme werom as se in nije ôflevering hawwe.</string>
+    <string name="brink_library_compact_grid">Kompakt raster</string>
+    <string name="brink_library_create_all_folders">Alles oanmeitsje %1$d</string>
+    <string name="brink_library_create_folder">Meitsje map</string>
+    <string name="brink_library_create_group">Groepearje jo folge podcasts yn in map.</string>
+    <string name="brink_library_default_view">Standert View</string>
+    <string name="brink_library_delete_named_folder">\"%1$s\" wiskje?</string>
+    <string name="brink_library_display_options">Opsjes foar podcast-yndieling, sortearring en badge</string>
+    <string name="brink_library_edit_folder">Map bewurkje</string>
+    <string name="brink_library_empty_folder">Gjin shows yn dizze map</string>
+    <string name="brink_library_find_follows">Fyn podcasts om te begjinnen mei it bouwen fan jo biblioteek.</string>
+    <string name="brink_library_folder_actions">Map aksjes</string>
+    <string name="brink_library_folder_selected_count">Toant · %1$d selektearre</string>
+    <string name="brink_library_hide_played">Ferbergje spile shows</string>
+    <string name="brink_library_large_grid">Grut raster</string>
+    <string name="brink_library_liked">Liked</string>
+    <string name="brink_library_move_down">Ferpleatse %1$s nei ûnderen</string>
+    <string name="brink_library_move_to_top">Ferpleats %1$s nei boppen</string>
+    <string name="brink_library_move_up">Ferpleats %1$s omheech</string>
+    <string name="brink_library_no_folders">Noch gjin mappen</string>
+    <string name="brink_library_no_follows">Gjin folge shows</string>
+    <string name="brink_library_no_matches">Gjin wedstriden</string>
+    <string name="brink_library_no_suggestions">Gjin nije map suggestjes</string>
+    <string name="brink_library_reorder_folders">Folders opnij oarderje</string>
+    <string name="brink_library_reorder_shows">Shows opnij oarderje</string>
+    <string name="brink_library_search_empty">Gjin folge show of map komt oerien mei \"%1$s\".</string>
+    <string name="brink_library_selected">Selektearre</string>
+    <string name="brink_library_share_shows">Diele Shows</string>
+    <string name="brink_library_show_played">Show Played Shows sjen litte</string>
+    <string name="brink_library_sort_by">Sortearje op</string>
+    <string name="brink_library_suggestions_empty">Suggestjes ferskine as net yntsjinne shows in kategory diele.</string>
+    <string name="brink_library_your_podcasts">Jo podcasts</string>
+    <string name="brink_link_accounts">Keppelje Apple- en Google-akkounts</string>
+    <string name="brink_link_already_linked">Ien fan dizze akkounts hat al in biblioteekkeppeling. Ferbine dy keppeling foardat jo in oar akkount kieze.</string>
+    <string name="brink_link_apple_account">Apple Account</string>
+    <string name="brink_link_apple_signed_in">Oanmelde mei Apple</string>
+    <string name="brink_link_checking_apple">Kontrolearje Apple-oanmelding...</string>
+    <string name="brink_link_disconnect">Verbreken biblioteek keppeling</string>
+    <string name="brink_link_disconnect_detail">Android en iPhone sil ophâlde te dielen feroarings. Jo bewarre biblioteken en backups bliuwe beskikber.</string>
+    <string name="brink_link_open_iphone">Accounts keppele. Op jo iPhone, iepenje Brink Accountynstellingen en kies Syngronisearje mei Android.</string>
+    <string name="brink_link_sign_in_both">Meld jo oan by Google en Apple om jo Brink biblioteek te dielen mei iPhone.</string>
+    <string name="brink_link_title">Syngronisearje mei iPhone</string>
+    <string name="brink_link_unavailable">Brink koe jo biblioteekkeppeling net kontrolearje. Besykje it nochris as jo online binne.</string>
+    <string name="brink_link_verify_apple">Kontrolearje Apple-oanmelding</string>
+    <string name="brink_local_network_allow">Tastean lokale netwurk tagong</string>
+    <string name="brink_local_network_description">Ferbine mei Sonos sprekkers en podcasts hosted op jo Wi-Fi.</string>
+    <string name="brink_nav_inbox">Postfak</string>
+    <string name="brink_notification_refresh_channel">Podcast ferfarskje</string>
+    <string name="brink_notification_refresh_progress">%1$d fan %2$d shows</string>
+    <string name="brink_notification_refreshing">Ferfrissende podcasts</string>
+    <string name="brink_notification_reminder_body">Jo podcasts en Up Next binne klear as jo binne.</string>
+    <string name="brink_notification_reminder_channel">Listening herinneringen</string>
+    <string name="brink_notification_reminder_title">Tiid foar in goed harkjen</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Ofbrekke</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink koe net fine genôch shows. Ferbine opnij om it nochris te besykjen.</string>
+    <string name="brink_onboarding_choose">Upload OPML triem</string>
+    <string name="brink_onboarding_choose_different">Kies in oare triem</string>
+    <string name="brink_onboarding_clear_search">Wiskje sykjen</string>
+    <string name="brink_onboarding_continue_empty">Trochgean sûnder te folgjen</string>
+    <string name="brink_onboarding_continue_library">Trochgean mei aktuele bibleteek</string>
+    <string name="brink_onboarding_dismiss">Dismiss</string>
+    <string name="brink_onboarding_done">Dien</string>
+    <string name="brink_onboarding_error">Der gie wat mis. Besykje opnij.</string>
+    <string name="brink_onboarding_following">Folgjend</string>
+    <string name="brink_onboarding_google">Trochgean mei Google</string>
+    <string name="brink_onboarding_guest">Trochgean as gast</string>
+    <string name="brink_onboarding_import_action">Ymport</string>
+    <string name="brink_onboarding_import_detail">Bring de podcasts dy\'t jo al folgje fan Pocket Casts oer.</string>
+    <string name="brink_onboarding_import_progress">%1$d fan %2$d kontrolearre</string>
+    <string name="brink_onboarding_import_skip">Skip foar no</string>
+    <string name="brink_onboarding_import_summary">%1$d folge · %2$d al folge · %3$d net beskikber</string>
+    <string name="brink_onboarding_import_title">Bring jo shows nei Brink</string>
+    <string name="brink_onboarding_importing">Podcasts ymportearje...</string>
+    <string name="brink_onboarding_intro_detail">Brink helpt jo better te harkjen, wichtige mominten te bewarjen mei notysjes, en ûntdekke wat jo folgjende moatte spylje op basis fan jo ynteresses.</string>
+    <string name="brink_onboarding_intro_title">Podcasts, allegear op ien plak.</string>
+    <string name="brink_onboarding_no_feeds_saved">Guon podcasts koenen net folge wurde. Besykje it nochris of kies oare shows.</string>
+    <string name="brink_onboarding_opml_card_detail">Kies in abonnemintsbestân eksportearre út Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Hoe krij ik in OPML triem?</string>
+    <string name="brink_onboarding_opml_help_footnote">In OPML bestân bringt jo folge shows oer. Spile ôfleverings en harkposysjes drage net oer.</string>
+    <string name="brink_onboarding_opml_help_title">Eksportearje in OPML triem</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Tap Ymportearje en eksportearje OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Iepenje Pocket Casts en tik op profyl.</string>
+    <string name="brink_onboarding_pocket_return">Gean werom nei Brink en tik op Upload OPML bestân.</string>
+    <string name="brink_onboarding_pocket_save">Kies Bestân bewarje en hâld it bestân OPML op jo apparaat.</string>
+    <string name="brink_onboarding_pocket_settings">Tap de Ynstellings gear.</string>
+    <string name="brink_onboarding_reading">Abonneminten lêze…</string>
+    <string name="brink_onboarding_replay_detail">Kies jo ynteresses en fyn nije podcasts om te folgjen.</string>
+    <string name="brink_onboarding_results">Sykresultaten</string>
+    <string name="brink_onboarding_retry">Besykje opnij</string>
+    <string name="brink_onboarding_return_to_picks">Werom nei podcast-kiezen</string>
+    <string name="brink_onboarding_review">Besjoch abonneminten</string>
+    <string name="brink_onboarding_saving">Bewarje jo karren ...</string>
+    <string name="brink_onboarding_screenshot_card_detail">Fyn shows út skermôfbyldings fan jo Pocket Casts bibleteek.</string>
+    <string name="brink_onboarding_screenshot_choose">Kies skermôfbyldings</string>
+    <string name="brink_onboarding_screenshot_choose_again">Kies ferskate skermôfbyldings</string>
+    <string name="brink_onboarding_screenshot_heading">Ymportearje fan skermôfbyldings</string>
+    <string name="brink_onboarding_screenshot_instructions">Kies skermôfbyldings fan jo Pocket Casts bibleteek. Brink sjocht de foarstellingstitels op dy\'t it lêze kin.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Gjin shows oerien. Besykje skermôfbyldings mei de folsleine shownammen sichtber.</string>
+    <string name="brink_onboarding_screenshot_read_as">Lêze as %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink koe dy skermôfbyldings net lêze. Kies ferskate ôfbyldings en besykje it nochris.</string>
+    <string name="brink_onboarding_screenshot_review">Besjoch wedstriden</string>
+    <string name="brink_onboarding_screenshot_review_detail">Selektearje de shows dy\'t jo wolle folgje.</string>
+    <string name="brink_onboarding_screenshot_scanning">Op syk nei podcastnammen...</string>
+    <string name="brink_onboarding_screenshot_tip_library">Yn Pocket Casts, iepenje Podcasts, tikje op it menu mei trije stippen en kies dan List ûnder Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Hâld shownammen folslein sichtber. Jo kinne maksimaal 10 skermôfbyldings kieze.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink lêst de ôfbyldings op dit apparaat en brûkt wierskynlik sjennammen foar it sykjen fan map.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Besjoch de wedstriden en kies hokker shows te folgjen.</string>
+    <string name="brink_onboarding_screenshot_title">Upload skermôfbyldings</string>
+    <string name="brink_onboarding_screenshot_unavailable">Podcast-sykjen is net beskikber. Ferbine opnij en besykje it nochris.</string>
+    <string name="brink_onboarding_search">Sykje podcasts</string>
+    <string name="brink_onboarding_search_empty">Gjin podcasts fûn. Besykje in oare sykopdracht.</string>
+    <string name="brink_onboarding_see_all">Sjoch alles</string>
+    <string name="brink_onboarding_setup">Jo podcasts ynstelle</string>
+    <string name="brink_onboarding_signing_in">Oanmelde...</string>
+    <string name="brink_onboarding_start">Begjin te harkjen</string>
+    <string name="brink_onboarding_suggestions">Kies podcasts om te folgjen</string>
+    <string name="brink_onboarding_suggestions_detail">Folgje in pear shows om te begjinnen. Jo feed groeit om har hinne.</string>
+    <string name="brink_onboarding_tap_to_continue">Tik oeral om troch te gean</string>
+    <string name="brink_onboarding_top_chart">Top yn %1$s</string>
+    <string name="brink_onboarding_topics">Kies wat jo leafde</string>
+    <string name="brink_onboarding_topics_detail">Tik op de ûnderwerpen dy\'t klinke as jo. Brink bliuwt leare as jo harkje.</string>
+    <string name="brink_open_show">Iepen show</string>
+    <string name="brink_playback_audio">Snelheid &amp; lûd</string>
+    <string name="brink_playback_autoplay">Trochgean te spyljen nei Up Next</string>
+    <string name="brink_playback_custom_audio">Oanpasse snelheid en lûd</string>
+    <string name="brink_playback_custom_skip">Oanpasse oerslaanknoppen</string>
+    <string name="brink_playback_defaults_summary">Wurdt brûkt troch podcasts dy\'t de app-standerts folgje.</string>
+    <string name="brink_playback_episode_boundaries">Binnen elke ôflevering</string>
+    <string name="brink_playback_interruptions">Underbrekkings</string>
+    <string name="brink_playback_notifications">As in notifikaasje spilet</string>
+    <string name="brink_playback_player_display">Spiler werjefte</string>
+    <string name="brink_playback_podcast_scope">Dizze podcast</string>
+    <string name="brink_playback_resume">Rewind nei in skoft</string>
+    <string name="brink_playback_resume_help">Spylje in bytsje audio opnij nei\'t jo 5 minuten of langer binne ûnderbrutsen.</string>
+    <string name="brink_playback_resume_rewind">Werhelje as jo trochgean</string>
+    <string name="brink_playback_seconds">%1$d sec</string>
+    <string name="brink_playback_start_resume">Begjin &amp; ferfetsje</string>
+    <string name="brink_playback_using_audio_defaults">Brûkt de snelheid, trimmen fan stilte en stimboost fan \'e app.</string>
+    <string name="brink_playback_using_skip_defaults">App-standerts: werom %1$d sek, foarút %2$d sek.</string>
+    <string name="brink_player_classic">Klassyk</string>
+    <string name="brink_player_classic_description">Floating mini-spiler boppe de navigaasjebalke.</string>
+    <string name="brink_player_episode_notes">Episode notysjes</string>
+    <string name="brink_player_episode_video">Episode fideo</string>
+    <string name="brink_player_move_earlier">Ferpleatse %1$s earder</string>
+    <string name="brink_player_move_later">Ferpleats %1$s letter</string>
+    <string name="brink_player_move_to_top_of_more">Ferpleats %1$s nei de top fan More</string>
+    <string name="brink_player_position">Playback posysje</string>
+    <string name="brink_player_prioritize_more_actions">Prioritearje Mear aksjes</string>
+    <string name="brink_player_prioritize_more_actions_hint">Kies hokker fluchtoetsen earst ferskine yn Mear.</string>
+    <string name="brink_player_speed_description">Wiedergabe snelheid, %1$s kear</string>
+    <string name="brink_player_strip">Spiler Strip</string>
+    <string name="brink_player_strip_description">Gedockt ûnder de navigaasjebalke yn kompakte portretopmaak.</string>
+    <string name="brink_podcast_settings_alerts">Nije ôflevering warskôgings</string>
+    <string name="brink_podcast_settings_archive_rules">Hokker ôfleverings te argivearjen</string>
+    <string name="brink_podcast_settings_archive_summary">Ferbergje spile of âldere ôfleverings</string>
+    <string name="brink_podcast_settings_custom_list">Oanpasse ôfleveringslist</string>
+    <string name="brink_podcast_settings_display_summary">Sortearje en groepearje ôfleverings</string>
+    <string name="brink_podcast_settings_downloads_summary">Automatyske downloads en ôfleveringsgrinzen</string>
+    <string name="brink_podcast_settings_episode_list">Episode list</string>
+    <string name="brink_podcast_settings_list_defaults">App standert: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Foegje podcast fluchtoets ta</string>
+    <string name="brink_podcast_settings_pin_summary">Iepenje dizze podcast fan jo thússkerm</string>
+    <string name="brink_podcast_settings_playback_summary">Faasje, lûd en skipping</string>
+    <string name="brink_podcast_settings_playlists_summary">Opnimme dizze podcast yn smart playlists</string>
+    <string name="brink_podcast_settings_priority">Prioritearje op Thús</string>
+    <string name="brink_podcast_settings_queue_summary">Foegje nije ôfleverings ta oan Up Next</string>
+    <string name="brink_podcast_settings_sort_group">Sortearje &amp; groepearje</string>
+    <string name="brink_podcast_settings_title">Podcast ynstellings</string>
+    <string name="brink_preview_show">Foarbyld sjen litte</string>
+    <string name="brink_profile_choose_photo">Kies foto</string>
+    <string name="brink_profile_edit_photo">Profylfoto bewurkje</string>
+    <string name="brink_profile_listened_for">Jo hawwe harke foar</string>
+    <string name="brink_profile_photo_failed">Jo profylfoto koe net bewarre wurde. Besykje it nochris mei in foto út jo bibleteek.</string>
+    <string name="brink_profile_photo_picker_failed">De fotokiezer koe net iepenje. Besykje opnij.</string>
+    <string name="brink_profile_remove_photo">Foto fuortsmite</string>
+    <string name="brink_profile_system_notifications">Systeem notifikaasjes</string>
+    <string name="brink_profile_theme">Ljocht en tsjuster modus</string>
+    <string name="brink_profile_view_stats">Besjoch listening stats</string>
+    <string name="brink_publisher_ad_skip">Oerslaan útjouwer-markearre advertinsje</string>
+    <string name="brink_publisher_ad_undo">Advertinsje oerslaan ûngedien meitsje</string>
+    <string name="brink_queue_hide_search">Ferbergje sykjen</string>
+    <string name="brink_queue_history_add_missing">Foegje ûntbrekkende ôfleverings ta</string>
+    <string name="brink_queue_history_replace">Ferfang Up Folgjende</string>
+    <string name="brink_queue_history_replace_description">De bewarre ôfleverings sille de wachtsjende ôfleverings ferfange. Jo spieljende ôflevering bliuwt wêr\'t it is.</string>
+    <string name="brink_queue_history_replace_title">Ferfange jo Up Next wachtrige?</string>
+    <string name="brink_queue_open_inbox">Iepenje Postfak</string>
+    <string name="brink_queue_play_time">Boartsje · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s oerbleaun</string>
+    <string name="brink_queue_search">Sykje Up Folgjende</string>
+    <string name="brink_queue_search_count">%1$d fan %2$d ôfleverings oerien</string>
+    <string name="brink_queue_search_failed">Up Next koe net socht wurde</string>
+    <string name="brink_queue_search_hint">Show, ôflevering, of notysje</string>
+    <string name="brink_queue_searching">Folgjende sykjen...</string>
+    <string name="brink_queue_time_known">%1$s · %2$s bekend</string>
+    <string name="brink_queue_time_left">%1$s · %2$s lofts</string>
+    <string name="brink_search_bookmarks">Blêdwizers sykje</string>
+    <string name="brink_search_collection">Sykje ôfleveringen</string>
+    <string name="brink_search_downloads">Sykje downloads</string>
+    <string name="brink_search_languages">Sykje talen</string>
+    <string name="brink_search_settings">Sykje ynstellings</string>
+    <string name="brink_select_shown">Selektearje werjûn</string>
+    <string name="brink_settings_home_sections">Home Seksjes</string>
+    <string name="brink_settings_update_preferences">Update Foarkarren</string>
+    <string name="brink_show_listened">%1$s fan %2$s harke</string>
+    <string name="brink_show_listened_unknown_duration">%1$s harke</string>
+    <string name="brink_sleep_timer_notification">Brink sliep timer</string>
+    <string name="brink_sleep_timer_remaining">Oerbleaune tiid</string>
+    <string name="brink_stats_all_time">Alle tiid</string>
+    <string name="brink_stats_load_failed">Listening stats koe net lade.</string>
+    <string name="brink_stats_since">Sûnt %1$s</string>
+    <string name="brink_stats_this_year">Dit jier</string>
+    <string name="brink_strip_loading">Playback laden</string>
+    <string name="brink_strip_more_actions">Mear ôfspielaksjes</string>
+    <string name="brink_strip_open_player">Iepen spiler foar %1$s</string>
+    <string name="brink_strip_skip_back">Werom %1$d sekonden</string>
+    <string name="brink_strip_skip_forward">Foarút %1$d sekonden</string>
+    <string name="brink_strip_timer_off">Timer út</string>
+    <string name="brink_strip_timer_on">Timer oan</string>
+    <string name="brink_sync_checking">Kontrolearje Google Drive foar jo bibleteek...</string>
+    <string name="brink_sync_continue_offline">Trochgean wylst syngronisaasje yn behanneling is</string>
+    <string name="brink_sync_failed">Google syngronisaasje koe net foltôgje. Jo lokale bibleteek wurdt bewarre op dizze telefoan.</string>
+    <string name="brink_sync_no_backup">D\'r is noch gjin bewarre bibleteek yn dit Google akkount</string>
+    <string name="brink_sync_now">Syngronisearje no</string>
+    <string name="brink_sync_off">Google biblioteek syngronisaasje is út</string>
+    <string name="brink_sync_reconnect">Meld jo opnij oan om Google syngronisaasje te hervatten</string>
+    <string name="brink_sync_restored">Bibleteek restaurearre út Google Drive</string>
+    <string name="brink_sync_saved">Bibleteek syngronisearre</string>
+    <string name="brink_sync_title">Google biblioteek syngronisaasje</string>
+    <string name="brink_sync_waiting">D\'r binne feroarings dy\'t wachtsje op syngronisaasje</string>
+    <string name="brink_sync_wifi">Wachtsje op Wi-Fi om jo bibleteek te syngronisearjen</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 dagen lyn</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">In samling fan jo eigen</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">In stille notifikaasje wylst Brink podcasts kontrolearret. Fereasket notifikaasjes wurde tastien.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">In foarstelling kin yn ien map wêze.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Oer</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Account foar Wiedergabe snelheid yn de spiler syn tiid oerbleaune</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Aksjes</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Foegje in blêdwizer ta om werom te gean nei syn krekte tiidstempel of bewarje in notysje.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Foegje ôfleverings ta oan Up Next út har menu\'s.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Foegje takomstige releases ta fan selekteare podcasts. Besteande ôfleverings wurde net tafoege as jo in regel ynskeakelje.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Foegje ymporteare bestannen ta nei Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Foegje nije ôfleverings ta</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Foegje ôfspielkontrôles en direkte rûtes ta oan jo bibleteek.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Foegje show ta oan Thússkerm</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Taheakje oan ein fan Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Taheakje oan playlist</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Tafoegje oan wachtrige</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Pas de oerbleaune tiid oan</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Avansearre</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Nei 24 oeren. Hâldt hânmjittich kopyen, likes, blêdwizers en Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Nei 24 oeren. Hâld hânmjittich downloads, likes, blêdwizers en ôfleverings yn Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Alle</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Alle folge shows</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Alle podcasts</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Tastean automatysk argyf om ôfleverings op te nimmen dy\'t jo leuk fine</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Tastean eftergrûn download regels</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Brûk Brink al? Weromsette jo bibleteek</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Reset ek oanpaste ôflevering list ynstellings by it feroarjen fan in standert</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Toan Up Next altyd yn donkere kleuren</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">In lege seleksje omfettet alle folge shows.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">In opsjonele herinnering op dizze telefoan; levering kin wurde fertrage troch Android batterij kontrôles.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Elke map</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">App ikoan</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">App taal</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">App ferzje, apparaat, ynstellings en resinte app log. Gjin podcasts of harkskiednis.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Ferskining</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Tapast op podcasts sûnder oanpaste ynstellings</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Jildt foar automatyske downloads</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Jildt foar nije hânmjittich downloads</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Jildt foar de media notifikaasje, lock skerm en Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Tapasse</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Tapasse feroarings op</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Tapasse op besteande podcasts</string>
+    <string name="brink_ui_archive_534112" formatted="false">Argyf…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Argyf</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Argivearje alle spile ôfleverings ...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Argyf en behâld</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Argyf ôflevering?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Argyf ferberget ôfleverings en ferwideret offline kopyen. Harkskiednis en bewarre mominten bliuwe.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Argyf ynaktive ôfleverings</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Argyf spile ôfleverings</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Argivearre ôfleverings binne ferburgen fan jo feed. Offline kopyen en wachtrige yngongen wurde fuortsmiten; harkskiednis, likes en blêdwizers bliuwe bewarre.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Argivearret de spieljende ôflevering en spilet de folgjende</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Oanpaste folchoarder regelje ...</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Keunstwurk en ôfspielkontrôles</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Artwork op slot skerm</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Freegje foardat jo in ôflevering spielje dy\'t net is ynladen</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Audio- en fideoklips wurde makke op dizze tillefoan en kinne in momint duorje foar streamde ôfleverings.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Audio effekten</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Audio ferdwynt sêft yn \'e lêste fiif sekonden.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Limyt automatysk tafoegje</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Auto argyf</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Auto download</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatysk argyf hâldt de aktuele ôflevering, Up Next en blêdwizers. Restaurearre ôfleverings wurde beskerme fan de ôflevering limyt.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Automatyske backups brûke in unmetered ferbining</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Automatyske backups sille stopje. Jo besteande wolk-backups en lokale bibleteek wurde bewarre.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Automatyske downloadlimyt per show</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Automatyske downloads</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Automatyske downloads allinich op Wi-Fi</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Automatyske Drive-backups sille stopje op dizze tillefoan. Jo bibleteek hjir en jo backups yn Google Drive wurde bewarre.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Automatyske downloads fan playlists</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Automatyske wachtrige ynstellings koe net laden.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatyske regels hâlde de aktuele ôflevering, Up Next en blêdwizers. Liked ôfleverings wurde bewarre útsein as hjirboppe ynskeakele. Unarchiving herstelt sichtberens sûnder opnij te downloaden.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatysk Up Folgjende</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatysk Up Folgjende podcasts</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Automatysk wurk wachtet op adekwate batterij en opslach. Android kin it fertrage. Streaming-cache is tydlik; brûke Download foar in bewarre offline kopy.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Folgje automatysk in podcast as jo ien fan syn ôfleverings spielje</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Autoplay</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Beskikbere releases fan shows dy\'t jo folgje.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Rêch</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Werom nei spiler</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Werom nei playlists</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Werom nei wachtrige skiednis</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Werom nei ynstellings</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Werom nei Ynstellings</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Werom nei wolkom</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Automatysk reservekopy</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Back up no</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Badges</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Bedtime</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Bedtime kontrôles binne net beskikber wylst jo bibleteek laden of weromsette.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Blêdwizer befêstiging lûd</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Blêdwizer notysje</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Blêdwizers</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink downloadt elke bewarre ôflevering wer nei de nije lokaasje en ferwideret de âlde kopy. Episoden streame oant har nije kopy klear is.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink foar Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink hat gjin akkounts, advertinsjes, analytics of tracking. Jo bibleteek, harkskiednis en statistiken bliuwe op dizze telefoan;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink bliuwt swart, wyt en griis; keunstwurk leveret de kleur.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink webside</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache hiele ôflevering wylst streaming</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Ofbrekke</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Oflevering ôfbrekke</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Byskrift (opsjoneel)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kaart- en fideoformaat</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kaart, QR of klip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Feroarje timer</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Feroarings jilde foar dizze podcast</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Haadstikken</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Kontrolearje op nije ôfleverings foar warskôgings, automatyske Up Next en downloads. It iepenjen fan in foarstelling ferfarsket it altyd.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Kies in Brink Android reservekopy</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Kies in kolleksje út Bibleteek.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Kies in nije doer of ein</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Kies in foarynstelling of set in oanpaste countdown yn.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Kies map</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Kies hoe\'t Bedtime opnij begjint.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Kies hoe fier de spiler efterút en foarút springt.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Kies yntervallen foar dizze podcast</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Kies OPML triem</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Kies podcasts</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Kies fluchtoetsen en harren folchoarder. Oaren bliuwe ûnder More.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Kies shows</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Kies shows út har showynstellingen. Besteande downloads wurde bewarre as dizze limyt feroaret.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Kies de haadrige knop en de earste wachtrige swipe. Eksplisite Play- en wachtrige aksjes bliuwe yn More.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Kies de nije ôflevering lûd en trilling yn Android ynstellings</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Kies ûnderwerpen om de ûntdekking te personalisearjen</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Kies maksimaal 100 podcasts. Ûntfangers kinne ymportearje dit OPML triem; it befettet feedkeppelings en gjin harkskiednis.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Kies maksimaal trije knoppen op notifikaasjes fan nije ôfleverings.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Kies wêr\'t takomstige releases fan dizze podcast ferskine.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Kies hokker tûke playlists ôfleverings fan dizze show omfetsje.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Opromje spile automatyske downloads</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Klear</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Alles wiskje</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Artwork-cache wiskje</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Blêdwizersykjen wiskje</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Histoarje wiskje</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Wiskje wachtrige skiednis</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Wachtrigeskiednis wiskje?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Resinte sykopdrachten wiskje?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Wiskje sykjen</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Wiskje streaming-cache</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Dúdlik transkripsje sykjen</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Folgjende wiskje</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Folgjende wiskje?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Blêdwizers slute</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Slute spiler</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Slút sykjen</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Slút seleksje</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Slút blêdwizers sjen litte</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Kleur</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompakte spiler widget</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Ferbine Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Trochgean</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Trochgean mei harkjen</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Trochgean mei jo hjoeddeistige ôflevering</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Trochrinnende Wiedergabe</string>
+    <string name="brink_ui_create_475949" formatted="false">Meitsje</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Meitsje earst in map yn Biblioteek.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Meitsje earst in hânmjittich playlist yn Biblioteek.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Meitsje en tafoegje</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Klip meitsje</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Aktueel haadstik</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Aktuele ôflevering</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Aktuele timer</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Oanpaste media aksjes</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Oanpaste folchoarder</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Oanpaste ôfspieljen</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Oanpaste skip yntervallen</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Deistige harkherinnering</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Oer 15 minuten nei feroarings, plus deistige, doe\'t Android tastean eftergrûn wurk</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Folgjende</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Gebrûk fan gegevens</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Wiskje downloads troch harkestatus</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Wiskje downloads dy\'t binne</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Wiskje</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Wiskje triemmen nei it spyljen</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Wiskje map</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Dizze triem wiskje?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Apparaattaal</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Ferbine</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Ferbine Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Ferbine Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Untdek en sykje regio</string>
+    <string name="brink_ui_display_34e108" formatted="false">Skerm</string>
+    <string name="brink_ui_done_11a676" formatted="false">Dien</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Download alles…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Download</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Download lêste ôflevering as folget</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Download limyt</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Download nije ôfleverings</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Download no · tastean mobile gegevens</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Download playlists automatysk</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Download podcast en ôflevering artwork opnij</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Download Up Next automatysk</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Download Up Folgjende</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Download as folget</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Downloads</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Downloads op mobile gegevens</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Downloads fluchtoets</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Doer</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Duration oarders account foar tiid al harke.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Namme bewurkje</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Ofspielje einigje</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Episode aksjes</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Oflevering &amp; haadstik eintsjes</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Episode details</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Episode limyt</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Episode keppeling</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Episode listen</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Episode notysjes</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Episodenotysjes koene net laden. Jo bewarre bibleteek is net feroare.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Episode rige knop</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Episode net beskikber</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Episode net beskikber yn dizze bibleteek. Jo tiidstempel en notysje wurde bewarre.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Episodes</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Ofleverings fan alle podcasts</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Episoden wurde automatysk bywurke as jo biblioteek feroaret.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Wreidzje de spiler út as jo kieze in ôflevering</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Eksportearje en reservekopy</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Eksportearje reservekopy triem</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Feedback</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Fiel seleksjes, ôfspieljen en bewarre mominten</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Triem kontrôle</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Fyn in folge podcast</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Fyn foltôge bestannen en weromsette offline keppelings</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Fyn yn transkripsje</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Fyn podcasts</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Fynt foltôge podcastbestannen en herstelt har offline keppelings. Audio wurdt bewarre op dit apparaat; neat wurdt ynladen of wiske.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Foltôgje dizze ôflevering en spielje de folgjende yn Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Fix downloads</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Map namme</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Mappen</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Folgje</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Folgje in podcast om syn releases te sjen yn jo Postfak.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Folgje in show om it ta te foegjen oan dizze map.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Folgje in RSS feed</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Folgje elke podcast yn in eksportearre abonnemintsbestân</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Folgje ôfspieljen</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Folgje shows dy\'t jo spylje</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Folge shows, likes, Up Next, playlists, blêdwizers, harkfoargong, profyl en foarkar. Audio-downloads en ymporteare audiobestannen bliuwe op jo tillefoan. Reservekopy binne privee app gegevens yn jo Google Drive; se net syngronisearje mei iCloud of fusearje feroarings tusken apparaten.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Folgjend</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Krij in warskôging as dizze foarstelling in ôflevering útbringt</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Gean nei sjen litte</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive backups en draachbere herstelbestannen</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Groep ôfleverings</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Groep net yntsjinne shows dy\'t in kategory diele. Neat feroaret oant jo in map oanmeitsje.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Gidsen en kontaktgegevens</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptyske feedback</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Problemen hawwe?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Headphone kontrôles</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Help</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Help op it web</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Ferbergje notifikaasje as ûnderbrekke</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Ferbergje selekteare ôfleverings, ferwiderje har offline kopyen en ferwiderje se fan Up Next. De hjoeddeiske ôflevering wurdt bewarre. Likes, blêdwizers en harkskiednis bliuwe bewarre. Unarchiving wurdt net ynladen wer.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Ferbergje dizze ôflevering en ferwiderje de download en yn ôfwachting fan Up Next yngong. Harkstatus, likes en blêdwizers bliuwe bewarre. De hjoeddeiske ôflevering wurdt bewarre.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Ferbergje dizze ôflevering, ferwiderje syn offline kopy en fuortsmite fan Up Next. De hjoeddeiske ôflevering wurdt bewarre. Likes, blêdwizers en harkskiednis bliuwe bewarre.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Skiednis</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Thús</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Home skerm</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Hoe Brink omgiet jo ynformaasje</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Ymport</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Ymportearje audio</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Ymportearje fan in oare app</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Ymportearje OPML triem</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Ymportearje OPML fan in keppeling</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Podcastlist ymportearje</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Ymportearje podcasts</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Yn útfiering</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Omfetsje argivearre ôfleverings</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Omfetsje argivearre ôfleverings standert yn \'e ôfleveringslist fan elke sjo</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Omfetsje liked ôfleverings</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Omfetsje spile ôfleverings by it blêdzjen fan ôfleverings fan in show yn Android Auto of Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Erfje de standert sortearring en groepearring</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Intelligent Wiedergabe opnij</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Ynteresses</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; resume</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Hâld in kopy fan \'e aktuele ôflevering en Up Next as in playlist. Up Next sels feroaret net.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Hâld in triemkopy</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Hâld lêste ôfleverings</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Hâld skerm wekker</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Hâld de harkposysje fan dizze ôflevering</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Hâld dit momint</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Hâld jo bibleteek by dy</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Lêste 30 dagen</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Lêste suksesfolle reservekopy</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Opmaak</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Lit in resinsje op Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Lit immen dizze ôflevering scan</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Bibleteek Reservekopy</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Biblioteek</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Lisinsjes en meidielings foar iepen boarne software opnommen yn Brink. Opnommen boarne triemmen binne beskikber hjirûnder.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Lisinsjes en boarne erkenningen</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Lykas selektearre</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Liked allinich ôfleverings</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Limyt per show</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">List namme</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Harkje nei in pear ôfleverings en jo topshows sille hjir ferskine.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Harke</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Listening herinnering tiid</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Harktiid omfettet de harkskiednis fan dizze tillefoan. Tiid bewarre wurdt teld fan doe\'t statistiken begûn. Statistiken binne gjin diel fan backups.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Harketotalen, besparre tiid en jo jierlikse gearfetting begjinne wer fan nul. Harkskiednis wurdt bewarre.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Laad mear podcasts</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Haadstikken laden...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">It laden fan útjouwerstranskript…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Meitsje in playlist mei de hân, of brûk regels om ien by de tiid te hâlden.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Meitsje stille stimmen makliker te hearren</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Meitsje rêstiger stimmen makliker te hearren</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Behear downloads</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Hânlieding skjinmeitsjen</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Hânlieding downloads brûke de mobile-data-ynstelling hjirboppe</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Hânlieding downloads brûke de mobile-data-ynstelling yn Opslach en gegevensgebrûk</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Markearje as spile</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark spile</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Mark net spile</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Max minuten</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Media aksje oarder</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min minuten</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Mear aksjes</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Mear</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Mear romte foar ôflevering ynformaasje</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">De measte podcast-apps kinne in OPML-bestân eksportearje mei de sjo\'s dy\'t jo folgje. Brink folget elke show dêryn.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Bewege</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Ferhúzje earder</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Ferpleats besteande downloads</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Ferpleats letter</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Move toant omheech of omleech. Nije shows komme by de ein oan.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">It ferpleatsen fan in foarstelling hjirhinne ferwideret it út de foarige map.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Namme</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Ekspressyf · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Nije ôflevering aksjes</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Nije ôfleverings</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Nije map</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Nije playlist</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Nije releases</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Nijer</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Nij ymporteare audio slút oan by it ein fan jo wachtrige</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Nijs en help</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Folgjende knop</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Folgjende ôflevering</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Gjin haadstikken foarsjoen</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Gjin ôfleverings oerien.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Gjin oerienkommende blêdwizers</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Gjin oerienkommende tekst</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Gjin útjouwerstranskript</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Gjin wachtrige feroarings bewarre noch</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Gjin lêsber transkripsje</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Gjin resultaten</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Gjin</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Net no</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Hjir noch neat</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Notifikaasjes</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Notifikaasjes en mediakontrôles</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">No spylje</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">fan harkjen</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off hâldt downloads fan ôfleverings dy\'t jo leuk hawwe</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offline harkjen</string>
+    <string name="brink_ui_older_03281c" formatted="false">Âlder</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Online resultaten net beskikber</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Allinnich op Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Ferwideret allinich bewarre snapshots; jo hjoeddeistige wachtrige bliuwt net feroare.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Allinnich by it opladen</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Iepenje ôfleverings bewarre op dit apparaat</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Bibleteek iepenje</string>
+    <string name="brink_ui_open_player" formatted="false">Iepen spiler</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Iepenje spiler as it ôfspieljen begjint</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Iepen boarne lisinsjes</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Folgjende iepenje</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">It iepenjen fan ôflevering…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Iepenet op dit stuit yn Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Fakultatyf. Brink hat gjin servers: jo akkount bliuwt op dizze tillefoan, en backups gean allinich nei in privee map yn jo Drive.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Oarder</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Plak in webadres dat tsjinnet in OPML triem</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Skoftsje</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Personalisearje wer</string>
+    <string name="brink_ui_play_436e61" formatted="false">Toanielstik</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Spielje in koarte toan as in koptelefoanblêdwizer wurdt opslein</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Play ôflevering</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Spylje lêste</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Spylje lêste</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Spylje folgjende</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Spylje oer notifikaasjes</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Spielje Up Folgjende op tap</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Spielje fideo as audio</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Wiedergabe</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Wiedergabe feroare. Besykje dizze aksjes opnij te iepenjen.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Wiedergabe, downloads en foarkar</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Wiedergabe problemen</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Wiedergabe ynstellings binne net beskikber wylst jo bibleteek laden of weromsette.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Wiedergabe ynstellings</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Wiedergabe snelheid</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">It ôfspieljen stopt automatysk as dizze timer klear is.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Spile</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Spiler</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Spiler fluchtoetsen</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Playlist namme</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Playlists</string>
+    <string name="brink_ui_podcast_show" formatted="false">Podcast show</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Foarkar dizze podcast yn \'e Thúskarrousel</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Foarbyld</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Foarige en folgjende knoppen op koptelefoan, auto\'s en Bluetooth apparaten</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Foarige en folgjende kommando\'s jilde foar elke podcast, ynklusyf Bluetooth apparaten.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Foarige knop</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioritearje sykjen krektens</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioriteit show</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Privacy</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Privacybelied</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profyl</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Publisher keppeling en in Brink keppeling</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Publisher netwurk</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR koade</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Wachtrige skiednis</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Wachtrige skiednis koe net laden. Jo hjoeddeistige wachtrige is net feroare.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Wachtrige oarder</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Taryf Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Resinte feroarings</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Resinte sykopdrachten</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Oanrikkemandearre troch dizze show</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Record detaillearre listening stats</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Opname</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Herstelle foarige bibleteek</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Ferfarskje</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Ferfarskje alle keunstwurken</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Ferfarskje no</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Ferfarskje podcasts op \'e eftergrûn</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Ferfarskje show</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Ferfarskje shows</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Ferfarskje om dit akkount te kontrolearjen op bewarre Brink bibleteken.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Reminder tiid</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Ferwiderje downloads</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Downloads fuortsmite...</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Fuortsmite elke wachtsjende ôflevering. De spyljende ôflevering bliuwt, en wachtrige skiednis hâldt in kopy.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Fuortsmite fan Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Ferwiderje ymporteare audio ienris it is ôfspile oant it ein</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Selekteare downloads fuortsmite?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Ferwiderje de media-notifikaasje wylst it ôfspieljen is ûnderbrutsen</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Omneame triem</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Omneame playlist</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Reorder wachtjende ôfleverings by it hâlden fan de aktuele ôflevering en ôfspielstatus. Gelikense as ûnbekende wearden hâlde harren wachtrige folchoarder.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Werhelje de wolkom en ûnderwerp opset</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Folgjende ferfange?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Weromsette</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Harkstatistiken weromsette?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Weromsette nei standert</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Opsjes opnij starte</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Werstart de foarige timer</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Weromsette in biblioteek backup</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Weromsette reservekopy triem</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Weromsette fan Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Weromsette bibleteek</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Wachtrige weromsette</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Weromsette jo bibleteek</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Jo bibleteek weromsette...</string>
+    <string name="brink_ui_resume_listening" formatted="false">Ferfetsje harkjen</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ferfetsje harkjen fluchtoets</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Ferfetsje weromspoelen</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Behâld</string>
+    <string name="brink_ui_retry_942087" formatted="false">Opnij besykje</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Besykje ôfleveringdetails opnij</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Besykje ôfleverings opnij te laden</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Besykje online sykjen opnij</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Op \'e nij besykje te spyljen</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">10 sekonden werom nei in pauze fan 5 minuten, 15 nei in oere en 30 nei in dei</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Rewind 5 sekonden nei in pauze langer dan 30 sekonden</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS feed</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Rêde</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Bewarje in kopy</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Bewarje as playlist</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Bewarje nije downloads oan</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Bewarje nije releases automatysk. Besteande ôfleverings bliuwe sa\'t se binne.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Bewarje ôfleverings yn wachtrige foar offline harkjen</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Bewarje de lêste ôflevering as jo in foarstelling folgje</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Bewarje de nijste ôflevering as jo in show folgje</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Bewarje de rest fan in streamde ôflevering yn tydlike opslach foar soepeler harkjen. Brûkt Wi-Fi útsein as downloads foar mobile gegevens binne oan.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Bewarje op jo Google Drive en weromsette as jo feroarje Android telefoans. Brink hâldt jo trije lêste backups.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Opsleine downloads bliuwe op dit apparaat. Streaming-cache is tydlik.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Opslein momint</string>
+    <string name="brink_ui_search_49c266" formatted="false">Sykje</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Sykje mappen</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Sykje live podcasts en jo bibleteek</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Sykje notysjes, úttreksels of ôfleverings</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Search shows</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Sykje om mear mappen te finen.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Sykje om mear shows te finen.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Sykje jo podcasts</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Selektearje</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Selektearje ôflevering</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Selektearje werjûn (oant 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Ynstellings</string>
+    <string name="brink_ui_share_29887a" formatted="false">Diele</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Diel audio</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Diele kaart</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Diel diagnostyk</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Diele ôflevering</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Diele mappodcasts</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Diele keppeling</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Diel podcastlist</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Diele QR koade</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Diel fideo</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Koarte pauzes en meitsje rêstiger stimmen makliker te hearren.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Koarte stille pauzes by it harkjen</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Toan aksjes lykas snelheid en Markearje as spile neist ôfspielkontrôles</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Argivearre sjen litte</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Lit argivearre ôfleverings sjen</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Toan artwork fan ôfleveringen yn \'e medianotifikaasje, beskoattelskerm en auto-display. Jildt fanôf de folgjende ôflevering.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Toan, host, gast, as ûnderwerp</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Lit mear podcasts sjen</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Lit sjen op de spiler</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Toan spile ôfleverings yn \'e auto</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Lit ferfarsk foarútgong sjen</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Ynstellings sjen litte</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Toan skip werom en foarút. Skeakelje út om ynstee foarige en folgjende ôflevering sjen te litten.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Útmelde</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Ofmelde by Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Oanmelde mei Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Gean werom</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Knoppen oerslaan</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Skip kontrôles</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Sla dekodearjen fan fideo oer yn fideopodcasts om gegevens en batterij te bewarjen</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Gean foarút</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Skip yntro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Skip outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Oerslaan stilte</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Stadiger, mar krekt sykjen yn guon MP3 triemmen. Jildt foar de folgjende ôflevering laden.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Smart playlists</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snapshots bewarre foardat de wachtrige feroaret. Weromsette ferfangt Up Next wylst de aktuele ôflevering en syn ôfspielstatus bewarre wurde.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Guon bestannen koene net as folslein ferifiearre wurde. Se waarden ûnferoare hâlden.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Sortearje ôfleverings</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Lûd en trilling</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Faasje en audio effekten</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Snelheid en audio-effekten kinne wurde oanpast foar elke podcast.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Faasje en effekten</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Fjouwerkant, ferhaal of lânskipsbyld</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Begjin op hjoeddeistige posysje</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Begjin te harkjen</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Stappen foar Apple Podcasts, Spotify, Pocket Casts en oaren</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Stopje en slute dizze ôflevering. Up Next bliuwt.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Stopje by in natuerlike pauze ynstee fan in fêste tiid.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Opslach</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Stream</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Streame op mobile data?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Foarstelde mappen</string>
+    <string name="brink_ui_support_be9194" formatted="false">Stypje</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Dat is it foar no</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">De ôflevering koe net laden. Jo bibleteek is net feroare.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">De earste twa aksjes ferskine yn it notifikaasje- en beskoattelskerm. Android Auto kin mear sjen litte.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">De spieljende ôflevering en Up Next wurde altyd bewarre.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">De útjouwer hat gjin ôfleveringsnotysjes opnommen.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">It transkripsje fan de útjouwer befettet gjin lêsbere tekst. Episodenotysjes binne noch beskikber.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Dizze ôflevering is net mear beskikber yn jo bibleteek.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Dit is in grutte list. Brink ymportearret ien podcast tagelyk. Foltôge abonneminten wurde bewarre as jo stopje; iepenje it bestân opnij om ûnfoltôge yngongen opnij te besykjen.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Dizze útjouwer jout gjin transkripsje yn syn feed. Jo kinne noch lêze de ôflevering notysjes.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Dizze útjouwer hat gjin haadstikmarkers opnommen foar dizze ôflevering.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Dizze show</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Tiid bewarre</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brink\'s thússkermwidgets mei jo wallpaperkleuren</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Titel</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Hjoed</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Top shows dit jier</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Folgje opsleine tiid, deistige harkjen en topshows op dit apparaat. Opsleine foarútgong en besteande statistiken wurde bewarre.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transkripsje</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Transkripsje koe net laden</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Transkripsje úttreksel</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Trim stilte</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Besykje in oare show, gast of ûnderwerp.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Skeakelje út om ôfleveringdetails te iepenjen. Hâld in rige yn om yn beide modus te feroarjen.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Skeakelje út om ynstee it keunstwurk fan de podcast te sjen</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Unargyf alle ôfleverings</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Unarchive</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Unfiled</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Oars as selektearre</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Net spile</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Folgjende</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Up Folgjende</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Folgjende oarder</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Omheech Folgjende swipe</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Oant fiif minuten as audio, fideo, in kaart of in keppeling</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Brûk in keppeling</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Brûk in maksimum op syn minst sa lang as it minimum.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Brûk app standerts</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Brûk app-standerts of kies regels foar dizze show.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Brûk ferskate snelheid en effekten foar dizze podcast</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Brûk biblioteek folchoarder</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Brûk jo lêste Bedtime timer</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Brûkt jo automatyske download netwurk en batterij ynstellings</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Stim boost</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Wallpaper kleuren foar widgets</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Warskôgje foardat jo op mobile gegevens streame</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Website</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Wat wurdt bewarre</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Wat stie der út?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">As de limyt wurdt berikt</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">As Up Next einiget, bliuw de folgjende net spile ôflevering spielje fan \'e show, playlist, Downloads of Liked list wêrfan jo it lêst spile hawwe</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Wylst audio spilet en Brink iepen is</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi allinnich</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Wide spiler widget</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Kompakte spiler</string>
+    <string name="brink_ui_widget_description" formatted="false">Ferfetsje jo podcast, pauze of oerslaan sûnder te iepenjen Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Playback kontrôles</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Mei oantekeningen</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Wurkje mei Google Drive...</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Jo kinne dit blêd slute wylst de kontrôle trochgiet.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Jo hjoeddeistige ôfspieljen, Up Next, downloads en harkskiednis bliuwe net feroare.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Jo ôfleverings, downloads, blêdwizers en harkskiednis bliuwe yn \'e bibleteek.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Jo folge shows, ôfleverings en downloads bliuwe yn jo bibleteek. Slimme playlists mei dizze map moatte earst bewurke wurde.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Jo Postfak</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Jo bibleteek koe net lade. Jo bewarre mominten wurde bewarre.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Jo bibleteek wurdt opslein op dit apparaat. Bewarje in reservekopy yn Google Drive om it te herstellen op in oare Android telefoan.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Jo bibleteek wurket offline. Ferbine Google Drive yn Library Reservekopy om in herstelkopy foar in oare Android telefoan te bewarjen.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Jo namme</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Jo folgjende goede harkje begjint hjir</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Jo foarige wachtrige ferskynt hjir nei it fuortheljen, wiskjen, sortearjen of ferfangen fan ôfleverings.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Jo wachtrige is dúdlik</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Jo bewarre ôfleverings sille hjir ferskine.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Jo sykhistoarje op dizze telefoan sil fuortsmiten wurde.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Jo top toant</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Jo ûnderwerpen</string>
+    <string name="brink_youtube_empty">Gjin ferifiearre fideo\'s binne beskikber foar dizze boarne.</string>
+    <string name="brink_youtube_link_label">YouTube kanaal, playlist, as fideokeppeling</string>
+    <string name="brink_youtube_lookup">Sjoch omheech</string>
+    <string name="brink_youtube_open">Iepenje yn YouTube</string>
+    <string name="brink_youtube_open_link">Iepenje in YouTube keppeling</string>
+    <string name="brink_youtube_podcasts">Podcasts op YouTube</string>
+    <string name="brink_youtube_see_all">Sjoch alles</string>
+    <string name="brink_youtube_show_less">Minder sjen litte</string>
+    <string name="brink_youtube_unavailable">De fideokatalogus is op it stuit net beskikber.</string>
+</resources>

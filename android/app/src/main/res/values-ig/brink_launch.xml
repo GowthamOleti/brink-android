@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">Isi nke %d</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">Akụkụ %d</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">Nkeji %d</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">Ihe ngosi %d sochiri</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d pọdkastị</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Soro pọdkastị ọzọ %d</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Bubata pọdkastị %d</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Họrọ %d isiokwu ndị ọzọ</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Nyochaa pọdkastị %d achọtara na faịlụ a.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">Enweghị ike ịgụ nseta ihuenyo %1$d.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">Akụkụ %d</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Mechie mpempe akwụkwọ</string>
+    <string name="brink_apple_access_active">Brink+ eweghachitere</string>
+    <string name="brink_apple_access_check">Lelee Brink+ ohere</string>
+    <string name="brink_apple_access_checking">Na-enyocha Brink+…</string>
+    <string name="brink_apple_access_detail">Jiri otu Akaụntụ Apple ị na-eji banye na Brink na iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Ahụghị ịzụta Brink+ ọ bụla maka Akaụntụ Apple a. Na iPhone gị, mepee Brink mgbe i jiri ya banye, ma pịa Restore Purchases na ntọala Account. Mgbe ahụ lelee ọzọ ebe a.</string>
+    <string name="brink_apple_access_sign_out">Wepụ na Apple na Brink</string>
+    <string name="brink_apple_access_title">Brink+ malite na iPhone</string>
+    <string name="brink_apple_access_reason">Ị jirila Brink na iPhone? Jiri Apple banye ka ị debe Brink+ ma bubata ọbá akwụkwọ gị.</string>
+    <string name="brink_apple_access_unavailable">Brink enweghị ike ịlele ịzụrụ gị. Gbalịa ọzọ mgbe ị nọ n\'ịntanetị.</string>
+    <string name="brink_apple_check_sign_in">Lelee nbanye Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Lelee ọba akwụkwọ na Brink+</string>
+    <string name="brink_apple_checking_sign_in">Na-elele nbanye Apple…</string>
+    <string name="brink_apple_sign_in">Jiri Apple banye</string>
+    <string name="brink_apple_sign_in_expired">Nbanye gị Brink agwụla. Soro Apple banye ọzọ.</string>
+    <string name="brink_apple_sign_in_retry">Nbanye Apple akwụsịghị. Biko nwaa ọzọ.</string>
+    <string name="brink_apple_sign_in_unavailable">Nbanye Apple adịghị ugbu a. Biko nwaa ọzọ.</string>
+    <string name="brink_apple_sign_in_waiting">Mechaa ịbanye na Apple na ihe nchọgharị gị, wee laghachi na Brink.</string>
+    <string name="brink_apple_signed_in">Eji Apple banye</string>
+    <string name="brink_assistant_description">Chọta ihe omume na Brink, jikwaa na-esote, chekwaa nbudata na ibe edokọbara, jikwaa ọkpụkpọ, ma tọọ oge ụra.</string>
+    <string name="brink_assistant_playback_channel">Arịrịọ ịkpọghachi</string>
+    <string name="brink_assistant_playback_message">Kpatụ ọkwa Brink ka imepe ihe omume ahụ, wee pịa Play.</string>
+    <string name="brink_assistant_playback_title">Ihe omume mepere emepe na Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive na-edobe ihe ngosi nzuzo nke ị na-eso, masịrị, Na-esote, ndetu egwu egwu, ibe edokọbara, ọganihu ige ntị na stats, profaịlụ gị, na mmasị gị. Ihe ndetu ihe nkiri na-alọghachi site na ndepụta pọdkastị ọ bụla ka eweghachichara, ma ị nwere ike budata akụkụ ọzọ. Gbanwuo ndabere ọdịyo ebubatara iji chekwaa faịlụ nke gị.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Kwado ọdịyo ebubatara</string>
+    <string name="brink_backup_include_audio_detail">Bulite faịlụ ndị ị bubata na nchekwa nke nzuzo Google Drive. Ụdị nkwado ndabere na mpaghara dị adị na-edobe mbipụta ha ma ọ bụrụ na ị gbanyụọ nke a.</string>
+    <string name="brink_backup_restore_section">Weghachite</string>
+    <string name="brink_backup_save_section">Ndabere</string>
+    <string name="brink_bedtime_auto_restart">Malitegharịa ekwentị mgbe m maliteghachiri</string>
+    <string name="brink_bedtime_auto_restart_help">Malitegharịa ekwentị mgbe ịmaliteghachi ọkpụkpọ n\'ime otu nkeji ka oge ụra gwụchara.</string>
+    <string name="brink_bedtime_change_timer">Gbanwee ngụ oge</string>
+    <string name="brink_bedtime_chapter">Isi</string>
+    <string name="brink_bedtime_chapter_count">ọnụ ọgụgụ isi</string>
+    <string name="brink_bedtime_custom_duration">Oge omenala</string>
+    <string name="brink_bedtime_decrease">Mbelata %1$s</string>
+    <string name="brink_bedtime_duration_range">1 ruo 240 nkeji</string>
+    <string name="brink_bedtime_enter_chapters">Ọnụọgụ nke isi (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Ọnụọgụ nke emume (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Nkeji (1–240)</string>
+    <string name="brink_bedtime_episode">Ihe omume</string>
+    <string name="brink_bedtime_episode_count">ọnụ ọgụgụ ihe omume</string>
+    <string name="brink_bedtime_extend">+ %1$d min</string>
+    <string name="brink_bedtime_increase">Mmụba %1$s</string>
+    <string name="brink_bedtime_minutes">Nkeji</string>
+    <string name="brink_bedtime_no_chapters">Ndị ngụ oge dị mgbe ihe omume a nwere isiakwụkwọ.</string>
+    <string name="brink_bedtime_no_episode">Họrọ ihe omume iji malite oge ụra.</string>
+    <string name="brink_bedtime_options">Nhọrọ ngụ oge</string>
+    <string name="brink_bedtime_pause_after">Kwụsịtụ ịkpọghachi ma emechaa</string>
+    <string name="brink_bedtime_preset">%1$d nkeji</string>
+    <string name="brink_bedtime_remaining">%1$s fọdụrụ</string>
+    <string name="brink_bedtime_restart_current">Malitegharịa ngụ oge ugbu a</string>
+    <string name="brink_bedtime_shake">Magharịa ka ịmalitegharịa</string>
+    <string name="brink_bedtime_shake_help">Tọgharịa ngụkọ na-arụ ọrụ ruo oge izizi ya site na ịma jijiji ekwentị gị.</string>
+    <string name="brink_bedtime_shake_unavailable">Malitegharịa ekwentị adịghị na ngwaọrụ a.</string>
+    <string name="brink_bedtime_start">Malite ngụ oge</string>
+    <string name="brink_bedtime_timer_running">Ngụ oge na-agba ọsọ</string>
+    <string name="brink_bedtime_turn_off">Gbanyụọ</string>
+    <string name="brink_bedtime_update">Melite ngụ oge</string>
+    <string name="brink_bottom_player">Ntugharị ala</string>
+    <string name="brink_car_download_episode">Budata ihe omume</string>
+    <string name="brink_car_queue_last">Tinye na ngwụcha nke Na-esote</string>
+    <string name="brink_car_queue_next">Gwuo ọzọ</string>
+    <string name="brink_card_cover">Mkpuchi</string>
+    <string name="brink_card_editorial">Ndekọ</string>
+    <string name="brink_card_format">Usoro</string>
+    <string name="brink_card_minimal">Opekempe</string>
+    <string name="brink_card_preparing">Na-akwado nlele…</string>
+    <string name="brink_card_preview">Kekọrịta nlele kaadị</string>
+    <string name="brink_card_retry_preview">Nwagharịa nlele anya</string>
+    <string name="brink_card_split">Kewaa</string>
+    <string name="brink_card_style">Ụdị</string>
+    <string name="brink_continue_empty">Ọ nweghị ihe emechara ọkara</string>
+    <string name="brink_continue_empty_support">Ihe omume ị na-amalite ga-apụta ebe a ozugbo ịga n\'ihu na ihe ọzọ.</string>
+    <string name="brink_continue_in_progress">Na-aga n\'ihu</string>
+    <string name="brink_continue_remove">Wepu na Gaa n\'ihu na-ege ntị</string>
+    <string name="brink_design_about_show">Banyere ihe ngosi a</string>
+    <string name="brink_design_all_categories">Nkeji niile</string>
+    <string name="brink_design_clear_category">Kpochapụ ihe nzacha: %1$s</string>
+    <string name="brink_design_discover_podcasts">Chọpụta pọdkastị</string>
+    <string name="brink_design_listening_time">Oge ntị</string>
+    <string name="brink_design_open_show_details">Mepee nkọwapụta ihe ngosi</string>
+    <string name="brink_design_retry_artwork">Nwaa nka nka</string>
+    <string name="brink_design_search_options">Chọọ nhọrọ</string>
+    <string name="brink_design_search_placeholder">Chọọ pọdkastị ma ọ bụ mmemme</string>
+    <string name="brink_design_search_shows">Ihe ngosi</string>
+    <string name="brink_design_waiting">Na-eche</string>
+    <string name="brink_design_welcome">Nnọọ na Brink</string>
+    <string name="brink_design_welcome_detail">Chọpụta pọdkastị ị ga-ahụ n\'anya, soro ihe ngosi kachasị amasị gị, mee ka onye ọ bụla gee ntị nke gị.</string>
+    <string name="brink_empty_archived">Ọnweghị ihe ngosi echekwara</string>
+    <string name="brink_empty_archived_support">Debe ihe omume site na menu ya ka ịchọta ya ebe a.</string>
+    <string name="brink_empty_bookmarks">Enweghị ibe edokọbara</string>
+    <string name="brink_empty_bookmarks_search_support">Gbalịa mee ihe omume ọzọ, ndetu, edemede, ma ọ bụ iyo.</string>
+    <string name="brink_empty_bookmarks_support">Tinye ibe edokọbara n\'ime ihe ọkpụkpọ ka ịlaghachi n\'oge ahụ.</string>
+    <string name="brink_empty_clear_filters">Kpochapụ ihe nzacha</string>
+    <string name="brink_empty_completed">Enweghị mmemme emechara</string>
+    <string name="brink_empty_completed_support">Ihe omume ị mechara ma ọ bụ kaa akara ka e gee ntị pụtara ebe a.</string>
+    <string name="brink_empty_discover">Enweghị pọdkastị ga-egosi</string>
+    <string name="brink_empty_discover_support">Weghachite ka ịlele maka pọdkastị, ma ọ bụ chọọ ihe ngosi n\'aha.</string>
+    <string name="brink_empty_downloads">Enweghị nbudata ma</string>
+    <string name="brink_empty_downloads_active">Enweghị nbudata na-aga n\'ihu</string>
+    <string name="brink_empty_downloads_all">Gosi nbudata niile</string>
+    <string name="brink_empty_downloads_failed">Enweghị nbudata dara ada</string>
+    <string name="brink_empty_downloads_offline">Ọ nweghị ihe nkiri echekwara na anọghị n\'ịntanetị</string>
+    <string name="brink_empty_downloads_search">Enweghị nbudata dabara adaba</string>
+    <string name="brink_empty_downloads_support">Kpatụ Budata na ihe omume mgbe ọ dị n\'ịntanetị iji chekwaa ya maka ige ntị na-anọghị n\'ịntanetị.</string>
+    <string name="brink_empty_expected_releases">Enweghị mwepụta ndị na-abịa</string>
+    <string name="brink_empty_files">Ọnweghị ọdịyo ebubatara</string>
+    <string name="brink_empty_files_support">Bubata faịlụ ọdịyo ka ige ya na Brink.</string>
+    <string name="brink_empty_in_progress">Ọ nweghị ihe ngosi na-aga n\'ihu</string>
+    <string name="brink_empty_in_progress_support">Ihe omume ị na-amalite ige pụtara ebe a.</string>
+    <string name="brink_empty_inbox_checking">Na-elele ihe ngosi gị sochiri…</string>
+    <string name="brink_empty_inbox_filters">Ọ nweghị ihe nkiri dabara na nzacha ndị a</string>
+    <string name="brink_empty_inbox_priority">Enweghị mwepụta sitere na ihe ngosi ndị kacha mkpa</string>
+    <string name="brink_empty_inbox_priority_support">Kaa akara ngosi na-esote dị ka ihe kacha mkpa ịhụ mmemme ọhụrụ ya ebe a.</string>
+    <string name="brink_empty_inbox_today">Enweghị mwepụta taa</string>
+    <string name="brink_empty_inbox_week">Enweghị mwepụta n\'izu a</string>
+    <string name="brink_empty_inbox_window">Enweghị mwepụta na nso nso a</string>
+    <string name="brink_empty_inbox_window_support">Ihe ngosi ọhụrụ sitere na pọdkastị ị na-eso na-apụta ebe a.</string>
+    <string name="brink_empty_inbox_yesterday">Enweghị mwepụta ụnyahụ</string>
+    <string name="brink_empty_internet_settings">Ntọala ịntanetị</string>
+    <string name="brink_empty_liked">Ọnweghị mmemme masịrị</string>
+    <string name="brink_empty_liked_support">Dị ka ihe omume ịhụ ya ebe a.</string>
+    <string name="brink_empty_offline">Enweghị njikọ ịntanetị</string>
+    <string name="brink_empty_offline_chapters">Jikọọ na ịntanetị ka ibunye nrịbama isi nke ihe omume a.</string>
+    <string name="brink_empty_offline_inbox">Jikọọ ka ịlele pọdkastị gị soro maka mmemme ọhụrụ.</string>
+    <string name="brink_empty_offline_onboarding">Jikọọ na ịntanetị ka ịchọọ pọdkastị ma ọ bụ buo aro.</string>
+    <string name="brink_empty_offline_saved_results">Na-egosi rịzọlt echekwara na ebugoro na mbụ. Jikọọ maka ndị ọzọ.</string>
+    <string name="brink_empty_offline_search">Jikọọ na ịntanetị ka ịchọọ pọdkastị na mmemme ndị ọzọ. Ị ka nwere ike ịchọ ọbá akwụkwọ gị echekwara.</string>
+    <string name="brink_empty_offline_show">Jikọọ na ịntanetị iji buo ihe omume na pọdkastị a.</string>
+    <string name="brink_empty_offline_show_saved">Jikọọ ka iweghachi pọdkastị a. Ihe omume echekwara ka dị.</string>
+    <string name="brink_empty_offline_transcript">Jikọọ na ịntanetị ka ibudata ndenye a.</string>
+    <string name="brink_empty_offline_youtube">Jikọọ na ịntanetị iji buo vidiyo sitere na YouTube.</string>
+    <string name="brink_empty_onboarding_support">Chọọ pọdkastị n\'aha ma ọ bụ nwaa itinye ntụnye ọzọ.</string>
+    <string name="brink_empty_onboarding_unavailable">Enweghị pọdkastị tụrụ aro</string>
+    <string name="brink_empty_playlist">Ndepụta egwu egwu a tọgbọ chakoo</string>
+    <string name="brink_empty_playlist_support">Jiri menu ihe omume tinye ya na listi ọkpụkpọ a.</string>
+    <string name="brink_empty_playlists">Enweghị ndetu egwu egwu</string>
+    <string name="brink_empty_queue">Up na-esote bụ ihe efu</string>
+    <string name="brink_empty_queue_search">Ọnweghị ihe omume dabara na Up na-esote</string>
+    <string name="brink_empty_recent_listening">Enweghị ntị na nso nso a</string>
+    <string name="brink_empty_recent_listening_support">Gee ihe omume ka ịhụ mmemme n\'ime ụbọchị iri atọ gara aga ebe a.</string>
+    <string name="brink_empty_search_support">Gbalịa nchọta dị iche ma ọ bụ hichapụ mpaghara ọchụchọ.</string>
+    <string name="brink_empty_settings">Enweghị ntọala dakọtara</string>
+    <string name="brink_empty_show_episodes">Ọnweghị ihe ngosi dị</string>
+    <string name="brink_empty_show_load_failed">Enweghị ike ibunye mmemme</string>
+    <string name="brink_empty_show_refresh_failed">Enweghị ike iweghachi mmemme</string>
+    <string name="brink_empty_smart_playlist">Ọ nweghị ihe nkiri dabara n\'iwu ndị a</string>
+    <string name="brink_empty_smart_playlist_support">Dezie iwu ma ọ bụ soro ihe ngosi ndị ọzọ. Ihe omume dakọtara na-apụta na-akpaghị aka.</string>
+    <string name="brink_empty_youtube_unavailable">Enweghị ike ibunye vidiyo</string>
+    <string name="brink_episode_listening_progress">Ọganihu ege ihe nkiri</string>
+    <string name="brink_episode_play_from">Egwuregwu sitere na %1$s</string>
+    <string name="brink_episode_season_number">Oge %1$d</string>
+    <string name="brink_history_empty_detail">Ememe na-apụta ebe a ka ịmalitere ige ntị.</string>
+    <string name="brink_history_episodes">Ihe omume na akụkọ ntolite</string>
+    <string name="brink_history_more">Ibu ibu ọzọ · %1$d nke %2$d</string>
+    <string name="brink_history_no_episodes">Enweghị akụkọ ege ntị ma</string>
+    <string name="brink_history_search_empty">Gbalịa aha ihe omume ma ọ bụ aha pọdkastị.</string>
+    <string name="brink_history_search_failed">Akụkọ ige ntị enweghị ike ibu.</string>
+    <string name="brink_history_undated">Ụbọchị ntị amabeghị</string>
+    <string name="brink_history_yesterday">Ụnyaahụ</string>
+    <string name="brink_home_filter_priority">Ibu ụzọ</string>
+    <string name="brink_home_filter_releases">Mwepụta nzacha</string>
+    <string name="brink_home_filter_this_week">Izu a</string>
+    <string name="brink_home_filter_yesterday">Ụnyaahụ</string>
+    <string name="brink_inbox_expected_empty">Ọnweghị mwepụta a na-atụ anya taa ma ọ bụ echi.</string>
+    <string name="brink_inbox_expected_explanation">Atụmatụ na-eji akụkọ ihe ngosi ewepụtara nso nso a nke ihe ngosi ị na-eso.</string>
+    <string name="brink_inbox_expected_no_follows">Soro pọdkastị ka ịhụ mwepụta ya na-abịa.</string>
+    <string name="brink_inbox_expected_releases">Mwepụta ndị a tụrụ anya ya</string>
+    <string name="brink_inbox_expected_today">Atụrụ anya taa</string>
+    <string name="brink_inbox_expected_tomorrow">Atụrụ anya echi</string>
+    <string name="brink_inbox_released_today">Ewepụtara taa</string>
+    <string name="brink_iphone_backup_confirm">Bubata ọba akwụkwọ iPhone a?</string>
+    <string name="brink_iphone_backup_detail">Họrọ faịlụ .brinkbackup ebupụ na Brink na iPhone.</string>
+    <string name="brink_iphone_backup_import">Bubata iPhone ndabere</string>
+    <string name="brink_iphone_backup_reading">Ndabere na-agụ iPhone…</string>
+    <string name="brink_iphone_backup_summary">Ndabere a nwere ihe ngosi %1$d, mmemme %2$d, listi ọkpụkpọ %3$d na ibe edokọbara %4$d. A ga-atụkwasị ihe ndị ebubata n\'ọbá akwụkwọ gị ugbu a. Enwere ike ibudata faịlụ ọdịyo ọzọ.</string>
+    <string name="brink_iphone_transfer_check">Lelee maka ọbá akwụkwọ iPhone.</string>
+    <string name="brink_iphone_transfer_import">Bubata site na iPhone</string>
+    <string name="brink_iphone_transfer_missing">Na iPhone gị, mepee App Settings → Import &amp; Export → Move to Android iji chekwaa faịlụ ọbá akwụkwọ. Detuo ya na ekwentị a, wee họrọ ya ebe a.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink enweghị ike ịlele ọba akwụkwọ iPhone gị. Gbalịa ọzọ mgbe ị nọ n\'ịntanetị.</string>
+    <string name="brink_label_add_at">Tinye na %1$s</string>
+    <string name="brink_label_archive_all">Chekwaa ihe niile (%1$d)</string>
+    <string name="brink_label_archive_episodes">Ihe omume Archive %1$d?</string>
+    <string name="brink_label_archive_these_and_older">Debe ihe ndị a na ndị okenye (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d akụkụ dịnụ</string>
+    <string name="brink_label_brink_action">Brink ọrụ</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">A na-edobe ndenye aha emechara. Bubata faịlụ ọzọ iji nwaa; A na-amafe ndị dị ugbu a.</string>
+    <string name="brink_label_customize_inbox">Hazie igbe mbata</string>
+    <string name="brink_label_delete">Hichapụ %1$s?</string>
+    <string name="brink_label_downloaded">%1$d ebudatara</string>
+    <string name="brink_label_episode_artwork">Ihe nkiri ihe nkiri: %1$s</string>
+    <string name="brink_label_episodes">%1$d akụkụ</string>
+    <string name="brink_label_episodes_2">%1$s akụkụ</string>
+    <string name="brink_label_filters">Ihe nzacha</string>
+    <string name="brink_label_group">Otu</string>
+    <string name="brink_label_hide_played">Zoo egwu</string>
+    <string name="brink_label_hide_show_from_inbox">Zoo ihe ngosi na igbe mbata</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s anaghị ebudata ya. gụgharia na-eji data mkpanaka.</string>
+    <string name="brink_label_length_genre_filters">Ogologo &amp; ụdị nzacha</string>
+    <string name="brink_label_link_at">Njikọ na %1$s</string>
+    <string name="brink_label_load_more">Ibu ibu ọzọ</string>
+    <string name="brink_label_load_more_episodes_of">Bunye akụkụ ndị ọzọ · %1$d nke %2$d</string>
+    <string name="brink_label_load_more_of">Ibu ibu ọzọ · %1$d nke %2$d</string>
+    <string name="brink_label_load_more_of_shown">Ibu ọzọ · %1$d nke %2$d egosiri</string>
+    <string name="brink_label_load_more_releases_of">Bujuo mwepụta ndị ọzọ · %1$d nke %2$s</string>
+    <string name="brink_label_min">%1$s nkeji</string>
+    <string name="brink_label_move_to_bottom">Gaa na ala</string>
+    <string name="brink_label_move_to_top">Gaa n\'elu</string>
+    <string name="brink_label_new">Ọhụrụ</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ọ dịghị Sonos ọkà okwu ahụrụ. Gbaa mbọ hụ na ekwentị a dị n\'otu Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d nke %2$d enyochala · %3$d sochiri · %4$d adịghị</string>
+    <string name="brink_label_page">ibe %1$d</string>
+    <string name="brink_label_played_inactive">Egwuru: %1$s · Arụghị ọrụ: %2$s</string>
+    <string name="brink_label_podcast_import">Mbubata pọdkastị</string>
+    <string name="brink_label_preview_of_the_first_episodes">Nhụchalụ nke mmemme %1$d mbụ</string>
+    <string name="brink_label_releases_from">Ewepụtara si</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Wepu %1$s na ọdịyo ya na ngwaọrụ a. Enweghị ike ịmegharị nke a.</string>
+    <string name="brink_label_remove_from">Wepụ na %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Wepu mbipụta na-anọghị n\'ịntanetị ruo ihe ruru %1$d ahọpụtara. A na-edobe nnomi na-egwu ugbu a ma ọ bụ na-esote. Ihe omume na oge echekwara na-anọ n\'ọbá akwụkwọ gị.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Wepụ ihe omume nchere %1$d. Ihe omume egwu na-aga n\'ihu, ma ị nwere ike iweghachi ndepụta ahụ site na akụkọ kwụ n\'ahịrị.</string>
+    <string name="brink_label_rows">Ahịrị</string>
+    <string name="brink_label_saved_at">Echekwara na %1$s</string>
+    <string name="brink_label_saved_moments">%1$d oge echekwara</string>
+    <string name="brink_label_search_again">Chọọ ọzọ</string>
+    <string name="brink_label_seconds">%1$s - %2$s · %3$s sekọnd</string>
+    <string name="brink_label_select_episodes">Họrọ mmemme</string>
+    <string name="brink_label_selected">%1$d ahọpụtara</string>
+    <string name="brink_label_share_podcasts">Kekọrịta pọdkastị %1$d.</string>
+    <string name="brink_label_show">Gosi</string>
+    <string name="brink_label_shuffle_up_next">Gwakọta na-esote</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos na-ebunye ọdịyo onye mbipụta ozugbo. Mbelata jụụ na nkwalite olu na-emetụta naanị na ekwentị a.</string>
+    <string name="brink_label_sort">Hazie</string>
+    <string name="brink_label_speaker_controls">Njikwa okwu</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Ndị na-ekwu okwu na nke a Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Kwụsị wee gaa n\'ihu na ekwentị</string>
+    <string name="brink_label_stop_import">Kwụsị mbubata</string>
+    <string name="brink_label_unhide">Ezopughi</string>
+    <string name="brink_label_use_mobile_data">Jiri data mkpanaka</string>
+    <string name="brink_library_add_shows">Dezie folda ka ịhọrọ pọdkastị ndị pụtara ebe a.</string>
+    <string name="brink_library_add_suggested">Tinye nchekwa ndị akwadoro</string>
+    <string name="brink_library_badge_latest">Ihe omume ọhụrụ</string>
+    <string name="brink_library_badge_unfinished">Ihe omume emechabeghị: %1$s</string>
+    <string name="brink_library_badge_unplayed">Ihe ngosi ndị anaghị egwu: %1$s</string>
+    <string name="brink_library_caught_up">Ha niile jidere</string>
+    <string name="brink_library_caught_up_detail">Ihe ngosi na-alọghachi mgbe ha nwere ihe omume ọhụrụ.</string>
+    <string name="brink_library_compact_grid">Grid kọmpat</string>
+    <string name="brink_library_create_all_folders">Mepụta ihe niile %1$d</string>
+    <string name="brink_library_create_folder">Mepụta nchekwa</string>
+    <string name="brink_library_create_group">Kpọkọta pọdkastị gị soro na nchekwa.</string>
+    <string name="brink_library_default_view">Nleba anya</string>
+    <string name="brink_library_delete_named_folder">Hichapụ \"%1$s\"?</string>
+    <string name="brink_library_display_options">Nhazi pọdkastị, ụdị na nhọrọ baajị</string>
+    <string name="brink_library_edit_folder">Dezie nchekwa</string>
+    <string name="brink_library_empty_folder">Enweghị ihe ngosi na folda a</string>
+    <string name="brink_library_find_follows">Chọta pọdkastị ka ịmalite ịrụ ọba akwụkwọ gị.</string>
+    <string name="brink_library_folder_actions">Omume nchekwa</string>
+    <string name="brink_library_folder_selected_count">Ihe ngosi · %1$d ahọpụtara</string>
+    <string name="brink_library_hide_played">Zoo ihe ngosi egwuru</string>
+    <string name="brink_library_large_grid">Nnukwu grid</string>
+    <string name="brink_library_liked">Mmasị</string>
+    <string name="brink_library_move_down">Bugharịa %1$s ala</string>
+    <string name="brink_library_move_to_top">Bugharịa %1$s n\'elu</string>
+    <string name="brink_library_move_up">Bulie %1$s elu</string>
+    <string name="brink_library_no_folders">Enweghị nchekwa ma</string>
+    <string name="brink_library_no_follows">Enweghị ihe ngosi ndị na-esochi</string>
+    <string name="brink_library_no_matches">Enweghị nha</string>
+    <string name="brink_library_no_suggestions">Enweghị ntụnye nchekwa ọhụrụ</string>
+    <string name="brink_library_reorder_folders">Dọgharịa folda</string>
+    <string name="brink_library_reorder_shows">Tinyegharịa ihe ngosi</string>
+    <string name="brink_library_search_empty">Ọ nweghị ihe ngosi ma ọ bụ nchekwa dakọtara “%1$s”.</string>
+    <string name="brink_library_selected">ahọpụtara</string>
+    <string name="brink_library_share_shows">Kekọrịta ihe ngosi</string>
+    <string name="brink_library_show_played">Gosi ihe ngosi egwuru</string>
+    <string name="brink_library_sort_by">Hazie site na</string>
+    <string name="brink_library_suggestions_empty">Aro na-apụta mgbe ihe ngosi etinyeghị akwụkwọ na-ekerịta otu.</string>
+    <string name="brink_library_your_podcasts">Pọdkastị gị</string>
+    <string name="brink_link_accounts">Jikọọ Apple na Google akaụntụ</string>
+    <string name="brink_link_already_linked">Otu n\'ime akaụntụ ndị a enweelarị njikọ ọba akwụkwọ. Kwupu njikọ ahụ tupu ịhọrọ akaụntụ ọzọ.</string>
+    <string name="brink_link_apple_account">Akaụntụ Apple</string>
+    <string name="brink_link_apple_signed_in">Eji Apple banye</string>
+    <string name="brink_link_checking_apple">Na-elele nbanye Apple…</string>
+    <string name="brink_link_disconnect">Kwupu njikọ ọba akwụkwọ</string>
+    <string name="brink_link_disconnect_detail">Android na iPhone ga-akwụsị ịkekọrịta mgbanwe. Ọbá akwụkwọ gị echekwara na nkwado ndabere na mpaghara dị.</string>
+    <string name="brink_link_open_iphone">Ejikọrọ akaụntụ. Na iPhone gị, mepee ntọala akaụntụ Brink wee họrọ Mmekọrịta na Android.</string>
+    <string name="brink_link_sign_in_both">Jiri Google na Apple banye iji kesaa ọbaakwụkwọ Brink gị na iPhone.</string>
+    <string name="brink_link_title">Mmekọrịta na iPhone</string>
+    <string name="brink_link_unavailable">Brink enweghị ike ịlele njikọ ọba akwụkwọ gị. Gbalịa ọzọ mgbe ị nọ n\'ịntanetị.</string>
+    <string name="brink_link_verify_apple">Lelee nbanye Apple</string>
+    <string name="brink_local_network_allow">Nye ohere netwọk mpaghara</string>
+    <string name="brink_local_network_description">Jikọọ na Sonos ọkà okwu na pọdkastị ndị akwadoro na Wi-Fi gị.</string>
+    <string name="brink_nav_inbox">Igbe mbata</string>
+    <string name="brink_notification_refresh_channel">Nweta ume pọdkastị</string>
+    <string name="brink_notification_refresh_progress">%1$d nke %2$d na-egosi</string>
+    <string name="brink_notification_refreshing">Pọdkastị na-enye ume ọhụrụ</string>
+    <string name="brink_notification_reminder_body">Pọdkastị gị na elu ọzọ dị njikere mgbe ịnọ.</string>
+    <string name="brink_notification_reminder_channel">Ihe ncheta na-ege ntị</string>
+    <string name="brink_notification_reminder_title">Oge gee ntị nke ọma</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Kagbuo</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink enweghị ike ịhụ ihe ngosi zuru oke. Jikọọ ọzọ ka ịnwa ọzọ.</string>
+    <string name="brink_onboarding_choose">Bulite OPML faịlụ</string>
+    <string name="brink_onboarding_choose_different">Họrọ faịlụ dị iche</string>
+    <string name="brink_onboarding_clear_search">Kpochapụ ọchụchọ</string>
+    <string name="brink_onboarding_continue_empty">Gaa n\'ihu na-esoghị</string>
+    <string name="brink_onboarding_continue_library">Gaa n\'ihu n\'ọbá akwụkwọ dị ugbu a</string>
+    <string name="brink_onboarding_dismiss">Wepụ</string>
+    <string name="brink_onboarding_done">Emechaala</string>
+    <string name="brink_onboarding_error">Ọ nwere ihe adịghị mma. Nwaa ọzọ.</string>
+    <string name="brink_onboarding_following">Na-eso</string>
+    <string name="brink_onboarding_google">Gaa n\'ihu na Google</string>
+    <string name="brink_onboarding_guest">Gaa n\'ihu dị ka ọbịa</string>
+    <string name="brink_onboarding_import_action">Bubata</string>
+    <string name="brink_onboarding_import_detail">Weta pọdkastị ndị ị na-esobu na Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d nke %2$d enyochara</string>
+    <string name="brink_onboarding_import_skip">Mafee ugbu a</string>
+    <string name="brink_onboarding_import_summary">%1$d sochiri · %2$d sochirila · %3$d adịghị</string>
+    <string name="brink_onboarding_import_title">Weta ihe ngosi gị na Brink</string>
+    <string name="brink_onboarding_importing">Na-ebubata pọdkastị…</string>
+    <string name="brink_onboarding_intro_detail">Brink na-enyere gị aka ige ntị nke ọma, chekwaa oge dị mkpa na ndetu, wee chọpụta ihe ị ga-egwu na-esote dabere na mmasị gị.</string>
+    <string name="brink_onboarding_intro_title">Pọdkastị, ha niile n\'otu ebe.</string>
+    <string name="brink_onboarding_no_feeds_saved">Enweghị ike iso ụfọdụ pọdkastị. Gbalịa ọzọ ma ọ bụ họrọ ihe ngosi ndị ọzọ.</string>
+    <string name="brink_onboarding_opml_card_detail">Họrọ faịlụ ndenye aha ebupụrụ na Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Kedu ka m ga-esi nweta faịlụ OPML?</string>
+    <string name="brink_onboarding_opml_help_footnote">Otu faịlụ OPML na-ewebata ihe ngosi gị sochirinụ. Egwuregwu egwu egwu na ọnọdụ ege ntị anaghị agabiga.</string>
+    <string name="brink_onboarding_opml_help_title">Bupụ faịlụ OPML.</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Pịa Bubata &amp; Mbupụ OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Mepee Pocket Casts wee pịa Profaịlụ.</string>
+    <string name="brink_onboarding_pocket_return">Laghachi na Brink wee pịa Bulite OPML faịlụ.</string>
+    <string name="brink_onboarding_pocket_save">Họrọ Chekwa faịlụ ma debe faịlụ OPML na ngwaọrụ gị.</string>
+    <string name="brink_onboarding_pocket_settings">Pịa gia Ntọala.</string>
+    <string name="brink_onboarding_reading">Ndebanye aha na-agụ…</string>
+    <string name="brink_onboarding_replay_detail">Họrọ mmasị gị wee chọta pọdkastị ọhụrụ ị ga-eso.</string>
+    <string name="brink_onboarding_results">Chọọ nsonaazụ</string>
+    <string name="brink_onboarding_retry">Nwaa ọzọ</string>
+    <string name="brink_onboarding_return_to_picks">Laghachi na nhọpụta pọdkastị</string>
+    <string name="brink_onboarding_review">Nyochaa ndenye aha</string>
+    <string name="brink_onboarding_saving">Na-echekwa nhọrọ gị…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Chọta ihe ngosi site na nseta ihuenyo nke ọba akwụkwọ gị Pocket Casts.</string>
+    <string name="brink_onboarding_screenshot_choose">Họrọ nseta ihuenyo</string>
+    <string name="brink_onboarding_screenshot_choose_again">Họrọ nseta ihuenyo dị iche iche</string>
+    <string name="brink_onboarding_screenshot_heading">Bubata site na nseta ihuenyo</string>
+    <string name="brink_onboarding_screenshot_instructions">Họrọ nseta ihuenyo nke ọba akwụkwọ gị Pocket Casts. Brink na-enyocha aha ngosi ndị ọ nwere ike ịgụ.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Ọ nweghị ihe ngosi dabara. Nwaa nseta ihuenyo nwere aha ngosi n\'uju.</string>
+    <string name="brink_onboarding_screenshot_read_as">Gụọ dị ka %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink enweghị ike ịgụ nseta ihuenyo ndị ahụ. Họrọ onyonyo dị iche iche wee nwaa ọzọ.</string>
+    <string name="brink_onboarding_screenshot_review">Nyochaa egwuregwu</string>
+    <string name="brink_onboarding_screenshot_review_detail">Họrọ ihe ngosi nke ịchọrọ iso.</string>
+    <string name="brink_onboarding_screenshot_scanning">Na-achọ aha pọdkastị…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Na Pocket Casts, mepee Pọdkastị, kpatụ menu ntụpọ atọ, wee họrọ List n\'okpuru okirikiri nhọrọ ukwuu.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Debe aha ngosi nke ọma. Ị nwere ike ịhọrọ ihe ruru nseta ihuenyo iri.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink na-agụ ihe onyonyo dị na ngwaọrụ a ma na-eji aha ngosi aha maka ọchụchọ ndekọ.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Nyochaa egwuregwu ahụ wee họrọ ihe ngosi ị ga-eso.</string>
+    <string name="brink_onboarding_screenshot_title">Bulite nseta ihuenyo</string>
+    <string name="brink_onboarding_screenshot_unavailable">Ọchịchọ pọdkastị adịghị. Jikọọ ọzọ wee nwaa ọzọ.</string>
+    <string name="brink_onboarding_search">Chọọ pọdkastị</string>
+    <string name="brink_onboarding_search_empty">Enweghị pọdkastị ahụghị. Gbalịa nchọta ọzọ.</string>
+    <string name="brink_onboarding_see_all">Hụ ihe niile</string>
+    <string name="brink_onboarding_setup">Ịtọlite ​​​​pọdkastị gị</string>
+    <string name="brink_onboarding_signing_in">Ịbanye…</string>
+    <string name="brink_onboarding_start">Malite ige ntị</string>
+    <string name="brink_onboarding_suggestions">Họrọ pọdkastị ka ị soro</string>
+    <string name="brink_onboarding_suggestions_detail">Soro ihe ngosi ole na ole ka ịmalite. Nri gị na-eto gburugburu ha.</string>
+    <string name="brink_onboarding_tap_to_continue">Pịa ebe ọ bụla ka ịga n\'ihu</string>
+    <string name="brink_onboarding_top_chart">Nke kachasị na %1$s</string>
+    <string name="brink_onboarding_topics">Họrọ ihe na-amasị gị</string>
+    <string name="brink_onboarding_topics_detail">Kpatụ isiokwu ndị dị ka gị. Brink na-amụ ihe ka ị na-ege ntị.</string>
+    <string name="brink_open_show">Mepee ihe ngosi</string>
+    <string name="brink_playback_audio">Ọsọ &amp; ụda</string>
+    <string name="brink_playback_autoplay">Nọgide na-egwu ma emechaa na-esote</string>
+    <string name="brink_playback_custom_audio">Hazie ọsọ &amp; ụda</string>
+    <string name="brink_playback_custom_skip">Hazie bọtịnụ mwụda</string>
+    <string name="brink_playback_defaults_summary">Pọdkastị na-eso ndabara ngwa na-eji.</string>
+    <string name="brink_playback_episode_boundaries">N\'ime ihe omume ọ bụla</string>
+    <string name="brink_playback_interruptions">Mgbochi</string>
+    <string name="brink_playback_notifications">Mgbe ngosi na-egwu</string>
+    <string name="brink_playback_player_display">Ngosipụta ọkpụkpọ</string>
+    <string name="brink_playback_podcast_scope">Pọdkastị a</string>
+    <string name="brink_playback_resume">Weghachite ma kwụsịtụ</string>
+    <string name="brink_playback_resume_help">Kpọgharịa ntakịrị ọdịyo ka kwụsịtụrụ maka nkeji 5 ma ọ bụ karịa.</string>
+    <string name="brink_playback_resume_rewind">Weghachite mgbe ịmalitegharị</string>
+    <string name="brink_playback_seconds">%1$d nkeji</string>
+    <string name="brink_playback_start_resume">Malite &amp; malitegharịa</string>
+    <string name="brink_playback_using_audio_defaults">Na-eji ngwa ngwa, mbelata ọnụ na nkwalite olu.</string>
+    <string name="brink_playback_using_skip_defaults">Ngwa ndabara: azụ %1$d sk, gaba %2$d sk.</string>
+    <string name="brink_player_classic">Omuma</string>
+    <string name="brink_player_classic_description">Obere ọkpụkpọ na-ese n\'elu n\'elu mmanya nsoroụzọ.</string>
+    <string name="brink_player_episode_notes">ndetu mmemme</string>
+    <string name="brink_player_episode_video">Ihe nkiri vidiyo</string>
+    <string name="brink_player_move_earlier">Bugharịa %1$s na mbụ</string>
+    <string name="brink_player_move_later">Bugharịa %1$s emechaa</string>
+    <string name="brink_player_move_to_top_of_more">Bugharịa %1$s n\'elu nke More</string>
+    <string name="brink_player_position">Ọkwa ọkpụkpọ</string>
+    <string name="brink_player_prioritize_more_actions">Nyekwuo omume ụzọ</string>
+    <string name="brink_player_prioritize_more_actions_hint">Họrọ ụzọ mkpirisi mbụ pụtara na More.</string>
+    <string name="brink_player_speed_description">Ọsọ ọkpụkpọ, %1$s ugboro</string>
+    <string name="brink_player_strip">Mpempe ọkpụkpọ</string>
+    <string name="brink_player_strip_description">Ejidebere n\'okpuru mmanya nsoroụzọ na nhazi eserese kọmpat.</string>
+    <string name="brink_podcast_settings_alerts">Ngosipụta ihe omume ọhụrụ</string>
+    <string name="brink_podcast_settings_archive_rules">Kedu ihe omume ị ga-edobe</string>
+    <string name="brink_podcast_settings_archive_summary">Zoo ihe ngosi egwu egwu ma ọ bụ nke ochie</string>
+    <string name="brink_podcast_settings_custom_list">Hazie ndepụta ihe omume</string>
+    <string name="brink_podcast_settings_display_summary">Hazie na otu mmemme</string>
+    <string name="brink_podcast_settings_downloads_summary">Nbudata na akpaghị aka na oke ihe omume</string>
+    <string name="brink_podcast_settings_episode_list">Ndepụta mmemme</string>
+    <string name="brink_podcast_settings_list_defaults">Ngwa ndabara: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Tinye ụzọ mkpirisi pọdkastị</string>
+    <string name="brink_podcast_settings_pin_summary">Mepee pọdkastị a site na ihuenyo ụlọ gị</string>
+    <string name="brink_podcast_settings_playback_summary">Ọsọ, ụda na ịmafe</string>
+    <string name="brink_podcast_settings_playlists_summary">Tinye pọdkastị a na listi ọkpụkpọ smart</string>
+    <string name="brink_podcast_settings_priority">Nye ụzọ na Ụlọ</string>
+    <string name="brink_podcast_settings_queue_summary">Tinye mmemme ọhụrụ na Elu na-esote</string>
+    <string name="brink_podcast_settings_sort_group">Ịhazi &amp; ịchịkọta</string>
+    <string name="brink_podcast_settings_title">Ntọala pọdkastị</string>
+    <string name="brink_preview_show">Ihe ngosi nhụchalụ</string>
+    <string name="brink_profile_choose_photo">Họrọ foto</string>
+    <string name="brink_profile_edit_photo">Dezie foto profaịlụ</string>
+    <string name="brink_profile_listened_for">Ị egela ntị</string>
+    <string name="brink_profile_photo_failed">Enweghị ike ịchekwa foto profaịlụ gị. Jiri foto si n\'ọbá akwụkwọ gị nwaa ọzọ.</string>
+    <string name="brink_profile_photo_picker_failed">Onye na-ese foto enweghị ike imeghe. Nwaa ọzọ.</string>
+    <string name="brink_profile_remove_photo">Wepu foto</string>
+    <string name="brink_profile_system_notifications">Ọkwa sistemụ</string>
+    <string name="brink_profile_theme">Ọnọdụ ọkụ &amp; ọchịchịrị</string>
+    <string name="brink_profile_view_stats">Lelee stats ege ntị</string>
+    <string name="brink_publisher_ad_skip">Mafee mgbasa ozi nwere akara</string>
+    <string name="brink_publisher_ad_undo">Megharịa mgbasa ozi mafe</string>
+    <string name="brink_queue_hide_search">Zoo ọchụchọ</string>
+    <string name="brink_queue_history_add_missing">Tinye mmemme na-efu</string>
+    <string name="brink_queue_history_replace">Dochie na-esote</string>
+    <string name="brink_queue_history_replace_description">Ihe ngosi ndị echekwara ga-edochi emume nchere. Ihe nkiri egwu gị na-anọ ebe ọ dị.</string>
+    <string name="brink_queue_history_replace_title">Dochie kwụ n\'ahịrị na-esote gị?</string>
+    <string name="brink_queue_open_inbox">Mepee igbe mbata</string>
+    <string name="brink_queue_play_time">Gwuo · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s aka ekpe</string>
+    <string name="brink_queue_search">Chọọ ọzọ</string>
+    <string name="brink_queue_search_count">%1$d nke %2$d ihe omume dakọtara</string>
+    <string name="brink_queue_search_failed">Enweghị ike ịchọgharị ọzọ</string>
+    <string name="brink_queue_search_hint">Gosi, ihe omume, ma ọ bụ ndetu</string>
+    <string name="brink_queue_searching">Na-achọ na-esote…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s mara</string>
+    <string name="brink_queue_time_left">%1$s · %2$s ekpe</string>
+    <string name="brink_search_bookmarks">Chọọ ibe edokọbara</string>
+    <string name="brink_search_collection">Chọọ ihe omume</string>
+    <string name="brink_search_downloads">Chọọ nbudata</string>
+    <string name="brink_search_languages">Chọọ asụsụ</string>
+    <string name="brink_search_settings">Chọọ ntọala</string>
+    <string name="brink_select_shown">Họrọ egosiri</string>
+    <string name="brink_settings_home_sections">Ngalaba Ụlọ</string>
+    <string name="brink_settings_update_preferences">Melite Mmasị</string>
+    <string name="brink_show_listened">%1$s nke %2$s gere ntị</string>
+    <string name="brink_show_listened_unknown_duration">%1$s nụrụ</string>
+    <string name="brink_sleep_timer_notification">Brink oge ụra</string>
+    <string name="brink_sleep_timer_remaining">Oge fọdụrụ</string>
+    <string name="brink_stats_all_time">Oge niile</string>
+    <string name="brink_stats_load_failed">stats ege ntị enweghị ike ibu.</string>
+    <string name="brink_stats_since">Ebe ọ bụ na %1$s</string>
+    <string name="brink_stats_this_year">Afọ a</string>
+    <string name="brink_strip_loading">Na-ebunye ọkpụkpọ azụ</string>
+    <string name="brink_strip_more_actions">Omume ọkpụkpọ ọzọ</string>
+    <string name="brink_strip_open_player">Onye ọkpụkpọ mepere maka %1$s</string>
+    <string name="brink_strip_skip_back">Back %1$d sekọnd</string>
+    <string name="brink_strip_skip_forward">Gaba %1$d sekọnd</string>
+    <string name="brink_strip_timer_off">Gbanyụọ ngụ oge</string>
+    <string name="brink_strip_timer_on">Ngụ oge</string>
+    <string name="brink_sync_checking">Na-enyocha Google Drive maka ọba akwụkwọ gị…</string>
+    <string name="brink_sync_continue_offline">Gaa n\'ihu mgbe mmekọrịta na-echere</string>
+    <string name="brink_sync_failed">Mmekọrịta Google enweghị ike imecha. A na-echekwa ọba akwụkwọ mpaghara gị na ekwentị a.</string>
+    <string name="brink_sync_no_backup">Enweghị ọbá akwụkwọ echekwara na akaụntụ Google a</string>
+    <string name="brink_sync_now">Mekọrịta ugbu a</string>
+    <string name="brink_sync_off">Mmekọrịta ọba akwụkwọ Google agbanyụrụ</string>
+    <string name="brink_sync_reconnect">Banye ọzọ ka ịmaliteghachi mmekọrịta Google</string>
+    <string name="brink_sync_restored">Eweghachite ụlọ akwụkwọ site na Google Drive</string>
+    <string name="brink_sync_saved">Mekọrịtara ụlọ akwụkwọ</string>
+    <string name="brink_sync_title">Mmekọrịta ọba akwụkwọ Google</string>
+    <string name="brink_sync_waiting">Enwere mgbanwe na-echere ịmekọrịta</string>
+    <string name="brink_sync_wifi">Na-eche Wi-Fi ka ịmekọrịta ọba akwụkwọ gị</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">Ụbọchị 30 gara aga</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Nchịkọta nke gị</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Ọkwa dị jụụ mgbe Brink na-enyocha pọdkastị. Achọrọ ọkwa ka ahapụ ya.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Ihe ngosi nwere ike ịdị n\'otu folda.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Ihe gbasara</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Akaụntụ maka ọsọ ịkpọghachi n\'oge fọdụrụ onye ọkpụkpọ</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Omume</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Tinye ibe edokọbara ka ịlaghachi na stampụ oge ya ma ọ bụ chekwaa ndetu.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Tinye ihe ngosi na-esote site na nchịkọta nhọrọ ha.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Tinye ntọhapụ n\'ọdịnihu sitere na pọdkastị ahọpụtara. Agaghị agbakwunye mmemme dị adị mgbe ị nyere iwu aka.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Tinye faịlụ ndị ebubatara na-esote</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Tinye ihe omume ọhụrụ</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Tinye njikwa playback na ụzọ kpọmkwem n\'ọbá akwụkwọ gị.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Tinye ihe ngosi na Ihuenyo mbu</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Tinye na ngwụcha nke Na-esote</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Tinye na listi ọkpụkpọ</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Tinye na kwụ n\'ahịrị</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Hazie oge fọdụrụ</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Nke dị elu</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Mgbe awa 24 gachara. Na-edobe akwụkwọ ntuziaka, mmasị, ibe edokọbara na elu na-esote.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Mgbe awa 24 gachara. Na-edobe nbudata akwụkwọ ntuziaka, mmasị, ibe edokọbara na mmemme na elu na-esote.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Ha niile</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Ihe ngosi niile sochiri</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Pọdkastị niile</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Kwe ka ebe nchekwa akpaka tinye mmemme masịrị gị</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Kwe ka iwu nbudata ndabere</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Ejila Brink? Weghachite ọba akwụkwọ gị</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Tọgharịa ntọala ndepụta ihe omume omenala mgbe ị na-agbanwe ndabara</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Na-egosi na-esote mgbe niile na agba gbara ọchịchịrị</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Nhọrọ efu gụnyere ihe ngosi niile esochiri.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Ihe ncheta nhọrọ na ekwentị a; Enwere ike igbu oge nnyefe site na njikwa batrị Android.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Ebe nchekwa ọ bụla</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">Ngwa</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Akara ngosi ngwa</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Asụsụ ngwa</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Ụdị ngwa, ngwaọrụ, ntọala na ndekọ ngwa na nso nso a. Enweghị pọdkastị ma ọ bụ akụkọ ige ntị.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Ọdịdị</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Tinyere na pọdkastị na-enweghị ntọala omenala</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Na-emetụta nbudata akpaka</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Na-emetụta nbudata akwụkwọ ntuziaka ọhụrụ</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Na-emetụta ọkwa mgbasa ozi, ihuenyo mkpọchi na Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Tinye</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Tinye mgbanwe na</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Tinye na pọdkastị dị adị</string>
+    <string name="brink_ui_archive_534112" formatted="false">Dekọọ…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Ebe nchekwa</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Debe ihe nkiri niile emere…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archive na njigide</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Dekọọ ihe omume?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Ebe nchekwa na-ezobe ihe omume ma wepụ mbipụta na-anọghị n\'ịntanetị. Akụkọ ige ntị na oge echekwara ga-anọ.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Debe ihe omume anaghị arụ ọrụ</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Esemokwu egwu egwu</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Ezochiri ihe omume echekwara na ndepụta gị. A na-ewepụ mbipụta ndị na-anọghị n\'ịntanetị na ndenye kwụ n\'ahịrị na-echere; Akụkọ ịge ntị, mmasị na ibe edokọbara ka echekwara.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Debe ihe nkiri egwu wee kpọọ nke na-esote</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Hazie usoro omenala…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">njikwa nka na ịkpọgharị</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Ihe osise na ihuenyo mkpọchi</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Jụọ tupu ịkpọọ ihe omume anaghị ebudata</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">A na-eme vidiyo na obere vidiyo na ekwentị a ma nwee ike iwepụta obere oge maka ihe ngosi.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Mmetụta ọdịyo</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Ọdịda na-ada nwayọ n\'ime sekọnd ise ikpeazụ.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Oke-tinye onwe ya</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Ebe nchekwa akpaaka</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Budata akpaaka</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Ebe nchekwa akpaaka na-edobe ihe omume dị ugbu a, Na-esote na ibe edokọbara. A na-echekwa nsonso eweghachitere site na oke ihe omume.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Ndokwa akpaaka na-eji njikọ enweghị mita</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Ndokwa akpaaka ga-akwụsị. A ga-edowe nkwado igwe ojii dị adị na ọba akwụkwọ mpaghara.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Oke nbudata na akpaghị aka kwa ngosi</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Nbudata akpaaka</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Nbudata akpaaka na Wi-Fi naanị</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Ndokwa mbanye akpaaka ga-akwụsị na ekwentị a. Ọbá akwụkwọ gị ebe a na ndabere gị na Google Drive ka edobere.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Nbudata ndepụta ọkpụkpọ akpaka</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Enweghị ike ibunye ntọala kwụ n\'ahịrị akpaaka.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Iwu akpaaka na-edobe ihe omume dị ugbu a, Na-esote na ibe edokọbara. A na-edobe mmemme ndị masịrị ma ọ bụrụ na enyereghị ya aka n\'elu. Iwepu ebe nchekwa na-eweghachi visibiliti na-ebudataghị ọzọ.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Na-esote akpaaka</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Pọdkastị na-esote akpaaka</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Ọrụ akpaaka na-echere batrị na nchekwa zuru oke. Android nwere ike igbu oge ya. Cache gụgharia bụ nwa oge; jiri nbudata maka nnomi na-anọghị n\'ịntanetị echekwara.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Soro pọdkastị na-akpaghị aka mgbe ị na-egwu otu n\'ime mmemme ya</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Egwuregwu akpaaka</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Mwepụta dị na ihe ngosi ị na-eso.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Azu</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Laghachi na ọkpụkpọ</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Laghachi na ndetu egwu egwu</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Laghachi na akụkọ kwụ n\'ahịrị</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Laghachi na ntọala</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Laghachi na Ntọala</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Laghachi na nnabata</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Kwado na-akpaghị aka</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">kwadoo ugbu a</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Akara</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Oge ụra</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Enweghị njikwa oge ihi ụra ka ọbá akwụkwọ gị na-ebu ma ọ bụ na-eweghachi.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Ụda nkwenye ibe edokọbara</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">ndetu ibe edokọbara</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Ibe edokwubara</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink na-ebudata ihe omume ọ bụla echekwara ọzọ n\'ime ebe ọhụrụ wee wepụ akwụkwọ ochie. Ihe omume na-asọgharị ruo mgbe oyiri ọhụrụ ha gwụchara.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink maka Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink enweghị akaụntụ, mgbasa ozi, nyocha ma ọ bụ nsochi. Ọbá akwụkwọ gị, akụkọ ịge ntị na stats nọrọ na ekwentị a;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink nọrọ oji, ọcha na isi awọ; artwork na-enye agba.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink webụsaịtị</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Chekwa ihe omume niile mgbe ị na-enuba</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Kagbuo</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Kagbuo ihe omume</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Isi okwu (nhọrọ)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kaadị na usoro vidiyo</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kaadị, QR ma ọ bụ clip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Gbanwee ngụ oge</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Mgbanwe na-emetụta pọdkastị a</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Isi</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Lelee maka ihe ngosi ọhụrụ maka ọkwa, na-esote akpaaka na nbudata. Imepe ihe ngosi na-enye ume ọhụrụ mgbe niile.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Họrọ ndabere Brink Android.</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Họrọ nchịkọta sitere na Ọbá akwụkwọ.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Họrọ oge ọhụrụ ma ọ bụ njedebe</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Họrọ atọrọ atọ ma ọ bụ tọọ ngụkọ omenala.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Họrọ nchekwa</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Họrọ ka oge ụra na-amalite ọzọ.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Họrọ ebe onye ọkpụkpọ na-amali azụ azụ na gaba.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Họrọ nkeji oge maka pọdkastị a</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Họrọ faịlụ OPML.</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Họrọ pọdkastị</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Họrọ ụzọ mkpirisi na usoro ha. Ndị ọzọ na-anọ n\'okpuru More.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Họrọ ihe ngosi</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Họrọ ihe ngosi site na ntọala ngosi ha. A na-edobe nbudata ndị dị adị mgbe oke a gbanwere.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Họrọ bọtịnụ ahịrị isi na swipe kwụ n\'ahịrị mbụ. Egwuregwu doro anya na omume kwụ n\'ahịrị na-anọgide na More.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Họrọ ụda ihe omume ọhụrụ na ịma jijiji na ntọala Android.</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Họrọ isiokwu iji hazie nchọpụta ahaziri</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Họrọ ihe ruru 100 pọdkastị. Ndị nnata nwere ike ibubata faịlụ a OPML; o nwere njikọ ndepụta na enweghị akụkọ ihe na-ege ntị.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Họrọ bọtịnụ ruru atọ na amamọkwa ihe omume ọhụrụ.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Họrọ ebe ewepụtara na pọdkastị a n\'ọdịnihu ga-apụta.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Họrọ listi ọkpụkpọ smart nke gụnyere mmemme na ihe nkiri a.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Hichaa nbudata nbudata na-akpaghị aka</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Kpochapụ</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Kpochapụ ihe niile</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Kpochapụ oghere ihe osise</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Kpochapụ ọchụchọ ibe edokọbara</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Kpochapụ akụkọ ihe mere eme</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Kpochapụ akụkọ kwụ n\'ahịrị</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Kpochapụ akụkọ kwụ n\'ahịrị?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Kpochapụ ọchụchọ ndị na-adịbeghị anya?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Kpochapụ ọchụchọ</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Kpochapụ cache nkwanye ugwu</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Kpochapụ ọchụchọ transcript</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Kpochapụ ọzọ</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Kpochapụ ọzọ?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Mechie ibe edokọbara</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Onye ọkpụkpọ nso</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Mechie ọchụchọ</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Mechie nhọrọ</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Mechie ibe edokọbara ngosi</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Agba</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Ngwa ngwa ọkpụkpọ kọmpat</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Jikọọ Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Gaa n\'ihu</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Gaa n\'ihu na-ege ntị</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Gaa n\'ihu ihe omume gị ugbu a</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Ịkpọghachi na-aga n\'ihu</string>
+    <string name="brink_ui_create_475949" formatted="false">Mepụta</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Mepụta folda mbụ n\'ọbá akwụkwọ.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Buru ụzọ mepụta ndepụta ọkpụkpọ akwụkwọ ntuziaka.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Mepụta ma tinye</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Mepụta mkpachị</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Isi nke ugbu a</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Ihe omume dị ugbu a</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Ngụ oge ugbu a</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Omume mgbasa ozi omenala</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Usoro omenala</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Ịkpọghachi omenala</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Ogologo oge mwụgharị omenala</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Ncheta ege ntị kwa ụbọchị</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Ihe dị ka nkeji 15 ka mgbanwe gasịrị, gbakwunyere kwa ụbọchị, mgbe Android na-enye ohere ọrụ ndabere</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Ọchịchịrị Na-esote</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Ojiji data</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Hichapụ nbudata site na ọkwa ige ntị</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Hichapụ nbudata ndị bụ</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Hichapụ</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Hichapụ faịlụ mgbe egwuchara</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Hichapụ folda</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Hichapụ faịlụ a?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Asụsụ ngwaọrụ</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Kwupu njikọ</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Kwupu Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Kpupu Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Chọpụta wee chọọ mpaghara</string>
+    <string name="brink_ui_display_34e108" formatted="false">Ngosipụta</string>
+    <string name="brink_ui_done_11a676" formatted="false">Emechaala</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Budata niile…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Budata</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Budata ihe omume kachasị ọhụrụ mgbe ị na-eso</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Oke nbudata</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Budata mmemme ọhụrụ</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Budata ugbu a · kwe ka data mkpanaka</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Budata listi ọkpụkpọ na-akpaghị aka</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Budata pọdkastị na ihe ngosi ihe omume ọzọ</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Budata na-esote na-akpaghị aka</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Budata na-esote</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Budata mgbe ị na-eso</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Nbudata</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Nbudata na data mkpanaka</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Ụzọ mkpirisi nbudata</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Ogologo oge</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Akaụntụ iwu ogologo oge egelarị ntị.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Dezie aha</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Kwụsị ịkpọghachi</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Omume mmemme</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Ihe omume &amp; ngwụcha isi</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Nkọwa ihe omume</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Oke nsonso</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Njikọ mmemme</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Ndepụta mmemme</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">ndetu mmemme</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Ihe ndetu mmemme enweghị ike ibu. Ọbá akwụkwọ gị echekwara agbanwebeghị.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Bọtịnụ ahịrị ihe nkiri</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Ihe omume adịghị</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Ihe omume adịghị n\'ọbá akwụkwọ a. A na-edobe akara oge gị na ndetu gị.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Ihe omume</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Ihe omume sitere na pọdkastị niile</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Emelite mmemme na-akpaghị aka ka ọbá akwụkwọ gị na-agbanwe.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Gbasaa ihe ọkpụkpọ mgbe ị họrọ ihe omume</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Mbupụ na ndabere</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Bupụ faịlụ ndabere</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Nzaghachi</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Nwee mmetụta nhọrọ, ịkpọghachi na oge echekwara</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Lelee faịlụ</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Chọta pọdkastị soro</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Chọta faịlụ ndị emechara wee weghachi njikọ ndị na-adịghị n\'ịntanetị</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Chọta na transcript</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Chọta pọdkastị</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Chọta faịlụ pọdkastị emechara wee weghachi njikọ ha na-anọghị n\'ịntanetị. A na-edobe ọdịyo na ngwaọrụ a; ọ dịghị ihe ebudatara ma ọ bụ ehichapụ.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Mechaa ihe omume a wee kpọọ nke na-esote n\'elu na-esote</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Dozie nbudata</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Aha nchekwa</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Mpempe akwụkwọ</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Soro</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Soro pọdkastị ka ịhụ mwepụta ya n\'ime igbe mbata gị.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Soro ihe ngosi ka ịgbakwunye ya na folda a.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Soro ndepụta RSS.</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Soro pọdkastị ọ bụla na faịlụ ndenye aha mbupụ</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Soro ịkpọghachi</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Soro ihe ngosi ị na-egwu</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Ihe ngosi na-esochi, mmasị, na-esote, listi ọkpụkpọ, ibe edokọbara, ọganihu ige ntị, profaịlụ, na mmasị. Nbudata ọdịyo na faịlụ ọdịyo ebubata na-anọ na ekwentị gị. Ndabere bụ data ngwa nkeonwe na gị Google Drive; ha adịghị mmekọrịta na iCloud ma ọ bụ jikota mgbanwe n\'etiti ngwaọrụ.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Na-eso</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Nweta ọkwa mgbe ihe nkiri a wepụtara ihe omume</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Gaa gosi</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive nkwado ndabere na mpaghara faịlụ mgbake</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Ihe omume otu</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Otu esighị akwụkwọ na-egosi na-ekekọrịta otu. Ọ nweghị ihe na-agbanwe ruo mgbe ị mepụtara folda.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Ntuziaka na nkọwa kọntaktị</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Nzaghachi obi ụtọ</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Inwe nsogbu?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Njikwa ekweisi</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Enyemaka</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Enyemaka na webụ</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Zoo ọkwa mgbe kwụsịtụrụ</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Zoo nsonso ahọpụtara, wepụ nnomi ha na-anọghị n\'ịntanetị wee wepụ ya na elu na-esote. A na-edobe ihe omume ugbu a. A na-echekwa mmasị, ibe edokọbara na akụkọ ịge ntị. Iwepu ebe nchekwa anaghị ebudata ọzọ.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Zoo ihe omume a wee wepụ nbudata ya na ntinye na-echere elu na-esote. A na-echekwa ọkwa ege ntị, mmasị na ibe edokọbara. A na-edobe ihe omume ugbu a.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Zoo ihe omume a, wepụ ihe na-anọghị n\'ịntanetị wee wepụ ya na elu na-esote. A na-edobe ihe omume ugbu a. A na-echekwa mmasị, ibe edokọbara na akụkọ ịge ntị.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Akụkọ ihe mere eme</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Ụlọ</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Ihuenyo mbu</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Otu Brink si ejikwa ozi gị</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Bubata</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Bubata ọdịyo</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Bubata site na ngwa ọzọ</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Bubata OPML faịlụ</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Bubata OPML site na njikọ</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Bubata ndepụta pọdkastị</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Bubata pọdkastị</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Na-aga n\'ihu</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Tinye ihe omume echekwara</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Tinye ihe ngosi echekwara na listi mmemme ọ bụla na ndabara</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Tinye ihe omume ndị masịrị</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Tinye ihe ngosi egwu mgbe ị na-achọgharị ihe ngosi ngosi na Android Auto ma ọ bụ Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Keta usoro ndabara na ịchịkọta</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Mmalite ịkpọgharị ọgụgụ isi</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Mmasị</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; malitegharịa</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Debe nnomi nke ihe omume ugbu a yana elu na-esote dị ka ndepụta ọkpụkpọ. Up Next n\'onwe ya anaghị agbanwe.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Debe oyiri faịlụ</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Debe ihe omume kacha ọhụrụ</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Mee ka ihuenyo mụrụ anya</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Debe ọnọdụ ege ntị ihe omume a</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Debe oge a</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Debe ụlọ akwụkwọ gị n\'aka gị</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Ụbọchị 30 gara aga</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Ndabere nke gara nke ọma ikpeazụ</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Nhazi</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Hapụ nyocha na Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Ka mmadụ nyochaa ihe omume a</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Ndabere ụlọ akwụkwọ</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Ụlọ akwụkwọ</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Ikikere na ọkwa maka ngwanrọ mepere emepe gụnyere na Brink. Faịlụ isi mmalite gụnyere dị n\'okpuru.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Ikikere na nnabata isi mmalite</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Dị ka ahọpụtara</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Naanị mmemme masịrị</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Mmachi kwa ngosi</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Ndepụta aha</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Gee ntị na nsonazụ ole na ole na ihe ngosi gị kacha elu ga-apụta ebe a.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Ntị</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Oge ncheta ege ntị</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Oge ntị gụnyere akụkọ ege ntị ekwentị a. A na-agụta oge echekwara site na mgbe stats malitere. Stats abụghị akụkụ nke ndabere.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Ngụkọta ige ntị, echekwara oge yana nchikota gị kwa afọ na-amalite ọzọ site na efu. A na-edobe akụkọ ege ntị.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Budata pọdkastị ọzọ</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Na-ebunye isiakwụkwọ…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Na-ebu transcript onye mbipụta…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Jiri aka mee ndepụta ọkpụkpọ, ma ọ bụ jiri iwu mee ka otu ọ dị ọhụrụ.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Mee ka olu dị jụụ dị mfe ịnụ</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Mee ka olu dị jụụ dịkwuo mfe ịnụ</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Jikwaa nbudata</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Nchacha akwụkwọ ntuziaka</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Nbudata aka na-eji ntọala data mkpanaka dị n\'elu</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Nbudata aka na-eji ntọala data mkpanaka na Nchekwa &amp; ojiji data</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Kaa akara ka akpọre ya</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark gbara</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Kaa egwu egwu</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Nkeji kacha</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Usoro mmemme mgbasa ozi</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Nkeji nkeji</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Omume ndị ọzọ</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Ọzọ</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Ọnụ ụlọ ndị ọzọ maka ozi ihe omume</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Ọtụtụ ngwa pọdkastị nwere ike mbupụ faịlụ OPML na-edepụta ihe ngosi ị na-eso. Brink na-eso ihe ngosi ọ bụla dị na ya.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Bugharịa</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Bugharịa na mbụ</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Bugharịa nbudata ndị dị adị</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Bugharịa ma emechaa</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Bugharịa egosi elu ma ọ bụ ala. Ihe ngosi ọhụrụ sonyere na njedebe.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Ịtụgharị ihe ngosi ebe a na-ewepụ ya na folda ya gara aga.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Aha</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Ihe ala ala 3 Ngosipụta · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Omume ihe omume ọhụrụ</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Ihe ngosi ọhụrụ</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">nchekwa ọhụrụ</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Ndepụta ọkpụkpọ ọhụrụ</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Mwepụta ọhụrụ</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Ọhụrụ</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Ọdịda ebubatara ọhụrụ na-esonye na njedebe nke kwụ n\'ahịrị gị</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Akụkọ na enyemaka</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Bọtịnụ ọzọ</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Ihe omume na-abịa</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Ọnweghị isiakwụkwọ enyere</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Ọnweghị ihe nkiri dabara.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Enweghị ibe edokọbara</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Enweghị ederede dakọtara</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Enweghị ndegharị onye mbipụta</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Enweghị mgbanwe kwụ n\'ahịrị echekwara</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Enweghị ederede enwere ike ịgụ</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Enweghị nsonaazụ ọ bụla</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Ọ dịghị</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ọbụghị ugbu a</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Ọnweghị ihe ọ bụla ebe a</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Amamọkwa</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Ozi na njikwa mgbasa ozi</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Ugbu a na-egwu egwu</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">nke ige nti</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Gbanyụọ na-edobe nbudata nke mmemme masịrị gị</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Ige ntị na-anọghị n\'ịntanetị</string>
+    <string name="brink_ui_older_03281c" formatted="false">Oke</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Rịzọlt dị n\'ịntanetị adịghị</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Naanị na Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Naanị ewepu snapshots echekwara; kwụ n\'ahịrị ugbu a anaghị agbanwe agbanwe.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Naanị mgbe ị na-akwụ ụgwọ</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Mepee mmemme echekwara na ngwaọrụ a</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Mepee Ọbá akwụkwọ</string>
+    <string name="brink_ui_open_player" formatted="false">Mepee ọkpụkpọ</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Mepee ọkpụkpọ mgbe ịmaliteghachi ọkpụkpọ</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Mepee ikikere isi mmalite</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Mepee Ọzọ</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Mmepe emepe…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Na-emepe ugbu a na Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Nhọrọ. Brink enweghị sava: akaụntụ gị na-anọ na ekwentị a, na nkwado ndabere na mpaghara na-aga naanị na nchekwa nkeonwe na mbanye gị.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Nye iwu</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Tapawa adreesị weebụ nke na-enye faịlụ OPML.</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Kwụsịtụ</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Hazie ọzọ</string>
+    <string name="brink_ui_play_436e61" formatted="false">Gwuo</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Kpọọ obere ụda mgbe echekwara ibe edokọbara ekweisi</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Gwuo ihe omume</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Gwuo ikpeazụ</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Gwuo kacha ọhụrụ</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Gwuo ọzọ</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Gwuo ihe ngosi</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Kpọọ na-esote na mgbata</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Kpọọ vidiyo dị ka ọdịyo</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Ngwughachi</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Agbanwere ịkpọghachi. Gbalịa imepe omume ndị a ọzọ.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Nbudata, nbudata na mmasị</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Nsogbu mkpọghachi</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Ntọala ọkpụkpọ adịghị adị mgbe ọba akwụkwọ gị na-ebu ma ọ bụ na-eweghachi.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Ntọala ọkpụkpọ</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Ọsọ ịkpọghachi</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Ngụghachi na-akwụsị na-akpaghị aka mgbe ngụ oge gwụchara.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Egwuru egwu</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Onye ọkpụkpọ</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Ụzọ mkpirisi ọkpụkpọ</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Aha ndepụta ọkpụkpọ</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Ndepụta egwu egwu</string>
+    <string name="brink_ui_podcast_show" formatted="false">Ihe ngosi pọdkastị</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Masịrị pọdkastị a n\'ime carousel Ụlọ</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Nhụchalụ</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Bọtịnụ ndị gara aga na ndị ọzọ na ekweisi, ụgbọ ala na ngwaọrụ Bluetooth.</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Iwu ndị gara aga na nke na-esote metụtara pọdkastị ọ bụla, gụnyere ngwaọrụ Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Bọtịnụ gara aga</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Nye ụzọ ịchọ izi ezi ụzọ</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Ihe ngosi izizi</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Nzuzo</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Amụma nzuzo</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profaịlụ</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Njikọ onye mbipụta na njikọ Brink.</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Netwọk mbipụta</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">Koodu mpaghara:: QR</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Akụkọ kwụ n\'ahịrị</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Akụkọ kwụ n\'ahịrị enweghị ike ibu. Ahịrị gị ugbu a agbanwebeghị.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Usoro kwụ n\'ahịrị</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Ọnụọgụgụ Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Mgbanwe na-adịbeghị anya</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Nchọgharị nso nso a</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Ihe ngosi a kwadoro</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Dekọọ ọnụ ọgụgụ ntị zuru ezu</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Edekọ</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Weghachite ọbá akwụkwọ gara aga</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Weghachite ume</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Weghachite ihe osise niile</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Weghachite ume ugbu a</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Weghachite pọdkastị dị n\'azụ</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Weghachite ngosi</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Ngosipụta ume ọhụrụ</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Weghachite ka ịlele akaụntụ a maka ọba akwụkwọ Brink echekwara.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Oge ncheta</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Wepu nbudata</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Wepu nbudata…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Wepu ihe omume nchere ọ bụla. Ihe omume egwu na-anọ, ma akụkọ kwụ n\'ahịrị na-edobe otu.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Wepu n\'elu na-esote</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Wepu ọdịyo ebubatara ozugbo akpọnyere ya na njedebe</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Wepu nbudata ahọpụtara?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Wepu ọkwa mgbasa ozi ka kwụsịtụrụ ịkpọghachi</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Nyegharịa faịlụ aha</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Nyegharịa ndepụta ọkpụkpọ aha</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Na-atụgharị usoro ichere ka ị na-edobe ihe omume dị ugbu a yana ọnọdụ ọkpụkpọ. Ụkpụrụ nhata ma ọ bụ amaghị ama na-edobe usoro kwụ n\'ahịrị ha.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Tinyegharịa nnabata na nhazi isiokwu</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Dochie na-esote?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Tọgharia</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Tọgharia stats ege ntị?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Tọgharịa na ndabara</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Malitegharịa nhọrọ</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Malitegharịa ngụ oge gara aga</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Weghachite ndabere ọbá akwụkwọ</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Weghachite ndabere faịlụ</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Weghachi na mbanye</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Weghachite ọba akwụkwọ</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Weghachi kwụ n\'ahịrị</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Weghachite ọba akwụkwọ gị</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Na-eweghachi ọba akwụkwọ gị…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Malite n\'ige ntị</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Malitegharịa ụzọ mkpirisi ntị</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Maliteghachi azụ azụ</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Njide</string>
+    <string name="brink_ui_retry_942087" formatted="false">Gbalịa ọzọ</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Nwagharịa nkọwa ihe omume</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Gbalịa na-ebunye mmemme</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Gbalịa chọọ ọnlaịnụ</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Gbalịa kpọghachi ya</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Weghachite 10 sekọnd ka nkwụsịtụ nkeji 5 gasịrị, 15 mgbe otu elekere gasịrị na 30 mgbe otu ụbọchị gasịrị.</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Weghachite sekọnd 5 ka nkwụsịtụ karịa 30 sekọnd</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS ndepụta</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Chekwa</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Chekwa otu oyiri</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Chekwa dị ka listi ọkpụkpọ</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Chekwaa nbudata ọhụrụ na</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Chekwaa mwepụta ọhụrụ na-akpaghị aka. Ihe omume ndị dị adị na-adị ka ha dị.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Chekwaa ngosi ndị kwụ n\'ahịrị maka ige anọghị n\'ịntanetị</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Chekwaa ihe ọhụrụ mgbe ị na-eso ihe ngosi</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Chekwaa mmemme kacha ọhụrụ mgbe ị na-eso ihe ngosi</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Chekwaa ihe omume ndị ọzọ agbasa na nchekwa nwa oge maka ige ntị nke ọma. Na-eji Wi-Fi belụsọ na nbudata data ekwentị mkpanaaka adịghị.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Chekwaa na Google Drive gị wee weghachi mgbe ị gbanwere ekwentị Android. Brink na-edobe nkwado ndabere na mpaghara atọ kachasị ọhụrụ gị.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Nbudata echekwara na-anọ na ngwaọrụ a. Cache gụgharia bụ nwa oge.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Oge echekwara</string>
+    <string name="brink_ui_search_49c266" formatted="false">Chọọ</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Chọọ nchekwa</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Chọọ pọdkastị dị ndụ na ọba akwụkwọ gị</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Chọọ ndetu, akụkụ ma ọ bụ ihe ngosi</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Ihe ngosi ọchụchọ</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Chọọ ka ịchọta folda ndị ọzọ.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Chọọ ka ịchọta ihe ngosi ndị ọzọ.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Chọọ pọdkastị gị</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Họrọ</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Họrọ ihe omume</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Họrọ egosiri (ruo 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Ntọala</string>
+    <string name="brink_ui_share_29887a" formatted="false">Kekọrịta</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Kekọrịta ọdịyo</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Kekọrịta kaadị</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Kekọrịta nyocha</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Kekọrịta ihe omume</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Kekọrịta pọdkastị nchekwa</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Kekọrịta njikọ</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Kekọrịta ndepụta pọdkastị</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Kekọrịta koodu QR.</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Kekọrịta vidiyo</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Mechie nkwụsịtụ ma mee ka olu dị jụụ dị mfe ịnụ.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Mee ka nkwụsịtụ dị jụụ ka ị na-ege ntị</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Gosi omume dị ka ọsọ na Kaa dị ka egwu na-esote njikwa ọkpụkpọ</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Gosi echekwabara</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Gosi ihe omume echekwara</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Gosi ihe ngosi ihe omume na ọkwa mgbasa ozi, ihuenyo mkpọchi na ngosi ụgbọ ala. Na-emetụta site na ihe omume na-esote.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Gosi, onye ọbịa, ọbịa, ma ọ bụ isiokwu</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Gosi pọdkastị ndị ọzọ</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Gosi na ihe ọkpụkpọ</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Gosi ihe ndị egwuri egwu n\'ime ụgbọ ala</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Gosi ọganihu ume ọhụrụ</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Gosi ntọala</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Gosi mwụda azụ na gaba. Gbanyụọ ka igosi ihe omume gara aga na nke ọzọ kama.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">pụọ</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Si na Google pụọ?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Jiri Google banye</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Magharịa azụ</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Mafere bọtịnụ</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Mafere njikwa</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Mafere ngbanwe vidiyo na pọdkastị vidiyo iji chekwaa data na batrị</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Gaa n\'ihu</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Mafee mmalite</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Mafere outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Mafee juu</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Na-achọ nwayọ mana ọ dị mkpa na ụfọdụ faịlụ MP3. Na-emetụta ihe omume na-esote kwajuru.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Ndepụta ọkpụkpọ mara mma</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">echekwara foto ọnyà tupu mgbanwe kwụ n\'ahịrị. Iweghachi na-anọchi Elu na-esote ka ị na-edobe ihe omume dị ugbu a yana ọnọdụ ọkpụkpọ ya.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Agaghị enyocha ụfọdụ faịlụ ka ha zuru oke. E debere ha agbanweghị.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Hazie mmemme</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Ụda na ịma jijiji</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Mmetụta ọsọ na ọdịyo</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Enwere ike ịhazi mmetụta ọsọ na ọdịyo maka pọdkastị ọ bụla.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Ọsọ na mmetụta</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Square, akụkọ ma ọ bụ onyonyo odida obodo</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Malite n\'ọnọdụ dị ugbu a</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Malite ige ntị</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Nzọụkwụ maka Apple Podcasts, Spotify, Pocket Casts na ndị ọzọ</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Kwụsị ma mechie ihe omume a. N\'elu ọzọ nọrọ.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Kwụsị na nkwụsị nke okike kama oge a kara aka.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Nchekwa</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">iyi</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Gbanye na data mkpanaka?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Mpempe nchekwa atụnyere</string>
+    <string name="brink_ui_support_be9194" formatted="false">Nkwado</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Nke ahụ bụ maka ugbu a</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Ihe omume ahụ enweghị ike ibu. Ọbá akwụkwọ gị agbanwebeghị.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Omume abụọ mbụ pụtara na ngosi na ihuenyo mkpọchi. Android Auto nwere ike igosi ihe ndị ọzọ.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">A na-edobe ihe omume egwu na elu na-esote mgbe niile.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Onye mbipụta etinyeghị ndetu ihe omume.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Ndebanye aha onye mbipụta enweghị ederede enwere ike ịgụ. Ndetu mmemme ka dị.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Isiokwu</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Ihe omume a adịkwaghị n\'ọbá akwụkwọ gị.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Nke a bụ nnukwu ndepụta. Brink na-ebubata otu pọdkastị n\'otu oge. A na-edobe ndenye aha emechara ma ọ bụrụ na ịkwụsị; mepee faịlụ ka ị nwaa ndenye emechabeghị.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Onye mbipụta a anaghị enye transcript na ndepụta ya. Ị ka nwere ike ịgụ ndetu ihe omume.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Onye mbipụta a etinyeghị akara nrịbama nke isiakwụkwọ maka ihe omume a.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Ihe ngosi a</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Oge echekwara</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Wijetị ihuenyo ụlọ Tint Brink nwere agba akwụkwọ ahụaja gị</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Aha</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Taa</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Ihe ngosi kachasị n\'afọ a</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Sochie oge echekwara, ige ntị kwa ụbọchị yana ihe ngosi kachasị na ngwaọrụ a. A na-edobe ọganihu echekwara yana stats dị adị.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">transcript</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Enweghị ike ibugharị transcript</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Ihe odide transcript</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Wepụ jụụ</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Gbalịa ihe ngosi ọzọ, ọbịa, ma ọ bụ isiokwu.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Gbanyụọ ka imepe nkọwa ihe omume. Jide ahịrị ka ị hazie n\'ụdị ọ bụla.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Gbanyụọ ka igosi ihe osise pọdkastị kama</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Wepụ ihe omume niile</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Ewepụ ihe ndekọ</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Edebeghị akwụkwọ</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">N\'adịghị ka ahọpụtara</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Egwughị</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Na-esote</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Na-esote</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Karịrị na-esote</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Sịpe elu na-esote</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Ruo nkeji ise dị ka ọdịyo, vidiyo, kaadị ma ọ bụ njikọ</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Jiri njikọ</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Jiri kacha opekata mpe dị ka opekempe.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Jiri ndabara ngwa</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Jiri ndabara ngwa ma ọ bụ họrọ iwu maka ngosi a.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Jiri ọsọ dị iche iche na mmetụta maka pọdkastị a</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Jiri usoro ọba akwụkwọ</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Jiri ngụ oge ịlana ikpeazụ gị</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Na-eji netwọk nbudata akpaka na ntọala batrị gị</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Nkwalite olu</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Agba akwụkwọ ahụaja maka wijetị</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Dọọ aka ná ntị tupu ịkwanye na data mkpanaka</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Weebụsaịtị</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Ihe echekwara</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Kedu ihe pụtara?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Mgbe oke ruru</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Mgbe Elu na-esote ga-agwụ, nọgide na-egwu ihe ngosi na-esote nke anaghị egwu site na ihe ngosi, listi ọkpụkpọ, nbudata ma ọ bụ ndepụta masịrị gị nke ị mechara</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Mgbe audio na-akpọ na Brink na-emeghe</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi naanị</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Ngwa ngwa ọkpụkpọ sara mbara</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Kọmpat ọkpụkpọ</string>
+    <string name="brink_ui_widget_description" formatted="false">Malitegharịa pọdkastị gị, kwụsịtụ, ma ọ bụ mafee na-emegheghị Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Njikwa ọkpụkpọ</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Na ndetu</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Na-arụ ọrụ na Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Ị nwere ike mechie mpempe akwụkwọ a ka nlele na-aga n\'ihu.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Nkpọghachi gị ugbu a, Na-esote, nbudata na akụkọ ịge ntị anaghị agbanwe agbanwe.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Ihe omume gị, nbudata, ibe edokọbara na akụkọ ịge ntị na-anọ n\'ọba akwụkwọ.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Ihe ngosi, mmemme na nbudata gị na-anọ n\'ọbá akwụkwọ gị. A ga-ebu ụzọ dezie listi ọkpụkpọ smart na-eji folda a.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Igbe mbata gị</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ọbá akwụkwọ gị enweghị ike ibu. A na-edobe oge gị echekwara.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">A na-echekwa ọba akwụkwọ gị na ngwaọrụ a. Chekwaa ndabere na Google Drive iji nwetaghachi ya na ekwentị Android ọzọ.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Ọbá akwụkwọ gị na-arụ ọrụ na-anọghị n\'ịntanetị. Jikọọ Google Drive na Library Backup iji chekwaa otu mgbake maka ekwentị Android ọzọ.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Aha gị</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Ntị gị ọzọ dị mma ga-amalite ebe a</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">kwụ n\'ahịrị gara aga na-egosi ebe a ka ewepụchara, kpochapụ, hazie ma ọ bụ dochie ihe ngosi.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">kwụ n\'ahịrị gị doro anya</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Ihe omume gị echekwara ga-apụta ebe a.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">A ga-ewepụ akụkọ ọchụchọ gị na ekwentị a.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Ihe ngosi kacha elu gị</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Isiokwu gị</string>
+    <string name="brink_youtube_empty">Enweghị vidiyo akwadoro maka isi iyi a.</string>
+    <string name="brink_youtube_link_label">YouTube ọwa, ndepụta ọkpụkpọ, ma ọ bụ njikọ vidiyo</string>
+    <string name="brink_youtube_lookup">Lelie anya</string>
+    <string name="brink_youtube_open">Meghere na YouTube</string>
+    <string name="brink_youtube_open_link">Mepee njikọ YouTube.</string>
+    <string name="brink_youtube_podcasts">Pọdkastị na YouTube</string>
+    <string name="brink_youtube_see_all">Hụ ihe niile</string>
+    <string name="brink_youtube_show_less">Gosi obere</string>
+    <string name="brink_youtube_unavailable">Katalọgụ vidiyo adịghị ugbu a.</string>
+</resources>

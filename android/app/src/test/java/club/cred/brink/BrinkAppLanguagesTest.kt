@@ -18,13 +18,24 @@ class BrinkAppLanguagesTest {
     private val context: Context get() = RuntimeEnvironment.getApplication()
     @Before fun clearLanguage() { context.getSharedPreferences("brink-language", Context.MODE_PRIVATE).edit().clear().commit() }
 
-    @Test fun localeChangesSharedLabelsAndShortcutAliasesWithEnglishFallbackForNewCopy() {
+    @Test fun localeChangesSharedLabelsAndShortcutAndWidgetAliases() {
         val french = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocales(LocaleList.forLanguageTags("fr")) })
         assertNotEquals(context.getString(R.string.brink_ui_downloads_d5fdc1), french.getString(R.string.brink_ui_downloads_d5fdc1))
         assertEquals(french.getString(R.string.brink_ui_downloads_d5fdc1), french.getString(R.string.brink_shortcut_downloads))
         assertEquals(french.getString(R.string.brink_ui_up_next_f9730e), french.getString(R.string.brink_shortcut_up_next))
-        assertEquals(context.getString(R.string.brink_ui_widget_description), french.getString(R.string.brink_widget_description))
+        assertNotEquals(context.getString(R.string.brink_ui_widget_description), french.getString(R.string.brink_ui_widget_description))
+        assertEquals(french.getString(R.string.brink_ui_widget_description), french.getString(R.string.brink_widget_description))
         assertEquals("Brink", french.getString(R.string.app_name))
+    }
+
+    @Test fun launchLocalesAreSelectableOnOlderPhones() {
+        val tags = BrinkAppLanguages.tags(context)
+        assertTrue(tags.map { it.substringBefore('-') }.distinct().size >= 40)
+        assertTrue(tags.containsAll(listOf("brx", "hi", "ja", "ks", "te", "yue", "zh-CN", "zh-HK", "zh-TW")))
+        BrinkAppLanguages.apply(context, "zh-HK")
+        val localized = BrinkAppLanguages.wrap(context)
+        assertEquals("zh-HK", localized.resources.configuration.locales[0].toLanguageTag())
+        assertNotEquals(context.getString(R.string.brink_search_languages), localized.getString(R.string.brink_search_languages))
     }
 
     @Test fun olderPhonesPersistTheSelectionAndCanReturnToTheDeviceLocale() {

@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="one">%d ምዕራፍ</item>
+        <item quantity="other">%d ምዕራፎች</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="one">%d ክፍል</item>
+        <item quantity="other">%d ክፍሎች</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="one">%d ደቂቃ</item>
+        <item quantity="other">%d ደቂቃዎች</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="one">%d ተከታትሏል ትዕይንት</item>
+        <item quantity="other">%d ተከታታይ ትዕይንቶች</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="one">%d ፖድካስት</item>
+        <item quantity="other">%d ፖድካስቶች</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="one">%d ተጨማሪ ፖድካስት ተከተል</item>
+        <item quantity="other">%d ተጨማሪ ፖድካስቶችን ተከተል</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="one">%d ፖድካስት አስመጣ</item>
+        <item quantity="other">%d ፖድካስቶችን አስመጣ</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="one">%d ተጨማሪ ርዕስ ይምረጡ</item>
+        <item quantity="other">%d ተጨማሪ ርዕሶችን ይምረጡ</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="one">በዚህ ፋይል ውስጥ የተገኘውን %d ፖድካስት ይገምግሙ።</item>
+        <item quantity="other">በዚህ ፋይል ውስጥ የሚገኙትን %d ፖድካስቶች ይገምግሙ።</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="one">%1$d ቅጽበታዊ ገጽ እይታ ሊነበብ አልቻለም።</item>
+        <item quantity="other">%1$d ቅጽበታዊ ገጽ እይታዎች ሊነበቡ አልቻሉም።</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="one">%d ክፍል</item>
+        <item quantity="other">%d ክፍሎች</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">ሉህ ዝጋ</string>
+    <string name="brink_apple_access_active">Brink+ ወደነበረበት ተመልሷል</string>
+    <string name="brink_apple_access_check">Brink+ መዳረሻን ያረጋግጡ</string>
+    <string name="brink_apple_access_checking">በመፈተሽ ላይ Brink+…</string>
+    <string name="brink_apple_access_detail">ወደ Brink በ iPhone ለመግባት የሚጠቀሙበትን ተመሳሳይ የአፕል መለያ ይጠቀሙ።</string>
+    <string name="brink_apple_access_no_purchase">ለዚህ የApple መለያ የBrink+ ግዢ አልተገኘም። በiPhoneዎ ላይ በዚህ መለያ ገብተው Brinkን ይክፈቱ እና በAccount ቅንብሮች ውስጥ Restore Purchasesን ይንኩ። ከዚያ እዚህ እንደገና ያረጋግጡ።</string>
+    <string name="brink_apple_access_sign_out">በ Brink ከአፕል ይውጡ</string>
+    <string name="brink_apple_access_title">Brink+ ከ iPhone</string>
+    <string name="brink_apple_access_reason">Brinkን በiPhone ላይ ተጠቅመዋል? Brink+ን ለማቆየት እና ቤተ-መጽሐፍትዎን ለማምጣት በApple ይግቡ።</string>
+    <string name="brink_apple_access_unavailable">Brink ግዢዎን ማረጋገጥ አልቻለም። መስመር ላይ ሲሆኑ እንደገና ይሞክሩ።</string>
+    <string name="brink_apple_check_sign_in">የአፕል መግቢያን ያረጋግጡ</string>
+    <string name="brink_apple_check_transfer_and_access">ላይብረሪ እና Brink+ ይመልከቱ</string>
+    <string name="brink_apple_checking_sign_in">የአፕል መግባትን በመፈተሽ ላይ…</string>
+    <string name="brink_apple_sign_in">በአፕል ይግቡ</string>
+    <string name="brink_apple_sign_in_expired">የBrink መግቢያዎ ጊዜው አልፎበታል። በ Apple እንደገና ይግቡ።</string>
+    <string name="brink_apple_sign_in_retry">የአፕል መግባት አላለቀም። እባክህ እንደገና ሞክር።</string>
+    <string name="brink_apple_sign_in_unavailable">የአፕል መግባት አሁን የለም። እባክህ እንደገና ሞክር።</string>
+    <string name="brink_apple_sign_in_waiting">በአሳሽዎ ውስጥ ከአፕል ጋር መግባትን ይጨርሱ እና ወደ Brink ይመለሱ።</string>
+    <string name="brink_apple_signed_in">በአፕል ገብቷል።</string>
+    <string name="brink_assistant_description">በ Brink ውስጥ ክፍሎችን ያግኙ፣ ቀጣይን ያስተዳድሩ፣ ማውረዶችን እና ዕልባቶችን ያስቀምጡ፣ መልሶ ማጫወትን ይቆጣጠሩ እና የእንቅልፍ ጊዜ ቆጣሪ ያዘጋጁ።</string>
+    <string name="brink_assistant_playback_channel">የመልሶ ማጫወት ጥያቄዎች</string>
+    <string name="brink_assistant_playback_message">ክፍሉን ለመክፈት Brink ማሳወቂያውን መታ ያድርጉ፣ ከዚያ ተጫወትን ይጫኑ።</string>
+    <string name="brink_assistant_playback_title">ክፍል ክፈት በ Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive የሚከተሏቸውን፣ የሚወዷቸውን፣ ወደላይ ቀጣይ፣ አጫዋች ዝርዝሮችን፣ ዕልባቶችን፣ የማዳመጥ ሂደትን እና ስታቲስቲክስን፣ መገለጫዎን እና ምርጫዎችዎን የግል ቅጂዎችን ያቆያል። የትዕይንት ትዕይንት ማስታወሻዎች ከማገገም በኋላ ከእያንዳንዱ ፖድካስት ምግብ ይመለሳሉ እና ክፍሎችን እንደገና ማውረድ ይችላሉ። የእራስዎን ፋይሎች ለማስቀመጥ ከውጭ የሚመጡ የድምጽ ምትኬዎችን ያብሩ።</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">የመጣውን ኦዲዮ ምትኬ ያስቀምጡ</string>
+    <string name="brink_backup_include_audio_detail">የሚያስመጡትን ፋይሎች ወደ የእርስዎ የግል Google Drive ማከማቻ ይስቀሉ። ይህን ካጠፉት ነባር የመጠባበቂያ ስሪቶች ቅጂዎቻቸውን ያስቀምጣሉ።</string>
+    <string name="brink_backup_restore_section">እነበረበት መልስ</string>
+    <string name="brink_backup_save_section">ምትኬ ያስቀምጡ</string>
+    <string name="brink_bedtime_auto_restart">ከቆመበት ስቀጥል እንደገና ጀምር</string>
+    <string name="brink_bedtime_auto_restart_help">የመኝታ ሰዓቱ ካለቀ በኋላ በአንድ ደቂቃ ውስጥ መልሶ ማጫወትን ከቀጠሉ እንደገና ያስጀምሩ።</string>
+    <string name="brink_bedtime_change_timer">ሰዓት ቆጣሪ ይቀይሩ</string>
+    <string name="brink_bedtime_chapter">ምዕራፎች</string>
+    <string name="brink_bedtime_chapter_count">የምዕራፍ ብዛት</string>
+    <string name="brink_bedtime_custom_duration">ብጁ ጊዜ</string>
+    <string name="brink_bedtime_decrease">ቀንስ %1$s</string>
+    <string name="brink_bedtime_duration_range">ከ 1 እስከ 240 ደቂቃዎች</string>
+    <string name="brink_bedtime_enter_chapters">የምዕራፎች ብዛት (1-240)</string>
+    <string name="brink_bedtime_enter_episodes">የትዕይንት ክፍሎች ብዛት (1-240)</string>
+    <string name="brink_bedtime_enter_minutes">ደቂቃዎች (1–240)</string>
+    <string name="brink_bedtime_episode">ክፍሎች</string>
+    <string name="brink_bedtime_episode_count">የትዕይንት ክፍል ብዛት</string>
+    <string name="brink_bedtime_extend">+%1$d ደቂቃ</string>
+    <string name="brink_bedtime_increase">%1$s ጨምር</string>
+    <string name="brink_bedtime_minutes">ደቂቃዎች</string>
+    <string name="brink_bedtime_no_chapters">ይህ ክፍል ምዕራፎች ሲኖረው የምዕራፍ ቆጣሪዎች ይገኛሉ።</string>
+    <string name="brink_bedtime_no_episode">የመኝታ ጊዜን ለመጀመር አንድ ክፍል ይምረጡ።</string>
+    <string name="brink_bedtime_options">የሰዓት ቆጣሪ አማራጮች</string>
+    <string name="brink_bedtime_pause_after">በኋላ መልሶ ማጫወት ለአፍታ አቁም</string>
+    <string name="brink_bedtime_preset">%1$d ደቂቃ</string>
+    <string name="brink_bedtime_remaining">%1$s ይቀራሉ</string>
+    <string name="brink_bedtime_restart_current">የአሁኑን ሰዓት ቆጣሪ እንደገና ያስጀምሩ</string>
+    <string name="brink_bedtime_shake">እንደገና ለመጀመር ይንቀጠቀጡ</string>
+    <string name="brink_bedtime_shake_help">ስልክዎን በመንቀጥቀጥ የነቃ ቆጠራን ወደ መጀመሪያው ጊዜ ያቀናብሩ።</string>
+    <string name="brink_bedtime_shake_unavailable">የሼክ ዳግም ማስጀመር በዚህ መሳሪያ ላይ የለም።</string>
+    <string name="brink_bedtime_start">ሰዓት ቆጣሪን ጀምር</string>
+    <string name="brink_bedtime_timer_running">የሰዓት ቆጣሪ ሩጫ</string>
+    <string name="brink_bedtime_turn_off">አጥፋ</string>
+    <string name="brink_bedtime_update">የሰዓት ቆጣሪን ያዘምኑ</string>
+    <string name="brink_bottom_player">የታችኛው ዳሰሳ</string>
+    <string name="brink_car_download_episode">ክፍል አውርድ</string>
+    <string name="brink_car_queue_last">ወደ ቀጣዩ መጨረሻ ያክሉ</string>
+    <string name="brink_car_queue_next">ቀጥሎ ይጫወቱ</string>
+    <string name="brink_card_cover">ሽፋን</string>
+    <string name="brink_card_editorial">ኤዲቶሪያል</string>
+    <string name="brink_card_format">ቅርጸት</string>
+    <string name="brink_card_minimal">ዝቅተኛ</string>
+    <string name="brink_card_preparing">ቅድመ እይታን በማዘጋጀት ላይ…</string>
+    <string name="brink_card_preview">የካርድ ቅድመ እይታን ያጋሩ</string>
+    <string name="brink_card_retry_preview">ቅድመ እይታን እንደገና ይሞክሩ</string>
+    <string name="brink_card_split">ተከፈለ</string>
+    <string name="brink_card_style">ቅጥ</string>
+    <string name="brink_continue_empty">በግማሽ የተጠናቀቀ ነገር የለም።</string>
+    <string name="brink_continue_empty_support">ወደ ሌላ ነገር ከሄዱ በኋላ የሚጀምሯቸው ክፍሎች እዚህ ይታያሉ።</string>
+    <string name="brink_continue_in_progress">በሂደት ላይ</string>
+    <string name="brink_continue_remove">ከማዳመጥ ቀጥል ያስወግዱ</string>
+    <string name="brink_design_about_show">ስለዚህ ትዕይንት</string>
+    <string name="brink_design_all_categories">ሁሉም ምድቦች</string>
+    <string name="brink_design_clear_category">ማጣሪያ አጽዳ፡ %1$s</string>
+    <string name="brink_design_discover_podcasts">ፖድካስቶችን ያግኙ</string>
+    <string name="brink_design_listening_time">የመስማት ጊዜ</string>
+    <string name="brink_design_open_show_details">የትዕይንት ዝርዝሮችን ይክፈቱ</string>
+    <string name="brink_design_retry_artwork">የጥበብ ስራን እንደገና ሞክር</string>
+    <string name="brink_design_search_options">የፍለጋ አማራጮች</string>
+    <string name="brink_design_search_placeholder">ፖድካስቶችን ወይም ክፍሎችን ይፈልጉ</string>
+    <string name="brink_design_search_shows">ትርኢቶች</string>
+    <string name="brink_design_waiting">በመጠበቅ ላይ</string>
+    <string name="brink_design_welcome">እንኳን ወደ Brink በደህና መጡ</string>
+    <string name="brink_design_welcome_detail">የሚወዷቸውን ፖድካስቶች ያግኙ፣ ከሚወዷቸው ትርኢቶች ጋር ይቀጥሉ እና እያንዳንዱን ማዳመጥ የእራስዎ ያድርጉት።</string>
+    <string name="brink_empty_archived">ምንም በማህደር የተቀመጡ ክፍሎች የሉም</string>
+    <string name="brink_empty_archived_support">አንድን የትዕይንት ክፍል እዚህ ለማግኘት ከምናኑ ውስጥ በማህደር ያስቀምጡ።</string>
+    <string name="brink_empty_bookmarks">እስካሁን ምንም ዕልባቶች የሉም</string>
+    <string name="brink_empty_bookmarks_search_support">ሌላ ክፍል፣ ማስታወሻ፣ ቅንጭብ ወይም ማጣሪያ ይሞክሩ።</string>
+    <string name="brink_empty_bookmarks_support">ወደዚያ ቅጽበት ለመመለስ በተጫዋቹ ውስጥ ዕልባት ያክሉ።</string>
+    <string name="brink_empty_clear_filters">ማጣሪያዎችን አጽዳ</string>
+    <string name="brink_empty_completed">ምንም የተጠናቀቁ ክፍሎች የሉም</string>
+    <string name="brink_empty_completed_support">ያጠናቀቁዋቸው ክፍሎች ወይም እንደተሰሙ ምልክት ያደረጉባቸው ክፍሎች እዚህ ይታያሉ።</string>
+    <string name="brink_empty_discover">ምንም የሚታዩ ፖድካስቶች የሉም</string>
+    <string name="brink_empty_discover_support">ፖድካስቶችን ለመፈተሽ ያድሱ ወይም ትርኢት በስም ይፈልጉ።</string>
+    <string name="brink_empty_downloads">እስካሁን ምንም ማውረድ የለም።</string>
+    <string name="brink_empty_downloads_active">ምንም ውርዶች በሂደት ላይ ናቸው።</string>
+    <string name="brink_empty_downloads_all">ሁሉንም ውርዶች አሳይ</string>
+    <string name="brink_empty_downloads_failed">ምንም ያልተሳኩ ውርዶች የሉም</string>
+    <string name="brink_empty_downloads_offline">ከመስመር ውጭ ምንም ክፍሎች አልተቀመጡም።</string>
+    <string name="brink_empty_downloads_search">ምንም ተዛማጅ ውርዶች የሉም</string>
+    <string name="brink_empty_downloads_support">ከመስመር ውጭ ለማዳመጥ ለማስቀመጥ በመስመር ላይ ሳለ አንድን ክፍል አውርድን መታ ያድርጉ።</string>
+    <string name="brink_empty_expected_releases">ምንም መጪ ልቀቶች የሉም</string>
+    <string name="brink_empty_files">ምንም የመጣ ኦዲዮ የለም።</string>
+    <string name="brink_empty_files_support">በ Brink ለማዳመጥ የድምጽ ፋይል ያስመጡ።</string>
+    <string name="brink_empty_in_progress">በሂደት ላይ ያሉ ክፍሎች የሉም</string>
+    <string name="brink_empty_in_progress_support">ማዳመጥ የሚጀምሩት ክፍሎች እዚህ ይታያሉ።</string>
+    <string name="brink_empty_inbox_checking">የሚከተሏቸውን ትርኢቶች በመፈተሽ ላይ…</string>
+    <string name="brink_empty_inbox_filters">ከእነዚህ ማጣሪያዎች ጋር የሚዛመዱ ምንም ክፍሎች የሉም</string>
+    <string name="brink_empty_inbox_priority">ከቀዳሚ ትዕይንቶች ምንም የተለቀቁ የሉም</string>
+    <string name="brink_empty_inbox_priority_support">አዳዲስ ክፍሎቹን እዚህ ለማየት የተከተለውን ትዕይንት እንደ ቅድሚያ ምልክት ያድርጉበት።</string>
+    <string name="brink_empty_inbox_today">ዛሬ ምንም የተለቀቁ</string>
+    <string name="brink_empty_inbox_week">በዚህ ሳምንት ምንም የተለቀቁ</string>
+    <string name="brink_empty_inbox_window">ምንም የቅርብ ጊዜ የተለቀቁ</string>
+    <string name="brink_empty_inbox_window_support">እርስዎ ከሚከተሏቸው ፖድካስቶች አዳዲስ ክፍሎች እዚህ ይታያሉ።</string>
+    <string name="brink_empty_inbox_yesterday">ትናንት ምንም የተለቀቁ</string>
+    <string name="brink_empty_internet_settings">የበይነመረብ ቅንብሮች</string>
+    <string name="brink_empty_liked">ምንም የተወደዱ ክፍሎች የሉም</string>
+    <string name="brink_empty_liked_support">እዚህ ለማግኘት እንደ አንድ ክፍል።</string>
+    <string name="brink_empty_offline">ምንም የበይነመረብ ግንኙነት የለም።</string>
+    <string name="brink_empty_offline_chapters">ለዚህ ክፍል የምዕራፍ ምልክቶችን ለመጫን ከበይነመረቡ ጋር ይገናኙ።</string>
+    <string name="brink_empty_offline_inbox">ለአዳዲስ ክፍሎች የተከተሏቸውን ፖድካስቶች ለማየት ይገናኙ።</string>
+    <string name="brink_empty_offline_onboarding">ፖድካስቶችን ለመፈለግ ወይም ጥቆማዎችን ለመጫን ከበይነመረቡ ጋር ይገናኙ።</string>
+    <string name="brink_empty_offline_saved_results">የተቀመጡ እና ከዚህ ቀደም የተጫኑ ውጤቶችን በማሳየት ላይ። ለተጨማሪ ይገናኙ።</string>
+    <string name="brink_empty_offline_search">ተጨማሪ ፖድካስቶችን እና ክፍሎችን ለመፈለግ ከበይነመረቡ ጋር ይገናኙ። አሁንም የተቀመጠ ቤተ-መጽሐፍትህን መፈለግ ትችላለህ።</string>
+    <string name="brink_empty_offline_show">ከዚህ ፖድካስት ክፍሎችን ለመጫን ከበይነመረቡ ጋር ይገናኙ።</string>
+    <string name="brink_empty_offline_show_saved">ይህን ፖድካስት ለማደስ ይገናኙ። የተቀመጡ ክፍሎች አሁንም ይገኛሉ።</string>
+    <string name="brink_empty_offline_transcript">ይህን ግልባጭ ለመጫን ከበይነመረቡ ጋር ይገናኙ።</string>
+    <string name="brink_empty_offline_youtube">ቪዲዮዎችን ከYouTube ለመጫን ከበይነመረቡ ጋር ይገናኙ።</string>
+    <string name="brink_empty_onboarding_support">ፖድካስት በስም ይፈልጉ ወይም የአስተያየት ጥቆማዎችን እንደገና ለመጫን ይሞክሩ።</string>
+    <string name="brink_empty_onboarding_unavailable">ምንም የተጠቆሙ ፖድካስቶች የሉም</string>
+    <string name="brink_empty_playlist">ይህ አጫዋች ዝርዝር ባዶ ነው።</string>
+    <string name="brink_empty_playlist_support">ወደዚህ አጫዋች ዝርዝር ለማከል የአንድን ክፍል ምናሌ ተጠቀም።</string>
+    <string name="brink_empty_playlists">እስካሁን ምንም አጫዋች ዝርዝሮች የሉም</string>
+    <string name="brink_empty_queue">ወደላይ ቀጣይ ባዶ ነው።</string>
+    <string name="brink_empty_queue_search">በሚቀጥለው ውስጥ ምንም ተዛማጅ ክፍሎች የሉም</string>
+    <string name="brink_empty_recent_listening">የቅርብ ጊዜ ማዳመጥ የለም።</string>
+    <string name="brink_empty_recent_listening_support">ያለፉት 30 ቀናት እንቅስቃሴ ለማየት አንድን ክፍል እዚህ ያዳምጡ።</string>
+    <string name="brink_empty_search_support">የተለየ ፍለጋ ይሞክሩ ወይም የፍለጋ መስኩን ያጽዱ።</string>
+    <string name="brink_empty_settings">ምንም ተዛማጅ ቅንብሮች የሉም</string>
+    <string name="brink_empty_show_episodes">ምንም ክፍሎች የሉም</string>
+    <string name="brink_empty_show_load_failed">ክፍሎችን መጫን አልተቻለም</string>
+    <string name="brink_empty_show_refresh_failed">ክፍሎችን ማደስ አልተቻለም</string>
+    <string name="brink_empty_smart_playlist">ከእነዚህ ደንቦች ጋር የሚዛመዱ ምንም ክፍሎች የሉም</string>
+    <string name="brink_empty_smart_playlist_support">ህጎቹን ያርትዑ ወይም ተጨማሪ ትርኢቶችን ይከተሉ። ተዛማጅ ክፍሎች በራስ-ሰር ይታያሉ።</string>
+    <string name="brink_empty_youtube_unavailable">ቪዲዮዎችን መጫን አልተቻለም</string>
+    <string name="brink_episode_listening_progress">የትዕይንት ክፍል ማዳመጥ ሂደት</string>
+    <string name="brink_episode_play_from">ከ %1$s አጫውት።</string>
+    <string name="brink_episode_season_number">ወቅት %1$d</string>
+    <string name="brink_history_empty_detail">ክፍሎች ማዳመጥ ከጀመሩ በኋላ እዚህ ይታያሉ።</string>
+    <string name="brink_history_episodes">በታሪክ ውስጥ ያሉ ክፍሎች</string>
+    <string name="brink_history_more">ተጨማሪ ጫን · %1$d ከ %2$d</string>
+    <string name="brink_history_no_episodes">እስካሁን ምንም የማዳመጥ ታሪክ የለም።</string>
+    <string name="brink_history_search_empty">የትዕይንት ክፍል ርዕስ ወይም ፖድካስት ስም ይሞክሩ።</string>
+    <string name="brink_history_search_failed">የማዳመጥ ታሪክ ሊጫን አልቻለም።</string>
+    <string name="brink_history_undated">ያልታወቀ የማዳመጥ ቀን</string>
+    <string name="brink_history_yesterday">ትናንት</string>
+    <string name="brink_home_filter_priority">ቅድሚያ</string>
+    <string name="brink_home_filter_releases">የማጣሪያ ልቀቶች</string>
+    <string name="brink_home_filter_this_week">በዚህ ሳምንት</string>
+    <string name="brink_home_filter_yesterday">ትናንት</string>
+    <string name="brink_inbox_expected_empty">ዛሬ ወይም ነገ ምንም ልቀቶች አይጠበቁም።</string>
+    <string name="brink_inbox_expected_explanation">ግምቶች እርስዎ የሚከተሏቸውን ትዕይንቶች የቅርብ ጊዜ ልቀት ታሪክ ይጠቀማሉ።</string>
+    <string name="brink_inbox_expected_no_follows">በቅርቡ የሚወጡትን ለማየት ፖድካስት ይከተሉ።</string>
+    <string name="brink_inbox_expected_releases">የሚጠበቁ ልቀቶች</string>
+    <string name="brink_inbox_expected_today">ዛሬ ይጠበቃል</string>
+    <string name="brink_inbox_expected_tomorrow">ነገ ይጠበቃል</string>
+    <string name="brink_inbox_released_today">ዛሬ ተለቋል</string>
+    <string name="brink_iphone_backup_confirm">ይህ iPhone ቤተ-መጽሐፍት ያስመጡ?</string>
+    <string name="brink_iphone_backup_detail">ከBrink በ iPhone የተላከውን የ.brinkbackup ፋይል ይምረጡ።</string>
+    <string name="brink_iphone_backup_import">አስመጣ iPhone ምትኬ</string>
+    <string name="brink_iphone_backup_reading">በማንበብ iPhone ምትኬ…</string>
+    <string name="brink_iphone_backup_summary">ይህ ምትኬ %1$d ትዕይንቶች፣ %2$d ክፍሎች፣ %3$d አጫዋች ዝርዝሮች እና %4$d ዕልባቶችን ይዟል። ከውጪ የመጡ ዕቃዎች ወደ አሁን ቤተ-መጽሐፍትዎ ይታከላሉ። የድምጽ ፋይሎች እንደገና ሊወርዱ ይችላሉ።</string>
+    <string name="brink_iphone_transfer_check">iPhone ቤተ-መጽሐፍትን ያረጋግጡ</string>
+    <string name="brink_iphone_transfer_import">ከ iPhone አስመጣ</string>
+    <string name="brink_iphone_transfer_missing">በiPhoneዎ ላይ የቤተ-መጽሐፍት ፋይል ለማስቀመጥ App Settings → Import &amp; Export → Move to Android ይክፈቱ። ፋይሉን ወደዚህ ስልክ ይቅዱ፣ ከዚያ እዚህ ይምረጡት።</string>
+    <string name="brink_iphone_transfer_unavailable">Brink የእርስዎን iPhone ቤተ-መጽሐፍት ማረጋገጥ አልቻለም። መስመር ላይ ሲሆኑ እንደገና ይሞክሩ።</string>
+    <string name="brink_label_add_at">ጨምር በ %1$s</string>
+    <string name="brink_label_archive_all">ሁሉንም አስቀምጥ (%1$d)</string>
+    <string name="brink_label_archive_episodes">%1$d ክፍሎች ይቀመጡ?</string>
+    <string name="brink_label_archive_these_and_older">እነዚህን እና የቆዩ (%1$s) በማህደር ያስቀምጡ</string>
+    <string name="brink_label_available_episodes">%1$d የሚገኙ ክፍሎች</string>
+    <string name="brink_label_brink_action">Brink ድርጊት</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">የተጠናቀቁ የደንበኝነት ምዝገባዎች ይቀመጣሉ። እንደገና ለመሞከር ፋይሉን እንደገና ያስመጡ; ያሉት ተከታታዮች ተዘለዋል.</string>
+    <string name="brink_label_customize_inbox">የገቢ መልእክት ሳጥን ያብጁ</string>
+    <string name="brink_label_delete">ሰርዝ %1$s?</string>
+    <string name="brink_label_downloaded">%1$d ወርዷል</string>
+    <string name="brink_label_episode_artwork">የትዕይንት ክፍል ሥዕል፡ %1$s</string>
+    <string name="brink_label_episodes">%1$d ክፍሎች</string>
+    <string name="brink_label_episodes_2">%1$s ክፍሎች</string>
+    <string name="brink_label_filters">ማጣሪያዎች</string>
+    <string name="brink_label_group">ቡድን</string>
+    <string name="brink_label_hide_played">የተጫወተውን ደብቅ</string>
+    <string name="brink_label_hide_show_from_inbox">ትዕይንቱን ከገቢ መልእክት ሳጥን ደብቅ</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s አልወረደም። ዥረት የተንቀሳቃሽ ስልክ ውሂብ ይጠቀማል።</string>
+    <string name="brink_label_length_genre_filters">ርዝመት እና የዘውግ ማጣሪያዎች</string>
+    <string name="brink_label_link_at">አገናኝ በ %1$s</string>
+    <string name="brink_label_load_more">ተጨማሪ ጫን</string>
+    <string name="brink_label_load_more_episodes_of">ተጨማሪ ክፍሎችን ጫን · %1$d ከ %2$d</string>
+    <string name="brink_label_load_more_of">ተጨማሪ ጫን · %1$d ከ %2$d</string>
+    <string name="brink_label_load_more_of_shown">ተጨማሪ ጫን · %1$d ከ %2$d ታይቷል።</string>
+    <string name="brink_label_load_more_releases_of">ተጨማሪ ልቀቶችን ጫን · %1$d ከ %2$s</string>
+    <string name="brink_label_min">%1$s ደቂቃ</string>
+    <string name="brink_label_move_to_bottom">ወደ ታች ውሰድ</string>
+    <string name="brink_label_move_to_top">ወደ ላይ ውሰድ</string>
+    <string name="brink_label_new">አዲስ</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">ምንም Sonos ድምጽ ማጉያዎች አልተገኙም። ይህ ስልክ በተመሳሳይ ላይ መሆኑን ያረጋግጡ Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d ከ %2$d ምልክት የተደረገባቸው · %3$d ተከትለዋል · %4$d አይገኝም</string>
+    <string name="brink_label_page">ገጽ %1$d</string>
+    <string name="brink_label_played_inactive">ተጫውቷል፡ %1$s · ንቁ ያልሆነ፡ %2$s</string>
+    <string name="brink_label_podcast_import">ፖድካስት ማስመጣት።</string>
+    <string name="brink_label_preview_of_the_first_episodes">የመጀመሪያዎቹ %1$d ክፍሎች ቅድመ እይታ</string>
+    <string name="brink_label_releases_from">የተለቀቁት።</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">%1$s እና ኦዲዮውን ከዚህ መሳሪያ ያስወግዱ። ይህ ሊቀለበስ አይችልም።</string>
+    <string name="brink_label_remove_from">ከ %1$s አስወግድ</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">እስከ %1$d ለተመረጡት ክፍሎች ከመስመር ውጭ ቅጂዎችን ያስወግዱ። በአሁኑ ጊዜ በመጫወት ላይ ያሉ ወይም ወደ ላይ ያሉ ቅጂዎች ይቀመጣሉ። ክፍሎች እና የተቀመጡ አፍታዎች በቤተ-መጽሐፍትዎ ውስጥ ይቆያሉ።</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d ተጠባባቂ ክፍሎችን ያስወግዱ። የመጫወቻው ክፍል መጫወቱን ይቀጥላል፣ እና ዝርዝሩን ከወረፋ ታሪክ ወደነበረበት መመለስ ይችላሉ።</string>
+    <string name="brink_label_rows">ረድፎች</string>
+    <string name="brink_label_saved_at">በ %1$s ተቀምጧል</string>
+    <string name="brink_label_saved_moments">%1$d የተቀመጡ አፍታዎች</string>
+    <string name="brink_label_search_again">እንደገና ፈልግ</string>
+    <string name="brink_label_seconds">%1$s - %2$s · %3$s ሰከንዶች</string>
+    <string name="brink_label_select_episodes">ክፍሎችን ይምረጡ</string>
+    <string name="brink_label_selected">%1$d ተመርጧል</string>
+    <string name="brink_label_share_podcasts">አጋራ %1$d ፖድካስቶች</string>
+    <string name="brink_label_show">አሳይ</string>
+    <string name="brink_label_shuffle_up_next">በመቀጠል ወደ ላይ ውዝፍሩ</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos የአሳታሚውን ድምጽ በቀጥታ ያሰራጫል። የዝምታ መቁረጥ እና የድምጽ መጨመር በዚህ ስልክ ላይ ብቻ ነው የሚሰራው።</string>
+    <string name="brink_label_sort">ደርድር</string>
+    <string name="brink_label_speaker_controls">የድምጽ ማጉያ መቆጣጠሪያዎች</string>
+    <string name="brink_label_speakers_on_this_wi_fi">በዚህ ላይ ተናጋሪዎች Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">ያቁሙ እና በስልክ ይቀጥሉ</string>
+    <string name="brink_label_stop_import">ማስመጣት አቁም</string>
+    <string name="brink_label_unhide">አትደብቅ</string>
+    <string name="brink_label_use_mobile_data">የተንቀሳቃሽ ስልክ ውሂብ ተጠቀም</string>
+    <string name="brink_library_add_shows">የትኞቹ ፖድካስቶች እዚህ እንደሚታዩ ለመምረጥ አቃፊውን ያርትዑ።</string>
+    <string name="brink_library_add_suggested">የተጠቆሙ አቃፊዎችን ያክሉ</string>
+    <string name="brink_library_badge_latest">አዲስ ክፍል</string>
+    <string name="brink_library_badge_unfinished">ያልተጠናቀቁ ክፍሎች፡ %1$s</string>
+    <string name="brink_library_badge_unplayed">ያልተጫወቱ ክፍሎች፡ %1$s</string>
+    <string name="brink_library_caught_up">ሁሉም ተያዘ</string>
+    <string name="brink_library_caught_up_detail">ትዕይንቶች አዲስ ክፍል ሲኖራቸው ይመለሳሉ።</string>
+    <string name="brink_library_compact_grid">የታመቀ ፍርግርግ</string>
+    <string name="brink_library_create_all_folders">ሁሉንም ይፍጠሩ %1$d</string>
+    <string name="brink_library_create_folder">አቃፊ ፍጠር</string>
+    <string name="brink_library_create_group">የተከተሏቸውን ፖድካስቶች በአቃፊ ውስጥ ይሰብስቡ።</string>
+    <string name="brink_library_default_view">ነባሪ እይታ</string>
+    <string name="brink_library_delete_named_folder">ሰርዝ \"%1$s\"?</string>
+    <string name="brink_library_display_options">የፖድካስት አቀማመጥ፣ መደርደር እና ባጅ አማራጮች</string>
+    <string name="brink_library_edit_folder">አቃፊ አርትዕ</string>
+    <string name="brink_library_empty_folder">በዚህ አቃፊ ውስጥ ምንም ትርኢቶች የሉም</string>
+    <string name="brink_library_find_follows">የእርስዎን ቤተ-መጽሐፍት መገንባት ለመጀመር ፖድካስቶችን ያግኙ።</string>
+    <string name="brink_library_folder_actions">የአቃፊ ድርጊቶች</string>
+    <string name="brink_library_folder_selected_count">ትዕይንቶች · %1$d ተመርጠዋል</string>
+    <string name="brink_library_hide_played">የተጫወቱ ትዕይንቶችን ደብቅ</string>
+    <string name="brink_library_large_grid">ትልቅ ፍርግርግ</string>
+    <string name="brink_library_liked">ወደውታል</string>
+    <string name="brink_library_move_down">%1$s ወደ ታች አንቀሳቅስ</string>
+    <string name="brink_library_move_to_top">%1$s ወደ ላይ አንቀሳቅስ</string>
+    <string name="brink_library_move_up">ወደ ላይ አንቀሳቅስ %1$s</string>
+    <string name="brink_library_no_folders">እስካሁን ምንም አቃፊዎች የሉም</string>
+    <string name="brink_library_no_follows">ምንም የተከተሉት ትርኢቶች የሉም</string>
+    <string name="brink_library_no_matches">ምንም ግጥሚያዎች የሉም</string>
+    <string name="brink_library_no_suggestions">ምንም አዲስ የአቃፊ ጥቆማዎች የሉም</string>
+    <string name="brink_library_reorder_folders">አቃፊዎችን እንደገና ይዘዙ</string>
+    <string name="brink_library_reorder_shows">ትዕይንቶችን እንደገና ይዘዙ</string>
+    <string name="brink_library_search_empty">ምንም የተከተለ ትርኢት ወይም አቃፊ \"%1$s\" አይዛመድም።</string>
+    <string name="brink_library_selected">ተመርጧል</string>
+    <string name="brink_library_share_shows">ትዕይንቶችን አጋራ</string>
+    <string name="brink_library_show_played">የተጫወቱ ትዕይንቶችን አሳይ</string>
+    <string name="brink_library_sort_by">ደርድር በ</string>
+    <string name="brink_library_suggestions_empty">ያልተመዘገቡ ትርኢቶች ምድብ ሲያጋሩ ጥቆማዎች ይታያሉ።</string>
+    <string name="brink_library_your_podcasts">የእርስዎ ፖድካስቶች</string>
+    <string name="brink_link_accounts">አፕል እና ጉግል መለያዎችን ያገናኙ</string>
+    <string name="brink_link_already_linked">ከእነዚህ መለያዎች አንዱ አስቀድሞ የቤተ-መጽሐፍት አገናኝ አለው። ሌላ መለያ ከመምረጥዎ በፊት ያንን አገናኝ ያላቅቁ።</string>
+    <string name="brink_link_apple_account">አፕል መለያ</string>
+    <string name="brink_link_apple_signed_in">በአፕል ገብቷል።</string>
+    <string name="brink_link_checking_apple">የአፕል መግባትን በመፈተሽ ላይ…</string>
+    <string name="brink_link_disconnect">የላይብረሪውን አገናኝ ያላቅቁ</string>
+    <string name="brink_link_disconnect_detail">Android እና iPhone ለውጦችን ማጋራት ያቆማሉ። የእርስዎ የተቀመጡ ቤተ-መጻሕፍት እና ምትኬዎች እንዳሉ ይቆያሉ።</string>
+    <string name="brink_link_open_iphone">መለያዎች ተገናኝተዋል። በእርስዎ iPhone፣ Brink የመለያ ቅንጅቶችን ይክፈቱ እና በ Android አመሳስል የሚለውን ይምረጡ።</string>
+    <string name="brink_link_sign_in_both">የእርስዎን Brink ቤተ-መጽሐፍት ለ iPhone ለማጋራት በGoogle እና Apple ይግቡ።</string>
+    <string name="brink_link_title">ከ iPhone ጋር አስምር</string>
+    <string name="brink_link_unavailable">Brink የቤተ መፃህፍቱን አገናኝ ማረጋገጥ አልቻለም። መስመር ላይ ሲሆኑ እንደገና ይሞክሩ።</string>
+    <string name="brink_link_verify_apple">የአፕል መግቢያን ያረጋግጡ</string>
+    <string name="brink_local_network_allow">የአካባቢ አውታረ መረብ መዳረሻ ፍቀድ</string>
+    <string name="brink_local_network_description">በእርስዎ Wi-Fi ላይ ከሚስተናገዱ Sonos ድምጽ ማጉያዎች እና ፖድካስቶች ጋር ይገናኙ።</string>
+    <string name="brink_nav_inbox">የገቢ መልእክት ሳጥን</string>
+    <string name="brink_notification_refresh_channel">ፖድካስት አድስ</string>
+    <string name="brink_notification_refresh_progress">%1$d የ %2$d ትርዒቶች</string>
+    <string name="brink_notification_refreshing">የሚያድስ ፖድካስቶች</string>
+    <string name="brink_notification_reminder_body">የእርስዎ ፖድካስቶች እና የሚቀጥለው እርስዎ ሲሆኑ ዝግጁ ናቸው።</string>
+    <string name="brink_notification_reminder_channel">የማዳመጥ አስታዋሾች</string>
+    <string name="brink_notification_reminder_title">ጥሩ ማዳመጥ ጊዜ</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">ሰርዝ</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink በቂ ትዕይንቶችን ማግኘት አልቻለም። እንደገና ለመሞከር እንደገና ይገናኙ።</string>
+    <string name="brink_onboarding_choose">ስቀል OPML ፋይል</string>
+    <string name="brink_onboarding_choose_different">የተለየ ፋይል ይምረጡ</string>
+    <string name="brink_onboarding_clear_search">ፍለጋን አጽዳ</string>
+    <string name="brink_onboarding_continue_empty">ሳይከተሉ ይቀጥሉ</string>
+    <string name="brink_onboarding_continue_library">አሁን ባለው ቤተ-መጽሐፍት ይቀጥሉ</string>
+    <string name="brink_onboarding_dismiss">አሰናብት</string>
+    <string name="brink_onboarding_done">ተከናውኗል</string>
+    <string name="brink_onboarding_error">የሆነ ችግር ተፈጥሯል። እንደገና ይሞክሩ።</string>
+    <string name="brink_onboarding_following">በመከተል ላይ</string>
+    <string name="brink_onboarding_google">በGoogle ይቀጥሉ</string>
+    <string name="brink_onboarding_guest">እንደ እንግዳ ቀጥል።</string>
+    <string name="brink_onboarding_import_action">አስመጣ</string>
+    <string name="brink_onboarding_import_detail">ከPocket Casts የምትከተሏቸውን ፖድካስቶች አምጡ።</string>
+    <string name="brink_onboarding_import_progress">%1$d ከ %2$d ተረጋግጧል</string>
+    <string name="brink_onboarding_import_skip">ለአሁኑ ዝለል</string>
+    <string name="brink_onboarding_import_summary">%1$d ተከትሏል · %2$d አስቀድሞ ተከታትሏል · %3$d አይገኝም</string>
+    <string name="brink_onboarding_import_title">ትርኢቶችዎን ወደ Brink ያምጡ</string>
+    <string name="brink_onboarding_importing">ፖድካስቶችን በማስመጣት ላይ…</string>
+    <string name="brink_onboarding_intro_detail">Brink በተሻለ ሁኔታ እንዲያዳምጡ፣ አስፈላጊ ጊዜዎችን በማስታወሻ እንዲያድኑ እና በፍላጎቶችዎ ላይ በመመስረት ቀጥሎ ምን እንደሚጫወቱ ለማወቅ ይረዳዎታል።</string>
+    <string name="brink_onboarding_intro_title">ፖድካስቶች፣ ሁሉም በአንድ ቦታ።</string>
+    <string name="brink_onboarding_no_feeds_saved">አንዳንድ ፖድካስቶች ሊከተሏቸው አልቻሉም። እንደገና ይሞክሩ ወይም ሌሎች ትዕይንቶችን ይምረጡ።</string>
+    <string name="brink_onboarding_opml_card_detail">ከPocket Casts ወደ ውጭ የተላከ የደንበኝነት ምዝገባ ፋይል ይምረጡ።</string>
+    <string name="brink_onboarding_opml_help">OPML ፋይል እንዴት አገኛለሁ?</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML ፋይል የሚከተሏቸውን ትዕይንቶች ያመጣል። የተጫወቱት ክፍሎች እና የማዳመጥ ቦታዎች አይተላለፉም።</string>
+    <string name="brink_onboarding_opml_help_title">OPML ፋይል ወደ ውጪ ላክ</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">አስመጣ እና ወደ ውጪ ላክ OPML ንካ።</string>
+    <string name="brink_onboarding_pocket_profile">Pocket Casts ይክፈቱ እና መገለጫን ይንኩ።</string>
+    <string name="brink_onboarding_pocket_return">ወደ Brink ተመለስ እና አፕሎድ OPML ፋይልን ነካ።</string>
+    <string name="brink_onboarding_pocket_save">ፋይል አስቀምጥን ይምረጡ እና OPML ፋይሉን በመሳሪያዎ ላይ ያስቀምጡት።</string>
+    <string name="brink_onboarding_pocket_settings">የቅንብሮች ማርሹን መታ ያድርጉ።</string>
+    <string name="brink_onboarding_reading">የደንበኝነት ምዝገባዎችን በማንበብ ላይ…</string>
+    <string name="brink_onboarding_replay_detail">ፍላጎቶችዎን ይምረጡ እና የሚከተሏቸውን አዲስ ፖድካስቶች ያግኙ።</string>
+    <string name="brink_onboarding_results">የፍለጋ ውጤቶች</string>
+    <string name="brink_onboarding_retry">እንደገና ይሞክሩ</string>
+    <string name="brink_onboarding_return_to_picks">ወደ ፖድካስት ምርጫዎች ተመለስ</string>
+    <string name="brink_onboarding_review">የደንበኝነት ምዝገባዎችን ይገምግሙ</string>
+    <string name="brink_onboarding_saving">ምርጫዎችዎን በማስቀመጥ ላይ…</string>
+    <string name="brink_onboarding_screenshot_card_detail">ከእርስዎ Pocket Casts ቤተ-መጽሐፍት ቅጽበታዊ ገጽ እይታዎች ትርኢቶችን ያግኙ።</string>
+    <string name="brink_onboarding_screenshot_choose">ቅጽበታዊ ገጽ እይታዎችን ይምረጡ</string>
+    <string name="brink_onboarding_screenshot_choose_again">የተለያዩ ቅጽበታዊ ገጽ እይታዎችን ይምረጡ</string>
+    <string name="brink_onboarding_screenshot_heading">ከቅጽበታዊ ገጽ እይታዎች አስመጣ</string>
+    <string name="brink_onboarding_screenshot_instructions">የእርስዎን Pocket Casts ቤተ-መጽሐፍት ቅጽበታዊ ገጽ እይታዎችን ይምረጡ። Brink ሊያነባቸው የሚችሉትን የትዕይንት ርዕሶች ይመለከታል።</string>
+    <string name="brink_onboarding_screenshot_no_matches">ምንም ትዕይንቶች አልተዛመዱም። ሙሉ ትዕይንት ስሞች የሚታዩ ቅጽበታዊ ገጽ እይታዎችን ይሞክሩ።</string>
+    <string name="brink_onboarding_screenshot_read_as">አንብብ እንደ %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink እነዚያን ቅጽበታዊ ገጽ እይታዎች ማንበብ አልቻለም። የተለያዩ ምስሎችን ይምረጡ እና እንደገና ይሞክሩ።</string>
+    <string name="brink_onboarding_screenshot_review">ግጥሚያዎችን ይገምግሙ</string>
+    <string name="brink_onboarding_screenshot_review_detail">ሊከተሏቸው የሚፈልጓቸውን ትርኢቶች ይምረጡ።</string>
+    <string name="brink_onboarding_screenshot_scanning">የፖድካስት ስሞችን በመፈለግ ላይ…</string>
+    <string name="brink_onboarding_screenshot_tip_library">በ Pocket Casts፣ ፖድካስቶችን ይክፈቱ፣ ባለ ሶስት ነጥብ ሜኑ የሚለውን ይንኩ፣ ከዚያ በአቀማመጥ ስር ዝርዝርን ይምረጡ።</string>
+    <string name="brink_onboarding_screenshot_tip_names">የትዕይንት ስሞች ሙሉ በሙሉ እንዲታዩ ያቆዩ። እስከ 10 ቅጽበታዊ ገጽ እይታዎችን መምረጥ ይችላሉ።</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink በዚህ መሳሪያ ላይ ያሉትን ምስሎች ያነባል እና ለማውጫ ፍለጋው አይቀርም የማሳያ ስሞችን ይጠቀማል።</string>
+    <string name="brink_onboarding_screenshot_tip_review">ግጥሚያዎቹን ይገምግሙ እና የትኞቹን ትዕይንቶች እንደሚከተሉ ይምረጡ።</string>
+    <string name="brink_onboarding_screenshot_title">ቅጽበታዊ ገጽ እይታዎችን ይስቀሉ</string>
+    <string name="brink_onboarding_screenshot_unavailable">ፖድካስት ፍለጋ አይገኝም። እንደገና ይገናኙ እና እንደገና ይሞክሩ።</string>
+    <string name="brink_onboarding_search">ፖድካስቶችን ይፈልጉ</string>
+    <string name="brink_onboarding_search_empty">ምንም ፖድካስቶች አልተገኙም። ሌላ ፍለጋ ይሞክሩ።</string>
+    <string name="brink_onboarding_see_all">ሁሉንም ይመልከቱ</string>
+    <string name="brink_onboarding_setup">የእርስዎን ፖድካስቶች በማዘጋጀት ላይ</string>
+    <string name="brink_onboarding_signing_in">በመግባት ላይ…</string>
+    <string name="brink_onboarding_start">ማዳመጥ ጀምር</string>
+    <string name="brink_onboarding_suggestions">የሚከተሏቸውን ፖድካስቶች ይምረጡ</string>
+    <string name="brink_onboarding_suggestions_detail">ለመጀመር ጥቂት ትዕይንቶችን ይከተሉ። ምግብዎ በዙሪያቸው ይበቅላል.</string>
+    <string name="brink_onboarding_tap_to_continue">ለመቀጠል የትኛውም ቦታ ላይ መታ ያድርጉ</string>
+    <string name="brink_onboarding_top_chart">በ %1$s ውስጥ ከፍተኛ</string>
+    <string name="brink_onboarding_topics">የሚወዱትን ይምረጡ</string>
+    <string name="brink_onboarding_topics_detail">እርስዎን የሚመስሉ ርዕሶችን ይንኩ። Brink ሲያዳምጡ መማርን ይቀጥላል።</string>
+    <string name="brink_open_show">ትርኢት ክፈት</string>
+    <string name="brink_playback_audio">ፍጥነት እና ድምጽ</string>
+    <string name="brink_playback_autoplay">ከሚቀጥለው በኋላ መጫወቱን ይቀጥሉ</string>
+    <string name="brink_playback_custom_audio">ፍጥነት እና ድምጽ ያብጁ</string>
+    <string name="brink_playback_custom_skip">የመዝለል ቁልፎችን ያብጁ</string>
+    <string name="brink_playback_defaults_summary">የመተግበሪያውን ነባሪዎች በሚከተሉ ፖድካስቶች ጥቅም ላይ ይውላል።</string>
+    <string name="brink_playback_episode_boundaries">በእያንዳንዱ ክፍል ውስጥ</string>
+    <string name="brink_playback_interruptions">ማቋረጦች</string>
+    <string name="brink_playback_notifications">ማሳወቂያ ሲጫወት</string>
+    <string name="brink_playback_player_display">የተጫዋች ማሳያ</string>
+    <string name="brink_playback_podcast_scope">ይህ ፖድካስት</string>
+    <string name="brink_playback_resume">ለአፍታ ከቆመ በኋላ ወደ ኋላ መለስ</string>
+    <string name="brink_playback_resume_help">ለ 5 ደቂቃዎች ወይም ከዚያ በላይ ካቆሙ በኋላ ትንሽ ድምጽን እንደገና ያጫውቱ።</string>
+    <string name="brink_playback_resume_rewind">ከቆመበት ሲቀጥል ወደኋላ መመለስ</string>
+    <string name="brink_playback_seconds">%1$d ሰከንድ</string>
+    <string name="brink_playback_start_resume">መጀመር እና መቀጠል</string>
+    <string name="brink_playback_using_audio_defaults">የመተግበሪያውን ፍጥነት፣ ዝምታ መቁረጥ እና የድምጽ መጨመርን ይጠቀማል።</string>
+    <string name="brink_playback_using_skip_defaults">የመተግበሪያ ነባሪዎች፡ ወደ ኋላ %1$d ሰከንድ፣ ወደፊት %2$d ሰከንድ።</string>
+    <string name="brink_player_classic">ክላሲክ</string>
+    <string name="brink_player_classic_description">ተንሳፋፊ ሚኒ-ተጫዋች ከአሰሳ አሞሌው በላይ።</string>
+    <string name="brink_player_episode_notes">የትዕይንት ክፍል ማስታወሻዎች</string>
+    <string name="brink_player_episode_video">የትዕይንት ክፍል ቪዲዮ</string>
+    <string name="brink_player_move_earlier">ቀደም %1$s ይውሰዱ</string>
+    <string name="brink_player_move_later">በኋላ ውሰድ %1$s</string>
+    <string name="brink_player_move_to_top_of_more">%1$s ወደ ተጨማሪ አናት ይውሰዱ</string>
+    <string name="brink_player_position">የመልሶ ማጫወት አቀማመጥ</string>
+    <string name="brink_player_prioritize_more_actions">ለተጨማሪ ድርጊቶች ቅድሚያ ስጥ</string>
+    <string name="brink_player_prioritize_more_actions_hint">በመጀመሪያ ተጨማሪ ውስጥ የትኞቹ አቋራጮች እንደሚታዩ ይምረጡ።</string>
+    <string name="brink_player_speed_description">የመልሶ ማጫወት ፍጥነት፣ %1$s ጊዜ</string>
+    <string name="brink_player_strip">የተጫዋች ስትሪፕ</string>
+    <string name="brink_player_strip_description">የታመቀ የቁም አቀማመጥ ላይ ከአሰሳ አሞሌው በታች ተተክሏል።</string>
+    <string name="brink_podcast_settings_alerts">አዲስ የትዕይንት ክፍል ማንቂያዎች</string>
+    <string name="brink_podcast_settings_archive_rules">የትኞቹን ክፍሎች በማህደር ለማስቀመጥ</string>
+    <string name="brink_podcast_settings_archive_summary">የተጫወቱትን ወይም የቆዩ ክፍሎችን ደብቅ</string>
+    <string name="brink_podcast_settings_custom_list">የትዕይንት ክፍል ዝርዝርን አብጅ</string>
+    <string name="brink_podcast_settings_display_summary">ክፍሎችን ደርድር እና የቡድን</string>
+    <string name="brink_podcast_settings_downloads_summary">ራስ-ሰር ማውረዶች እና የትዕይንት ክፍሎች ገደቦች</string>
+    <string name="brink_podcast_settings_episode_list">የትዕይንት ክፍል ዝርዝር</string>
+    <string name="brink_podcast_settings_list_defaults">የመተግበሪያ ነባሪዎች፡ %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">የፖድካስት አቋራጭ ያክሉ</string>
+    <string name="brink_podcast_settings_pin_summary">ይህን ፖድካስት ከመነሻ ማያዎ ላይ ይክፈቱት።</string>
+    <string name="brink_podcast_settings_playback_summary">ፍጥነት፣ ድምጽ እና መዝለል</string>
+    <string name="brink_podcast_settings_playlists_summary">ይህን ፖድካስት በዘመናዊ አጫዋች ዝርዝሮች ውስጥ ያካትቱ</string>
+    <string name="brink_podcast_settings_priority">ለቤት ቅድሚያ ይስጡ</string>
+    <string name="brink_podcast_settings_queue_summary">ወደ ቀጣዩ አዳዲስ ክፍሎችን ያክሉ</string>
+    <string name="brink_podcast_settings_sort_group">መደርደር እና መቧደን</string>
+    <string name="brink_podcast_settings_title">የፖድካስት ቅንብሮች</string>
+    <string name="brink_preview_show">ቅድመ እይታ ትዕይንት</string>
+    <string name="brink_profile_choose_photo">ፎቶ ይምረጡ</string>
+    <string name="brink_profile_edit_photo">የመገለጫ ፎቶ ያርትዑ</string>
+    <string name="brink_profile_listened_for">ሰምተሃል</string>
+    <string name="brink_profile_photo_failed">የመገለጫ ፎቶዎ ሊቀመጥ አልቻለም። ከቤተ-መጽሐፍትህ ባለው ፎቶ እንደገና ሞክር።</string>
+    <string name="brink_profile_photo_picker_failed">ፎቶ መራጩ መክፈት አልቻለም። እንደገና ይሞክሩ።</string>
+    <string name="brink_profile_remove_photo">ፎቶ አስወግድ</string>
+    <string name="brink_profile_system_notifications">የስርዓት ማሳወቂያዎች</string>
+    <string name="brink_profile_theme">ብርሃን እና ጨለማ ሁነታ</string>
+    <string name="brink_profile_view_stats">የማዳመጥ ስታቲስቲክስን ይመልከቱ</string>
+    <string name="brink_publisher_ad_skip">በአታሚ ምልክት የተደረገበትን ማስታወቂያ ዝለል</string>
+    <string name="brink_publisher_ad_undo">የማስታወቂያ መዝለልን ቀልብስ</string>
+    <string name="brink_queue_hide_search">ፍለጋን ደብቅ</string>
+    <string name="brink_queue_history_add_missing">የጎደሉ ክፍሎችን ያክሉ</string>
+    <string name="brink_queue_history_replace">በቀጣይ ተካ</string>
+    <string name="brink_queue_history_replace_description">የተቀመጡ ክፍሎች የተጠባባቂ ክፍሎችን ይተካሉ። የእርስዎ የመጫወቻ ክፍል ባለበት ይቆያል።</string>
+    <string name="brink_queue_history_replace_title">የሚቀጥለው ወረፋዎ ይተካ?</string>
+    <string name="brink_queue_open_inbox">የገቢ መልእክት ሳጥን ክፈት</string>
+    <string name="brink_queue_play_time">አጫውት · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s ቀርቷል።</string>
+    <string name="brink_queue_search">ቀጥሎ ይፈልጉ</string>
+    <string name="brink_queue_search_count">%1$d ከ %2$d ክፍሎች ተዛማጅ</string>
+    <string name="brink_queue_search_failed">ቀጣይ ሊፈለግ አልቻለም</string>
+    <string name="brink_queue_search_hint">አሳይ፣ ክፍል ወይም ማስታወሻ</string>
+    <string name="brink_queue_searching">ቀጣይ ፍለጋ…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s ይታወቃል</string>
+    <string name="brink_queue_time_left">%1$s · %2$s ቀርቷል።</string>
+    <string name="brink_search_bookmarks">ዕልባቶችን ፈልግ</string>
+    <string name="brink_search_collection">ክፍሎችን ይፈልጉ</string>
+    <string name="brink_search_downloads">ውርዶችን ይፈልጉ</string>
+    <string name="brink_search_languages">ቋንቋዎችን ይፈልጉ</string>
+    <string name="brink_search_settings">የፍለጋ ቅንብሮች</string>
+    <string name="brink_select_shown">የሚታየውን ይምረጡ</string>
+    <string name="brink_settings_home_sections">የቤት ክፍሎች</string>
+    <string name="brink_settings_update_preferences">ምርጫዎችን አዘምን</string>
+    <string name="brink_show_listened">%1$s ከ %2$s አዳምጧል</string>
+    <string name="brink_show_listened_unknown_duration">%1$s አዳምጧል</string>
+    <string name="brink_sleep_timer_notification">Brink የእንቅልፍ ሰዓት ቆጣሪ</string>
+    <string name="brink_sleep_timer_remaining">የቀረው ጊዜ</string>
+    <string name="brink_stats_all_time">ሁል ጊዜ</string>
+    <string name="brink_stats_load_failed">የማዳመጥ ስታቲስቲክስ መጫን አልቻለም።</string>
+    <string name="brink_stats_since">ከ %1$s ጀምሮ</string>
+    <string name="brink_stats_this_year">በዚህ አመት</string>
+    <string name="brink_strip_loading">መልሶ ማጫወትን በመጫን ላይ</string>
+    <string name="brink_strip_more_actions">ተጨማሪ የመልሶ ማጫወት ድርጊቶች</string>
+    <string name="brink_strip_open_player">ክፍት ተጫዋች ለ %1$s</string>
+    <string name="brink_strip_skip_back">ተመለስ %1$d ሰከንዶች</string>
+    <string name="brink_strip_skip_forward">ወደፊት %1$d ሰከንዶች</string>
+    <string name="brink_strip_timer_off">የሰዓት ቆጣሪ ጠፍቷል</string>
+    <string name="brink_strip_timer_on">ሰዓት ቆጣሪ በርቷል።</string>
+    <string name="brink_sync_checking">ቤተ-መጽሐፍትዎን Google Drive በመፈተሽ ላይ…</string>
+    <string name="brink_sync_continue_offline">ማመሳሰል በመጠባበቅ ላይ እያለ ይቀጥሉ</string>
+    <string name="brink_sync_failed">ጉግል ማመሳሰል መጨረስ አልቻለም። በዚህ ስልክ ላይ የአካባቢዎ ቤተ-መጽሐፍት ተቀምጧል።</string>
+    <string name="brink_sync_no_backup">በዚህ ጉግል መለያ ውስጥ እስካሁን ምንም የተቀመጠ ቤተ-መጽሐፍት የለም።</string>
+    <string name="brink_sync_now">አሁን አስምር</string>
+    <string name="brink_sync_off">የጎግል ቤተ መጻሕፍት ማመሳሰል ጠፍቷል</string>
+    <string name="brink_sync_reconnect">ጉግል ማመሳሰልን ለመቀጠል እንደገና ይግቡ</string>
+    <string name="brink_sync_restored">ቤተ-መጽሐፍት ከ Google Drive ተመልሷል</string>
+    <string name="brink_sync_saved">ቤተ-መጽሐፍት ተመሳስሏል።</string>
+    <string name="brink_sync_title">ጎግል ቤተ መጻሕፍት ማመሳሰል</string>
+    <string name="brink_sync_waiting">ለማመሳሰል በመጠባበቅ ላይ ያሉ ለውጦች አሉ።</string>
+    <string name="brink_sync_wifi">Wi-Fi ቤተ መፃህፍትህን እስክታመሳሰል ድረስ በመጠበቅ ላይ</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">ከ 30 ቀናት በፊት</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">የራስዎ ስብስብ</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink ፖድካስቶችን ሲፈትሽ ጸጥ ያለ ማስታወቂያ። እንዲፈቀድ ማሳወቂያዎችን ይፈልጋል።</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">ትዕይንት በአንድ አቃፊ ውስጥ ሊሆን ይችላል.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">ስለ</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">በተጫዋቹ ቀሪ ጊዜ የመልሶ ማጫወት ፍጥነት መለያ</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">ድርጊቶች</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">ወደ ትክክለኛው የጊዜ ማህተም ለመመለስ ወይም ማስታወሻ ለማስቀመጥ ዕልባት ያክሉ።</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">ከነሱ ምናሌዎች ወደ ላይ ወደ ላይ ክፍሎችን ያክሉ።</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">ከተመረጡት ፖድካስቶች የወደፊት ልቀቶችን ያክሉ። ህግን ሲያነቁ ነባር ክፍሎች አይታከሉም።</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">ወደ ላይ የሚመጡ ፋይሎችን ወደ ላይ ያክሉ</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">አዳዲስ ክፍሎችን ያክሉ</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">የመልሶ ማጫወት መቆጣጠሪያዎችን እና ቀጥታ መንገዶችን ወደ ቤተ-መጽሐፍትዎ ያክሉ።</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">ትዕይንት ወደ መነሻ ማያ ገጽ ያክሉ</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">ወደ ቀጣዩ መጨረሻ ያክሉ</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">ወደ አጫዋች ዝርዝር ያክሉ</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">ወደ ወረፋ ጨምር</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">የቀረውን ጊዜ አስተካክል</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">የላቀ</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">ከ 24 ሰዓታት በኋላ. በእጅ ቅጂዎች፣ መውደዶች፣ ዕልባቶችን እና ወደ ላይ ያስቀምጣል።</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">ከ 24 ሰዓታት በኋላ. በእጅ የሚወርዱ፣ መውደዶችን፣ ዕልባቶችን እና ክፍሎችን ወደ ላይ ያቆያል።</string>
+    <string name="brink_ui_all_a52ace" formatted="false">ሁሉም</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">ሁሉም የተከተሉት ትዕይንቶች</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">ሁሉም ፖድካስቶች</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">ራስ-ሰር ማህደር የወደዷቸውን ክፍሎች እንዲያካትት ይፍቀዱ</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">የበስተጀርባ ማውረድ ደንቦችን ፍቀድ</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">ቀድሞውኑ Brink ተጠቅመዋል? ቤተ-መጽሐፍትዎን ወደነበረበት ይመልሱ</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">እንዲሁም ነባሪ ሲቀይሩ ብጁ የትዕይንት ክፍል ቅንብሮችን ዳግም ያስጀምሩ</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">ሁልጊዜ ቀጣይ በጨለማ ቀለሞች አሳይ</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">ባዶ ምርጫ ሁሉንም የተከተሉትን ትርኢቶች ያካትታል።</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">በዚህ ስልክ ላይ አማራጭ አስታዋሽ; ማቅረቡ በ Android የባትሪ መቆጣጠሪያዎች ሊዘገይ ይችላል።</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">ማንኛውም አቃፊ</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">መተግበሪያ</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">የመተግበሪያ አዶ</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">የመተግበሪያ ቋንቋ</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">የመተግበሪያ ሥሪት፣ መሣሪያ፣ ቅንብሮች እና የቅርብ ጊዜ የመተግበሪያ ምዝግብ ማስታወሻ። ምንም ፖድካስቶች ወይም የማዳመጥ ታሪክ የሉም።</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">መልክ</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">ያለ ብጁ ቅንጅቶች በፖድካስቶች ላይ ተተግብሯል።</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">በራስ ሰር ማውረዶች ላይ ተፈጻሚ ይሆናል።</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">ለአዲስ በእጅ ማውረዶች ተፈጻሚ ይሆናል።</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">የሚዲያ ማስታወቂያ፣ መቆለፊያ ማያ እና Android Auto ተፈጻሚ ይሆናል።</string>
+    <string name="brink_ui_apply_31e392" formatted="false">ያመልክቱ</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">ለውጦችን ይተግብሩ</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">ለነባር ፖድካስቶች ያመልክቱ</string>
+    <string name="brink_ui_archive_534112" formatted="false">ማህደር…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">ማህደር</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">ሁሉንም የተጫወቱትን ክፍሎች በማህደር ያስቀምጡ…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">ማህደር እና ማቆየት።</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">ክፍል በማህደር ይቀመጥ?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">ማህደር ክፍሎችን ይደብቃል እና ከመስመር ውጭ ቅጂዎችን ያስወግዳል። የማዳመጥ ታሪክ እና የተቀመጡ አፍታዎች ይቆያሉ።</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">የቦዘኑ ክፍሎችን በማህደር ያስቀምጡ</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">የተጫወቱትን ክፍሎች በማህደር ያስቀምጡ</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">በማህደር የተቀመጡ ክፍሎች ከምግብዎ ተደብቀዋል። ከመስመር ውጭ ቅጂዎች እና በመጠባበቅ ላይ ያሉ የወረፋ ግቤቶች ይወገዳሉ; የማዳመጥ ታሪክ፣ መውደዶች እና ዕልባቶች እንደተቀመጡ ይቆያሉ።</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">የመጫወቻውን ክፍል በማህደር ያስቀምጣል እና ቀጣዩን ይጫወታል</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">ብጁ ትዕዛዝ አደራደር…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">የጥበብ ስራ እና መልሶ ማጫወት መቆጣጠሪያዎች</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">በመቆለፊያ ማያ ገጽ ላይ የጥበብ ስራ</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">ያልወረደ የትዕይንት ክፍል ከማጫወትዎ በፊት ይጠይቁ</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">ኦዲዮ እና ቪዲዮ ቅንጥቦች በዚህ ስልክ ላይ የተሰሩ ናቸው እና ለተለቀቁ ክፍሎች ትንሽ ጊዜ ሊወስዱ ይችላሉ።</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">የድምጽ ውጤቶች</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">በመጨረሻዎቹ አምስት ሰከንዶች ውስጥ ኦዲዮው በቀስታ ይጠፋል።</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">ራስ-አክል ገደብ</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">ራስ-ሰር መዝገብ ቤት</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">ራስ-ሰር ማውረድ</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">አውቶማቲክ ማህደር የአሁኑን ክፍል፣ ወደላይ እና ዕልባቶች ያስቀምጣል። ወደነበሩበት የተመለሱ ክፍሎች ከክፍል ገደቡ የተጠበቁ ናቸው።</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">አውቶማቲክ ምትኬዎች የማይለካ ግንኙነት ይጠቀማሉ</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">ራስ-ሰር ምትኬዎች ይቆማሉ። አሁን ያሉት የደመና ምትኬዎችዎ እና የአካባቢ ቤተ-መጽሐፍት ይቀመጣሉ።</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">በራስሰር የማውረድ ገደብ በእያንዳንዱ ትርኢት</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">ራስ-ሰር ውርዶች</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">በWi-Fi ብቻ በራስ-ሰር የሚወርዱ</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">ራስ-ሰር የDrive ምትኬዎች በዚህ ስልክ ላይ ይቆማሉ። እዚህ ያለው ቤተ-መጽሐፍትዎ እና በGoogle Drive ውስጥ ያሉ ምትኬዎችዎ ተቀምጠዋል።</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">ራስ-ሰር አጫዋች ዝርዝር ውርዶች</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">ራስ-ሰር የወረፋ ቅንብሮች ሊጫኑ አልቻሉም።</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">አውቶማቲክ ደንቦች የአሁኑን ክፍል፣ ቀጣይ እና ዕልባቶችን ያስቀምጣሉ። ከላይ ካልነቃ በስተቀር የተወደዱ ክፍሎች ይቀመጣሉ። ከማህደር መውጣት እንደገና ሳይወርድ ታይነትን ያድሳል።</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">ራስ-ሰር ቀጣይ</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">ቀጣይ ፖድካስቶች በራስ ሰር ወደላይ</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">ራስ-ሰር ስራ በቂ ባትሪ እና ማከማቻ ይጠብቃል. Android ሊያዘገየው ይችላል። የዥረት መሸጎጫ ጊዜያዊ ነው; ለተቀመጠ ከመስመር ውጭ ቅጂ ማውረድን ተጠቀም።</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">ከክፍሎቹ ውስጥ አንዱን ሲጫወቱ ፖድካስትን በራስ-ሰር ይከተሉ</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">ራስ-አጫውት።</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">ከሚከተሏቸው ትዕይንቶች የሚገኙ ልቀቶች።</string>
+    <string name="brink_ui_back_76900f" formatted="false">ተመለስ</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">ወደ ተጫዋች ተመለስ</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">ወደ አጫዋች ዝርዝሮች ተመለስ</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">ወደ ወረፋ ታሪክ ተመለስ</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">ወደ ቅንብሮች ተመለስ</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">ወደ ቅንብሮች ተመለስ</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">እንኳን ደህና መጣህ</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">በራስ-ሰር ምትኬ ያስቀምጡ</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">አሁን ምትኬ ያስቀምጡ</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">ባጆች</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">የመኝታ ጊዜ</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">ቤተ-መጽሐፍትዎ እየተጫነ ወይም ወደነበረበት በሚመለስበት ጊዜ የመኝታ ሰዓት መቆጣጠሪያዎች አይገኙም።</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">የዕልባት ማረጋገጫ ድምጽ</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">የዕልባት ማስታወሻ</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">ዕልባቶች</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink እያንዳንዱን የተቀመጠ ክፍል እንደገና ወደ አዲሱ ቦታ አውርዶ የድሮውን ቅጂ ያስወግዳል። የትዕይንት ክፍሎች አዲሱ ቅጂቸው እስኪጠናቀቅ ድረስ ይለቀቃሉ።</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink ለ Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink ምንም መለያዎች፣ ማስታወቂያዎች፣ ትንታኔዎች ወይም ክትትል የሉትም። የእርስዎ ቤተ-መጽሐፍት፣ የማዳመጥ ታሪክ እና ስታቲስቲክስ በዚህ ስልክ ላይ ይቆያሉ፤</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink ጥቁር, ነጭ እና ግራጫ ይቆያል; የጥበብ ስራ ቀለሙን ያቀርባል.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink ድር ጣቢያ</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">በዥረት ላይ እያለ ሙሉውን ክፍል መሸጎጫ</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">ሰርዝ</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">የትዕይንት ክፍል ሰርዝ</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">መግለጫ ጽሑፍ (አማራጭ)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">የካርድ እና የቪዲዮ ቅርጸት</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">ካርድ፣ QR ወይም ቅንጥብ</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">ሰዓት ቆጣሪ ይቀይሩ</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">በዚህ ፖድካስት ላይ ለውጦች ተፈጻሚ ይሆናሉ</string>
+    <string name="brink_ui_chapters_983137" formatted="false">ምዕራፎች</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">ለማንቂያዎች፣ ለቀጣይ አውቶማቲክ እና ለማውረድ አዳዲስ ክፍሎችን ይመልከቱ። ትርኢት መክፈት ሁልጊዜ ያድሳል።</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android ምትኬን ይምረጡ</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">ከቤተ-መጽሐፍት ስብስብ ይምረጡ።</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">አዲስ የሚቆይበትን ጊዜ ወይም የሚያበቃበትን ጊዜ ይምረጡ</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">ቅድመ ዝግጅት ይምረጡ ወይም ብጁ ቆጠራ ያዘጋጁ።</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">አቃፊ ይምረጡ</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">የመኝታ ጊዜ እንዴት እንደገና እንደሚጀመር ይምረጡ።</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">ተጫዋቹ ምን ያህል ወደ ኋላ እና ወደ ፊት እንደሚዘል ይምረጡ።</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">ለዚህ ፖድካስት ክፍተቶችን ይምረጡ</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML ፋይልን ይምረጡ</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">ፖድካስቶችን ይምረጡ</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">አቋራጮችን እና ቅደም ተከተላቸውን ይምረጡ። ሌሎች ደግሞ More ስር ይቆያሉ።</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">ትርኢቶችን ይምረጡ</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">ከትዕይንት ቅንጅቶቻቸው ውስጥ ትዕይንቶችን ይምረጡ። ይህ ገደብ ሲቀየር ነባር ውርዶች ይቀመጣሉ።</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">ዋናውን የረድፍ ቁልፍ እና የመጀመሪያውን የወረፋ ማንሸራተት ይምረጡ። ግልጽ ጨዋታ እና የወረፋ እርምጃዎች ተጨማሪ ውስጥ ይቀራሉ።</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">በAndroid ቅንብሮች ውስጥ አዲሱን ክፍል ድምጽ እና ንዝረት ይምረጡ</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">ግኝቶችን ለግል ለማበጀት ርዕሶችን ይምረጡ</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">እስከ 100 ፖድካስቶችን ይምረጡ። ተቀባዮች ይህን OPML ፋይል ማስመጣት ይችላሉ; የምግብ አገናኞችን እና የማዳመጥ ታሪክ የለውም.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">በአዲስ የትዕይንት ክፍል ማሳወቂያዎች ላይ እስከ ሶስት አዝራሮችን ይምረጡ።</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">ከዚህ ፖድካስት የወደፊት ልቀቶች የት እንደሚገኙ ይምረጡ።</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">የትኛዎቹ ብልጥ አጫዋች ዝርዝሮች ከዚህ ትዕይንት ክፍሎችን እንደሚያካትቱ ይምረጡ።</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">የተጫወቱ አውቶማቲክ ውርዶችን አጽዳ</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">ግልጽ</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">ሁሉንም አጽዳ</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">የጥበብ ስራ መሸጎጫ አጽዳ</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">የዕልባት ፍለጋን አጽዳ</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">ታሪክ አጽዳ</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">የወረፋ ታሪክን አጽዳ</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">የወረፋ ታሪክ ይጽዳ?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">የቅርብ ጊዜ ፍለጋዎች ይጽዱ?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">ፍለጋን አጽዳ</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">የዥረት መሸጎጫ ያጽዱ</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">ግልባጭ ፍለጋን አጽዳ</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">ቀጣይ አጽዳ</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">በቀጣይ ይጸዳል?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">ዕልባቶችን ዝጋ</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">ተጫዋች ዝጋ</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">ፍለጋን ዝጋ</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">ምርጫን ዝጋ</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">የማሳያ ዕልባቶችን ዝጋ</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">ቀለም</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">የታመቀ የተጫዋች መግብር</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">አገናኝ Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">ቀጥል</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">ማዳመጥዎን ይቀጥሉ</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">የአሁኑን ክፍልዎን ይቀጥሉ</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">ቀጣይነት ያለው መልሶ ማጫወት</string>
+    <string name="brink_ui_create_475949" formatted="false">ፍጠር</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">መጀመሪያ በቤተ-መጽሐፍት ውስጥ አቃፊ ይፍጠሩ።</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">መጀመሪያ በቤተ-መጽሐፍት ውስጥ በእጅ አጫዋች ዝርዝር ይፍጠሩ።</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">ይፍጠሩ እና ይጨምሩ</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">ቅንጥብ ይፍጠሩ</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">የአሁኑ ምዕራፍ</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">የአሁኑ ክፍል</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">የአሁኑ ጊዜ ቆጣሪ</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">ብጁ የሚዲያ እርምጃዎች</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">ብጁ ትዕዛዝ</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">ብጁ መልሶ ማጫወት</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">ብጁ የመዝለል ክፍተቶች</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">ዕለታዊ ማዳመጥ አስታዋሽ</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">ከተቀየረ ከ15 ደቂቃዎች በኋላ፣ እና በየቀኑ፣ Android የጀርባ ስራን ሲፈቅድ</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">ቀጥሎ ጨለማ</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">የውሂብ አጠቃቀም</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">ውርዶችን በማዳመጥ ሁኔታ ሰርዝ</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">የሆኑ ውርዶችን ሰርዝ</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">ሰርዝ</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">ከተጫወቱ በኋላ ፋይሎችን ይሰርዙ</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">አቃፊ ሰርዝ</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">ይህ ፋይል ይሰረዝ?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">የመሣሪያ ቋንቋ</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">ግንኙነት አቋርጥ</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">ግንኙነት አቋርጥ Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">ግንኙነት አቋርጥ Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">ክልልን ያግኙ እና ይፈልጉ</string>
+    <string name="brink_ui_display_34e108" formatted="false">ማሳያ</string>
+    <string name="brink_ui_done_11a676" formatted="false">ተከናውኗል</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">ሁሉንም አውርድ…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">አውርድ</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">ሲከተሉ የቅርብ ጊዜውን ክፍል ያውርዱ</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">የማውረድ ገደብ</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">አዳዲስ ክፍሎችን ያውርዱ</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">አሁን አውርድ · የተንቀሳቃሽ ስልክ ውሂብ ፍቀድ</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">አጫዋች ዝርዝሮችን በራስ-ሰር ያውርዱ</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">ፖድካስት እና የትዕይንት ክፍል የስነ ጥበብ ስራዎችን እንደገና ያውርዱ</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">ቀጣይን በራስ ሰር ያውርዱ</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">ወደላይ አውርድ ቀጣይ</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">ሲከተሉ ያውርዱ</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">ውርዶች</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">በተንቀሳቃሽ ስልክ ውሂብ ላይ ውርዶች</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">የውርዶች አቋራጭ</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">ቆይታ</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">የቆይታ ጊዜ ትዕዛዞች መለያ አስቀድሞ ለተደመጠ ጊዜ።</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">ስም አርትዕ</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">መልሶ ማጫወትን ጨርስ</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">የትዕይንት ክፍል ድርጊቶች</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">የትዕይንት ክፍል እና የምዕራፍ መጨረሻዎች</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">የትዕይንት ክፍል ዝርዝሮች</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">የትዕይንት ክፍል ገደብ</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">የትዕይንት ክፍል አገናኝ</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">የትዕይንት ክፍል ዝርዝሮች</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">የትዕይንት ክፍል ማስታወሻዎች</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">የትዕይንት ክፍል ማስታወሻዎች ሊጫኑ አልቻሉም። የተቀመጠ ቤተ-መጽሐፍትህ አልተለወጠም።</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">የትዕይንት ረድፍ አዝራር</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">ክፍል አይገኝም</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">ክፍል በዚህ ቤተ-መጽሐፍት ውስጥ የለም። የእርስዎ የጊዜ ማህተም እና ማስታወሻ ተቀምጧል።</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">ክፍሎች</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">የሁሉም ፖድካስቶች ክፍሎች</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">የእርስዎ ቤተ-መጽሐፍት ሲቀየር የትዕይንት ክፍሎች በራስ-ሰር ይዘምናሉ።</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">አንድ ክፍል ሲመርጡ ማጫወቻውን ያስፋፉ</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">ወደ ውጪ መላክ እና ምትኬ</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">የምትኬ ፋይልን ወደ ውጪ ላክ</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">ግብረ መልስ</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">ምርጫዎችን፣ መልሶ ማጫወትን እና የተቀመጡ አፍታዎችን ይሰማዎት</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">የፋይል ፍተሻ</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">የተከተለ ፖድካስት ያግኙ</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">የተጠናቀቁ ፋይሎችን ያግኙ እና ከመስመር ውጭ አገናኞችን ወደነበሩበት ይመልሱ</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">በግልባጭ ውስጥ ይፈልጉ</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">ፖድካስቶችን ያግኙ</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">የተጠናቀቁ ፖድካስት ፋይሎችን ያገኛል እና ከመስመር ውጭ አገናኞቻቸውን ወደነበረበት ይመልሳል። ኦዲዮ በዚህ መሳሪያ ላይ ተቀምጧል; ምንም ነገር አይወርድም ወይም አይሰረዝም.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">ይህንን ክፍል ጨርሰው ቀጣዩን በሚቀጥለው ላይ አጫውት።</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">ውርዶችን አስተካክል።</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">የአቃፊ ስም</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">አቃፊዎች</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">ተከተል</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">በገቢ መልዕክት ሳጥንህ ውስጥ የሚለቀቀውን ለማየት ፖድካስት ተከተል።</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">ወደዚህ አቃፊ ለማከል ትዕይንቱን ይከተሉ።</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS ምግብን ተከተል</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">ወደ ውጭ በተላከ የደንበኝነት ምዝገባ ፋይል ውስጥ ያለውን እያንዳንዱን ፖድካስት ይከተሉ</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">መልሶ ማጫወትን ተከተል</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">የሚጫወቱትን ትርኢቶች ይከተሉ</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">የሚከተሏቸው ትዕይንቶች፣ መውደዶች፣ ቀጣይ፣ አጫዋች ዝርዝሮች፣ ዕልባቶች፣ የማዳመጥ ሂደት፣ መገለጫ እና ምርጫዎች። የድምጽ ማውረዶች እና ከውጪ የሚመጡ የድምጽ ፋይሎች በስልክዎ ላይ ይቆያሉ። ምትኬዎች በእርስዎ Google Drive ውስጥ ያሉ የግል መተግበሪያ ውሂብ ናቸው። ከ iCloud ጋር አይመሳሰሉም ወይም በመሳሪያዎች መካከል ለውጦችን አያዋህዱም.</string>
+    <string name="brink_ui_following_344b42" formatted="false">በመከተል ላይ</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">ይህ ትዕይንት ክፍል ሲለቅ ማንቂያ ያግኙ</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">ለማሳየት ይሂዱ</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive መጠባበቂያዎች እና ተንቀሳቃሽ የመልሶ ማግኛ ፋይሎች</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">የቡድን ክፍሎች</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">በቡድን ያልተመዘገቡ ምድብ የሚያጋሩ ትዕይንቶች። አቃፊ እስኪፈጥሩ ድረስ ምንም ነገር አይቀየርም።</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">መመሪያዎች እና የእውቂያ ዝርዝሮች</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">ሃፕቲክ ግብረመልስ</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">ችግር እያጋጠመዎት ነው?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">የጆሮ ማዳመጫ መቆጣጠሪያዎች</string>
+    <string name="brink_ui_help_b79cac" formatted="false">እገዛ</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">በድሩ ላይ እገዛ</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">ባለበት ሲቆም ማሳወቂያን ደብቅ</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">የተመረጡ ክፍሎችን ደብቅ፣ ከመስመር ውጭ ቅጂዎቻቸውን አስወግድ እና ወደላይ አስወግዳቸው። የአሁኑ ክፍል ተቀምጧል። መውደዶች፣ ዕልባቶች እና የማዳመጥ ታሪክ እንደተቀመጡ ይቆያሉ። ከማህደር ማውጣት እንደገና አይወርድም።</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">ይህን ክፍል ደብቅ እና ማውረዱን እና ወደ ቀጣዩ ግቤት በመጠባበቅ ላይ ያለውን አስወግድ። የማዳመጥ ሁኔታ፣ መውደዶች እና ዕልባቶች እንደተቀመጡ ይቆያሉ። የአሁኑ ክፍል ተቀምጧል።</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">ይህን የትዕይንት ክፍል ደብቅ፣ ከመስመር ውጭ ቅጂውን አስወግድ እና ወደላይ አስወግደው። የአሁኑ ክፍል ተቀምጧል። መውደዶች፣ ዕልባቶች እና የማዳመጥ ታሪክ እንደተቀመጡ ይቆያሉ።</string>
+    <string name="brink_ui_history_0e7696" formatted="false">ታሪክ</string>
+    <string name="brink_ui_home_3a7869" formatted="false">ቤት</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">የመነሻ ማያ ገጽ</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brink የእርስዎን መረጃ እንዴት እንደሚይዝ</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">አስመጣ</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">ኦዲዮ አስመጣ</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">ከሌላ መተግበሪያ አስመጣ</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">አስመጣ OPML ፋይል</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">አስመጣ OPML ከአገናኝ</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">የፖድካስት ዝርዝር አስመጣ</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">ፖድካስቶችን አስመጣ</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">በሂደት ላይ</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">በማህደር የተቀመጡ ክፍሎችን ያካትቱ</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">በእያንዳንዱ ትዕይንት የትዕይንት ክፍል ዝርዝር ውስጥ በነባሪ የተቀመጡ ክፍሎችን ያካትቱ</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">የተወደዱ ክፍሎችን ያካትቱ</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">በAndroid Auto ወይም በአውቶሞቲቭ ውስጥ የትዕይንት ክፍሎችን ሲያስሱ የተጫወቱትን ክፍሎች ያካትቱ</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">ነባሪውን የመደርደር ቅደም ተከተል እና መቧደን ይውረስ</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">ብልህ መልሶ ማጫወት እንደገና መጀመር</string>
+    <string name="brink_ui_interests_756aae" formatted="false">ፍላጎቶች</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">መግቢያ፣ ውጪ እና ከቆመበት ቀጥል</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">የአሁኑን ክፍል ቅጂ እና ቀጣይ እንደ አጫዋች ዝርዝር ያስቀምጡ። ወደላይ ቀጥሎ ራሱ አይለወጥም።</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">የፋይል ቅጂ ያስቀምጡ</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">የቅርብ ጊዜ ክፍሎችን አቆይ</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">ስክሪን ነቅቶ ይያዙ</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">የዚህን ክፍል የማዳመጥ ቦታ አቆይ</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">ይህን አፍታ አቆይ</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">ቤተ-መጽሐፍትዎን ከእርስዎ ጋር ያስቀምጡ</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">ያለፉት 30 ቀናት</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">የመጨረሻው የተሳካ ምትኬ</string>
+    <string name="brink_ui_layout_a51190" formatted="false">አቀማመጥ</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">በGoogle Play ላይ ግምገማ ይተዉ</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">አንድ ሰው ይህን ክፍል እንዲቃኝ ይፍቀዱለት</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">የቤተ-መጽሐፍት ምትኬ</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">ቤተ መፃህፍት</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">በBrink ውስጥ የተካተቱ የክፍት ምንጭ ሶፍትዌር ፈቃዶች እና ማስታወቂያዎች። የተካተቱት የምንጭ ፋይሎች ከዚህ በታች ይገኛሉ።</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">ፍቃዶች ​​እና ምንጭ ምስጋናዎች</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">እንደተመረጠ</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">የተወደዱ ክፍሎች ብቻ</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">በእያንዳንዱ ትርኢት ይገድቡ</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">የዝርዝር ስም</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">ጥቂት ክፍሎችን ያዳምጡ እና ዋና ትርኢቶችዎ እዚህ ይታያሉ።</string>
+    <string name="brink_ui_listened_320591" formatted="false">ተደምጧል</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">የማዳመጥ አስታዋሽ ጊዜ</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">የማዳመጥ ጊዜ የዚህን ስልክ የማዳመጥ ታሪክ ያካትታል። የተቀመጠበት ጊዜ ስታቲስቲክስ ከጀመረበት ጊዜ ጀምሮ ይቆጠራል። ስታቲስቲክስ የመጠባበቂያዎች አካል አይደሉም።</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">የማዳመጥ ድምር፣ ጊዜ ተቀምጧል እና የእርስዎ አመታዊ ድጋሚ ከዜሮ እንደገና ይጀምራል። የማዳመጥ ታሪክ ተቀምጧል።</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">ተጨማሪ ፖድካስቶችን ጫን</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">ምዕራፎችን በመጫን ላይ…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">የአሳታሚ ግልባጭ በመጫን ላይ…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">አጫዋች ዝርዝር በእጅ ይስሩ ወይም አንዱን ለማዘመን ደንቦችን ይጠቀሙ።</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">ጸጥ ያሉ ድምፆችን ለመስማት ቀላል ያድርጉት</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">ጸጥ ያሉ ድምፆችን ለመስማት ቀላል ያድርጉት</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">ውርዶችን አስተዳድር</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">በእጅ ማጽዳት</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">በእጅ የሚወርዱ ከላይ ያለውን የሞባይል ዳታ ቅንብር ይጠቀማሉ</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">በእጅ ማውረዶች በማከማቻ እና በውሂብ አጠቃቀም ውስጥ የሞባይል-ውሂብ ቅንብርን ይጠቀማሉ</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">እንደተጫወተ ምልክት አድርግበት</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">ማርክ ተጫውቷል።</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">እንዳልተጫወተ ​​ምልክት አድርግበት</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">ከፍተኛ ደቂቃዎች</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">የሚዲያ እርምጃ ቅደም ተከተል</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">ደቂቃዎች</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">ተጨማሪ ድርጊቶች</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">ተጨማሪ</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">ለትዕይንት ክፍል መረጃ ተጨማሪ ቦታ</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">አብዛኛዎቹ የፖድካስት መተግበሪያዎች እርስዎ የሚከተሏቸውን ትዕይንቶች የሚዘረዝር OPML ፋይል ወደ ውጭ መላክ ይችላሉ። Brink በውስጡ ያለውን እያንዳንዱን ትርኢት ይከተላል።</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">አንቀሳቅስ</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">ቀደም ተንቀሳቀስ</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">ነባር ውርዶችን አንቀሳቅስ</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">በኋላ ይውሰዱ</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">ማንቀሳቀስ ወደ ላይ ወይም ወደ ታች ያሳያል። አዲስ ትርኢቶች መጨረሻውን ይቀላቀላሉ.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">ትዕይንት እዚህ ማንቀሳቀስ ከቀዳሚው አቃፊ ያስወግደዋል።</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">ስም</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">ቤተኛ ቁሳቁስ 3 ገላጭ · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">አዲስ የትዕይንት ክፍል ድርጊቶች</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">አዲስ ክፍሎች</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">አዲስ አቃፊ</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">አዲስ አጫዋች ዝርዝር</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">አዲስ የተለቀቁ</string>
+    <string name="brink_ui_newer_718c45" formatted="false">አዲስ</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">አዲስ የመጣ ኦዲዮ የወረፋህን መጨረሻ ተቀላቅሏል።</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">ዜና እና እገዛ</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">ቀጣይ አዝራር</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">ቀጣይ ክፍል</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">ምንም ምዕራፎች አልተሰጡም።</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">ምንም ክፍሎች አይዛመዱም።</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">ምንም ተዛማጅ ዕልባቶች የሉም</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">የሚዛመድ ጽሑፍ የለም።</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">ምንም የአሳታሚ ግልባጭ የለም።</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">እስካሁን ምንም የወረፋ ለውጦች አልተቀመጡም።</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">ምንም የሚነበብ ግልባጭ የለም።</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">ምንም ውጤት የለም።</string>
+    <string name="brink_ui_none_dc937b" formatted="false">ምንም</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">አሁን አይደለም</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">እስካሁን ምንም እዚህ የለም።</string>
+    <string name="brink_ui_notifications_788011" formatted="false">ማሳወቂያዎች</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">ማሳወቂያዎች እና የሚዲያ መቆጣጠሪያዎች</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">አሁን በመጫወት ላይ</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">የማዳመጥ</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">ጠፍቷል የወደዷቸውን ክፍሎች ማውረዶችን ያቆያል</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">ከመስመር ውጭ ማዳመጥ</string>
+    <string name="brink_ui_older_03281c" formatted="false">የቆዩ</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">የመስመር ላይ ውጤቶች አይገኙም።</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">ብቻ Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">የተቀመጡ ቅጽበተ-ፎቶዎችን ብቻ ያስወግዳል; የአሁኑ ወረፋዎ ሳይለወጥ ይቆያል።</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">ኃይል በሚሞላበት ጊዜ ብቻ</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">በዚህ መሳሪያ ላይ የተቀመጡ ክፍሎችን ክፈት</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">ቤተ መፃህፍት ክፈት</string>
+    <string name="brink_ui_open_player" formatted="false">ክፍት ተጫዋች</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">መልሶ ማጫወት ሲጀምር ማጫወቻን ይክፈቱ</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">ክፍት ምንጭ ፈቃዶች</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">ቀጣይ ክፈት</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">ክፍልን በመክፈት ላይ…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">በዚህ ቅጽበት በ Brink ውስጥ ይከፈታል።</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">አማራጭ። Brink ምንም አገልጋይ የለውም፡ መለያዎ በዚህ ስልክ ላይ ይቆያል፣ እና ምትኬዎች በእርስዎ Drive ውስጥ ወዳለው የግል አቃፊ ብቻ ይሄዳሉ።</string>
+    <string name="brink_ui_order_6be090" formatted="false">ማዘዝ</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML ፋይል የሚያገለግል የድር አድራሻ ለጥፍ</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">ለአፍታ አቁም</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">እንደገና ግላዊ አድርግ</string>
+    <string name="brink_ui_play_436e61" formatted="false">ይጫወቱ</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">የጆሮ ማዳመጫ ዕልባት በሚቀመጥበት ጊዜ አጭር ድምጽ ያጫውቱ</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">ክፍልን አጫውት።</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">በመጨረሻ ይጫወቱ</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">የቅርብ ጊዜ አጫውት።</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">ቀጥሎ ይጫወቱ</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">በማሳወቂያዎች ላይ ይጫወቱ</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">በመንካት ቀጣይን አጫውት።</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">ቪዲዮን እንደ ኦዲዮ አጫውት።</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">መልሶ ማጫወት</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">መልሶ ማጫወት ተለውጧል። እነዚህን ድርጊቶች እንደገና ለመክፈት ይሞክሩ።</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">መልሶ ማጫወት፣ ማውረዶች እና ምርጫዎች</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">የመልሶ ማጫወት ችግሮች</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">የእርስዎ ቤተ-መጽሐፍት እየተጫነ ወይም ወደነበረበት በሚመለስበት ጊዜ የመልሶ ማጫወት ቅንብሮች አይገኙም።</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">የመልሶ ማጫወት ቅንብሮች</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">የመልሶ ማጫወት ፍጥነት</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">ይህ ሰዓት ቆጣሪ ሲያልቅ መልሶ ማጫወት በራስ-ሰር ይቆማል።</string>
+    <string name="brink_ui_played_900b1e" formatted="false">ተጫውቷል።</string>
+    <string name="brink_ui_player_64aee8" formatted="false">ተጫዋች</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">የተጫዋች አቋራጮች</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">የአጫዋች ዝርዝር ስም</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">አጫዋች ዝርዝሮች</string>
+    <string name="brink_ui_podcast_show" formatted="false">የፖድካስት ትርዒት</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">ይህንን ፖድካስት በHome carousel ውስጥ ይምረጡ</string>
+    <string name="brink_ui_preview_324b13" formatted="false">ቅድመ እይታ</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">በጆሮ ማዳመጫዎች፣ መኪኖች እና Bluetooth መሳሪያዎች ላይ ቀዳሚ እና ቀጣይ አዝራሮች</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Bluetooth መሳሪያዎችን ጨምሮ ቀዳሚ እና ቀጣይ ትዕዛዞች በእያንዳንዱ ፖድካስት ላይ ተፈጻሚ ይሆናሉ።</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">ቀዳሚ አዝራር</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">ትክክለኛነትን መፈለግን ቅድሚያ ይስጡ</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">ቅድሚያ የሚሰጠው ትዕይንት</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">ግላዊነት</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">የግላዊነት ፖሊሲ</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">መገለጫ</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">የአሳታሚ አገናኝ እና Brink አገናኝ</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">የአሳታሚ አውታረ መረብ</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR ኮድ</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">የወረፋ ታሪክ</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">የወረፋ ታሪክ መጫን አልቻለም። የአሁኑ ወረፋህ አልተለወጠም።</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">የወረፋ ቅደም ተከተል</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">ደረጃ Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">የቅርብ ጊዜ ለውጦች</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">የቅርብ ጊዜ ፍለጋዎች</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">በዚህ ትርኢት የሚመከር</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">ዝርዝር የማዳመጥ ስታቲስቲክስን ይመዝግቡ</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">መቅዳት</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">ያለፈውን ቤተ-መጽሐፍት መልሰው ያግኙ</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">አድስ</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">ሁሉንም የጥበብ ስራዎች ያድሱ</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">አሁን አድስ</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">ከበስተጀርባ ያሉ ፖድካስቶችን ያድሱ</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">ትርኢት አድስ</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">አድስ ትርዒቶች</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">ይህን መለያ ለተቀመጡ Brink ቤተ-መጻሕፍት ለማየት አድስ።</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">የማስታወሻ ጊዜ</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">ውርዶችን ያስወግዱ</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">ውርዶችን አስወግድ…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">እያንዳንዱን የመቆያ ክፍል ያስወግዱ። የመጫወቻው ክፍል ይቀራል፣ እና የወረፋ ታሪክ ቅጂውን ይይዛል።</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">ወደላይ አስወግድ</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">ከውጪ የመጣውን ኦዲዮ እስከመጨረሻው ከተጫወተ በኋላ ያስወግዱት።</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">የተመረጡ ውርዶች ይወገዱ?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">መልሶ ማጫወት ባለበት በሚቆምበት ጊዜ የሚዲያ ማሳወቂያውን ያስወግዱ</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">ፋይሉን እንደገና ይሰይሙ</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">አጫዋች ዝርዝሩን እንደገና ይሰይሙ</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">የአሁኑን የትዕይንት ክፍል እና የመልሶ ማጫወት ሁኔታን እየጠበቀ የትዕይንት ክፍሎችን እንደገና ያዛል። እኩል ወይም የማይታወቁ እሴቶች ወረፋቸውን ይጠብቃሉ።</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">የእንኳን ደህና መጣችሁ እና የርዕስ ዝግጅትን ይድገሙት</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">በቀጣይ ይተካ?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">ዳግም አስጀምር</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">የማዳመጥ ስታቲስቲክስን ዳግም ይጀምር?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">ወደ ነባሪ ዳግም አስጀምር</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">አማራጮችን እንደገና ያስጀምሩ</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">የቀደመውን ሰዓት ቆጣሪ እንደገና ያስጀምሩ</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">የቤተ-መጽሐፍት ምትኬን ወደነበረበት መልስ</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">የመጠባበቂያ ፋይልን ወደነበረበት መልስ</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">ከDrive እነበረበት መልስ</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">ቤተ-መጽሐፍትን እነበረበት መልስ</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">ወረፋ ወደነበረበት መልስ</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">ቤተ-መጽሐፍትዎን ወደነበረበት ይመልሱ</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">ቤተ-መጽሐፍትዎን ወደነበረበት በመመለስ ላይ…</string>
+    <string name="brink_ui_resume_listening" formatted="false">ማዳመጥዎን ይቀጥሉ</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">የማዳመጥ አቋራጭን ከቆመበት ቀጥል</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">ወደኋላ መመለስን ከቆመበት ቀጥል</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">ማቆየት።</string>
+    <string name="brink_ui_retry_942087" formatted="false">እንደገና ይሞክሩ</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">የትዕይንት ክፍል ዝርዝሮችን እንደገና ይሞክሩ</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">ክፍሎችን ለመጫን እንደገና ይሞክሩ</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">የመስመር ላይ ፍለጋን እንደገና ይሞክሩ</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">መልሶ ማጫወት ይሞክሩ</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">ከ5-ደቂቃ ቆይታ በኋላ፣ 15 ከአንድ ሰአት በኋላ እና 30 ከአንድ ቀን በኋላ 10 ሰከንድ ወደ ኋላ መመለስ</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">ከ30 ሰከንድ በላይ ለአፍታ ካቆመ በኋላ 5 ሰከንድ ወደኋላ መለስ</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS ምግብ</string>
+    <string name="brink_ui_save_1509f5" formatted="false">አስቀምጥ</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">ቅጂ ያስቀምጡ</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">እንደ አጫዋች ዝርዝር አስቀምጥ</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">አዲስ ውርዶችን ያስቀምጡ</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">አዳዲስ ልቀቶችን በራስ-ሰር ያስቀምጡ። ነባር ክፍሎች እንደነበሩ ይቆያሉ።</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">ከመስመር ውጭ ለማዳመጥ የተደረደሩ ክፍሎችን ያስቀምጡ</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">ትዕይንት ሲከተሉ የቅርብ ጊዜውን ክፍል ያስቀምጡ</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">ትዕይንት ሲከተሉ አዲሱን ክፍል ያስቀምጡ</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">ለስላሳ ማዳመጥ የቀረውን የተለቀቀውን ክፍል ወደ ጊዜያዊ ማከማቻ ያስቀምጡ። የሞባይል ዳታ ማውረዶች ካልበራ በስተቀር Wi-Fi ይጠቀማል።</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">ወደ የእርስዎ Google Drive ያስቀምጡ እና Android ስልኮችን ሲቀይሩ ወደነበረበት ይመልሱ። Brink ሶስት የቅርብ ጊዜ መጠባበቂያዎችዎን ይጠብቃል።</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">የተቀመጡ ውርዶች በዚህ መሣሪያ ላይ ይቆያሉ። የዥረት መሸጎጫ ጊዜያዊ ነው።</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">ጊዜ ተቀምጧል</string>
+    <string name="brink_ui_search_49c266" formatted="false">ፈልግ</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">አቃፊዎችን ፈልግ</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">የቀጥታ ፖድካስቶችን እና ቤተ-መጽሐፍትዎን ይፈልጉ</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">ማስታወሻዎችን፣ ጥቅሶችን ወይም ክፍሎችን ይፈልጉ</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">የፍለጋ ትዕይንቶች</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">ተጨማሪ አቃፊዎችን ለማግኘት ይፈልጉ።</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">ተጨማሪ ትዕይንቶችን ለማግኘት ይፈልጉ።</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">የእርስዎን ፖድካስቶች ይፈልጉ</string>
+    <string name="brink_ui_select_2a7802" formatted="false">ይምረጡ</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">ክፍል ይምረጡ</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">የሚታየውን ይምረጡ (እስከ 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">ቅንብሮች</string>
+    <string name="brink_ui_share_29887a" formatted="false">አጋራ</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">ኦዲዮ አጋራ</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">ካርድ አጋራ</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">ምርመራዎችን ያጋሩ</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">ክፍልን አጋራ</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">የአቃፊ ፖድካስቶችን ያጋሩ</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">አገናኝ አጋራ</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">የፖድካስት ዝርዝር አጋራ</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">አጋራ QR ኮድ</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">ቪዲዮ አጋራ</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">ቆም ብለው ያሳጥሩ እና ጸጥ ያሉ ድምፆችን ለመስማት ቀላል ያድርጉት።</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">በሚያዳምጡበት ጊዜ ጸጥ ያሉ ቆምዎችን ያሳጥሩ</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">እንደ ፍጥነት ያሉ ድርጊቶችን አሳይ እና ከመልሶ ማጫወት መቆጣጠሪያዎች ቀጥሎ እንደተጫወተ ምልክት ያድርጉ</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">በማህደር የተቀመጡ አሳይ</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">በማህደር የተቀመጡ ክፍሎችን አሳይ</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">በመገናኛ ብዙሃን ማስታወቂያ፣ በመቆለፊያ ማያ እና በመኪና ማሳያ ላይ የትዕይንት ስራዎችን አሳይ። ከሚቀጥለው ክፍል ይተገበራል።</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">አሳይ፣ አስተናጋጅ፣ እንግዳ ወይም ርዕስ</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">ተጨማሪ ፖድካስቶች አሳይ</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">በተጫዋቹ ላይ አሳይ</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">በመኪናው ውስጥ የተጫወቱትን ክፍሎች አሳይ</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">የማደስ ሂደት አሳይ</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">ቅንብሮችን አሳይ</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">ወደኋላ እና ወደፊት ዝለልን አሳይ። በምትኩ ቀዳሚውን እና ቀጣዩን ክፍል ለማሳየት ያጥፉ።</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">ዘግተህ ውጣ</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">ከGoogle ይውጡ?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">በGoogle ገብተዋል።</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">ወደ ኋላ ይዝለሉ</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">አዝራሮችን ዝለል</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">መቆጣጠሪያዎችን ዝለል</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">ውሂብ እና ባትሪ ለመቆጠብ ቪዲዮን በቪዲዮ ፖድካስቶች ውስጥ መፍታትን ይዝለሉ</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">ወደ ፊት ይዝለሉ</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">መግቢያን ዝለል</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">ከውጪ ዝለል</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">ዝምታን ዝለል</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">በአንዳንድ MP3 ፋይሎች ውስጥ ቀርፋፋ ግን ትክክለኛ መፈለግ። ለተጫነው ቀጣይ ክፍል ተፈጻሚ ይሆናል።</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">ብልጥ አጫዋች ዝርዝሮች</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">ወረፋ ከመቀየሩ በፊት ቅጽበተ-ፎቶዎች ተቀምጠዋል። የአሁኑን የትዕይንት ክፍል እና የመልሶ ማጫወት ሁኔታን እየጠበቀ ወደነበረበት መመለስ ቀጣይን ይተካል።</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">አንዳንድ ፋይሎች እንደተሟሉ ሊረጋገጡ አልቻሉም። ሳይለወጡ ቆይተዋል።</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">ክፍሎችን ደርድር</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">ድምጽ እና ንዝረት</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">የፍጥነት እና የድምጽ ውጤቶች</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">ፍጥነት እና የድምጽ ውጤቶች ለእያንዳንዱ ፖድካስት ሊበጁ ይችላሉ።</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">ፍጥነት እና ተጽዕኖዎች</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">ካሬ፣ ታሪክ ወይም የመሬት አቀማመጥ ምስል</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">አሁን ባለው አቀማመጥ ይጀምሩ</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">ማዳመጥ ጀምር</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">ደረጃዎች ለ Apple Podcasts፣ Spotify፣ Pocket Casts እና ሌሎችም።</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">ይህን ክፍል አቁም እና ዝጋ። ወደ ላይ ቀጣይ ይቆያል።</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">ከተወሰነ ጊዜ ይልቅ በተፈጥሯዊ እረፍት ላይ ያቁሙ.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">ማከማቻ</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">ዥረት</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">በተንቀሳቃሽ ስልክ ውሂብ ላይ ይለቀቁ?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">የተጠቆሙ አቃፊዎች</string>
+    <string name="brink_ui_support_be9194" formatted="false">ድጋፍ</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">ለአሁኑ ያ ነው።</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">ክፍሉ መጫን አልቻለም። ቤተ-መጽሐፍትህ አልተለወጠም።</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">የመጀመሪያዎቹ ሁለት ድርጊቶች በማሳወቂያ እና በመቆለፊያ ማያ ገጽ ላይ ይታያሉ. Android Auto የበለጠ ማሳየት ይችላል።</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">የመጫወቻው ክፍል እና ቀጣይ ሁሌም ይቀመጣሉ።</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">አታሚው የትዕይንት ክፍል ማስታወሻዎችን አላካተተም።</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">የአሳታሚው ግልባጭ ምንም ሊነበብ የሚችል ጽሑፍ አልያዘም። የትዕይንት ክፍል ማስታወሻዎች አሁንም ይገኛሉ።</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">ጭብጥ</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">ይህ ክፍል ከአሁን በኋላ በቤተ-መጽሐፍትዎ ውስጥ አይገኝም።</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">ይህ ትልቅ ዝርዝር ነው። Brink በአንድ ጊዜ አንድ ፖድካስት ያስመጣል። ካቆሙ የተጠናቀቁ የደንበኝነት ምዝገባዎች ይቀመጣሉ; ያልተጠናቀቁ ግቤቶችን እንደገና ለመሞከር ፋይሉን እንደገና ይክፈቱ።</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">ይህ አታሚ በምግቡ ውስጥ ግልባጭ አይሰጥም። አሁንም የትዕይንት ክፍል ማስታወሻዎችን ማንበብ ይችላሉ።</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">ይህ አታሚ ለዚህ ክፍል የምዕራፍ ምልክቶችን አላካተተም።</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">ይህ ትዕይንት</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">ጊዜ ተቀምጧል</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">የቲንት Brink የቤት ስክሪን መግብሮች ከግድግዳ ወረቀትዎ ቀለሞች ጋር</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">ርዕስ</string>
+    <string name="brink_ui_today_2b065c" formatted="false">ዛሬ</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">በዚህ አመት ከፍተኛ ትዕይንቶች</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">በዚህ መሣሪያ ላይ የተቀመጠ ጊዜን፣ ዕለታዊ ማዳመጥን እና ከፍተኛ ትዕይንቶችን ይከታተሉ። የተቀመጠ ሂደት እና ነባር ስታቲስቲክስ ተቀምጧል።</string>
+    <string name="brink_ui_transcript_721164" formatted="false">ግልባጭ</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">ግልባጭ መጫን አልቻለም</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">የጽሑፍ ግልባጭ</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">ዝምታን ይከርክሙ</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">ሌላ ትርኢት፣ እንግዳ ወይም ርዕስ ይሞክሩ።</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">የትዕይንት ክፍል ዝርዝሮችን ለመክፈት ያጥፉ። በሁለቱም ሁነታ ዳግም ለመደርደር አንድ ረድፍ ይያዙ።</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">በምትኩ የፖድካስቱን የጥበብ ስራ ለማሳየት ያጥፉ</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">ሁሉንም ክፍሎች ከማህደር አውጣ</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">ከማህደር አውጣ</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">አልቀረበም።</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">ከተመረጡት በተለየ</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">አልተጫወተም።</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">በቀጣይ</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">ቀጣይ</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">የሚቀጥለው ትዕዛዝ</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">ወደ ላይ ቀጣይ ያንሸራትቱ</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">እንደ ኦዲዮ፣ ቪዲዮ፣ ካርድ ወይም ማገናኛ እስከ አምስት ደቂቃ ድረስ</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">ሊንክ ተጠቀም</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">ቢያንስ ቢያንስ እስከ ትንሹ ድረስ ከፍተኛውን ይጠቀሙ።</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">የመተግበሪያ ነባሪዎችን ተጠቀም</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">የመተግበሪያ ነባሪዎችን ይጠቀሙ ወይም ለዚህ ትዕይንት ደንቦችን ይምረጡ።</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">ለዚህ ፖድካስት የተለያዩ ፍጥነት እና ተፅእኖዎችን ይጠቀሙ</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">የቤተ መፃህፍት ትዕዛዝ ተጠቀም</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">የመጨረሻውን የመኝታ ሰዓት ቆጣሪዎን ይጠቀሙ</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">የእርስዎን ራስ-ሰር የማውረድ አውታረ መረብ እና የባትሪ ቅንብሮችን ይጠቀማል</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">የድምጽ መጨመር</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">የግድግዳ ወረቀት ቀለሞች ለመግብሮች</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">በተንቀሳቃሽ ስልክ ውሂብ ከመልቀቁ በፊት ያስጠነቅቁ</string>
+    <string name="brink_ui_website_b5a229" formatted="false">ድህረገፅ</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">ምን የዳነ</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">ጎልቶ የወጣው ምንድን ነው?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">ገደቡ ሲደርስ</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">ቀጣይ ሲያልቅ ቀጣዩን ያልተጫወተውን ክፍል ከትዕይንት፣ ከአጫዋች ዝርዝሩ፣ ከውርዶች ወይም ከወደዱ ዝርዝር ውስጥ ማጫወትዎን ይቀጥሉ</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">ኦዲዮ እየተጫወተ ሳለ እና Brink ክፍት ነው።</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi ብቻ</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">ሰፊ የተጫዋች መግብር</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · የታመቀ ተጫዋች</string>
+    <string name="brink_ui_widget_description" formatted="false">ፖድካስትህን ከቆመበት ቀጥል፣ ለአፍታ አቁም ወይም ሳትከፍት ዝለል Brink።</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · የመልሶ ማጫወት መቆጣጠሪያዎች</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">ከማስታወሻዎች ጋር</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">ከ Google Drive ጋር በመስራት ላይ…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">ቼኩ በሚቀጥልበት ጊዜ ይህን ሉህ መዝጋት ይችላሉ።</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">የእርስዎ የአሁኑ መልሶ ማጫወት፣ ወደ ላይ፣ ማውረዶች እና የማዳመጥ ታሪክ ሳይለወጡ ይቆያሉ።</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">የእርስዎ ክፍሎች፣ ውርዶች፣ ዕልባቶች እና የማዳመጥ ታሪክ በቤተ-መጽሐፍት ውስጥ ይቆያሉ።</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">የሚከተሏቸው ትዕይንቶች፣ ክፍሎች እና ውርዶች በቤተ-መጽሐፍትዎ ውስጥ ይቆያሉ። ይህን አቃፊ የሚጠቀሙ ዘመናዊ አጫዋች ዝርዝሮች መጀመሪያ መታረም አለባቸው።</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">የእርስዎ የገቢ መልእክት ሳጥን</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">ቤተ-መጽሐፍትዎ መጫን አልቻለም። የተቀመጡ አፍታዎችዎ ተጠብቀዋል።</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">የእርስዎ ቤተ-መጽሐፍት በዚህ መሣሪያ ላይ ተከማችቷል። በሌላ Android ስልክ ለማግኘት ምትኬን በ Google Drive ያስቀምጡ።</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">ቤተ-መጽሐፍትዎ ከመስመር ውጭ ይሰራል። የመልሶ ማግኛ ቅጂን ለሌላ Android ስልክ ለማስቀመጥ Google Driveን በቤተመፃህፍት ምትኬ ያገናኙ።</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">ስምህ</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">ቀጣዩ ጥሩ ማዳመጥህ ከዚህ ይጀምራል</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">የቀደመው ወረፋዎ ክፍሎችን ካስወገዱ፣ ካጸዱ፣ ከደረደሩ ወይም ከተተካ በኋላ እዚህ ይታያል።</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">ሰልፍህ ግልጽ ነው።</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">የተቀመጡ ክፍሎችህ እዚህ ይታያሉ።</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">በዚህ ስልክ ላይ ያለው የፍለጋ ታሪክዎ ይወገዳል።</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">የእርስዎ ከፍተኛ ትዕይንቶች</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">የእርስዎ ርዕሶች</string>
+    <string name="brink_youtube_empty">ለዚህ ምንጭ ምንም የተረጋገጡ ቪዲዮዎች የሉም።</string>
+    <string name="brink_youtube_link_label">YouTube ሰርጥ፣ አጫዋች ዝርዝር ወይም የቪዲዮ ማገናኛ</string>
+    <string name="brink_youtube_lookup">ወደ ላይ ይመልከቱ</string>
+    <string name="brink_youtube_open">በYouTube ክፈት</string>
+    <string name="brink_youtube_open_link">YouTube ሊንክ ክፈት</string>
+    <string name="brink_youtube_podcasts">ፖድካስቶች በ YouTube</string>
+    <string name="brink_youtube_see_all">ሁሉንም ይመልከቱ</string>
+    <string name="brink_youtube_show_less">ያነሰ አሳይ</string>
+    <string name="brink_youtube_unavailable">የቪዲዮ ካታሎግ አሁን አይገኝም።</string>
+</resources>

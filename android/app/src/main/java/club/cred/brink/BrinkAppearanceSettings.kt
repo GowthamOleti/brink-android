@@ -34,14 +34,7 @@ internal fun BrinkAppearanceSettingsSection(state: BrinkState, model: BrinkViewM
     val settings = state.librarySettings
     if ("appearance" in parts) BrinkSettingsSection(stringResource(R.string.brink_ui_appearance_3907fa), stringResource(R.string.brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f)) {
         BrinkSettingsChoice(stringResource(R.string.brink_ui_theme_efb52e), settings.theme, BrinkThemeMode.entries, { it.label }, enabled) { value -> model.updateLibrarySettings { it.copy(theme = value) } }
-        val languageContext = androidx.compose.ui.platform.LocalContext.current
-        var language by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BrinkAppLanguages.current(languageContext)) }
-        val deviceLanguageLabel = stringResource(R.string.brink_ui_device_language_1dd661)
-        BrinkSettingsChoice(stringResource(R.string.brink_ui_app_language_b8352b), language, BrinkAppLanguages.tags,
-            { BrinkAppLanguages.label(it, deviceLanguageLabel) }, enabled) { value ->
-            language = value; BrinkAppLanguages.apply(languageContext, value)
-        }
-        androidx.compose.material3.Text("Shared controls are translated. Some Brink descriptions remain in English.", style = androidx.compose.material3.MaterialTheme.typography.bodySmall)
+        BrinkLanguageSettings(enabled)
         BrinkSettingsSwitch(stringResource(R.string.brink_ui_dark_up_next_f0c399), stringResource(R.string.brink_ui_always_show_up_next_in_dark_colours_71c0c5), settings.darkUpNext, enabled) { value -> model.updateLibrarySettings { it.copy(darkUpNext = value) } }
         BrinkArtworkSurface.entries.forEach { surface ->
             BrinkSettingsSwitch(stringResource(R.string.brink_label_episode_artwork, surface.label), stringResource(R.string.brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006),

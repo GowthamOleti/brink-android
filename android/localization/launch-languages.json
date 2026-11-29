@@ -1,18 +1,30 @@
 {
   "languages": [
-    "en", "ar", "bg", "bn", "ca", "cs", "da", "de", "el", "es",
-    "fa", "fi", "fr", "he", "hi", "hr", "hu", "id", "it", "ja",
-    "ko", "lt", "mr", "ms", "nb", "nl", "pl", "pt", "ro", "ru",
-    "sk", "sl", "sv", "ta", "te", "th", "tr", "uk", "vi", "zh"
+    "af", "am", "ar", "as", "awa", "az", "be", "bg", "bho", "bn", "bo", "br",
+    "brx", "bs", "ca", "ceb", "ckb", "co", "cs", "cy", "da", "de", "doi", "el",
+    "en", "es", "et", "eu", "fa", "fi", "fil", "fo", "fr", "fur", "fy", "ga",
+    "gd", "gl", "gu", "ha", "he", "hi", "hr", "hu", "hy", "id", "ig", "is",
+    "it", "ja", "jv", "ka", "kha", "kk", "km", "kn", "ko", "kok", "ks", "ku",
+    "ky", "lb", "li", "lo", "lt", "ltg", "lus", "lv", "mai", "mk", "ml", "mn",
+    "mni", "mr", "ms", "mt", "my", "nb", "ne", "new", "nl", "oc", "or", "pa",
+    "pl", "ps", "pt", "ro", "rom", "ru", "sa", "sat", "sd", "se", "si", "sk",
+    "sl", "so", "sq", "sr", "su", "sv", "sw", "szl", "ta", "tcy", "te", "tg",
+    "th", "tk", "tr", "ug", "uk", "ur", "uz", "vi", "yi", "yo", "yue", "zh",
+    "zu"
   ],
   "regionalVariants": {
     "en": ["en-GB"],
-    "es": ["es-MX"],
+    "es": ["es-419", "es-MX"],
     "fr": ["fr-CA"],
+    "ks": ["ks-Deva"],
+    "mni": ["mni-Beng", "mni-Mtei"],
+    "pa": ["pa-Arab"],
     "pt": ["pt-BR", "pt-PT"],
-    "zh": ["zh-TW"]
+    "sd": ["sd-Deva"],
+    "zh": ["zh-CN", "zh-HK", "zh-Hant", "zh-MO", "zh-MY", "zh-SG", "zh-TW"]
   },
   "translations": {
-    "pt": "pt-BR"
+    "pt": "pt-BR",
+    "mni": "mni-Mtei"
   }
 }

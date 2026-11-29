@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d bab</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d episode</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d menit</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d pertunjukan yang diikuti</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Ikuti %d podcast lainnya</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Impor %d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Pilih %d topik lagi</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Tinjau %d podcast yang ditemukan dalam file ini.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d tangkapan layar tidak dapat dibaca.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d episode</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Tutup lembar</string>
+    <string name="brink_apple_access_active">Brink+ dipulihkan</string>
+    <string name="brink_apple_access_check">Periksa Brink+ akses</string>
+    <string name="brink_apple_access_checking">Memeriksa Brink+…</string>
+    <string name="brink_apple_access_detail">Gunakan Akun Apple yang sama dengan yang Anda gunakan untuk masuk ke Brink di iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Tidak ada pembelian Brink+ untuk Akun Apple ini. Di iPhone, buka Brink saat masuk dengan akun ini, lalu ketuk “Pulihkan pembelian” di pengaturan Akun. Kemudian periksa lagi di sini.</string>
+    <string name="brink_apple_access_sign_out">Keluar dari Apple di Brink</string>
+    <string name="brink_apple_access_title">Brink+ dari iPhone</string>
+    <string name="brink_apple_access_reason">Pernah memakai Brink di iPhone? Masuk dengan Apple untuk mempertahankan Brink+ dan membawa perpustakaan Anda.</string>
+    <string name="brink_apple_access_unavailable">Brink tidak dapat memeriksa pembelian Anda. Coba lagi saat Anda online.</string>
+    <string name="brink_apple_check_sign_in">Periksa masuk Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Periksa perpustakaan dan Brink+</string>
+    <string name="brink_apple_checking_sign_in">Memeriksa masuk Apple…</string>
+    <string name="brink_apple_sign_in">Masuk dengan Apple</string>
+    <string name="brink_apple_sign_in_expired">Proses masuk Brink Anda telah kedaluwarsa. Masuk dengan Apple lagi.</string>
+    <string name="brink_apple_sign_in_retry">Proses masuk Apple belum selesai. Silakan coba lagi.</string>
+    <string name="brink_apple_sign_in_unavailable">Masuk ke Apple tidak tersedia saat ini. Silakan coba lagi.</string>
+    <string name="brink_apple_sign_in_waiting">Selesaikan masuk dengan Apple di browser Anda, lalu kembali ke Brink.</string>
+    <string name="brink_apple_signed_in">Masuk dengan Apple</string>
+    <string name="brink_assistant_description">Temukan episode di Brink, kelola Berikutnya, simpan unduhan dan bookmark, kontrol pemutaran, dan atur pengatur waktu tidur.</string>
+    <string name="brink_assistant_playback_channel">Permintaan pemutaran</string>
+    <string name="brink_assistant_playback_message">Ketuk notifikasi Brink untuk membuka episode, lalu tekan Putar.</string>
+    <string name="brink_assistant_playback_title">Buka episode di Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive menyimpan salinan pribadi acara yang Anda ikuti, sukai, Berikutnya, daftar putar, bookmark, kemajuan dan statistik mendengarkan, profil Anda, dan preferensi. Catatan acara episode muncul kembali dari setiap umpan podcast setelah pemulihan, dan Anda dapat mengunduh ulang episode. Aktifkan cadangan audio yang diimpor untuk menyimpan file Anda sendiri.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Cadangkan audio yang diimpor</string>
+    <string name="brink_backup_include_audio_detail">Unggah file yang Anda impor ke penyimpanan pribadi Google Drive. Versi cadangan yang ada akan menyimpan salinannya jika Anda menonaktifkannya.</string>
+    <string name="brink_backup_restore_section">Memulihkan</string>
+    <string name="brink_backup_save_section">Cadangan</string>
+    <string name="brink_bedtime_auto_restart">Mulai ulang saat saya melanjutkan</string>
+    <string name="brink_bedtime_auto_restart_help">Mulai ulang saat Anda melanjutkan pemutaran dalam satu menit setelah Waktu Tidur berakhir.</string>
+    <string name="brink_bedtime_change_timer">Ubah pengatur waktu</string>
+    <string name="brink_bedtime_chapter">Bab</string>
+    <string name="brink_bedtime_chapter_count">jumlah bab</string>
+    <string name="brink_bedtime_custom_duration">Waktu khusus</string>
+    <string name="brink_bedtime_decrease">Kurangi %1$s</string>
+    <string name="brink_bedtime_duration_range">1 hingga 240 menit</string>
+    <string name="brink_bedtime_enter_chapters">Jumlah bab (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Jumlah episode (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Menit (1–240)</string>
+    <string name="brink_bedtime_episode">Episode</string>
+    <string name="brink_bedtime_episode_count">jumlah episode</string>
+    <string name="brink_bedtime_extend">+%1$d mnt</string>
+    <string name="brink_bedtime_increase">Tingkatkan %1$s</string>
+    <string name="brink_bedtime_minutes">Menit</string>
+    <string name="brink_bedtime_no_chapters">Pengatur waktu bab tersedia ketika episode ini memiliki bab.</string>
+    <string name="brink_bedtime_no_episode">Pilih episode untuk memulai Waktu Tidur.</string>
+    <string name="brink_bedtime_options">Opsi pengatur waktu</string>
+    <string name="brink_bedtime_pause_after">Jeda pemutaran setelahnya</string>
+    <string name="brink_bedtime_preset">%1$d mnt</string>
+    <string name="brink_bedtime_remaining">%1$s tersisa</string>
+    <string name="brink_bedtime_restart_current">Mulai ulang pengatur waktu saat ini</string>
+    <string name="brink_bedtime_shake">Kocok untuk memulai kembali</string>
+    <string name="brink_bedtime_shake_help">Setel ulang hitungan mundur aktif ke durasi aslinya dengan menggoyangkan ponsel Anda.</string>
+    <string name="brink_bedtime_shake_unavailable">Mulai ulang goyang tidak tersedia di perangkat ini.</string>
+    <string name="brink_bedtime_start">Mulai pengatur waktu</string>
+    <string name="brink_bedtime_timer_running">Pengatur waktu berjalan</string>
+    <string name="brink_bedtime_turn_off">Mematikan</string>
+    <string name="brink_bedtime_update">Perbarui pengatur waktu</string>
+    <string name="brink_bottom_player">Navigasi bawah</string>
+    <string name="brink_car_download_episode">Unduh episode</string>
+    <string name="brink_car_queue_last">Tambahkan ke akhir Berikutnya</string>
+    <string name="brink_car_queue_next">Putar berikutnya</string>
+    <string name="brink_card_cover">Menutupi</string>
+    <string name="brink_card_editorial">Tajuk rencana</string>
+    <string name="brink_card_format">Format</string>
+    <string name="brink_card_minimal">Minimal</string>
+    <string name="brink_card_preparing">Mempersiapkan pratinjau…</string>
+    <string name="brink_card_preview">Bagikan pratinjau kartu</string>
+    <string name="brink_card_retry_preview">Coba lagi pratinjau</string>
+    <string name="brink_card_split">Membelah</string>
+    <string name="brink_card_style">Gaya</string>
+    <string name="brink_continue_empty">Tidak ada yang separuh jalan</string>
+    <string name="brink_continue_empty_support">Episode yang Anda mulai akan muncul di sini setelah Anda beralih ke episode lain.</string>
+    <string name="brink_continue_in_progress">Sedang didengarkan</string>
+    <string name="brink_continue_remove">Hapus dari Lanjutkan Mendengarkan</string>
+    <string name="brink_design_about_show">Tentang pertunjukan ini</string>
+    <string name="brink_design_all_categories">Semua kategori</string>
+    <string name="brink_design_clear_category">Hapus filter: %1$s</string>
+    <string name="brink_design_discover_podcasts">Temukan podcast</string>
+    <string name="brink_design_listening_time">Waktu mendengarkan</string>
+    <string name="brink_design_open_show_details">Buka detail acara</string>
+    <string name="brink_design_retry_artwork">Coba lagi karya seni</string>
+    <string name="brink_design_search_options">Opsi pencarian</string>
+    <string name="brink_design_search_placeholder">Cari podcast atau episode</string>
+    <string name="brink_design_search_shows">Acara</string>
+    <string name="brink_design_waiting">Menunggu</string>
+    <string name="brink_design_welcome">Selamat datang di Brink</string>
+    <string name="brink_design_welcome_detail">Temukan podcast yang Anda sukai, ikuti terus acara favorit Anda, dan jadikan setiap mendengarkan podcast Anda sendiri.</string>
+    <string name="brink_empty_archived">Tidak ada episode yang diarsipkan</string>
+    <string name="brink_empty_archived_support">Arsipkan sebuah episode dari menunya untuk menemukannya di sini.</string>
+    <string name="brink_empty_bookmarks">Belum ada bookmark</string>
+    <string name="brink_empty_bookmarks_search_support">Coba episode, catatan, kutipan, atau filter lain.</string>
+    <string name="brink_empty_bookmarks_support">Tambahkan penanda di pemutar untuk kembali ke momen itu.</string>
+    <string name="brink_empty_clear_filters">Hapus filter</string>
+    <string name="brink_empty_completed">Tidak ada episode yang selesai</string>
+    <string name="brink_empty_completed_support">Episode yang Anda selesaikan atau tandai sebagai didengarkan muncul di sini.</string>
+    <string name="brink_empty_discover">Tidak ada podcast untuk ditampilkan</string>
+    <string name="brink_empty_discover_support">Segarkan untuk memeriksa podcast, atau cari acara berdasarkan nama.</string>
+    <string name="brink_empty_downloads">Belum ada unduhan</string>
+    <string name="brink_empty_downloads_active">Tidak ada unduhan yang sedang berlangsung</string>
+    <string name="brink_empty_downloads_all">Tampilkan semua unduhan</string>
+    <string name="brink_empty_downloads_failed">Tidak ada unduhan yang gagal</string>
+    <string name="brink_empty_downloads_offline">Tidak ada episode yang disimpan secara offline</string>
+    <string name="brink_empty_downloads_search">Tidak ada unduhan yang cocok</string>
+    <string name="brink_empty_downloads_support">Ketuk Unduh pada sebuah episode saat online untuk menyimpannya untuk didengarkan secara offline.</string>
+    <string name="brink_empty_expected_releases">Tidak ada rilis mendatang</string>
+    <string name="brink_empty_files">Tidak ada audio yang diimpor</string>
+    <string name="brink_empty_files_support">Impor file audio untuk didengarkan di Brink.</string>
+    <string name="brink_empty_in_progress">Tidak ada episode yang sedang berlangsung</string>
+    <string name="brink_empty_in_progress_support">Episode yang mulai Anda dengarkan muncul di sini.</string>
+    <string name="brink_empty_inbox_checking">Memeriksa acara yang Anda ikuti…</string>
+    <string name="brink_empty_inbox_filters">Tidak ada episode yang cocok dengan filter ini</string>
+    <string name="brink_empty_inbox_priority">Tidak ada rilis dari acara prioritas</string>
+    <string name="brink_empty_inbox_priority_support">Tandai acara yang diikuti sebagai prioritas untuk melihat episode barunya di sini.</string>
+    <string name="brink_empty_inbox_today">Tidak ada rilis hari ini</string>
+    <string name="brink_empty_inbox_week">Tidak ada rilis minggu ini</string>
+    <string name="brink_empty_inbox_window">Tidak ada rilis terbaru</string>
+    <string name="brink_empty_inbox_window_support">Episode baru dari podcast yang Anda ikuti muncul di sini.</string>
+    <string name="brink_empty_inbox_yesterday">Tidak ada rilis kemarin</string>
+    <string name="brink_empty_internet_settings">Pengaturan internet</string>
+    <string name="brink_empty_liked">Tidak ada episode yang disukai</string>
+    <string name="brink_empty_liked_support">Seperti sebuah episode untuk menemukannya di sini.</string>
+    <string name="brink_empty_offline">Tidak ada koneksi internet</string>
+    <string name="brink_empty_offline_chapters">Sambungkan ke internet untuk memuat penanda bab untuk episode ini.</string>
+    <string name="brink_empty_offline_inbox">Hubungkan untuk memeriksa podcast yang Anda ikuti untuk episode baru.</string>
+    <string name="brink_empty_offline_onboarding">Sambungkan ke internet untuk mencari podcast atau memuat saran.</string>
+    <string name="brink_empty_offline_saved_results">Menampilkan hasil yang disimpan dan dimuat sebelumnya. Terhubung untuk lebih banyak lagi.</string>
+    <string name="brink_empty_offline_search">Hubungkan ke internet untuk mencari lebih banyak podcast dan episode. Anda masih dapat mencari perpustakaan yang Anda simpan.</string>
+    <string name="brink_empty_offline_show">Sambungkan ke internet untuk memuat episode dari podcast ini.</string>
+    <string name="brink_empty_offline_show_saved">Hubungkan untuk menyegarkan podcast ini. Episode yang disimpan masih tersedia.</string>
+    <string name="brink_empty_offline_transcript">Hubungkan ke internet untuk memuat transkrip ini.</string>
+    <string name="brink_empty_offline_youtube">Hubungkan ke internet untuk memuat video dari YouTube.</string>
+    <string name="brink_empty_onboarding_support">Telusuri podcast berdasarkan nama atau coba muat saran lagi.</string>
+    <string name="brink_empty_onboarding_unavailable">Tidak ada podcast yang disarankan</string>
+    <string name="brink_empty_playlist">Daftar putar ini kosong</string>
+    <string name="brink_empty_playlist_support">Gunakan menu episode untuk menambahkannya ke playlist ini.</string>
+    <string name="brink_empty_playlists">Belum ada daftar putar</string>
+    <string name="brink_empty_queue">Berikutnya kosong</string>
+    <string name="brink_empty_queue_search">Tidak ada episode yang cocok di Berikutnya</string>
+    <string name="brink_empty_recent_listening">Tidak ada yang mendengarkan baru-baru ini</string>
+    <string name="brink_empty_recent_listening_support">Dengarkan sebuah episode untuk melihat aktivitas dari 30 hari terakhir di sini.</string>
+    <string name="brink_empty_search_support">Coba pencarian lain atau kosongkan kolom pencarian.</string>
+    <string name="brink_empty_settings">Tidak ada pengaturan yang cocok</string>
+    <string name="brink_empty_show_episodes">Tidak ada episode yang tersedia</string>
+    <string name="brink_empty_show_load_failed">Episode tidak bisa dimuat</string>
+    <string name="brink_empty_show_refresh_failed">Tidak dapat menyegarkan episode</string>
+    <string name="brink_empty_smart_playlist">Tidak ada episode yang cocok dengan aturan ini</string>
+    <string name="brink_empty_smart_playlist_support">Edit peraturan atau ikuti acara lainnya. Episode yang cocok muncul secara otomatis.</string>
+    <string name="brink_empty_youtube_unavailable">Tidak dapat memuat video</string>
+    <string name="brink_episode_listening_progress">Kemajuan mendengarkan episode</string>
+    <string name="brink_episode_play_from">Putar dari %1$s</string>
+    <string name="brink_episode_season_number">Musim %1$d</string>
+    <string name="brink_history_empty_detail">Episode muncul di sini setelah Anda mulai mendengarkan.</string>
+    <string name="brink_history_episodes">Episode dalam sejarah</string>
+    <string name="brink_history_more">Muat lebih banyak · %1$d dari %2$d</string>
+    <string name="brink_history_no_episodes">Belum ada riwayat mendengarkan</string>
+    <string name="brink_history_search_empty">Coba judul episode atau nama podcast.</string>
+    <string name="brink_history_search_failed">Histori mendengarkan tidak dapat dimuat.</string>
+    <string name="brink_history_undated">Tanggal mendengarkan tidak diketahui</string>
+    <string name="brink_history_yesterday">Kemarin</string>
+    <string name="brink_home_filter_priority">Prioritas</string>
+    <string name="brink_home_filter_releases">Filter rilis</string>
+    <string name="brink_home_filter_this_week">Minggu ini</string>
+    <string name="brink_home_filter_yesterday">Kemarin</string>
+    <string name="brink_inbox_expected_empty">Tidak ada rilis yang diharapkan hari ini atau besok.</string>
+    <string name="brink_inbox_expected_explanation">Perkiraan menggunakan riwayat rilis terbaru dari acara yang Anda ikuti.</string>
+    <string name="brink_inbox_expected_no_follows">Ikuti podcast untuk melihat rilis mendatang.</string>
+    <string name="brink_inbox_expected_releases">Rilis yang diharapkan</string>
+    <string name="brink_inbox_expected_today">Diharapkan hari ini</string>
+    <string name="brink_inbox_expected_tomorrow">Diharapkan besok</string>
+    <string name="brink_inbox_released_today">Dirilis hari ini</string>
+    <string name="brink_iphone_backup_confirm">Impor perpustakaan iPhone ini?</string>
+    <string name="brink_iphone_backup_detail">Pilih file .brinkbackup yang diekspor dari Brink pada iPhone.</string>
+    <string name="brink_iphone_backup_import">Impor cadangan iPhone.</string>
+    <string name="brink_iphone_backup_reading">Membaca iPhone cadangan…</string>
+    <string name="brink_iphone_backup_summary">Cadangan ini berisi %1$d acara, %2$d episode, %3$d daftar putar, dan %4$d bookmark. Item yang diimpor akan ditambahkan ke perpustakaan Anda saat ini. File audio dapat diunduh lagi.</string>
+    <string name="brink_iphone_transfer_check">Periksa perpustakaan iPhone.</string>
+    <string name="brink_iphone_transfer_import">Impor dari iPhone</string>
+    <string name="brink_iphone_transfer_missing">Di iPhone, buka Pengaturan Aplikasi → Impor &amp; ekspor → Move to Android untuk menyimpan file perpustakaan. Salin file itu ke ponsel ini, lalu pilih di sini.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink tidak dapat memeriksa perpustakaan iPhone Anda. Coba lagi saat Anda online.</string>
+    <string name="brink_label_add_at">Tambahkan di %1$s</string>
+    <string name="brink_label_archive_all">Arsipkan semua (%1$d)</string>
+    <string name="brink_label_archive_episodes">Arsipkan %1$d episode?</string>
+    <string name="brink_label_archive_these_and_older">Arsipkan ini dan yang lebih lama (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d episode yang tersedia</string>
+    <string name="brink_label_brink_action">Brink tindakan</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Langganan yang sudah selesai disimpan. Impor file lagi untuk mencoba lagi; pengikut yang ada dilewati.</string>
+    <string name="brink_label_customize_inbox">Sesuaikan Kotak Masuk</string>
+    <string name="brink_label_delete">Hapus %1$s?</string>
+    <string name="brink_label_downloaded">%1$d diunduh</string>
+    <string name="brink_label_episode_artwork">Karya seni episode: %1$s</string>
+    <string name="brink_label_episodes">%1$d episode</string>
+    <string name="brink_label_episodes_2">%1$s episode</string>
+    <string name="brink_label_filters">Filter</string>
+    <string name="brink_label_group">Kelompokkan</string>
+    <string name="brink_label_hide_played">Sembunyikan diputar</string>
+    <string name="brink_label_hide_show_from_inbox">Sembunyikan acara dari Kotak Masuk</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s tidak diunduh. Streaming menggunakan data seluler.</string>
+    <string name="brink_label_length_genre_filters">Filter panjang &amp; genre</string>
+    <string name="brink_label_link_at">Tautan di %1$s</string>
+    <string name="brink_label_load_more">Muat lebih banyak</string>
+    <string name="brink_label_load_more_episodes_of">Muat lebih banyak episode · %1$d dari %2$d</string>
+    <string name="brink_label_load_more_of">Muat lebih banyak · %1$d dari %2$d</string>
+    <string name="brink_label_load_more_of_shown">Muat lebih banyak · %1$d dari %2$d ditampilkan</string>
+    <string name="brink_label_load_more_releases_of">Muat lebih banyak rilis · %1$d dari %2$s</string>
+    <string name="brink_label_min">%1$s mnt</string>
+    <string name="brink_label_move_to_bottom">Pindah ke bawah</string>
+    <string name="brink_label_move_to_top">Pindah ke atas</string>
+    <string name="brink_label_new">Baru</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Tidak ada Sonos speaker yang ditemukan. Pastikan ponsel ini menggunakan Wi-Fi yang sama.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d dari %2$d diperiksa · %3$d diikuti · %4$d tidak tersedia</string>
+    <string name="brink_label_page">Halaman %1$d</string>
+    <string name="brink_label_played_inactive">Dimainkan: %1$s · Tidak aktif: %2$s</string>
+    <string name="brink_label_podcast_import">Impor podcast</string>
+    <string name="brink_label_preview_of_the_first_episodes">Pratinjau episode %1$d pertama</string>
+    <string name="brink_label_releases_from">Rilis dari</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Hapus %1$s dan audionya dari perangkat ini. Hal ini tidak dapat dibatalkan.</string>
+    <string name="brink_label_remove_from">Hapus dari %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Hapus salinan offline hingga %1$d episode yang dipilih. Salinan yang sedang diputar atau di Berikutnya disimpan. Episode dan momen yang disimpan tetap ada di perpustakaan Anda.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Hapus %1$d episode tunggu. Episode yang diputar terus diputar, dan Anda dapat memulihkan daftar dari riwayat antrean.</string>
+    <string name="brink_label_rows">Baris</string>
+    <string name="brink_label_saved_at">Disimpan di %1$s</string>
+    <string name="brink_label_saved_moments">%1$d momen yang disimpan</string>
+    <string name="brink_label_search_again">Cari lagi</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s detik</string>
+    <string name="brink_label_select_episodes">Pilih episode</string>
+    <string name="brink_label_selected">%1$d dipilih</string>
+    <string name="brink_label_share_podcasts">Bagikan %1$d podcast</string>
+    <string name="brink_label_show">Acara</string>
+    <string name="brink_label_shuffle_up_next">Acak Selanjutnya</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos mengalirkan audio penerbit secara langsung. Pemangkasan senyap dan peningkatan volume hanya berlaku di ponsel ini.</string>
+    <string name="brink_label_sort">Urutkan</string>
+    <string name="brink_label_speaker_controls">Kontrol pengeras suara</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Pembicara dalam hal ini Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Berhenti dan lanjutkan di telepon</string>
+    <string name="brink_label_stop_import">Hentikan impor</string>
+    <string name="brink_label_unhide">Tampilkan</string>
+    <string name="brink_label_use_mobile_data">Gunakan data seluler</string>
+    <string name="brink_library_add_shows">Edit folder untuk memilih podcast mana yang muncul di sini.</string>
+    <string name="brink_library_add_suggested">Tambah folder yang disarankan</string>
+    <string name="brink_library_badge_latest">Episode baru</string>
+    <string name="brink_library_badge_unfinished">Episode yang belum selesai: %1$s</string>
+    <string name="brink_library_badge_unplayed">Episode yang belum diputar: %1$s</string>
+    <string name="brink_library_caught_up">Kamu sudah mendengarkan semuanya</string>
+    <string name="brink_library_caught_up_detail">Pertunjukan muncul kembali ketika mereka memiliki episode baru.</string>
+    <string name="brink_library_compact_grid">Kisi ringkas</string>
+    <string name="brink_library_create_all_folders">Buat semua %1$d</string>
+    <string name="brink_library_create_folder">Buat folder</string>
+    <string name="brink_library_create_group">Kelompokkan podcast yang Anda ikuti dalam satu folder.</string>
+    <string name="brink_library_default_view">Tampilan Baku</string>
+    <string name="brink_library_delete_named_folder">Hapus “%1$s”?</string>
+    <string name="brink_library_display_options">Pilihan tata letak, urutan, dan lencana podcast</string>
+    <string name="brink_library_edit_folder">Edit folder</string>
+    <string name="brink_library_empty_folder">Tidak ada tayangan di folder ini</string>
+    <string name="brink_library_find_follows">Temukan podcast untuk mulai membangun Perpustakaan Anda.</string>
+    <string name="brink_library_folder_actions">Tindakan folder</string>
+    <string name="brink_library_folder_selected_count">Pertunjukan · %1$d dipilih</string>
+    <string name="brink_library_hide_played">Sembunyikan acara yang diputar</string>
+    <string name="brink_library_large_grid">Kisi besar</string>
+    <string name="brink_library_liked">Disukai</string>
+    <string name="brink_library_move_down">Pindahkan %1$s ke bawah</string>
+    <string name="brink_library_move_to_top">Pindahkan %1$s ke atas</string>
+    <string name="brink_library_move_up">Pindahkan %1$s ke atas</string>
+    <string name="brink_library_no_folders">Belum ada folder</string>
+    <string name="brink_library_no_follows">Tidak ada acara yang diikuti</string>
+    <string name="brink_library_no_matches">Tidak ada yang cocok</string>
+    <string name="brink_library_no_suggestions">Tidak ada saran folder baru</string>
+    <string name="brink_library_reorder_folders">Ubah urutan folder</string>
+    <string name="brink_library_reorder_shows">Ubah urutan acara</string>
+    <string name="brink_library_search_empty">Tidak ada acara atau folder yang diikuti yang cocok dengan “%1$s”.</string>
+    <string name="brink_library_selected">Dipilih</string>
+    <string name="brink_library_share_shows">Bagikan Acara</string>
+    <string name="brink_library_show_played">Tampilkan acara yang diputar</string>
+    <string name="brink_library_sort_by">Urutkan menurut</string>
+    <string name="brink_library_suggestions_empty">Saran muncul ketika acara yang tidak diarsipkan berbagi kategori.</string>
+    <string name="brink_library_your_podcasts">Podcast Anda</string>
+    <string name="brink_link_accounts">Tautkan akun Apple dan Google</string>
+    <string name="brink_link_already_linked">Salah satu akun ini sudah memiliki link perpustakaan. Putuskan sambungan tautan itu sebelum memilih akun lain.</string>
+    <string name="brink_link_apple_account">Akun Apple</string>
+    <string name="brink_link_apple_signed_in">Masuk dengan Apple</string>
+    <string name="brink_link_checking_apple">Memeriksa masuk Apple…</string>
+    <string name="brink_link_disconnect">Putuskan sambungan tautan perpustakaan</string>
+    <string name="brink_link_disconnect_detail">Android dan iPhone akan berhenti membagikan perubahan. Pustaka dan cadangan Anda yang tersimpan tetap tersedia.</string>
+    <string name="brink_link_open_iphone">Akun tertaut. Di iPhone Anda, buka Brink Pengaturan akun dan pilih Sinkronkan dengan Android.</string>
+    <string name="brink_link_sign_in_both">Masuk dengan Google dan Apple untuk berbagi perpustakaan Brink Anda dengan iPhone.</string>
+    <string name="brink_link_title">Sinkronkan dengan iPhone</string>
+    <string name="brink_link_unavailable">Brink tidak dapat memeriksa link perpustakaan Anda. Coba lagi saat Anda online.</string>
+    <string name="brink_link_verify_apple">Periksa masuk Apple</string>
+    <string name="brink_local_network_allow">Izinkan akses jaringan lokal</string>
+    <string name="brink_local_network_description">Hubungkan ke Sonos speaker dan podcast yang dihosting di Wi-Fi Anda.</string>
+    <string name="brink_nav_inbox">Kotak Masuk</string>
+    <string name="brink_notification_refresh_channel">Penyegaran podcast</string>
+    <string name="brink_notification_refresh_progress">%1$d dari %2$d pertunjukan</string>
+    <string name="brink_notification_refreshing">Podcast yang menyegarkan</string>
+    <string name="brink_notification_reminder_body">Podcast dan Berikutnya sudah siap saat Anda siap.</string>
+    <string name="brink_notification_reminder_channel">Pengingat mendengarkan</string>
+    <string name="brink_notification_reminder_title">Saatnya mendengarkan dengan baik</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Batal</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink tidak dapat menemukan cukup banyak acara. Hubungkan kembali untuk mencoba lagi.</string>
+    <string name="brink_onboarding_choose">Unggah berkas OPML.</string>
+    <string name="brink_onboarding_choose_different">Pilih file lain</string>
+    <string name="brink_onboarding_clear_search">Hapus pencarian</string>
+    <string name="brink_onboarding_continue_empty">Lanjutkan tanpa mengikuti</string>
+    <string name="brink_onboarding_continue_library">Lanjutkan dengan perpustakaan saat ini</string>
+    <string name="brink_onboarding_dismiss">Tutup</string>
+    <string name="brink_onboarding_done">Selesai</string>
+    <string name="brink_onboarding_error">Ada yang tidak beres. Coba lagi.</string>
+    <string name="brink_onboarding_following">Diikuti</string>
+    <string name="brink_onboarding_google">Lanjutkan dengan Google</string>
+    <string name="brink_onboarding_guest">Lanjutkan sebagai tamu</string>
+    <string name="brink_onboarding_import_action">Impor</string>
+    <string name="brink_onboarding_import_detail">Bawalah podcast yang sudah Anda ikuti dari Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d dari %2$d diperiksa</string>
+    <string name="brink_onboarding_import_skip">Lewati untuk saat ini</string>
+    <string name="brink_onboarding_import_summary">%1$d diikuti · %2$d sudah diikuti · %3$d tidak tersedia</string>
+    <string name="brink_onboarding_import_title">Bawa acaramu ke Brink</string>
+    <string name="brink_onboarding_importing">Mengimpor podcast…</string>
+    <string name="brink_onboarding_intro_detail">Brink membantu Anda mendengarkan dengan lebih baik, menyimpan momen penting dengan catatan, dan menemukan apa yang akan diputar selanjutnya berdasarkan minat Anda.</string>
+    <string name="brink_onboarding_intro_title">Podcast, semuanya di satu tempat.</string>
+    <string name="brink_onboarding_no_feeds_saved">Beberapa podcast tidak dapat diikuti. Coba lagi atau pilih acara lainnya.</string>
+    <string name="brink_onboarding_opml_card_detail">Pilih file langganan yang diekspor dari Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Bagaimana cara mendapatkan file OPML?</string>
+    <string name="brink_onboarding_opml_help_footnote">File OPML menampilkan acara yang Anda ikuti. Episode yang diputar dan posisi mendengarkan tidak terbawa.</string>
+    <string name="brink_onboarding_opml_help_title">Ekspor file OPML.</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Ketuk Impor &amp; Ekspor OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Buka Pocket Casts dan ketuk Profil.</string>
+    <string name="brink_onboarding_pocket_return">Kembali ke Brink dan ketuk Unggah file OPML.</string>
+    <string name="brink_onboarding_pocket_save">Pilih Simpan file dan simpan file OPML di perangkat Anda.</string>
+    <string name="brink_onboarding_pocket_settings">Ketuk roda gigi Pengaturan.</string>
+    <string name="brink_onboarding_reading">Membaca langganan…</string>
+    <string name="brink_onboarding_replay_detail">Pilih minat Anda dan temukan podcast baru untuk diikuti.</string>
+    <string name="brink_onboarding_results">Hasil pencarian</string>
+    <string name="brink_onboarding_retry">Coba lagi</string>
+    <string name="brink_onboarding_return_to_picks">Kembali ke pilihan podcast</string>
+    <string name="brink_onboarding_review">Tinjau langganan</string>
+    <string name="brink_onboarding_saving">Menyimpan pilihan Anda…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Temukan acara dari tangkapan layar perpustakaan Pocket Casts Anda.</string>
+    <string name="brink_onboarding_screenshot_choose">Pilih tangkapan layar</string>
+    <string name="brink_onboarding_screenshot_choose_again">Pilih tangkapan layar yang berbeda</string>
+    <string name="brink_onboarding_screenshot_heading">Impor dari tangkapan layar</string>
+    <string name="brink_onboarding_screenshot_instructions">Pilih tangkapan layar perpustakaan Pocket Casts Anda. Brink mencari judul acara yang dapat dibaca.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Tidak ada acara yang cocok. Coba tangkapan layar dengan nama acara lengkap terlihat.</string>
+    <string name="brink_onboarding_screenshot_read_as">Baca sebagai %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink tidak dapat membaca tangkapan layar tersebut. Pilih gambar yang berbeda dan coba lagi.</string>
+    <string name="brink_onboarding_screenshot_review">Tinjau pertandingan</string>
+    <string name="brink_onboarding_screenshot_review_detail">Pilih acara yang ingin Anda ikuti.</string>
+    <string name="brink_onboarding_screenshot_scanning">Mencari nama podcast…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Di Pocket Casts, buka Podcast, ketuk menu tiga titik, lalu pilih Daftar di bawah Tata Letak.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Jaga agar nama acara tetap terlihat sepenuhnya. Anda dapat memilih hingga 10 tangkapan layar.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink membaca gambar pada perangkat ini dan kemungkinan besar menggunakan nama acara untuk pencarian direktori.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Tinjau pertandingan dan pilih acara mana yang akan diikuti.</string>
+    <string name="brink_onboarding_screenshot_title">Unggah tangkapan layar</string>
+    <string name="brink_onboarding_screenshot_unavailable">Pencarian podcast tidak tersedia. Hubungkan kembali dan coba lagi.</string>
+    <string name="brink_onboarding_search">Cari podcast</string>
+    <string name="brink_onboarding_search_empty">Tidak ada podcast yang ditemukan. Coba pencarian lain.</string>
+    <string name="brink_onboarding_see_all">Lihat semuanya</string>
+    <string name="brink_onboarding_setup">Menyiapkan podcast Anda</string>
+    <string name="brink_onboarding_signing_in">Masuk…</string>
+    <string name="brink_onboarding_start">Mulailah mendengarkan</string>
+    <string name="brink_onboarding_suggestions">Pilih podcast untuk diikuti</string>
+    <string name="brink_onboarding_suggestions_detail">Ikuti beberapa pertunjukan untuk memulai. Umpan Anda tumbuh di sekitar mereka.</string>
+    <string name="brink_onboarding_tap_to_continue">Ketuk di mana saja untuk lanjut</string>
+    <string name="brink_onboarding_top_chart">Teratas di %1$s</string>
+    <string name="brink_onboarding_topics">Pilih yang kamu suka</string>
+    <string name="brink_onboarding_topics_detail">Ketuk topik yang terasa seperti kamu. Brink terus belajar selagi kamu mendengarkan.</string>
+    <string name="brink_open_show">Buka acara</string>
+    <string name="brink_playback_audio">Kecepatan &amp; suara</string>
+    <string name="brink_playback_autoplay">Terus mainkan setelah Berikutnya</string>
+    <string name="brink_playback_custom_audio">Sesuaikan kecepatan &amp; suara</string>
+    <string name="brink_playback_custom_skip">Sesuaikan tombol lewati</string>
+    <string name="brink_playback_defaults_summary">Digunakan oleh podcast yang mengikuti default aplikasi.</string>
+    <string name="brink_playback_episode_boundaries">Dalam setiap episode</string>
+    <string name="brink_playback_interruptions">Interupsi</string>
+    <string name="brink_playback_notifications">Saat notifikasi diputar</string>
+    <string name="brink_playback_player_display">Tampilan pemain</string>
+    <string name="brink_playback_podcast_scope">Podcast ini</string>
+    <string name="brink_playback_resume">Mundur setelah jeda</string>
+    <string name="brink_playback_resume_help">Putar ulang sedikit audio setelah Anda dijeda selama 5 menit atau lebih.</string>
+    <string name="brink_playback_resume_rewind">Putar ulang saat melanjutkan</string>
+    <string name="brink_playback_seconds">%1$d detik</string>
+    <string name="brink_playback_start_resume">Memulai &amp; melanjutkan</string>
+    <string name="brink_playback_using_audio_defaults">Menggunakan kecepatan aplikasi, pemangkasan keheningan, dan peningkatan suara.</string>
+    <string name="brink_playback_using_skip_defaults">Default aplikasi: mundur %1$d detik, maju %2$d detik.</string>
+    <string name="brink_player_classic">Klasik</string>
+    <string name="brink_player_classic_description">Pemutar mini mengambang di atas bilah navigasi.</string>
+    <string name="brink_player_episode_notes">Catatan episode</string>
+    <string name="brink_player_episode_video">Video episode</string>
+    <string name="brink_player_move_earlier">Pindahkan %1$s tadi</string>
+    <string name="brink_player_move_later">Pindahkan %1$s nanti</string>
+    <string name="brink_player_move_to_top_of_more">Pindahkan %1$s ke atas Lainnya</string>
+    <string name="brink_player_position">Posisi pemutaran</string>
+    <string name="brink_player_prioritize_more_actions">Prioritaskan Lebih banyak tindakan</string>
+    <string name="brink_player_prioritize_more_actions_hint">Pilih pintasan mana yang muncul pertama kali di Lainnya.</string>
+    <string name="brink_player_speed_description">Kecepatan pemutaran, %1$s kali</string>
+    <string name="brink_player_strip">Strip Pemain</string>
+    <string name="brink_player_strip_description">Berlabuh di bawah bilah navigasi dalam tata letak potret ringkas.</string>
+    <string name="brink_podcast_settings_alerts">Peringatan episode baru</string>
+    <string name="brink_podcast_settings_archive_rules">Episode mana yang akan diarsipkan</string>
+    <string name="brink_podcast_settings_archive_summary">Sembunyikan episode yang diputar atau episode lama</string>
+    <string name="brink_podcast_settings_custom_list">Sesuaikan daftar episode</string>
+    <string name="brink_podcast_settings_display_summary">Urutkan dan kelompokkan episode</string>
+    <string name="brink_podcast_settings_downloads_summary">Pengunduhan otomatis dan batas episode</string>
+    <string name="brink_podcast_settings_episode_list">Daftar episode</string>
+    <string name="brink_podcast_settings_list_defaults">Default aplikasi: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Tambahkan pintasan podcast</string>
+    <string name="brink_podcast_settings_pin_summary">Buka podcast ini dari layar beranda Anda</string>
+    <string name="brink_podcast_settings_playback_summary">Kecepatan, suara, dan lompatan</string>
+    <string name="brink_podcast_settings_playlists_summary">Sertakan podcast ini dalam daftar putar cerdas</string>
+    <string name="brink_podcast_settings_priority">Prioritaskan di Rumah</string>
+    <string name="brink_podcast_settings_queue_summary">Tambahkan episode baru ke Berikutnya</string>
+    <string name="brink_podcast_settings_sort_group">Menyortir &amp; mengelompokkan</string>
+    <string name="brink_podcast_settings_title">Pengaturan podcast</string>
+    <string name="brink_preview_show">Pratinjau acara</string>
+    <string name="brink_profile_choose_photo">Pilih foto</string>
+    <string name="brink_profile_edit_photo">Edit foto profil</string>
+    <string name="brink_profile_listened_for">Kamu sudah mendengarkan selama</string>
+    <string name="brink_profile_photo_failed">Foto profil Anda tidak dapat disimpan. Coba lagi dengan foto dari perpustakaan Anda.</string>
+    <string name="brink_profile_photo_picker_failed">Pemilih foto tidak dapat terbuka. Coba lagi.</string>
+    <string name="brink_profile_remove_photo">Hapus foto</string>
+    <string name="brink_profile_system_notifications">Pemberitahuan sistem</string>
+    <string name="brink_profile_theme">Mode terang &amp; gelap</string>
+    <string name="brink_profile_view_stats">Lihat statistik mendengarkan</string>
+    <string name="brink_publisher_ad_skip">Lewati iklan yang ditandai penerbit</string>
+    <string name="brink_publisher_ad_undo">Batalkan lompatan iklan</string>
+    <string name="brink_queue_hide_search">Sembunyikan pencarian</string>
+    <string name="brink_queue_history_add_missing">Tambahkan episode yang hilang</string>
+    <string name="brink_queue_history_replace">Ganti Berikutnya</string>
+    <string name="brink_queue_history_replace_description">Episode yang disimpan akan menggantikan episode yang menunggu. Episode pemutaran Anda tetap di tempatnya.</string>
+    <string name="brink_queue_history_replace_title">Ganti antrean Berikutnya Anda?</string>
+    <string name="brink_queue_open_inbox">Buka Kotak Masuk</string>
+    <string name="brink_queue_play_time">Mainkan · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s kiri</string>
+    <string name="brink_queue_search">Cari di Berikutnya</string>
+    <string name="brink_queue_search_count">%1$d dari %2$d episode cocok</string>
+    <string name="brink_queue_search_failed">Berikutnya tidak dapat dicari</string>
+    <string name="brink_queue_search_hint">Pertunjukan, episode, atau catatan</string>
+    <string name="brink_queue_searching">Mencari Selanjutnya…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s diketahui</string>
+    <string name="brink_queue_time_left">%1$s · %2$s kiri</string>
+    <string name="brink_search_bookmarks">Cari markah</string>
+    <string name="brink_search_collection">Cari episode</string>
+    <string name="brink_search_downloads">Cari unduhan</string>
+    <string name="brink_search_languages">Cari bahasa</string>
+    <string name="brink_search_settings">Pengaturan pencarian</string>
+    <string name="brink_select_shown">Pilih ditampilkan</string>
+    <string name="brink_settings_home_sections">Bagian Beranda</string>
+    <string name="brink_settings_update_preferences">Perbarui preferensi</string>
+    <string name="brink_show_listened">%1$s dari %2$s mendengarkan</string>
+    <string name="brink_show_listened_unknown_duration">%1$s mendengarkan</string>
+    <string name="brink_sleep_timer_notification">Brink pengatur waktu tidur</string>
+    <string name="brink_sleep_timer_remaining">Sisa waktu</string>
+    <string name="brink_stats_all_time">Sepanjang waktu</string>
+    <string name="brink_stats_load_failed">Statistik mendengarkan tidak dapat dimuat.</string>
+    <string name="brink_stats_since">Sejak %1$s</string>
+    <string name="brink_stats_this_year">tahun ini</string>
+    <string name="brink_strip_loading">Memuat pemutaran</string>
+    <string name="brink_strip_more_actions">Tindakan pemutaran lainnya</string>
+    <string name="brink_strip_open_player">Buka pemutar untuk %1$s</string>
+    <string name="brink_strip_skip_back">Kembali %1$d detik</string>
+    <string name="brink_strip_skip_forward">Maju %1$d detik</string>
+    <string name="brink_strip_timer_off">Pengatur waktu mati</string>
+    <string name="brink_strip_timer_on">Pengatur waktu aktif</string>
+    <string name="brink_sync_checking">Memeriksa Google Drive untuk perpustakaan Anda…</string>
+    <string name="brink_sync_continue_offline">Lanjutkan selagi sinkronisasi tertunda</string>
+    <string name="brink_sync_failed">Sinkronisasi Google tidak dapat diselesaikan. Perpustakaan lokal Anda disimpan di ponsel ini.</string>
+    <string name="brink_sync_no_backup">Belum ada perpustakaan tersimpan di akun Google ini</string>
+    <string name="brink_sync_now">Sinkronkan sekarang</string>
+    <string name="brink_sync_off">Sinkronisasi perpustakaan Google tidak aktif</string>
+    <string name="brink_sync_reconnect">Masuk lagi untuk melanjutkan sinkronisasi Google</string>
+    <string name="brink_sync_restored">Perpustakaan dipulihkan dari Google Drive</string>
+    <string name="brink_sync_saved">Perpustakaan disinkronkan</string>
+    <string name="brink_sync_title">Sinkronisasi perpustakaan Google</string>
+    <string name="brink_sync_waiting">Ada perubahan yang menunggu untuk disinkronkan</string>
+    <string name="brink_sync_wifi">Menunggu Wi-Fi untuk menyinkronkan perpustakaan Anda</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 hari yang lalu</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Koleksi Anda sendiri</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Notifikasi senyap saat Brink memeriksa podcast. Membutuhkan pemberitahuan untuk diizinkan.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Sebuah acara bisa berada dalam satu folder.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Tentang</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Perhitungkan kecepatan pemutaran dalam sisa waktu pemain</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Tindakan</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Tambahkan penanda untuk kembali ke stempel waktu tepatnya atau menyimpan catatan.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Tambahkan episode ke Berikutnya dari menunya.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Tambahkan rilis mendatang dari podcast yang dipilih. Episode yang sudah ada tidak ditambahkan saat Anda mengaktifkan aturan.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Tambahkan file yang diimpor ke Berikutnya</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Tambahkan episode baru</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Tambahkan kontrol pemutaran dan arahkan rute ke perpustakaan Anda.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Tambahkan pertunjukan ke layar Utama</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Tambahkan ke akhir Berikutnya</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Tambahkan ke daftar putar</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Tambahkan ke antrean</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Sesuaikan waktu yang tersisa</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Lanjutan</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Setelah 24 jam. Menyimpan salinan manual, suka, bookmark, dan Berikutnya.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Setelah 24 jam. Menyimpan unduhan manual, suka, bookmark, dan episode di Berikutnya.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Semua</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Semua pertunjukan diikuti</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Semua podcast</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Izinkan pengarsipan otomatis untuk menyertakan episode yang Anda sukai</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Izinkan aturan pengunduhan latar belakang</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Sudah menggunakan Brink? Pulihkan perpustakaan Anda</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Reset juga pengaturan daftar episode khusus saat mengubah default</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Selalu tampilkan Berikutnya dalam warna gelap</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Pilihan kosong mencakup semua acara yang diikuti.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Pengingat opsional di ponsel ini; pengiriman mungkin tertunda karena Android kontrol baterai.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Folder apa pun</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">Aplikasi</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Ikon aplikasi</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Bahasa aplikasi</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Versi aplikasi, perangkat, pengaturan, dan log aplikasi terkini. Tidak ada podcast atau riwayat mendengarkan.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Tampilan</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Diterapkan pada podcast tanpa pengaturan khusus</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Berlaku untuk pengunduhan otomatis</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Berlaku untuk pengunduhan manual baru</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Berlaku untuk notifikasi media, layar kunci dan Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Menerapkan</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Terapkan perubahan pada</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Terapkan ke podcast yang ada</string>
+    <string name="brink_ui_archive_534112" formatted="false">Arsip…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Arsip</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Arsipkan semua episode yang diputar…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arsip dan retensi</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Arsipkan episode?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Arsip menyembunyikan episode dan menghapus salinan offline. Mendengarkan riwayat dan momen yang disimpan tetap ada.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Arsipkan episode yang tidak aktif</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Arsipkan episode yang diputar</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Episode yang diarsipkan disembunyikan dari feed Anda. Salinan offline dan entri antrian yang tertunda akan dihapus; riwayat mendengarkan, suka dan bookmark tetap tersimpan.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Arsipkan episode yang diputar dan putar episode berikutnya</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Atur pesanan khusus…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Kontrol karya seni dan pemutaran</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Karya seni di layar kunci</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Tanyakan sebelum memutar episode yang tidak diunduh</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Klip audio dan video dibuat di ponsel ini dan memerlukan waktu beberapa saat untuk streaming episode.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Efek audio</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Audio memudar dengan lembut selama lima detik terakhir.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Batas penambahan otomatis</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Arsip otomatis</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Unduh otomatis</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Arsip otomatis menyimpan episode saat ini, Berikutnya, dan bookmark. Episode yang dipulihkan dilindungi dari batas episode.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Pencadangan otomatis menggunakan koneksi tidak berbayar</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Pencadangan otomatis akan berhenti. Cadangan cloud dan perpustakaan lokal Anda yang ada akan disimpan.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Batas unduhan otomatis per pertunjukan</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Unduhan otomatis</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Pengunduhan otomatis hanya pada Wi-Fi.</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Pencadangan Drive otomatis akan berhenti di ponsel ini. Perpustakaan Anda di sini dan cadangan Anda di Google Drive disimpan.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Pengunduhan daftar putar otomatis</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Setelan antrean otomatis tidak dapat dimuat.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Aturan otomatis menyimpan episode saat ini, Berikutnya, dan bookmark. Episode yang disukai akan disimpan kecuali diaktifkan di atas. Membatalkan pengarsipan mengembalikan visibilitas tanpa mengunduh lagi.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Otomatis Berikutnya</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podcast Otomatis Berikutnya</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Pekerjaan otomatis menunggu baterai dan penyimpanan yang memadai. Android mungkin menundanya. Cache streaming bersifat sementara; gunakan Unduh untuk salinan offline yang disimpan.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Ikuti podcast secara otomatis saat Anda memutar salah satu episodenya</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Putar otomatis</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Rilis yang tersedia dari acara yang kamu ikuti.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Kembali</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Kembali ke pemain</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Kembali ke daftar putar</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Kembali ke riwayat antrian</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Kembali ke pengaturan</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Kembali ke Pengaturan</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Kembali untuk menyambut</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Cadangkan secara otomatis</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Cadangkan sekarang</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Lencana</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Waktu tidur</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Kontrol waktu tidur tidak tersedia saat perpustakaan Anda dimuat atau dipulihkan.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Suara konfirmasi penanda</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Catatan markah</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Markah</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink mengunduh kembali setiap episode yang disimpan ke lokasi baru dan menghapus salinan lama. Episode dialirkan hingga salinan barunya selesai.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink untuk Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink tidak memiliki akun, iklan, analitik, atau pelacakan. Perpustakaan, riwayat pendengaran, dan statistik Anda tetap ada di ponsel ini;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink tetap hitam, putih dan abu-abu; karya seni memasok warna.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink situs web</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache seluruh episode saat streaming</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Batal</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Batalkan episode</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Keterangan (opsional)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Format kartu dan video</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kartu, QR atau klip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Ubah pengatur waktu</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Perubahan berlaku untuk podcast ini</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Bab</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Periksa episode baru untuk peringatan, otomatis Berikutnya, dan unduhan. Membuka acara selalu menyegarkannya.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Pilih cadangan Brink Android.</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Pilih koleksi dari Perpustakaan.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Pilih durasi atau akhir baru</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Pilih preset atau atur hitungan mundur khusus.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Pilih map</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Pilih bagaimana Waktu Tidur dimulai lagi.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Pilih seberapa jauh pemain melompat mundur dan maju.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Pilih interval untuk podcast ini</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Pilih berkas OPML.</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Pilih podcast</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Pilih pintasan dan urutannya. Lainnya tetap di bawah More.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Pilih pertunjukan</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Pilih acara dari pengaturan acaranya. Unduhan yang ada akan disimpan ketika batas ini berubah.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Pilih tombol baris utama dan gesek antrian pertama. Tindakan Putar Eksplisit dan antrean tetap ada di Lainnya.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Pilih suara dan getaran episode baru di pengaturan Android.</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Pilih topik untuk mempersonalisasi penemuan</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Pilih hingga 100 podcast. Penerima dapat mengimpor file OPML ini; itu berisi tautan umpan dan tidak ada riwayat mendengarkan.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Pilih hingga tiga tombol pada notifikasi episode baru.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Pilih di mana rilis mendatang dari podcast ini akan muncul.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Pilih playlist cerdas mana yang menyertakan episode dari acara ini.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Bersihkan unduhan otomatis yang diputar</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Hapus</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Hapus semuanya</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Hapus cache karya seni</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Hapus pencarian bookmark</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Hapus riwayat</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Hapus riwayat antrian</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Hapus riwayat antrean?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Hapus penelusuran terkini?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Hapus pencarian</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Hapus cache streaming</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Hapus pencarian transkrip</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Kosongkan antrean</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Kosongkan antreanmu?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Tutup bookmark</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Tutup pemain</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Tutup pencarian</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Tutup pilihan</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Tutup tampilkan bookmark</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Warna</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Widget pemutar ringkas</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Hubungkan Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Lanjutkan</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Lanjutkan mendengarkan</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Lanjutkan episode Anda saat ini</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Pemutaran terus menerus</string>
+    <string name="brink_ui_create_475949" formatted="false">Buat</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Buat folder di Perpustakaan terlebih dahulu.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Buat playlist manual di Perpustakaan terlebih dahulu.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Buat dan tambahkan</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Buat klip</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Bab saat ini</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Episode saat ini</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Pengatur waktu saat ini</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Tindakan media khusus</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Pesanan khusus</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Pemutaran khusus</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Interval lompatan khusus</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Pengingat mendengarkan setiap hari</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Sekitar 15 menit setelah perubahan, ditambah setiap hari, ketika Android mengizinkan pekerjaan latar belakang</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Berikutnya gelap</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Penggunaan data</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Hapus unduhan berdasarkan status mendengarkan</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Hapus unduhan yang ada</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Hapus</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Hapus file setelah diputar</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Hapus map</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Hapus file ini?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Bahasa perangkat</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Putuskan sambungan</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Putuskan sambungan Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Putuskan sambungan Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Temukan dan cari wilayah</string>
+    <string name="brink_ui_display_34e108" formatted="false">Menampilkan</string>
+    <string name="brink_ui_done_11a676" formatted="false">Selesai</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Unduh semua…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Unduh</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Unduh episode terbaru saat mengikuti</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Batas unduhan</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Unduh episode baru</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Unduh sekarang · izinkan data seluler</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Unduh daftar putar secara otomatis</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Unduh podcast dan karya seni episode lagi</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Unduh Selanjutnya secara otomatis</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Unduh Berikutnya</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Unduh saat mengikuti</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Unduhan</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Unduhan pada data seluler</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Pintasan unduhan</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Durasi</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Durasi pesanan memperhitungkan waktu yang sudah didengarkan.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Sunting nama</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Akhiri pemutaran</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Tindakan episode</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Akhir episode &amp; bab</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Detail episode</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Batas episode</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Tautan episode</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Daftar episode</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Catatan episode</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Catatan episode tidak dapat dimuat. Perpustakaan tersimpan Anda tidak berubah.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Tombol baris episode</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Episode tidak tersedia</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Episode tidak tersedia di perpustakaan ini. Stempel waktu dan catatan Anda disimpan.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Episode</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Episode dari semua podcast</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Episode diperbarui secara otomatis saat perpustakaan Anda berubah.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Perluas pemutar saat Anda memilih sebuah episode</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Ekspor dan cadangan</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Ekspor file cadangan</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Masukan</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Rasakan pilihan, pemutaran, dan momen yang disimpan</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Pemeriksaan berkas</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Temukan podcast yang diikuti</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Temukan file yang sudah selesai dan pulihkan tautan offline</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Temukan di transkrip</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Temukan podcast</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Menemukan file podcast yang sudah selesai dan memulihkan tautan offline-nya. Audio disimpan di perangkat ini; tidak ada yang diunduh atau dihapus.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Selesaikan episode ini dan putar episode berikutnya di Berikutnya</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Perbaiki unduhan</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Nama folder</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Folder</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Ikuti</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Ikuti podcast untuk melihat rilisnya di Kotak Masuk Anda.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Ikuti acara untuk menambahkannya ke folder ini.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Ikuti umpan RSS.</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Ikuti setiap podcast dalam file langganan yang diekspor</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Ikuti pemutaran</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Ikuti acara yang Anda mainkan</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Acara yang diikuti, suka, Berikutnya, daftar putar, bookmark, kemajuan mendengarkan, profil, dan preferensi. Unduhan audio dan file audio yang diimpor tetap ada di ponsel Anda. Cadangan adalah data aplikasi pribadi di Google Drive Anda; mereka tidak menyinkronkan dengan iCloud atau menggabungkan perubahan antar perangkat.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Diikuti</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Dapatkan pemberitahuan saat acara ini merilis sebuah episode</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Pergi untuk menunjukkan</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive cadangan dan file pemulihan portabel</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Episode grup</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Grup yang tidak diarsipkan menunjukkan bahwa berbagi suatu kategori. Tidak ada yang berubah sampai Anda membuat folder.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Panduan dan detail kontak</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Umpan balik haptik</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Mengalami masalah?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Kontrol headphone</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Membantu</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Bantuan di web</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Sembunyikan pemberitahuan saat dijeda</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Sembunyikan episode yang dipilih, hapus salinan offline-nya, dan hapus dari Berikutnya. Episode saat ini disimpan. Suka, bookmark, dan riwayat mendengarkan tetap tersimpan. Pembatalan pengarsipan tidak mengunduh lagi.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Sembunyikan episode ini dan hapus unduhannya serta entri Berikutnya yang tertunda. Status mendengarkan, suka dan bookmark tetap disimpan. Episode saat ini disimpan.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Sembunyikan episode ini, hapus salinan offline-nya, dan hapus dari Berikutnya. Episode saat ini disimpan. Suka, bookmark, dan riwayat mendengarkan tetap tersimpan.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Riwayat</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Beranda</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Layar beranda</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Bagaimana Brink menangani informasi Anda</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Impor</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Impor audio</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Impor dari aplikasi lain</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Impor berkas OPML.</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Impor OPML dari tautan</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Impor daftar podcast</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Impor podcast</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Sedang berlangsung</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Sertakan episode yang diarsipkan</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Sertakan episode yang diarsipkan di setiap daftar Episode acara secara default</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Sertakan episode yang disukai</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Sertakan episode yang diputar saat menelusuri episode acara di Android Auto atau Otomotif</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Mewarisi urutan dan pengelompokan default</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Dimulainya kembali pemutaran yang cerdas</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Minat</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; lanjutkan</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Simpan salinan episode saat ini dan Berikutnya sebagai playlist. Up Next sendiri tidak berubah.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Simpan salinan file</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Simpan episode terbaru</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Jaga agar layar tetap terjaga</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Pertahankan posisi mendengarkan episode ini</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Pertahankan momen ini</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Bawalah perpustakaan Anda bersama Anda</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">30 hari terakhir</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Pencadangan terakhir berhasil</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Tata letak</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Tinggalkan ulasan di Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Biarkan seseorang memindai episode ini</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Cadangan Perpustakaan</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Perpustakaan</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Lisensi dan pemberitahuan untuk perangkat lunak sumber terbuka termasuk dalam Brink. File sumber yang disertakan tersedia di bawah.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Lisensi dan pengakuan sumber</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Suka dipilih</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Hanya episode yang disukai</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Batasan per pertunjukan</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Nama daftar</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Dengarkan beberapa episode dan acara teratas Anda akan muncul di sini.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Didengarkan</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Mendengarkan waktu pengingat</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Waktu mendengarkan mencakup riwayat pendengaran ponsel ini. Waktu yang dihemat dihitung sejak statistik dimulai. Statistik bukan bagian dari cadangan.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Total mendengarkan, waktu yang dihemat, dan rekap tahunan Anda dimulai lagi dari nol. Riwayat mendengarkan disimpan.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Muat lebih banyak podcast</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Memuat bab…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Memuat transkrip penerbit…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Buatlah playlist secara manual, atau gunakan aturan agar playlist selalu terbaru.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Membuat suara pelan lebih mudah didengar</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Membuat suara yang lebih pelan lebih mudah didengar</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Kelola unduhan</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Pembersihan manual</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Pengunduhan manual menggunakan pengaturan data seluler di atas</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Pengunduhan manual menggunakan pengaturan data seluler di Penyimpanan &amp; penggunaan data</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Tandai sebagai telah diputar</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Markus bermain</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Tandai belum diputar</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Menit maks.</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Perintah tindakan media</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Menit min.</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Lebih banyak tindakan</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Lainnya</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Lebih banyak ruang untuk informasi episode</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Sebagian besar aplikasi podcast dapat mengekspor file OPML yang mencantumkan acara yang Anda ikuti. Brink mengikuti setiap pertunjukan di dalamnya.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Bergerak</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Pindah lebih awal</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Pindahkan unduhan yang ada</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Pindah lebih akhir</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Pergerakan muncul ke atas atau ke bawah. Pertunjukan baru bergabung di akhir.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Memindahkan acara ke sini akan menghapusnya dari folder sebelumnya.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Nama</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Materi Asli 3 Ekspresif · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Tindakan episode baru</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Episode baru</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Folder baru</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Daftar putar baru</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Rilis baru</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Lebih baru</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Audio yang baru diimpor bergabung dengan akhir antrean Anda</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Berita dan bantuan</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Tombol berikutnya</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Episode selanjutnya</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Tidak ada bab yang disediakan</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Tidak ada episode yang cocok.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Tidak ada penanda yang cocok</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Tidak ada teks yang cocok</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Tidak ada transkrip penerbit</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Belum ada perubahan antrean yang disimpan</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Tidak ada transkrip yang dapat dibaca</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Tidak ada hasil</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Tidak ada</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Nanti saja</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Belum ada apa pun di sini</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Notifikasi</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Pemberitahuan dan kontrol media</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Sekarang sedang diputar</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">mendengarkan</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Nonaktif membuat pengunduhan episode yang Anda sukai tetap dilakukan</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Mendengarkan offline</string>
+    <string name="brink_ui_older_03281c" formatted="false">Lebih tua</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Hasil online tidak tersedia</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Hanya di Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Hanya menghapus snapshot yang disimpan; antrian Anda saat ini tetap tidak berubah.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Hanya saat mengisi daya</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Buka episode yang disimpan di perangkat ini</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Buka Perpustakaan</string>
+    <string name="brink_ui_open_player" formatted="false">Buka pemain</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Buka pemutar saat pemutaran dimulai</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Lisensi sumber terbuka</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Buka Berikutnya</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Episode pembuka…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Dibuka saat ini di Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Opsional. Brink tidak memiliki server: akun Anda tetap ada di ponsel ini, dan cadangan hanya masuk ke folder pribadi di Drive Anda.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Urutan</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Tempelkan alamat web yang menyajikan file OPML.</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Jeda</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Personalisasikan lagi</string>
+    <string name="brink_ui_play_436e61" formatted="false">Putar</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Memutar nada pendek saat penanda headphone disimpan</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Putar episode</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Mainkan terakhir</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Mainkan terbaru</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Putar berikutnya</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Mainkan notifikasi</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Mainkan Berikutnya di ketuk</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Putar video sebagai audio</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Pemutaran</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Pemutaran berubah. Coba buka tindakan ini lagi.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Pemutaran, pengunduhan, dan preferensi</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Masalah pemutaran</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Pengaturan pemutaran tidak tersedia saat perpustakaan Anda dimuat atau dipulihkan.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Pengaturan pemutaran</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Kecepatan pemutaran</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Pemutaran berhenti secara otomatis ketika pengatur waktu ini selesai.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Sudah diputar</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Pemutar</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Pintasan pemain</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Nama daftar putar</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Daftar putar</string>
+    <string name="brink_ui_podcast_show" formatted="false">Acara podcast</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Pilih podcast ini di carousel Beranda</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Pratinjau</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Tombol sebelumnya dan berikutnya pada headphone, mobil, dan perangkat Bluetooth.</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Perintah sebelumnya dan berikutnya berlaku untuk setiap podcast, termasuk perangkat Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Tombol sebelumnya</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioritaskan akurasi pencarian</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Acara prioritas</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Privasi</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Kebijakan privasi</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Profil</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Tautan penerbit dan tautan Brink.</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Jaringan penerbit</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR kode</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Riwayat antrian</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Riwayat antrean tidak dapat dimuat. Antrean Anda saat ini tidak berubah.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Urutan antrian</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Beri nilai Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Perubahan terkini</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Pencarian terkini</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Direkomendasikan oleh acara ini</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Rekam statistik mendengarkan secara mendetail</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Rekaman</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Pulihkan perpustakaan sebelumnya</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Muat ulang</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Segarkan semua karya seni</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Segarkan sekarang</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Segarkan podcast di latar belakang</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Segarkan acara</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Segarkan acara</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Segarkan untuk memeriksa akun ini untuk perpustakaan Brink yang disimpan.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Waktu pengingat</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Hapus unduhan</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Hapus unduhan…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Hapus setiap episode menunggu. Episode yang diputar tetap ada, dan riwayat antrean menyimpan salinannya.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Hapus dari Berikutnya</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Hapus audio yang diimpor setelah diputar sampai akhir</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Hapus unduhan yang dipilih?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Hapus pemberitahuan media saat pemutaran dijeda</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Ganti nama berkas</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Ganti nama daftar putar</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Menyusun ulang episode yang menunggu sambil mempertahankan episode saat ini dan status pemutaran. Nilai yang sama atau tidak diketahui mempertahankan urutan antreannya.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Ulangi selamat datang dan pengaturan topik</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Ganti Berikutnya?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Atur ulang</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Setel ulang statistik mendengarkan?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Atur ulang ke default</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Opsi mulai ulang</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Mulai ulang pengatur waktu sebelumnya</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Pulihkan cadangan perpustakaan</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Pulihkan file cadangan</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Pulihkan dari Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Pulihkan perpustakaan</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Pulihkan antrian</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Pulihkan perpustakaan Anda</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Memulihkan perpustakaan Anda…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Lanjutkan mendengarkan</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Lanjutkan mendengarkan pintasan</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Lanjutkan mundur</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Penyimpanan</string>
+    <string name="brink_ui_retry_942087" formatted="false">Coba lagi</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Coba lagi detail episode</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Coba lagi memuat episode</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Coba lagi pencarian online</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Coba lagi pemutaran</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Mundur 10 detik setelah jeda 5 menit, 15 detik setelah satu jam, dan 30 detik setelah sehari</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Mundur 5 detik setelah jeda lebih dari 30 detik</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS umpan</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Simpan</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Simpan salinannya</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Simpan sebagai daftar putar</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Simpan unduhan baru ke</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Simpan rilis baru secara otomatis. Episode yang ada tetap apa adanya.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Simpan episode dalam antrean untuk didengarkan secara offline</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Simpan episode terbaru saat Anda mengikuti suatu acara</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Simpan episode terbaru saat Anda mengikuti suatu acara</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Simpan sisa episode streaming ke penyimpanan sementara agar mendengarkan lebih lancar. Menggunakan Wi-Fi kecuali download data seluler aktif.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Simpan ke Google Drive Anda dan pulihkan saat Anda mengganti ponsel Android. Brink menyimpan tiga cadangan terbaru Anda.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Unduhan yang disimpan tetap ada di perangkat ini. Cache streaming bersifat sementara.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Momen yang disimpan</string>
+    <string name="brink_ui_search_49c266" formatted="false">Cari</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Cari folder</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Cari podcast langsung dan perpustakaan Anda</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Cari catatan, kutipan atau episode</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Cari acara</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Cari untuk menemukan lebih banyak folder.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Telusuri untuk menemukan lebih banyak acara.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Cari podcast Anda</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Pilih</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Pilih episode</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Pilih yang ditampilkan (hingga 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Pengaturan</string>
+    <string name="brink_ui_share_29887a" formatted="false">Bagikan</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Bagikan audio</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Bagikan kartu</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Bagikan diagnostik</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Bagikan episode</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Bagikan folder podcast</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Bagikan tautan</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Bagikan daftar podcast</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Bagikan kode QR.</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Bagikan video</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Persingkat jeda dan buat suara yang lebih pelan lebih mudah didengar.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Persingkat jeda senyap saat mendengarkan</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Tampilkan tindakan seperti kecepatan dan Tandai sebagai diputar di sebelah kontrol pemutaran</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Tampilkan diarsipkan</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Tampilkan episode yang diarsipkan</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Tampilkan karya seni episode di notifikasi media, layar kunci, dan tampilan mobil. Berlaku mulai episode berikutnya.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Pertunjukan, pembawa acara, tamu, atau topik</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Tampilkan lebih banyak podcast</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Tampilkan di pemutar</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Tampilkan episode yang diputar di dalam mobil</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Tampilkan kemajuan penyegaran</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Pengaturan acara</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Tampilkan lompatan maju dan mundur. Nonaktifkan untuk menampilkan episode sebelumnya dan berikutnya.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Keluar</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Keluar dari Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Masuk dengan Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Lompat mundur</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Tombol lompat</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Lewati kontrol</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Lewati decoding video di podcast video untuk menghemat data dan baterai</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Lompat maju</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Lewati intro</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Lewati bagian luar</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Lewati keheningan</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Pencarian lebih lambat namun tepat di beberapa file MP3. Berlaku untuk episode berikutnya yang dimuat.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Daftar putar cerdas</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Snapshot disimpan sebelum antrian berubah. Memulihkan menggantikan Berikutnya sambil mempertahankan episode saat ini dan status pemutarannya.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Beberapa file tidak dapat diverifikasi secara lengkap. Mereka tetap tidak berubah.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Urutkan episode</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Suara dan getaran</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Kecepatan dan efek audio</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Kecepatan dan efek audio dapat disesuaikan untuk setiap podcast.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Kecepatan dan efek</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Gambar persegi, cerita, atau lanskap</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Mulai dari posisi saat ini</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Mulailah mendengarkan</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Langkah-langkah untuk Apple Podcasts, Spotify, Pocket Casts dan lainnya</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Hentikan dan tutup episode ini. Tetap Berikutnya.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Berhentilah pada waktu istirahat alami, bukan pada waktu yang ditentukan.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Penyimpanan</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Streaming</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Streaming menggunakan data seluler?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Folder yang disarankan</string>
+    <string name="brink_ui_support_be9194" formatted="false">Mendukung</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Segitu dulu ya</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Episode tidak dapat dimuat. Perpustakaan Anda tidak berubah.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Dua tindakan pertama muncul di layar notifikasi dan kunci. Android Auto dapat menampilkan lebih banyak.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Episode pemutaran dan Berikutnya selalu disimpan.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Penerbit belum menyertakan catatan episode.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Transkrip penerbit tidak berisi teks yang dapat dibaca. Catatan episode masih tersedia.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Tema</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Episode ini tidak lagi tersedia di perpustakaan Anda.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Ini adalah daftar yang besar. Brink mengimpor satu podcast dalam satu waktu. Langganan yang sudah selesai disimpan jika Anda berhenti; buka kembali file untuk mencoba kembali entri yang belum selesai.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Penerbit ini tidak menyediakan transkrip di feed-nya. Anda masih dapat membaca catatan episode.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Penerbit ini belum menyertakan penanda bab untuk episode ini.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Pertunjukan ini</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Waktu dihemat</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Warnai widget layar beranda Brink dengan warna wallpaper Anda</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Judul</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Hari ini</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Pertunjukan teratas tahun ini</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Lacak waktu yang dihemat, pemutaran harian, dan acara teratas di perangkat ini. Kemajuan yang disimpan dan statistik yang ada disimpan.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Transkrip</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Transkrip tidak dapat dimuat</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Kutipan transkrip</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Pangkas keheningan</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Coba acara, tamu, atau topik lain.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Nonaktifkan untuk membuka detail episode. Tahan satu baris untuk menyusun ulang dalam mode mana pun.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Nonaktifkan untuk menampilkan karya seni podcast</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Batalkan pengarsipan semua episode</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Batalkan pengarsipan</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Tidak diarsipkan</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Berbeda dengan yang dipilih</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Belum diputar</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Berikutnya</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Berikutnya</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Urutan berikutnya</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Geser ke atas berikutnya</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Hingga lima menit sebagai audio, video, kartu atau tautan</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Gunakan tautan</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Gunakan maksimum setidaknya selama minimum.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Gunakan default aplikasi</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Gunakan default aplikasi atau pilih aturan untuk acara ini.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Gunakan kecepatan dan efek berbeda untuk podcast ini</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Gunakan urutan perpustakaan</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Gunakan pengatur waktu Waktu Tidur terakhir Anda</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Menggunakan jaringan unduhan otomatis dan pengaturan baterai Anda</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Peningkatan suara</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Warna wallpaper untuk widget</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Peringatkan sebelum streaming pada data seluler</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Situs web</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Apa yang disimpan</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Apa yang menonjol?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Ketika batasnya tercapai</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Saat Berikutnya berakhir, terus putar episode berikutnya yang belum diputar dari acara, daftar putar, daftar Unduhan, atau Yang Disukai yang terakhir Anda putar</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Saat audio diputar dan Brink terbuka</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Hanya Wi-Fi</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget pemutar lebar</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Pemain kompak</string>
+    <string name="brink_ui_widget_description" formatted="false">Lanjutkan podcast Anda, jeda, atau lewati tanpa membuka Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Kontrol pemutaran</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Dengan catatan</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Bekerja dengan Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Anda dapat menutup sheet ini sementara pemeriksaan berlanjut.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Pemutaran Anda saat ini, Berikutnya, unduhan dan riwayat mendengarkan tetap tidak berubah.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Episode, unduhan, bookmark, dan riwayat pendengaran Anda tetap ada di perpustakaan.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Acara, episode, dan unduhan yang Anda ikuti tetap ada di perpustakaan Anda. Daftar putar pintar yang menggunakan folder ini harus diedit terlebih dahulu.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Kotak Masuk Anda</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Perpustakaan Anda tidak dapat dimuat. Momen yang Anda simpan disimpan.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Perpustakaan Anda disimpan di perangkat ini. Simpan cadangan di Google Drive untuk memulihkannya di ponsel Android lain.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Perpustakaan Anda berfungsi offline. Hubungkan Google Drive di Library Backup untuk menyimpan salinan pemulihan untuk telepon Android lainnya.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Namamu</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Dengarkan baik-baik Anda berikutnya dimulai di sini</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Antrean Anda sebelumnya muncul di sini setelah menghapus, menghapus, mengurutkan, atau mengganti episode.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Antrian Anda jelas</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Episode yang Anda simpan akan muncul di sini.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Riwayat pencarian Anda di ponsel ini akan dihapus.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Acara teratasmu</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Topik Anda</string>
+    <string name="brink_youtube_empty">Tidak ada video terverifikasi yang tersedia untuk sumber ini.</string>
+    <string name="brink_youtube_link_label">YouTube saluran, daftar putar, atau tautan video</string>
+    <string name="brink_youtube_lookup">Menengadah</string>
+    <string name="brink_youtube_open">Buka di YouTube</string>
+    <string name="brink_youtube_open_link">Buka tautan YouTube.</string>
+    <string name="brink_youtube_podcasts">Podcast di YouTube</string>
+    <string name="brink_youtube_see_all">Lihat semuanya</string>
+    <string name="brink_youtube_show_less">Tampilkan lebih sedikit</string>
+    <string name="brink_youtube_unavailable">Katalog video tidak tersedia saat ini.</string>
+</resources>

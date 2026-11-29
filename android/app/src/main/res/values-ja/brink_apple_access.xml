@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">Appleでサインイン</string>
     <string name="brink_apple_access_title">iPhoneのBrink+</string>
+    <string name="brink_apple_access_reason">iPhoneでBrinkを使っていましたか？Appleでサインインすると、Brink+を引き継ぎ、ライブラリを移行できます。</string>
     <string name="brink_apple_access_detail">iPhoneでBrinkにサインインするときと同じApple Accountを使用してください。</string>
     <string name="brink_apple_access_active">Brink+を復元しました</string>
-    <string name="brink_apple_access_no_purchase">リンク済みのBrink+の購入が見つかりません。iPhoneでプロフィールを開き、「Use Brink+ on Android」を選んでから、ここで利用状況を確認してください。</string>
+    <string name="brink_apple_access_no_purchase">このApple AccountのBrink+購入が見つかりません。iPhoneでこのアカウントにサインインした状態でBrinkを開き、アカウント設定の「購入を復元」をタップしてから、ここでもう一度確認してください。</string>
     <string name="brink_apple_access_check">Brink+の利用状況を確認</string>
     <string name="brink_apple_access_checking">Brink+を確認中…</string>
     <string name="brink_apple_access_sign_out">BrinkでApple Accountからサインアウト</string>

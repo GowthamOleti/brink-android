@@ -1,0 +1,974 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d kapitel</item>
+        <item quantity="one">%d kapitel</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d avsnitt</item>
+        <item quantity="one">%d avsnitt</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d minuter</item>
+        <item quantity="one">%d minut</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d följda föreställningar</item>
+        <item quantity="one">%d följt show</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d poddar</item>
+        <item quantity="one">%d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Följ ytterligare %d poddar</item>
+        <item quantity="one">Följ %d podcast till</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Importera %d poddar</item>
+        <item quantity="one">Importera %d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Välj ytterligare %d ämnen</item>
+        <item quantity="one">Välj %d mer ämne</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Granska de %d podcasterna som finns i den här filen.</item>
+        <item quantity="one">Granska den %d podcasten som finns i den här filen.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d skärmdumpar kunde inte läsas.</item>
+        <item quantity="one">%1$d skärmdump kunde inte läsas.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d avsnitt</item>
+        <item quantity="one">%d avsnitt</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Stäng arket</string>
+    <string name="brink_apple_check_transfer_and_access">Kontrollera biblioteket och Brink+</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_restore_section">Återställa</string>
+    <string name="brink_backup_save_section">Backa upp</string>
+    <string name="brink_bedtime_auto_restart">Starta om när jag återupptar</string>
+    <string name="brink_bedtime_auto_restart_help">Starta om när du återupptar uppspelningen inom en minut efter att läggtiden är slut.</string>
+    <string name="brink_bedtime_change_timer">Byt timer</string>
+    <string name="brink_bedtime_chapter">Kapitel</string>
+    <string name="brink_bedtime_chapter_count">antal kapitel</string>
+    <string name="brink_bedtime_custom_duration">Anpassad tid</string>
+    <string name="brink_bedtime_decrease">Minska %1$s</string>
+    <string name="brink_bedtime_duration_range">1 till 240 minuter</string>
+    <string name="brink_bedtime_enter_chapters">Antal kapitel (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Antal avsnitt (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Minuter (1–240)</string>
+    <string name="brink_bedtime_episode">Avsnitt</string>
+    <string name="brink_bedtime_episode_count">antal avsnitt</string>
+    <string name="brink_bedtime_extend">+%1$d min</string>
+    <string name="brink_bedtime_increase">Öka %1$s</string>
+    <string name="brink_bedtime_minutes">Minuter</string>
+    <string name="brink_bedtime_no_chapters">Kapiteltimer är tillgängliga när det här avsnittet har kapitel.</string>
+    <string name="brink_bedtime_no_episode">Välj ett avsnitt för att starta läggdags.</string>
+    <string name="brink_bedtime_options">Timeralternativ</string>
+    <string name="brink_bedtime_pause_after">Pausa uppspelningen efter</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s kvar</string>
+    <string name="brink_bedtime_restart_current">Starta om aktuell timer</string>
+    <string name="brink_bedtime_shake">Skaka för att starta om</string>
+    <string name="brink_bedtime_shake_help">Återställ en aktiv nedräkning till dess ursprungliga varaktighet genom att skaka telefonen.</string>
+    <string name="brink_bedtime_shake_unavailable">Skaka omstart är inte tillgänglig på den här enheten.</string>
+    <string name="brink_bedtime_start">Starta timer</string>
+    <string name="brink_bedtime_timer_running">Timer igång</string>
+    <string name="brink_bedtime_turn_off">Stänga av</string>
+    <string name="brink_bedtime_update">Uppdatera timer</string>
+    <string name="brink_bottom_player">Navigering nederst</string>
+    <string name="brink_car_download_episode">Hämta avsnittet</string>
+    <string name="brink_car_queue_last">Lägg till i slutet av Up Next</string>
+    <string name="brink_car_queue_next">Spela härnäst</string>
+    <string name="brink_card_cover">Täcka</string>
+    <string name="brink_card_editorial">Redaktionell</string>
+    <string name="brink_card_format">Formatera</string>
+    <string name="brink_card_minimal">Minimal</string>
+    <string name="brink_card_preparing">Förbereder förhandsgranskning...</string>
+    <string name="brink_card_preview">Dela kortförhandsgranskning</string>
+    <string name="brink_card_retry_preview">Försök att förhandsgranska igen</string>
+    <string name="brink_card_split">Split</string>
+    <string name="brink_card_style">Stil</string>
+    <string name="brink_continue_empty">Inget påbörjat</string>
+    <string name="brink_continue_empty_support">Avsnitt du startar kommer att visas här när du går vidare till något annat.</string>
+    <string name="brink_continue_in_progress">Pågående</string>
+    <string name="brink_continue_remove">Ta bort från Fortsätt lyssna</string>
+    <string name="brink_design_about_show">Om denna show</string>
+    <string name="brink_design_all_categories">Alla kategorier</string>
+    <string name="brink_design_clear_category">Rensa filter: %1$s</string>
+    <string name="brink_design_discover_podcasts">Upptäck podcaster</string>
+    <string name="brink_design_listening_time">Lyssningstid</string>
+    <string name="brink_design_open_show_details">Öppna showdetaljer</string>
+    <string name="brink_design_retry_artwork">Försök med konstverk igen</string>
+    <string name="brink_design_search_options">Sökalternativ</string>
+    <string name="brink_design_search_placeholder">Sök efter poddar eller avsnitt</string>
+    <string name="brink_design_search_shows">Podcaster</string>
+    <string name="brink_design_waiting">Väntan</string>
+    <string name="brink_design_welcome">Välkommen till Brink</string>
+    <string name="brink_design_welcome_detail">Upptäck podcaster du kommer att älska, häng med i dina favoritprogram och gör varje lyssning till din egen.</string>
+    <string name="brink_empty_archived">Inga arkiverade avsnitt</string>
+    <string name="brink_empty_archived_support">Arkivera ett avsnitt från dess meny för att hitta det här.</string>
+    <string name="brink_empty_bookmarks">Inga bokmärken än</string>
+    <string name="brink_empty_bookmarks_search_support">Prova ett annat avsnitt, anteckning, utdrag eller filter.</string>
+    <string name="brink_empty_bookmarks_support">Lägg till ett bokmärke i spelaren för att återgå till det ögonblicket.</string>
+    <string name="brink_empty_clear_filters">Rensa filter</string>
+    <string name="brink_empty_completed">Inga avslutade avsnitt</string>
+    <string name="brink_empty_completed_support">Avsnitt som du avslutar eller markerar som lyssnade visas här.</string>
+    <string name="brink_empty_discover">Inga poddar att visa</string>
+    <string name="brink_empty_discover_support">Uppdatera för att söka efter poddar eller sök efter ett program med namn.</string>
+    <string name="brink_empty_downloads">Inga nedladdningar ännu</string>
+    <string name="brink_empty_downloads_active">Inga nedladdningar pågår</string>
+    <string name="brink_empty_downloads_all">Visa alla nedladdningar</string>
+    <string name="brink_empty_downloads_failed">Inga misslyckade nedladdningar</string>
+    <string name="brink_empty_downloads_offline">Inga avsnitt sparade offline</string>
+    <string name="brink_empty_downloads_search">Inga matchande nedladdningar</string>
+    <string name="brink_empty_downloads_support">Tryck på Ladda ner ett avsnitt när du är online för att spara det för offlinelyssning.</string>
+    <string name="brink_empty_expected_releases">Inga kommande releaser</string>
+    <string name="brink_empty_files">Inget importerat ljud</string>
+    <string name="brink_empty_files_support">Importera en ljudfil för att lyssna på den i Brink.</string>
+    <string name="brink_empty_in_progress">Inga avsnitt pågår</string>
+    <string name="brink_empty_in_progress_support">Avsnitt du börjar lyssna på dyker upp här.</string>
+    <string name="brink_empty_inbox_checking">Kontrollerar dina följda program...</string>
+    <string name="brink_empty_inbox_filters">Inga avsnitt matchar dessa filter</string>
+    <string name="brink_empty_inbox_priority">Inga releaser från prioriterade shower</string>
+    <string name="brink_empty_inbox_priority_support">Markera ett program som följs som prioritet för att se dess nya avsnitt här.</string>
+    <string name="brink_empty_inbox_today">Inga releaser idag</string>
+    <string name="brink_empty_inbox_week">Inga släpp den här veckan</string>
+    <string name="brink_empty_inbox_window">Inga senaste utgåvor</string>
+    <string name="brink_empty_inbox_window_support">Nya avsnitt från podcaster du följer dyker upp här.</string>
+    <string name="brink_empty_inbox_yesterday">Inga släpp igår</string>
+    <string name="brink_empty_internet_settings">Internetinställningar</string>
+    <string name="brink_empty_liked">Inga gillade avsnitt</string>
+    <string name="brink_empty_liked_support">Gilla ett avsnitt för att hitta det här.</string>
+    <string name="brink_empty_offline">Ingen internetuppkoppling</string>
+    <string name="brink_empty_offline_chapters">Anslut till internet för att ladda kapitelmarkörer för det här avsnittet.</string>
+    <string name="brink_empty_offline_inbox">Anslut för att se efter nya avsnitt i dina poddsändningar.</string>
+    <string name="brink_empty_offline_onboarding">Anslut till internet för att söka efter poddar eller ladda förslag.</string>
+    <string name="brink_empty_offline_saved_results">Visar sparade och tidigare inlästa resultat. Anslut för mer.</string>
+    <string name="brink_empty_offline_search">Anslut till internet för att söka efter fler poddar och avsnitt. Du kan fortfarande söka i ditt sparade bibliotek.</string>
+    <string name="brink_empty_offline_show">Anslut till internet för att ladda avsnitt från denna podcast.</string>
+    <string name="brink_empty_offline_show_saved">Anslut för att uppdatera denna podcast. Sparade avsnitt är fortfarande tillgängliga.</string>
+    <string name="brink_empty_offline_transcript">Anslut till internet för att ladda denna transkription.</string>
+    <string name="brink_empty_offline_youtube">Anslut till internet för att ladda videor från YouTube.</string>
+    <string name="brink_empty_onboarding_support">Sök efter en podcast efter namn eller försök ladda förslag igen.</string>
+    <string name="brink_empty_onboarding_unavailable">Inga föreslagna podcasts</string>
+    <string name="brink_empty_playlist">Den här spellistan är tom</string>
+    <string name="brink_empty_playlist_support">Använd ett avsnitts meny för att lägga till det i den här spellistan.</string>
+    <string name="brink_empty_playlists">Inga spellistor än</string>
+    <string name="brink_empty_queue">Upp Nästa är tom</string>
+    <string name="brink_empty_queue_search">Inga matchande avsnitt i Up Next</string>
+    <string name="brink_empty_recent_listening">Ingen nylyssning</string>
+    <string name="brink_empty_recent_listening_support">Lyssna på ett avsnitt för att se aktiviteten från de senaste 30 dagarna här.</string>
+    <string name="brink_empty_search_support">Försök med en annan sökning eller rensa sökfältet.</string>
+    <string name="brink_empty_settings">Inga matchande inställningar</string>
+    <string name="brink_empty_show_episodes">Inga avsnitt tillgängliga</string>
+    <string name="brink_empty_show_load_failed">Det gick inte att ladda avsnitt</string>
+    <string name="brink_empty_show_refresh_failed">Det gick inte att uppdatera avsnitten</string>
+    <string name="brink_empty_smart_playlist">Inga avsnitt matchar dessa regler</string>
+    <string name="brink_empty_smart_playlist_support">Redigera reglerna eller följ fler program. Matchande avsnitt visas automatiskt.</string>
+    <string name="brink_empty_youtube_unavailable">Det gick inte att ladda videor</string>
+    <string name="brink_episode_listening_progress">Lyssnande framsteg för avsnitt</string>
+    <string name="brink_episode_season_number">Säsong %1$d</string>
+    <string name="brink_history_empty_detail">Avsnitt visas här när du har börjat lyssna.</string>
+    <string name="brink_history_episodes">Avsnitt i historien</string>
+    <string name="brink_history_more">Ladda mer · %1$d av %2$d</string>
+    <string name="brink_history_no_episodes">Ingen lyssningshistorik ännu</string>
+    <string name="brink_history_search_empty">Prova en avsnittstitel eller podcastnamn.</string>
+    <string name="brink_history_search_failed">Det gick inte att läsa in lyssningshistoriken.</string>
+    <string name="brink_history_undated">Okänt lyssningsdatum</string>
+    <string name="brink_history_yesterday">I går</string>
+    <string name="brink_home_filter_priority">Prioritet</string>
+    <string name="brink_home_filter_releases">Filter släpper</string>
+    <string name="brink_home_filter_this_week">Denna vecka</string>
+    <string name="brink_home_filter_yesterday">I går</string>
+    <string name="brink_inbox_expected_empty">Inga släpp väntas idag eller imorgon.</string>
+    <string name="brink_inbox_expected_explanation">Uppskattningar använder den senaste releasehistoriken för program du följer.</string>
+    <string name="brink_inbox_expected_no_follows">Följ en podcast för att se dess kommande släpp.</string>
+    <string name="brink_inbox_expected_releases">Förväntade släpp</string>
+    <string name="brink_inbox_expected_today">Förväntas idag</string>
+    <string name="brink_inbox_expected_tomorrow">Förväntas imorgon</string>
+    <string name="brink_inbox_released_today">Släpps idag</string>
+    <string name="brink_iphone_transfer_check">Sök efter biblioteket iPhone</string>
+    <string name="brink_iphone_transfer_import">Importera från iPhone</string>
+    <string name="brink_iphone_transfer_missing">Öppna Appinställningar → Import &amp; Export → Move to Android på din iPhone för att spara en biblioteksfil. Kopiera den till den här telefonen och välj den sedan här.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink kunde inte söka efter ditt iPhone-bibliotek. Försök igen när du är online.</string>
+    <string name="brink_label_add_at">Lägg till vid %1$s</string>
+    <string name="brink_label_archive_all">Arkivera alla (%1$d)</string>
+    <string name="brink_label_archive_episodes">Arkivera %1$d avsnitt?</string>
+    <string name="brink_label_archive_these_and_older">Arkivera dessa och äldre (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d tillgängliga avsnitt</string>
+    <string name="brink_label_brink_action">Brink åtgärd</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Slutförda prenumerationer behålls. Importera filen igen för att försöka igen; befintliga följer hoppas över.</string>
+    <string name="brink_label_customize_inbox">Anpassa inkorgen</string>
+    <string name="brink_label_delete">Ta bort %1$s?</string>
+    <string name="brink_label_downloaded">%1$d nedladdad</string>
+    <string name="brink_label_episode_artwork">Avsnittskonstverk: %1$s</string>
+    <string name="brink_label_episodes">%1$d avsnitt</string>
+    <string name="brink_label_episodes_2">%1$s avsnitt</string>
+    <string name="brink_label_filters">Filter</string>
+    <string name="brink_label_group">Gruppera</string>
+    <string name="brink_label_hide_played">Göm spelas</string>
+    <string name="brink_label_hide_show_from_inbox">Dölj show från Inbox</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s laddas inte ned. Streaming använder mobildata.</string>
+    <string name="brink_label_length_genre_filters">Längd- och genrefilter</string>
+    <string name="brink_label_link_at">Länk på %1$s</string>
+    <string name="brink_label_load_more">Ladda mer</string>
+    <string name="brink_label_load_more_episodes_of">Ladda fler avsnitt · %1$d av %2$d</string>
+    <string name="brink_label_load_more_of">Ladda mer · %1$d av %2$d</string>
+    <string name="brink_label_load_more_of_shown">Ladda mer · %1$d av %2$d visas</string>
+    <string name="brink_label_load_more_releases_of">Ladda fler utgåvor · %1$d av %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Flytta till botten</string>
+    <string name="brink_label_move_to_top">Flytta till toppen</string>
+    <string name="brink_label_new">Ny</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Inga Sonos högtalare hittades. Se till att den här telefonen är på samma Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d av %2$d markerad · %3$d följde · %4$d ej tillgänglig</string>
+    <string name="brink_label_page">Sida %1$d</string>
+    <string name="brink_label_played_inactive">Spelat: %1$s · Inaktivt: %2$s</string>
+    <string name="brink_label_podcast_import">Podcastimport</string>
+    <string name="brink_label_preview_of_the_first_episodes">Förhandsvisning av de första %1$d avsnitten</string>
+    <string name="brink_label_releases_from">Släpps från</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Ta bort %1$s och dess ljud från den här enheten. Detta kan inte ångras.</string>
+    <string name="brink_label_remove_from">Ta bort från %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Ta bort offlinekopior för upp till %1$d valda avsnitt. Kopior som spelas för närvarande eller i Up Next behålls. Avsnitt och sparade ögonblick finns kvar i ditt bibliotek.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Ta bort %1$d väntande avsnitt. Avsnittet som spelas fortsätter spelas och du kan återställa listan från köhistoriken.</string>
+    <string name="brink_label_rows">Rader</string>
+    <string name="brink_label_saved_at">Sparad på %1$s</string>
+    <string name="brink_label_saved_moments">%1$d sparade ögonblick</string>
+    <string name="brink_label_search_again">Sök igen</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s sekunder</string>
+    <string name="brink_label_select_episodes">Välj avsnitt</string>
+    <string name="brink_label_selected">%1$d valt</string>
+    <string name="brink_label_share_podcasts">Dela %1$d poddar</string>
+    <string name="brink_label_show">Program</string>
+    <string name="brink_label_shuffle_up_next">Blanda upp nästa</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos strömmar förlagets ljud direkt. Tystnadsjustering och volymhöjning gäller endast på den här telefonen.</string>
+    <string name="brink_label_sort">Sortera</string>
+    <string name="brink_label_speaker_controls">Högtalarkontroller</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Högtalare om detta Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Stanna och fortsätt på telefonen</string>
+    <string name="brink_label_stop_import">Stoppa importen</string>
+    <string name="brink_label_unhide">Visa</string>
+    <string name="brink_label_use_mobile_data">Använd mobildata</string>
+    <string name="brink_library_add_shows">Redigera mappen för att välja vilka poddar som ska visas här.</string>
+    <string name="brink_library_add_suggested">Lägg till föreslagna mappar</string>
+    <string name="brink_library_badge_latest">Nytt avsnitt</string>
+    <string name="brink_library_badge_unfinished">Oavslutade avsnitt: %1$s</string>
+    <string name="brink_library_badge_unplayed">Ospelade avsnitt: %1$s</string>
+    <string name="brink_library_caught_up">Du är ikapp</string>
+    <string name="brink_library_caught_up_detail">Program kommer tillbaka när de har ett nytt avsnitt.</string>
+    <string name="brink_library_compact_grid">Kompakt rutnät</string>
+    <string name="brink_library_create_all_folders">Skapa alla %1$d</string>
+    <string name="brink_library_create_folder">Skapa mapp</string>
+    <string name="brink_library_create_group">Gruppera dina följda podcaster i en mapp.</string>
+    <string name="brink_library_default_view">Standardvy</string>
+    <string name="brink_library_delete_named_folder">Ta bort \"%1$s\"?</string>
+    <string name="brink_library_display_options">Alternativ för podcastlayout, sortering och märken</string>
+    <string name="brink_library_edit_folder">Redigera mapp</string>
+    <string name="brink_library_empty_folder">Inga podcaster i den här mappen</string>
+    <string name="brink_library_find_follows">Hitta podcaster för att börja bygga ditt bibliotek.</string>
+    <string name="brink_library_folder_actions">Mappåtgärder</string>
+    <string name="brink_library_folder_selected_count">Visar · %1$d vald</string>
+    <string name="brink_library_hide_played">Dölj spelade podcaster</string>
+    <string name="brink_library_large_grid">Stort rutnät</string>
+    <string name="brink_library_liked">Gillade</string>
+    <string name="brink_library_move_down">Flytta %1$s nedåt</string>
+    <string name="brink_library_move_to_top">Flytta %1$s till toppen</string>
+    <string name="brink_library_move_up">Flytta %1$s uppåt</string>
+    <string name="brink_library_no_folders">Inga mappar ännu</string>
+    <string name="brink_library_no_follows">Inga följda shower</string>
+    <string name="brink_library_no_matches">Inga träffar</string>
+    <string name="brink_library_no_suggestions">Inga nya mappförslag</string>
+    <string name="brink_library_reorder_folders">Ordna om mappar</string>
+    <string name="brink_library_reorder_shows">Ordna om program</string>
+    <string name="brink_library_search_empty">Inget följt program eller mapp matchar \"%1$s\".</string>
+    <string name="brink_library_selected">Vald</string>
+    <string name="brink_library_share_shows">Dela podcaster</string>
+    <string name="brink_library_show_played">Visa spelade podcaster</string>
+    <string name="brink_library_sort_by">Sortera efter</string>
+    <string name="brink_library_suggestions_empty">Förslag visas när oarkiverade program delar en kategori.</string>
+    <string name="brink_library_your_podcasts">Dina poddar</string>
+    <string name="brink_nav_inbox">Inkorg</string>
+    <string name="brink_notification_refresh_channel">Podcast-uppdatering</string>
+    <string name="brink_notification_refresh_progress">%1$d av %2$d visar</string>
+    <string name="brink_notification_refreshing">Uppfriskande poddar</string>
+    <string name="brink_notification_reminder_body">Dina poddar och Up Next är redo när du är det.</string>
+    <string name="brink_notification_reminder_channel">Lyssnande påminnelser</string>
+    <string name="brink_notification_reminder_title">Dags att lyssna ordentligt</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Avbryt</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink kunde inte hitta tillräckligt många program. Återanslut för att försöka igen.</string>
+    <string name="brink_onboarding_choose">Ladda upp OPML fil</string>
+    <string name="brink_onboarding_choose_different">Välj en annan fil</string>
+    <string name="brink_onboarding_clear_search">Rensa sökning</string>
+    <string name="brink_onboarding_continue_empty">Fortsätt utan att följa</string>
+    <string name="brink_onboarding_continue_library">Fortsätt med nuvarande bibliotek</string>
+    <string name="brink_onboarding_dismiss">Stäng</string>
+    <string name="brink_onboarding_done">Klar</string>
+    <string name="brink_onboarding_error">Något gick fel. Försök igen.</string>
+    <string name="brink_onboarding_following">Följer</string>
+    <string name="brink_onboarding_google">Fortsätt med Google</string>
+    <string name="brink_onboarding_guest">Fortsätt som gäst</string>
+    <string name="brink_onboarding_import_action">Importera</string>
+    <string name="brink_onboarding_import_detail">Ta över de poddar du redan följer från Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d av %2$d kontrolleras</string>
+    <string name="brink_onboarding_import_skip">Hoppa över nu</string>
+    <string name="brink_onboarding_import_summary">%1$d följt · %2$d följt redan · %3$d ej tillgänglig</string>
+    <string name="brink_onboarding_import_title">Ta med dina shower till Brink</string>
+    <string name="brink_onboarding_importing">Importerar poddar...</string>
+    <string name="brink_onboarding_intro_detail">Brink hjälper dig att lyssna bättre, spara viktiga ögonblick med anteckningar och upptäcka vad du ska spela härnäst baserat på dina intressen.</string>
+    <string name="brink_onboarding_intro_title">Podcaster, allt på ett ställe.</string>
+    <string name="brink_onboarding_no_feeds_saved">Vissa poddar kunde inte följas. Försök igen eller välj andra program.</string>
+    <string name="brink_onboarding_opml_card_detail">Välj en prenumerationsfil som exporteras från Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Hur får jag en OPML fil?</string>
+    <string name="brink_onboarding_opml_help_footnote">En OPML fil tar över dina följda program. Spelade avsnitt och lyssningspositioner förs inte över.</string>
+    <string name="brink_onboarding_opml_help_title">Exportera en OPML-fil</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Tryck på Importera och exportera OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Öppna Pocket Casts och tryck på Profil.</string>
+    <string name="brink_onboarding_pocket_return">Gå tillbaka till Brink och tryck på Ladda upp OPML fil.</string>
+    <string name="brink_onboarding_pocket_save">Välj Spara fil och behåll OPML-filen på din enhet.</string>
+    <string name="brink_onboarding_pocket_settings">Tryck på kugghjulet Inställningar.</string>
+    <string name="brink_onboarding_reading">Läser prenumerationer...</string>
+    <string name="brink_onboarding_replay_detail">Välj dina intressen och hitta nya poddar att följa.</string>
+    <string name="brink_onboarding_results">Sökresultat</string>
+    <string name="brink_onboarding_retry">Försök igen</string>
+    <string name="brink_onboarding_return_to_picks">Tillbaka till podcastval</string>
+    <string name="brink_onboarding_review">Granska prenumerationer</string>
+    <string name="brink_onboarding_saving">Sparar dina val...</string>
+    <string name="brink_onboarding_screenshot_card_detail">Hitta program från skärmdumpar av ditt Pocket Casts-bibliotek.</string>
+    <string name="brink_onboarding_screenshot_choose">Välj skärmdumpar</string>
+    <string name="brink_onboarding_screenshot_choose_again">Välj olika skärmdumpar</string>
+    <string name="brink_onboarding_screenshot_heading">Importera från skärmdumpar</string>
+    <string name="brink_onboarding_screenshot_instructions">Välj skärmdumpar av ditt Pocket Casts-bibliotek. Brink slår upp programtitlarna den kan läsa.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Inga program matchade. Prova skärmdumpar med de fullständiga programnamnen synliga.</string>
+    <string name="brink_onboarding_screenshot_read_as">Läs som %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink kunde inte läsa dessa skärmdumpar. Välj andra bilder och försök igen.</string>
+    <string name="brink_onboarding_screenshot_review">Granska matcher</string>
+    <string name="brink_onboarding_screenshot_review_detail">Välj de program du vill följa.</string>
+    <string name="brink_onboarding_screenshot_scanning">Letar efter podcastnamn...</string>
+    <string name="brink_onboarding_screenshot_tip_library">I Pocket Casts, öppna Podcasts, tryck på trepunktsmenyn och välj sedan Lista under Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Håll programnamnen helt synliga. Du kan välja upp till 10 skärmdumpar.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink läser bilderna på den här enheten och använder sannolikt visa namn för katalogsökningen.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Granska matcherna och välj vilka program du vill följa.</string>
+    <string name="brink_onboarding_screenshot_title">Ladda upp skärmdumpar</string>
+    <string name="brink_onboarding_screenshot_unavailable">Podcastsökning är inte tillgänglig. Återanslut och försök igen.</string>
+    <string name="brink_onboarding_search">Sök podcaster</string>
+    <string name="brink_onboarding_search_empty">Inga poddar hittades. Försök med en annan sökning.</string>
+    <string name="brink_onboarding_see_all">Se alla</string>
+    <string name="brink_onboarding_setup">Konfigurera dina poddar</string>
+    <string name="brink_onboarding_signing_in">Loggar in...</string>
+    <string name="brink_onboarding_start">Börja lyssna</string>
+    <string name="brink_onboarding_suggestions">Välj podcaster att följa</string>
+    <string name="brink_onboarding_suggestions_detail">Följ några shower för att komma igång. Ditt foder växer runt dem.</string>
+    <string name="brink_onboarding_tap_to_continue">Tryck var som helst för att fortsätta</string>
+    <string name="brink_onboarding_top_chart">Topp i %1$s</string>
+    <string name="brink_onboarding_topics">Välj det du älskar</string>
+    <string name="brink_onboarding_topics_detail">Tryck på ämnena som känns som du. Brink lär sig mer medan du lyssnar.</string>
+    <string name="brink_open_show">Öppna podcasten</string>
+    <string name="brink_playback_audio">Hastighet &amp; ljud</string>
+    <string name="brink_playback_autoplay">Fortsätt spela efter Up Next</string>
+    <string name="brink_playback_custom_audio">Anpassa hastighet och ljud</string>
+    <string name="brink_playback_custom_skip">Anpassa hoppa över knappar</string>
+    <string name="brink_playback_defaults_summary">Används av podcaster som följer appens standardinställningar.</string>
+    <string name="brink_playback_episode_boundaries">Inom varje avsnitt</string>
+    <string name="brink_playback_interruptions">Avbrott</string>
+    <string name="brink_playback_notifications">När ett meddelande spelas upp</string>
+    <string name="brink_playback_player_display">Spelardisplay</string>
+    <string name="brink_playback_podcast_scope">Denna podcast</string>
+    <string name="brink_playback_resume">Spola tillbaka efter en paus</string>
+    <string name="brink_playback_resume_help">Spela upp lite ljud efter att du har varit pausad i 5 minuter eller längre.</string>
+    <string name="brink_playback_resume_rewind">Spola tillbaka när du fortsätter</string>
+    <string name="brink_playback_seconds">%1$d sek</string>
+    <string name="brink_playback_start_resume">Startar &amp; återupptar</string>
+    <string name="brink_playback_using_audio_defaults">Använder appens hastighet, trimning av tystnad och röstförstärkning.</string>
+    <string name="brink_playback_using_skip_defaults">Appens standardinställningar: bakåt %1$d sek, framåt %2$d sek.</string>
+    <string name="brink_player_classic">Klassisk</string>
+    <string name="brink_player_classic_description">Flytande minispelare ovanför navigeringsfältet.</string>
+    <string name="brink_player_episode_notes">Avsnittsanteckningar</string>
+    <string name="brink_player_episode_video">Avsnittsvideo</string>
+    <string name="brink_player_move_earlier">Flytta %1$s tidigare</string>
+    <string name="brink_player_move_later">Flytta %1$s senare</string>
+    <string name="brink_player_move_to_top_of_more">Flytta %1$s till toppen av Mer</string>
+    <string name="brink_player_position">Uppspelningsposition</string>
+    <string name="brink_player_prioritize_more_actions">Prioritera Fler åtgärder</string>
+    <string name="brink_player_prioritize_more_actions_hint">Välj vilka genvägar som visas först i Mer.</string>
+    <string name="brink_player_speed_description">Uppspelningshastighet, %1$s gånger</string>
+    <string name="brink_player_strip">Player Strip</string>
+    <string name="brink_player_strip_description">Dockad under navigeringsfältet i kompakta porträttlayouter.</string>
+    <string name="brink_podcast_settings_alerts">Nytt avsnitt varningar</string>
+    <string name="brink_podcast_settings_archive_rules">Vilka avsnitt som ska arkiveras</string>
+    <string name="brink_podcast_settings_archive_summary">Dölj spelade eller äldre avsnitt</string>
+    <string name="brink_podcast_settings_custom_list">Anpassa avsnittslistan</string>
+    <string name="brink_podcast_settings_display_summary">Sortera och gruppera avsnitt</string>
+    <string name="brink_podcast_settings_downloads_summary">Automatiska nedladdningar och avsnittsbegränsningar</string>
+    <string name="brink_podcast_settings_episode_list">Avsnittslista</string>
+    <string name="brink_podcast_settings_list_defaults">Appens standardinställningar: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Lägg till genväg för podcast</string>
+    <string name="brink_podcast_settings_pin_summary">Öppna denna podcast från din startskärm</string>
+    <string name="brink_podcast_settings_playback_summary">Hastighet, ljud och hopp</string>
+    <string name="brink_podcast_settings_playlists_summary">Inkludera denna podcast i smarta spellistor</string>
+    <string name="brink_podcast_settings_priority">Prioritera på Hem</string>
+    <string name="brink_podcast_settings_queue_summary">Lägg till nya avsnitt i Näst på tur</string>
+    <string name="brink_podcast_settings_sort_group">Sortering &amp; gruppering</string>
+    <string name="brink_podcast_settings_title">Podcastinställningar</string>
+    <string name="brink_preview_show">Förhandsgranska show</string>
+    <string name="brink_profile_choose_photo">Välj foto</string>
+    <string name="brink_profile_edit_photo">Redigera profilbild</string>
+    <string name="brink_profile_listened_for">Du har lyssnat i</string>
+    <string name="brink_profile_photo_failed">Ditt profilfoto kunde inte sparas. Försök igen med ett foto från ditt bibliotek.</string>
+    <string name="brink_profile_photo_picker_failed">Fotoväljaren kunde inte öppnas. Försök igen.</string>
+    <string name="brink_profile_remove_photo">Ta bort foto</string>
+    <string name="brink_profile_system_notifications">Systemmeddelanden</string>
+    <string name="brink_profile_theme">Ljus &amp; mörkt läge</string>
+    <string name="brink_profile_view_stats">Visa lyssningsstatistik</string>
+    <string name="brink_publisher_ad_skip">Hoppa över förlagsmärkt annons</string>
+    <string name="brink_publisher_ad_undo">Ångra hoppa över annonsen</string>
+    <string name="brink_queue_hide_search">Dölj sökning</string>
+    <string name="brink_queue_history_add_missing">Lägg till saknade avsnitt</string>
+    <string name="brink_queue_history_replace">Ersätt Näst på tur</string>
+    <string name="brink_queue_history_replace_description">De sparade avsnitten kommer att ersätta de väntande avsnitten. Ditt uppspelade avsnitt förblir där det är.</string>
+    <string name="brink_queue_history_replace_title">Ersätta din Up Next-kö?</string>
+    <string name="brink_queue_open_inbox">Öppna inkorgen</string>
+    <string name="brink_queue_play_time">Spela · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s kvar</string>
+    <string name="brink_queue_search">Sök i Näst på tur</string>
+    <string name="brink_queue_search_count">%1$d av %2$d avsnitt matchar</string>
+    <string name="brink_queue_search_failed">Up Next kunde inte sökas</string>
+    <string name="brink_queue_search_hint">Show, avsnitt eller anteckning</string>
+    <string name="brink_queue_searching">Söker upp nästa...</string>
+    <string name="brink_queue_time_known">%1$s · %2$s känd</string>
+    <string name="brink_queue_time_left">%1$s · %2$s kvar</string>
+    <string name="brink_search_bookmarks">Sök bland bokmärken</string>
+    <string name="brink_search_collection">Sök avsnitt</string>
+    <string name="brink_search_downloads">Sök efter nedladdningar</string>
+    <string name="brink_search_languages">Sök efter språk</string>
+    <string name="brink_search_settings">Sökinställningar</string>
+    <string name="brink_select_shown">Välj visat</string>
+    <string name="brink_settings_home_sections">Hem-sektioner</string>
+    <string name="brink_settings_update_preferences">Uppdatera inställningar</string>
+    <string name="brink_show_listened">%1$s av %2$s lyssnade</string>
+    <string name="brink_show_listened_unknown_duration">%1$s lyssnade</string>
+    <string name="brink_stats_all_time">Hela tiden</string>
+    <string name="brink_stats_load_failed">Det gick inte att läsa in lyssningsstatistik.</string>
+    <string name="brink_stats_since">Sedan %1$s</string>
+    <string name="brink_stats_this_year">I år</string>
+    <string name="brink_strip_loading">Läser in uppspelningen</string>
+    <string name="brink_strip_more_actions">Fler uppspelningsåtgärder</string>
+    <string name="brink_strip_open_player">Öppna spelare för %1$s</string>
+    <string name="brink_strip_skip_back">Tillbaka %1$d sekunder</string>
+    <string name="brink_strip_skip_forward">Framåt %1$d sekunder</string>
+    <string name="brink_strip_timer_off">Timern avstängd</string>
+    <string name="brink_strip_timer_on">Timer på</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 dagar sedan</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">En egen samling</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Ett tyst meddelande medan Brink kollar poddsändningar. Kräver aviseringar för att tillåtas.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">En föreställning kan finnas i en mapp.</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Ta hänsyn till uppspelningshastigheten i spelarens återstående tid</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Lägg till ett bokmärke för att återgå till dess exakta tidsstämpel eller spara en anteckning.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Lägg till avsnitt till Up Next från deras menyer.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Lägg till framtida släpp från utvalda poddar. Befintliga avsnitt läggs inte till när du aktiverar en regel.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Lägg till importerade filer till Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Lägg till nya avsnitt</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Lägg till uppspelningskontroller och direkta rutter till ditt bibliotek.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Lägg till show på startskärmen</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Lägg till i slutet av Up Next</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Lägg till i kö</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Efter 24 timmar. Behåller manuella kopior, gilla-markeringar, bokmärken och Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Efter 24 timmar. Håller manuella nedladdningar, gilla-markeringar, bokmärken och avsnitt i Up Next.</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Alla följde shower</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Tillåt att automatisk arkivering inkluderar avsnitt som du gillar</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Tillåt regler för nedladdning i bakgrunden</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Använder du redan Brink? Återställ ditt bibliotek</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Återställ också anpassade avsnittslistainställningar när du ändrar en standard</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Visa alltid Up Next i mörka färger</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Ett tomt urval inkluderar alla följda shower.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">En valfri påminnelse på den här telefonen; leverans kan försenas av Android batterikontroller.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Vilken mapp som helst</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">App-ikon</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Appens språk</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Appversion, enhet, inställningar och senaste applogg. Inga poddar eller lyssningshistorik.</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Tillämpas på poddsändningar utan anpassade inställningar</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Gäller automatiska nedladdningar</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Gäller nya manuella nedladdningar</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Gäller mediaavisering, låsskärm och Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Tillämpas</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Tillämpa ändringar på</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Applicera på befintliga poddar</string>
+    <string name="brink_ui_archive_534112" formatted="false">Arkivera...</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Arkivera alla uppspelade avsnitt...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Arkiv och bevarande</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Arkiv döljer avsnitt och tar bort offlinekopior. Lyssningshistorik och sparade ögonblick stannar kvar.</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Arkiverade avsnitt är dolda från ditt flöde. Offlinekopior och väntande köposter tas bort; lyssningshistorik, gilla-markeringar och bokmärken sparas.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Arkiverar uppspelningsavsnittet och spelar upp nästa</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Ordna anpassad ordning...</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Konstverk och uppspelningskontroller</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Konstverk på låsskärm</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Fråga innan du spelar upp ett avsnitt som inte är nedladdat</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Ljud- och videoklipp görs på den här telefonen och kan ta en stund för streamade avsnitt.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Ljudeffekter</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Ljudet bleknar försiktigt under de sista fem sekunderna.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Limit för automatisk tillägg</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Automatisk arkivering behåller det aktuella avsnittet, Up Next och bokmärken. Återställda avsnitt är skyddade från episodgränsen.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Automatiska säkerhetskopieringar använder en obegränsad anslutning</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Automatiska säkerhetskopieringar stoppas. Dina befintliga molnsäkerhetskopior och lokala bibliotek kommer att behållas.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Limit för automatisk nedladdning per show</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Automatiska hämtningar</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Automatiska nedladdningar endast på Wi-Fi</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Automatisk säkerhetskopiering av Drive stoppas på den här telefonen. Ditt bibliotek här och dina säkerhetskopior i Google Drive bevaras.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Automatisk nedladdning av spellistor</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Automatiska köinställningar kunde inte laddas.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Automatiska regler behåller det aktuella avsnittet, Up Next och bokmärken. Gillade avsnitt behålls såvida det inte är aktiverat ovan. Avarkivering återställer synlighet utan att ladda ner igen.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Automatisk upp nästa</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Automatisk upp nästa poddsändningar</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Automatiskt arbete väntar på tillräckligt batteri och lagring. Android kan fördröja det. Streamingcachen är tillfällig; använd Download för en sparad offlinekopia.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Följ automatiskt en podcast när du spelar ett av dess avsnitt</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Tillgängliga släpp från podcaster du följer.</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Tillbaka till spelaren</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Tillbaka till spellistor</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Tillbaka till köhistorik</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Tillbaka till inställningarna</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Tillbaka till Inställningar</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Tillbaka till välkommen</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Säkerhetskopiera automatiskt</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Säkerhetskopiera nu</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Sovdags</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Bedtime-kontroller är inte tillgängliga medan ditt bibliotek laddas eller återställs.</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Bokmärkesanteckning</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink laddar ner varje sparat avsnitt igen till den nya platsen och tar bort den gamla kopian. Avsnitt strömmar tills deras nya kopia är klar.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink för Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink har inga konton, annonser, analyser eller spårning. Ditt bibliotek, lyssningshistorik och statistik finns kvar på den här telefonen;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink förblir svart, vit och grå; konstverk ger färgen.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink webbplats</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cachelagra hela avsnittet medan du streamar</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Avbryt avsnitt</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Bildtext (valfritt)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kort och videoformat</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kort, QR eller klämma</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Byt timer</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Ändringar gäller för denna podcast</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Kolla efter nya avsnitt för varningar, automatisk Up Next och nedladdningar. Att öppna en show uppdaterar den alltid.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Välj en Brink Android säkerhetskopia</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Välj en samling från biblioteket.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Välj en ny varaktighet eller avslutning</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Välj en förinställning eller ställ in en anpassad nedräkning.</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Välj hur läggdags ska börja igen.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Välj hur långt spelaren hoppar bakåt och framåt.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Välj intervall för denna podcast</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Välj OPML fil</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Välj genvägar och deras ordning. Andra stannar under Mer.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Välj program</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Välj program från deras programinställningar. Befintliga nedladdningar behålls när denna gräns ändras.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Välj huvudradsknappen och svep den första kön. Explicita spel- och köåtgärder finns kvar i Mer.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Välj det nya avsnittets ljud och vibration i inställningarna Android</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Välj ämnen för att anpassa upptäckten</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Välj upp till 100 poddar. Mottagare kan importera denna OPML fil; den innehåller flödeslänkar och ingen lyssningshistorik.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Välj upp till tre knappar på meddelanden om nya avsnitt.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Välj var framtida släpp från denna podcast visas.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Välj vilka smarta spellistor som innehåller avsnitt från det här programmet.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Rensa upp spelade automatiska nedladdningar</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Rensa konstcache</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Rensa bokmärkessökning</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Rensa historik</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Rensa köhistorik</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Rensa köhistorik?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Rensa de senaste sökningarna?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Rensa sökning</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Rensa streaming cache</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Rensa transkriptionssökning</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Rensa din kö?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Stäng bokmärken</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Stäng urval</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Stäng visa bokmärken</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Färg</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Kompakt spelarwidget</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Anslut Google Drive</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Fortsätt ditt nuvarande avsnitt</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Kontinuerlig uppspelning</string>
+    <string name="brink_ui_create_475949" formatted="false">Skapa</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Skapa en mapp i biblioteket först.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Skapa en manuell spellista i biblioteket först.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Skapa och lägg till</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Aktuellt kapitel</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Aktuellt avsnitt</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Aktuell timer</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Anpassade medieåtgärder</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Anpassad uppspelning</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Anpassade överhoppningsintervall</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Daglig lyssningspåminnelse</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Cirka 15 minuter efter ändringar, plus dagligen, när Android tillåter bakgrundsarbete</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Mörkt Näst på tur</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Dataanvändning</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Ta bort nedladdningar genom lyssningsstatus</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Ta bort nedladdningar som är</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Ta bort filer efter uppspelning</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Ta bort den här filen?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Enhetens språk</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Koppla från</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Koppla från Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Koppla bort Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Upptäck och sök region</string>
+    <string name="brink_ui_display_34e108" formatted="false">Visa</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Ladda ner alla...</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Ladda ner senaste avsnittet när du följer</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Nedladdningsgräns</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Ladda ner nya avsnitt</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Ladda ner nu · tillåt mobildata</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Ladda ner spellistor automatiskt</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Ladda ner podcast och avsnittsbilder igen</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Ladda ner Up Next automatiskt</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Ladda ner Up Next</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Ladda ner när du följer</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Nedladdningar på mobildata</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Nedladdningsgenväg</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Varaktighetsbeställningar tar hänsyn till redan lyssnad tid.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Redigera namn</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Avsluta uppspelning</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Avsnittsåtgärder</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Avslut av avsnitt och kapitel</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Avsnittslistor</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Avsnittsanteckningar</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Det gick inte att läsa in avsnittsanteckningar. Ditt sparade bibliotek är oförändrat.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Knapp för avsnittsrad</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Avsnittet är inte tillgängligt i det här biblioteket. Din tidsstämpel och anteckning bevaras.</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Avsnitt från alla poddar</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Avsnitt uppdateras automatiskt när ditt bibliotek ändras.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Utöka spelaren när du väljer ett avsnitt</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Exportera och säkerhetskopiera</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Exportera backup-fil</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Feed-back</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Känn val, uppspelning och sparade ögonblick</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Filkontroll</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Hitta en följd podcast</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Hitta färdiga filer och återställ offlinelänkar</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Hitta i avskrift</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Hitta poddar</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Hittar färdiga podcastfiler och återställer deras offlinelänkar. Ljud lagras på den här enheten; ingenting laddas ned eller raderas.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Avsluta det här avsnittet och spela nästa i Up Next</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Följ en podcast för att se dess utgåvor i din inkorg.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Följ en show för att lägga till den i den här mappen.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Följ ett RSS-flöde</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Följ varje podcast i en exporterad prenumerationsfil</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Följ uppspelningen</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Följ program du spelar</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Följda program, gilla-markeringar, Up Next, spellistor, bokmärken, lyssningsförlopp, profil och preferenser. Ljudnedladdningar och importerade ljudfiler stannar kvar på din telefon. Säkerhetskopieringar är privata appdata i din Google Drive; de synkroniseras inte med iCloud eller slår ihop ändringar mellan enheter.</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Få ett meddelande när det här programmet släpper ett avsnitt</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Gå till showen</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive säkerhetskopior och bärbara återställningsfiler</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Grupp oarkiverade program som delar en kategori. Ingenting ändras förrän du skapar en mapp.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Guider och kontaktuppgifter</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Haptisk feedback</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Har du problem?</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Hjälp</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Hjälp på webben</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Dölj avisering när den är pausad</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Dölj valda avsnitt, ta bort deras offlinekopior och ta bort dem från Up Next. Det aktuella avsnittet behålls. Gillar, bokmärken och lyssningshistorik sparas. Avarkivering laddas inte ned igen.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Göm det här avsnittet och ta bort dess nedladdning och väntande Up Next-post. Lyssningsstatus, gilla-markeringar och bokmärken förblir sparade. Det aktuella avsnittet behålls.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Dölj det här avsnittet, ta bort dess offlinekopia och ta bort det från Up Next. Det aktuella avsnittet behålls. Gillar, bokmärken och lyssningshistorik sparas.</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Hemskärmen</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Hur Brink hanterar din information</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Importera ljud</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Importera från en annan app</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Importera OPML fil</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Importera OPML från en länk</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Importera podcastlista</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Inkludera arkiverade avsnitt</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Inkludera arkiverade avsnitt i varje programs avsnittslista som standard</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Inkludera gillade avsnitt</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Inkludera uppspelade avsnitt när du bläddrar i en serie avsnitt i Android Auto eller Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Ärv standardsorteringsordningen och grupperingen</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Intressen</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; CV</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Behåll en kopia av det aktuella avsnittet och Up Next som en spellista. Up Next i sig ändras inte.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Behåll en filkopia</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Behåll de senaste avsnitten</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Behåll det här avsnittets lyssningsposition</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Behåll detta ögonblick</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Håll ditt bibliotek med dig</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Senaste 30 dagarna</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Senaste lyckade säkerhetskopieringen</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Lämna en recension på Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Låt någon skanna det här avsnittet</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Säkerhetskopiering av bibliotek</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Licenser och meddelanden för programvara med öppen källkod som ingår i Brink. Inkluderade källfiler finns tillgängliga nedan.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Licenser och källbekräftelser</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Gilla valt</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Gillade bara avsnitt</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Begränsning per föreställning</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Listans namn</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Lyssna på några avsnitt så visas dina bästa program här.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Lyssnat</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Lyssningspåminnelsetid</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Lyssningstiden inkluderar den här telefonens lyssningshistorik. Sparad tid räknas från det att statistiken startade. Statistik är inte en del av säkerhetskopior.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Lyssningssummor, sparad tid och din årliga sammanfattning börjar om från noll. Lyssningshistorik förs.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Ladda fler poddar</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Laddar kapitel...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Läser in utgivarens avskrift...</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Gör en spellista för hand eller använd regler för att hålla en uppdaterad.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Gör tysta röster lättare att höra</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Gör tystare röster lättare att höra</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Manuell rengöring</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Manuella nedladdningar använder mobildatainställningen ovan</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Manuella nedladdningar använder inställningen för mobildata i Lagring och dataanvändning</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Max minuter</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Mediahandlingsorder</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Min. minuter</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Mer utrymme för avsnittsinformation</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">De flesta podcast-appar kan exportera en OPML-fil med de program du följer. Brink följer varje show i den.</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Flytta tidigare</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Flytta befintliga nedladdningar</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Flytta senare</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Flytta visas upp eller ner. Nya shower ansluter till slutet.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Om du flyttar ett program hit tas det bort från dess tidigare mapp.</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Native Material 3 Expressive · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Nya avsnittsåtgärder</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Nya releaser</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Nyare</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Nyimporterat ljud hamnar i slutet av din kö</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Nyheter och hjälp</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Nästa knapp</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Inga kapitel tillhandahålls</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Inga avsnitt matchar.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Inga matchande bokmärken</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Ingen matchande text</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Inget förlagsavskrift</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Inga köändringar har sparats ännu</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Ingen läsbar utskrift</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Inget här än</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Aviseringar och mediekontroller</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Spelar nu</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">av att lyssna</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Av behåller nedladdningar av avsnitt du gillade</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Offlinelyssning</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Onlineresultat är inte tillgängliga</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Endast på Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Tar endast bort sparade ögonblicksbilder; din nuvarande kö förblir oförändrad.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Endast under laddning</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Öppna avsnitt sparade på den här enheten</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Öppna biblioteket</string>
+    <string name="brink_ui_open_player" formatted="false">Öppna spelare</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Öppna spelaren när uppspelningen startar</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Licenser med öppen källkod</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Öppna Näst på tur</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Öppnar avsnitt...</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Öppnar just nu i Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Frivillig. Brink har inga servrar: ditt konto finns kvar på den här telefonen och säkerhetskopior går bara till en privat mapp på din Drive.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Beställa</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Klistra in en webbadress som betjänar en OPML-fil</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Anpassa igen</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Spela en kort ton när ett bokmärke för hörlurar har sparats</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Spela senaste</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Spela upp nästa på tryck</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Spela upp video som ljud</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Uppspelningen har ändrats. Försök att öppna dessa åtgärder igen.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Uppspelning, nedladdningar och inställningar</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Uppspelningsproblem</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Uppspelningsinställningar är inte tillgängliga medan ditt bibliotek laddas eller återställs.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Uppspelningsinställningar</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Uppspelningen stoppar automatiskt när denna timer är klar.</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Spelarens genvägar</string>
+    <string name="brink_ui_podcast_show" formatted="false">Podcast show</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Föredrar denna podcast i hemkarusellen</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Föregående och nästa knappar på hörlurar, bilar och Bluetooth enheter</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Föregående och nästa kommandon gäller för varje podcast, inklusive Bluetooth enheter.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Föregående knapp</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Prioritera söknoggrannhet</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Prioriterad podcast</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Publisher-länk och en Brink-länk</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Publisher nätverk</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Köhistorik</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Det gick inte att läsa in köhistoriken. Din nuvarande kö är oförändrad.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Köordning</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Betygsätt Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Senaste ändringarna</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Rekommenderas av denna show</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Spela in detaljerad lyssningsstatistik</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Inspelning</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Återställ tidigare bibliotek</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Uppdatera</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Uppdatera alla konstverk</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Uppdatera poddar i bakgrunden</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Uppdatera show</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Uppdatera shower</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Uppdatera för att kontrollera det här kontot för sparade Brink bibliotek.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Påminnelsetid</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Ta bort nedladdningar</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Ta bort nedladdningar...</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Ta bort varje väntande avsnitt. Avsnittet som spelas stannar och köhistoriken behåller en kopia.</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Ta bort importerat ljud när det har spelats till slutet</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Vill du ta bort valda nedladdningar?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Ta bort medieaviseringen medan uppspelningen är pausad</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Byt namn på filen</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Byt namn på spellistan</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Ordnar om väntande avsnitt samtidigt som det aktuella avsnittet och uppspelningsläget behålls. Lika eller okända värden behåller sin köordning.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Upprepa välkomst- och ämnesinställningen</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Ersätta Näst på tur?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Återställ</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Återställa lyssningsstatistik?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Återställ till standard</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Alternativ för omstart</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Starta om föregående timer</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Återställ en säkerhetskopia av biblioteket</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Återställ säkerhetskopia</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Återställ från Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Återställ bibliotek</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Återställ kö</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Återställ ditt bibliotek</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Återställer ditt bibliotek...</string>
+    <string name="brink_ui_resume_listening" formatted="false">Fortsätt lyssna</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Återuppta lyssningsgenväg</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Fortsätt spola tillbaka</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Retention</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Försök avsnittsinformation igen</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Försök att ladda avsnitt igen</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Försök onlinesökning igen</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Försök att spela upp igen</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Spola tillbaka 10 sekunder efter en 5 minuters paus, 15 efter en timme och 30 efter en dag</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Spola tillbaka 5 sekunder efter en paus längre än 30 sekunder</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS foder</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Spara en kopia</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Spara som spellista</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Spara nya nedladdningar till</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Spara nya versioner automatiskt. Befintliga avsnitt förblir som de är.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Spara avsnitt i kö för att lyssna offline</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Spara det senaste avsnittet när du följer ett program</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Spara det senaste avsnittet när du följer ett program</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Spara resten av ett streamat avsnitt till tillfällig lagring för smidigare lyssning. Använder Wi-Fi om inte nedladdning av mobildata är på.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Spara till din Google Drive och återställ när du byter Android-telefon. Brink sparar dina tre senaste säkerhetskopior.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Sparade nedladdningar stannar på den här enheten. Streamingcachen är tillfällig.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Sparat ögonblick</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Sök i mappar</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Sök efter livepodcaster och ditt bibliotek</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Sök anteckningar, utdrag eller avsnitt</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Sök podcaster</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Sök för att hitta fler mappar.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Sök för att hitta fler shower.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Sök i dina poddar</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Välj avsnitt</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Välj visade (upp till 100)</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Dela ljud</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Dela kort</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Dela diagnostik</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Dela mapppodcaster</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Dela länk</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Dela poddlista</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Dela QR-kod</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Dela video</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Förkorta pauser och gör tystare röster lättare att höra.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Förkorta tysta pauser medan du lyssnar</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Visa åtgärder som hastighet och Markera som spelad bredvid uppspelningskontrollerna</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Visa arkiverade avsnitt</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Visa avsnittsbilder i mediaaviseringen, låsskärmen och bildisplayen. Gäller från och med nästa avsnitt.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Visa, värd, gäst eller ämne</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Visa fler poddar</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Visa på spelaren</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Visa spelade avsnitt i bilen</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Visa uppdateringsförlopp</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Podcastinställningar</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Visa hoppa fram och tillbaka. Stäng av för att visa föregående och nästa avsnitt istället.</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Logga ut från Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Inloggad med Google</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Hoppa över knappar</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Hoppa över kontroller</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Hoppa över avkodning av video i videopoddsändningar för att spara data och batteri</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Hoppa över introt</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Hoppa över outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Hoppa över tystnaden</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Långsammare men exakt sökning i vissa MP3 filer. Gäller nästa avsnitt som laddas.</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Ögonblicksbilder sparade innan köändringar. Återställning ersätter Up Next samtidigt som det aktuella avsnittet och dess uppspelningsläge behålls.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Vissa filer kunde inte verifieras som kompletta. De hölls oförändrade.</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Ljud och vibrationer</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Hastighet och ljudeffekter</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Hastighet och ljudeffekter kan anpassas för varje podcast.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Hastighet och effekter</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Fyrkantig, berättelse eller landskapsbild</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Börja vid nuvarande position</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Börja lyssna</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Steg för Apple Podcasts, Spotify, Pocket Casts och andra</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Stoppa och stäng det här avsnittet. Up Next stannar.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Stanna vid en naturlig paus istället för en bestämd tid.</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Streama på mobildata?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Föreslagna mappar</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Det var allt för nu</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Avsnittet kunde inte laddas. Ditt bibliotek är oförändrat.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">De två första åtgärderna visas på meddelande- och låsskärmen. Android Auto kan visa mer.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Avsnittet som spelas och Up Next behålls alltid.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Förlaget har inte inkluderat avsnittsanteckningar.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Förlagets utskrift innehåller ingen läsbar text. Avsnittsanteckningar är fortfarande tillgängliga.</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Det här avsnittet är inte längre tillgängligt i ditt bibliotek.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Det här är en stor lista. Brink importerar en podcast i taget. Slutförda prenumerationer behålls om du slutar; öppna filen igen för att försöka oavslutade poster igen.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Den här utgivaren tillhandahåller ingen transkription i sitt flöde. Du kan fortfarande läsa avsnittets anteckningar.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Den här utgivaren har inte inkluderat kapitelmarkörer för det här avsnittet.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Denna show</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Tid sparad</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brinks hemskärmswidgets med dina bakgrundsfärger</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Toppshower i år</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Spåra sparad tid, daglig lyssning och toppprogram på den här enheten. Sparade framsteg och befintlig statistik bevaras.</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Transkriptionen kunde inte laddas</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Avskriftsutdrag</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Trimma tystnad</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Prova ett annat program, gäst eller ämne.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Stäng av för att öppna avsnittsdetaljer. Håll en rad för att ändra ordning i något av lägena.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Stäng av för att visa podcastens konstverk istället</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Avarkivera alla avsnitt</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Oarkiverat</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Till skillnad från valda</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Nästa</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Upp Nästa beställning</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Upp till fem minuter som ljud, video, ett kort eller en länk</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Använd en länk</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Använd ett maximum som är minst lika länge som minimum.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Använd appens standardinställningar</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Använd appens standardinställningar eller välj regler för den här showen.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Använd olika hastigheter och effekter för denna podcast</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Använd biblioteksordning</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Använd din senaste läggdagstimer</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Använder ditt automatiska nedladdningsnätverk och batteriinställningar</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Röstförstärkning</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Bakgrundsfärger för widgets</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Varna innan du streamar på mobildata</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Vad sparas</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Vad stod ut?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">När gränsen är nådd</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">När Up Next slutar, fortsätt spela nästa ospelade avsnitt från programmet, spellistan, nedladdningar eller gilla-listan du senast spelade från</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Medan ljudet spelas upp och Brink är öppen</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">endast Wi-Fi</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Wide player widget</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Kompakt spelare</string>
+    <string name="brink_ui_widget_description" formatted="false">Återuppta din podcast, pausa eller hoppa över utan att öppna Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Uppspelningskontroller</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Med anteckningar</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Arbetar med Google Drive...</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Du kan stänga detta ark medan kontrollen fortsätter.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Din nuvarande uppspelning, Up Next, nedladdningar och lyssningshistorik förblir oförändrade.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Dina avsnitt, nedladdningar, bokmärken och lyssningshistorik finns kvar i biblioteket.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Dina program, avsnitt och nedladdningar som du följer finns kvar i ditt bibliotek. Smarta spellistor som använder den här mappen måste redigeras först.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Din inkorg</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ditt bibliotek kunde inte laddas. Dina sparade ögonblick bevaras.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Ditt bibliotek är lagrat på den här enheten. Spara en säkerhetskopia i Google Drive för att återställa den på en annan Android telefon.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Ditt bibliotek fungerar offline. Anslut Google Drive i Library Backup för att spara en återställningskopia för en annan Android-telefon.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Ditt namn</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Din nästa bra lyssning börjar här</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Din tidigare kö visas här efter att du tagit bort, rensat, sorterat eller ersatt avsnitt.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Din kö är fri</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Dina sparade avsnitt visas här.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Din sökhistorik på den här telefonen kommer att tas bort.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Dina toppoddar</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Dina ämnen</string>
+    <string name="brink_youtube_empty">Inga verifierade videor är tillgängliga för den här källan.</string>
+    <string name="brink_youtube_link_label">YouTube kanal, spellista eller videolänk</string>
+    <string name="brink_youtube_lookup">Slå upp</string>
+    <string name="brink_youtube_open">Öppet i YouTube</string>
+    <string name="brink_youtube_open_link">Öppna en YouTube länk</string>
+    <string name="brink_youtube_podcasts">Podcasts på YouTube</string>
+    <string name="brink_youtube_see_all">Se alla</string>
+    <string name="brink_youtube_show_less">Visa mindre</string>
+    <string name="brink_youtube_unavailable">Videokatalogen är inte tillgänglig just nu.</string>
+</resources>

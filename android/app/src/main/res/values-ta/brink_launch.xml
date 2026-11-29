@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d அத்தியாயங்கள்</item>
+        <item quantity="one">%d அத்தியாயம்</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d அத்தியாயங்கள்</item>
+        <item quantity="one">%d அத்தியாயம்</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d நிமிடங்கள்</item>
+        <item quantity="one">%d நிமிடம்</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">தொடர்ந்து %d நிகழ்ச்சிகள்</item>
+        <item quantity="one">%d தொடர்ந்து நிகழ்ச்சி</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d பாட்காஸ்ட்கள்</item>
+        <item quantity="one">%d போட்காஸ்ட்</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">மேலும் %d பாட்காஸ்ட்களைப் பின்தொடரவும்</item>
+        <item quantity="one">மேலும் %d பாட்காஸ்டைப் பின்தொடரவும்</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">%d பாட்காஸ்ட்களை இறக்குமதி செய்யவும்</item>
+        <item quantity="one">%d பாட்காஸ்டை இறக்குமதி செய்யவும்</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">மேலும் %d தலைப்புகளைத் தேர்ந்தெடுக்கவும்</item>
+        <item quantity="one">மேலும் %d தலைப்பைத் தேர்ந்தெடுக்கவும்</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">இந்தக் கோப்பில் காணப்படும் %d பாட்காஸ்ட்களை மதிப்பாய்வு செய்யவும்.</item>
+        <item quantity="one">இந்தக் கோப்பில் காணப்படும் %d பாட்காஸ்டை மதிப்பாய்வு செய்யவும்.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d ஸ்கிரீன்ஷாட்களைப் படிக்க முடியவில்லை.</item>
+        <item quantity="one">%1$d ஸ்கிரீன்ஷாட்டைப் படிக்க முடியவில்லை.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d அத்தியாயங்கள்</item>
+        <item quantity="one">%d அத்தியாயம்</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">தாளை மூடு</string>
+    <string name="brink_apple_access_active">Brink+ மீட்டெடுக்கப்பட்டது</string>
+    <string name="brink_apple_access_check">Brink+ அணுகலைச் சரிபார்க்கவும்</string>
+    <string name="brink_apple_access_checking">சரிபார்க்கிறது Brink+…</string>
+    <string name="brink_apple_access_detail">Brink இல் iPhone இல் உள்நுழைய நீங்கள் பயன்படுத்தும் அதே ஆப்பிள் கணக்கைப் பயன்படுத்தவும்.</string>
+    <string name="brink_apple_access_no_purchase">இந்த Apple கணக்கிற்கு Brink+ வாங்குதல் எதுவும் கிடைக்கவில்லை. உங்கள் iPhone-இல் இந்தக் கணக்கில் உள்நுழைந்தபடி Brink-ஐத் திறந்து Account அமைப்புகளில் Restore Purchases-ஐத் தட்டவும். பிறகு இங்கே மீண்டும் சரிபார்க்கவும்.</string>
+    <string name="brink_apple_access_sign_out">Brink ஆப்பிளிலிருந்து வெளியேறு</string>
+    <string name="brink_apple_access_title">Brink+ இலிருந்து iPhone</string>
+    <string name="brink_apple_access_reason">iPhone-இல் Brink பயன்படுத்தினீர்களா? Brink+ தொடர்ந்து இருக்கவும் உங்கள் நூலகத்தைக் கொண்டுவரவும் Apple மூலம் உள்நுழையுங்கள்.</string>
+    <string name="brink_apple_access_unavailable">Brink உங்கள் வாங்குதலைச் சரிபார்க்க முடியவில்லை. நீங்கள் ஆன்லைனில் இருக்கும்போது மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_apple_check_sign_in">ஆப்பிள் உள்நுழைவைச் சரிபார்க்கவும்</string>
+    <string name="brink_apple_check_transfer_and_access">நூலகம் மற்றும் Brink+ சரிபார்க்கவும்</string>
+    <string name="brink_apple_checking_sign_in">ஆப்பிள் உள்நுழைவைச் சரிபார்க்கிறது…</string>
+    <string name="brink_apple_sign_in">ஆப்பிள் மூலம் உள்நுழையவும்</string>
+    <string name="brink_apple_sign_in_expired">உங்கள் Brink உள்நுழைவு காலாவதியானது. ஆப்பிள் மூலம் மீண்டும் உள்நுழையவும்.</string>
+    <string name="brink_apple_sign_in_retry">ஆப்பிள் உள்நுழைவு முடிவடையவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_apple_sign_in_unavailable">ஆப்பிள் உள்நுழைவு இப்போது கிடைக்கவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_apple_sign_in_waiting">உங்கள் உலாவியில் Apple உடன் உள்நுழைவதை முடித்துவிட்டு, Brinkக்குத் திரும்பவும்.</string>
+    <string name="brink_apple_signed_in">Apple உடன் உள்நுழைந்துள்ளீர்கள்</string>
+    <string name="brink_assistant_description">Brink இல் எபிசோட்களைக் கண்டறியவும், அடுத்ததை நிர்வகிக்கவும், பதிவிறக்கங்கள் மற்றும் புக்மார்க்குகளைச் சேமிக்கவும், பிளேபேக்கைக் கட்டுப்படுத்தவும் மற்றும் ஸ்லீப் டைமரை அமைக்கவும்.</string>
+    <string name="brink_assistant_playback_channel">பின்னணி கோரிக்கைகள்</string>
+    <string name="brink_assistant_playback_message">எபிசோடைத் திறக்க Brink அறிவிப்பைத் தட்டவும், பின்னர் Play ஐ அழுத்தவும்.</string>
+    <string name="brink_assistant_playback_title">Brink இல் திறந்த அத்தியாயம்</string>
+    <string name="brink_backup_cloud_included">Google Drive நீங்கள் பின்தொடரும் நிகழ்ச்சிகள், விருப்பங்கள், அடுத்து, பிளேலிஸ்ட்கள், புக்மார்க்குகள், கேட்கும் முன்னேற்றம் மற்றும் புள்ளிவிவரங்கள், உங்கள் சுயவிவரம் மற்றும் விருப்பங்களின் தனிப்பட்ட நகல்களை வைத்திருக்கிறது. எபிசோட் ஷோ குறிப்புகள் மீட்டமைக்கப்பட்ட பிறகு ஒவ்வொரு போட்காஸ்டின் ஊட்டத்திலிருந்தும் திரும்பி வரும், மேலும் நீங்கள் எபிசோட்களை மீண்டும் பதிவிறக்கம் செய்யலாம். உங்கள் சொந்த கோப்புகளைச் சேமிக்க இறக்குமதி செய்யப்பட்ட ஆடியோ காப்புப்பிரதிகளை இயக்கவும்.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">இறக்குமதி செய்யப்பட்ட ஆடியோவை காப்புப் பிரதி எடுக்கவும்</string>
+    <string name="brink_backup_include_audio_detail">நீங்கள் இறக்குமதி செய்யும் கோப்புகளை உங்கள் தனிப்பட்ட Google Drive சேமிப்பகத்தில் பதிவேற்றவும். நீங்கள் இதை முடக்கினால், ஏற்கனவே உள்ள காப்புப் பதிப்புகள் அவற்றின் நகல்களை வைத்திருக்கும்.</string>
+    <string name="brink_backup_restore_section">மீட்டமை</string>
+    <string name="brink_backup_save_section">காப்புப் பிரதி எடுக்கவும்</string>
+    <string name="brink_bedtime_auto_restart">நான் மீண்டும் தொடங்கும் போது மீண்டும் தொடங்கவும்</string>
+    <string name="brink_bedtime_auto_restart_help">உறக்க நேரம் முடிந்ததும் ஒரு நிமிடத்திற்குள் பிளேபேக்கை மீண்டும் தொடங்கும் போது மீண்டும் தொடங்கவும்.</string>
+    <string name="brink_bedtime_change_timer">டைமரை மாற்றவும்</string>
+    <string name="brink_bedtime_chapter">அத்தியாயங்கள்</string>
+    <string name="brink_bedtime_chapter_count">அத்தியாய எண்ணிக்கை</string>
+    <string name="brink_bedtime_custom_duration">விருப்ப நேரம்</string>
+    <string name="brink_bedtime_decrease">குறைப்பு %1$s</string>
+    <string name="brink_bedtime_duration_range">1 முதல் 240 நிமிடங்கள்</string>
+    <string name="brink_bedtime_enter_chapters">அத்தியாயங்களின் எண்ணிக்கை (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">அத்தியாயங்களின் எண்ணிக்கை (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">நிமிடங்கள் (1–240)</string>
+    <string name="brink_bedtime_episode">அத்தியாயங்கள்</string>
+    <string name="brink_bedtime_episode_count">அத்தியாய எண்ணிக்கை</string>
+    <string name="brink_bedtime_extend">+%1$d நிமிடம்</string>
+    <string name="brink_bedtime_increase">அதிகரிப்பு %1$s</string>
+    <string name="brink_bedtime_minutes">நிமிடங்கள்</string>
+    <string name="brink_bedtime_no_chapters">இந்த அத்தியாயத்தில் அத்தியாயங்கள் இருக்கும்போது அத்தியாய டைமர்கள் கிடைக்கும்.</string>
+    <string name="brink_bedtime_no_episode">உறக்க நேரத்தைத் தொடங்க எபிசோடைத் தேர்வு செய்யவும்.</string>
+    <string name="brink_bedtime_options">டைமர் விருப்பங்கள்</string>
+    <string name="brink_bedtime_pause_after">பிறகு பிளேபேக்கை இடைநிறுத்து</string>
+    <string name="brink_bedtime_preset">%1$d நிமிடம்</string>
+    <string name="brink_bedtime_remaining">%1$s மீதமுள்ளது</string>
+    <string name="brink_bedtime_restart_current">தற்போதைய டைமரை மறுதொடக்கம் செய்யுங்கள்</string>
+    <string name="brink_bedtime_shake">மறுதொடக்கம் செய்ய குலுக்கவும்</string>
+    <string name="brink_bedtime_shake_help">உங்கள் மொபைலை அசைப்பதன் மூலம் செயலில் உள்ள கவுண்ட்டவுனை அதன் அசல் காலத்திற்கு மீட்டமைக்கவும்.</string>
+    <string name="brink_bedtime_shake_unavailable">இந்தச் சாதனத்தில் ஷேக் ரீஸ்டார்ட் இல்லை.</string>
+    <string name="brink_bedtime_start">டைமரைத் தொடங்கு</string>
+    <string name="brink_bedtime_timer_running">டைமர் இயங்குகிறது</string>
+    <string name="brink_bedtime_turn_off">அணைக்கவும்</string>
+    <string name="brink_bedtime_update">டைமரைப் புதுப்பிக்கவும்</string>
+    <string name="brink_bottom_player">கீழ் வழிசெலுத்தல்</string>
+    <string name="brink_car_download_episode">அத்தியாயத்தைப் பதிவிறக்கவும்</string>
+    <string name="brink_car_queue_last">அடுத்தது முடிவில் சேர்க்கவும்</string>
+    <string name="brink_car_queue_next">அடுத்து விளையாடு</string>
+    <string name="brink_card_cover">கவர்</string>
+    <string name="brink_card_editorial">தலையங்கம்</string>
+    <string name="brink_card_format">வடிவம்</string>
+    <string name="brink_card_minimal">குறைந்தபட்சம்</string>
+    <string name="brink_card_preparing">முன்னோட்டம் தயாராகிறது…</string>
+    <string name="brink_card_preview">பகிர்வு அட்டை மாதிரிக்காட்சி</string>
+    <string name="brink_card_retry_preview">முன்னோட்டத்தை மீண்டும் முயற்சிக்கவும்</string>
+    <string name="brink_card_split">பிளவு</string>
+    <string name="brink_card_style">உடை</string>
+    <string name="brink_continue_empty">எதுவும் பாதியில் முடிக்கப்படவில்லை</string>
+    <string name="brink_continue_empty_support">நீங்கள் தொடங்கும் எபிசோடுகள் வேறு எதற்கும் சென்றவுடன் இங்கே தோன்றும்.</string>
+    <string name="brink_continue_in_progress">செயல்பாட்டில் உள்ளது</string>
+    <string name="brink_continue_remove">Continue Listening என்பதில் இருந்து அகற்றவும்</string>
+    <string name="brink_design_about_show">இந்த நிகழ்ச்சி பற்றி</string>
+    <string name="brink_design_all_categories">அனைத்து வகைகளும்</string>
+    <string name="brink_design_clear_category">வடிகட்டியை அழிக்கவும்: %1$s</string>
+    <string name="brink_design_discover_podcasts">பாட்காஸ்ட்களைக் கண்டறியவும்</string>
+    <string name="brink_design_listening_time">கேட்கும் நேரம்</string>
+    <string name="brink_design_open_show_details">நிகழ்ச்சி விவரங்களைத் திறக்கவும்</string>
+    <string name="brink_design_retry_artwork">கலைப்படைப்பை மீண்டும் முயற்சிக்கவும்</string>
+    <string name="brink_design_search_options">தேடல் விருப்பங்கள்</string>
+    <string name="brink_design_search_placeholder">பாட்காஸ்ட்கள் அல்லது அத்தியாயங்களைத் தேடுங்கள்</string>
+    <string name="brink_design_search_shows">நிகழ்ச்சிகள்</string>
+    <string name="brink_design_waiting">காத்திருக்கிறது</string>
+    <string name="brink_design_welcome">Brinkக்கு வரவேற்கிறோம்</string>
+    <string name="brink_design_welcome_detail">நீங்கள் விரும்பும் பாட்காஸ்ட்களைக் கண்டறியவும், உங்களுக்குப் பிடித்த நிகழ்ச்சிகளைத் தொடரவும், ஒவ்வொன்றையும் நீங்களே கேட்கவும்.</string>
+    <string name="brink_empty_archived">காப்பகப்படுத்தப்பட்ட எபிசோடுகள் இல்லை</string>
+    <string name="brink_empty_archived_support">எபிசோடை அதன் மெனுவில் இருந்து காப்பகப்படுத்தவும்.</string>
+    <string name="brink_empty_bookmarks">இதுவரை புக்மார்க்குகள் இல்லை</string>
+    <string name="brink_empty_bookmarks_search_support">மற்றொரு எபிசோட், குறிப்பு, பகுதி அல்லது வடிகட்டி முயற்சிக்கவும்.</string>
+    <string name="brink_empty_bookmarks_support">அந்த தருணத்திற்குத் திரும்ப பிளேயரில் புக்மார்க்கைச் சேர்க்கவும்.</string>
+    <string name="brink_empty_clear_filters">வடிகட்டிகளை அழிக்கவும்</string>
+    <string name="brink_empty_completed">முடிக்கப்பட்ட எபிசோடுகள் இல்லை</string>
+    <string name="brink_empty_completed_support">நீங்கள் முடித்த அல்லது கேட்டதாகக் குறிக்கும் எபிசோடுகள் இங்கே தோன்றும்.</string>
+    <string name="brink_empty_discover">காட்ட பாட்காஸ்ட்கள் இல்லை</string>
+    <string name="brink_empty_discover_support">பாட்காஸ்ட்களைச் சரிபார்க்க புதுப்பிக்கவும் அல்லது பெயரின் அடிப்படையில் நிகழ்ச்சியைத் தேடவும்.</string>
+    <string name="brink_empty_downloads">இன்னும் பதிவிறக்கங்கள் இல்லை</string>
+    <string name="brink_empty_downloads_active">பதிவிறக்கங்கள் எதுவும் செயலில் இல்லை</string>
+    <string name="brink_empty_downloads_all">அனைத்து பதிவிறக்கங்களையும் காட்டு</string>
+    <string name="brink_empty_downloads_failed">தோல்வியுற்ற பதிவிறக்கங்கள் இல்லை</string>
+    <string name="brink_empty_downloads_offline">எபிசோடுகள் எதுவும் ஆஃப்லைனில் சேமிக்கப்படவில்லை</string>
+    <string name="brink_empty_downloads_search">பொருந்தக்கூடிய பதிவிறக்கங்கள் இல்லை</string>
+    <string name="brink_empty_downloads_support">ஆஃப்லைனில் கேட்கும் வகையில் சேமிக்க, ஆன்லைனில் இருக்கும் போது எபிசோடில் பதிவிறக்கம் என்பதைத் தட்டவும்.</string>
+    <string name="brink_empty_expected_releases">வரவிருக்கும் வெளியீடுகள் இல்லை</string>
+    <string name="brink_empty_files">இறக்குமதி செய்யப்பட்ட ஆடியோ இல்லை</string>
+    <string name="brink_empty_files_support">Brink இல் கேட்க ஆடியோ கோப்பை இறக்குமதி செய்யவும்.</string>
+    <string name="brink_empty_in_progress">எபிசோடுகள் எதுவும் செயலில் இல்லை</string>
+    <string name="brink_empty_in_progress_support">நீங்கள் கேட்கத் தொடங்கும் எபிசோடுகள் இங்கே தோன்றும்.</string>
+    <string name="brink_empty_inbox_checking">நீங்கள் பின்தொடரும் நிகழ்ச்சிகளைச் சரிபார்க்கிறது…</string>
+    <string name="brink_empty_inbox_filters">இந்த வடிப்பான்களுடன் எந்த எபிசோடும் பொருந்தவில்லை</string>
+    <string name="brink_empty_inbox_priority">முன்னுரிமை நிகழ்ச்சிகளில் இருந்து வெளியீடுகள் இல்லை</string>
+    <string name="brink_empty_inbox_priority_support">பின்தொடரும் நிகழ்ச்சியை அதன் புதிய எபிசோட்களை இங்கே பார்க்க முன்னுரிமையாகக் குறிக்கவும்.</string>
+    <string name="brink_empty_inbox_today">இன்று வெளியீடுகள் இல்லை</string>
+    <string name="brink_empty_inbox_week">இந்த வாரம் வெளியீடுகள் இல்லை</string>
+    <string name="brink_empty_inbox_window">சமீபத்திய வெளியீடுகள் இல்லை</string>
+    <string name="brink_empty_inbox_window_support">நீங்கள் பின்தொடரும் பாட்காஸ்ட்களின் புதிய எபிசோடுகள் இங்கே தோன்றும்.</string>
+    <string name="brink_empty_inbox_yesterday">நேற்று வெளியீடுகள் இல்லை</string>
+    <string name="brink_empty_internet_settings">இணைய அமைப்புகள்</string>
+    <string name="brink_empty_liked">பிடித்த எபிசோடுகள் இல்லை</string>
+    <string name="brink_empty_liked_support">ஒரு எபிசோடை இங்கே கண்டுபிடிக்க வேண்டும்.</string>
+    <string name="brink_empty_offline">இணைய இணைப்பு இல்லை</string>
+    <string name="brink_empty_offline_chapters">இந்த அத்தியாயத்திற்கான அத்தியாய குறிப்பான்களை ஏற்ற இணையத்துடன் இணைக்கவும்.</string>
+    <string name="brink_empty_offline_inbox">புதிய எபிசோட்களுக்கு நீங்கள் பின்தொடரும் பாட்காஸ்ட்களைச் சரிபார்க்க இணைக்கவும்.</string>
+    <string name="brink_empty_offline_onboarding">பாட்காஸ்ட்களைத் தேட அல்லது பரிந்துரைகளை ஏற்ற இணையத்துடன் இணைக்கவும்.</string>
+    <string name="brink_empty_offline_saved_results">சேமித்த மற்றும் முன்பே ஏற்றப்பட்ட முடிவுகளைக் காட்டுகிறது. மேலும் அறிய இணைக்கவும்.</string>
+    <string name="brink_empty_offline_search">மேலும் பாட்காஸ்ட்கள் மற்றும் எபிசோட்களைத் தேட இணையத்துடன் இணைக்கவும். நீங்கள் சேமித்த நூலகத்தில் இன்னும் தேடலாம்.</string>
+    <string name="brink_empty_offline_show">இந்த பாட்காஸ்டிலிருந்து எபிசோட்களை ஏற்ற இணையத்துடன் இணைக்கவும்.</string>
+    <string name="brink_empty_offline_show_saved">இந்த பாட்காஸ்டைப் புதுப்பிக்க இணைக்கவும். சேமித்த எபிசோடுகள் இன்னும் உள்ளன.</string>
+    <string name="brink_empty_offline_transcript">இந்த டிரான்ஸ்கிரிப்டை ஏற்ற இணையத்துடன் இணைக்கவும்.</string>
+    <string name="brink_empty_offline_youtube">YouTube இலிருந்து வீடியோக்களை ஏற்ற இணையத்துடன் இணைக்கவும்.</string>
+    <string name="brink_empty_onboarding_support">பெயரின்படி பாட்காஸ்ட்டைத் தேடவும் அல்லது பரிந்துரைகளை மீண்டும் ஏற்ற முயற்சிக்கவும்.</string>
+    <string name="brink_empty_onboarding_unavailable">பரிந்துரைக்கப்பட்ட பாட்காஸ்ட்கள் இல்லை</string>
+    <string name="brink_empty_playlist">இந்த பிளேலிஸ்ட் காலியாக உள்ளது</string>
+    <string name="brink_empty_playlist_support">இந்த பிளேலிஸ்ட்டில் சேர்க்க, எபிசோடின் மெனுவைப் பயன்படுத்தவும்.</string>
+    <string name="brink_empty_playlists">இதுவரை பிளேலிஸ்ட்கள் இல்லை</string>
+    <string name="brink_empty_queue">அடுத்தது காலியாக உள்ளது</string>
+    <string name="brink_empty_queue_search">Up Next இல் பொருந்தும் எபிசோடுகள் இல்லை</string>
+    <string name="brink_empty_recent_listening">சமீபத்தில் கேட்கவில்லை</string>
+    <string name="brink_empty_recent_listening_support">கடந்த 30 நாட்களின் செயல்பாட்டைப் பார்க்க, எபிசோடை இங்கே கேளுங்கள்.</string>
+    <string name="brink_empty_search_support">வேறு தேடலை முயற்சிக்கவும் அல்லது தேடல் புலத்தை அழிக்கவும்.</string>
+    <string name="brink_empty_settings">பொருந்தக்கூடிய அமைப்புகள் இல்லை</string>
+    <string name="brink_empty_show_episodes">எபிசோடுகள் இல்லை</string>
+    <string name="brink_empty_show_load_failed">எபிசோடுகளை ஏற்ற முடியவில்லை</string>
+    <string name="brink_empty_show_refresh_failed">எபிசோடுகளைப் புதுப்பிக்க முடியவில்லை</string>
+    <string name="brink_empty_smart_playlist">இந்த விதிகளுக்கு எந்த அத்தியாயமும் பொருந்தவில்லை</string>
+    <string name="brink_empty_smart_playlist_support">விதிகளைத் திருத்தவும் அல்லது கூடுதல் நிகழ்ச்சிகளைப் பின்பற்றவும். பொருந்தும் அத்தியாயங்கள் தானாகவே தோன்றும்.</string>
+    <string name="brink_empty_youtube_unavailable">வீடியோக்களை ஏற்ற முடியவில்லை</string>
+    <string name="brink_episode_listening_progress">அத்தியாயம் கேட்கும் முன்னேற்றம்</string>
+    <string name="brink_episode_play_from">%1$s இலிருந்து விளையாடு</string>
+    <string name="brink_episode_season_number">சீசன் %1$d</string>
+    <string name="brink_history_empty_detail">நீங்கள் கேட்கத் தொடங்கிய பிறகு எபிசோடுகள் இங்கே தோன்றும்.</string>
+    <string name="brink_history_episodes">வரலாற்றில் அத்தியாயங்கள்</string>
+    <string name="brink_history_more">மேலும் ஏற்று · %1$d / %2$d</string>
+    <string name="brink_history_no_episodes">இதுவரை கேட்ட வரலாறு இல்லை</string>
+    <string name="brink_history_search_empty">எபிசோட் தலைப்பு அல்லது போட்காஸ்ட் பெயரை முயற்சிக்கவும்.</string>
+    <string name="brink_history_search_failed">கேட்டல் வரலாற்றை ஏற்ற முடியவில்லை.</string>
+    <string name="brink_history_undated">கேட்கும் தேதி தெரியவில்லை</string>
+    <string name="brink_history_yesterday">நேற்று</string>
+    <string name="brink_home_filter_priority">முன்னுரிமை</string>
+    <string name="brink_home_filter_releases">வடிகட்டி வெளியீடுகள்</string>
+    <string name="brink_home_filter_this_week">இந்த வாரம்</string>
+    <string name="brink_home_filter_yesterday">நேற்று</string>
+    <string name="brink_inbox_expected_empty">இன்றோ நாளையோ வெளியீடுகள் எதுவும் எதிர்பார்க்கப்படவில்லை.</string>
+    <string name="brink_inbox_expected_explanation">நீங்கள் பின்பற்றும் நிகழ்ச்சிகளின் சமீபத்திய வெளியீட்டு வரலாற்றை மதிப்பீடுகள் பயன்படுத்துகின்றன.</string>
+    <string name="brink_inbox_expected_no_follows">அதன் வரவிருக்கும் வெளியீடுகளைக் காண போட்காஸ்டைப் பின்தொடரவும்.</string>
+    <string name="brink_inbox_expected_releases">எதிர்பார்த்த வெளியீடுகள்</string>
+    <string name="brink_inbox_expected_today">இன்று எதிர்பார்க்கப்படுகிறது</string>
+    <string name="brink_inbox_expected_tomorrow">நாளை எதிர்பார்க்கப்படுகிறது</string>
+    <string name="brink_inbox_released_today">இன்று வெளியிடப்பட்டது</string>
+    <string name="brink_iphone_backup_confirm">இந்த iPhone நூலகத்தை இறக்குமதி செய்யவா?</string>
+    <string name="brink_iphone_backup_detail">Brink இலிருந்து iPhone இல் ஏற்றுமதி செய்யப்பட்ட .brinkbackup கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_iphone_backup_import">iPhone காப்புப்பிரதியை இறக்குமதி செய்யவும்</string>
+    <string name="brink_iphone_backup_reading">iPhone காப்புப்பிரதியைப் படிக்கிறது…</string>
+    <string name="brink_iphone_backup_summary">இந்த காப்புப்பிரதியில் %1$d நிகழ்ச்சிகள், %2$d அத்தியாயங்கள், %3$d பிளேலிஸ்ட்கள் மற்றும் %4$d புக்மார்க்குகள் உள்ளன. உங்கள் தற்போதைய நூலகத்தில் இறக்குமதி செய்யப்பட்ட பொருட்கள் சேர்க்கப்படும். ஆடியோ கோப்புகளை மீண்டும் பதிவிறக்கம் செய்யலாம்.</string>
+    <string name="brink_iphone_transfer_check">iPhone நூலகத்தை சரிபார்க்கவும்</string>
+    <string name="brink_iphone_transfer_import">iPhone இலிருந்து இறக்குமதி</string>
+    <string name="brink_iphone_transfer_missing">நூலகக் கோப்பைச் சேமிக்க உங்கள் iPhone-இல் App Settings → Import &amp; Export → Move to Android-ஐத் திறக்கவும். அதை இந்த ஃபோனுக்கு நகலெடுத்து, பிறகு இங்கே தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink உங்கள் iPhone நூலகத்தை சரிபார்க்க முடியவில்லை. நீங்கள் ஆன்லைனில் இருக்கும்போது மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_label_add_at">%1$s இல் சேர்</string>
+    <string name="brink_label_archive_all">அனைத்தையும் காப்பகப்படுத்து (%1$d)</string>
+    <string name="brink_label_archive_episodes">%1$d அத்தியாயங்களை காப்பகப்படுத்தவா?</string>
+    <string name="brink_label_archive_these_and_older">இவற்றையும் பழையதையும் காப்பகப்படுத்தவும் (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d எபிசோடுகள் கிடைக்கின்றன</string>
+    <string name="brink_label_brink_action">Brink நடவடிக்கை</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">முடிக்கப்பட்ட சந்தாக்கள் சேமிக்கப்படும். மீண்டும் முயற்சிக்க கோப்பை மீண்டும் இறக்குமதி செய்யவும்; ஏற்கனவே உள்ளவை தவிர்க்கப்பட்டன.</string>
+    <string name="brink_label_customize_inbox">இன்பாக்ஸைத் தனிப்பயனாக்கு</string>
+    <string name="brink_label_delete">%1$s நீக்கவா?</string>
+    <string name="brink_label_downloaded">%1$d பதிவிறக்கப்பட்டது</string>
+    <string name="brink_label_episode_artwork">எபிசோட் கலைப்படைப்பு: %1$s</string>
+    <string name="brink_label_episodes">%1$d அத்தியாயங்கள்</string>
+    <string name="brink_label_episodes_2">%1$s அத்தியாயங்கள்</string>
+    <string name="brink_label_filters">வடிப்பான்கள்</string>
+    <string name="brink_label_group">குழு</string>
+    <string name="brink_label_hide_played">மறை விளையாடியது</string>
+    <string name="brink_label_hide_show_from_inbox">இன்பாக்ஸிலிருந்து நிகழ்ச்சியை மறை</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s பதிவிறக்கம் செய்யப்படவில்லை. ஸ்ட்ரீமிங் மொபைல் டேட்டாவைப் பயன்படுத்துகிறது.</string>
+    <string name="brink_label_length_genre_filters">நீளம் &amp; வகை வடிப்பான்கள்</string>
+    <string name="brink_label_link_at">இணைப்பு %1$s</string>
+    <string name="brink_label_load_more">மேலும் ஏற்றவும்</string>
+    <string name="brink_label_load_more_episodes_of">மேலும் அத்தியாயங்களை ஏற்று · %1$d / %2$d</string>
+    <string name="brink_label_load_more_of">மேலும் ஏற்று · %1$d / %2$d</string>
+    <string name="brink_label_load_more_of_shown">மேலும் ஏற்று · %1$d / %2$d காட்டப்பட்டுள்ளது</string>
+    <string name="brink_label_load_more_releases_of">மேலும் வெளியீடுகளை ஏற்று · %1$d / %2$s</string>
+    <string name="brink_label_min">%1$s நிமிடம்</string>
+    <string name="brink_label_move_to_bottom">கீழே நகர்த்தவும்</string>
+    <string name="brink_label_move_to_top">மேலே நகர்த்தவும்</string>
+    <string name="brink_label_new">புதியது</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos பேச்சாளர்கள் இல்லை. இந்த ஃபோன் அதே Wi-Fi இல் இருப்பதை உறுதிசெய்யவும்.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%2$d இல் %1$d சரிபார்க்கப்பட்டது · %3$d பின்தொடர்ந்தது · %4$d கிடைக்கவில்லை</string>
+    <string name="brink_label_page">பக்கம் %1$d</string>
+    <string name="brink_label_played_inactive">விளையாடியது: %1$s · செயலற்றது: %2$s</string>
+    <string name="brink_label_podcast_import">பாட்காஸ்ட் இறக்குமதி</string>
+    <string name="brink_label_preview_of_the_first_episodes">முதல் %1$d அத்தியாயங்களின் முன்னோட்டம்</string>
+    <string name="brink_label_releases_from">இருந்து வெளியாகிறது</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">இந்தச் சாதனத்திலிருந்து %1$s மற்றும் அதன் ஆடியோவை அகற்றவும். இதை செயல்தவிர்க்க முடியாது.</string>
+    <string name="brink_label_remove_from">%1$s இலிருந்து அகற்று</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">%1$d தேர்ந்தெடுக்கப்பட்ட எபிசோடுகள் வரை ஆஃப்லைன் நகல்களை அகற்றவும். தற்போது இயங்கும் அல்லது அடுத்ததாக உள்ள பிரதிகள் சேமிக்கப்படும். எபிசோடுகள் மற்றும் சேமிக்கப்பட்ட தருணங்கள் உங்கள் லைப்ரரியில் இருக்கும்.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d காத்திருக்கும் அத்தியாயங்களை அகற்று. பிளேயிங் எபிசோட் தொடர்ந்து இயங்குகிறது, மேலும் வரிசை வரலாற்றிலிருந்து பட்டியலை மீட்டெடுக்கலாம்.</string>
+    <string name="brink_label_rows">வரிசைகள்</string>
+    <string name="brink_label_saved_at">சேமிக்கப்பட்டது %1$s</string>
+    <string name="brink_label_saved_moments">%1$d சேமிக்கப்பட்ட தருணங்கள்</string>
+    <string name="brink_label_search_again">மீண்டும் தேடுங்கள்</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s வினாடிகள்</string>
+    <string name="brink_label_select_episodes">அத்தியாயங்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_label_selected">%1$d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="brink_label_share_podcasts">%1$d பாட்காஸ்ட்களைப் பகிரவும்</string>
+    <string name="brink_label_show">காட்டு</string>
+    <string name="brink_label_shuffle_up_next">அடுத்து கலக்கவும்</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos வெளியீட்டாளரின் ஆடியோவை நேரடியாக ஸ்ட்ரீம் செய்கிறது. இந்த மொபைலில் மட்டுமே சைலன்ஸ் டிரிம்மிங் மற்றும் வால்யூம் பூஸ்ட் பொருந்தும்.</string>
+    <string name="brink_label_sort">வரிசைப்படுத்து</string>
+    <string name="brink_label_speaker_controls">பேச்சாளர் கட்டுப்பாடுகள்</string>
+    <string name="brink_label_speakers_on_this_wi_fi">இதைப் பற்றிய பேச்சாளர்கள் Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">நிறுத்திவிட்டு ஃபோனில் தொடரவும்</string>
+    <string name="brink_label_stop_import">இறக்குமதியை நிறுத்து</string>
+    <string name="brink_label_unhide">மறை</string>
+    <string name="brink_label_use_mobile_data">மொபைல் டேட்டாவைப் பயன்படுத்தவும்</string>
+    <string name="brink_library_add_shows">இங்கே எந்த பாட்காஸ்ட்கள் தோன்றும் என்பதைத் தேர்வுசெய்ய கோப்புறையைத் திருத்தவும்.</string>
+    <string name="brink_library_add_suggested">பரிந்துரைக்கப்பட்ட கோப்புறைகளைச் சேர்க்கவும்</string>
+    <string name="brink_library_badge_latest">புதிய அத்தியாயம்</string>
+    <string name="brink_library_badge_unfinished">முடிக்கப்படாத அத்தியாயங்கள்: %1$s</string>
+    <string name="brink_library_badge_unplayed">விளையாடப்படாத அத்தியாயங்கள்: %1$s</string>
+    <string name="brink_library_caught_up">அனைவரும் பிடித்துக்கொண்டனர்</string>
+    <string name="brink_library_caught_up_detail">புதிய அத்தியாயம் இருக்கும்போது நிகழ்ச்சிகள் மீண்டும் வரும்.</string>
+    <string name="brink_library_compact_grid">கச்சிதமான கட்டம்</string>
+    <string name="brink_library_create_all_folders">அனைத்தையும் உருவாக்கவும் %1$d</string>
+    <string name="brink_library_create_folder">கோப்புறையை உருவாக்கவும்</string>
+    <string name="brink_library_create_group">நீங்கள் பின்தொடரும் பாட்காஸ்ட்களை ஒரு கோப்புறையில் தொகுக்கவும்.</string>
+    <string name="brink_library_default_view">இயல்புநிலை பார்வை</string>
+    <string name="brink_library_delete_named_folder">\"%1$s\" ஐ நீக்கவா?</string>
+    <string name="brink_library_display_options">பாட்காஸ்ட் தளவமைப்பு, வரிசைப்படுத்துதல் மற்றும் பேட்ஜ் விருப்பங்கள்</string>
+    <string name="brink_library_edit_folder">கோப்புறையைத் திருத்து</string>
+    <string name="brink_library_empty_folder">இந்தக் கோப்புறையில் காட்சிகள் இல்லை</string>
+    <string name="brink_library_find_follows">உங்கள் நூலகத்தை உருவாக்கத் தொடங்க பாட்காஸ்ட்களைக் கண்டறியவும்.</string>
+    <string name="brink_library_folder_actions">கோப்புறை செயல்கள்</string>
+    <string name="brink_library_folder_selected_count">நிகழ்ச்சிகள் · %1$d தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="brink_library_hide_played">விளையாடிய நிகழ்ச்சிகளை மறை</string>
+    <string name="brink_library_large_grid">பெரிய கட்டம்</string>
+    <string name="brink_library_liked">பிடித்திருந்தது</string>
+    <string name="brink_library_move_down">%1$s கீழே நகர்த்தவும்</string>
+    <string name="brink_library_move_to_top">மேலே %1$s நகர்த்தவும்</string>
+    <string name="brink_library_move_up">%1$s மேலே நகர்த்தவும்</string>
+    <string name="brink_library_no_folders">இதுவரை கோப்புறைகள் இல்லை</string>
+    <string name="brink_library_no_follows">பின்தொடரும் நிகழ்ச்சிகள் இல்லை</string>
+    <string name="brink_library_no_matches">பொருத்தங்கள் இல்லை</string>
+    <string name="brink_library_no_suggestions">புதிய கோப்புறை பரிந்துரைகள் இல்லை</string>
+    <string name="brink_library_reorder_folders">கோப்புறைகளை மறுவரிசைப்படுத்தவும்</string>
+    <string name="brink_library_reorder_shows">காட்சிகளை மறுவரிசைப்படுத்தவும்</string>
+    <string name="brink_library_search_empty">\"%1$s\" என்பதற்குப் பின்தொடரும் காட்சி அல்லது கோப்புறைகள் பொருந்தவில்லை.</string>
+    <string name="brink_library_selected">தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="brink_library_share_shows">ஷேர் ஷோக்கள்</string>
+    <string name="brink_library_show_played">விளையாடிய நிகழ்ச்சிகளைக் காட்டு</string>
+    <string name="brink_library_sort_by">வரிசைப்படுத்து</string>
+    <string name="brink_library_suggestions_empty">தாக்கல் செய்யப்படாத நிகழ்ச்சிகள் ஒரு வகையைப் பகிரும்போது பரிந்துரைகள் தோன்றும்.</string>
+    <string name="brink_library_your_podcasts">உங்கள் பாட்காஸ்ட்கள்</string>
+    <string name="brink_link_accounts">ஆப்பிள் மற்றும் கூகுள் கணக்குகளை இணைக்கவும்</string>
+    <string name="brink_link_already_linked">இந்தக் கணக்குகளில் ஒன்றில் ஏற்கனவே நூலக இணைப்பு உள்ளது. மற்றொரு கணக்கைத் தேர்ந்தெடுக்கும் முன் அந்த இணைப்பைத் துண்டிக்கவும்.</string>
+    <string name="brink_link_apple_account">ஆப்பிள் கணக்கு</string>
+    <string name="brink_link_apple_signed_in">Apple உடன் உள்நுழைந்துள்ளீர்கள்</string>
+    <string name="brink_link_checking_apple">ஆப்பிள் உள்நுழைவைச் சரிபார்க்கிறது…</string>
+    <string name="brink_link_disconnect">நூலக இணைப்பைத் துண்டிக்கவும்</string>
+    <string name="brink_link_disconnect_detail">Android மற்றும் iPhone மாற்றங்களைப் பகிர்வதை நிறுத்திவிடும். நீங்கள் சேமித்த நூலகங்களும் காப்புப்பிரதிகளும் தொடர்ந்து கிடைக்கும்.</string>
+    <string name="brink_link_open_iphone">கணக்குகள் இணைக்கப்பட்டுள்ளன. உங்கள் iPhone இல், Brink கணக்கு அமைப்புகளைத் திறந்து, Android உடன் ஒத்திசை என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_link_sign_in_both">உங்கள் Brink நூலகத்தை iPhone உடன் பகிர Google மற்றும் Apple உடன் உள்நுழையவும்.</string>
+    <string name="brink_link_title">iPhone உடன் ஒத்திசை</string>
+    <string name="brink_link_unavailable">Brink உங்கள் நூலக இணைப்பைச் சரிபார்க்க முடியவில்லை. நீங்கள் ஆன்லைனில் இருக்கும்போது மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_link_verify_apple">ஆப்பிள் உள்நுழைவைச் சரிபார்க்கவும்</string>
+    <string name="brink_local_network_allow">உள்ளூர் பிணைய அணுகலை அனுமதிக்கவும்</string>
+    <string name="brink_local_network_description">உங்கள் Wi-Fi இல் ஹோஸ்ட் செய்யப்பட்ட Sonos ஸ்பீக்கர்கள் மற்றும் பாட்காஸ்ட்களுடன் இணைக்கவும்.</string>
+    <string name="brink_nav_inbox">இன்பாக்ஸ்</string>
+    <string name="brink_notification_refresh_channel">பாட்காஸ்ட் புதுப்பிப்பு</string>
+    <string name="brink_notification_refresh_progress">%2$d நிகழ்ச்சிகளில் %1$d</string>
+    <string name="brink_notification_refreshing">புத்துணர்ச்சியூட்டும் பாட்காஸ்ட்கள்</string>
+    <string name="brink_notification_reminder_body">நீங்கள் இருக்கும்போது உங்கள் பாட்காஸ்ட்களும் அடுத்தது தயாராக இருக்கும்.</string>
+    <string name="brink_notification_reminder_channel">கேட்கும் நினைவூட்டல்கள்</string>
+    <string name="brink_notification_reminder_title">நன்றாகக் கேட்க வேண்டிய நேரம்</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">ரத்து செய்</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink போதுமான நிகழ்ச்சிகளைக் கண்டுபிடிக்க முடியவில்லை. மீண்டும் முயற்சிக்க மீண்டும் இணைக்கவும்.</string>
+    <string name="brink_onboarding_choose">OPML கோப்பைப் பதிவேற்றவும்</string>
+    <string name="brink_onboarding_choose_different">வேறு கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_onboarding_clear_search">தெளிவான தேடல்</string>
+    <string name="brink_onboarding_continue_empty">பின்தொடராமல் தொடரவும்</string>
+    <string name="brink_onboarding_continue_library">தற்போதைய நூலகத்துடன் தொடரவும்</string>
+    <string name="brink_onboarding_dismiss">நிராகரி</string>
+    <string name="brink_onboarding_done">முடிந்தது</string>
+    <string name="brink_onboarding_error">ஏதோ தவறாகிவிட்டது. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_onboarding_following">தொடர்ந்து</string>
+    <string name="brink_onboarding_google">Google உடன் தொடரவும்</string>
+    <string name="brink_onboarding_guest">விருந்தினராக தொடரவும்</string>
+    <string name="brink_onboarding_import_action">இறக்குமதி</string>
+    <string name="brink_onboarding_import_detail">நீங்கள் ஏற்கனவே Pocket Casts பின்தொடரும் பாட்காஸ்ட்களைக் கொண்டு வாருங்கள்.</string>
+    <string name="brink_onboarding_import_progress">%2$d இல் %1$d சரிபார்க்கப்பட்டது</string>
+    <string name="brink_onboarding_import_skip">இப்போதைக்கு தவிர்க்கவும்</string>
+    <string name="brink_onboarding_import_summary">%1$d பின்தொடர்கிறார் · %2$d ஏற்கனவே பின்தொடர்கிறார் · %3$d கிடைக்கவில்லை</string>
+    <string name="brink_onboarding_import_title">உங்கள் நிகழ்ச்சிகளைக் கொண்டு வாருங்கள் Brink</string>
+    <string name="brink_onboarding_importing">பாட்காஸ்ட்களை இறக்குமதி செய்கிறது…</string>
+    <string name="brink_onboarding_intro_detail">Brink சிறப்பாகக் கேட்கவும், முக்கியமான தருணங்களை குறிப்புகளுடன் சேமிக்கவும், உங்கள் ஆர்வங்களின் அடிப்படையில் அடுத்து என்ன விளையாடுவது என்பதைக் கண்டறியவும் உதவுகிறது.</string>
+    <string name="brink_onboarding_intro_title">பாட்காஸ்ட்கள் அனைத்தும் ஒரே இடத்தில்.</string>
+    <string name="brink_onboarding_no_feeds_saved">சில பாட்காஸ்ட்களைப் பின்தொடர முடியவில்லை. மீண்டும் முயற்சிக்கவும் அல்லது பிற நிகழ்ச்சிகளைத் தேர்வு செய்யவும்.</string>
+    <string name="brink_onboarding_opml_card_detail">Pocket Casts இலிருந்து ஏற்றுமதி செய்யப்பட்ட சந்தாக் கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_onboarding_opml_help">நான் எப்படி OPML கோப்பைப் பெறுவது?</string>
+    <string name="brink_onboarding_opml_help_footnote">ஒரு OPML கோப்பு நீங்கள் பின்தொடரும் நிகழ்ச்சிகளைக் கொண்டுவருகிறது. விளையாடிய எபிசோடுகள் மற்றும் கேட்கும் நிலைகள் தொடராது.</string>
+    <string name="brink_onboarding_opml_help_title">OPML கோப்பை ஏற்றுமதி செய்யவும்</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">இறக்குமதி &amp; ஏற்றுமதி OPML என்பதைத் தட்டவும்.</string>
+    <string name="brink_onboarding_pocket_profile">Pocket Casts திறந்து சுயவிவரத்தைத் தட்டவும்.</string>
+    <string name="brink_onboarding_pocket_return">Brinkக்குத் திரும்பி, பதிவேற்று OPML கோப்பைத் தட்டவும்.</string>
+    <string name="brink_onboarding_pocket_save">கோப்பைச் சேமி என்பதைத் தேர்ந்தெடுத்து OPML கோப்பை உங்கள் சாதனத்தில் வைத்திருக்கவும்.</string>
+    <string name="brink_onboarding_pocket_settings">அமைப்புகள் கியரைத் தட்டவும்.</string>
+    <string name="brink_onboarding_reading">சந்தாக்களைப் படிக்கிறது…</string>
+    <string name="brink_onboarding_replay_detail">உங்கள் ஆர்வங்களைத் தேர்வுசெய்து, பின்பற்ற புதிய பாட்காஸ்ட்களைக் கண்டறியவும்.</string>
+    <string name="brink_onboarding_results">தேடல் முடிவுகள்</string>
+    <string name="brink_onboarding_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="brink_onboarding_return_to_picks">போட்காஸ்ட் தேர்வுகளுக்குத் திரும்பு</string>
+    <string name="brink_onboarding_review">சந்தாக்களை மதிப்பாய்வு செய்யவும்</string>
+    <string name="brink_onboarding_saving">உங்கள் தேர்வுகளைச் சேமிக்கிறது…</string>
+    <string name="brink_onboarding_screenshot_card_detail">உங்கள் Pocket Casts லைப்ரரியின் ஸ்கிரீன்ஷாட்களில் இருந்து நிகழ்ச்சிகளைக் கண்டறியவும்.</string>
+    <string name="brink_onboarding_screenshot_choose">திரைக்காட்சிகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_onboarding_screenshot_choose_again">வெவ்வேறு ஸ்கிரீன் ஷாட்களைத் தேர்வு செய்யவும்</string>
+    <string name="brink_onboarding_screenshot_heading">ஸ்கிரீன்ஷாட்களில் இருந்து இறக்குமதி செய்யவும்</string>
+    <string name="brink_onboarding_screenshot_instructions">உங்கள் Pocket Casts லைப்ரரியின் ஸ்கிரீன்ஷாட்களைத் தேர்வு செய்யவும். Brink அது படிக்கக்கூடிய நிகழ்ச்சித் தலைப்புகளைத் தேடுகிறது.</string>
+    <string name="brink_onboarding_screenshot_no_matches">எந்த நிகழ்ச்சிகளும் பொருந்தவில்லை. முழு நிகழ்ச்சிப் பெயர்கள் தெரியும்படி ஸ்கிரீன்ஷாட்களை முயற்சிக்கவும்.</string>
+    <string name="brink_onboarding_screenshot_read_as">%1$s ஆக வாசிக்கவும்</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink அந்த ஸ்கிரீன் ஷாட்களைப் படிக்க முடியவில்லை. வெவ்வேறு படங்களைத் தேர்ந்தெடுத்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_onboarding_screenshot_review">பொருத்தங்களை மதிப்பாய்வு செய்யவும்</string>
+    <string name="brink_onboarding_screenshot_review_detail">நீங்கள் பின்பற்ற விரும்பும் நிகழ்ச்சிகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_onboarding_screenshot_scanning">பாட்காஸ்ட் பெயர்களைத் தேடுகிறது…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Pocket Casts இல், பாட்காஸ்ட்களைத் திறந்து, மூன்று-புள்ளி மெனுவைத் தட்டவும், பின்னர் லேஅவுட்டின் கீழ் பட்டியலைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_onboarding_screenshot_tip_names">நிகழ்ச்சியின் பெயர்களை முழுமையாகத் தெரியும்படி வைக்கவும். நீங்கள் 10 ஸ்கிரீன் ஷாட்கள் வரை தேர்வு செய்யலாம்.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink இந்தச் சாதனத்தில் உள்ள படங்களைப் படித்து, அடைவுத் தேடலுக்கு சாத்தியமான ஷோ பெயர்களைப் பயன்படுத்துகிறது.</string>
+    <string name="brink_onboarding_screenshot_tip_review">போட்டிகளை மதிப்பாய்வு செய்து பின் தொடர வேண்டிய நிகழ்ச்சிகளைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_onboarding_screenshot_title">ஸ்கிரீன் ஷாட்களைப் பதிவேற்றவும்</string>
+    <string name="brink_onboarding_screenshot_unavailable">பாட்காஸ்ட் தேடல் கிடைக்கவில்லை. மீண்டும் இணைத்து மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_onboarding_search">பாட்காஸ்ட்களைத் தேடுங்கள்</string>
+    <string name="brink_onboarding_search_empty">பாட்காஸ்ட்கள் எதுவும் இல்லை. வேறொரு தேடலை முயற்சிக்கவும்.</string>
+    <string name="brink_onboarding_see_all">அனைத்தையும் பார்க்கவும்</string>
+    <string name="brink_onboarding_setup">உங்கள் பாட்காஸ்ட்களை அமைக்கிறது</string>
+    <string name="brink_onboarding_signing_in">உள்நுழைகிறது…</string>
+    <string name="brink_onboarding_start">கேட்கத் தொடங்குங்கள்</string>
+    <string name="brink_onboarding_suggestions">பின்பற்ற பாட்காஸ்ட்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_onboarding_suggestions_detail">தொடங்குவதற்கு சில நிகழ்ச்சிகளைப் பின்பற்றவும். உங்கள் ஊட்டம் அவர்களைச் சுற்றி வளரும்.</string>
+    <string name="brink_onboarding_tap_to_continue">தொடர எங்கும் தட்டவும்</string>
+    <string name="brink_onboarding_top_chart">முதலிடத்தில் %1$s</string>
+    <string name="brink_onboarding_topics">நீங்கள் விரும்புவதைத் தேர்ந்தெடுங்கள்</string>
+    <string name="brink_onboarding_topics_detail">உங்களைப் போன்ற தலைப்புகளைத் தட்டவும். Brink நீங்கள் கேட்கும்போது கற்றுக்கொண்டே இருக்கும்.</string>
+    <string name="brink_open_show">திறந்த நிகழ்ச்சி</string>
+    <string name="brink_playback_audio">வேகம் மற்றும் ஒலி</string>
+    <string name="brink_playback_autoplay">அடுத்து அடுத்து விளையாடுவதைத் தொடரவும்</string>
+    <string name="brink_playback_custom_audio">வேகம் மற்றும் ஒலியைத் தனிப்பயனாக்குங்கள்</string>
+    <string name="brink_playback_custom_skip">தவிர் பொத்தான்களைத் தனிப்பயனாக்கு</string>
+    <string name="brink_playback_defaults_summary">பயன்பாட்டின் இயல்புநிலைகளைப் பின்பற்றும் பாட்காஸ்ட்களால் பயன்படுத்தப்படுகிறது.</string>
+    <string name="brink_playback_episode_boundaries">ஒவ்வொரு அத்தியாயத்திலும்</string>
+    <string name="brink_playback_interruptions">தடங்கல்கள்</string>
+    <string name="brink_playback_notifications">அறிவிப்பு இயங்கும் போது</string>
+    <string name="brink_playback_player_display">பிளேயர் காட்சி</string>
+    <string name="brink_playback_podcast_scope">இந்த போட்காஸ்ட்</string>
+    <string name="brink_playback_resume">ஒரு இடைநிறுத்தத்திற்குப் பிறகு ரீவைண்ட் செய்யவும்</string>
+    <string name="brink_playback_resume_help">5 நிமிடங்கள் அல்லது அதற்கு மேல் இடைநிறுத்தப்பட்ட பிறகு, சிறிய ஆடியோவை மீண்டும் இயக்கவும்.</string>
+    <string name="brink_playback_resume_rewind">மீண்டும் தொடங்கும் போது ரீவைண்ட் செய்யவும்</string>
+    <string name="brink_playback_seconds">%1$d நொடி</string>
+    <string name="brink_playback_start_resume">தொடங்குதல் &amp; மீண்டும் தொடங்குதல்</string>
+    <string name="brink_playback_using_audio_defaults">பயன்பாட்டின் வேகம், அமைதி டிரிம்மிங் மற்றும் குரல் ஊக்கத்தைப் பயன்படுத்துகிறது.</string>
+    <string name="brink_playback_using_skip_defaults">பயன்பாட்டின் இயல்புநிலை: பின் %1$d நொடி, முன்னோக்கி %2$d நொடி.</string>
+    <string name="brink_player_classic">கிளாசிக்</string>
+    <string name="brink_player_classic_description">வழிசெலுத்தல் பட்டிக்கு மேலே மிதக்கும் மினி பிளேயர்.</string>
+    <string name="brink_player_episode_notes">எபிசோட் குறிப்புகள்</string>
+    <string name="brink_player_episode_video">எபிசோட் வீடியோ</string>
+    <string name="brink_player_move_earlier">முன்னதாக %1$s நகர்த்தவும்</string>
+    <string name="brink_player_move_later">%1$s பிறகு நகர்த்தவும்</string>
+    <string name="brink_player_move_to_top_of_more">மோரின் உச்சிக்கு %1$s நகர்த்தவும்</string>
+    <string name="brink_player_position">பின்னணி நிலை</string>
+    <string name="brink_player_prioritize_more_actions">மேலும் செயல்களுக்கு முன்னுரிமை கொடுங்கள்</string>
+    <string name="brink_player_prioritize_more_actions_hint">மேலும் என்பதில் முதலில் தோன்றும் குறுக்குவழிகளைத் தேர்வுசெய்யவும்.</string>
+    <string name="brink_player_speed_description">பின்னணி வேகம், %1$s மடங்கு</string>
+    <string name="brink_player_strip">பிளேயர் ஸ்ட்ரிப்</string>
+    <string name="brink_player_strip_description">கச்சிதமான போர்ட்ரெய்ட் தளவமைப்புகளில் வழிசெலுத்தல் பட்டியின் கீழே இணைக்கப்பட்டுள்ளது.</string>
+    <string name="brink_podcast_settings_alerts">புதிய எபிசோட் எச்சரிக்கைகள்</string>
+    <string name="brink_podcast_settings_archive_rules">எந்த எபிசோடுகளை காப்பகப்படுத்த வேண்டும்</string>
+    <string name="brink_podcast_settings_archive_summary">விளையாடிய அல்லது பழைய அத்தியாயங்களை மறை</string>
+    <string name="brink_podcast_settings_custom_list">எபிசோட் பட்டியலைத் தனிப்பயனாக்கு</string>
+    <string name="brink_podcast_settings_display_summary">வரிசை மற்றும் குழு அத்தியாயங்கள்</string>
+    <string name="brink_podcast_settings_downloads_summary">தானியங்கி பதிவிறக்கங்கள் மற்றும் எபிசோட் வரம்புகள்</string>
+    <string name="brink_podcast_settings_episode_list">எபிசோட் பட்டியல்</string>
+    <string name="brink_podcast_settings_list_defaults">பயன்பாட்டின் இயல்புநிலை: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">போட்காஸ்ட் குறுக்குவழியைச் சேர்க்கவும்</string>
+    <string name="brink_podcast_settings_pin_summary">இந்த போட்காஸ்டை உங்கள் முகப்புத் திரையில் இருந்து திறக்கவும்</string>
+    <string name="brink_podcast_settings_playback_summary">வேகம், ஒலி மற்றும் ஸ்கிப்பிங்</string>
+    <string name="brink_podcast_settings_playlists_summary">ஸ்மார்ட் பிளேலிஸ்ட்களில் இந்த போட்காஸ்டைச் சேர்க்கவும்</string>
+    <string name="brink_podcast_settings_priority">முகப்புக்கு முன்னுரிமை கொடுங்கள்</string>
+    <string name="brink_podcast_settings_queue_summary">அடுத்ததாக புதிய அத்தியாயங்களைச் சேர்க்கவும்</string>
+    <string name="brink_podcast_settings_sort_group">வரிசைப்படுத்துதல் &amp; குழுவாக்கம்</string>
+    <string name="brink_podcast_settings_title">பாட்காஸ்ட் அமைப்புகள்</string>
+    <string name="brink_preview_show">முன்னோட்ட காட்சி</string>
+    <string name="brink_profile_choose_photo">புகைப்படத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_profile_edit_photo">சுயவிவரப் புகைப்படத்தைத் திருத்தவும்</string>
+    <string name="brink_profile_listened_for">நீங்கள் கேட்டீர்கள்</string>
+    <string name="brink_profile_photo_failed">உங்கள் சுயவிவரப் படத்தைச் சேமிக்க முடியவில்லை. உங்கள் நூலகத்திலிருந்து புகைப்படத்துடன் மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_profile_photo_picker_failed">ஃபோட்டோ பிக்கரை திறக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="brink_profile_remove_photo">புகைப்படத்தை அகற்று</string>
+    <string name="brink_profile_system_notifications">கணினி அறிவிப்புகள்</string>
+    <string name="brink_profile_theme">ஒளி மற்றும் இருண்ட பயன்முறை</string>
+    <string name="brink_profile_view_stats">கேட்கும் புள்ளிவிவரங்களைக் காண்க</string>
+    <string name="brink_publisher_ad_skip">வெளியீட்டாளர் குறிக்கப்பட்ட விளம்பரத்தைத் தவிர்க்கவும்</string>
+    <string name="brink_publisher_ad_undo">விளம்பரத் தவிர்ப்பை செயல்தவிர்க்கவும்</string>
+    <string name="brink_queue_hide_search">தேடலை மறை</string>
+    <string name="brink_queue_history_add_missing">விடுபட்ட அத்தியாயங்களைச் சேர்க்கவும்</string>
+    <string name="brink_queue_history_replace">அடுத்து மாற்றவும்</string>
+    <string name="brink_queue_history_replace_description">சேமிக்கப்பட்ட எபிசோடுகள் காத்திருக்கும் எபிசோட்களை மாற்றும். நீங்கள் விளையாடும் எபிசோட் இருக்கும் இடத்திலேயே இருக்கும்.</string>
+    <string name="brink_queue_history_replace_title">உங்கள் அடுத்த வரிசையை மாற்றவா?</string>
+    <string name="brink_queue_open_inbox">இன்பாக்ஸைத் திறக்கவும்</string>
+    <string name="brink_queue_play_time">விளையாடு · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s வெளியேறியது</string>
+    <string name="brink_queue_search">அடுத்து தேடவும்</string>
+    <string name="brink_queue_search_count">%2$d அத்தியாயங்களில் %1$d பொருத்தம்</string>
+    <string name="brink_queue_search_failed">அடுத்ததைத் தேட முடியவில்லை</string>
+    <string name="brink_queue_search_hint">நிகழ்ச்சி, அத்தியாயம் அல்லது குறிப்பு</string>
+    <string name="brink_queue_searching">அடுத்து தேடுகிறது…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s அறியப்படுகிறது</string>
+    <string name="brink_queue_time_left">%1$s · %2$s வெளியேறியது</string>
+    <string name="brink_search_bookmarks">புக்மார்க்குகளைத் தேடுங்கள்</string>
+    <string name="brink_search_collection">அத்தியாயங்களைத் தேடுங்கள்</string>
+    <string name="brink_search_downloads">பதிவிறக்கங்களைத் தேடுங்கள்</string>
+    <string name="brink_search_languages">மொழிகளைத் தேடுங்கள்</string>
+    <string name="brink_search_settings">தேடல் அமைப்புகள்</string>
+    <string name="brink_select_shown">காட்டப்பட்டுள்ளதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_settings_home_sections">முகப்பு பிரிவுகள்</string>
+    <string name="brink_settings_update_preferences">விருப்பத்தேர்வுகளைப் புதுப்பிக்கவும்</string>
+    <string name="brink_show_listened">%2$s இல் %1$s கேட்டேன்</string>
+    <string name="brink_show_listened_unknown_duration">%1$s கேட்டேன்</string>
+    <string name="brink_sleep_timer_notification">Brink ஸ்லீப் டைமர்</string>
+    <string name="brink_sleep_timer_remaining">மீதமுள்ள நேரம்</string>
+    <string name="brink_stats_all_time">எல்லா நேரமும்</string>
+    <string name="brink_stats_load_failed">கேட்கும் புள்ளிவிவரங்களை ஏற்ற முடியவில்லை.</string>
+    <string name="brink_stats_since">%1$s முதல்</string>
+    <string name="brink_stats_this_year">இந்த ஆண்டு</string>
+    <string name="brink_strip_loading">பிளேபேக்கை ஏற்றுகிறது</string>
+    <string name="brink_strip_more_actions">மேலும் பின்னணி செயல்கள்</string>
+    <string name="brink_strip_open_player">ஓபன் பிளேயர் %1$s</string>
+    <string name="brink_strip_skip_back">பின் %1$d வினாடிகள்</string>
+    <string name="brink_strip_skip_forward">முன்னோக்கி %1$d வினாடிகள்</string>
+    <string name="brink_strip_timer_off">டைமர் ஆஃப்</string>
+    <string name="brink_strip_timer_on">டைமர் இயக்கப்பட்டது</string>
+    <string name="brink_sync_checking">உங்கள் நூலகத்தை Google Drive சரிபார்க்கிறது…</string>
+    <string name="brink_sync_continue_offline">ஒத்திசைவு நிலுவையில் இருக்கும்போது தொடரவும்</string>
+    <string name="brink_sync_failed">Google ஒத்திசைவை முடிக்க முடியவில்லை. உங்கள் உள்ளூர் நூலகம் இந்த மொபைலில் சேமிக்கப்பட்டுள்ளது.</string>
+    <string name="brink_sync_no_backup">இந்த Google கணக்கில் இதுவரை சேமிக்கப்பட்ட லைப்ரரி எதுவும் இல்லை</string>
+    <string name="brink_sync_now">இப்போது ஒத்திசைக்கவும்</string>
+    <string name="brink_sync_off">Google நூலக ஒத்திசைவு முடக்கப்பட்டுள்ளது</string>
+    <string name="brink_sync_reconnect">Google ஒத்திசைவை மீண்டும் தொடங்க மீண்டும் உள்நுழையவும்</string>
+    <string name="brink_sync_restored">நூலகம் Google Drive இலிருந்து மீட்டெடுக்கப்பட்டது</string>
+    <string name="brink_sync_saved">நூலகம் ஒத்திசைக்கப்பட்டது</string>
+    <string name="brink_sync_title">Google நூலக ஒத்திசைவு</string>
+    <string name="brink_sync_waiting">ஒத்திசைக்க மாற்றங்கள் காத்திருக்கின்றன</string>
+    <string name="brink_sync_wifi">உங்கள் நூலகத்தை ஒத்திசைக்க Wi-Fi காத்திருக்கிறது</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 நாட்களுக்கு முன்பு</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">உங்கள் சொந்த தொகுப்பு</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink பாட்காஸ்ட்களை சரிபார்க்கும் போது அமைதியான அறிவிப்பு. அறிவிப்புகளை அனுமதிக்க வேண்டும்.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">ஒரு நிகழ்ச்சி ஒரு கோப்புறையில் இருக்கலாம்.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">பற்றி</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">பிளேயரின் மீதமுள்ள நேரத்தில் பிளேபேக் வேகத்திற்கான கணக்கு</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">செயல்கள்</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">சரியான நேர முத்திரைக்குத் திரும்ப புக்மார்க்கைச் சேர்க்கவும் அல்லது குறிப்பைச் சேமிக்கவும்.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">அவற்றின் மெனுக்களிலிருந்து அடுத்ததாக எபிசோட்களைச் சேர்க்கவும்.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">தேர்ந்தெடுக்கப்பட்ட பாட்காஸ்ட்களில் இருந்து எதிர்கால வெளியீடுகளைச் சேர்க்கவும். நீங்கள் விதியை இயக்கும் போது ஏற்கனவே உள்ள எபிசோடுகள் சேர்க்கப்படாது.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">இறக்குமதி செய்யப்பட்ட கோப்புகளை அடுத்ததில் சேர்க்கவும்</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">புதிய அத்தியாயங்களைச் சேர்க்கவும்</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">உங்கள் லைப்ரரியில் பிளேபேக் கட்டுப்பாடுகள் மற்றும் நேரடி வழிகளைச் சேர்க்கவும்.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">முகப்புத் திரையில் நிகழ்ச்சியைச் சேர்க்கவும்</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">அடுத்தது முடிவில் சேர்க்கவும்</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">பிளேலிஸ்ட்டில் சேர்க்கவும்</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">வரிசையில் சேர்க்கவும்</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">மீதமுள்ள நேரத்தை சரிசெய்யவும்</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">மேம்பட்டது</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 மணி நேரம் கழித்து. கையேடு பிரதிகள், விருப்பங்கள், புக்மார்க்குகள் மற்றும் அடுத்ததாக வைத்திருக்கிறது.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 மணி நேரம் கழித்து. கைமுறையான பதிவிறக்கங்கள், விருப்பங்கள், புக்மார்க்குகள் மற்றும் எபிசோட்களை Up Next இல் வைத்திருக்கும்.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">அனைத்து</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">பின்தொடர்ந்த அனைத்து நிகழ்ச்சிகளும்</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">அனைத்து பாட்காஸ்ட்களும்</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">நீங்கள் விரும்பிய எபிசோட்களைச் சேர்க்க தானியங்கி காப்பகத்தை அனுமதிக்கவும்</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">பின்னணி பதிவிறக்க விதிகளை அனுமதிக்கவும்</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">ஏற்கனவே Brink பயன்படுத்துகிறீர்களா? உங்கள் நூலகத்தை மீட்டெடுக்கவும்</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">இயல்புநிலையை மாற்றும்போது தனிப்பயன் எபிசோட் பட்டியல் அமைப்புகளையும் மீட்டமைக்கவும்</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">எப்போதும் அடுத்ததை அடர் வண்ணங்களில் காட்டவும்</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">ஒரு காலியான தேர்வில் பின்தொடரும் அனைத்து நிகழ்ச்சிகளும் அடங்கும்.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">இந்த மொபைலில் விருப்ப நினைவூட்டல்; Android பேட்டரி கட்டுப்பாடுகளால் டெலிவரி தாமதமாகலாம்.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">எந்த கோப்புறையும்</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">ஆப்</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">பயன்பாட்டு ஐகான்</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">பயன்பாட்டு மொழி</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">பயன்பாட்டின் பதிப்பு, சாதனம், அமைப்புகள் மற்றும் சமீபத்திய பயன்பாட்டு பதிவு. பாட்காஸ்ட்கள் அல்லது கேட்கும் வரலாறு இல்லை.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">தோற்றம்</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">தனிப்பயன் அமைப்புகள் இல்லாமல் பாட்காஸ்ட்களுக்குப் பயன்படுத்தப்பட்டது</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">தானியங்கி பதிவிறக்கங்களுக்கு பொருந்தும்</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">புதிய கைமுறை பதிவிறக்கங்களுக்கு பொருந்தும்</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">மீடியா அறிவிப்பு, பூட்டு திரை மற்றும் Android Auto ஆகியவற்றிற்கு பொருந்தும்.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">விண்ணப்பிக்கவும்</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">மாற்றங்களைப் பயன்படுத்தவும்</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">ஏற்கனவே உள்ள பாட்காஸ்ட்களுக்கு விண்ணப்பிக்கவும்</string>
+    <string name="brink_ui_archive_534112" formatted="false">காப்பகப்படுத்து...</string>
+    <string name="brink_ui_archive_66f480" formatted="false">காப்பகம்</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">விளையாடிய அனைத்து அத்தியாயங்களையும் காப்பகப்படுத்தவும்…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">காப்பகம் மற்றும் வைத்திருத்தல்</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">எபிசோடை காப்பகப்படுத்தவா?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">காப்பகம் எபிசோட்களை மறைக்கிறது மற்றும் ஆஃப்லைன் நகல்களை நீக்குகிறது. கேட்கும் வரலாறும் சேமிக்கப்பட்ட தருணங்களும் அப்படியே இருக்கும்.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">செயலற்ற அத்தியாயங்களை காப்பகப்படுத்தவும்</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">காப்பகப்படுத்தப்பட்ட எபிசோடுகள்</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">காப்பகப்படுத்தப்பட்ட எபிசோடுகள் உங்கள் ஊட்டத்திலிருந்து மறைக்கப்பட்டுள்ளன. ஆஃப்லைன் நகல்களும் நிலுவையில் உள்ள வரிசை உள்ளீடுகளும் அகற்றப்படும்; கேட்டல் வரலாறு, விருப்பங்கள் மற்றும் புக்மார்க்குகள் சேமிக்கப்படும்.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">விளையாடும் எபிசோடைக் காப்பகப்படுத்தி அடுத்ததை இயக்கும்</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">தனிப்பயன் வரிசையை ஒழுங்குபடுத்து…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">கலைப்படைப்பு மற்றும் பின்னணி கட்டுப்பாடுகள்</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">பூட்டுத் திரையில் கலைப்படைப்பு</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">பதிவிறக்கம் செய்யப்படாத எபிசோடை இயக்கும் முன் கேளுங்கள்</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">இந்த மொபைலில் ஆடியோ மற்றும் வீடியோ கிளிப்புகள் உருவாக்கப்பட்டுள்ளன, ஸ்ட்ரீம் செய்யப்பட்ட எபிசோட்களுக்கு சிறிது நேரம் ஆகலாம்.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">ஆடியோ விளைவுகள்</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">இறுதி ஐந்து வினாடிகளில் ஆடியோ மெதுவாக மங்கிவிடும்.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">தானாகச் சேர்க்கும் வரம்பு</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">தானியங்கு காப்பகம்</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">தானாக பதிவிறக்கம்</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">தானியங்கி காப்பகம் தற்போதைய எபிசோட், அடுத்தது மற்றும் புக்மார்க்குகளை வைத்திருக்கும். மீட்டெடுக்கப்பட்ட எபிசோடுகள் எபிசோட் வரம்பிலிருந்து பாதுகாக்கப்படுகின்றன.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">தானியங்கி காப்புப்பிரதிகள் அளவிடப்படாத இணைப்பைப் பயன்படுத்துகின்றன</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">தானியங்கி காப்புப்பிரதிகள் நிறுத்தப்படும். உங்கள் தற்போதைய கிளவுட் காப்புப்பிரதிகளும் உள்ளூர் நூலகமும் வைக்கப்படும்.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">ஒரு நிகழ்ச்சிக்கு தானியங்கி பதிவிறக்க வரம்பு</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">தானியங்கி பதிவிறக்கங்கள்</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">தானியங்கு பதிவிறக்கங்கள் Wi-Fi இல் மட்டுமே</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">இந்த மொபைலில் தானியங்கி இயக்கக காப்புப் பிரதிகள் நிறுத்தப்படும். இங்குள்ள உங்கள் நூலகமும் Google Drive இல் உள்ள உங்கள் காப்புப்பிரதிகளும் வைக்கப்பட்டுள்ளன.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">தானியங்கி பிளேலிஸ்ட் பதிவிறக்கங்கள்</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">தானியங்கு வரிசை அமைப்புகளை ஏற்ற முடியவில்லை.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">தானியங்கு விதிகள் தற்போதைய அத்தியாயம், அடுத்தது மற்றும் புக்மார்க்குகளை வைத்திருக்கும். விரும்பப்பட்ட எபிசோடுகள் மேலே இயக்கப்பட்டாலன்றி சேமிக்கப்படும். காப்பகத்தை நீக்குவது மீண்டும் பதிவிறக்கம் செய்யாமல் பார்வையை மீட்டெடுக்கிறது.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">அடுத்து தானியங்கி</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">தானியங்கி அடுத்த பாட்காஸ்ட்கள்</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">போதுமான பேட்டரி மற்றும் சேமிப்பகத்திற்காக தானியங்கி வேலை காத்திருக்கிறது. Android தாமதமாகலாம். ஸ்ட்ரீமிங் கேச் தற்காலிகமானது; சேமிக்கப்பட்ட ஆஃப்லைன் நகலுக்கு பதிவிறக்கத்தைப் பயன்படுத்தவும்.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">பாட்காஸ்டை அதன் எபிசோட்களில் ஒன்றை இயக்கும்போது தானாகவே அதைப் பின்தொடரவும்</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">ஆட்டோபிளே</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">நீங்கள் பின்தொடரும் நிகழ்ச்சிகளிலிருந்து கிடைக்கும் வெளியீடுகள்.</string>
+    <string name="brink_ui_back_76900f" formatted="false">மீண்டும்</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">வீரருக்குத் திரும்பு</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">பிளேலிஸ்ட்களுக்குத் திரும்பு</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">வரிசை வரலாறுக்குத் திரும்பு</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">அமைப்புகளுக்குத் திரும்பு</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">அமைப்புகளுக்குத் திரும்பு</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">வரவேற்பு பக்கத்துக்குத் திரும்பு</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">தானாக காப்புப்பிரதி எடுக்கவும்</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">இப்போது காப்புப் பிரதி எடுக்கவும்</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">பேட்ஜ்கள்</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">உறங்கும் நேரம்</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">உங்கள் நூலகம் ஏற்றப்படும்போது அல்லது மீட்டமைக்கப்படும்போது உறக்க நேரக் கட்டுப்பாடுகள் கிடைக்காது.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">புக்மார்க் உறுதிப்படுத்தல் ஒலி</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">புக்மார்க் குறிப்பு</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">புக்மார்க்குகள்</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink சேமித்த ஒவ்வொரு அத்தியாயத்தையும் மீண்டும் புதிய இடத்திற்கு பதிவிறக்கம் செய்து பழைய நகலை நீக்குகிறது. எபிசோடுகள் அவற்றின் புதிய நகல் முடியும் வரை ஸ்ட்ரீம் செய்யப்படும்.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink க்கு Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink கணக்குகள், விளம்பரங்கள், பகுப்பாய்வு அல்லது கண்காணிப்பு இல்லை. உங்கள் லைப்ரரி, கேட்டல் வரலாறு மற்றும் புள்ளிவிவரங்கள் இந்த மொபைலில் இருக்கும்;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink கருப்பு, வெள்ளை மற்றும் சாம்பல் நிறமாக இருக்கும்; கலைப்படைப்பு வண்ணத்தை வழங்குகிறது.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink இணையதளம்</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">ஸ்ட்ரீமிங் செய்யும் போது முழு எபிசோடையும் கேச் செய்யவும்</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">ரத்து செய்</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">அத்தியாயத்தை ரத்துசெய்</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">தலைப்பு (விரும்பினால்)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">அட்டை மற்றும் வீடியோ வடிவம்</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">அட்டை, QR அல்லது கிளிப்</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">டைமரை மாற்றவும்</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">இந்த பாட்காஸ்டில் மாற்றங்கள் பொருந்தும்</string>
+    <string name="brink_ui_chapters_983137" formatted="false">அத்தியாயங்கள்</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">விழிப்பூட்டல்களுக்கான புதிய அத்தியாயங்கள், தானாக அடுத்தது மற்றும் பதிவிறக்கங்கள் ஆகியவற்றைச் சரிபார்க்கவும். ஒரு நிகழ்ச்சியைத் திறப்பது எப்போதும் புத்துணர்ச்சி அளிக்கிறது.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android காப்புப்பிரதியைத் தேர்வு செய்யவும்</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">நூலகத்திலிருந்து ஒரு தொகுப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">புதிய கால அளவு அல்லது முடிவைத் தேர்வு செய்யவும்</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">முன்னமைவைத் தேர்வுசெய்யவும் அல்லது தனிப்பயன் கவுண்ட்டவுனை அமைக்கவும்.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">உறக்க நேரம் எப்படி மீண்டும் தொடங்குகிறது என்பதைத் தேர்வுசெய்யவும்.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">வீரர் எவ்வளவு தூரம் முன்னும் பின்னும் குதிக்கிறார் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">இந்த போட்காஸ்டுக்கான இடைவெளிகளைத் தேர்வு செய்யவும்</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">பாட்காஸ்ட்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">குறுக்குவழிகளையும் அவற்றின் வரிசையையும் தேர்வு செய்யவும். மற்றவர்கள் மேலும் கீழ் தங்குகிறார்கள்.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">நிகழ்ச்சிகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">நிகழ்ச்சி அமைப்புகளில் இருந்து நிகழ்ச்சிகளைத் தேர்ந்தெடுக்கவும். இந்த வரம்பு மாறும்போது ஏற்கனவே உள்ள பதிவிறக்கங்கள் சேமிக்கப்படும்.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">முக்கிய வரிசை பொத்தான் மற்றும் முதல் வரிசை ஸ்வைப் ஆகியவற்றைத் தேர்ந்தெடுக்கவும். வெளிப்படையான ப்ளே மற்றும் வரிசை நடவடிக்கைகள் மேலும் இருக்கும்.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">புதிய எபிசோட் ஒலி மற்றும் அதிர்வை Android அமைப்புகளில் தேர்வு செய்யவும்</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">கண்டுபிடிப்பைத் தனிப்பயனாக்க தலைப்புகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">100 பாட்காஸ்ட்கள் வரை தேர்வு செய்யவும். பெறுநர்கள் இந்த OPML கோப்பை இறக்குமதி செய்யலாம்; இது ஊட்ட இணைப்புகளைக் கொண்டுள்ளது மற்றும் கேட்கும் வரலாறு இல்லை.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">புதிய எபிசோட் அறிவிப்புகளில் மூன்று பொத்தான்கள் வரை தேர்வு செய்யவும்.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">இந்த போட்காஸ்டிலிருந்து எதிர்கால வெளியீடுகள் எங்கு தோன்றும் என்பதைத் தேர்வுசெய்யவும்.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">இந்த நிகழ்ச்சியின் எபிசோடுகள் அடங்கிய ஸ்மார்ட் பிளேலிஸ்ட்களை தேர்வு செய்யவும்.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">இயக்கப்பட்ட தானியங்கி பதிவிறக்கங்களை சுத்தம் செய்யவும்</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">தெளிவு</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">அனைத்தையும் அழிக்கவும்</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">கலைப்படைப்பு தற்காலிக சேமிப்பை அழிக்கவும்</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">புக்மார்க் தேடலை அழிக்கவும்</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">தெளிவான வரலாறு</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">வரிசை வரலாற்றை அழிக்கவும்</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">வரிசை வரலாற்றை அழிக்கவா?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">சமீபத்திய தேடல்களை அழிக்கவா?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">தெளிவான தேடல்</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">ஸ்ட்ரீமிங் தற்காலிக சேமிப்பை அழிக்கவும்</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">டிரான்ஸ்கிரிப்ட் தேடலை அழிக்கவும்</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">அடுத்து அழி</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">அடுத்து அழிக்கவா?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">புக்மார்க்குகளை மூடு</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">நெருக்கமான வீரர்</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">தேடலை மூடு</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">தேர்வை மூடு</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">ஷோ புக்மார்க்குகளை மூடு</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">நிறம்</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">காம்பாக்ட் பிளேயர் விட்ஜெட்</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">இணைக்கவும் Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">தொடரவும்</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">தொடர்ந்து கேளுங்கள்</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">உங்கள் தற்போதைய அத்தியாயத்தைத் தொடரவும்</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">தொடர்ச்சியான பின்னணி</string>
+    <string name="brink_ui_create_475949" formatted="false">உருவாக்கு</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">முதலில் நூலகத்தில் ஒரு கோப்புறையை உருவாக்கவும்.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">முதலில் லைப்ரரியில் கையேடு பிளேலிஸ்ட்டை உருவாக்கவும்.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">உருவாக்கி சேர்க்கவும்</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">கிளிப்பை உருவாக்கவும்</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">தற்போதைய அத்தியாயம்</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">தற்போதைய அத்தியாயம்</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">தற்போதைய டைமர்</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">தனிப்பயன் ஊடக நடவடிக்கைகள்</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">விருப்ப ஒழுங்கு</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">தனிப்பயன் பின்னணி</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">தனிப்பயன் தவிர்க்கும் இடைவெளிகள்</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">தினசரி கேட்கும் நினைவூட்டல்</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">மாற்றங்களுக்குப் பிறகு சுமார் 15 நிமிடங்கள், மேலும் தினசரி, Android பின்புல வேலைகளை அனுமதிக்கும் போது</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">அடுத்து டார்க் அப்</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">தரவு பயன்பாடு</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">கேட்கும் நிலை மூலம் பதிவிறக்கங்களை நீக்கவும்</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">பதிவிறக்கங்களை நீக்கவும்</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">நீக்கு</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">விளையாடிய பிறகு கோப்புகளை நீக்கவும்</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">கோப்புறையை நீக்கு</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">இந்தக் கோப்பை நீக்கவா?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">சாதன மொழி</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">துண்டிக்கவும்</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">துண்டிக்கவும் Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Google Drive இணைப்பைத் துண்டிக்கவா?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">பகுதியைக் கண்டுபிடித்து தேடுங்கள்</string>
+    <string name="brink_ui_display_34e108" formatted="false">காட்சி</string>
+    <string name="brink_ui_done_11a676" formatted="false">முடிந்தது</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">அனைத்தையும் பதிவிறக்கவும்…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">பதிவிறக்கவும்</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">பின்தொடரும் போது சமீபத்திய அத்தியாயத்தைப் பதிவிறக்கவும்</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">பதிவிறக்க வரம்பு</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">புதிய அத்தியாயங்களைப் பதிவிறக்கவும்</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">இப்போது பதிவிறக்கவும் · மொபைல் டேட்டாவை அனுமதிக்கவும்</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">பிளேலிஸ்ட்களை தானாக பதிவிறக்கவும்</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">போட்காஸ்ட் மற்றும் எபிசோட் கலைப்படைப்பை மீண்டும் பதிவிறக்கவும்</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">அடுத்து தானாக பதிவிறக்கவும்</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">அடுத்து பதிவிறக்கவும்</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">பின்தொடரும் போது பதிவிறக்கவும்</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">பதிவிறக்கங்கள்</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">மொபைல் டேட்டாவில் பதிவிறக்கங்கள்</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">பதிவிறக்கங்கள் குறுக்குவழி</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">கால அளவு</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">கால ஆர்டர்கள் ஏற்கனவே கேட்கப்பட்ட நேரத்திற்கான கணக்கு.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">பெயரை திருத்து</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">பிளேபேக்கை முடிக்கவும்</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">எபிசோட் செயல்கள்</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">அத்தியாயம் &amp; அத்தியாயம் முடிவு</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">அத்தியாய விவரங்கள்</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">எபிசோட் வரம்பு</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">அத்தியாய இணைப்பு</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">எபிசோட் பட்டியல்கள்</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">எபிசோட் குறிப்புகள்</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">எபிசோட் குறிப்புகளை ஏற்ற முடியவில்லை. நீங்கள் சேமித்த நூலகம் மாறாமல் உள்ளது.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">எபிசோட் வரிசை பொத்தான்</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">எபிசோட் கிடைக்கவில்லை</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">இந்த லைப்ரரியில் எபிசோட் இல்லை. உங்கள் நேர முத்திரை மற்றும் குறிப்பு வைக்கப்பட்டுள்ளது.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">அத்தியாயங்கள்</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">அனைத்து பாட்காஸ்ட்களிலிருந்தும் எபிசோடுகள்</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">உங்கள் லைப்ரரி மாறும்போது எபிசோடுகள் தானாகவே புதுப்பிக்கப்படும்.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">நீங்கள் எபிசோடைத் தேர்ந்தெடுக்கும்போது பிளேயரை விரிவாக்குங்கள்</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">ஏற்றுமதி மற்றும் காப்புப்பிரதி</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">காப்பு கோப்பை ஏற்றுமதி செய்யவும்</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">பின்னூட்டம்</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">தேர்வுகள், பின்னணி மற்றும் சேமிக்கப்பட்ட தருணங்களை உணருங்கள்</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">கோப்பு சரிபார்ப்பு</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">பின்தொடரும் பாட்காஸ்ட்டைக் கண்டறியவும்</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">பூர்த்தி செய்யப்பட்ட கோப்புகளைக் கண்டறிந்து ஆஃப்லைன் இணைப்புகளை மீட்டெடுக்கவும்</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">டிரான்ஸ்கிரிப்ட்டில் கண்டுபிடிக்கவும்</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">பாட்காஸ்ட்களைக் கண்டறியவும்</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">முடிக்கப்பட்ட பாட்காஸ்ட் கோப்புகளைக் கண்டறிந்து அவற்றின் ஆஃப்லைன் இணைப்புகளை மீட்டெடுக்கிறது. இந்தச் சாதனத்தில் ஆடியோ வைக்கப்பட்டுள்ளது; எதுவும் பதிவிறக்கம் செய்யப்படவில்லை அல்லது நீக்கப்படவில்லை.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">இந்த எபிசோடை முடித்துவிட்டு, அடுத்ததை Up Next இல் இயக்கவும்</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">பதிவிறக்கங்களை சரிசெய்யவும்</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">கோப்புறை பெயர்</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">கோப்புறைகள்</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">பின்பற்றவும்</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">உங்கள் இன்பாக்ஸில் அதன் வெளியீடுகளைப் பார்க்க, போட்காஸ்ட்டைப் பின்தொடரவும்.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">இந்தக் கோப்புறையில் அதைச் சேர்க்க ஒரு நிகழ்ச்சியைப் பின்தொடரவும்.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS ஊட்டத்தைப் பின்தொடரவும்</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">ஏற்றுமதி செய்யப்பட்ட சந்தா கோப்பில் ஒவ்வொரு போட்காஸ்டையும் பின்பற்றவும்</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">பிளேபேக்கைப் பின்தொடரவும்</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">நீங்கள் விளையாடும் நிகழ்ச்சிகளைப் பின்தொடரவும்</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">பின்தொடரும் நிகழ்ச்சிகள், விருப்பங்கள், அடுத்து, பிளேலிஸ்ட்கள், புக்மார்க்குகள், கேட்கும் முன்னேற்றம், சுயவிவரம் மற்றும் விருப்பத்தேர்வுகள். ஆடியோ பதிவிறக்கங்கள் மற்றும் இறக்குமதி செய்யப்பட்ட ஆடியோ கோப்புகள் உங்கள் மொபைலில் இருக்கும். காப்புப்பிரதிகள் உங்கள் Google Drive இல் உள்ள தனிப்பட்ட பயன்பாட்டுத் தரவு; அவை iCloud உடன் ஒத்திசைக்காது அல்லது சாதனங்களுக்கு இடையில் மாற்றங்களை ஒன்றிணைக்காது.</string>
+    <string name="brink_ui_following_344b42" formatted="false">தொடர்ந்து</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">இந்த நிகழ்ச்சி ஒரு எபிசோடை வெளியிடும் போது எச்சரிக்கையைப் பெறவும்</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">நிகழ்ச்சிக்குச் செல்லவும்</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive காப்புப்பிரதிகள் மற்றும் போர்ட்டபிள் மீட்பு கோப்புகள்</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">குழு அத்தியாயங்கள்</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">ஒரு வகையைப் பகிரும் குழு தாக்கல் செய்யப்படாத நிகழ்ச்சிகள். நீங்கள் ஒரு கோப்புறையை உருவாக்கும் வரை எதுவும் மாறாது.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">வழிகாட்டிகள் மற்றும் தொடர்பு விவரங்கள்</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">ஹாப்டிக் கருத்து</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">பிரச்சனை உள்ளதா?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">ஹெட்ஃபோன் கட்டுப்பாடுகள்</string>
+    <string name="brink_ui_help_b79cac" formatted="false">உதவி</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">இணையத்தில் உதவி</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">இடைநிறுத்தப்படும் போது அறிவிப்பை மறை</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">தேர்ந்தெடுக்கப்பட்ட எபிசோட்களை மறைத்து, அவற்றின் ஆஃப்லைன் நகல்களை அகற்றி, அடுத்ததாக அவற்றை அகற்றவும். தற்போதைய அத்தியாயம் வைக்கப்பட்டுள்ளது. விருப்பங்கள், புக்மார்க்குகள் மற்றும் கேட்டல் வரலாறு சேமிக்கப்படும். காப்பகத்தை நீக்குவது மீண்டும் பதிவிறக்கம் செய்யாது.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">இந்த எபிசோடை மறைத்து, அதன் பதிவிறக்கத்தை அகற்றி, அடுத்த பதிவு நிலுவையில் உள்ளது. கேட்கும் நிலை, விருப்பங்கள் மற்றும் புக்மார்க்குகள் சேமிக்கப்படும். தற்போதைய அத்தியாயம் வைக்கப்பட்டுள்ளது.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">இந்த எபிசோடை மறைத்து, அதன் ஆஃப்லைன் நகலை அகற்றி, அடுத்ததாக இருந்து அகற்றவும். தற்போதைய அத்தியாயம் வைக்கப்பட்டுள்ளது. விருப்பங்கள், புக்மார்க்குகள் மற்றும் கேட்டல் வரலாறு சேமிக்கப்படும்.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">வரலாறு</string>
+    <string name="brink_ui_home_3a7869" formatted="false">வீடு</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">முகப்புத் திரை</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">உங்கள் தகவலை Brink எவ்வாறு கையாளுகிறது</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">இறக்குமதி</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">ஆடியோவை இறக்குமதி செய்</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">மற்றொரு பயன்பாட்டிலிருந்து இறக்குமதி செய்யவும்</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">OPML கோப்பை இறக்குமதி செய்யவும்</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">ஒரு இணைப்பிலிருந்து OPML இறக்குமதி செய்யவும்</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">போட்காஸ்ட் பட்டியலை இறக்குமதி செய்யவும்</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">பாட்காஸ்ட்களை இறக்குமதி செய்யவும்</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">நடந்து கொண்டிருக்கிறது</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">காப்பகப்படுத்தப்பட்ட அத்தியாயங்களைச் சேர்க்கவும்</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">ஒவ்வொரு நிகழ்ச்சியின் எபிசோடுகள் பட்டியலில் இயல்பாகவே காப்பகப்படுத்தப்பட்ட எபிசோட்களைச் சேர்க்கவும்</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">விரும்பிய அத்தியாயங்களைச் சேர்க்கவும்</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Android Auto அல்லது ஆட்டோமோட்டிவ்வில் ஒரு நிகழ்ச்சியின் எபிசோட்களை உலாவும்போது விளையாடிய எபிசோட்களைச் சேர்க்கவும்</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">இயல்புநிலை வரிசை வரிசை மற்றும் குழுவாக்கத்தை பெறவும்</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">அறிவார்ந்த பின்னணி மீண்டும் தொடங்குதல்</string>
+    <string name="brink_ui_interests_756aae" formatted="false">ஆர்வங்கள்</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">அறிமுகம், அவுட்ரோ &amp; ரெஸ்யூம்</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">நடப்பு எபிசோடின் நகலையும், அடுத்து அடுத்ததையும் பிளேலிஸ்ட்டாக வைத்திருக்கவும். அடுத்தது தானே மாறாது.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">ஒரு கோப்பு நகலை வைத்திருங்கள்</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">சமீபத்திய அத்தியாயங்களை வைத்திருங்கள்</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">திரையை விழித்திருக்கவும்</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">இந்த அத்தியாயத்தின் கேட்கும் நிலையை வைத்திருங்கள்</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">இந்த தருணத்தை வைத்திருங்கள்</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">உங்கள் நூலகத்தை உங்களுடன் வைத்திருங்கள்</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">கடந்த 30 நாட்கள்</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">கடைசி வெற்றிகரமான காப்புப்பிரதி</string>
+    <string name="brink_ui_layout_a51190" formatted="false">தளவமைப்பு</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Google Play இல் மதிப்பாய்வு செய்யவும்</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">இந்த எபிசோடை யாராவது ஸ்கேன் செய்யட்டும்</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">நூலக காப்புப்பிரதி</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">நூலகம்</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">திறந்த மூல மென்பொருளுக்கான உரிமங்கள் மற்றும் அறிவிப்புகள் Brink இல் சேர்க்கப்பட்டுள்ளன. சேர்க்கப்பட்ட மூல கோப்புகள் கீழே உள்ளன.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">உரிமங்கள் மற்றும் ஆதார ஒப்புதல்கள்</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">தேர்ந்தெடுக்கப்பட்டது போல</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">பிடித்த அத்தியாயங்கள் மட்டுமே</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">ஒரு நிகழ்ச்சிக்கு வரம்பு</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">பட்டியல் பெயர்</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">சில எபிசோட்களைக் கேளுங்கள், உங்கள் சிறந்த நிகழ்ச்சிகள் இங்கே தோன்றும்.</string>
+    <string name="brink_ui_listened_320591" formatted="false">கேட்டேன்</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">கேட்கும் நினைவூட்டல் நேரம்</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">கேட்கும் நேரத்தில் இந்த மொபைலின் கேட்கும் வரலாறும் அடங்கும். புள்ளிவிவரங்கள் தொடங்கியதிலிருந்து சேமிக்கப்படும் நேரம் கணக்கிடப்படுகிறது. புள்ளிவிவரங்கள் காப்புப்பிரதிகளின் பகுதியாக இல்லை.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">கேட்கும் தொகை, நேரம் சேமிக்கப்பட்டது மற்றும் உங்கள் வருடாந்திர மறுதொடக்கம் பூஜ்ஜியத்திலிருந்து மீண்டும் தொடங்கும். கேட்கும் வரலாறு வைக்கப்பட்டுள்ளது.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">மேலும் பாட்காஸ்ட்களை ஏற்றவும்</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">அத்தியாயங்களை ஏற்றுகிறது…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">வெளியீட்டாளர் டிரான்ஸ்கிரிப்டை ஏற்றுகிறது…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">கையால் பிளேலிஸ்ட்டை உருவாக்கவும் அல்லது புதுப்பித்த நிலையில் வைத்திருக்க விதிகளைப் பயன்படுத்தவும்.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">அமைதியான குரல்களைக் கேட்பதை எளிதாக்குங்கள்</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">அமைதியான குரல்களைக் கேட்பதை எளிதாக்குங்கள்</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">பதிவிறக்கங்களை நிர்வகிக்கவும்</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">கைமுறையாக சுத்தம் செய்தல்</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">கைமுறைப் பதிவிறக்கங்கள் மேலே உள்ள மொபைல் டேட்டா அமைப்பைப் பயன்படுத்துகின்றன</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">கைமுறைப் பதிவிறக்கங்கள் சேமிப்பகம் மற்றும் தரவுப் பயன்பாட்டில் மொபைல் டேட்டா அமைப்பைப் பயன்படுத்துகின்றன</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">விளையாடியதாகக் குறிக்கவும்</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">மார்க் விளையாடினார்</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">மார்க் விளையாடவில்லை</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">அதிகபட்ச நிமிடங்கள்</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">ஊடக நடவடிக்கை உத்தரவு</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">குறைந்தபட்ச நிமிடங்கள்</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">மேலும் செயல்கள்</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">மேலும்</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">எபிசோட் தகவலுக்கு அதிக இடம்</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">பெரும்பாலான போட்காஸ்ட் பயன்பாடுகள் நீங்கள் பின்பற்றும் நிகழ்ச்சிகளைப் பட்டியலிடும் OPML கோப்பை ஏற்றுமதி செய்யலாம். Brink அதில் உள்ள ஒவ்வொரு நிகழ்ச்சியையும் பின்பற்றுகிறது.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">நகர்த்தவும்</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">முன்னதாக நகரவும்</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">ஏற்கனவே உள்ள பதிவிறக்கங்களை நகர்த்தவும்</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">பிறகு நகர்த்தவும்</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">நகர்வு மேல் அல்லது கீழ் காட்டுகிறது. புதிய நிகழ்ச்சிகள் இறுதியில் சேரும்.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">ஒரு நிகழ்ச்சியை இங்கு நகர்த்துவது அதன் முந்தைய கோப்புறையிலிருந்து அகற்றப்படும்.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">பெயர்</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">நேட்டிவ் மெட்டீரியல் 3 எக்ஸ்பிரஸிவ் · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">புதிய அத்தியாய நடவடிக்கைகள்</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">புதிய அத்தியாயங்கள்</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">புதிய கோப்புறை</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">புதிய பிளேலிஸ்ட்</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">புதிய வெளியீடுகள்</string>
+    <string name="brink_ui_newer_718c45" formatted="false">புதியது</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">புதிதாக இறக்குமதி செய்யப்பட்ட ஆடியோ உங்கள் வரிசையின் முடிவில் இணைகிறது</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">செய்தி மற்றும் உதவி</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">அடுத்த பொத்தான்</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">அடுத்த எபிசோட்</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">அத்தியாயங்கள் எதுவும் வழங்கப்படவில்லை</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">எபிசோடுகள் பொருந்தவில்லை.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">பொருந்தக்கூடிய புக்மார்க்குகள் இல்லை</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">பொருந்தும் உரை இல்லை</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">வெளியீட்டாளர் டிரான்ஸ்கிரிப்ட் இல்லை</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">வரிசை மாற்றங்கள் எதுவும் இதுவரை சேமிக்கப்படவில்லை</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">படிக்கக்கூடிய டிரான்ஸ்கிரிப்ட் இல்லை</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">முடிவுகள் இல்லை</string>
+    <string name="brink_ui_none_dc937b" formatted="false">இல்லை</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">இப்போது இல்லை</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">இன்னும் இங்கே எதுவும் இல்லை</string>
+    <string name="brink_ui_notifications_788011" formatted="false">அறிவிப்புகள்</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">அறிவிப்புகள் மற்றும் மீடியா கட்டுப்பாடுகள்</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">இப்போது விளையாடுகிறது</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">கேட்பது</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">நீங்கள் விரும்பிய எபிசோட்களின் பதிவிறக்கங்களை முடக்கும்</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">ஆஃப்லைனில் கேட்பது</string>
+    <string name="brink_ui_older_03281c" formatted="false">பழையது</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">ஆன்லைன் முடிவுகள் கிடைக்கவில்லை</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Wi-Fi அன்று மட்டும்</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">சேமித்த ஸ்னாப்ஷாட்களை மட்டும் நீக்குகிறது; உங்கள் தற்போதைய வரிசை மாறாமல் இருக்கும்.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">சார்ஜ் செய்யும் போது மட்டும்</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">இந்தச் சாதனத்தில் சேமிக்கப்பட்ட எபிசோடுகளைத் திறக்கவும்</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">நூலகத்தைத் திற</string>
+    <string name="brink_ui_open_player" formatted="false">திறந்த பிளேயர்</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">பிளேபேக் தொடங்கும் போது பிளேயரைத் திறக்கவும்</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">திறந்த மூல உரிமங்கள்</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">அடுத்து திறக்கவும்</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">தொடக்க அத்தியாயம்…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">இந்த தருணத்தில் Brink திறக்கப்படுகிறது</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">விருப்பமானது. Brink இல் சேவையகங்கள் இல்லை: உங்கள் கணக்கு இந்த மொபைலில் இருக்கும், மேலும் காப்புப்பிரதிகள் உங்கள் இயக்ககத்தில் உள்ள தனிப்பட்ட கோப்புறைக்கு மட்டுமே செல்லும்.</string>
+    <string name="brink_ui_order_6be090" formatted="false">ஆர்டர்</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML கோப்பைச் சேவை செய்யும் இணைய முகவரியை ஒட்டவும்</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">இடைநிறுத்தம்</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">மீண்டும் தனிப்பயனாக்கு</string>
+    <string name="brink_ui_play_436e61" formatted="false">விளையாடு</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">ஹெட்ஃபோன் புக்மார்க் சேமிக்கப்படும் போது, ​​ஒரு சிறிய தொனியை இயக்கவும்</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">எபிசோடை இயக்கு</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">கடைசியாக விளையாடு</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">சமீபத்திய விளையாடு</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">அடுத்து விளையாடு</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">அறிவிப்புகளை இயக்கவும்</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">தட்டும்போது அடுத்து விளையாடவும்</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">வீடியோவை ஆடியோவாக இயக்கவும்</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">பின்னணி</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">பின்னணி மாற்றப்பட்டது. இந்த செயல்களை மீண்டும் திறக்க முயற்சிக்கவும்.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">பின்னணி, பதிவிறக்கங்கள் மற்றும் விருப்பத்தேர்வுகள்</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">பின்னணி சிக்கல்கள்</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">உங்கள் லைப்ரரி ஏற்றப்படும்போது அல்லது மீட்டமைக்கப்படும்போது பிளேபேக் அமைப்புகள் கிடைக்காது.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">பின்னணி அமைப்புகள்</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">பின்னணி வேகம்</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">இந்த டைமர் முடிந்ததும் பிளேபேக் தானாகவே நின்றுவிடும்.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">விளையாடியது</string>
+    <string name="brink_ui_player_64aee8" formatted="false">வீரர்</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">பிளேயர் குறுக்குவழிகள்</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">பிளேலிஸ்ட் பெயர்</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">பிளேலிஸ்ட்கள்</string>
+    <string name="brink_ui_podcast_show" formatted="false">பாட்காஸ்ட் நிகழ்ச்சி</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">முகப்பு கொணர்வியில் இந்த பாட்காஸ்ட்டை விரும்பவும்</string>
+    <string name="brink_ui_preview_324b13" formatted="false">முன்னோட்டம்</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">ஹெட்ஃபோன்கள், கார்கள் மற்றும் Bluetooth சாதனங்களில் முந்தைய மற்றும் அடுத்த பொத்தான்கள்</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">முந்தைய மற்றும் அடுத்த கட்டளைகள் Bluetooth சாதனங்கள் உட்பட ஒவ்வொரு போட்காஸ்டுக்கும் பொருந்தும்.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">முந்தைய பொத்தான்</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">துல்லியத்தைத் தேடுவதற்கு முன்னுரிமை கொடுங்கள்</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">முன்னுரிமை நிகழ்ச்சி</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">தனியுரிமை</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">தனியுரிமைக் கொள்கை</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">சுயவிவரம்</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">வெளியீட்டாளர் இணைப்பு மற்றும் Brink இணைப்பு</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">வெளியீட்டாளர் நெட்வொர்க்</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR குறியீடு</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">வரிசை வரலாறு</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">வரிசை வரலாற்றை ஏற்ற முடியவில்லை. உங்கள் தற்போதைய வரிசை மாறாமல் உள்ளது.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">வரிசை ஒழுங்கு</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">விகிதம் Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">சமீபத்திய மாற்றங்கள்</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">சமீபத்திய தேடல்கள்</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">இந்த நிகழ்ச்சியால் பரிந்துரைக்கப்பட்டது</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">விரிவான கேட்கும் புள்ளிவிவரங்களை பதிவு செய்யவும்</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">பதிவு செய்தல்</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">முந்தைய நூலகத்தை மீட்டெடுக்கவும்</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">புதுப்பிக்கவும்</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">அனைத்து கலைப் படைப்புகளையும் புதுப்பிக்கவும்</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">இப்போது புதுப்பிக்கவும்</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">பின்னணியில் பாட்காஸ்ட்களைப் புதுப்பிக்கவும்</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">நிகழ்ச்சியைப் புதுப்பிக்கவும்</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">நிகழ்ச்சிகளைப் புதுப்பிக்கவும்</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">சேமிக்கப்பட்ட Brink நூலகங்களுக்காக இந்தக் கணக்கைச் சரிபார்க்க புதுப்பிக்கவும்.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">நினைவூட்டல் நேரம்</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">பதிவிறக்கங்களை அகற்று</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">பதிவிறக்கங்களை அகற்று…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">காத்திருக்கும் ஒவ்வொரு அத்தியாயத்தையும் அகற்று. விளையாடும் எபிசோட் அப்படியே இருக்கும், வரிசை வரலாறு ஒரு நகலை வைத்திருக்கும்.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">மேலே இருந்து அகற்று</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">இறக்குமதி செய்யப்பட்ட ஆடியோ இறுதிவரை இயக்கப்பட்டதும் அதை அகற்றவும்</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">தேர்ந்தெடுத்த பதிவிறக்கங்களை அகற்றவா?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">பிளேபேக் இடைநிறுத்தப்படும்போது மீடியா அறிவிப்பை அகற்றவும்</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">கோப்பை மறுபெயரிடவும்</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">பிளேலிஸ்ட்டை மறுபெயரிடவும்</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">தற்போதைய எபிசோட் மற்றும் பிளேபேக் நிலையை வைத்து காத்திருக்கும் அத்தியாயங்களை மறுவரிசைப்படுத்துகிறது. சமமான அல்லது அறியப்படாத மதிப்புகள் அவற்றின் வரிசை வரிசையை வைத்திருக்கின்றன.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">வரவேற்பு மற்றும் தலைப்பு அமைப்பை மீண்டும் செய்யவும்</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">அடுத்து மாற்றவா?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">மீட்டமை</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">கேட்கும் புள்ளிவிவரங்களை மீட்டமைக்கவா?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">இயல்புநிலைக்கு மீட்டமைக்கவும்</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">மறுதொடக்கம் விருப்பங்கள்</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">முந்தைய டைமரை மீண்டும் துவக்கவும்</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">நூலக காப்புப்பிரதியை மீட்டமைக்கவும்</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">காப்பு கோப்பை மீட்டமைக்கவும்</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">இயக்ககத்தில் இருந்து மீட்டமை</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">நூலகத்தை மீட்டெடுக்கவும்</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">வரிசையை மீட்டமை</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">உங்கள் நூலகத்தை மீட்டெடுக்கவும்</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">உங்கள் நூலகத்தை மீட்டெடுக்கிறது…</string>
+    <string name="brink_ui_resume_listening" formatted="false">மீண்டும் கேட்கவும்</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">கேட்கும் குறுக்குவழியை மீண்டும் தொடங்கவும்</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">ரெஸ்யூம் ரிவைண்ட்</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">தக்கவைத்தல்</string>
+    <string name="brink_ui_retry_942087" formatted="false">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">எபிசோட் விவரங்களை மீண்டும் முயற்சிக்கவும்</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">எபிசோட்களை ஏற்ற மீண்டும் முயற்சிக்கவும்</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">ஆன்லைன் தேடலை மீண்டும் முயற்சிக்கவும்</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">மீண்டும் இயக்க முயற்சிக்கவும்</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">5 நிமிட இடைநிறுத்தத்திற்குப் பிறகு 10 வினாடிகள், ஒரு மணி நேரத்திற்குப் பிறகு 15 மற்றும் ஒரு நாளுக்குப் பிறகு 30 வினாடிகள் ரிவைண்ட் செய்யுங்கள்</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">30 வினாடிகளுக்கு மேல் இடைநிறுத்தப்பட்ட பிறகு 5 வினாடிகள் ரிவைண்ட் செய்யவும்</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS ஊட்டம்</string>
+    <string name="brink_ui_save_1509f5" formatted="false">சேமிக்கவும்</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">ஒரு நகலை சேமிக்கவும்</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">பிளேலிஸ்ட்டாக சேமி</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">புதிய பதிவிறக்கங்களைச் சேமிக்கவும்</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">புதிய வெளியீடுகளை தானாகவே சேமிக்கவும். ஏற்கனவே உள்ள எபிசோடுகள் அப்படியே இருக்கும்.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">ஆஃப்லைனில் கேட்பதற்கு வரிசையில் உள்ள எபிசோட்களைச் சேமிக்கவும்</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">நிகழ்ச்சியைப் பின்தொடரும் போது சமீபத்திய எபிசோடைச் சேமிக்கவும்</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">நீங்கள் ஒரு நிகழ்ச்சியைப் பின்தொடரும் போது புதிய அத்தியாயத்தைச் சேமிக்கவும்</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">ஸ்ட்ரீம் செய்யப்பட்ட எபிசோடில் எஞ்சியவற்றைச் சீராகக் கேட்க தற்காலிக சேமிப்பகத்தில் சேமிக்கவும். மொபைல் டேட்டா டவுன்லோட் ஆன் செய்யாத வரையில் Wi-Fi பயன்படுத்துகிறது.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">உங்கள் Google Drive இல் சேமித்து, நீங்கள் Android தொலைபேசிகளை மாற்றும்போது மீட்டமைக்கவும். Brink உங்கள் மூன்று சமீபத்திய காப்புப்பிரதிகளை வைத்திருக்கிறது.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">சேமிக்கப்பட்ட பதிவிறக்கங்கள் இந்தச் சாதனத்தில் இருக்கும். ஸ்ட்ரீமிங் கேச் தற்காலிகமானது.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">சேமிக்கப்பட்ட தருணம்</string>
+    <string name="brink_ui_search_49c266" formatted="false">தேடு</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">கோப்புறைகளைத் தேடுங்கள்</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">நேரடி பாட்காஸ்ட்களையும் உங்கள் நூலகத்தையும் தேடுங்கள்</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">குறிப்புகள், பகுதிகள் அல்லது அத்தியாயங்களைத் தேடுங்கள்</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">தேடல் காட்டுகிறது</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">மேலும் கோப்புறைகளைக் கண்டறிய தேடவும்.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">மேலும் நிகழ்ச்சிகளைக் கண்டறிய தேடவும்.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">உங்கள் பாட்காஸ்ட்களைத் தேடுங்கள்</string>
+    <string name="brink_ui_select_2a7802" formatted="false">தேர்ந்தெடு</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">அத்தியாயத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">காட்டப்பட்டுள்ளதைத் தேர்ந்தெடுக்கவும் (100 வரை)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">அமைப்புகள்</string>
+    <string name="brink_ui_share_29887a" formatted="false">பகிரவும்</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">ஆடியோவைப் பகிரவும்</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">பகிர்வு அட்டை</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">நோய் கண்டறிதல்களைப் பகிரவும்</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">அத்தியாயத்தைப் பகிரவும்</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">கோப்புறை பாட்காஸ்ட்களைப் பகிரவும்</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">இணைப்பைப் பகிரவும்</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">போட்காஸ்ட் பட்டியலைப் பகிரவும்</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">QR குறியீட்டைப் பகிரவும்</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">வீடியோவைப் பகிரவும்</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">இடைநிறுத்தங்களைச் சுருக்கி, அமைதியான குரல்களைக் கேட்பதை எளிதாக்குங்கள்.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">கேட்கும் போது அமைதியான இடைநிறுத்தங்களை சுருக்கவும்</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">பிளேபேக் கட்டுப்பாடுகளுக்கு அடுத்ததாக வேகம் மற்றும் விளையாடியதாகக் குறி போன்ற செயல்களைக் காட்டு</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">காப்பகப்படுத்தப்பட்டதைக் காட்டு</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">காப்பகப்படுத்தப்பட்ட அத்தியாயங்களைக் காட்டு</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">மீடியா அறிவிப்பு, பூட்டுத் திரை மற்றும் கார் காட்சி ஆகியவற்றில் எபிசோட் கலைப்படைப்பைக் காட்டு. அடுத்த எபிசோடில் இருந்து பொருந்தும்.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">நிகழ்ச்சி, ஹோஸ்ட், விருந்தினர் அல்லது தலைப்பு</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">மேலும் பாட்காஸ்ட்களைக் காட்டு</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">பிளேயரில் காட்டு</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">காரில் எபிசோட்கள் இயக்கப்பட்டது</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">புதுப்பிப்பு முன்னேற்றத்தைக் காட்டு</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">அமைப்புகளைக் காட்டு</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">முன்னும் பின்னும் தவிர்க்கவும். அதற்குப் பதிலாக முந்தைய மற்றும் அடுத்த எபிசோடைக் காட்ட ஆஃப் செய்யவும்.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">வெளியேறு</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Google இலிருந்து வெளியேறவா?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Google மூலம் உள்நுழைந்துள்ளீர்கள்</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">மீண்டும் தவிர்க்கவும்</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">தவிர் பொத்தான்கள்</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">கட்டுப்பாடுகளைத் தவிர்க்கவும்</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">தரவு மற்றும் பேட்டரியைச் சேமிக்க வீடியோ பாட்காஸ்ட்களில் டிகோடிங் வீடியோவைத் தவிர்க்கவும்</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">முன்னோக்கி செல்லவும்</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">அறிமுகத்தைத் தவிர்க்கவும்</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">வெளியே தவிர்க்கவும்</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">மௌனத்தைத் தவிர்க்கவும்</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">சில MP3 கோப்புகளில் மெதுவாக ஆனால் துல்லியமான தேடுதல். ஏற்றப்பட்ட அடுத்த அத்தியாயத்திற்குப் பொருந்தும்.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">ஸ்மார்ட் பிளேலிஸ்ட்கள்</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">வரிசை மாறுவதற்கு முன் ஸ்னாப்ஷாட்கள் சேமிக்கப்பட்டன. தற்போதைய எபிசோடையும் அதன் பின்னணி நிலையையும் வைத்து, அடுத்ததாக மீட்டமைப்பது மாற்றப்படும்.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">சில கோப்புகள் முடிந்ததா என சரிபார்க்க முடியவில்லை. அவை மாறாமல் வைக்கப்பட்டன.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">அத்தியாயங்களை வரிசைப்படுத்தவும்</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">ஒலி மற்றும் அதிர்வு</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">வேகம் மற்றும் ஆடியோ விளைவுகள்</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">ஒவ்வொரு போட்காஸ்டுக்கும் வேகம் மற்றும் ஆடியோ விளைவுகளைத் தனிப்பயனாக்கலாம்.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">வேகம் மற்றும் விளைவுகள்</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">சதுரம், கதை அல்லது நிலப்பரப்பு படம்</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">தற்போதைய நிலையில் தொடங்கவும்</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">கேட்கத் தொடங்குங்கள்</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts, Spotify, Pocket Casts மற்றும் பிறவற்றிற்கான படிகள்</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">இந்த அத்தியாயத்தை நிறுத்தி மூடவும். அடுத்தது தங்கும்.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">குறிப்பிட்ட நேரத்திற்குப் பதிலாக இயற்கையான இடைவெளியில் நிறுத்துங்கள்.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">சேமிப்பு</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">ஸ்ட்ரீம்</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">மொபைல் டேட்டாவை ஸ்ட்ரீம் செய்யவா?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">பரிந்துரைக்கப்பட்ட கோப்புறைகள்</string>
+    <string name="brink_ui_support_be9194" formatted="false">ஆதரவு</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">இப்போதைக்கு அவ்வளவுதான்</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">அத்தியாயத்தை ஏற்ற முடியவில்லை. உங்கள் நூலகம் மாறாமல் உள்ளது.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">முதல் இரண்டு செயல்கள் அறிவிப்பு மற்றும் பூட்டுத் திரையில் தோன்றும். Android Auto மேலும் காட்ட முடியும்.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">விளையாடும் அத்தியாயம் மற்றும் அடுத்தது எப்போதும் வைக்கப்படும்.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">வெளியீட்டாளர் எபிசோட் குறிப்புகளைச் சேர்க்கவில்லை.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">வெளியீட்டாளரின் டிரான்ஸ்கிரிப்ட்டில் படிக்கக்கூடிய உரை இல்லை. எபிசோட் குறிப்புகள் இன்னும் உள்ளன.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">தீம்</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">இந்த எபிசோட் இனி உங்கள் லைப்ரரியில் கிடைக்காது.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">இது ஒரு பெரிய பட்டியல். Brink ஒரு நேரத்தில் ஒரு போட்காஸ்ட் இறக்குமதி செய்கிறது. நீங்கள் நிறுத்தினால் முடிக்கப்பட்ட சந்தாக்கள் வைக்கப்படும்; முடிக்கப்படாத உள்ளீடுகளை மீண்டும் முயற்சிக்க கோப்பை மீண்டும் திறக்கவும்.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">இந்த வெளியீட்டாளர் அதன் ஊட்டத்தில் டிரான்ஸ்கிரிப்டை வழங்கவில்லை. எபிசோட் குறிப்புகளை நீங்கள் இன்னும் படிக்கலாம்.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">இந்த அத்தியாயத்திற்கான அத்தியாய குறிப்பான்களை இந்த வெளியீட்டாளர் சேர்க்கவில்லை.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">இந்த நிகழ்ச்சி</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">நேரம் சேமிக்கப்பட்டது</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">உங்கள் வால்பேப்பர் வண்ணங்களுடன் டின்ட் Brink இன் முகப்புத் திரை விட்ஜெட்டுகள்</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">தலைப்பு</string>
+    <string name="brink_ui_today_2b065c" formatted="false">இன்று</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">இந்த ஆண்டின் சிறந்த நிகழ்ச்சிகள்</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">இந்தச் சாதனத்தில் சேமிக்கப்பட்ட நேரம், தினசரி கேட்பது மற்றும் சிறந்த நிகழ்ச்சிகளைக் கண்காணிக்கவும். சேமிக்கப்பட்ட முன்னேற்றம் மற்றும் ஏற்கனவே உள்ள புள்ளிவிவரங்கள் வைக்கப்பட்டுள்ளன.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">டிரான்ஸ்கிரிப்ட்</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">டிரான்ஸ்கிரிப்டை ஏற்ற முடியவில்லை</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">டிரான்ஸ்கிரிப்ட் பகுதி</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">அமைதியைக் குறைக்கவும்</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">மற்றொரு நிகழ்ச்சி, விருந்தினர் அல்லது தலைப்பை முயற்சிக்கவும்.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">எபிசோட் விவரங்களைத் திறக்க அணைக்கவும். எந்த பயன்முறையிலும் மறுவரிசைப்படுத்த ஒரு வரிசையைப் பிடிக்கவும்.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">அதற்குப் பதிலாக போட்காஸ்டின் கலைப்படைப்பைக் காட்ட ஆஃப் செய்யவும்</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">அனைத்து அத்தியாயங்களையும் மீட்டெடுக்கவும்</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">காப்பகத்தை அகற்று</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">தாக்கல் செய்யப்படவில்லை</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">தேர்ந்தெடுக்கப்பட்டதைப் போலன்றி</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">விளையாடாதது</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">அடுத்தது</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">அடுத்தது</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">அடுத்த ஆர்டர்</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">மேலே அடுத்த ஸ்வைப்</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">ஆடியோ, வீடியோ, கார்டு அல்லது இணைப்பு என ஐந்து நிமிடங்கள் வரை</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">இணைப்பைப் பயன்படுத்தவும்</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">குறைந்தபட்சம் குறைந்தபட்சம் அதிகபட்சம் பயன்படுத்தவும்.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">பயன்பாட்டின் இயல்புநிலைகளைப் பயன்படுத்தவும்</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">ஆப்ஸ் இயல்புநிலைகளைப் பயன்படுத்தவும் அல்லது இந்த நிகழ்ச்சிக்கான விதிகளைத் தேர்வு செய்யவும்.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">இந்த போட்காஸ்டுக்கு வெவ்வேறு வேகம் மற்றும் விளைவுகளைப் பயன்படுத்தவும்</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">நூலக வரிசையைப் பயன்படுத்தவும்</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">உங்களின் கடைசி உறக்க நேர டைமரைப் பயன்படுத்தவும்</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">உங்கள் தானியங்கி பதிவிறக்க நெட்வொர்க் மற்றும் பேட்டரி அமைப்புகளைப் பயன்படுத்துகிறது</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">குரல் ஊக்கம்</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">விட்ஜெட்டுகளுக்கான வால்பேப்பர் வண்ணங்கள்</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">மொபைல் டேட்டாவில் ஸ்ட்ரீமிங் செய்வதற்கு முன் எச்சரிக்கவும்</string>
+    <string name="brink_ui_website_b5a229" formatted="false">இணையதளம்</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">என்ன சேமிக்கப்படுகிறது</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">எது தனித்து நின்றது?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">வரம்பை அடைந்ததும்</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Up Next முடிந்ததும், நீங்கள் கடைசியாக விளையாடிய ஷோ, பிளேலிஸ்ட், பதிவிறக்கங்கள் அல்லது விரும்பிய பட்டியலில் இருந்து இயக்கப்படாத அடுத்த எபிசோடை தொடர்ந்து இயக்கவும்</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">ஆடியோ இயங்கும் போது Brink திறந்திருக்கும்</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi மட்டுமே</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">பரந்த பிளேயர் விட்ஜெட்</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · காம்பாக்ட் பிளேயர்</string>
+    <string name="brink_ui_widget_description" formatted="false">உங்கள் பாட்காஸ்டை மீண்டும் தொடங்கவும், இடைநிறுத்தவும் அல்லது Brink ஐ திறக்காமலேயே தவிர்க்கவும்.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · பின்னணி கட்டுப்பாடுகள்</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">குறிப்புகளுடன்</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Google Drive உடன் பணிபுரிகிறது…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">சரிபார்ப்பு தொடரும் போது இந்த தாளை மூடலாம்.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">உங்கள் தற்போதைய பிளேபேக், அடுத்து, பதிவிறக்கங்கள் மற்றும் கேட்டல் வரலாறு மாறாமல் இருக்கும்.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">உங்கள் அத்தியாயங்கள், பதிவிறக்கங்கள், புக்மார்க்குகள் மற்றும் கேட்டல் வரலாறு ஆகியவை நூலகத்தில் இருக்கும்.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">நீங்கள் பின்தொடரும் நிகழ்ச்சிகள், எபிசோடுகள் மற்றும் பதிவிறக்கங்கள் உங்கள் நூலகத்தில் இருக்கும். இந்தக் கோப்புறையைப் பயன்படுத்தும் ஸ்மார்ட் பிளேலிஸ்ட்கள் முதலில் திருத்தப்பட வேண்டும்.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">உங்கள் இன்பாக்ஸ்</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">உங்கள் நூலகத்தை ஏற்ற முடியவில்லை. நீங்கள் சேமித்த தருணங்கள் சேமிக்கப்படும்.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">உங்கள் நூலகம் இந்தச் சாதனத்தில் சேமிக்கப்பட்டுள்ளது. மற்றொரு Android மொபைலில் அதை மீட்டெடுக்க Google Drive இல் காப்புப்பிரதியைச் சேமிக்கவும்.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">உங்கள் நூலகம் ஆஃப்லைனில் வேலை செய்கிறது. மற்றொரு Android ஃபோனுக்கான மீட்பு நகலைச் சேமிக்க, நூலக காப்புப்பிரதியில் Google Drive இணைக்கவும்.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">உங்கள் பெயர்</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">உங்கள் அடுத்த நல்ல செவிசாய்ப்பு இங்கே தொடங்குகிறது</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">எபிசோடுகளை அகற்றி, அழித்த பிறகு, வரிசைப்படுத்திய அல்லது மாற்றிய பிறகு, உங்களின் முந்தைய வரிசை இங்கே தோன்றும்.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">உங்கள் வரிசை தெளிவாக உள்ளது</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">நீங்கள் சேமித்த எபிசோடுகள் இங்கே தோன்றும்.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">இந்த மொபைலில் உங்கள் தேடல் வரலாறு அகற்றப்படும்.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">உங்கள் சிறந்த நிகழ்ச்சிகள்</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">உங்கள் தலைப்புகள்</string>
+    <string name="brink_youtube_empty">இந்த ஆதாரத்திற்கு சரிபார்க்கப்பட்ட வீடியோக்கள் எதுவும் இல்லை.</string>
+    <string name="brink_youtube_link_label">YouTube சேனல், பிளேலிஸ்ட் அல்லது வீடியோ இணைப்பு</string>
+    <string name="brink_youtube_lookup">மேலே பார்</string>
+    <string name="brink_youtube_open">YouTube இல் திறக்கப்பட்டது</string>
+    <string name="brink_youtube_open_link">YouTube இணைப்பைத் திறக்கவும்</string>
+    <string name="brink_youtube_podcasts">YouTube இல் பாட்காஸ்ட்கள்</string>
+    <string name="brink_youtube_see_all">அனைத்தையும் பார்க்கவும்</string>
+    <string name="brink_youtube_show_less">குறைவாகக் காட்டு</string>
+    <string name="brink_youtube_unavailable">வீடியோ பட்டியல் தற்போது கிடைக்கவில்லை.</string>
+</resources>

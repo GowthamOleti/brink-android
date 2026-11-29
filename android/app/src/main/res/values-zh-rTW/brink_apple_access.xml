@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">使用 Apple 登入</string>
     <string name="brink_apple_access_title">來自 iPhone 的 Brink+</string>
+    <string name="brink_apple_access_reason">曾在 iPhone 上使用 Brink？使用 Apple 登入，即可保留 Brink+ 並將媒體庫轉移過來。</string>
     <string name="brink_apple_access_detail">請使用在 iPhone 上登入 Brink 時所用的同一 Apple 帳號。</string>
     <string name="brink_apple_access_active">已恢復 Brink+</string>
-    <string name="brink_apple_access_no_purchase">沒有連結的 Brink+ 購買項目。請在 iPhone 上開啟個人檔案並選擇「Use Brink+ on Android」，然後在此檢查使用權限。</string>
+    <string name="brink_apple_access_no_purchase">找不到此 Apple 帳號的 Brink+ 購買項目。請在 iPhone 上以此帳號登入並開啟 Brink，然後在帳號設定中點一下「回復購買項目」，再回到這裡重新檢查。</string>
     <string name="brink_apple_access_check">檢查 Brink+ 使用權限</string>
     <string name="brink_apple_access_checking">正在檢查 Brink+…</string>
     <string name="brink_apple_access_sign_out">在 Brink 中登出 Apple 帳號</string>

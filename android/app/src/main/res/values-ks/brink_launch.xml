@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d باب</item>
+        <item quantity="one">%d باب</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d اقساط</item>
+        <item quantity="one">%d قسط</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d منٹ</item>
+        <item quantity="one">%d منٹ</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d پتہٕ ینہٕ والن شوز</item>
+        <item quantity="one">%d فالوڈ شو</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d پوڈ کاسٹ</item>
+        <item quantity="one">%d پوڈ کاسٹ</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">مزید %d پوڈ کاسٹ کٔرو فالو ۔</item>
+        <item quantity="one">مزید %d پوڈ کاسٹ کٔرو فالو ۔</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">%d پوڈ کاسٹ امپورٹ کر ۔</item>
+        <item quantity="one">%d پوڈ کاسٹ امپورٹ کر</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">مزید %d موضوعات چنیو</item>
+        <item quantity="one">مزید موضوع چنیو %d</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">اتھ فایلس منٛز لبنہٕ ینہٕ والٮ۪ن %d پوڈ کاسٹن ہنٛد جٲیزٕ کٔرو ۔</item>
+        <item quantity="one">اتھ فایلس منٛز لبنہٕ ینہٕ وٲلس %d پوڈ کاسٹک جٲیزٕ کٔرو ۔</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d سکرین شاٹس ہیٛکہٕ نہٕ پرنتھ ۔</item>
+        <item quantity="one">%1$d سکرین شاٹ ہیٛکہٕ نہٕ پرنتھ ۔</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d اقساط</item>
+        <item quantity="one">%d قسط</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">شیٹ کر بنٛد ۔</string>
+    <string name="brink_apple_access_active">Brink + بحال</string>
+    <string name="brink_apple_access_check">چیک کر Brink + رسٲئی</string>
+    <string name="brink_apple_access_checking">چیک کران چھ Brink + . . .</string>
+    <string name="brink_apple_access_detail">سہٕ ایپل اکاونٹ کٔرو استعمال یس تہۍ Brink پٮ۪ٹھ iPhone منٛز سائن ان کرنہٕ خٲطرٕ استعمال کران چھو ۔</string>
+    <string name="brink_apple_access_no_purchase">یَتھ Apple اکاونٹ خٲطرٕ مِیوٗ نہٕ کانٛہہ Brink+ خریداری۔ پنٕنِس iPhone پؠٹھ کٔرِو یَتھ اکاونٹ سٟتۍ سائن اِن تہٕ کھولِو Brink، تہٕ Account سیٹِنگس منٛز دَبٲوِو Restore Purchases۔ پتہٕ کٔرِو یتہِ دوبارٕ چیک۔</string>
+    <string name="brink_apple_access_sign_out">ایپل پٮ۪ٹھٕ کٔرو سائن آؤٹ Brink</string>
+    <string name="brink_apple_access_title">Brink + پیٹھ iPhone</string>
+    <string name="brink_apple_access_reason">کیا تۄہیہِ وَرتوو iPhone پؠٹھ Brink؟ Brink+ تھاوُن تہٕ پنُن لائبریری اَنُن خٲطرٕ کٔرِو Apple سٟتۍ سائن اِن۔</string>
+    <string name="brink_apple_access_unavailable">Brink ہیکہ نہٕ پنن خریدٲری چیک کٔرتھ ۔ آن لاین آسنہٕ وز کٔرو دوبارٕ کوشش ۔</string>
+    <string name="brink_apple_check_sign_in">چیک کٔرو ایپل سائن ان</string>
+    <string name="brink_apple_check_transfer_and_access">لائبریری چیک کر تہٕ Brink +</string>
+    <string name="brink_apple_checking_sign_in">ایپل سائن ان کر ۔</string>
+    <string name="brink_apple_sign_in">ایپلس سۭتۍ کٔرو سائن ان ۔</string>
+    <string name="brink_apple_sign_in_expired">تہنٛد Brink سائن ان چھ میعاد ختم گومت ۔ ایپلس سۭتۍ کٔرو دوبارٕ سائن ان ۔</string>
+    <string name="brink_apple_sign_in_retry">ایپل سائن ان آو نہٕ ختم کرنہٕ ۔ پلیز دوبارٕ کوشش کر ۔</string>
+    <string name="brink_apple_sign_in_unavailable">ایپل سائن ان چھ وونہ دستیاب نہٕ ۔ پلیز دوبارٕ کوشش کر ۔</string>
+    <string name="brink_apple_sign_in_waiting">پننس براؤزرس منٛز کریو ایپلس سۭتۍ سائن ان ختم ، پتہٕ کر واپس Brink ۔</string>
+    <string name="brink_apple_signed_in">ایپلس سۭتۍ کٔرو سائن ان</string>
+    <string name="brink_assistant_description">Brink منز ژھار قسط ، اپ نیکسٹ منظم کٔرو ، ڈاؤن لوڈ تہٕ بک مارکس محفوظ کٔرو ، پلے بیک کنٹرول کٔرو ، تہٕ سلیپ ٹائمر سیٹ کٔرو ۔</string>
+    <string name="brink_assistant_playback_channel">پلے بیک درخواستہٕ</string>
+    <string name="brink_assistant_playback_message">ایپیسوڈ کھولوکھنہٕ خٲطرٕ کٔرو نوٹیفکیشن Brink ٹیپ ، پتہٕ دبائیو پلے ۔</string>
+    <string name="brink_assistant_playback_title">اوپن ایپیسوڈ ان Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive چھ شوزن ہنٛز نجی کاپیہٕ تھوان یم تہۍ فالو کران چھو ، پسند چھ کران ، اگلا ، پلے لسٹ ، بک مارکس ، بوزنچ پیشرفت تہٕ اعدادوشمار ، تہنٛز پروفائل ، تہٕ ترجیحات ۔ قسطہٕ ہٕنٛدیٚن شو نوٹ چھ ہر پوڈ کاسٹ کس فیڈ پیٹھہٕ واپس یوان بحال کرنہٕ پتہٕ ، تہٕ تہۍ ہیٚکو اقساط دوبارٕ ڈاؤن لوڈ کٔرتھ ۔ پنٕنۍ فائلہٕ محفوظ کرنہٕ خٲطرٕ کر درآمد شدہ آڈیو بیک اپ آن ۔</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">درآمد شدہ آڈیو کر بیک اپ</string>
+    <string name="brink_backup_include_audio_detail">پننہ ذٲتی Google Drive سٹوریجس منٛز کٔرو درآمد کرنہٕ ینہٕ واجٮ۪ن فایٕلہٕ اپ لوڈ ۔ اگر تہۍ یہ بنٛد چھو کران تیٚلہ تھوو موجودٕ بیک اپ ورژنن ہٕنٛز کاپی ۔</string>
+    <string name="brink_backup_restore_section">بحال کر ۔</string>
+    <string name="brink_backup_save_section">بیک اپ ۔</string>
+    <string name="brink_bedtime_auto_restart">ییٚلہ بہٕ دوبارٕ شروٗع کر بہٕ چھ دوبارٕ شروع کران ۔</string>
+    <string name="brink_bedtime_auto_restart_help">ییٚلہ تہۍ بیڈ ٹائم ختم گژھنہٕ پتہٕ اکہ منٹس منٛز پلے بیک دوبارٕ شروٗع کٔرو تیٚلہ کر دوبارٕ شروٗع ۔</string>
+    <string name="brink_bedtime_change_timer">ٹائمر بدلاو</string>
+    <string name="brink_bedtime_chapter">بابن</string>
+    <string name="brink_bedtime_chapter_count">باب شمار</string>
+    <string name="brink_bedtime_custom_duration">کسٹم ٹایم</string>
+    <string name="brink_bedtime_decrease">کم کر %1$s</string>
+    <string name="brink_bedtime_duration_range">1 تا 240 منٹ</string>
+    <string name="brink_bedtime_enter_chapters">چیپٹرچ تعداد ( 1 )</string>
+    <string name="brink_bedtime_enter_episodes">اقساط کی تعداد ( 1 )</string>
+    <string name="brink_bedtime_enter_minutes">منٹ ( 1 )</string>
+    <string name="brink_bedtime_episode">اقساط</string>
+    <string name="brink_bedtime_episode_count">قسط شمار</string>
+    <string name="brink_bedtime_extend">+ %1$d منٹ</string>
+    <string name="brink_bedtime_increase">بڑھو %1$s</string>
+    <string name="brink_bedtime_minutes">منٹ</string>
+    <string name="brink_bedtime_no_chapters">چیپٹر ٹائمر چھ تمہ وز دستیاب ییلہ اتھ قسطس منٛز چیپٹر چھ آسان ۔</string>
+    <string name="brink_bedtime_no_episode">سوٚنہٕ وقت شروع کرنہٕ خٲطرٕ کٔرو اکھ قسط ژارنہٕ ۔</string>
+    <string name="brink_bedtime_options">ٹائمرک آپشن</string>
+    <string name="brink_bedtime_pause_after">پلے بیک پتہٕ رکاو</string>
+    <string name="brink_bedtime_preset">%1$d منٹ</string>
+    <string name="brink_bedtime_remaining">باقی %1$s</string>
+    <string name="brink_bedtime_restart_current">موجودٕ ٹائمر کر دوبارٕ شروٗع ۔</string>
+    <string name="brink_bedtime_shake">دوبارٕ شروع کرنہٕ خٲطرٕ ژھایو</string>
+    <string name="brink_bedtime_shake_help">پنن فون ہلاٲوتھ کٔرو اکھ فعال الٹی گنتی اصلی وقتس منٛز ری سیٹ ۔</string>
+    <string name="brink_bedtime_shake_unavailable">اتھ ڈیوائس پٮ۪ٹھ چھ شیک ری سٹارٹ دستیاب نہٕ ۔</string>
+    <string name="brink_bedtime_start">ٹائمر کر شروٗع ۔</string>
+    <string name="brink_bedtime_timer_running">ٹائمر چھ چلان ۔</string>
+    <string name="brink_bedtime_turn_off">بند کر ۔</string>
+    <string name="brink_bedtime_update">ٹائمر کر اپڈیٹ</string>
+    <string name="brink_bottom_player">نیچے نیویگیشن</string>
+    <string name="brink_car_download_episode">قسط کر ڈاؤن لوڈ ۔</string>
+    <string name="brink_car_queue_last">اگس کس ٲخرس منٛز کٔرو شٲمل</string>
+    <string name="brink_car_queue_next">پتہٕ کھیلو ۔</string>
+    <string name="brink_card_cover">کور ۔</string>
+    <string name="brink_card_editorial">ادارٕہ</string>
+    <string name="brink_card_format">فارمیٹ</string>
+    <string name="brink_card_minimal">کم از کم</string>
+    <string name="brink_card_preparing">پیش نظارہ تیار کرنا ۔ ۔ ۔</string>
+    <string name="brink_card_preview">کارڈ پری ویوو کر شیئر</string>
+    <string name="brink_card_retry_preview">پیش نظارہ کر دوبارٕ آزمٲ ۔</string>
+    <string name="brink_card_split">تقسیم ۔</string>
+    <string name="brink_card_style">سٹائل</string>
+    <string name="brink_continue_empty">کنہہ تہ نہٕ ٲٹھۍ ختم ۔</string>
+    <string name="brink_continue_empty_support">تم قسط یم تہۍ شروٗع چھو کران ، تم چھ ییتہٕ ؤچھنہٕ یوان ییلہٕ تہۍ کنہ بییہ چیزس کن بڑھو ۔</string>
+    <string name="brink_continue_in_progress">پیش رفت منٛز</string>
+    <string name="brink_continue_remove">مسلسل بوزنہٕ پٮ۪ٹھٕ ہٹاو</string>
+    <string name="brink_design_about_show">امہ شو کس بارس منٛز</string>
+    <string name="brink_design_all_categories">تمام زمرٕ</string>
+    <string name="brink_design_clear_category">فلٹر صاف کر : %1$s</string>
+    <string name="brink_design_discover_podcasts">پوڈ کاسٹ ژھارو</string>
+    <string name="brink_design_listening_time">بوزنک وقت ۔</string>
+    <string name="brink_design_open_show_details">شوٕچ تفصیلات کھولیو ۔</string>
+    <string name="brink_design_retry_artwork">آرٹ ورک کر دوبارٕ کوشش ۔</string>
+    <string name="brink_design_search_options">تلاشٕ کرن اختیار</string>
+    <string name="brink_design_search_placeholder">پوڈ کاسٹ یا قسطہٕ ژھار</string>
+    <string name="brink_design_search_shows">شوز</string>
+    <string name="brink_design_waiting">انتظار ۔</string>
+    <string name="brink_design_welcome">خوش آمدید Brink</string>
+    <string name="brink_design_welcome_detail">پوڈ کاسٹ ژھار یم تۄہہ پسند آسہٕ ، پنٛنس پسندیدٕ شوس سۭتۍ روزن ، تہٕ پرٛٮ۪تھ اکھ پننۍ بوزن ۔</string>
+    <string name="brink_empty_archived">کانٛہہ آرکائیوڈ قسطہٕ چھنہٕ</string>
+    <string name="brink_empty_archived_support">امہ کس مینو منٛزٕ اکھ قسط ژھٲرو ییتہٕ تلاش کرنہٕ خٲطرٕ آرکائیو ۔</string>
+    <string name="brink_empty_bookmarks">ونک تام چھنہٕ کانٛہہ بک مارکس</string>
+    <string name="brink_empty_bookmarks_search_support">بیاکھ اکھ واقعہ ، نوٹ ، اقتباس ، یا فلٹر آزمٲیو ۔</string>
+    <string name="brink_empty_bookmarks_support">اتھ لمحس پیٹھ واپس ینہٕ خٲطرٕ کٔرو کھلٲڑس منٛز اکھ بک مارک شٲمل ۔</string>
+    <string name="brink_empty_clear_filters">فلٹر کر صاف</string>
+    <string name="brink_empty_completed">کانٛہہ تہ مکمل قسط چھنہٕ</string>
+    <string name="brink_empty_completed_support">تم قسطہٕ یم توہہ مکمل چھو کران یا یتھ کٔنۍ ز توہہ بوزن چھ اتھ چھ نشان لگاوان ۔</string>
+    <string name="brink_empty_discover">ہاونہٕ خٲطرٕ چھنہٕ کانٛہہ پوڈ کاسٹ</string>
+    <string name="brink_empty_discover_support">پوڈ کاسٹ چیک کرنہٕ خٲطرٕ کٔرو ریفریش ، یا ناو سۭتۍ شو تلاش ۔</string>
+    <string name="brink_empty_downloads">وونہ چھنہٕ کانٛہہ ڈاؤن لوڈ</string>
+    <string name="brink_empty_downloads_active">کانٛہہ تہ ڈاؤن لوڈ چھنہٕ جٲری ۔</string>
+    <string name="brink_empty_downloads_all">تمام ڈاؤن لوڈ ہاو</string>
+    <string name="brink_empty_downloads_failed">کانٛہہ تہ ناکام ڈاؤن لوڈ چھنہٕ</string>
+    <string name="brink_empty_downloads_offline">کانٛہہ تہ ایپیسوڈ چھنہٕ آف لائن محفوظ کرنہٕ آمت</string>
+    <string name="brink_empty_downloads_search">کانٛہہ تہ میل کھسان ڈاؤن لوڈ چھنہٕ</string>
+    <string name="brink_empty_downloads_support">آف لائن بوزنہٕ خٲطرٕ محفوظ کرنہٕ خٲطرٕ آن لائن کنہ ایپیسوڈس پٮ۪ٹھ کٔرو ڈاؤن لوڈ پٮ۪ٹھ ٹیپ ۔</string>
+    <string name="brink_empty_expected_releases">کانٛہہ ینہٕ وول ریلیزہٕ نہٕ ۔</string>
+    <string name="brink_empty_files">کانٛہہ درآمدی آڈیو چھنہٕ</string>
+    <string name="brink_empty_files_support">اکھ آڈیو فائل کر امپورٹ تاکہ یہ ییہٕ Brink منز بوزن ۔</string>
+    <string name="brink_empty_in_progress">کانٛہہ تہ واقعہ چھنہٕ جٲری</string>
+    <string name="brink_empty_in_progress_support">تم قسطہٕ یم تہۍ بوزن شروع چھ کران چھ یتیٛن چھ وچھنہٕ یوان ۔</string>
+    <string name="brink_empty_inbox_checking">پننۍ فالو کرنہٕ ینہٕ وٲلۍ شو چیک کرن ۔</string>
+    <string name="brink_empty_inbox_filters">یمن فلٹرن سۭتۍ چھنہٕ کانٛہہ تہ قسط میلان ۔</string>
+    <string name="brink_empty_inbox_priority">ترجیحی شوز نش چھنہٕ کانٛہہ ریلیز</string>
+    <string name="brink_empty_inbox_priority_support">امہ پتہٕ ینہٕ والٮ۪ن شوہن ہنٛد نوٚو قسطہٕ وٕچھنہٕ خٲطرٕ کٔرو اتھ ترجیحس منٛز نشان زد ۔</string>
+    <string name="brink_empty_inbox_today">از چھنہٕ کانٛہہ ریلیز</string>
+    <string name="brink_empty_inbox_week">ییٚمہ ہفتہٕ چھنہٕ کانٛہہ ریلیز</string>
+    <string name="brink_empty_inbox_window">کانٛہہ حالیہ ریلیز چھنہٕ</string>
+    <string name="brink_empty_inbox_window_support">پوڈ کاسٹ یم توہہ فالو چھو ، یمن ہنٛد نوٚو قسط چھ ییٚتہ وچھنہٕ یوان ۔</string>
+    <string name="brink_empty_inbox_yesterday">راتھ چھنہٕ کانٛہہ ریلیز</string>
+    <string name="brink_empty_internet_settings">انٹرنیٹ سیٹنگز</string>
+    <string name="brink_empty_liked">کانٛہہ تہ پسند شدٕ قسطہٕ چھنہٕ ۔</string>
+    <string name="brink_empty_liked_support">یہ یتہٕ ژھانٛڑنہٕ خٲطرٕ کر اکھ قسط پسند ۔</string>
+    <string name="brink_empty_offline">کانٛہہ انٹرنیٹ کنیکشن چھنہٕ</string>
+    <string name="brink_empty_offline_chapters">امہ قسط خٲطرٕ چیپٹر مارکر لوڈ کرنہٕ خٲطرٕ کٔرو انٹرنیٹس سۭتۍ جڑتھ ۔</string>
+    <string name="brink_empty_offline_inbox">نٲئ اقساط خٲطرٕ کٔرو پنن فالو کرنہٕ ینہٕ وول پوڈ کاسٹ چیک کرنہٕ خٲطرٕ کنیکٹ ۔</string>
+    <string name="brink_empty_offline_onboarding">پوڈ کاسٹ ژھانٛڑنہٕ یا تجاویز لوڈ کرنہٕ خٲطرٕ کٔرو انٹرنیٹس سۭتۍ جڑتھ ۔</string>
+    <string name="brink_empty_offline_saved_results">محفوظ کرنہٕ آمت تہٕ گۄڈٕ لوڈ کرنہٕ آمتۍ نٔتیٖجہٕ ہاونہٕ ۔ مزید خٲطرٕ کٔرو کنیکٹ ۔</string>
+    <string name="brink_empty_offline_search">زیادٕ پوڈ کاسٹ تہٕ اقساط ژھانٛڑنہٕ خٲطرٕ کٔرو انٹرنیٹس سۭتۍ جڑ ۔ توہہ ہیٚکو وٕنہ تہ پننہ محفوظ لائبریری ژھانٛڑتھ ۔</string>
+    <string name="brink_empty_offline_show">امہ پوڈ کاسٹ پٮ۪ٹھ ایپیسوڈ لوڈ کرنہٕ خٲطرٕ کٔرو انٹرنیٹس سۭتۍ جڑتھ ۔</string>
+    <string name="brink_empty_offline_show_saved">یہ پوڈ کاسٹ ریفریش کرنہٕ خٲطرٕ کٔرو کنیکٹ ۔ محفوظ شدہ اقساط چھ وٕنہ تہ دٔستیاب ۔</string>
+    <string name="brink_empty_offline_transcript">یہ نقل لوڈ کرنہٕ خٲطرٕ کٔرو انٹرنیٹس سۭتۍ جڑتھ ۔</string>
+    <string name="brink_empty_offline_youtube">YouTube پٮ۪ٹھٕ ویڈیو لوڈ کرنہٕ باپتھ کٔرو انٹرنیٹس سۭتۍ جڑتھ ۔</string>
+    <string name="brink_empty_onboarding_support">ناوٕ سۭتۍ ژھار پوڈ کاسٹ یا تجاویز لوڈ کرنٕچہ کوشش کر ۔</string>
+    <string name="brink_empty_onboarding_unavailable">کانٛہہ تہ تجویز کرنہٕ آمت پوڈ کاسٹ چھنہٕ</string>
+    <string name="brink_empty_playlist">یہ پلے لسٹ چھ خالی ۔</string>
+    <string name="brink_empty_playlist_support">اتھ پلے لسٹس منٛز شٲمل کرنہٕ خٲطرٕ کٔرو ایپیسوڈک مینو استعمال ۔</string>
+    <string name="brink_empty_playlists">وونہ چھنہٕ کانٛہہ پلے لسٹ</string>
+    <string name="brink_empty_queue">اگلا چھ خالی</string>
+    <string name="brink_empty_queue_search">اپ نیکسٹس منٛز چھنہٕ کانٛہہ میل کھاون وول قسط</string>
+    <string name="brink_empty_recent_listening">کانٛہہ حالٕے بوزن نہٕ ۔</string>
+    <string name="brink_empty_recent_listening_support">ٲخٕری 30 دۄہن ہنٛز سرگرمی وٕچھنہٕ خٲطرٕ بوزن اکھ واقعہ ۔</string>
+    <string name="brink_empty_search_support">اکھ مختلف تلاش کرنٕچ کوٗشش کٔرو یا تلاشک مٲدان صاف کٔرو ۔</string>
+    <string name="brink_empty_settings">کانٛہہ تہ میل کھسان سیٹنگہٕ نہٕ</string>
+    <string name="brink_empty_show_episodes">کانٛہہ تہ قسط چھنہٕ دٔستیاب ۔</string>
+    <string name="brink_empty_show_load_failed">قسطہٕ ہاو نہٕ لوڈ کٔرتھ</string>
+    <string name="brink_empty_show_refresh_failed">قسطہٕ ہٮ۪کہ نہٕ ریفریش کٔرتھ</string>
+    <string name="brink_empty_smart_playlist">کانٛہہ تہ واقعہ چھنہٕ یمن قواعدس سۭتۍ میل کھسان ۔</string>
+    <string name="brink_empty_smart_playlist_support">قواعدس منٛز کٔرو ترمیم یا کٔرو مزید شوز پٮ۪ٹھ عمل ۔ مماثل واقعہ چھ پانہٕ وأل ظٲہر گژھان ۔</string>
+    <string name="brink_empty_youtube_unavailable">ویڈیو ہیکو نہٕ لوڈ کٔرتھ</string>
+    <string name="brink_episode_listening_progress">قسط بوزنٕچ پیش رفت</string>
+    <string name="brink_episode_play_from">پلے کرٕ %1$s</string>
+    <string name="brink_episode_season_number">سیزن %1$d</string>
+    <string name="brink_history_empty_detail">ییتہٕ چھ تم قسطہٕ وٗچھنہٕ یوان ییٚلہ توہہ بوزن شروع کر ۔</string>
+    <string name="brink_history_episodes">تٲریخہ منز چھ اقساط</string>
+    <string name="brink_history_more">مزید لوڈ کٔرو %1$d %2$d</string>
+    <string name="brink_history_no_episodes">ونک تام چھنہٕ کانٛہہ تہ تٲریخ بوزن ۔</string>
+    <string name="brink_history_search_empty">ایپیسوڈ ٹائٹل یا پوڈ کاسٹ ناو آزمٲیو ۔</string>
+    <string name="brink_history_search_failed">ہسٹری ہیٛکہٕ نہٕ بوزنتھ تہٕ لوڈ گژھتھ ۔</string>
+    <string name="brink_history_undated">بجہ بوزنٕچ تٲریخ</string>
+    <string name="brink_history_yesterday">پتمہٕ دۄہ</string>
+    <string name="brink_home_filter_priority">ترجیح</string>
+    <string name="brink_home_filter_releases">فلٹر ریلیز</string>
+    <string name="brink_home_filter_this_week">امہ ہفتہٕ</string>
+    <string name="brink_home_filter_yesterday">پتمہٕ دۄہ</string>
+    <string name="brink_inbox_expected_empty">از یا پلے چھنہٕ کانٛہہ تہ ریلیزٕچ توقع ۔</string>
+    <string name="brink_inbox_expected_explanation">تخمینہٕ چھ یمن شوزن ہنٛز حالیہ ریلیز ہسٹری استعمال کران یم تہۍ فالو کران چھو ۔</string>
+    <string name="brink_inbox_expected_no_follows">امہ چہ ینہٕ واجٮ۪ن ریلیزہٕ وٕچھنہٕ خٲطرٕ کٔرو پوڈ کاسٹ فالو ۔</string>
+    <string name="brink_inbox_expected_releases">متوقع ریلیز</string>
+    <string name="brink_inbox_expected_today">آز چھ توقع ۔</string>
+    <string name="brink_inbox_expected_tomorrow">پلے توقع</string>
+    <string name="brink_inbox_released_today">از ریلیز ۔</string>
+    <string name="brink_iphone_backup_confirm">یہ iPhone لائبریری کر امپورٹ ؟</string>
+    <string name="brink_iphone_backup_detail">Brink پیٹھہٕ برآمد کرنہٕ آمٕژ . bingkbackup فائل کر iPhone منتخب ۔</string>
+    <string name="brink_iphone_backup_import">درآمد iPhone بیک اپ</string>
+    <string name="brink_iphone_backup_reading">ریڈنگ iPhone بیک اپ ۔</string>
+    <string name="brink_iphone_backup_summary">اتھ بیک اپس منٛز چھ %1$d شو ، %2$d ایپیسوڈ ، %3$d پلے لسٹ تہٕ %4$d بک مارکس شٲمل ۔ درآمد کرنہٕ آمٕتۍ چیزہٕ گژھن تہنٛز موجودٕ لائبریری منٛز شٲمل کرنہٕ ین ۔ آڈیو فائلہٕ ہیکن دوبارٕ ڈاؤن لوڈ کرتھ ۔</string>
+    <string name="brink_iphone_transfer_check">لائبریری چیک کر iPhone</string>
+    <string name="brink_iphone_transfer_import">درآمد کنندگان iPhone</string>
+    <string name="brink_iphone_transfer_missing">لائبریری فائل سیو کرنہٕ خٲطرٕ کھولِو پنٕنِس iPhone پؠٹھ App Settings → Import &amp; Export → Move to Android۔ فائل کٔرِو یَتھ فون پؠٹھ کاپی، پتہٕ ژارِو یتہِ۔</string>
+    <string name="brink_iphone_transfer_unavailable">Brink ہیکہ نہٕ پننہ iPhone لائبریری چیک کٔرتھ ۔ آن لائن گژھنہٕ وز کٔرو دوبارٕ کوشش ۔</string>
+    <string name="brink_label_add_at">اتھ منٛز کٔرو ایڈ %1$s</string>
+    <string name="brink_label_archive_all">آرکائیو آل ( %1$d )</string>
+    <string name="brink_label_archive_episodes">آرکائیو %1$d اقساط ؟</string>
+    <string name="brink_label_archive_these_and_older">یم تہٕ پرٲنۍ چھ آرکائیو ( %1$s )</string>
+    <string name="brink_label_available_episodes">%1$d دستیاب اقساط</string>
+    <string name="brink_label_brink_action">Brink ایکشن</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">مکمل سبسکرپشن چھ یوان تھاونہٕ ۔ فائل چھ دوبارٕ کوشش کرنہٕ خٲطرٕ درآمد کرنہٕ ؛ موجودٕ درج ذیل چھ نیبرٕ یوان کرنہٕ ۔</string>
+    <string name="brink_label_customize_inbox">ان باکس بناو حسب ضرورت</string>
+    <string name="brink_label_delete">ڈیلیٹ کرو %1$s ؟</string>
+    <string name="brink_label_downloaded">%1$d ڈاؤن لوڈ کرنہٕ آمت</string>
+    <string name="brink_label_episode_artwork">قسط آرٹ ورک : %1$s</string>
+    <string name="brink_label_episodes">%1$d اقساط</string>
+    <string name="brink_label_episodes_2">%1$s اقساط</string>
+    <string name="brink_label_filters">فلٹر</string>
+    <string name="brink_label_group">گروپ ۔</string>
+    <string name="brink_label_hide_played">ہٲکھیو ہاوتھ</string>
+    <string name="brink_label_hide_show_from_inbox">ان باکس پٮ۪ٹھٕ ہاو شو</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s چھنہٕ ڈاؤن لوڈ کرنہٕ آمت ۔ سٹریمنگ چھ موبائل ڈیٹا استعمال کران ۔</string>
+    <string name="brink_label_length_genre_filters">زیٹھ تہٕ جینر فلٹر</string>
+    <string name="brink_label_link_at">لنک کٔرو %1$s</string>
+    <string name="brink_label_load_more">زیادٕ لوڈ کر ۔</string>
+    <string name="brink_label_load_more_episodes_of">مزید اقساط کر لوڈ ۔ %1$d کس %2$d</string>
+    <string name="brink_label_load_more_of">مزید لوڈ کٔرو %1$d %2$d</string>
+    <string name="brink_label_load_more_of_shown">مزید لوڈ کٔرو %1$d ہاونہٕ آمت %2$d</string>
+    <string name="brink_label_load_more_releases_of">مزید ریلیزہٕ لوڈ کٔرو %1$d آف %2$s</string>
+    <string name="brink_label_min">%1$s منٹ</string>
+    <string name="brink_label_move_to_bottom">بۄن کن ہاو</string>
+    <string name="brink_label_move_to_top">ہیرس کن منتقل کر ۔</string>
+    <string name="brink_label_new">نو ۔</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">کانٛہہ تہ Sonos سپیکر آو نہٕ ۔ یہ کٔرو یقینی ز یہ فون چھ امی Wi-Fi پٮ۪ٹھ ۔</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d %2$d چیک کر ۔ %3$d پتہٕ ۔ %4$d دستیاب نہٕ ۔</string>
+    <string name="brink_label_page">صفحہ %1$d</string>
+    <string name="brink_label_played_inactive">پلےڈ : %1$s · غیر فعال : %2$s</string>
+    <string name="brink_label_podcast_import">پوڈ کاسٹ درآمد</string>
+    <string name="brink_label_preview_of_the_first_episodes">گوڑنچ %1$d اقساطک پیش نظارہ</string>
+    <string name="brink_label_releases_from">پیٹھہٕ چھ ریلیز گژھان ۔</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">اتھ ڈیوائس پٮ۪ٹھ ہٹاؤ %1$s تہٕ امیک آڈیو ۔ یہ ہیکو نہٕ واپس کٔرتھ ۔</string>
+    <string name="brink_label_remove_from">ہٹاو %1$s پیٹھہٕ</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">%1$d تام منتخب ایپیسوڈن ہنٛز آف لائن کاپیہٕ ہٹاؤ۔ فی الحال چلاونہٕ یا اپ نیکسٹس منٛز کاپیہٕ چھ تھونہٕ یوان۔ ایپیسوڈ تہٕ محفوظ لمحات چھ تہنٛز لائبریری منٛز روزان۔</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d ویٹنگ ایپیسوڈ ہٹاؤ۔ پلے ایپیسوڈ چھ چلاوان، تہٕ توہہ ہیٚکو قۭنہ ہنز تٲریخہ پٮ۪ٹھ فہرست بحال کٔرتھ۔</string>
+    <string name="brink_label_rows">راۓ ۔</string>
+    <string name="brink_label_saved_at">محفوظ کرکھ %1$s</string>
+    <string name="brink_label_saved_moments">%1$d محفوظ شدہ لمحات</string>
+    <string name="brink_label_search_again">دوبارٕ ژھار ۔</string>
+    <string name="brink_label_seconds">%1$s  %2$s · %3$s سیکنڈ</string>
+    <string name="brink_label_select_episodes">اقساط ژھار</string>
+    <string name="brink_label_selected">%1$d منتخب</string>
+    <string name="brink_label_share_podcasts">پوڈ کاسٹ کر اشتراک %1$d</string>
+    <string name="brink_label_show">ہاو ۔</string>
+    <string name="brink_label_shuffle_up_next">اگلا کر شفل ۔</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos چھ براہ راست ناشر سنٛد آڈیو سٹریم کران ۔ سائلنس ٹرمنگ تہٕ والیوم بوسٹ چھ صرف اتھ فونس پٮ۪ٹھ لاگو گژھان ۔</string>
+    <string name="brink_label_sort">ترتیب ۔</string>
+    <string name="brink_label_speaker_controls">سپیکر کنٹرول</string>
+    <string name="brink_label_speakers_on_this_wi_fi">اتھ پیٹھ بولن وٲل Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">روکو تہٕ فونس پیٹھ جٲری تھوو ۔</string>
+    <string name="brink_label_stop_import">درآمد رکاو ۔</string>
+    <string name="brink_label_unhide">چھپاؤ ۔</string>
+    <string name="brink_label_use_mobile_data">موبٕل ڈیٹا استعمال کر ۔</string>
+    <string name="brink_library_add_shows">یہ ژھانٛڑنہٕ خٲطرٕ کٔرو فولڈر ایڈٹ ز ییٚتہ کمہ پوڈ کاسٹ چھ وچھنہٕ یوان ۔</string>
+    <string name="brink_library_add_suggested">تجویز کرنہٕ آمٕتہ فولڈر کٔرو شٲمل</string>
+    <string name="brink_library_badge_latest">نو واقعہ</string>
+    <string name="brink_library_badge_unfinished">نامکمل اقساط : %1$s</string>
+    <string name="brink_library_badge_unplayed">غٲر پلےڈ اقساط : %1$s</string>
+    <string name="brink_library_caught_up">تمام پکڑے گئے ۔</string>
+    <string name="brink_library_caught_up_detail">شو چھ واپس یوان ییٚلہ تمن اکھ نو ایپیسوڈ چھ آسان ۔</string>
+    <string name="brink_library_compact_grid">کمپیکٹ گرِڈ</string>
+    <string name="brink_library_create_all_folders">تمام بناو %1$d</string>
+    <string name="brink_library_create_folder">فولڈر بناو</string>
+    <string name="brink_library_create_group">پننس فالو کرنہٕ ینہٕ والٮ۪ن پوڈ کاسٹن کٔرو أکس فولڈر منٛز گروپ ۔</string>
+    <string name="brink_library_default_view">ڈیفالٹ وٗچھ</string>
+    <string name="brink_library_delete_named_folder">\" %1$s \" کریو ہٹاونہٕ ؟</string>
+    <string name="brink_library_display_options">پوڈ کاسٹ ترتیب ، ترتیب ، تہٕ بیج آپشن</string>
+    <string name="brink_library_edit_folder">فولڈر کریو ترمیم</string>
+    <string name="brink_library_empty_folder">اتھ فولڈرس منٛز چھنہٕ کانٛہہ شو ۔</string>
+    <string name="brink_library_find_follows">پننہ لائبریری ہنٛز تعمیر شروع کرنہٕ خٲطرٕ ژھار پوڈ کاسٹ ۔</string>
+    <string name="brink_library_folder_actions">فولڈر عمل</string>
+    <string name="brink_library_folder_selected_count">شوز · %1$d منتخب</string>
+    <string name="brink_library_hide_played">پلے شزو ہٲچھن</string>
+    <string name="brink_library_large_grid">بٔڑ گرِڈ</string>
+    <string name="brink_library_liked">پسند ۔</string>
+    <string name="brink_library_move_down">نیچے کر منتقل %1$s</string>
+    <string name="brink_library_move_to_top">ۄنۍ %1$s ٹاپس پیٹھ</string>
+    <string name="brink_library_move_up">اوپر کن ہاو %1$s</string>
+    <string name="brink_library_no_folders">ونک تام چھنہٕ کانٛہہ فولڈر</string>
+    <string name="brink_library_no_follows">کانٛہہ تہ فالو شٗو نہٕ ۔</string>
+    <string name="brink_library_no_matches">کانٛہہ تہ میچ چھنہٕ ۔</string>
+    <string name="brink_library_no_suggestions">کانٛہہ نوٚو فولڈر مشورٕ چھنہٕ</string>
+    <string name="brink_library_reorder_folders">فولڈر کر ری آرڈر</string>
+    <string name="brink_library_reorder_shows">شوز کر ری آرڈر</string>
+    <string name="brink_library_search_empty">کانٛہہ تہ فالوڈ شو یا فولڈر چھنہٕ \" %1$s \" سۭتۍ میل کھسان ۔</string>
+    <string name="brink_library_selected">منتخب ۔</string>
+    <string name="brink_library_share_shows">شییر شو</string>
+    <string name="brink_library_show_played">پلے کرنہٕ آمٕتہ شو ہاو</string>
+    <string name="brink_library_sort_by">ترتیب د ۔</string>
+    <string name="brink_library_suggestions_empty">تجاویز چھ تمہ وز ظٲہر گژھان ییٚلہ غٲر فائل شٗو چھ کنہ زمرس منٛز شٲمل آسان ۔</string>
+    <string name="brink_library_your_podcasts">تہنٛد پوڈ کاسٹ</string>
+    <string name="brink_link_accounts">ایپل تہٕ گوگل اکاؤنٹس کٔرو لنک ۔</string>
+    <string name="brink_link_already_linked">یمن منٛز أکس اکاونٹس منٛز چھ گۄڈٕ پیٚٹھٕ لائبریری لنک ۔ بیٚیہ اکاونٹ ژارنہٕ برٛونٛہہ کٔرو یہ لنک منقطع ۔</string>
+    <string name="brink_link_apple_account">ایپل اکاؤنٹ</string>
+    <string name="brink_link_apple_signed_in">ایپلس سۭتۍ کٔرو سائن ان</string>
+    <string name="brink_link_checking_apple">ایپل سائن ان کر ۔</string>
+    <string name="brink_link_disconnect">لائبریری لنک کر منقطع</string>
+    <string name="brink_link_disconnect_detail">Android تہٕ iPhone کریو تبدیلیہٕ شیئر کرن بند ۔ تہنٛد محفوظ لائبریریہٕ تہٕ بیک اپ چھ دٔستیاب ۔</string>
+    <string name="brink_link_open_iphone">اکاؤنٹس لنک ۔ پننس iPhone پٮ۪ٹھ کھولیں Brink اکاؤنٹ سیٹنگز تہٕ ژھار Android سۭتۍ مطابقت پذیری ۔</string>
+    <string name="brink_link_sign_in_both">پنن برنک لائبریری آی فونس سۭتۍ شیئر کرنہٕ خٲطرٕ کٔرو گوگل تہٕ ایپلس سۭتۍ سائن ان ۔</string>
+    <string name="brink_link_title">مطابقت پذیری iPhone</string>
+    <string name="brink_link_unavailable">Brink ہیکہ نہٕ پنن لائبریری لنک چیک کٔرتھ ۔ ییلہ توہہ آن لاین چھو تیٚلہ کر دوبارٕ کوشش ۔</string>
+    <string name="brink_link_verify_apple">چیک کٔرو ایپل سائن ان</string>
+    <string name="brink_local_network_allow">مقٲمی نیٹ ورکس تام رسٲیی دیو ۔</string>
+    <string name="brink_local_network_description">پننس Wi-Fi پیٹھ ہوسٹ کرنہٕ آمتیو Sonos سپیکرز تہٕ پوڈ کاسٹس سۭتۍ جڑو ۔</string>
+    <string name="brink_nav_inbox">ان باکس</string>
+    <string name="brink_notification_refresh_channel">پوڈ کاسٹ ریفریش</string>
+    <string name="brink_notification_refresh_progress">%1$d کا %2$d شو</string>
+    <string name="brink_notification_refreshing">ریفریشنگ پوڈ کاسٹ</string>
+    <string name="brink_notification_reminder_body">تہنٛد پوڈ کاسٹ تہٕ اپ نیکسٹ چھ تمہ وز تیار ییٚلہ تہۍ آسن ۔</string>
+    <string name="brink_notification_reminder_channel">یاد دہانہٕ بوزن ۔</string>
+    <string name="brink_notification_reminder_title">اصل بوزنک وقت ۔</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">منسوخی ۔</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink ہیکہ نہٕ کٲفی شو تلاش کٔرتھ ۔ دوبارٕ کوشش کرنہٕ خٲطرٕ کٔرو کنیکٹ ۔</string>
+    <string name="brink_onboarding_choose">اپ لوڈ کر OPML فائل</string>
+    <string name="brink_onboarding_choose_different">اکھ مختٔلف فائل کٔرو ژارن</string>
+    <string name="brink_onboarding_clear_search">تلاش کر صاف ۔</string>
+    <string name="brink_onboarding_continue_empty">پتہٕ ننہٕ بغٲر جٲری تھیو ۔</string>
+    <string name="brink_onboarding_continue_library">موجودٕ لائبریری سۭتۍ جٲری تھیو ۔</string>
+    <string name="brink_onboarding_dismiss">رد ۔</string>
+    <string name="brink_onboarding_done">کر ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔</string>
+    <string name="brink_onboarding_error">کینٛہہ گوٚو غلط ۔ دوبارٕ کوشش کر ۔</string>
+    <string name="brink_onboarding_following">پتہٕ ۔</string>
+    <string name="brink_onboarding_google">گوگلس سۭتۍ جٲری تھیو ۔</string>
+    <string name="brink_onboarding_guest">بطور مہمان جٲری تھوو ۔</string>
+    <string name="brink_onboarding_import_action">درآمد</string>
+    <string name="brink_onboarding_import_detail">پاکیٹ کاسٹس پٮ۪ٹھ کٔرو تم پوڈ کاسٹ یم توہہ گۄڈٕ پیٹھ پیچھاو ۔</string>
+    <string name="brink_onboarding_import_progress">%1$d کس %2$d چیک کر ۔</string>
+    <string name="brink_onboarding_import_skip">وونہ خٲطرٕ چھوڑو ۔</string>
+    <string name="brink_onboarding_import_summary">%1$d پتہٕ آیہٕ کرنہٕ ۔ %2$d گوڈٕ پیٹھ آیہٕ پیروی کرنہٕ ۔ %3$d دستیاب نہٕ ۔</string>
+    <string name="brink_onboarding_import_title">پنن شو لاؤ Brink</string>
+    <string name="brink_onboarding_importing">پوڈ کاسٹ درآمد کرن ۔</string>
+    <string name="brink_onboarding_intro_detail">Brink چھ تۄہہ بہتر بوزنس ، اہم لمحات نوٹن سۭتۍ بچاونس ، تہٕ پننہ دلچسپی کس بنیادس پیٹھ پتہٕ کیا گنٛدن چھ یہ دریافت کرنس منٛز مدد کران ۔</string>
+    <string name="brink_onboarding_intro_title">پوڈ کاسٹ ، تمام اکھ جایہٕ پیٹھ ۔</string>
+    <string name="brink_onboarding_no_feeds_saved">کینٛہہ پوڈ کاسٹ ہیٛکہٕ نہٕ فالو کٔرتھ ۔ دوبارٕ کوشش کٔرو یا کر باقی شو منتخب ۔</string>
+    <string name="brink_onboarding_opml_card_detail">اکھ سبسکرپشن فائل ژھار یٗس Pocket Casts پٮ۪ٹھٕ برآمد کرنہٕ آمٕژ چھ ۔</string>
+    <string name="brink_onboarding_opml_help">بہٕ کتھ کٔنۍ ہٮ۪کو اکھ OPML فائل حٲصل کٔرتھ ؟</string>
+    <string name="brink_onboarding_opml_help_footnote">اکھ OPML فائل چھ تہنٛد فالو کرنہٕ ینہٕ والٮ۪ن شوزن پٮ۪ٹھ یوان ۔ گنٛدنہٕ ینہٕ والٮ۪ن اقساطن تہٕ بوزنن والٮ۪ن پوزیشنن منٛز چھنہٕ یہ آسان ۔</string>
+    <string name="brink_onboarding_opml_help_title">اکھ OPML فائل کر ایکسپورٹ ۔</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">امپورٹ اینڈ ایکسپورٹ OPML پٮ۪ٹھ کٔرو ٹیپ ۔</string>
+    <string name="brink_onboarding_pocket_profile">کھولو Pocket Casts تہٕ کٔرو پروفائلس پٮ۪ٹھ ٹیپ ۔</string>
+    <string name="brink_onboarding_pocket_return">واپس آو Brink تہٕ اپ لوڈ OPML فائلس پٮ۪ٹھ ٹیپ کٔرو ۔</string>
+    <string name="brink_onboarding_pocket_save">سیو فائل کٔرو ژارن تہٕ تھٲوو OPML فائل پننس ڈیوائس پٮ۪ٹھ ۔</string>
+    <string name="brink_onboarding_pocket_settings">سیٹنگز گیئر پٮ۪ٹھ کٔرو ٹیپ ۔</string>
+    <string name="brink_onboarding_reading">سبسکرپشنز پرن ۔ ۔ ۔</string>
+    <string name="brink_onboarding_replay_detail">پنٕنۍ دلچسپہٕ ژھار تہٕ پتہٕ ینہٕ باپتھ ژھار نوٚو پوڈ کاسٹ ۔</string>
+    <string name="brink_onboarding_results">تلاشک نتائج</string>
+    <string name="brink_onboarding_retry">دوبارٕ کوشش کر ۔</string>
+    <string name="brink_onboarding_return_to_picks">پوڈ کاسٹ چنن پیٹھ واپس ۔</string>
+    <string name="brink_onboarding_review">سبسکرپشنن ہنٛد ریویو کٔرو</string>
+    <string name="brink_onboarding_saving">پنن انتخاب محفوظ کرن ۔ ۔ ۔</string>
+    <string name="brink_onboarding_screenshot_card_detail">پننہ Pocket Casts لائبریری ہند سکرین شاٹ پٮ۪ٹھٕ ژھار شو ۔</string>
+    <string name="brink_onboarding_screenshot_choose">سکرین شاٹ ژھار</string>
+    <string name="brink_onboarding_screenshot_choose_again">مختٔلف سکرین شاٹ ژھار</string>
+    <string name="brink_onboarding_screenshot_heading">سکرین شاٹس پٮ۪ٹھ کر درآمد</string>
+    <string name="brink_onboarding_screenshot_instructions">پننہ Pocket Casts لائبریری ہنٛد سکرین شاٹ ژھار ۔ Brink چھ شوک عنوانات وٕچھان یم یہٕ پرنتھ چھ ۔</string>
+    <string name="brink_onboarding_screenshot_no_matches">کانٛہہ تہ شو چھنہٕ مماثل ۔ پوٗرٕ شو ہنٛد ناو وٕچھنہٕ ینہٕ والٮ۪ن سکرین شاٹن ہنٛد آزمٲیو ۔</string>
+    <string name="brink_onboarding_screenshot_read_as">یتھ کٔنۍ پرن %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink ہیٚکو نہٕ یم سکرین شاٹ ؤچھتھ ۔ مختٔلف تصویرہٕ ژھار تہٕ کر دوبارٕ کوشش ۔</string>
+    <string name="brink_onboarding_screenshot_review">میچن ہنٛد ریویو کٔرو</string>
+    <string name="brink_onboarding_screenshot_review_detail">تم شو کٔرو ژارنہٕ یم توہہ پیروی کرن یژھان چھو ۔</string>
+    <string name="brink_onboarding_screenshot_scanning">پوڈ کاسٹک ناو ژھانٛڑیو ۔</string>
+    <string name="brink_onboarding_screenshot_tip_library">Pocket Casts منٛز کھولو پوڈ کاسٹ ، تھری ڈاٹ مینو پٮ۪ٹھ ٹیپ کٔرو ، پتہٕ کٔرو Layout تحت لسٹک انتخاب ۔</string>
+    <string name="brink_onboarding_screenshot_tip_names">شوک ناو تھوو پوٗرٕ پٲٹھۍ نظر ۔ توہہ ہیٚکو 10 سکرین شاٹ ژھانٛڑتھ ۔</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink چھ اتھ ڈیوائس پٮ۪ٹھ تصویرہٕ پرناوان تہٕ ڈایریکٹری تلاش خٲطرٕ چھ ممکنہ طور پٲٹھۍ شو ناو استعمال کران ۔</string>
+    <string name="brink_onboarding_screenshot_tip_review">میچن ہنٛد جٲیزٕ کٔرو تہٕ ژھانٛڑو ز پتہٕ کمہ شوس منٛز گژھن ۔</string>
+    <string name="brink_onboarding_screenshot_title">سکرین شاٹ اپ لوڈ کٔرو</string>
+    <string name="brink_onboarding_screenshot_unavailable">پوڈ کاسٹ سرچ چھ نہٕ دستیاب ۔ دوبارٕ کنیکٹ کٔرو تہٕ کر دوبارٕ کوشش ۔</string>
+    <string name="brink_onboarding_search">پوڈ کاسٹ ژھار</string>
+    <string name="brink_onboarding_search_empty">کانٛہہ تہ پوڈ کاسٹ آو نہٕ لبنہٕ ۔ بیٚیہ اکھ تلاش کر ۔</string>
+    <string name="brink_onboarding_see_all">تمام وٕچھو ۔</string>
+    <string name="brink_onboarding_setup">پنن پوڈ کاسٹ بناو</string>
+    <string name="brink_onboarding_signing_in">سائن ان کر ۔ ۔ ۔</string>
+    <string name="brink_onboarding_start">بوزن شروع کر ۔</string>
+    <string name="brink_onboarding_suggestions">پیروی کرنہٕ خٲطرٕ کٔرو پوڈ کاسٹ چنتھ</string>
+    <string name="brink_onboarding_suggestions_detail">شروع کرنہٕ خٲطرٕ کٔرو کینٛہہ شوز فالو ۔ تہنٛد فیڈ چھ تمن أنٛدۍ پٔکہ بڑان ۔</string>
+    <string name="brink_onboarding_tap_to_continue">جٲری تھاونہٕ خٲطرٕ کٔرو کتہ تہ ٹیپ ۔</string>
+    <string name="brink_onboarding_top_chart">ٹاپ ان %1$s</string>
+    <string name="brink_onboarding_topics">ژھار توہہ یس پسند چھو ۔</string>
+    <string name="brink_onboarding_topics_detail">تم موضوعات کٔرو ٹیپ یم تۄہہ ہیٛکن لگان چھ ۔ Brink توہہہ سنتھ ہیچھان ۔</string>
+    <string name="brink_open_show">اوپن شو</string>
+    <string name="brink_playback_audio">رفتار تہٕ آواز</string>
+    <string name="brink_playback_autoplay">اپ اگسٹ پتہٕ گنٛدن جٲری تھیو ۔</string>
+    <string name="brink_playback_custom_audio">رفتار تہٕ آواز بناو حسب ضرورت</string>
+    <string name="brink_playback_custom_skip">سکپ بٹن بناو حسب ضرورت</string>
+    <string name="brink_playback_defaults_summary">یہ چھ پوڈ کاسٹ کہ ذریعہٕ استعمال گژھان یم ایپ ڈیفالٹٕچ پیروی کران چھ ۔</string>
+    <string name="brink_playback_episode_boundaries">پرٛٮ۪تھ ایپیسوڈس منٛز</string>
+    <string name="brink_playback_interruptions">رکاوٹ</string>
+    <string name="brink_playback_notifications">ییٚلہ نوٹیفکیشن چھ چلاوان ۔</string>
+    <string name="brink_playback_player_display">کھلٲڑۍ ہٗک ڈسپلے</string>
+    <string name="brink_playback_podcast_scope">یہ پوڈ کاسٹ</string>
+    <string name="brink_playback_resume">رکنہٕ پتہٕ کر واپس ۔</string>
+    <string name="brink_playback_resume_help">5 منٹن یا امہ کھۄتہٕ زیادٕ وقتہٕ رکنہٕ پتہٕ کریو اکھ لۄکٹ آڈیو دوبارٕ چلاونہٕ ۔</string>
+    <string name="brink_playback_resume_rewind">دوبارٕ شروع کرنہٕ وز کر ریواینڈ ۔</string>
+    <string name="brink_playback_seconds">%1$d سیکنڈ</string>
+    <string name="brink_playback_start_resume">شروع تہٕ دوبارٕ شروع</string>
+    <string name="brink_playback_using_audio_defaults">ایپٕچ رفتار ، سائلنٹ ٹرمنگ تہٕ آواز بڑاونک استعمال کران ۔</string>
+    <string name="brink_playback_using_skip_defaults">ایپ ڈیفالٹ : بیک %1$d سیکنڈ ، فارورڈ %2$d سیکنڈ ۔</string>
+    <string name="brink_player_classic">کلاسیکی</string>
+    <string name="brink_player_classic_description">نیویگیشن بارس پٮ۪ٹھ چھ منی پلیئر تیرتھ ۔</string>
+    <string name="brink_player_episode_notes">قسط نوٹ</string>
+    <string name="brink_player_episode_video">قسط ویڈیو</string>
+    <string name="brink_player_move_earlier">برٛونٛہہ کن ہاو %1$s</string>
+    <string name="brink_player_move_later">پتہٕ ہاو %1$s</string>
+    <string name="brink_player_move_to_top_of_more">بڑاو %1$s زیادٕ کس اوپری حصس منٛز</string>
+    <string name="brink_player_position">پلے بیک پوزیشن</string>
+    <string name="brink_player_prioritize_more_actions">زیادٕ کاروٲیی کر ترجیح ۔</string>
+    <string name="brink_player_prioritize_more_actions_hint">ژھار موورس منٛز کمہ شارٹ کٹ چھ گۄڈٕ نظر یوان ۔</string>
+    <string name="brink_player_speed_description">پلے بیک سپیڈ ، %1$s بار</string>
+    <string name="brink_player_strip">پلیئر سٹرپ</string>
+    <string name="brink_player_strip_description">کمپیکٹ پورٹریٹ لے آؤٹ منٛز نیویگیشن بارس تل ڈاک کرنہٕ ۔</string>
+    <string name="brink_podcast_settings_alerts">نو ایپیسوڈ الرٹ</string>
+    <string name="brink_podcast_settings_archive_rules">کمہ قسطس چھ آرکائیو کرن</string>
+    <string name="brink_podcast_settings_archive_summary">پلے یا پرٛانہ ایپیسوڈ ہکوٚڑتھ ۔</string>
+    <string name="brink_podcast_settings_custom_list">قسطٕچ فہرست بناو حسب ضرورت</string>
+    <string name="brink_podcast_settings_display_summary">ترتیب تہٕ گروپ اقساط</string>
+    <string name="brink_podcast_settings_downloads_summary">آٹومیٹک ڈاؤن لوڈ تہٕ قسطک حد</string>
+    <string name="brink_podcast_settings_episode_list">قسطک فہرست</string>
+    <string name="brink_podcast_settings_list_defaults">ایپ ڈیفالٹ : %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">پوڈ کاسٹ شارٹ کٹ ایڈ کر</string>
+    <string name="brink_podcast_settings_pin_summary">یہ پوڈ کاسٹ کھولیں پننہ ہوم سکرین پٮ۪ٹھ ۔</string>
+    <string name="brink_podcast_settings_playback_summary">رفتار ، آواز تہٕ سکپنگ</string>
+    <string name="brink_podcast_settings_playlists_summary">یہ پوڈ کاسٹ کر سمارٹ پلے لسٹس منٛز شٲمل ۔</string>
+    <string name="brink_podcast_settings_priority">گرٕ کس بارس منٛز کٔرو ترجیح ۔</string>
+    <string name="brink_podcast_settings_queue_summary">اپ نیکسٹس منٛز کٔرو نوٚو قسط شٲمل</string>
+    <string name="brink_podcast_settings_sort_group">ترتیب تہٕ گروپنگ</string>
+    <string name="brink_podcast_settings_title">پوڈ کاسٹ سیٹنگز</string>
+    <string name="brink_preview_show">پری ویو شو</string>
+    <string name="brink_profile_choose_photo">فوٹو کٔرو ژارنہٕ</string>
+    <string name="brink_profile_edit_photo">پروفائل فوٹو کریو ترمیم</string>
+    <string name="brink_profile_listened_for">تو٘ہہ چھ سنمت ۔</string>
+    <string name="brink_profile_photo_failed">تہنٛد پروفائل فوٹو ہیکو نہٕ محفوظ کٔرتھ ۔ پننہ لائبریری پٮ۪ٹھٕ فوٹو سۭتۍ کٔرو دوبارٕ کوشش ۔</string>
+    <string name="brink_profile_photo_picker_failed">فوٹو چنن وول ہیکہ نہٕ کھولتھ ۔ دوبارٕ کوشش کر ۔</string>
+    <string name="brink_profile_remove_photo">فوٹو ہٹاو</string>
+    <string name="brink_profile_system_notifications">سسٹم نوٹیفیکیشن</string>
+    <string name="brink_profile_theme">لائٹ اینڈ ڈارک موڈ</string>
+    <string name="brink_profile_view_stats">بوزنٕکہ اعدادوشمٲعی وٗچھو</string>
+    <string name="brink_publisher_ad_skip">پبلشر نشان زد اشتہار چھوڑیں</string>
+    <string name="brink_publisher_ad_undo">اشتہار چھڑاو واپس</string>
+    <string name="brink_queue_hide_search">تلاش کر چھپ ۔</string>
+    <string name="brink_queue_history_add_missing">گمشدٕ اقساط کٔرو شٲمل</string>
+    <string name="brink_queue_history_replace">پتہٕ بدلاو ۔</string>
+    <string name="brink_queue_history_replace_description">محفوظ شدہ اقساط گژھن ویٹنگ اقساطچ جاۓ ۔ تہنٛد پلے ایپیسوڈ چھ یتیٛن چھ تیتی روزان ۔</string>
+    <string name="brink_queue_history_replace_title">پنن اگٕ لٲنہ بدلاو ؟</string>
+    <string name="brink_queue_open_inbox">ان باکس کھولیں</string>
+    <string name="brink_queue_play_time">پلے کرو ۔ %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s بائیں طرف</string>
+    <string name="brink_queue_search">پتہٕ ژھار ۔</string>
+    <string name="brink_queue_search_count">%1$d آف %2$d ایپیسوڈ میچ</string>
+    <string name="brink_queue_search_failed">اگلا ہیک نہٕ تلاش کٔرتھ</string>
+    <string name="brink_queue_search_hint">ہاو ، واقعہ ، یا نوٹ</string>
+    <string name="brink_queue_searching">پتہٕ ژھانٛڑان ۔ ۔ ۔</string>
+    <string name="brink_queue_time_known">%1$s · %2$s مشہور</string>
+    <string name="brink_queue_time_left">%1$s · %2$s بائیں طرف</string>
+    <string name="brink_search_bookmarks">بک مارکس ژھار</string>
+    <string name="brink_search_collection">اقساط ژھار</string>
+    <string name="brink_search_downloads">ڈاؤن لوڈ ژھار</string>
+    <string name="brink_search_languages">زبانہٕ ژھار</string>
+    <string name="brink_search_settings">سیٹنگہٕ ژھار</string>
+    <string name="brink_select_shown">ہاونہٕ آمت ژھار</string>
+    <string name="brink_settings_home_sections">ہوم سیکشن</string>
+    <string name="brink_settings_update_preferences">ترجیحات کر اپ ڈیٹ</string>
+    <string name="brink_show_listened">%1$s کہ %2$s ۄن ۔</string>
+    <string name="brink_show_listened_unknown_duration">%1$s سنتھ ۔</string>
+    <string name="brink_sleep_timer_notification">Brink سلیپ ٹائمر</string>
+    <string name="brink_sleep_timer_remaining">وقت چھ بقیہ ۔</string>
+    <string name="brink_stats_all_time">ہر وقت ۔</string>
+    <string name="brink_stats_load_failed">سننہٕ کہ اعدادوشمٲعات ہیکن نہٕ لوڈ گژھتھ ۔</string>
+    <string name="brink_stats_since">چونکہ %1$s</string>
+    <string name="brink_stats_this_year">یہ ؤری</string>
+    <string name="brink_strip_loading">پلے بیک لوڈ کران چھ</string>
+    <string name="brink_strip_more_actions">زیادٕ پلے بیک ایکشن</string>
+    <string name="brink_strip_open_player">اوپن پلیئر فار %1$s</string>
+    <string name="brink_strip_skip_back">بیک %1$d سیکنڈ</string>
+    <string name="brink_strip_skip_forward">فارورڈ %1$d سیکنڈ</string>
+    <string name="brink_strip_timer_off">ٹائمر آو بند کرنہٕ ۔</string>
+    <string name="brink_strip_timer_on">ٹائمر آن ۔</string>
+    <string name="brink_sync_checking">پننہ لائبریری خٲطرٕ کٔرو چیک Google Drive ۔</string>
+    <string name="brink_sync_continue_offline">ییلہٕ ہم آہنگی زیر التوا آسہ ، کریو جٲری ۔</string>
+    <string name="brink_sync_failed">گوگل سنک ہیکہ نہٕ پوٗرٕ کٔرتھ ۔ تہنٛد مقٲمی لائبریری چھ اتھ فونس پٮ۪ٹھ محفوظ کرنہٕ آمٕژ ۔</string>
+    <string name="brink_sync_no_backup">امہ گوگل اکاونٹس منٛز چھنہٕ ونک تام کانٛہہ محفوظ لائبریری ۔</string>
+    <string name="brink_sync_now">وۄنۍ کٔرو مطابقت پذیری</string>
+    <string name="brink_sync_off">گوگل لائبریری سنک چھ بند ۔</string>
+    <string name="brink_sync_reconnect">گوگل سنک دوبارٕ شروع کرنہٕ خٲطرٕ کٔرو دوبارٕ سائن ان ۔</string>
+    <string name="brink_sync_restored">لائبریری چھ بحال کرنہٕ آمت ۔ Google Drive</string>
+    <string name="brink_sync_saved">لائبریری ہم آہنگ</string>
+    <string name="brink_sync_title">گوگل لائبریری سنک</string>
+    <string name="brink_sync_waiting">تبدیلی چھ ہم آہنگی خٲطرٕ انتظار کران ۔</string>
+    <string name="brink_sync_wifi">پننہ لائبریری ہم آہنگ کرنہٕ خٲطرٕ چھ انتظار کران Wi-Fi</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 روز قبل</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">پنن اکھ مجموعہٕ ۔</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">اکھ خاموش اطلاع ییٚلہ زن Brink پوڈ کاسٹ چیک کران چھ ۔ اجازت دنہٕ خٲطرٕ چھ اطلاعٕچ ضرورت ۔</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">اکھ شو ہیٚکہ أکس فولڈر منٛز ٲستھ ۔</string>
+    <string name="brink_ui_about_4efca0" formatted="false">متعلق</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">کھلٲڑۍ سٕنٛد بقیہ وقتس منٛز پلے بیک سپیڈک حسابہٕ ۔</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">کاروٲیی</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">اکھ بک مارک کٔرو امہ کس صحیح ٹائم سٹیمپس پیٹھ واپس یا نوٹ محفوظ کرنہٕ خٲطرٕ شٲمل ۔</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">پننٮ۪ن مینو منٛزٕ کٔرو اپ نیکسٹس منٛز اقساط شٲمل ۔</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">منتخب پوڈ کاسٹو منٛزٕ کٔرو مستقبلٕچ ریلیز شٲمل ۔ موجودٕ اقساط چھ نہٕ امہ وز شٲمل کرنہٕ یوان ییٚلہ تہۍ کانٛہہ اصول چالو چھو کران ۔</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">درآمد شدٕ فایٕلہٕ کٔرو اپ نیکسٹس منٛز شٲمل</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">نو ایپیسوڈ ایڈ کر</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">پننہ لائبریری منٛز کٔرو پلے بیک کنٹرول تہٕ سٮ۪ٹھا وتھ شٲمل ۔</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">ہوم سکرینس منٛز ہاو شو ایڈ</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">اگس کس ٲخرس منٛز کٔرو شٲمل</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">پلے لسٹس منٛز کٔرو شٲمل</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">سٮ۪ٹھۍ منٛز کٔرو شٲمل</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">بقیہ وقت ایڈجسٹ کر</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">ترقی یافتہ</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24 گھنٹن پتہٕ ۔ دستی نقلہٕ ، لائکس ، بک مارکس تہٕ اپ نیکسٹ چھ تھاوان ۔</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24 گھنٹن پتہٕ ۔ اتھ منٛز چھ دستی طور ڈاؤن لوڈ ، لائیکس ، بک مارکس تہٕ ایپیسوڈ اپ نیکسٹس منٛز آسان ۔</string>
+    <string name="brink_ui_all_a52ace" formatted="false">تمام</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">تمام فالوڈ شوز</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">تمام پوڈ کاسٹ</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">آٹومیٹک آرکائیوس دیو تۄہہ پسند کرٕنہ اقساط شٲمل کرنٕچ اجازت ۔</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">پس منظر ڈاؤن لوڈ کرنٕک قواعد کر اجازت ۔</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">گۄڈٕ پیٚٹھٕ استعمال کر Brink ؟ پننہ لائبریری کر بحال ۔</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">ڈیفالٹ بدلاونہٕ وز کٔرو کسٹم ایپیسوڈ لسٹٕچ ترتیبات تہ ری سیٹ ۔</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">ہمیشہ ہاو پتہٕ سیاہ رنگن منٛز ۔</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">أکس خالی انتخابس منٛز چھ تمام فالو کرنہٕ ینہٕ وٲلۍ شو شٲمل ۔</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">اتھ فونس پٮ۪ٹھ اکھ اختیاری ریمائنڈر ؛ Android بیٹری کنٹرولن ہٕنٛد ذٔریعہٕ ہٮ۪کہ ڈلیوری منٛز تاخیر گژھتھ ۔</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">کانٛہہ تہ فولڈر</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">ایپ ۔</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">ایپ آئکن</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">ایپ زبان</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">ایپ ورژن ، ڈیوائس ، سیٹنگز تہٕ حالیہ ایپ لاگ ۔ کانٛہہ پوڈ کاسٹ یا بوزنٕچ ہسٹری ۔</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">ظاہری شکل ۔</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">کسٹم سیٹنگز بغٲر پوڈ کاسٹس پیٹھ لاگو ۔</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">آٹومیٹک ڈاؤن لوڈس پیٹھ چھ لاگو گژھان ۔</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">نو دستی ڈاؤنلوڈن پیٹھ چھ لاگو گژھان</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">میڈیا نوٹیفکیشن ، لاک اسکرین تہٕ Android Auto پیٹھ چھ لاگو گژھان ۔</string>
+    <string name="brink_ui_apply_31e392" formatted="false">لاگو کرو ۔</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">تبدیلیہٕ لاگو کر ۔</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">موجودٕ پوڈ کاسٹس پٮ۪ٹھ کٔرو درخواست</string>
+    <string name="brink_ui_archive_534112" formatted="false">آرکائیو ۔ ۔ ۔</string>
+    <string name="brink_ui_archive_66f480" formatted="false">آرکائیو</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">تمام پلے کرنہٕ آمتیٚن اقساطن ہنٛد آرکائیو کٔرو ۔</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">آرکائیو تہٕ ریٹینشن</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">آرکائیو ایپیسوڈ ؟</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">آرکائیو چھ اقساط چھپاوان تہٕ آف لائن کاپی ہٹاوان ۔ ہسٹری سننہٕ تہٕ محفوظ کرنہٕ آمت لمحات چھ روزان ۔</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">آرکائیو غیر فعال اقساط</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">آرکائیو پلےڈ ایپیسوڈ</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">آرکائیو کرنہٕ آمٕتہ اقساط چھ تہنٛدس فیڈ پٮ۪ٹھٕ چھپاونہٕ یوان ۔ آف لائن کاپی تہٕ زیر التوا قطار منٛز دٲخل گژھن چھ ہٹاونہٕ یوان ؛ ہسٹری ، لائیکس تہٕ بک مارکس چھ ونتھ روزان ۔</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">پلے ایپیسوڈ چھ آرکائیو کران تہٕ بیاکھ پلے کران ۔</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">حسب ضرورت آرڈر ترتیب د ۔</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">فن تعمیر اور پلے بیک کنٹرول</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">لاک سکرینس پیٹھ فن پارہ</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">اکھ ایپیسوڈ چلاونہٕ برٛونٛہہ کٔرو پرژھ یس نہٕ ڈاؤن لوڈ چھ ۔</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">اتھ فونس پٮ۪ٹھ چھ آڈیو تہٕ ویڈیو کلپس بناونہٕ یوان تہٕ اتھ منٛز ہاونہٕ ینہٕ والٮ۪ن اقساطن خٲطرٕ ہیٚکہ اکھ لمحہٕ لگتھ ۔</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">آڈیو اثرات</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">ٲخٕری پانژن سیکنڈن دوران چھ آڈیو ہلکہٕ پٲٹھۍ ژلتھ گژھان ۔</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">آٹو ایڈ حد</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">آٹو آرکائیو</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">آٹو ڈاؤن لوڈ</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">آٹومیٹک آرکائیو چھ موجودٕ ایپیسوڈ ، اپ نیکسٹ تہٕ بک مارکس تھاوان ۔ بحال شدہ ایپیسوڈ چھ ایپیسوڈ کس حدس نش محفوظ ۔</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">آٹومیٹک بیک اپ چھ اکھ غٲر میٹر کنکشن استعمال کران ۔</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">خودکار بیک اپ روز رکتھ ۔ تہنٛد موجودٕ کلاؤڈ بیک اپ تہٕ مقٲمی لائبریری روزٕ تھاونہٕ ۔</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">فی شو آٹومیٹک ڈاؤن لوڈ حد</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">آٹومیٹک ڈاؤن لوڈ</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">صرف چھ آٹومیٹک ڈاؤن لوڈ Wi-Fi</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">اتھ فونس پٮ۪ٹھ رکٮ۪و آٹومیٹک ڈرائیو بیک اپ ۔ تٗہنز لائبریری یتیٚیہ تہٕ تٗہنز بیک اپ چھ Google Drive منٛز تھاونہٕ آمٕتہ ۔</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">آٹومیٹک پلے لسٹ ڈاؤن لوڈ</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">خودکار کیو سیٹنگز ہیکن نہٕ لوڈ گژھتھ ۔</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">آٹومیٹک قواعد چھ موجودٕ ایپیسوڈ ، اپ نیکسٹ تہٕ بک مارکس تھاوان ۔ پسند کرنہٕ آمٕتۍ ایپیسوڈ چھ یوان تھونہٕ یوٚتام نہٕ ہیرٕ فعال کرنہٕ ۔ ان آرکائیونگ چھ دوبارٕ ڈاؤن لوڈ کرنہٕ بغٲر مرئیت بحال کران ۔</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">آٹومیٹک اپ اگلا</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">آٹومیٹک اپ نیکسٹ پوڈ کاسٹ</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">خودکار کٲم چھ کٲفی بیٹری تہٕ سٹوریجک انتظار کران ۔ Android ہیکہ اتھ منٛز تاخیر کٔرتھ ۔ سٹریمنگ کیش چھ عارضی ؛ محفوظ کرنہٕ آمٕتۍ آف لائن کاپی خٲطرٕہ کٔرو ڈاؤن لوڈ استعمال ۔</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">پوڈ کاسٹک اکھ قسط چلاونہٕ وز کٔرو خودکار طور پالو ۔</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">آٹو پلے</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">توہہہ فالو کرن وٲلۍ شوو٘ سٕتہ دستیاب ریلیز ۔</string>
+    <string name="brink_ui_back_76900f" formatted="false">واپس ۔</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">کھلٲڑۍ کن واپس ۔</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">پلے لسٹس پیٹھ واپس ۔</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">واپس کیو ہسٹری منز</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">سیٹنگس پیٹھ واپس ۔</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">سیٹنگس پیٹھ واپس ۔</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">استقبال خٲطرٕ واپس ۔</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">خودکار طور بیک اپ</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">وۄنۍ کر بیک اپ ۔</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">بیجز</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">بسترک وقت ۔</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">ییٚلہ تٗہنز لائبریری لوڈ یا بحال چھےٚ گژھان ، سوٚنہٕ وقتٕک کنٹروٕل چھ نہٕ دستیاب ۔</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">تصدیق آواز کر بک مارک ۔</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">بک مارک نوٹ</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">بک مارک</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink چھ پرٛٮ۪تھ محفوظ شدہ ایپیسوڈ دوبارٕ نٔیس جایہ پٮ۪ٹھ ڈاؤن لوڈ کران تہٕ پرٛانہ کاپی ہٹاوان ۔ ایپسوڈ چھ تمہ وز تام جٲری گژھان یوٚتام نہٕ تہنز نو کاپی ختم گژھ ۔</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">اینڈرائڈ خٲطرٕ کٔرو برنک</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink چھنہٕ کانٛہہ اکاؤنٹ ، اشتہار ، تجزیات یا ٹریکنگ ۔ تہنٛد لائبریری ، ہارننگ ہسٹری تہٕ اعدادوشمار چھ اتھ فونس پٮ۪ٹھ روزان ۔</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink چھ سیاہ ، سفید تہٕ سرمئی رنگک روزان ؛ آرٹ ورک چھ رنگ فراہم کران ۔</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">ویب سائٹ Brink</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">سٹریمنگ دوران کریو پوٗرٕ ایپیسوڈ کیش</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">منسوخی ۔</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">قسط کریو منسوخ</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">عنوان ( اختیاری )</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">کارڈ تہٕ ویڈیو فارمیٹ</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">کارڈ ، QR یا کلپ</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">ٹائمر بدلاو</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">تبدیلیہٕ چھ اتھ پوڈ کاسٹس پٮ۪ٹھ لاگو گژھان ۔</string>
+    <string name="brink_ui_chapters_983137" formatted="false">بابن</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">الرٹ ، آٹومیٹک اپ نیکسٹ تہٕ ڈاؤن لوڈ خٲطرٕ کٔرو نوٚو اقساط چیک ۔ شو کھولنہٕ سۭتۍ چھ یہ ہمیشہٕ ریفریش گژھان ۔</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">اکھ Brink Android بیک اپ ژھار</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">لائبریری منٛز کٔرو اکھ مجموعہٕ ژارنہٕ ۔</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">اکھ نوٚو دورٕ یا ختم گژھنک انتخاب کٔرو ۔</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">اکھ پری سیٹ کٔرو یا کسٹم کاؤنٹ ڈاؤن سیٹ کٔرو ۔</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">فولڈر ژھار</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">ژھار ز بسترک وقت کتھ کٔنۍ چھ دوبارٕ شروع گژھان ۔</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">ژارنہ ز کھلٲڑۍ کتھ حدس تام چھ پتھ تہٕ برٛونٛہہ کن ژلان ۔</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">امہ پوڈ کاسٹ باپتھ کٔرو وقفہٕ ژارن</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">OPML فائل کٔرو منتخب ۔</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">پوڈ کاسٹ کر ژھانڈ ۔</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">شارٹ کٹ تہٕ تہنٛد آرڈر کٔرو ژارن ۔ باقی چھ مورس تحت روزان ۔</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">شو کٔرو ژارنہٕ</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">شو کٔرو تہنٛز شو سیٹنگہٕ منٛز شو منتخب ۔ موجودٕ ڈاؤن لوڈ چھ تمہ وز تھاونہٕ یوان ییٚلہ یہ حد بدلان چھ ۔</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">مین رو بٹن ژھار تہٕ گوڑنک کیو سوائپ کر ۔ واضح پلے تہٕ کیو ایکشن چھ مورس منٛز روزان ۔</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">اینڈرایڈ سیٹنگزس منٛز کٔرو نوٚو قسطٕچ آواز تہٕ وائبریشن ژارن ۔</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">دریافت ذٲتی بناونہٕ خٲطرٕ کٔرو موضوعات ژارنہٕ ۔</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">100 پوڈ کاسٹ ژھار ۔ وصول کنندگان ہٮ۪کن یہ OPML فائل امپورٹ کٔرتھ ۔ اتھ منٛز چھ فیڈ لنک تہٕ چھنہٕ کانٛہہ تہ بوزنٕچ ہسٹری ۔</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">نو ایپیسوڈ نوٹیفیکیشنن پٮ۪ٹھ کٔرو ترٛیٚن بٹنن تام ژارن ۔</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">ژھار یتھ پوڈ کاسٹ پٮ۪ٹھ مستقبلس منٛز ریلیز کتہ چھ گژھان ۔</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">ژھار امہ شوہ منٛز کمہ سمارٹ پلے لسٹس منٛز اقساط شٲمل چھ ۔</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">پلے کرنہٕ آمٕتہ آٹومیٹک ڈاؤن لوڈ کر صاف ۔</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">صاف کر ۔</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">سٲری کر صاف ۔</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">آرٹ ورک کیش کر صاف</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">بک مارک تلاش کر صاف</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">تاریخ صاف کر ۔</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">قۭمتٕچ ہسٹری کر صاف ۔</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">کیو ہسٹری صاف کر ؟</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">حالیہ تلاشن کر صاف ؟</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">تلاش کر صاف ۔</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">سٹریمنگ کیش کر صاف</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">ٹرانسکرپٹ تلاش کر صاف</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">اگلا کر صاف ۔</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">پتہٕ کر صاف ؟</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">بک مارکس کر بنٛد</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">کھلٲڑۍ کر بنٛد ۔</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">تلاش کر بنٛد ۔</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">انتخاب کر بنٛد ۔</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">ہاو بک مارکس بند کر</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">رنگ ۔</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">کمپیکٹ پلیئر ویجیٹ</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">کنیکٹ کر Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">جٲری تھیو ۔</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">بوزن جٲری تھیو ۔</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">پنن موجودٕ واقعہ جٲری تھوو ۔</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">مسلسل پلے بیک</string>
+    <string name="brink_ui_create_475949" formatted="false">بناو ۔</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">گۄڈٕ بناو لائبریری منٛز اکھ فولڈر ۔</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">گۄڈٕ بناو لائبریری منٛز دستی پلے لسٹ ۔</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">بناو تہٕ ایڈ کر</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">کلپ بناو</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">موجودٕ باب</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">موجودٕ قسط</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">موجودٕ ٹائمر</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">کسٹم میڈیا ایکشن</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">کسٹم آرڈر</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">کسٹم پلے بیک</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">حسب ضرورت چھٹتھ وقفہٕ</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">روزٕ سننک یاد دہانی</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">تبدیلیہٕ پتہٕ تقریبا 15 منٹ ، تہٕ یومیہ ، ییلہٕ Android پس منظرچ کٲمچ اجازت چھ دیوان ۔</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">پتہٕ کر ڈارک اپ ۔</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">ڈیٹا استعمال</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">ڈاؤن لوڈ کر سننٕچ حالتٕ سۭتۍ ڈیلیٹ ۔</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">یم ڈاؤن لوڈ چھ تم کر مٹا ۔</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">ہٹاو ۔</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">گنٛدنہٕ پتہٕ کریو فائلہٕ ڈیلیٹ ۔</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">فولڈر کر ہٹ ۔</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">یہ فائل کریو ہٹ ؟</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">ڈیوائس زبان</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">کنیکٹ کر منقطع ۔</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">کنیکٹ کر منقطع Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">کنیکٹ کریو منقطع Google Drive ؟</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">علاقہٕ ژھٲڑو تہٕ ژھار</string>
+    <string name="brink_ui_display_34e108" formatted="false">ڈسپلے</string>
+    <string name="brink_ui_done_11a676" formatted="false">کر ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔ ۔</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">تمام ڈاؤن لوڈ کر ۔</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">ڈاؤن لوڈ کر ۔</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">پتہٕ ینہٕ وز کٔرو نوٚو ایپیسوڈ ڈاؤن لوڈ ۔</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">ڈاؤن لوڈ کرنٕچ حد</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">نو ایپیسوڈ کر ڈاؤن لوڈ</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">وۄنۍ کر ڈاؤن لوڈ · کر موبائل ڈیٹا اجازت ۔</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">پلے لسٹہٕ کر خود بخود ڈاؤن لوڈ ۔</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">پوڈ کاسٹ تہٕ ایپیسوڈ آرٹ ورک کر دوبارٕ ڈاؤن لوڈ ۔</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">اگہٕ کر خود بخود ڈاؤن لوڈ ۔</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">پتہٕ کٔرو ڈاؤن لوڈ ۔</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">پتہٕ ینہٕ وز کٔرو ڈاؤن لوڈ ۔</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">ڈاؤن لوڈ کرن</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">موبائل ڈیٹاہس پٮ۪ٹھ کر ڈاؤن لوڈ</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">شارٹ کٹ کر ڈاؤن لوڈ</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">دورانیہ</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">دورانیک آرڈر چھ گۄڈٕ پیٹھٕ بوزن وٲل وقتک حساب تھاوان ۔</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">ناو کریو ترمیم</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">پلے بیک کریو ختم</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">اقساط عمل</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">قسط تہٕ بابک اختتام</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">قسطک تفصیل</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">قسطچ حد</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">قسطک لنک</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">اقساط فہرست</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">قسط نوٹ</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">قسطٕک نوٹ ہیکن نہٕ لوڈ کٔرتھ ۔ تہنٛد محفوظ لائبریری چھ تبدیل نہٕ گومت ۔</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">قسط رو بٹن</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">قسط دستیاب نہٕ</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">اتھ لائبریری منٛز چھنہٕ قسط دستیاب ۔ تہنٛد ٹائم سٹیمپ تہٕ نوٹ چھ تھاونہٕ یوان ۔</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">اقساط</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">تمام پوڈ کاسٹن ہنٛد اقساط</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">ییٚلہ تہنٛز لائبریری بدلاونہٕ چھےٚ یوان ، تم چھ خود بخود قسط اپ ڈیٹ کران ۔</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">ییٚلہ تہۍ کانٛہہ واقعہ ژھانٛڑو تیٚلہ کٔرو کھلٲڑۍ بڑاو ۔</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">برآمد تہٕ بیک اپ</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">بیک اپ فائل کر ایکسپورٹ</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">تبصرٕ</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">انتخاب ، پلے بیک تہٕ محفوظ کرنہٕ آمٕتہ لمحات کر محسوس ۔</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">فائل چیک</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">پتہٕ ینہٕ وول پوڈ کاسٹ ژھار</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">مکمل فائلہٕ ژھار تہٕ آف لائن لنکس بحال کٔرو</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">ٹرانسکرپٹ منٛز ژھار</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">پوڈ کاسٹ ژھار</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">مکمل پوڈ کاسٹ فائلہٕ ژھانڈان تہٕ چھ تہند آف لائن لنک بحال کران ۔ آڈیو چھ اتھ ڈیوائس پیٹھ تھاونہٕ یوان ۔ کنہہ تہٕ چھ نہٕ ڈاؤن لوڈ یا حذف کرنہٕ یوان ۔</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">یہ ایپیسوڈ کریو ختم تہٕ اگلا اپ نیکسٹ منٛز چلاو ۔</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">ڈاؤن لوڈ کر ٹھیک</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">فولڈر ناو</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">فولڈر</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">پیروی کرو ۔</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">پننس ان باکسس منٛز امہ چہ ریلیزہٕ وٕچھنہٕ خٲطرٕ کٔرو پوڈ کاسٹٕچ پیروی ۔</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">اتھ فولڈرس منٛز شٲمل کرنہٕ خٲطرٕ کٔرو شوٕچ پیروی ۔</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">اکھ RSS فیڈ کٔرو فالو ۔</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">ایکسپورٹڈ سبسکرپشن فایلس منٛز کٔرو پرٛٮ۪تھ پوڈ کاسٹ فالو ۔</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">پلے بیک کٔرو فالو</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">توہہ پلے کرن وٲلۍ شو کٔرو فالو ۔</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">فالو کرنہٕ آمٕتہ شو ، لائیکس ، اپ نیکسٹ ، پلے لسٹ ، بک مارکس ، بوزنٕچ پیش رفت ، پروفائل ، تہٕ ترجیحات ۔ آڈیو ڈاؤن لوڈ تہٕ درآمد کرنہٕ آمٕتہ آڈیو فائل چھ تہنٛدس فونس پٮ۪ٹھ روزان ۔ بیک اپ چھ تہنٛدس Google Drive نجی ایپ ڈیٹا ؛ تم چھنہٕ آئی کلاؤڈس سۭتۍ مطابقت تھاوان یا آلاتاتن درمیان تبدیلین ضم کران ۔</string>
+    <string name="brink_ui_following_344b42" formatted="false">پتہٕ ۔</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">یہ شو ییٚلہ کانٛہہ ایپیسوڈ جٲری کر تیٚلہ کٔرو الرٹ ۔</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">شوس منٛز ورو ۔</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive بیک اپ تہٕ پورٹیبل ریکوری فائلہٕ</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">گروپ اقساط</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">گروپ چھ غٲر فائل شٗہراوان یس أکس زمرس منٛز شٲمل چھ ۔ یوٚتام نہٕ تہۍ فولڈر بناوو ، چھنہٕ کانٛہہ تہ بدلاوان ۔</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">گائیڈ تہٕ رٲبطٕچ تفصیلات</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">ہیپٹک فیڈ بیک</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">پریشان ؟</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">ہیڈ فون کنٹرول</string>
+    <string name="brink_ui_help_b79cac" formatted="false">مدد ۔</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">ویب سایٹہ پیٹھ مدد</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">رکنہٕ وز ہٲکھڈ نوٹیفیکیشن</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">منتخب اقساط ہاو ، تہنٛز آف لائن کاپیہٕ ہٹاو تہٕ اپ نیکسٹ پٮ۪ٹھٕ ہٹاو ۔ موجودٕ اقساط چھ تھاونہٕ آمت ۔ پسند ، بک مارک تہٕ بوزنٕچ ہسٹری چھ روزان محفوظ ۔ انارچائیونگ چھنہٕ بیٚیہ ڈاؤن لوڈ کران ۔</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">یہ واقعہ ہکو٘و چھپاو تہٕ یہ ڈاؤن لوڈ کراو ہٹاو تہٕ اپ نیکسٹ انٹری تام لاگو ۔ بوزنٕچ حالت ، لائیکس تہٕ بک مارکس چھ محفوظ ۔ موجودٕ واقعہ چھ تھاونہٕ یوان ۔</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">یہ واقعہ چھپاو ، امیک آف لائن کاپی ہٹاو تہٕ اپ نیکسٹ پٮ۪ٹھٕ ہٹاو ۔ موجودٕ واقعہ چھ تھاونہٕ آمت ۔ پسند ، بک مارکس تہٕ بوزنٕچ ہسٹری چھ روزان محفوظ ۔</string>
+    <string name="brink_ui_history_0e7696" formatted="false">تٲریخہ</string>
+    <string name="brink_ui_home_3a7869" formatted="false">گھرٕ ۔</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">ہوم سکرین</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">برینک کتھ کٔنۍ چھ تہنٛد زانٛکٲری ہینڈل کران ۔</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">درآمد</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">آڈیو امپورٹ کر</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">بیٚیہ ایپ پٮ۪ٹھٕ کر امپورٹ</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">درآمد OPML فائل</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">أکس لنک پٮ۪ٹھ کر درآمد OPML</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">پوڈ کاسٹ لسٹہٕ کر درآمد</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">پوڈ کاسٹ درآمد کر</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">پیش رفت ۔</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">آرکائیو کرنہٕ آمٕتہ اقساط شٲمل کٔرو</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">پرٛٮ۪تھ شو کس قسط کس فہرستس منٛز کٔرو ڈیفالٹ پٲٹھۍ آرکائیوڈ قسط شٲمل ۔</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">پسند کرنہٕ ینہٕ وٲلہ اقساط شٲمل کٔرو</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">شو کہ اقساط براؤز کرنہٕ وز کریو ادا کرنہٕ آمٕتہ اقساط شٲمل ۔ Android Auto یا آٹوموٹو</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">ڈیفالٹ ترتیب تہٕ گروپنگ کر وراثتس منٛز حٲصل ۔</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">ذہین پلے بیک دوبارہ شروع</string>
+    <string name="brink_ui_interests_756aae" formatted="false">دلچسپی ۔</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">تعارف ، آؤٹرو تہٕ ریزیومے</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">موجودٕ ایپیسوڈٕچ کاپی تھٲیو تہٕ اپ نیکسٹ پلے لسٹ کس طورس پیٹھ ۔ اپ نیکسٹ چھنہٕ پانس منٛز تبدیل گژھان ۔</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">اکھ فائل کاپی تھٲیو ۔</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">تازہ ترین اقساط تھیو ۔</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">سکرین تھوو جگا ۔</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">یہ واقعہ سننہٕ باپتھ تھٲیو پوزیشن ۔</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">یہ لمحہٕ تھوو برقرار ۔</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">پنن لائبریری تھیو پننس سۭتۍ ۔</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">ٲخر کار آو 30 دۄہن کٲم کرنہٕ ۔</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">آخری کامیاب بیک اپ</string>
+    <string name="brink_ui_layout_a51190" formatted="false">ترتیب</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">گوگل پلے پٮ۪ٹھ چھو اکھ ریویو ۔</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">یہ واقعہ کر کٲنٛسہ سکین ۔</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">لائبریری بیک اپ</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">لائبریری ۔</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">اوپن سورس سافٹ ویئر خٲطرٕ چھ لائسنس تہٕ نوٹس Brink منٛز شٲمل ۔ شٲمل سورس فائلہٕ چھ درج ذیل ۔</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">لائسنس تہٕ ماخذک اعتراف</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">یتھ کٔنۍ چھ منتخب کرنہٕ آمت ۔</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">صرف چھ پسند کرنہٕ آمٕتۍ اقساط</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">فی شو حد</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">ناوٕ کٔرو فہرستس منٛز شٲمل</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">کینٛہہ قسطہٕ بوٚن تہٕ تہنٛد ٹاپ شوز گژھ یتیہٕ ظٲہر ۔</string>
+    <string name="brink_ui_listened_320591" formatted="false">سنن ۔</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">یاد دٲری وقت سنن</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">بوزنک وقتس منٛز چھ فونٕچ بوزنچ ہسٹری شٲمل ۔ بچاوک وقت چھ اعدادوشمار شروع گژھنہٕ پتہٕ شمار یوان کرنہٕ ۔ اعدادوشمار چھنہٕ بیک اپک حصہٕ ۔</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">کل بوزن ، وقت بچاو تہٕ تہنٛز سالانہٕ ریکیپ چھ صفرٕ پیٹھہٕ دوبارٕ شروع گژھان ۔ تٲریخ چھ یوان سننہٕ ۔</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">زیادٕ پوڈ کاسٹ کر لوڈ ۔</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">چیپٹر لوڈ کرن ۔ ۔ ۔</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">پبلشر ٹرانسکرپٹ لوڈ کران ۔ ۔ ۔</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">دستی طور پلے لسٹ بناو ، یا اکھ تازہ ترین تھاونہٕ خٲطرٕ قواعد استعمال کٔرو ۔</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">خاموش آواز کر بوزن آسان ۔</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">خاموش آواز بناو سننس منٛز سہل ۔</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">ڈاؤن لوڈ کر انتظام</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">دستی صفائی</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">دستی طور ڈاؤن لوڈ کرنہٕ خٲطرٕ چھ ہیرٕ پٮ۪ٹھ موبائل ڈیٹا سیٹنگ استعمال کران ۔</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">دستی طور ڈاؤن لوڈ کرنہٕ چھ سٹوریج تہٕ ڈیٹا استعمالس منٛز موبائل ڈیٹا سیٹنگ استعمال کران ۔</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">یتھ کٔنۍ گنٛدنہٕ چھ یوان چھ نشان لگاو ۔</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">مارک اوس چلاونہٕ آمت ۔</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">نشان لگاو نہٕ چلاونہٕ آمت</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">میکس منٹ</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">میڈیا ایکشن آرڈر</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">منٹس منٹس</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">مزید کاروٲیی</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">مزید</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">قسطٕچ زانٛکٲری خٲطرٕ چھ زیادٕ جاے ۔</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">زیادٕ تر پوڈ کاسٹ ایپس ہٮ۪کن اکھ OPML فائل ایکسپورٹ کٔرتھ یمن منٛز تم شو شٲمل چھ یم تہۍ فالو کران چھو ۔ Brink چھ اتھ منٛز پرٛٮ۪تھ شو پتہٕ یوان ۔</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">منتقل کر ۔</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">برٛونٛہہ کن ہاو</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">موجودٕ ڈاؤن لوڈ کر منتقل</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">پتہٕ ہاو ۔</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">حرکت چھ بالہٕ یا بۄن ظٲہر گژھان ۔ نو شو چھ ٲخرس منٛز شٲمل گژھان ۔</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">شو ییتہٕ منتقل کرنہٕ سۭتۍ چھ یہ امہ کس پتمس فولڈر پٮ۪ٹھ ہٹان ۔</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">ناو :</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">اصلی مواد 3 اظہار 0 . 1 . 0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">نو ایپیسوڈ ایکشن</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">نو اقساط</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">نوٚو فولڈر</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">نو پلے لسٹ</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">نو ریلیز</string>
+    <string name="brink_ui_newer_718c45" formatted="false">نوٚو ۔</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">نوٚو درآمدی آڈیو چھ تہنٛدس لٲنہ کس ٲخرس منٛز شٲمل گژھان ۔</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">خبر تہٕ مدد</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">بیاکھ بٹن</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">بیاکھ قسط</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">کانٛہہ باب چھنہٕ فراہم کرنہٕ آمت ۔</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">کانٛہہ تہ قسط چھنہٕ میلان ۔</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">کانٛہہ تہ مماثل بک مارکس نہٕ</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">کانٛہہ تہ مماثل متن چھنہٕ ۔</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">کانٛہہ تہ پبلشر ٹرانسکرپٹ چھنہٕ ۔</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">کانٛہہ تہ لٲنہ بدلاؤ چھنہٕ ونک تام محفوظ کرنہٕ آمت ۔</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">کانٛہہ تہ پرن وٲلہ نقل چھنہٕ ۔</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">کانٛہہ نٔتیٖجہٕ چھنہٕ ۔</string>
+    <string name="brink_ui_none_dc937b" formatted="false">کانٛہہ تہ نہٕ ۔</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">وۄنۍ چھنہٕ ۔</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">وونہ تہ چھنہٕ کانٛہہ تہ</string>
+    <string name="brink_ui_notifications_788011" formatted="false">اطلاع ۔</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">اطلاع تہٕ میڈیا کنٹرول</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">وۄنۍ چھ گنٛدان ۔</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">بوزنک ۔</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">تۄہہ پسند آیہ کرنہٕ وٲلۍ اقساط چھ آف ڈاؤن لوڈ کران ۔</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">آف لائن بوزن</string>
+    <string name="brink_ui_older_03281c" formatted="false">پرٲنۍ ۔</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">آن لائن نتائج دستیاب نہٕ ۔</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">صرف چھ Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">صرف چھ محفوظ شٹ اپ کران ؛ تہنٛد موجودٕ قۭنہ روز تبدیل نہ گژھن وول ۔</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">صرف چارج کرنہٕ وز ۔</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">اتھ ڈیوائس پٮ۪ٹھ ہاو محفوظ کردٕ ایپیسوڈ کھول ۔</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">لائبریری کھولیں ۔</string>
+    <string name="brink_ui_open_player" formatted="false">کھلاؤ کھلٲڑۍ</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">پلے بیک شروع گژھنہٕ وز کھولیں کھلٲڑۍ</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">اوپن سورس لائسنس</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">اگلا کھولیں</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">افتتاحی قسط ۔</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">اتھ وقتس منز چھ کھلان Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">اختیاری ۔ Brink چھنہٕ کانٛہہ سرور : تہنٛد اکاونٹ چھ اتھ فونس پٮ۪ٹھ روزان ، تہٕ بیک اپ چھ صرف تہنٛد ڈرائیو کس أکس ذٲتی فولڈر منٛز گژھان ۔</string>
+    <string name="brink_ui_order_6be090" formatted="false">آرڈر ۔</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">اکھ ویب ایڈریس لگاو یس اکھ OPML فائل چھ فراہم کران ۔</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">رکاو ۔</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">دوبارٕ کریو ذٲتی ۔</string>
+    <string name="brink_ui_play_436e61" formatted="false">گنٛدو ۔</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">ہیڈ فونک بک مارک محفوظ گژھنہٕ وز چلاو اکھ لۄکٹ ٹون ۔</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">ایپیسوڈ چلاو</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">ٲخٕری پلے کر ۔</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">نوٚو پلے کر</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">پتہٕ کھیلو ۔</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">نوٹیفیکیشن چلاو</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">ٹیپ پٮ۪ٹھ پلے اپ نیکسٹ</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">ویڈیو چلاو بطور آڈیو</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">پلے بیک</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">پلے بیک بدلاونہٕ ۔ یم عمل کر دوبارٕ کھولنہٕٕچ کوشش ۔</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">پلے بیک ، ڈاؤن لوڈ تہٕ ترجیحات</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">پلے بیک مسائل</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">پلے بیک سیٹنگز چھ نہٕ دستیاب ییٚلہ تٗہنز لائبریری لوڈ یا بحال چھےٚ گژھان ۔</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">پلے بیک سیٹنگز</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">پلے بیک سپیڈ</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">یہ ٹائمر ختم گژھنہٕ پتہٕ چھ پلے بیک خود بخود رکان ۔</string>
+    <string name="brink_ui_played_900b1e" formatted="false">گنٛدن ۔</string>
+    <string name="brink_ui_player_64aee8" formatted="false">کھلٲڑۍ ۔</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">کھلٲڑۍ شارٹ کٹ</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">پلے لسٹک ناو</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">پلے لسٹ</string>
+    <string name="brink_ui_podcast_show" formatted="false">پوڈ کاسٹ شو</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">یہ پوڈ کاسٹ کر ہوم کیروزلس منٛز ترجیح ۔</string>
+    <string name="brink_ui_preview_324b13" formatted="false">پیش نظارہ</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">ہیڈ فون ، گاڑۍ تہٕ Bluetooth ڈیوائسز پیٹھ پتمہٕ تہٕ ینہٕ والن بٹن</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">پتمہٕ تہٕ ینہٕ والن کمانڈن چھ پرٛٮ۪تھ پوڈ کاسٹس پٮ۪ٹھ لاگو گژھان ، بشمول Bluetooth ڈیوائسز ۔</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">پٔتمہ بٹن</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">درستگی تلاش کرنس کر ترجیح ۔</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">ترجیحی شو</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">راز دٲری</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">پرائیویسی پالیسی</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">پروفائل</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">پبلشر لنک تہٕ اکھ Brink لنک</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">پبلشر نیٹ ورک</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">کوڈ QR</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">تٲریخہ منز چھ کٕنہ</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">قۭنہ ہنز ہسٹری ہیکہ نہٕ لوڈ گژھتھ ۔ تہنٛد موجودٕ قۭنہ چھ تبدیل نہ گومت ۔</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">قۭمتک آرڈر ۔</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">شرح Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">حالٕے بدلاونہٕ آمت ۔</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">حالٕے تلاش کرنہٕ آمت ۔</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">امہ شو کہ طرفہٕ چھ تجویز کرنہٕ آمت ۔</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">بوزنٕکہ تفصیلی اعدادوشمار کٔرو رکارڈ ۔</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">ریکارڈنگ</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">پٔتمہ لائبریری واپس لاؤ</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">ریفریش کر ۔</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">تمام آرٹ ورک کر ریفریش ۔</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">وۄنۍ کر ریفریش ۔</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">پس منظرس منٛز کر پوڈ کاسٹ ریفریش ۔</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">شو کر ریفریش ۔</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">شو کر ریفریش ۔</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">محفوظ کرنہٕ آمتیٚن Brink لائبریریٚن خٲطرٕ کٔرو یہ اکاونٹ چیک کرنہٕ باپتھ ریفریش ۔</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">یاد دٲری وقت</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">ڈاؤن لوڈ کر ہٹاو</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">ڈاؤن لوڈ کر ہٹ ۔</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">پرٮ۪تھ وٮ۪ٹنگ ایپیسوڈ ہٹاؤ ۔ پلےنٛگ ایپیسوڈ چھ روزان ، تہٕ قۭنہ منٛز روزنٕچ تٲریخ چھےٚ اکھ کاپی تھاوان ۔</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">اگس پٮ۪ٹھ ہٹاو</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">امپورٹڈ آڈیو ہٹاؤ ییلہٕ یہ ٲخٕرس تام چلاونہٕ آو ۔</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">منتخب ڈاؤن لوڈ ہٹاو ؟</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">پلے بیک رکنہٕ وز ہٹاو میڈیا نوٹیفکیشن</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">فائلک ناو بدلاو</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">پلے لسٹک ناو بدلاو</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">موجودٕ قسط تہٕ پلے بیک حالت برقرار تھوتھ چھ اقساطک انتظار کرنک آرڈر دوان ۔ برابر یا نامعلوم اقدار چھ پننین قطارن ہنٛد ترتیب تھاوان ۔</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">ویلکم تہٕ ٹیٚمپک سیٹ اپ کر دہراونہٕ ۔</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">پتہٕ بدلاو ؟</string>
+    <string name="brink_ui_reset_daee76" formatted="false">ری سیٹ کر ۔</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">بوزنٕکہ اعدادوشمٲصرٕ کر ری سیٹ ؟</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">ڈیفالٹس منٛز کر ری سیٹ</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">متبادل کر دوبارٕ شروع</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">پٔتمہ ٹائمر کر دوبارٕ شروع</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">لائبریری بیک اپ کر بحال ۔</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">بیک اپ فائل کر بحال ۔</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">ڈرائیو پٮ۪ٹھٕ کر بحال ۔</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">لائبریری بحال کر</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">قۭمت رٮ۪ست کر</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">پننہ لائبریری کر بحال ۔</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">پنن لائبریری بحال کرن ۔</string>
+    <string name="brink_ui_resume_listening" formatted="false">بوزن کر دوبارٕ شروع ۔</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">بوزنک شارٹ کٹ کر دوبارٕ شروع ۔</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">ری ونڈ کر دوبارٕ شروع</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">برقرار تھونہٕ</string>
+    <string name="brink_ui_retry_942087" formatted="false">دوبارٕ کوشش کر ۔</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">ایپیسوڈٕچ تفصیلات کٔرو دوبارٕ آزمٲئش ۔</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">اقساط لوڈنگ کرنک کٔرو دوبارٕ کوشش</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">آن لاین تلاش کر دوبارٕ کوشش ۔</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">پلے بیک دوبارٕ آزمٲیو ۔</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">5 منٹن ہنٛد رکنہٕ پتہٕ کر 10 سیکنڈ ، اکس گھنٹس پتہٕ 15 تہٕ أکس دۄہ پتہٕ 30 ریواینڈ ۔</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">30 سیکنٛڈ کھۄتہٕ زیٛادٕ وقفہٕ پتہٕ کٔرو 5 سیکنٛڈ ریواینڈ ۔</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS خوراک</string>
+    <string name="brink_ui_save_1509f5" formatted="false">محفوظ کر ۔</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">اکھ کاپی محفوظ کر ۔</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">پلے لسٹہٕ پٲٹھۍ کر محفوظ ۔</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">نوٚو ڈاؤن لوڈ کر اتھ پٮ۪ٹھ محفوظ ۔</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">نو ریلیزہٕ بچاو خود بخود ۔ موجودٕ قسطہٕ چھ یتھیہ روزان ۔</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">آف لائن بوزنہٕ باپتھ کریو لٲنہ منٛز تھونہٕ آمٕتہ قسط محفوظ ۔</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">ییٚلہ تہۍ شو فالو چھو کران تیٚلہ کٔرو نوٚو ایپیسوڈ سیو ۔</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">ییٚلہ تہۍ شو فالو چھو کران تیٚلہ کٔرو نوٚو ایپیسوڈ سیو ۔</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">سٹریم کرنہٕ آمٗت بقیہ ایپیسوڈ چھو آسان بوزنہٕ باپتھ عارضی سٹوریجس منٛز محفوظ کٔرتھ ۔ وائی فائی چھ استعمال کران یوٚتام نہٕ موبائل ڈیٹا ڈاؤن لوڈ آن آسہ ۔</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">پننس Google Drive ہس منٛز کریو محفوظ تہٕ ییلہٕ تہۍ Android فون بدلاو تیٚلہ کٔرو بحال ۔ Brink چھ پنن ترین تازہ ترین بیک اپ تھاوان ۔</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">محفوظ کرنہٕ آمٕتہ ڈاؤن لوڈ چھ اتھ ڈیوائس پٮ۪ٹھ روزان ۔ سٹریمنگ کیش چھ عارضی ۔</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">محفوظ کرنہٕ آمت لمحہٕ</string>
+    <string name="brink_ui_search_49c266" formatted="false">تلاش کر ۔</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">فولڈر ژھار</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">لائیو پوڈ کاسٹ تہٕ پننہ لائبریری ژھار ۔</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">نوٹ ، اقتباس یا قسطہٕ ژھار ۔</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">شو ژھار</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">مزید فولڈر ژھار ۔</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">مزید شو ژھار ۔</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">پنن پوڈ کاسٹ ژھار</string>
+    <string name="brink_ui_select_2a7802" formatted="false">ژھار ۔</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">قسط ژھار</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">ہاونہٕ آمت منتخب کٔرو ( 100 تام )</string>
+    <string name="brink_ui_settings_74a883" formatted="false">ترتیبات</string>
+    <string name="brink_ui_share_29887a" formatted="false">شیئر کر ۔</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">آڈیو کر شییر ۔</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">شیئر کارڈ</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">تشخیصی شییر کر</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">قسط ہاو شیئر ۔</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">فولڈر پوڈ کاسٹ کر شیئر</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">لنک کر شییر ۔</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">پوڈ کاسٹ لسٹ کر شییر</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">اشتراک کرو کوڈ QR</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">ویڈیو شییر کر ۔</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">رکاو کم تہٕ کر خاموش آواز آسان ۔</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">بوزنس دوران کر خاموش رکاو کم ۔</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">پلے بیک کنٹرولس سۭتۍ ہاو سپیڈ تہٕ مارک ہوۍ عمل یتھ کٔنۍ پلے بیک کنٹرولس سۭتۍ چلاونہٕ چھ یوان</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">آرکائیو کرنہٕ آمت ہاو</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">آرکائیو کرنہٕ آمٕتہ اقساط ہاو</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">میڈیا نوٹیفکیشن ، لاک سکرین تہٕ کار ڈسپلے منٛز ہاو ایپیسوڈ آرٹ ورک ۔ یہ چھ ینہٕ والٮ۪ن ایپیسوڈن پٮ۪ٹھ لاگو گژھان ۔</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">ہاو ، میزبان ، مہمان ، یا موضوع</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">زیادٕ پوڈ کاسٹ ہاو</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">کھلٲڑۍ ہاو ۔</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">کار منٛز ہاو پلے کرنہٕ آمٕتہ اقساط ۔</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">ریفریش پیش رفت ہاو</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">ترتیب ہاو</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">پتھ تہٕ برٛونٛہہ کن ہاو سکپ ۔ امہ بجایہ کر پٔتمہ تہٕ ینہٕ وٲلس ایپیسوڈس ہاونہٕ خٲطرٕ بنٛد ۔</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">سائن آؤٹ کر ۔</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">گوگل پٮ۪ٹھٕ کر سائن آؤٹ ؟</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">گوگلس سۭتۍ کٔرو سائن ان ۔</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">واپس ژرو ۔</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">بٹن چھوڑیں</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">کنٹرولز چھوڑیں</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">ڈیٹا تہٕ بیٹری محفوظ کرنہٕ خٲطرٕ کٔرو ویڈیو پوڈ کاسٹس منٛز ڈیکوڈنگ ویڈیو چھوڑ ۔</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">برٛونٛہہ کن ژرو ۔</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">تعارف چھوڑیں</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">باہر ژرو ۔</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">خاموشی چھوڑیں ۔</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">کینٛہہ MP3 فائلن منٛز چھ سست مگر درست تلاش ۔ یہ چھ ینہٕ والس قسطس پٮ۪ٹھ لاگو گژھان یس لوڈ چھ کرنہٕ آمت ۔</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">سمارٹ پلے لسٹ</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">سٮ۪نٛپ شاٹ چھ قۭمت بدلاونہٕ برٛونٛہہ محفوظ کرنہٕ آمٕتہ ۔ موجودٕ قسط تہٕ امہ چہ پلے بیک حالت برقرار تھوتھ چھےٚ ری سٹورنگ اپ نیکسٹٕچ جاے نوان ۔</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">کینٛہہ فائلہٕ ہیکن نہٕ مکمل آسنچ تصدیق کرتھ ۔ تم آیہٕ تبدیل کرنہٕ ۔</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">اقساط ترتیب دٗھو</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">آواز تہٕ کمپن</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">سپیڈ تہٕ آڈیو ایفیکٹ</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">سپیڈ تہٕ آڈیو ایفیکٹس ہیکو پرٛٮ۪تھ پوڈ کاسٹ خٲطرٕ حسب ضرورت بنٲوتھ ۔</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">رفتار تہٕ اثر</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">مربع ، کہانی یا زمینک تزئینچ تصویر</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">موجودٕ پوزیشن پیٹھ کر شروع ۔</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">بوزن شروع کر ۔</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts ، Spotify ، Pocket Casts تہٕ باقی خاطرٕ اقدامات ۔</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">یہ واقعہ رکاو تہٕ بنٛد کر ۔ اگلا چھ روزان ۔</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">مقرر وقتہٕ بجایہ رکو قدرتی وقفس پیٹھ ۔</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">ذخیرٕ</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">سٹریم</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">موبائل ڈیٹاہس پٮ۪ٹھ کر سٹریم ؟</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">تجویز کردہ فولڈر</string>
+    <string name="brink_ui_support_be9194" formatted="false">حمایت</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">یہ چھ وونہ خٲطرٕہ</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">قسط ہیکہ نہٕ لوڈ گژھتھ ۔ تہنٛد لائبریری چھ تبدیل نہ گٔمٕژ ۔</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">گوڑنچ زٕ حرکتہٕ چھ نوٹیفکیشن تہٕ لاک سکرینس منٛز ظٲہر گژھان ۔ Android Auto ہکہٕ مزید ہاونہٕ یتھ ۔</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">پلے ایپیسوڈ تہٕ اپ نیکسٹ چھ ہمیشہٕ تھاونہٕ یوان ۔</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">ناشرن چھ نہٕ قسطٕک نوٹ شٲمل کوٚرمت ۔</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">ناشر سٕنٛد نقلس منٛز چھنہٕ کانٛہہ تہ پرنٛنہٕ ینہٕ وول متن ۔ قسطٕک نوٹ چھ وٕنہ تہ دٔستیاب ۔</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">تھیم ۔</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">یہ واقعہ چھنہٕ وۄنۍ تہنٛدس لائبریری منٛز دٔستیاب ۔</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">یہ چھ اکھ بٔڑ فہرست ۔ Brink چھ اکہ وقتہٕ اکھ پوڈ کاسٹ درآمد کران ۔ اگر تہۍ رکھو تیٚلہ چھ مکمل سبسکرپشن تھاونہٕ یوان ؛ نامکمل اندراجاتن ہنٛد دوبارٕ کوشش کرنہٕ خٲطرٕ فائل کھولنہٕ ۔</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">یہ ناشر چھنہٕ پننس فیڈس منٛز ٹرانسکرپٹ فراہم کران ۔ توہہ ہیٚکو وٕنہ تہ قسطٕک نوٹ پرنتھ ۔</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">امہ ناشرن چھ نہٕ اتھ قسط خٲطرٕ چیپٹر مارکر شٲمل کوٚرمت ۔</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">یہ شو</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">وقت بچاو ۔</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">ٹنٹ Brink ہٕک ہوم سکرین وگیٹس یمن منز تہندین وال پیپرک رنگ چھ ۔</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">عنوان</string>
+    <string name="brink_ui_today_2b065c" formatted="false">از ۔</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">امہ ؤرۍ یہ چھ ٹاپ شو</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">ٹریک ٹائم سیوڈ ، ڈایلی لینینٛگ تہٕ ٹاپ شوز اتھ ڈیوائس پٮ۪ٹھ ۔ سیوڈ پیش رفت تہٕ موجودٕ اعدادوشمار چھ تھاونہٕ یوان ۔</string>
+    <string name="brink_ui_transcript_721164" formatted="false">نقل ۔</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">ٹرانسکرپٹ ہیکہ نہٕ لوڈ کٔرتھ</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">نقل اقتباس</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">خاموشی تراو ۔</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">بیاکھ شو ، مہمان ، یا موضوع آزمٲیو ۔</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">ایپیسوڈٕچ تفصیلات کھلنہٕ خٲطرٕ کٔرو بند ۔ کنہ تہ موڈس منٛز دوبارٕ آرڈر کرنہٕ خٲطرٕ تھٲیو اکھ صف ۔</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">امہ بجایہ کر پوڈ کاسٹک فن پارہٕ ہاونہٕ خٲطرٕ بند ۔</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">تمام اقساط کر بے ترتیب ۔</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">غیر محفوظ</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">غٲر مصرف ۔</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">منتخب کرنہٕ آمتس برعکس</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">غٲر ادا شدہ</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">اگلا ۔</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">اگلا ۔</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">اگلا آرڈر اپ کر ۔</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">اگلا سوائپ کر ۔</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">آڈیو ، ویڈیو ، کارڈ یا لنک کس طورس پیٹھ چھ پانژن منٹن تام</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">اکھ لنک استعمال کٔرو</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">کم از کم یوتاہ تام کم کھوتہٕ کم آسہ ، زیادٕ کھوتہٕ زیادٕ استعمال کٔرو ۔</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">ایپ ڈیفالٹ استعمال کٔرو</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">ایپ ڈیفالٹ استعمال کٔرو یا اتھ شو خٲطرٕ کٔرو اصول ژارن ۔</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">امہ پوڈ کاسٹ خٲطرٕ کٔرو مختٔلف رفتار تہٕ اثر استعمال ۔</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">لائبریری آرڈر استعمال کٔرو</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">پنن ٲخری بیڈ ٹائم ٹائمر کٔرو استعمال ۔</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">پنن خودکار ڈاؤن لوڈ نیٹ ورک تہٕ بیٹری سیٹنگہٕ استعمال کریو ۔</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">آواز بڑاو ۔</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">ویجیٹس خٲطرٕ وال پیپر رنگ</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">موبٕل ڈیٹاہس پٮ۪ٹھ سٹریمنگ کرنہٕ برٛونٛہہ کٔرو خبردار ۔</string>
+    <string name="brink_ui_website_b5a229" formatted="false">ویب سایٹہ پیٹھ دستیاب ۔</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">کیٛاہ چھ محفوظ کرنہٕ یوان</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">کیا چھ نمایاں ؟</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">ییٚلہ حد واتہ ۔</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">ییٚلہ اپ نیکسٹ ختم گژھ ، شو ، پلے لسٹ ، ڈاؤن لوڈ یا لائیک لسٹہٕ پٮ۪ٹھ کٔرو بیاکھ غٲر پلے ایپیسوڈ پلے کران ییلہٕ توہہ ٲخٕری لٹہ پلے کوٚرمت چھو ۔</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">ییٚلہ آڈیو چھ چلان تہٕ Brink چھ یلہٕ ۔</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">صرف Wi-Fi</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">وڑٮ۪ن کھلٲڑین ہنٛد ویجیٹ</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink کمپیکٹ پلیئر</string>
+    <string name="brink_ui_widget_description" formatted="false">Brink کھولنہٕ بغٲر کٔرو پنن پوڈ کاسٹ دوبارٕ شروع ، رکاو یا چھوڑو ۔</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">پلے بیک کنٹرول Brink</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">نوٹن سۭتۍ ۔</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">اتھ سۭتۍ کٲم کران Google Drive . . .</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">چیک جٲری روزنس دوران ہٮ۪کو تہۍ یہ شیٹ بنٛد کٔرتھ ۔</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">تہنٛد موجودٕ پلے بیک ، اپ نیکسٹ ، ڈاؤن لوڈ تہٕ بوزنٕچ ہسٹری چھنہٕ کانٛہہ تہ تبدیلی ۔</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">تہنٛز قسطہٕ ، ڈاؤن لوڈ ، بک مارکس تہٕ سننٕچ تٲریخ چھ لائبریری منٛز روزان ۔</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">تہنٛد فالو کرنہٕ ینہٕ وول شو ، قسط تہٕ ڈاؤن لوڈ چھ تہنٛز لائبریری منٛز روزان ۔ یہ فولڈر استعمال کٔرتھ گژھٕ گۄڈٕ سمارٹ پلے لسٹس منٛز ترمیم کرن ۔</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">تہنٛد ان باکس</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">تہنٛد لائبریری ہیک نہٕ لوڈ کٔرتھ ۔ تہنٛد محفوظ کرنہٕ آمت لمحات چھ تھاونہٕ یوان ۔</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">تہنٛز لائبریری چھ اتھ ڈیوائسس پٮ۪ٹھ محفوظ کرنہٕ آمٕژ ۔ بیک اپ کریو Google Drive منٛز محفوظ تاکہ یہ ہیکو بییہ Android فونس پیٚٹھ حٲصل کٔرتھ ۔</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">تہنٛز لائبریری چھ آف لائن کٲم کران ۔ بییہ اینڈرایڈ فون خٲطرٕ ریکوری کاپی محفوظ کرنہٕ باپتھ کٔرو لائبریری بیک اپس منٛز گوگل ڈرائیو کنیکٹ ۔</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">تہنٛد ناو ۔</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">تہنٛد بیاکھ اصل بوزن چھ یتہٕ شروٗع گژھان ۔</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">تٗہنز پتمہٕ لٲنہ چھےٚ یتیٚیہ اقساط ہٹاونہٕ ، صاف کرنہٕ ، ترتیب دنہٕ یا بدلنہٕ پتہٕ ظٲہر گژھان ۔</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">تہنٛد لٲنہ چھ صاف ۔</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">تہنٛد محفوظ شدٕ قسطہٕ گژھ یتیٚتھ ظٲہر ۔</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">اتھ فونس پٮ۪ٹھ گژھ تہنٛد سرچ ہسٹری ہٹاونہٕ ۔</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">تہنٛد ٹاپ شو</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">تہنٛد موضوع</string>
+    <string name="brink_youtube_empty">امہ ذٔریعہٕ چھنہٕ کانٛہہ تہ تصدیٖق شدہ ویڈیو دٔستیاب ۔</string>
+    <string name="brink_youtube_link_label">YouTube چینل ، پلے لسٹ ، یا ویڈیو لنک</string>
+    <string name="brink_youtube_lookup">ؤچھو ۔</string>
+    <string name="brink_youtube_open">اتھ منٛز کھولیں YouTube</string>
+    <string name="brink_youtube_open_link">اکھ YouTube لنک کھولیں ۔</string>
+    <string name="brink_youtube_podcasts">پوڈ کاسٹس پیٹھ YouTube</string>
+    <string name="brink_youtube_see_all">تمام وٕچھو ۔</string>
+    <string name="brink_youtube_show_less">کم ہاو ۔</string>
+    <string name="brink_youtube_unavailable">ویڈیو کیٹلاگ چھ وونہ دستیاب نہٕ ۔</string>
+</resources>

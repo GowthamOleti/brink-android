@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d tylli ki lynnong</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d tylli ki bynta</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d minit</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d tylli ki jingpyni</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d tylli ki podkast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Bud sa %d tylli ki podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Pynrung %d tylli ki podkast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Jied sa %d tylli ki phang</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Peit bniah ia ki %d tylli ki podcast ba la shem ha kane ka phail.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d tylli ki screen ba la lah ban pule.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d tylli ki bynta</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Khang ia ka sla</string>
+    <string name="brink_apple_access_active">Brink+ la pynphai biang</string>
+    <string name="brink_apple_access_check">Peit Brink+ ka jingrung</string>
+    <string name="brink_apple_access_checking">Ka jingpeit bniah Brink+...</string>
+    <string name="brink_apple_access_detail">Pyndonkam ia kajuh ka Apple Account kaba phi pyndonkam ban sign in sha Brink ha ka iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Ym shem ei ei ka jingthied Brink+ na ka bynta kane ka Apple Account. Ha ka iPhone jong phi, plie ia ka Brink haba phi la sign in lem bad kane bad nion ia ka Restore Purchases ha ki Account settings. Nangta peit pat hangne.</string>
+    <string name="brink_apple_access_sign_out">Pynmih noh ia ka Apple ha Brink.</string>
+    <string name="brink_apple_access_title">Brink+ na iPhone</string>
+    <string name="brink_apple_access_reason">Phi la pyndonkam ia ka Brink ha ka iPhone? Sign in lem bad Apple ban bat ia ka Brink+ bad wallam ia ka library jong phi.</string>
+    <string name="brink_apple_access_unavailable">Brink um lah ban peit ia ka jingthied jong u. Pyrshang biang ynda phi la don online.</string>
+    <string name="brink_apple_check_sign_in">Peit ia ka jingrung jong ka Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Peit ia ka laibrary bad Brink+</string>
+    <string name="brink_apple_checking_sign_in">Ka jingpeit ia ka jingrung jong ka Apple...</string>
+    <string name="brink_apple_sign_in">Pynrung bad ka Apple</string>
+    <string name="brink_apple_sign_in_expired">Ka jingpynrung Brink jong phi ka la kut por. Pynrung biang ia ka Apple.</string>
+    <string name="brink_apple_sign_in_retry">Ka jingpynrung kyrteng Apple kam shym la kut. Sngewbha pyrshang biang.</string>
+    <string name="brink_apple_sign_in_unavailable">Ka jingpynrung ia ka Apple kam pat lah ban long mynta. Sngewbha pyrshang biang.</string>
+    <string name="brink_apple_sign_in_waiting">Pyndep ban rung bad ka Apple ha ka browser jong phi, nangta phai biang sha Brink.</string>
+    <string name="brink_apple_signed_in">La pynrung bad ka Apple .</string>
+    <string name="brink_assistant_description">Wad ia ki episodes ha Brink, pyniaid ia ka Up Next, buh ia ki jingpynrung bad ki jingbuh jingkynmaw, pyniaid ia ka jingpyni, bad buh ia ka por thiah.</string>
+    <string name="brink_assistant_playback_channel">Ki jingkyrpad ban pyni biang</string>
+    <string name="brink_assistant_playback_message">Nion ia ka jingpynbna Brink ban plie ia ka episode, nangta nion Play.</string>
+    <string name="brink_assistant_playback_title">Plie ia ka bynta ha Brink.</string>
+    <string name="brink_backup_cloud_included">Google Drive ka buh ia ki kopi ba kyrpang jong ki show kiba phi bud, ki jingsngewtynnad, Up Next, ki thup jingrwai, ki dak kot, ka jingkiew jong ka jingsngap bad ki jingkhein, ka jinglong jong phi, bad ki jingsngewtynnat. Ki jingthoh jong ki jingpyni jong ki bynta ki wan biang na kawei pa kawei ka podcast hadien ba la pynphai biang, bad phi lah ban shim biang ïa ki bynta. Pynmeh ia ki backup audio ba la wanrah ban save ia ki file jong phi.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Back up ia ka audio ba la wanrah</string>
+    <string name="brink_backup_include_audio_detail">Upload ia ki file kiba phi wanrah sha ka jaka buh jingtip Google Drive ba kyrpang jong phi. Ki backup kiba la don lypa ki buh ia ki kopi jong ki lada phi pynlip ia kane.</string>
+    <string name="brink_backup_restore_section">Pynbha biang</string>
+    <string name="brink_backup_save_section">Back up</string>
+    <string name="brink_bedtime_auto_restart">Sdang biang ynda nga la sdang biang</string>
+    <string name="brink_bedtime_auto_restart_help">Pyllait biang ynda phi la sdang biang ia ka jingpyni hapoh shi minit hadien ba la kut ka por thiah.</string>
+    <string name="brink_bedtime_change_timer">Pynkylla ia ka por</string>
+    <string name="brink_bedtime_chapter">Ki Lynnong</string>
+    <string name="brink_bedtime_chapter_count">jingkhein lynnong</string>
+    <string name="brink_bedtime_custom_duration">Ka por ba la buh</string>
+    <string name="brink_bedtime_decrease">Ka jingpynhiar %1$s</string>
+    <string name="brink_bedtime_duration_range">1 haduh 240 minit</string>
+    <string name="brink_bedtime_enter_chapters">Ka jingbun ki lynnong (1-240) .</string>
+    <string name="brink_bedtime_enter_episodes">Ka jingdon jong ki bynta (1-240)</string>
+    <string name="brink_bedtime_enter_minutes">Ki minit (1-240)</string>
+    <string name="brink_bedtime_episode">Ki bynta</string>
+    <string name="brink_bedtime_episode_count">jingkhein ia ki bynta</string>
+    <string name="brink_bedtime_extend">+%1$d minit</string>
+    <string name="brink_bedtime_increase">Jingpynkiew %1$s</string>
+    <string name="brink_bedtime_minutes">Ki minit</string>
+    <string name="brink_bedtime_no_chapters">Ki jingpynbna lynnong ki don haba kane ka episode ka don ki lynnong.</string>
+    <string name="brink_bedtime_no_episode">Jied ia ka episode ban sdang ia ka por thiah.</string>
+    <string name="brink_bedtime_options">Ki jingjied jong ka por</string>
+    <string name="brink_bedtime_pause_after">Pynsangeh ia ka jingpyni hadien</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s kaba sah</string>
+    <string name="brink_bedtime_restart_current">Sdang biang ia ka por ba mynta</string>
+    <string name="brink_bedtime_shake">Shake ban sdang biang</string>
+    <string name="brink_bedtime_shake_help">Pynkylla biang ia ka jingkhein ba treikam sha ka por ba tynrai jong ka da kaba pynkhih ia ka phone jong phi.</string>
+    <string name="brink_bedtime_shake_unavailable">Shake restart kam don ha kane ka tiar.</string>
+    <string name="brink_bedtime_start">Ka por sdang</string>
+    <string name="brink_bedtime_timer_running">Ka por ka dang iaid</string>
+    <string name="brink_bedtime_turn_off">Pynlip</string>
+    <string name="brink_bedtime_update">Pynthymmai ia ka por</string>
+    <string name="brink_bottom_player">Ka jingpyniaid shapoh</string>
+    <string name="brink_car_download_episode">Pyllait ia ka episode 2 .</string>
+    <string name="brink_car_queue_last">Pynrung ha kaba kut jong ka Up Next .</string>
+    <string name="brink_car_queue_next">Pynlehkai hadien</string>
+    <string name="brink_card_cover">Tap</string>
+    <string name="brink_card_editorial">Ka jingthoh</string>
+    <string name="brink_card_format">Ka rukom shna</string>
+    <string name="brink_card_minimal">Kaba rit tam</string>
+    <string name="brink_card_preparing">Ka jingpynkhreh ia ka jingpeit lypa...</string>
+    <string name="brink_card_preview">Ka jingpeit lypa ia ka kard</string>
+    <string name="brink_card_retry_preview">Pyrshang biang ban peit lypa</string>
+    <string name="brink_card_split">Ba phiah</string>
+    <string name="brink_card_style">Stai</string>
+    <string name="brink_continue_empty">Ym don ei ei kaba la dep shiteng</string>
+    <string name="brink_continue_empty_support">Ki episode kiba phi sdang kin paw hangne ​​shisien ba phi la iaid sha kawei pat ka bynta.</string>
+    <string name="brink_continue_in_progress">Ha ka jingiaid shaphrang</string>
+    <string name="brink_continue_remove">Pynduh noh na ka jingbteng ban sngap .</string>
+    <string name="brink_design_about_show">Shaphang kane ka show</string>
+    <string name="brink_design_all_categories">Baroh ki jait</string>
+    <string name="brink_design_clear_category">Pynkhuid ia ka jingpynkhuid: %1$s</string>
+    <string name="brink_design_discover_podcasts">Shem ia ki podcast</string>
+    <string name="brink_design_listening_time">Ka por sngap</string>
+    <string name="brink_design_open_show_details">Plie ia ki jingtip ba bniah</string>
+    <string name="brink_design_retry_artwork">Pyrshang biang ia ka jingdro</string>
+    <string name="brink_design_search_options">Ki jingjied wad</string>
+    <string name="brink_design_search_placeholder">Wad ia ki podcast lane ki bynta</string>
+    <string name="brink_design_search_shows">Ka jingpyni</string>
+    <string name="brink_design_waiting">Dang ap</string>
+    <string name="brink_design_welcome">Pdiang sngewbha ia phi sha Brink.</string>
+    <string name="brink_design_welcome_detail">Lap ia ki podcast kiba phin sngewtynnad, bud ryntih ia ki show ba phi sngewtynnad, bad pynlong ia man la ka jingsngap kum ka jong phi.</string>
+    <string name="brink_empty_archived">Ym don ki bynta ba la buh lypa</string>
+    <string name="brink_empty_archived_support">Archive ia ka episode na ka menu jong ka ban shem ia ka hangne.</string>
+    <string name="brink_empty_bookmarks">Ym pat buh dak</string>
+    <string name="brink_empty_bookmarks_search_support">Pyrshang sa kawei pat ka bynta, jingthoh, jingpynkylla, lane pynkhuid.</string>
+    <string name="brink_empty_bookmarks_support">Add ia ka bookmark ha ka player ban wanphai biang sha kata ka por.</string>
+    <string name="brink_empty_clear_filters">Pynkhuid ia ki jingpynkhuid</string>
+    <string name="brink_empty_completed">Ym pat pyndep ia ki bynta</string>
+    <string name="brink_empty_completed_support">Ki episode ba phi pyndep ne buh dak kumba sngap kin paw hangne.</string>
+    <string name="brink_empty_discover">Ki podcast ban pyni</string>
+    <string name="brink_empty_discover_support">Pynthymmai ban peit ia ki podcast, lane wad ia ka show da ka kyrteng.</string>
+    <string name="brink_empty_downloads">Ym pat lah ban pynrung</string>
+    <string name="brink_empty_downloads_active">Ym don jingpynrung</string>
+    <string name="brink_empty_downloads_all">Pyni ia baroh ki jingpynrung</string>
+    <string name="brink_empty_downloads_failed">Ym don ki jingpynrung ba la bakla</string>
+    <string name="brink_empty_downloads_offline">Ym shym la buh ia ki bynta ba lait</string>
+    <string name="brink_empty_downloads_search">Ym don ki jingpynrung kiba iadei</string>
+    <string name="brink_empty_downloads_support">Nion Download ha ka episode katba phi dang online ban buh ia ka na ka bynta ban sngap khlem da don online.</string>
+    <string name="brink_empty_expected_releases">Ki jingpynmih kiba dang wan</string>
+    <string name="brink_empty_files">Ym shym la wanrah ia ka audio</string>
+    <string name="brink_empty_files_support">Pynrung ia ka file audio ban sngap ia ka ha Brink.</string>
+    <string name="brink_empty_in_progress">Ym don ki episode kiba dang iaid shakhmat</string>
+    <string name="brink_empty_in_progress_support">Ki episode kiba phi sdang ban sngap kin paw hangne.</string>
+    <string name="brink_empty_inbox_checking">Ka jingpeit ia ki show ba la bud...</string>
+    <string name="brink_empty_inbox_filters">Ym don ki episode kiba iadei bad kine ki jingpynkhuid</string>
+    <string name="brink_empty_inbox_priority">Ym don jingpynmih na ki show ba kongsan</string>
+    <string name="brink_empty_inbox_priority_support">Mark ia ka show ba la bud kum ka jingthmu ba kongsan ban iohi ia ki bynta ba thymmai jong ka hangne.</string>
+    <string name="brink_empty_inbox_today">Ym shym la pyllait mynta ka sngi</string>
+    <string name="brink_empty_inbox_week">Ym shym la pyllait ha kane ka taiew</string>
+    <string name="brink_empty_inbox_window">Ki jingpynmih ba dang shen</string>
+    <string name="brink_empty_inbox_window_support">Ki episode thymmai na ki podcast kiba phi bud ki paw hangne.</string>
+    <string name="brink_empty_inbox_yesterday">Ym shym la pyllait hynnin ka sngi</string>
+    <string name="brink_empty_internet_settings">Jingpynbeit ia ka internet</string>
+    <string name="brink_empty_liked">Ym don ki episode ba la sngewtynnad</string>
+    <string name="brink_empty_liked_support">Kum ka episode ban shem ia ka hangne.</string>
+    <string name="brink_empty_offline">Ym don jingpyniasoh internet</string>
+    <string name="brink_empty_offline_chapters">Pyniasoh bad ka internet ban load ia ki chapter marker na ka bynta kane ka episode.</string>
+    <string name="brink_empty_offline_inbox">Pyniasoh ban peit ia ki podcast ba la bud jong phi na ka bynta ki bynta ba thymmai.</string>
+    <string name="brink_empty_offline_onboarding">Pyniasoh bad ka internet ban wad ia ki podcast lane ban load ia ki jingai jingmut.</string>
+    <string name="brink_empty_offline_saved_results">Ka jingpyni ia ki jingmih ba la save bad ba la buh lypa. Pyniasoh na ka bynta kiwei pat.</string>
+    <string name="brink_empty_offline_search">Pyniasoh bad ka internet ban wad ia kiwei pat ki podcast bad ki episode. Phi lah ban dang wad ia ka library ba la buh.</string>
+    <string name="brink_empty_offline_show">Pyniasoh bad ka internet ban load ia ki episodes na kane ka podcast.</string>
+    <string name="brink_empty_offline_show_saved">Connect ban pynthymmai ia kane ka podcast. Ki episode ba la save ki dang don.</string>
+    <string name="brink_empty_offline_transcript">Pyniasoh bad ka internet ban load ia kane ka jingthoh.</string>
+    <string name="brink_empty_offline_youtube">Pyniasoh bad ka internet ban load ia ki video na YouTube.</string>
+    <string name="brink_empty_onboarding_support">Wad ia ka podcast da ka kyrteng lane pyrshang ban buh biang ia ki jingai jingmut.</string>
+    <string name="brink_empty_onboarding_unavailable">Ym don jingai jingmut</string>
+    <string name="brink_empty_playlist">Kane ka playlist ka thylli .</string>
+    <string name="brink_empty_playlist_support">Pyndonkam ia ka menu jong ka episode ban pynrung ia ka ha kane ka thup jingrwai.</string>
+    <string name="brink_empty_playlists">Ym pat don list jingrwai</string>
+    <string name="brink_empty_queue">Ka Up Next ka long kaba thylli</string>
+    <string name="brink_empty_queue_search">Ki bynta ba iadei ha ka Up Next</string>
+    <string name="brink_empty_recent_listening">Ym don jingsngap dang shen</string>
+    <string name="brink_empty_recent_listening_support">Sngap ia ka episode ban iohi ia ki jingtreikam na ki 30 sngi ba la dep hangne.</string>
+    <string name="brink_empty_search_support">Pyrshang ban wad da kumwei pat lane pynkhuid ia ka jaka wad.</string>
+    <string name="brink_empty_settings">Ym don ki jingpynbeit kiba iadei</string>
+    <string name="brink_empty_show_episodes">Ym don episode .</string>
+    <string name="brink_empty_show_load_failed">Ym lah ban load ia ki bynta</string>
+    <string name="brink_empty_show_refresh_failed">Ym lah ban pynthymmai ia ki bynta</string>
+    <string name="brink_empty_smart_playlist">Ym don ki episode kiba iadei bad kine ki kyndon .</string>
+    <string name="brink_empty_smart_playlist_support">Pynbeit ia ki kyndon lane bud ia kiwei pat ki show. Ki episode kiba iadei kin paw hi dalade.</string>
+    <string name="brink_empty_youtube_unavailable">Ym lah ban load ia ki video</string>
+    <string name="brink_episode_listening_progress">Ka jingsngap ia ka episode</string>
+    <string name="brink_episode_play_from">Pynlong na ka %1$s.</string>
+    <string name="brink_episode_season_number">Ka aiom %1$d</string>
+    <string name="brink_history_empty_detail">Ki episode ki paw hangne ​​hadien ba phi la sdang ban sngap.</string>
+    <string name="brink_history_episodes">Ki jingjia ha ka histori</string>
+    <string name="brink_history_more">Load kham bun · %1$d na %2$d</string>
+    <string name="brink_history_no_episodes">Ym pat don histori sngap</string>
+    <string name="brink_history_search_empty">Pyrshang ia ka kyrteng episode lane kyrteng podcast.</string>
+    <string name="brink_history_search_failed">Ka jingsngap ia ka histori kam lah ban load.</string>
+    <string name="brink_history_undated">Ka tarik sngap bym tip</string>
+    <string name="brink_history_yesterday">Mynnin</string>
+    <string name="brink_home_filter_priority">Kaba buh shuwa hakhmat iano iano ruh</string>
+    <string name="brink_home_filter_releases">Ki jingpyllait ia ka filter</string>
+    <string name="brink_home_filter_this_week">Ha kane ka taiew</string>
+    <string name="brink_home_filter_yesterday">Mynnin</string>
+    <string name="brink_inbox_expected_empty">Ym khmih lynti ban pyllait mynta ka sngi ne lashai.</string>
+    <string name="brink_inbox_expected_explanation">Ki jingkhein ki pyndonkam ia ka histori jong ka jingpynmih ba dang shen jong ki show kiba phi bud.</string>
+    <string name="brink_inbox_expected_no_follows">Bud ia ka podcast ban iohi ia ki jingpynmih jong ka kiban sa wan.</string>
+    <string name="brink_inbox_expected_releases">Ki jingpynmih ba la khmih lynti</string>
+    <string name="brink_inbox_expected_today">La khmih lynti mynta ka sngi</string>
+    <string name="brink_inbox_expected_tomorrow">La khmih lynti lashai</string>
+    <string name="brink_inbox_released_today">La pyllait mynta ka sngi</string>
+    <string name="brink_iphone_backup_confirm">Ka jingpynrung ia kane ka iPhone kot?</string>
+    <string name="brink_iphone_backup_detail">Jied ia ka .brinkbackup ba la pynmih na ka Brink ha ka iPhone.</string>
+    <string name="brink_iphone_backup_import">Pynrung iPhone ka jingpynkylla</string>
+    <string name="brink_iphone_backup_reading">Ka jingpule iPhone ka jingpynkylla...</string>
+    <string name="brink_iphone_backup_summary">Kane ka jingpynkylla ka don %1$d ki show, %2$d ki episode, %3$d ki playlist bad %4$d ki dak buh jingthoh. Ki tiar ba la wanrah kin sa shah pynrung ha ka library jong phi kaba mynta. Ia ki audio file lah ban download biang.</string>
+    <string name="brink_iphone_transfer_check">Peit ia ka iPhone ka jaka pule</string>
+    <string name="brink_iphone_transfer_import">Ka jingwanrah na iPhone</string>
+    <string name="brink_iphone_transfer_missing">Ha ka iPhone jong phi, plie ia ka App Settings → Import &amp; Export → Move to Android ban buh ia ka file library. Kopi ia ka sha kane ka phone, nangta jied ia ka hangne.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink kam lah ban peit ia ka kot iPhone jong phi. Pyrshang biang ynda phi la don online.</string>
+    <string name="brink_label_add_at">Pyndap ha ka %1$s.</string>
+    <string name="brink_label_archive_all">Pynsah ia baroh (%1$d)</string>
+    <string name="brink_label_archive_episodes">Ki jingthoh %1$d ki bynta?</string>
+    <string name="brink_label_archive_these_and_older">Pynsah ia kine bad kiba kham rim (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d ki bynta ba lah ban ioh</string>
+    <string name="brink_label_brink_action">Brink ka jingleh</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Ki jingpynrung kyrteng ba la pyndep la buh. Import biang ia ka file ban pyrshang biang; ki bud kiba la don lypa ki skip.</string>
+    <string name="brink_label_customize_inbox">Pynbeit ia ka inbox</string>
+    <string name="brink_label_delete">Pynduh ia ka %1$s?</string>
+    <string name="brink_label_downloaded">%1$d la pynrung</string>
+    <string name="brink_label_episode_artwork">Ka jingdro jong ki bynta: %1$s</string>
+    <string name="brink_label_episodes">%1$d ki bynta</string>
+    <string name="brink_label_episodes_2">%1$s ki bynta</string>
+    <string name="brink_label_filters">Ki jingpynkhuid</string>
+    <string name="brink_label_group">Kynhun</string>
+    <string name="brink_label_hide_played">Hide la lehkai</string>
+    <string name="brink_label_hide_show_from_inbox">Buh ia ka show na ka Inbox</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ba la buh. Ka streaming ka pyndonkam ia ki data mobile.</string>
+    <string name="brink_label_length_genre_filters">Ki jingpynkhuid ia ka jingjrong &amp; jait</string>
+    <string name="brink_label_link_at">Pyniasoh ha ka %1$s</string>
+    <string name="brink_label_load_more">Load shuh shuh</string>
+    <string name="brink_label_load_more_episodes_of">Pynrung shuh shuh ia ki bynta · %1$d na %2$d</string>
+    <string name="brink_label_load_more_of">Load kham bun · %1$d na %2$d</string>
+    <string name="brink_label_load_more_of_shown">Pynrung shuh shuh · %1$d na %2$d la pyni</string>
+    <string name="brink_label_load_more_releases_of">Load shuh shuh ki jingpynmih · %1$d na %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Pynkylla shapoh</string>
+    <string name="brink_label_move_to_top">Pynkylla sha jrong</string>
+    <string name="brink_label_new">Bathymmai</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ki nongkren ki la lap Sonos. Pynthikna ba kane ka phone ka don ha kajuh ka Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d jong %2$d la peit bniah · %3$d la bud · %4$d ym lah ban ioh</string>
+    <string name="brink_label_page">Sla %1$d</string>
+    <string name="brink_label_played_inactive">La pynlehkai: %1$s · Ym treikam: %2$s</string>
+    <string name="brink_label_podcast_import">Ka jingpynrung ia ka podcast</string>
+    <string name="brink_label_preview_of_the_first_episodes">Ka jingpeit lypa ia ki bynta ba nyngkong %1$d</string>
+    <string name="brink_label_releases_from">Ki jingpynmih naduh</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Pynduh ia ka %1$s bad ka audio jong ka na kane ka tiar. Ia kane ym lah ban pynkylla.</string>
+    <string name="brink_label_remove_from">Pynduh noh na ka %1$s.</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Pynduh ia ki kopi ba lait na ka bynta haduh %1$d ki bynta ba la jied. Ki kopi kiba dang ialehkai mynta lane ha Up Next la buh. Ki episode bad ki por ba la pynim ki sah ha ka library jong phi.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Pynduh %1$d ia ki jingjia kiba ap. Ka episode ba ialehkai ka iai bteng ban ialehkai, bad phi lah ban pynphai biang ia ka thup na ka histori jong ka lain.</string>
+    <string name="brink_label_rows">Ki lain</string>
+    <string name="brink_label_saved_at">La pynim ha ka %1$s.</string>
+    <string name="brink_label_saved_moments">%1$d ki por ba la pynim .</string>
+    <string name="brink_label_search_again">Ka jingwad biang</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s sekhon</string>
+    <string name="brink_label_select_episodes">Jied ia ki bynta</string>
+    <string name="brink_label_selected">%1$d la jied</string>
+    <string name="brink_label_share_podcasts">Shah %1$d ki podkast</string>
+    <string name="brink_label_show">Ka tamasa</string>
+    <string name="brink_label_shuffle_up_next">Pynbeit sha jrong</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos ka pynmih beit ia ka sur jong u nongpynmih. Ka jingpynbeit ia ka jingsngap jar bad ka jingpynheh ia ka sur ka treikam tang ha kane ka phone.</string>
+    <string name="brink_label_sort">Pynsaphrinag</string>
+    <string name="brink_label_speaker_controls">Ki jingpyniaid jong u nongkren</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Ki nongkren halor kane Wi-Fi.</string>
+    <string name="brink_label_stop_and_continue_on_phone">Sangeh bad bteng ha ka phone .</string>
+    <string name="brink_label_stop_import">Sangeh noh ban wanrah</string>
+    <string name="brink_label_unhide">Pynpaw</string>
+    <string name="brink_label_use_mobile_data">Pyndonkam ia ka mobile data</string>
+    <string name="brink_library_add_shows">Edit ia ka folder ban jied kino ki podcast kiba paw hangne.</string>
+    <string name="brink_library_add_suggested">Pyndap ia ki folder ba la ai jingmut</string>
+    <string name="brink_library_badge_latest">Ka bynta ba thymmai</string>
+    <string name="brink_library_badge_unfinished">Ki bynta bym pat dep: %1$s</string>
+    <string name="brink_library_badge_unplayed">Ki bynta ba la pyni: %1$s</string>
+    <string name="brink_library_caught_up">Baroh la kem</string>
+    <string name="brink_library_caught_up_detail">Ki show ki wan biang ynda ki la don ka bynta kaba thymmai.</string>
+    <string name="brink_library_compact_grid">Grid kaba rit</string>
+    <string name="brink_library_create_all_folders">Pynlong ia baroh %1$d.</string>
+    <string name="brink_library_create_folder">Shna ia ka folder</string>
+    <string name="brink_library_create_group">Pynlang ia ki podcast ba la bud ha kawei ka folder.</string>
+    <string name="brink_library_default_view">Ka jingpeit ba la buh lypa</string>
+    <string name="brink_library_delete_named_folder">Pyndam “%1$s”?</string>
+    <string name="brink_library_display_options">Ka jingpynbeit, jingpynbeit, bad ki jingjied dak jong ka podcast</string>
+    <string name="brink_library_edit_folder">Pynbeit ia ka folder</string>
+    <string name="brink_library_empty_folder">Ym don jingpyni ha kane ka folder</string>
+    <string name="brink_library_find_follows">Peit ia ki podcast ban sdang shna ia ka Library jong phi.</string>
+    <string name="brink_library_folder_actions">Ki jingleh jong ki folder</string>
+    <string name="brink_library_folder_selected_count">Pyni · %1$d la jied</string>
+    <string name="brink_library_hide_played">Burieh ia ki jingpyni ba la pyni</string>
+    <string name="brink_library_large_grid">Grid kaba heh</string>
+    <string name="brink_library_liked">La sngewtynnad</string>
+    <string name="brink_library_move_down">Pynkylla %1$s shapoh .</string>
+    <string name="brink_library_move_to_top">Pynkylla ia ka %1$s sha jrong .</string>
+    <string name="brink_library_move_up">Pynkylla %1$s sha jrong</string>
+    <string name="brink_library_no_folders">Ym pat don ki folder</string>
+    <string name="brink_library_no_follows">Ym shym la bud ia ki show</string>
+    <string name="brink_library_no_matches">Ym don jingiadei</string>
+    <string name="brink_library_no_suggestions">Ki jingai jingmut ba thymmai</string>
+    <string name="brink_library_reorder_folders">Pynbeit biang ia ki folder</string>
+    <string name="brink_library_reorder_shows">Pynbeit biang ia ki jingpyni</string>
+    <string name="brink_library_search_empty">Ym shym la bud ia ka jingpyni lane ka folder kaba iadei bad “%1$s”.</string>
+    <string name="brink_library_selected">La jied</string>
+    <string name="brink_library_share_shows">Ki jingpyni ba iasam</string>
+    <string name="brink_library_show_played">Pyni ia ki jingpyni</string>
+    <string name="brink_library_sort_by">Pynbeit katkum</string>
+    <string name="brink_library_suggestions_empty">Ki jingai jingmut ki paw haba ki show bym pat file ki iasam ia ka kyrdan.</string>
+    <string name="brink_library_your_podcasts">Ki podcast jong ngi</string>
+    <string name="brink_link_accounts">Pyniasoh ia ki account Apple bad Google</string>
+    <string name="brink_link_already_linked">Kawei na kine ki account ka la don lypa ia ka link jong ka library. Pynduh ia kata ka link shwa ban jied ia kawei pat ka account.</string>
+    <string name="brink_link_apple_account">Akhaun Apple</string>
+    <string name="brink_link_apple_signed_in">La pynrung bad ka Apple .</string>
+    <string name="brink_link_checking_apple">Ka jingpeit ia ka jingrung jong ka Apple...</string>
+    <string name="brink_link_disconnect">Pynduh noh ia ka jingpyniasoh jong ka laibrary</string>
+    <string name="brink_link_disconnect_detail">Android bad iPhone kin sangeh ban iasam ia ki jingkylla. Ki library ba la buh bad ki backup ki sah.</string>
+    <string name="brink_link_open_iphone">Ki jingkhein ba la pyniasoh. Ha ka iPhone jong phi, plie ia ka Brink Account settings bad jied ia ka “Sync with Android”.</string>
+    <string name="brink_link_sign_in_both">Sign in bad ka Google bad ka Apple ban iasam ia ka Brink library jong phi bad ka iPhone.</string>
+    <string name="brink_link_title">Pynbeit bad iPhone</string>
+    <string name="brink_link_unavailable">Brink kam lah ban peit ia ka jingpyniaid jong ka laibrary. Pyrshang biang ynda phi la don online.</string>
+    <string name="brink_link_verify_apple">Peit ia ka jingrung jong ka Apple</string>
+    <string name="brink_local_network_allow">Ailad ban rung sha ka network ba marjan</string>
+    <string name="brink_local_network_description">Pyniasoh bad ki speaker Sonos bad ki podcast ba la host ha ka Wi-Fi jong phi.</string>
+    <string name="brink_nav_inbox">Inbox</string>
+    <string name="brink_notification_refresh_channel">Pynthymmai ia ka podcast</string>
+    <string name="brink_notification_refresh_progress">%1$d jong ka %2$d ka pyni .</string>
+    <string name="brink_notification_refreshing">Ki podcast ba pynthymmai</string>
+    <string name="brink_notification_reminder_body">Ki podcast jong ngi bad ka Up Next ki long kiba la khreh ynda ngi la dep.</string>
+    <string name="brink_notification_reminder_channel">Ki jingpynkynmaw ban sngap</string>
+    <string name="brink_notification_reminder_title">Ka por ban sngap bha .</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Pyndam</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink um lah ban shem ia ki jingpyni kiba biang. Pyniasoh biang ban pyrshang biang.</string>
+    <string name="brink_onboarding_choose">Pynmih OPML ia ka phail</string>
+    <string name="brink_onboarding_choose_different">Jied ia ka file kaba pher .</string>
+    <string name="brink_onboarding_clear_search">Pynkhuid ia ka jingwad</string>
+    <string name="brink_onboarding_continue_empty">Bteng khlem da bud .</string>
+    <string name="brink_onboarding_continue_library">Bteng bad ka library kaba mynta</string>
+    <string name="brink_onboarding_dismiss">Phah noh</string>
+    <string name="brink_onboarding_done">Lah dep</string>
+    <string name="brink_onboarding_error">Kaei kaei ka la iaid bakla. Pyrshang biang.</string>
+    <string name="brink_onboarding_following">Babud</string>
+    <string name="brink_onboarding_google">Bteng biang da ka Google</string>
+    <string name="brink_onboarding_guest">Bteng kum u nongwan</string>
+    <string name="brink_onboarding_import_action">Wanrah na shabar</string>
+    <string name="brink_onboarding_import_detail">Wanrah ia ki podcast kiba phi la dep bud naduh Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d jong ka %2$d la peit bniah</string>
+    <string name="brink_onboarding_import_skip">Skip na ka bynta mynta</string>
+    <string name="brink_onboarding_import_summary">%1$d la bud · %2$d la dep bud · %3$d ym lah ban ioh</string>
+    <string name="brink_onboarding_import_title">Wanrah ia ki jingpyni jong phi sha Brink.</string>
+    <string name="brink_onboarding_importing">Ka jingwanrah ia ki podkast...</string>
+    <string name="brink_onboarding_intro_detail">Brink ka iarap ia phi ban sngap kham bha, ban buh ia ki por kiba kongsan da ki note, bad ban lap ia kaei ban ialehkai hadien katkum ki jingsngewtynnad jong phi.</string>
+    <string name="brink_onboarding_intro_title">Ki Podcast, baroh ha kawei ka jaka.</string>
+    <string name="brink_onboarding_no_feeds_saved">Katto katne ki podcast kim lah ban bud. Pyrshang biang lane jied ia kiwei pat ki show.</string>
+    <string name="brink_onboarding_opml_card_detail">Jied ia ka file jong ki jingpynrung kyrteng ba la pynmih na Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Kumno ngin ioh ia ka file OPML?</string>
+    <string name="brink_onboarding_opml_help_footnote">Ka file OPML ka wanrah ia ki jingpyni ba la bud jong phi. Ki episode ba la pyni bad ki jaka sngap kim ju kit palat.</string>
+    <string name="brink_onboarding_opml_help_title">Pynmih ia ka OPML phail</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Tap ia ka jingpynrung bad jingpynmih OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Plie ia ka Pocket Casts bad tap ia ka Profile.</string>
+    <string name="brink_onboarding_pocket_return">Phai biang sha Brink bad nion Upload OPML file.</string>
+    <string name="brink_onboarding_pocket_save">Jied Save file bad buh ia ka OPML file ha ka device jong phi.</string>
+    <string name="brink_onboarding_pocket_settings">Tap ia ka gear jong ki jingpynbeit.</string>
+    <string name="brink_onboarding_reading">Ka jingpule ia ki jingpynrung kyrteng...</string>
+    <string name="brink_onboarding_replay_detail">Jied ia ki jingsngewtynnad jong phi bad wad ia ki podcast thymmai ban bud.</string>
+    <string name="brink_onboarding_results">Ki jingmih na ka jingwad</string>
+    <string name="brink_onboarding_retry">Pyrshang biang</string>
+    <string name="brink_onboarding_return_to_picks">Phai biang sha ki jingjied podcast</string>
+    <string name="brink_onboarding_review">Peit bniah ia ki jingpynrung kyrteng</string>
+    <string name="brink_onboarding_saving">Ka jingpynsah ia ki jingjied jong phi...</string>
+    <string name="brink_onboarding_screenshot_card_detail">Pyni ia ki show na ki screenshot jong ka Pocket Casts library jong phi.</string>
+    <string name="brink_onboarding_screenshot_choose">Jied ia ki dur skrin</string>
+    <string name="brink_onboarding_screenshot_choose_again">Jied ia ki screenshot bapher bapher .</string>
+    <string name="brink_onboarding_screenshot_heading">Pynrung na ki jingshon skrin</string>
+    <string name="brink_onboarding_screenshot_instructions">Jied ia ki screenshot jong ka Pocket Casts library jong phi. Brink ka wad ia ki kyrteng jong ka show kaba ka lah ban pule.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Ki show ba iadei. Pyrshang ia ki screenshot ryngkat bad ki kyrteng show ba pura ba lah ban iohi.</string>
+    <string name="brink_onboarding_screenshot_read_as">Pule kum %1$s.</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink um lah ban pule ia kita ki jingthoh. Jied ia ki dur bapher bapher bad pyrshang biang.</string>
+    <string name="brink_onboarding_screenshot_review">Bishar bniah ia ki jingiadei</string>
+    <string name="brink_onboarding_screenshot_review_detail">Jied ia ki show kiba phi kwah ban bud.</string>
+    <string name="brink_onboarding_screenshot_scanning">Ngi wad ia ki kyrteng podcast...</string>
+    <string name="brink_onboarding_screenshot_tip_library">Ha Pocket Casts, plie ia ki Podcasts, nion ia ka menu kaba don lai tylli ki dak, nangta jied ia ka List hapoh ka Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Pynlong ia ki kyrteng show ba kin paw pura. Phi lah ban jied haduh 10 tylli ki screenshot.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink ka pule ia ki dur ha kane ka tiar bad ka pyndonkam ia ki kyrteng ba lah ban pyni na ka bynta ka jingwad ia ka directory.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Peit bniah ia ki jingialehkai bad jied kino ki show ban bud.</string>
+    <string name="brink_onboarding_screenshot_title">Upload ia ki dur skrin</string>
+    <string name="brink_onboarding_screenshot_unavailable">Ka jingwad podcast kam lah ban long. Pyniasoh biang bad pyrshang biang.</string>
+    <string name="brink_onboarding_search">Wad ia ki podcast</string>
+    <string name="brink_onboarding_search_empty">Ym shym la lap ia ki podcast. Pyrshang sa kawei pat ka jingwad.</string>
+    <string name="brink_onboarding_see_all">Peit ia baroh</string>
+    <string name="brink_onboarding_setup">Ka jingpynbeit ia ki podcast jong phi</string>
+    <string name="brink_onboarding_signing_in">Ka jingpynrung...</string>
+    <string name="brink_onboarding_start">Sdang sngap</string>
+    <string name="brink_onboarding_suggestions">Jied ia ki podcast ban bud</string>
+    <string name="brink_onboarding_suggestions_detail">Pynbud katto katne ki show ban sdang. Ka jingbam jong u ka san sawdong jong ki.</string>
+    <string name="brink_onboarding_tap_to_continue">Tap ha kano kano ka jaka ban bteng .</string>
+    <string name="brink_onboarding_top_chart">Top ha ka %1$s</string>
+    <string name="brink_onboarding_topics">Jied ia kaei kaba phi ieit</string>
+    <string name="brink_onboarding_topics_detail">Tap ia ki topic kiba sawa kum ma phi. Brink u iai bteng ban nang katba u dang sngap.</string>
+    <string name="brink_open_show">Plie ia ka jingpyni</string>
+    <string name="brink_playback_audio">Ka jingstet bad ka sur</string>
+    <string name="brink_playback_autoplay">To bteng ban ialehkai hadien ka Up Next .</string>
+    <string name="brink_playback_custom_audio">Pynbeit ia ka jingstet bad ka sur</string>
+    <string name="brink_playback_custom_skip">Pynbeit ia ki button skip</string>
+    <string name="brink_playback_defaults_summary">La pyndonkam da ki podcast kiba bud ia ki jingpynbeit jong ka app.</string>
+    <string name="brink_playback_episode_boundaries">Hapoh kawei pa kawei ka bynta</string>
+    <string name="brink_playback_interruptions">Ki jingpynthut</string>
+    <string name="brink_playback_notifications">Haba ka jingpynbna ka play .</string>
+    <string name="brink_playback_player_display">Ka jingpyni jong u nongialehkai</string>
+    <string name="brink_playback_podcast_scope">Kane ka podcast</string>
+    <string name="brink_playback_resume">Rewind hadien ba la sangeh</string>
+    <string name="brink_playback_resume_help">Pynkylla biang khyndiat ia ka audio hadien ba la pynsangeh 5 minit ne kham slem.</string>
+    <string name="brink_playback_resume_rewind">Rewind haba sdang biang</string>
+    <string name="brink_playback_seconds">%1$d sekhon</string>
+    <string name="brink_playback_start_resume">Ka jingsdang bad jingsdang biang</string>
+    <string name="brink_playback_using_audio_defaults">Ka pyndonkam ia ka jingstet jong ka app, ka jingpynbeit ia ka jingsngap jar bad ka jingpynheh ia ka sur.</string>
+    <string name="brink_playback_using_skip_defaults">Ki jingpynbeit jong ka app: shadien %1$d sekhon, shakhmat %2$d sekhon.</string>
+    <string name="brink_player_classic">Klassik</string>
+    <string name="brink_player_classic_description">Ka jinglehkai rit kaba iaid halor ka bar pyni.</string>
+    <string name="brink_player_episode_notes">Ki jingthoh shaphang ki bynta</string>
+    <string name="brink_player_episode_video">Ka video jong ka episode</string>
+    <string name="brink_player_move_earlier">Pynkylla %1$s kham mynshuwa</string>
+    <string name="brink_player_move_later">Pynkylla %1$s hadien</string>
+    <string name="brink_player_move_to_top_of_more">Pynkylla %1$s sha jrong jong More .</string>
+    <string name="brink_player_position">Ka jaka pynlehkai</string>
+    <string name="brink_player_prioritize_more_actions">Pynkhreh ia kiwei pat ki jingleh</string>
+    <string name="brink_player_prioritize_more_actions_hint">Jied kino ki shortcut kiba paw nyngkong ha More.</string>
+    <string name="brink_player_speed_description">Ka jingstet jong ka jingpyni, %1$s sien .</string>
+    <string name="brink_player_strip">U nongialehkai Strip</string>
+    <string name="brink_player_strip_description">La buh hapoh ka bar pyniaid ha ki jingpynbeit dur ba rit.</string>
+    <string name="brink_podcast_settings_alerts">Ki jingpynbna ba thymmai</string>
+    <string name="brink_podcast_settings_archive_rules">Kiei ki bynta ban buh jingthoh</string>
+    <string name="brink_podcast_settings_archive_summary">Burieh ia ki episode ba la pyni lane kiba la rim</string>
+    <string name="brink_podcast_settings_custom_list">Pynbeit ia ka thup jong ki bynta</string>
+    <string name="brink_podcast_settings_display_summary">Pyniapher bad pynlong kynhun ia ki bynta</string>
+    <string name="brink_podcast_settings_downloads_summary">Ki jingpynrung hi dalade bad ki jingthew jong ki bynta</string>
+    <string name="brink_podcast_settings_episode_list">Ka thup jong ki bynta</string>
+    <string name="brink_podcast_settings_list_defaults">Ki jingpynkylla ia ka app: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Pynrung ia ka lynti lyngkot jong ka podcast</string>
+    <string name="brink_podcast_settings_pin_summary">Plie ia kane ka podcast na ka home screen jong phi .</string>
+    <string name="brink_podcast_settings_playback_summary">Ka jingstet, ka sur bad ka jingkiew</string>
+    <string name="brink_podcast_settings_playlists_summary">Pynrung ia kane ka podcast ha ki thup jingrwai ba stad</string>
+    <string name="brink_podcast_settings_priority">Pynkhreh ia ka iing</string>
+    <string name="brink_podcast_settings_queue_summary">Pynrung ia ki bynta ba thymmai ha Up Next .</string>
+    <string name="brink_podcast_settings_sort_group">Ka jingpynbeit bad pynlong kynhun</string>
+    <string name="brink_podcast_settings_title">Jingpynbeit ia ka podcast</string>
+    <string name="brink_preview_show">Pyni lypa</string>
+    <string name="brink_profile_choose_photo">Jied ia ka dur</string>
+    <string name="brink_profile_edit_photo">Pynbeit ia ka dur ba kyrpang</string>
+    <string name="brink_profile_listened_for">U’n sngap ia ka .</string>
+    <string name="brink_profile_photo_failed">Ka dur profile jong phi kam lah ban shah pynsah. Pyrshang biang da ka dur na ka library jong phi.</string>
+    <string name="brink_profile_photo_picker_failed">Ka nongshim dur kam lah ban plie. Pyrshang biang.</string>
+    <string name="brink_profile_remove_photo">Pynduh noh ia ka dur</string>
+    <string name="brink_profile_system_notifications">Ki jingpynbna system</string>
+    <string name="brink_profile_theme">Ka jingshai bad ka jingdum</string>
+    <string name="brink_profile_view_stats">Peit ia ki jingkhein jingdiah</string>
+    <string name="brink_publisher_ad_skip">Lait noh ia ka jingpynbna ba la buh dak da u nongpynmih</string>
+    <string name="brink_publisher_ad_undo">Pynphai noh ia ka jingpynbna</string>
+    <string name="brink_queue_hide_search">Burieh ia ka jingwad</string>
+    <string name="brink_queue_history_add_missing">Pynrung ia ki bynta ba la jah</string>
+    <string name="brink_queue_history_replace">Pynkylla noh hadien</string>
+    <string name="brink_queue_history_replace_description">Ki episode ba la buh kin bujli ia ki episode ba dang ap. Ka episode ialehkai jong phi ka sah ha ka jaka ba ka don.</string>
+    <string name="brink_queue_history_replace_title">Ka jingpynkylla ia ka lain Up Next jong phi?</string>
+    <string name="brink_queue_open_inbox">Plie ia ka Inbox</string>
+    <string name="brink_queue_play_time">Pynlehkai · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s sha kadiang</string>
+    <string name="brink_queue_search">Ka jingwad kaba bud</string>
+    <string name="brink_queue_search_count">%1$d na %2$d ki bynta ba iadei</string>
+    <string name="brink_queue_search_failed">Up Next ym lah ban wad .</string>
+    <string name="brink_queue_search_hint">Pyni, bynta, lane jingthoh</string>
+    <string name="brink_queue_searching">Ka jingwad bniah hadien...</string>
+    <string name="brink_queue_time_known">%1$s · %2$s la tip</string>
+    <string name="brink_queue_time_left">%1$s · %2$s sha kadiang</string>
+    <string name="brink_search_bookmarks">Wad ia ki dak kot</string>
+    <string name="brink_search_collection">Wad ia ki bynta</string>
+    <string name="brink_search_downloads">Ka jingwad ia ki jingpynrung</string>
+    <string name="brink_search_languages">Ki ktien wad</string>
+    <string name="brink_search_settings">Ki jingpynbeit wad</string>
+    <string name="brink_select_shown">Jied ba la pyni</string>
+    <string name="brink_settings_home_sections">Ki bynta jong ka iing</string>
+    <string name="brink_settings_update_preferences">Pynthymmai ia ki jingkwah</string>
+    <string name="brink_show_listened">%1$s jong %2$s la sngap .</string>
+    <string name="brink_show_listened_unknown_duration">%1$s la sngap .</string>
+    <string name="brink_sleep_timer_notification">Brink ka por thiah</string>
+    <string name="brink_sleep_timer_remaining">Ka por kaba sah</string>
+    <string name="brink_stats_all_time">Baroh ki por</string>
+    <string name="brink_stats_load_failed">Ka jingsngap stats kam lah ban load.</string>
+    <string name="brink_stats_since">Naduh %1$s.</string>
+    <string name="brink_stats_this_year">Mynta u snem</string>
+    <string name="brink_strip_loading">Ka jingpynrung</string>
+    <string name="brink_strip_more_actions">Kiwei pat ki jingleh ban pyni</string>
+    <string name="brink_strip_open_player">Plie ia u nongialehkai na ka bynta %1$s.</string>
+    <string name="brink_strip_skip_back">Pynphai biang %1$d sekhon</string>
+    <string name="brink_strip_skip_forward">Shakhmat %1$d sekhon</string>
+    <string name="brink_strip_timer_off">La pynsangeh ia ka por</string>
+    <string name="brink_strip_timer_on">Ka por</string>
+    <string name="brink_sync_checking">Ka jingpeit ia ka Google Drive na ka bynta ka jaka pule jong phi...</string>
+    <string name="brink_sync_continue_offline">Bteng katba dang ap ia ka sync</string>
+    <string name="brink_sync_failed">Ka Google sync kam lah ban pyndep. Ka local library jong ngi ka lah save ha kane ka phone.</string>
+    <string name="brink_sync_no_backup">Ym pat don save library ha kane ka Google account haduh mynta .</string>
+    <string name="brink_sync_now">Sync mynta</string>
+    <string name="brink_sync_off">Ka jingpyniadei ia ka Google laibrary ka la jah</string>
+    <string name="brink_sync_reconnect">Sign in biang ban sdang biang ia ka Google sync</string>
+    <string name="brink_sync_restored">La pynphai biang ia ka kot na ka Google Drive.</string>
+    <string name="brink_sync_saved">La pyniadei ia ka laibrari</string>
+    <string name="brink_sync_title">Ka jingpyniadei ia ka kot pule jong ka Google</string>
+    <string name="brink_sync_waiting">Ki don ki jingkylla kiba ap ban sync .</string>
+    <string name="brink_sync_wifi">Ka ap ia ka Wi-Fi ban pyniadei ia ka library jong ngi .</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 sngi mynshuwa</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Ka jinglum lang jong ngi hi .</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Ka jingpynbna kaba jem katba Brink u dang peit ia ki podcast. Ka donkam ia ki jingpynbna ban shah.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Ka show ka lah ban don ha kawei ka folder.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Shaphang</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Ka jingkhein ia ka jingstet jong ka jingpyni ha ka por ba dang sah jong u nongialehkai</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Ki jingleh</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Add ia ka bookmark ban phai biang sha ka timestamp ba thikna jong ka lane save ia ka note.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Pynrung ia ki episode ha ka Up Next na ki menu jong ki.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Pynrung ia ki jingpynmih ha ki por ban wan na ki podcast ba la jied. Ki episode kiba la don lypa kim shah pynrung haba phi pyntreikam ia ka kyndon.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Pyndap ia ki file ba la wanrah sha Up Next .</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Pynrung ia ki bynta ba thymmai</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Pynrung ia ki jingpyniaid ia ka jingpyni bad ki lynti ba beit sha ka library jong phi.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Pyndap ia ka show ha ka screen ba sdang</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Pynrung ha kaba kut jong ka Up Next .</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Pyndap ha ka thup jingrwai</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Pyndap ia ka lain</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Pynbeit ia ka por kaba sah</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Ba lah shai</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Hadien 24 kynta. Ka buh ia ki kopi da ka kti, ki jingsngewtynnad, ki jingthoh bad Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Hadien 24 kynta. Ka buh ia ki jingpynrung da ka kti, ki jingsngewtynnad, ki dak kot bad ki bynta ha ka Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Baroh-ar</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Baroh ki show ba la bud</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Baroh ki podcast</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Ailad ia ka jingbuh jingthoh hi ban kynthup ia ki episode kiba phi sngewtynnad</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Ailad ia ki kyndon ban pynrung</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">La pyndonkam ia ka Brink? Pynphai biang ia ka library jong ngi .</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Pynbeit biang ruh ia ki jingpynbeit jong ka thup jong ki episode ba kyrpang haba pynkylla ia ka jingpynbeit ba la buh lypa.</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Pyni beit ia Up Next ha ki rong kiba dum</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Ka jingjied kaba thylli ka kynthup ia baroh ki show ba la bud.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Ka jingpynkynmaw kaba lah ban jied ha kane ka phone; ka jingpynpoi ka lah ban pynslem da ki Android jingpyniaid jong ki battery.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Kano kano ka folder</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">ikon app</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Ka ktien app</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Ka dur jong ka app, ka tiar, ki jingpynbeit bad ka jingthoh app ba dang shen. Ym don podcast ne jingsngap histori.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Ka jingwan paw</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">La pyndonkam ha ki podcast khlem ki jingpynbeit ba kyrpang</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Ka treikam na ka bynta ki jingpynrung hi</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Ka treikam na ka bynta ki jingpynrung manual ba thymmai</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Ka treikam ha ka jingpynbna jong ki lad pathai khubor, ka jingkhang ia ka dur bad Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Pynlong da kane</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Pyndonkam ia ki jingkylla ha ka .</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Pyndonkam ia ki podcast ba la don lypa</string>
+    <string name="brink_ui_archive_534112" formatted="false">Dulir barim…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Dulir barim</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Pynsah ia baroh ki episode ba la pyni...</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Ka jingbuh bad jingbuh</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Ka bynta ba la buh jingthoh?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Ka archive ka buhrieh ia ki episode bad weng ia ki kopi ba lait. Ka jingsngap ia ka histori bad ki por ba la pynim ki sah.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Pynsah ia ki bynta bym treikam</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Pynsah ia ki bynta ba la pyni</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Ki episode ba la buh lypa la buhrieh na ka feed jong phi. Ki kopi ba lait bad ki jingpynrung ha ka lain ba dang sahteng la weng noh; ka histori sngap, ki jingsngewtynnat bad ki jingthoh ki sahkut.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Pynsah ia ka bynta ba dang ialehkai bad pynlehkai ia kaba bud .</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Pynbeit ia ka jingbthah ba kyrpang...</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Ki jingtrei art bad ki jingpyniaid ia ka jingpyni</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Ka jingdro ha ka skrin ba khang</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Kylli shwa ban pyni ia ka episode ba la dep download .</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Ia ki Audio bad video clips la shna ha kane ka phone bad ki lah ban shim por khyndiat por na ka bynta ki episode ba la stream.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Ki jingktah jong ka sur</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Ka audio ka jah jem ha ki san sekhon ba khatduh.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Pyndap hi dalade</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Ka jingbuh jingthoh hi</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Ka jingpynrung hi dalade</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Ka jingbuh jingthoh hi ka buh ia ka bynta ba mynta, Up Next bad ki dak kot. Ki episode ba la pynphai biang la iada na ka jingpynbeit ia ki episode.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Ki jingpynkylla hi ki pyndonkam ia ka jingpyniasoh bym don meter .</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Ki jingpynkylla hi dalade kin sa sangeh noh. Yn buh ia ki jingpynkylla cloud ba la don lypa bad ka library ba marjan.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Ka jingthew jong ka jingpynrung hi dalade na ka bynta kawei ka show</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Ki jingpynrung hi dalade</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Ki jingpynrung hi dalade ha ka Wi-Fi tang .</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Ka automatic Drive backups kan sangeh noh ha kane ka phone. Ka library jong ngi hangne ​​bad ki backups jong ngi ha Google Drive la buh.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Ki jingpynrung hi dalade ia ka thup jingrwai</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Ka jingpynbeit ia ka lain kaba thymmai kam lah ban load.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Ki kyndon ba treikam hi ki buh ia ka bynta ba mynta, Up Next bad ki dak kot. Ki episode ba la sngewtynnad la buh lymda la pyntreikam haneng. Ka jingpynkylla archive ka pynphai biang ia ka jingshai khlem da pynrung biang.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Ka jingpynmih hi dalade</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Ki podcast kiba bud kiba mih hi dalade</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Ka jingtrei kaba treikam hi ka ap ia ka battery bad ka jaka buh kaba biang. Android ka lah ban pynslem ia ka. Ka jingpynkylla ia ka cache ka long kaba shipor; pyndonkam Download na ka bynta ka copy ba la buh offline.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Bud hi dalade ia ka podcast haba phi pyni ia kawei na ki bynta jong ka</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Pynlehkai hi dalade</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Ki jingpynmih kiba lah ban ioh na ki show kiba bud.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Ka met</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Phai biang sha u nongialehkai</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Phai biang sha ki list jingrwai</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Phai biang sha ka histori jong ka lain</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Phai biang sha ki jingpynbeit</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Phai biang sha ki jingpynbeit</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Back ban pdiang sngewbha</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Back up hi dalade</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Pynphai biang mynta</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Ki dak</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Ka por thiah</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Ki jingpyniaid ia ka por thiah kim lah ban treikam katba ka library jong phi ka dang load ne pynthymmai.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Ka jingsawa jingpynskhem jong ka bookmark</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Jingpynkynmaw</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Ki dak kot</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink ka pynrung biang ia kawei pa kawei ka bynta ba la buh sha ka jaka ba thymmai bad weng noh ia ka kopi kaba rim. Ki episode ki iaid haduh ban da kut ka kopi thymmai jong ki.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink na ka bynta Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink kam don ki jingkhein, ki jingpynbna, ki jingpeit bniah ne ka jingbuddien. Ka library jong phi, ka histori jong ka jingsngap bad ki jingkhein jingdiah ki sah ha kane ka phone;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink ki sah lieh, lieh bad rong saw; ka jingtrei art ka pynbiang ia ka rong.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink ka website</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache ia ka episode baroh kawei katba dang pyni</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Pyndam</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Pynsangeh noh ia ka bynta</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Jingthoh (jied)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Ka dur jong ka card bad ka video</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Kad, QR lane klip .</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Pynkylla ia ka por</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Ki jingkylla ki treikam ha kane ka podcast .</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Ki Lynnong</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Peit ia ki episode ba thymmai na ka bynta ki jingpynbna, ka Up Next kaba thymmai bad ki jingpynrung. Ka jingplie ia ka show ka pynthymmai ia ka.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Jied ia ka jingpynkylla Brink Android .</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Jied ia ka jinglum jingtip na ka Library.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Jied ia ka por ne jingkut kaba thymmai .</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Jied ia ka preset lane set ia ka jingkhein ba la buh kyrpang.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Jied ia ka folder</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Jied kumno ka por thiah kan sdang biang.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Jied katno u nongialehkai u jngi shadien bad shakhmat.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Jied ia ki por hapdeng na ka bynta kane ka podcast</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Jied OPML ka phail</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Jied ia ki podcast</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Jied ia ki lynti lyngkot bad ka jingpynbeit jong ki. Kiwei pat ki sah hapoh u More.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Jied ia ki show</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Jied ia ki show na ki jingpynbeit jong ki. Ki jingpynrung kiba la don lypa la buh haba kane ka jingthew ka kylla.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Jied ia u button row ba kongsan bad swipe ia ka lain ba nyngkong. Ki jingleh ba shai jong ka Play bad ka lain ki sah ha ka More.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Jied ia ka sur bad jingkhih jong ka bynta ba thymmai ha ki jingpynbeit Android .</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Jied ia ki phang ban pynbeit kyrpang ia ka jinglap</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Jied haduh 100 tylli ki podcast. Ki nongpdiang ki lah ban pynrung ia kane ka OPML file; ka don ia ki jingpyniasoh feed bad ym don histori sngap.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Jied haduh lai tylli ki button ha ki jingpynbna jong ki episode ba thymmai.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Jied shano ki jingpynmih ha ki por ban wan na kane ka podcast kin paw.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Jied kino ki jingrwai ba stad kiba kynthup ia ki bynta na kane ka show.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Pynkhuid ia ki jingpynrung hi</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Bashai</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Pynkhuid lut</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Pynkhuid ia ka cache jong ki jingdro</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Pynkhuid ia ka jingwad bookmark</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Ka histori kaba shai</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Pynkhuid ia ka histori jong ka lain</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Ka histori jong ka lain?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Ki jingwad ba dang shen?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Pynkhuid ia ka jingwad</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Pynkhuid ia ka cache</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Ka jingwad bniah ia ka jingthoh</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Pynkhuid kaba hadien</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Ka jingpynkhuid kaba hadien?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Khang ia ki dak kot</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Khang ia u nongialehkai</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Khang ia ka jingwad</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Khang ia ka jingjied</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Pyni ia ki dak kot</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Rong</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Wiget jong u nongialehkai ba rit</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Pyniasoh Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Bteng</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Bteng ban sngap</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Bteng biang ia ka episode ba mynta</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Ka jingpyni bteng</string>
+    <string name="brink_ui_create_475949" formatted="false">Pynjialong</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Shna shwa ia ka folder ha ka Library.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Shna ia ka playlist manual ha ka Library shwa.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Pynlong bad pyndap .</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Shna ia ka clip</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Ka lynnong kaba mynta</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Ka bynta ba mynta</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Ka por ba mynta</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Ki jingleh jong ki lad pathai khubor</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Ka jingbthah ba kyrpang</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Ka jingpyni ba kyrpang</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Ki por skip ba la shna kyrpang</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Ka jingpynkynmaw ban sngap man ka sngi</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Kumba 15 minit hadien ki jingkylla, ryngkat man ka sngi, haba Android ka ailad ia ka jingtrei ba shadien .</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Ka jingdum shaneng</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Ka jingpyndonkam ia ki data</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Pyndam ia ki jingpynrung katkum ka jinglong jingman jong ka jingsngap</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Pyndam noh ia ki jingpynrung kiba long .</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Pyndam</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Pyndam ia ki file hadien ba la dep lehkai .</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Pyndam noh ia ka folder</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Pynduh ia kane ka file?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Ka ktien jong ka tiar</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Pynsangeh</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Pyniasoh Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Ka jingpynkylla ia ka Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Lap bad wad ia ka thain</string>
+    <string name="brink_ui_display_34e108" formatted="false">Jingpyni</string>
+    <string name="brink_ui_done_11a676" formatted="false">Lah dep</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Pynduh ia baroh...</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Download</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Download ia ka episode ba thymmai haba bud .</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Ka jingthew ban pynrung</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Pynduh ia ki episode ba thymmai .</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Pynduh mynta · ailad ia ka mobile data</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Pynduh hi dalade ia ki list jingrwai</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Pynduh biang ia ki dur jong ka podcast bad ki bynta</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Download ia kaba bud hi dalade</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Lah ban download hadien</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Download haba bud .</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Ki jingpynrung</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Ki jingpynrung ha ka mobile data</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Ki jingpynrung ia ki lynti lyngkot</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Ka por</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Ki hukum jong ka por ki khein ia ka por ba la dep sngap.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Pynbeit ia ka kyrteng</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Pyndep ia ka jingpyni</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Ki jingleh jong ka bynta</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Ki jingkut jong ki bynta bad ki lynnong</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Ki jingtip ba bniah shaphang ka episode</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Ka jingkut jong ki episode</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Ka jingpyniasoh ia ka episode</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Ki thup jong ki bynta</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Ki jingthoh shaphang ki bynta</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Ki jingthoh jong ki episode kim lah ban load. Ka library ba la buh ka long kaba khlem pynkylla.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Ka bynta jong ka lain jong ka episode</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Ka Episode kam lah ban ioh</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Ka episode kaba lah ban ioh ha kane ka kot. Ka por bad ka note jong ngi la buh.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Ki bynta</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Ki bynta na baroh ki podcast</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Ki episode ki pynthymmai hi dalade katba ka library jong phi ka kylla.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Pynheh ia u player haba phi jied ia ka episode .</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Ka jingpynmih shabar bad ka jingpynkylla</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Pynmih ia ka file ba la buh kyrpang</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Ka jingai jingpyntip</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Pynsngew ia ki jingjied, jingpyni bad ki por ba la buh</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Ka jingpeit bniah ia ki file</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Pyni ia ka podcast ba la bud .</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Pyni ia ki file ba la dep bad pynphai biang ia ki link ba lait</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Shem ha ka jingthoh</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Shem ia ki podcast</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Ka wad ia ki podcast ba la dep pyndep bad pynphai biang ia ki jingpyniasoh jong ki. Ia ka audio la buh ha kane ka tiar; ym don ei ei kaba la shah download ne shah pyndam.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Pyndep ia kane ka episode bad pyni ia kaba bud ha Up Next .</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Pynbeit ia ki jingpynrung</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Kyrteng jong ka folder</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Ki folder</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Bud</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Bud ia ka podcast ban iohi ia ki jingpynmih jong ka ha ka Inbox jong phi.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Pynbud ia ka show ban add ia ka ha kane ka folder.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Pynbud ia ka jingpynbna RSS</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Pynbud ia man la ka podcast ha ka file ba la phah shabar</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Bud ia ka jingpyni</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Pynbud ia ki show ba phi ialehkai</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Ki jingpyni ba la bud, ki jingsngewtynnad, Up Next, ki thup jingrwai, ki dak kot, ka jingkiew ha ka jingsngap, ka jingtip, bad ki jingsngewtynnat. Ki jingrwai bad ki jingrwai ba la wanrah ki sah ha ka phone jong phi. Backup ki dei ki data ba kyrpang jong ka app ha ka Google Drive jong phi; kim ju pyniadei bad ka iCloud ne pyniasoh ia ki jingkylla hapdeng ki tiar.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Babud</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Ioh jingtip ynda kane ka show ka la pynmih ia ka bynta</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Leit ban pyni</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive ki jingpynkylla bad ki file ba lah ban rah .</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Ki bynta jong ka kynhun</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Ka kynhun bym shym la file ka pyni ba iasam ia ka kyrdan. Ym don ba kylla haduh ban da shna ia ka folder.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Ki jingpyniaid bad ki jingtip ba bniah</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Ka jingai jingmut</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Ka jingeh?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Ki jingpyniaid ia ki shkor</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Iarap</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Jingiarap ha ka web</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Burieh ia ka jingpynbna haba la pynsangeh</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Burieh ia ki episode ba la jied, weng noh ia ki copy offline jong ki bad weng noh ia ki na Up Next. Ka episode kaba mynta la buh. Ki jingsngewtynnat, ki jingthoh bad ka histori jingsngap ki sahkut. Ka jingpynkylla kam lah ban pynrung biang.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Hide ia kane ka episode bad weng noh ia ka download bad pending Up Next entry jong ka. Ka jinglong jingman jong ka jingsngap, ki like bad ki jingthoh ki sah. Ka episode kaba mynta la buh.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Burieh ia kane ka episode, weng noh ia ka offline copy jong ka bad weng noh ia ka na Up Next. Ka episode kaba mynta la buh. Ki jingsngewtynnat, ki jingthoh bad ka histori jingsngap ki sahkut.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Histori</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Iing</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Ka skrin ba shakhmat</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Kumno Brink ka pyntreikam ia ki jingtip jong phi .</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Wanrah na shabar</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Pynrung ia ka sur</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Pynrung na kawei pat ka app</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Pynrung OPML ia ka phail</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Pynrung OPML na ka jingpyniasoh</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Pynrung ia ka thup jong ka podcast</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Pynrung ia ki podcast</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Ka dang iaid shakhmat</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Kynthup ia ki bynta ba la buh lypa</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Kynthup ia ki bynta ba la buh lypa ha ka thup jong ki bynta jong kawei pa kawei ka show katkum ka jingpynkylla</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Kynthup ia ki bynta ba la sngewtynnad</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Kynthup ia ki bynta ba la pyni haba peit ia ki bynta jong ka show ha Android Auto lane ha ka kali .</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Ioh pateng ia ka jingpynbeit ryntih bad jingpynbeit kynhun .</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Ka jingsdang biang ia ka jinglehkai kaba stad</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Ki jingsngewtynnad</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Ka jingpynbna, ka jingpynbna bad ka jingpynbna biang</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Pynsah ia ka kopi jong ka episode ba mynta bad Up Next kum ka playlist. Ka Up Next hi kam ju kylla.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Ka kopi jong ka file .</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Buh ia ki episode ba thymmai</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Pynsah ia ka skrin</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Pynsah ia kane ka episode ha ka jaka sngap</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">To buh ia kane ka khyllipmat</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">To buh ia ka library jong phi bad phi .</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">sngi ba khatduh</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Ka backup kaba jop kaba khatduh</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Ka jingpynbeit</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Iehnoh ia ka jingkynthoh ha ka Google Play .</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Ai ba uno uno un scan ia kane ka bynta</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Ka jingpynkylla ia ka Laibrari</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Ka jaka ban pule ki kot</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Ki laisen bad ki jingpynbna na ka bynta ki prokram ba plie la pynrung ha ka Brink. Ki file tynrai ba la pynrung ki don harum.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Ki laisen bad ki jingpynshisha ia ka tynrai</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Kum ba la jied</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Tang ki episode ba la sngewtynnad</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Ka jingbuh kyndon ia kawei ka jingpyni</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Ka kyrteng list</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Sngap katto katne ki episode bad ki show ba pawnam jong phi kin sa paw hangne.</string>
+    <string name="brink_ui_listened_320591" formatted="false">La sngap</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Ka por pynkynmaw ban sngap</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Ka por sngap ka kynthup ia ka histori sngap jong kane ka phone. Ka por ba la pynim la khein naduh ba la sdang ia ki stats. Ki stats kim dei ki bynta jong ki jingpynkylla.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Ki jingsngap baroh, ka por ba la pynlut bad ka jingpynkylla biang jong phi man la u snem ka sdang biang na ka zero. Ka jingsngap ia ka histori ka long kaba la buh.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Pynrung shuh shuh ia ki podcast</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Ka jingpynrung ia ki lynnong...</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Ka jingpynmih ia ka jingthoh jong u nongpynmih...</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Pynlong ia ka thup jingrwai da ka kti, lane pyndonkam ia ki kyndon ban pynneh ia kawei.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Pynlong ia ki sur kiba jem ban kham suk ban iohsngew .</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Pynlong ia ki sur kiba kham jem ban kham suk ban iohsngew .</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Pyniaid ia ki jingpynrung</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Ka jingpynkhuid da ka kti</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Ki jingpynrung da ka kti ki pyndonkam da ka jingpynbeit mobile-data haneng</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Ki jingpynrung da ka kti ki pyndonkam ia ka jingpynbeit ia ka mobile-data ha ka jingbuh jingkynmaw bad jingpyndonkam ia ki data</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Mark kumba la lehkai</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">U Mark u la lehkai</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">U Mark u khlem ialehkai</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Ka minit kaba heh tam</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Ka jingbthah treikam jong ki lad pathai khubor</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Minit kaba rit</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Kiwei pat ki jingleh</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Shuh shuh</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Ka jaka kaba kham bun na ka bynta ki jingtip shaphang ki episode</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Kiba bun ki apps podcast ki lah ban pynmih ia ka file OPML kaba thoh ia ki show kiba phi bud. Brink ka bud ia man la ka jingpyni ha ka.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Khih</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Pynkylla kham kloi</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Pynkynriah ia ki jingpynrung ba la don lypa</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Pynkynriah hadien</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Move ka pyni shaneng ne shapoh. Ki show thymmai ki iasoh bad kaba kut.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Da kaba pynkynriah ia ka show hangne ​​ka weng noh ia ka na ka folder ba mynshuwa jong ka.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Kyrteng</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Ki tiar tynrai 3 Pynpaw · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Ki jingleh jong ka bynta ba thymmai</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Ki bynta ba thymmai</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Folder thymmai</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Ka thup jingrwai ba thymmai</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Ki jingpynmih thymmai</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Kaba kham thymmai</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Ka sur ba la wanrah thymmai ka iasoh bad kaba kut jong ka lain jong phi</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Khubor bad jingiarap .</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">U button ba bud</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Ka bynta kaba bud</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Ym shym la ai lynnong</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Ym don ki episode kiba iadei.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Ym don ki dak kot kiba iadei</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Ym don jingthoh ba iadei</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Ym don jingthoh jong u nongpynmih kot</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Ym pat buh ia ki jingkylla ha ka lain</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Ym don jingthoh ba lah ban pule</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Ym don jingmih</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Ym napdeng kine</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ym dei mynta</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Ym pat don ei ei hangne</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Ki jingpynbna</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Ki jingpynbna bad ki jingpyniaid ia ki lad pathai khubor</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Mynta dang ialehkai</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">jong ka jingsngap</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Off ka pynsah ia ki jingpynrung jong ki episode kiba phi sngewtynnad</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Ka jingsngap khlem line</string>
+    <string name="brink_ui_older_03281c" formatted="false">Kaba kham rim</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Ki jingmih online kim lah ban ioh</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Tang ha ka Wi-Fi.</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Tang ki snap ba la buh; ka queue kaba mynta ka sah kumjuh.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Tang katba dang charge</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Plie ia ki episode ba la buh ha kane ka tiar</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Plie ia ka Laibrari</string>
+    <string name="brink_ui_open_player" formatted="false">Plie ia u nongialehkai</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Plie ia ka player ynda la sdang ban pyni</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Ki laisen ba plie</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Plie hadien</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Ka bynta ba plie...</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Ka plie ha kane ka por ha Brink.</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Ba lah ban jied. Brink kam don ki server: ka account jong phi ka sah ha kane ka phone, bad ki backup ki leit tang sha ka folder ba kyrpang ha ka Drive jong phi.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Hukum</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Pynrung ia ka web address kaba shakri ia ka file OPML .</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Sangeh shipor</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Pynlong kyrpang biang</string>
+    <string name="brink_ui_play_436e61" formatted="false">Drama</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Pynmih ia ka sur kaba lyngkot haba la buh ia ka dak jong ka headphone .</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Pyni ia ka bynta</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Play khatduh</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Play kaba thymmai</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Pynlehkai hadien</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Play halor ki jingpynbna</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Pynmih ia kaba bud ha ka tap</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Pyni ia ka video kum ka jingsawa</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Ka jingpyni</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Ka jinglehkai ka la kylla. Pyrshang ban plie biang ia kine ki jingleh.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Ka jingpyni, jingpynrung bad ki jingkwah</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Ki jingeh ha kaba pyni</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Ki jingpynbeit jong ka jingpyni kim lah ban treikam katba ka library jong phi ka dang load ne pynphai biang.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Ki jingpynbeit ia ka jingpyni</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Ka jingstet jong ka jingpyni</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Ka jingpyni kan sangeh hi dalade ynda kane ka timer ka la kut.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">La lehkai</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Nongialehkai</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Ki lynti lyngkot jong ki nongialehkai</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Ka kyrteng jong ka thup jingrwai</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Ki thup jingrwai</string>
+    <string name="brink_ui_podcast_show" formatted="false">Ka jingpyni podcast</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Kham bha ia kane ka podcast ha ka iing</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Peit lypa</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Ki button ba mynshuwa bad ba bud ha ki headphone, ki kali bad ki tiar Bluetooth .</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Ki hukum ba mynshuwa bad ba hadien ki treikam ha man la ka podcast, kynthup ïa ki tiar Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">U button ba mynshuwa</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Pynkhreh ia ka jingthikna</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Ka jingpyni ba kongsan</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Jingbuhrieh</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Ka polisi jinglong kyrpang</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Ka jingpaw tang ka khmat</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Ka jingpyniasoh jong u nongpynmih bad ka jingpyniasoh Brink .</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Ka network jong ki nongpynmih kot</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR u code</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Ka histori jong ka lain</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Ka histori jong ka lain kam lah ban load. Ka queue kaba mynta kam shym la kylla.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Ka jingpynbeit lain</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Ka dor Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Ki jingkylla ba dang shen</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Ki jingwad ba dang shen</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">La ai jingmut da kane ka show</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Rekod bniah ia ki jingkhein jingdiah jong ka jingsngap</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Ka jingpynrung</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Pynphai biang ia ka library ba mynshuwa</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Pynthymmai</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Pynthymmai ia baroh ki jingdro</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Pynthymmai mynta</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Pynthymmai ia ki podcast ha ka liang ba shadien</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Pynthymmai ia ka jingpyni</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Pynthymmai ia ki jingpyni</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Pynthymmai ban check ia kane ka account na ka bynta ki library ba la buh Brink.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Ka por pynkynmaw</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Pynduh ia ki jingpynrung</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Pynduh noh ia ki jingpynrung...</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Pynduh noh ia man la ka episode kaba ap. Ka episode ba ialehkai ka sah, bad ka histori jong ka lain ka buh ia ka kopi.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Pynduh noh na ka Up kaba bud</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Pynduh ia ka audio ba la wanrah shisien ba la pynsawa ia ka haduh kaba kut .</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Pynduh ia ki jingpynrung ba la jied?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Pynduh noh ia ka jingpynbna media katba dang pynsangeh ia ka jingpyni .</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Pynkylla kyrteng ia ka file</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Pynkylla kyrteng ia ka thup jingrwai</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Ka pynbeit biang ia ki episode kiba ap katba dang bat ia ka episode ba mynta bad ka jinglong jong ka jingpyni. Ki value kiba iaryngkat ne ki bym tip ki bat ia ka jingpynbeit jong ka queue jong ki.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Pynbud biang ia ka jingpdiang sngewbha bad ka jingpynbeit ia ka phang</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Ka jingpynkylla Up hadien?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Pynbeit biang</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Reset ia ki jingsngap?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Pynphai biang sha ka jinglong tynrai</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Ki jingjied ban sdang biang</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Pyllait biang ia u timer ba mynshuwa</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Pynphai biang ia ka jingthoh ba la buh kyrpang</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Pynphai biang ia ka file ba la buh</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Pynphai biang na ka Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Pynphai biang ia ka laibrary</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Pynphai biang ia ka lain</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Pynphai biang ia ka library jong ngi .</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Ka jingpynphai biang ia ka library jong phi...</string>
+    <string name="brink_ui_resume_listening" formatted="false">Sdang biang ban sngap</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Pyni biang ia ka jingsngap lyngkot</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Pynphai biang</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Jingbuh</string>
+    <string name="brink_ui_retry_942087" formatted="false">Pyrshang biang</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Pyrshang biang ia ki jingtip ba bniah jong ka episode</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Pyrshang biang ban buh ia ki bynta</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Pyrshang biang ban wad online</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Pyrshang biang ban pyni</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Pynphai biang 10 sekhon hadien ba la sangeh 5 minit, 15 hadien shi kynta bad 30 hadien shisngi .</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Pynphai biang 5 sekhon hadien ba la sangeh palat ia ka 30 sekhon</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS jingbam</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Kynshew</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Save ia ka kopi</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Pynsah kum ka thup jingrwai</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Save ia ki jingpynrung thymmai ha ka .</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Save ia ki jingpynmih thymmai hi dalade. Ki episode kiba la don lypa ki sah kumjuh.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Pynsah ia ki bynta ba la buh lain na ka bynta ban sngap offline</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Save ia ka episode ba thymmai haba phi bud ia ka show .</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Save ia ka episode ba thymmai tam haba phi bud ia ka show .</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Save ia kaba sah jong ka episode ba la stream ha ka jaka buh ba shipor na ka bynta ban sngap kham suk. Ka jingpyndonkam ia ka Wi-Fi lymda ki jingpynrung ia ki jingtip jong ka mobile ki don.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Save ha ka Google Drive jong phi bad pynphai biang haba phi pynkylla ia ki phone Android. Brink ka buh ia ki lai tylli ki jingpynkylla ba thymmai jong phi.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Ki jingpynrung ba la buh ki sah ha kane ka tiar. Ka jingpynkylla ia ka cache ka long kaba shipor.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Ka por ba la pynim</string>
+    <string name="brink_ui_search_49c266" formatted="false">Wad</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">wad ia ki folder</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Wad ia ki podcast ba im bad ka kot jong phi .</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Ki jingthoh wad, ki jingshim lane ki bynta</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Ka jingwad ka pyni</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Wad ban lap ia kiwei pat ki folder.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Ka jingwad ban lap ia kiwei pat ki show.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Wad ia ki podcast jong phi .</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Jied</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Jied ia ka bynta</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Jied ba la pyni (haduh 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Ki jingpynbeit</string>
+    <string name="brink_ui_share_29887a" formatted="false">Sam</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Sam ia ka sur</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Shah kard</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Iasam ia ki jingpeit bniah</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Share ia ka bynta</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Pyniasam ia ki podkast</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Sam ia ka link</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Iasam ia ka thup jong ka podcast</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Ka jingsam QR ka code</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Sam ia ka video</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Pynlyngkot ia ki jingsangeh bad pynlong ia ki sur kiba kham jem ban kham suk ban iohsngew.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Pynlyngkot ia ki jingsangeh ba sngap jar katba dang sngap</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Pyni ia ki jingleh kum ka jingstet bad Mark kumba la lehkai hajan ki jingpyniaid ia ka jinglehkai .</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Pyni ba la buh</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Pyni ia ki bynta ba la buh lypa</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Pyni ia ki jingdro jong ki episode ha ka jingpynbna jong ki lad pathai khubor, khang ia ka skrin bad ka jingpyni kali. Ka apply naduh ka episode kaba bud.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Pyni, nongpyniaid, nongwan, lane ka phang</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Pyni shuh shuh ia ki podcast</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Pyni ia u nongialehkai .</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Pyni ia ki bynta ba la pyni ha ka kali</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Pyni ia ka jingkiew jong ka jingpynthymmai</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Pyni ia ki jingpynbeit</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Pyni skip shadien bad sha khmat. Pynlip ban pyni ia ka episode kaba mynshuwa bad kaba hadien ha ka jaka jong ka.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Sain noh</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Pynmih noh na ka Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">La pynrung bad ka Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Skip biang</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Ki button ba lait</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Ki jingpyniaid skip</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Lait na ka jingpynkylla ia ka video ha ki video podcast ban pynneh ia ki data bad ka battery</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Skip shakhmat</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Skip ia ka jingpynrung</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Skip shabar</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Ka jingsngap jar</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Ka jingwad kaba kham slem hynrei kaba thikna ha ki katto katne ki MP3 file. Ka treikam ha ka episode kaba bud kaba la load.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Ki thup jingrwai ba stad</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Ki dur ba la buh shwa ban pynkylla ia ka lain. Ka jingpynkylla ka bujli ia ka Up Next katba ka dang bat ia ka episode ba mynta bad ka jinglong jong ka jingpyni jong ka.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Katto katne ki file kim lah ban pynshisha ba ki long kiba pura. La buh ia ki khlem da pynkylla.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Pynbeit ia ki bynta</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Ka sur bad ka jingkhih .</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Ka jingstet bad ka jingktah jong ka sur</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Lah ban pynbeit ia ka jingstet bad ka jingsawa na ka bynta kawei pa kawei ka podcast.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Ka jingsted bad ki jingktah .</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Ka dur jong ka madan, ka khana ne ka dur jong ka jaka</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Sdang na ka jaka ba mynta</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Sdang sngap</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Ki step na ka bynta Apple Podcasts, Spotify, Pocket Casts bad kiwei kiwei</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Sangeh bad khang ia kane ka episode. Up Ka jingsah.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Sangeh ha ka por shongthait kaba tynrai ha ka jaka jong ka por ba la buh.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Jaka buh</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Wah duid</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Ka jingpynmih ha ka mobile data?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Ki folder ba la ai jingmut</string>
+    <string name="brink_ui_support_be9194" formatted="false">Jingkyrshan</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Kata ka long na ka bynta mynta</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Ka episode kam lah ban load. Ka library jong ngi ka long kaba khlem jingkylla.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Ki ar tylli ki jingleh ba nyngkong ki paw ha ka notification bad ka lock screen. Android Auto ka lah ban pyni kham bun.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Ka bynta ba ialehkai bad ka Up Next ki ju buh beit.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">U nongpynmih um shym la pynrung ia ki jingthoh jong ki episode.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Ka jingthoh jong u nongpynmih kam don kano kano ka jingthoh kaba lah ban pule. Ki jingthoh jong ki episode ki dang don.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Phang pdeng</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Kane ka episode kam don shuh ha ka library jong ngi.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Kane ka dei ka list kaba heh. Brink ka wanrah kawei ka podcast ha ka shisien. Ki jingpynrung kyrteng ba la pyndep la buh lada phi sangeh; plie biang ia ka file ban pyrshang biang ia ki jingthoh bym pat dep.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Kane ka nongpynmih kam ai ia ka jingthoh ha ka feed jong ka. Phi dang lah ban pule ia ki jingthoh jong ki episode.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Une u nongpynmih um shym la pynrung ia ki dak lynnong na ka bynta kane ka bynta.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Kane ka show</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Ka por ba la pynim</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brink ia ki jingdonkam jong ka skrin ba ïing da ki rong jong ka dur jong phi</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Kyrdan</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Mynta ka sngi</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Ki jingpyni ba pawnam mynta u snem</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Buddien ia ka por ba la pynduna, ka jingsngap man ka sngi bad ki show ba pawnam ha kane ka tiar. La buh ia ka jingkiew ba la buh bad ki stats ba la don lypa.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Ka jingthoh</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Ka jingthoh kam lah ban load</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Ka jingthoh na ka jingthoh</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Trim ka jingsngap jar</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Pyrshang da kawei pat ka show, nongwan, lane ka phang.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Pynlip ban plie ia ki jingtip ba bniah jong ka episode. Pynsah ia ka row ban pynbeit biang ha kano kano ka mode.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Pynsangeh ban pyni ia ki jingdro jong ka podcast ha ka jaka jong ka</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Pynduh lut ia baroh ki bynta</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Jingpynkylla</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Ba khlem file</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Ym kum ba la jied</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Bym pat ialehkai</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Up kaba bud</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Hadien</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Ka jingbthah kaba bud</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Swipe shaneng</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Haduh san minit kum ka sur, ka video, ka card ne ka link .</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Pyndonkam ia ka link</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Pyndonkam ia ka maximum kaba duna eh kat kum ka jingjrong kaba rit tam.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Pyndonkam ia ki app</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Pyndonkam ia ki app lane jied ia ki kyndon na ka bynta kane ka show.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Pyndonkam ia ki jingstet bad ki jingktah bapher bapher na ka bynta kane ka podcast .</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Pyndonkam ia ka jingpynbeit jong ka laibrary</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Pyndonkam ia ka por thiah ba khatduh jong phi</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Pyndonkam ia ka network ba pynrung hi dalade bad ka jingpynbeit ia ka batri</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Ka jingpynkhraw ia ka sur</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Ki rong dur na ka bynta ki tiar</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Maham shwa ban stream ha ka mobile data</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Website</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Kaei kaba la pynim .</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Kaei kaba la pawnam?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Ynda la poi sha u pud .</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Ynda la kut ka Up Next, to bteng ban pyni ia ka bynta kaba bud kaba khlem pat pyni na ka show, ka thup jingpyni, ki jingpynrung lane ka thup ba la sngewtynnad kaba phi la pyni khatduh .</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Katba ka audio ka dang iaid bad Brink ka dang plie .</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi tang</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Wiget jong u nongialehkai uba heh</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · U nonglehkai ba rit</string>
+    <string name="brink_ui_widget_description" formatted="false">Pynlong biang ia ka podcast jong phi, pynsangeh, lane lyndet khlem da plie ia ka Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Ki jingpyniaid ia ka jingpyni</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Da ki jingthoh</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Ka jingtrei bad Google Drive.</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Phi lah ban khang ia kane ka sla katba ka jingpeit ka dang iaid.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Ka jingpynmih jong phi kaba mynta, Up Next, ki jingpynrung bad ka jingsngap jong phi ki sah kumjuh.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Ki episode, ki jingpynrung, ki jingthoh bad ka histori jong ka jingsngap jong phi ki sah ha ka library.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Ki show, ki episode bad ki jingpynrung ba la bud ki sah ha ka library jong phi. Ki smart playlist kiba pyndonkam ia kane ka folder dei ban edit shwa.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Ka Inbox jong ngi .</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ka library jong ngi kam lah ban load. Ki por ba la pynim jong ngi ki long kiba la buh.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Ka library jong ngi ka don ha kane ka tiar. Save ia ka backup ha Google Drive ban ioh biang ia ka ha kawei pat ka phone Android.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Ka library ka treikam offline. Connect ia u Google Drive ha ka Library Backup ban save ia ka recovery copy na ka bynta kawei pat ka phone Android.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Ka kyrteng jong u .</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Ka jingsngap kaba bha kaba bud ka sdang hangne ​​.</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Ka lain ba mynshuwa jong phi ka paw hangne ​​hadien ba la weng, pynkhuid, pynbeit ne bujli ia ki episode.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Ka queue jong ngi ka long kaba shai .</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Ki episode ba la save kin sa paw hangne.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Ka jingwad jong phi ha kane ka phone kan sa jah noh.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Ki show ba top jong ngi</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Ki topic jong ngi .</string>
+    <string name="brink_youtube_empty">Ym shym la don ki video ba la pynshisha na ka bynta kane ka tyllong khubor.</string>
+    <string name="brink_youtube_link_label">YouTube ka channel, ka thup jingrwai, lane ka jingpyniasoh video</string>
+    <string name="brink_youtube_lookup">Peit sha jrong</string>
+    <string name="brink_youtube_open">Plie ha ka YouTube.</string>
+    <string name="brink_youtube_open_link">Plie ia ka jingpyniasoh YouTube.</string>
+    <string name="brink_youtube_podcasts">Ki jingpynbna ha ka YouTube</string>
+    <string name="brink_youtube_see_all">Peit ia baroh</string>
+    <string name="brink_youtube_show_less">Pyni kham duna</string>
+    <string name="brink_youtube_unavailable">Ka video katalog kam pat don mynta.</string>
+</resources>

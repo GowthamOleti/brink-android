@@ -93,6 +93,8 @@ android {
     }
 
     buildFeatures { compose = true; buildConfig = true; resValues = true }
+    // The in-app picker switches languages immediately, including on Android 12 and offline.
+    bundle { language { enableSplit = false } }
     // KSP emits the AppFunctions index as a Java resource. Play needs it in the bundle's assets.
     packaging.resources.excludes += "assets/brink_app_functions.xml"
     // The 3.9 MB variable Google Sans Flex font was deflated in the APK, so the first text draw

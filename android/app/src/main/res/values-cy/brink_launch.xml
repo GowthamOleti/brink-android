@@ -1,0 +1,1197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="zero">%d bennod</item>
+        <item quantity="one">%d bennod</item>
+        <item quantity="two">%d bennod</item>
+        <item quantity="few">%d pennod</item>
+        <item quantity="other">%d pennod</item>
+        <item quantity="many">%d pennod</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="zero">%d bennod</item>
+        <item quantity="one">%d bennod</item>
+        <item quantity="two">%d bennod</item>
+        <item quantity="few">%d pennod</item>
+        <item quantity="other">%d pennod</item>
+        <item quantity="many">%d pennod</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="zero">%d munud</item>
+        <item quantity="one">%d funud</item>
+        <item quantity="two">%d funud</item>
+        <item quantity="few">%d munud</item>
+        <item quantity="other">%d munud</item>
+        <item quantity="many">%d munud</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="zero">%d sioe ddilynol</item>
+        <item quantity="one">%d sioe ddilynol</item>
+        <item quantity="two">Dilynodd %d sioe</item>
+        <item quantity="few">Dilynodd %d sioe</item>
+        <item quantity="other">Dilynodd %d sioe</item>
+        <item quantity="many">Dilynodd %d sioe</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="zero">%d podlediad</item>
+        <item quantity="one">%d podlediad</item>
+        <item quantity="two">%d bodlediad</item>
+        <item quantity="few">%d podlediad</item>
+        <item quantity="other">%d podlediad</item>
+        <item quantity="many">%d podlediad</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="zero">Dilynwch %d podlediad arall</item>
+        <item quantity="one">Dilynwch %d podlediad arall</item>
+        <item quantity="two">Dilynwch %d bodlediad arall</item>
+        <item quantity="few">Dilynwch %d podlediad arall</item>
+        <item quantity="other">Dilynwch %d podlediad arall</item>
+        <item quantity="many">Dilynwch %d podlediad arall</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="zero">Mewnforio %d podlediad</item>
+        <item quantity="one">Mewnforio %d podlediad</item>
+        <item quantity="two">Mewnforio %d bodlediad</item>
+        <item quantity="few">Mewnforio %d podlediad</item>
+        <item quantity="other">Mewnforio %d podlediad</item>
+        <item quantity="many">Mewnforio %d podlediad</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="zero">Dewiswch %d pwnc arall</item>
+        <item quantity="one">Dewiswch %d pwnc arall</item>
+        <item quantity="two">Dewiswch %d bwnc arall</item>
+        <item quantity="few">Dewiswch %d pwnc arall</item>
+        <item quantity="other">Dewiswch %d pwnc arall</item>
+        <item quantity="many">Dewiswch %d pwnc arall</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="zero">Adolygwch y %d podlediad a geir yn y ffeil hon.</item>
+        <item quantity="one">Adolygwch yr %d podlediad a geir yn y ffeil hon.</item>
+        <item quantity="two">Adolygwch y %d bodlediad a geir yn y ffeil hon.</item>
+        <item quantity="few">Adolygwch y %d podlediad a geir yn y ffeil hon.</item>
+        <item quantity="other">Adolygwch yr %d podlediad a geir yn y ffeil hon.</item>
+        <item quantity="many">Adolygwch y %d podlediad a geir yn y ffeil hon.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="zero">Nid oedd modd darllen %1$d sgrinlun.</item>
+        <item quantity="one">Ni fu modd darllen %1$d sgrinlun.</item>
+        <item quantity="two">Ni fu modd darllen %1$d sgrinlun.</item>
+        <item quantity="few">Nid oedd modd darllen %1$d sgrinlun.</item>
+        <item quantity="other">Nid oedd modd darllen %1$d sgrinlun.</item>
+        <item quantity="many">Nid oedd modd darllen %1$d sgrinlun.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="zero">%d bennod</item>
+        <item quantity="one">%d bennod</item>
+        <item quantity="two">%d bennod</item>
+        <item quantity="few">%d pennod</item>
+        <item quantity="other">%d pennod</item>
+        <item quantity="many">%d pennod</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Caewch y ddalen</string>
+    <string name="brink_apple_access_active">Brink+ wedi\'i adfer</string>
+    <string name="brink_apple_access_check">Gwiriwch Brink+ mynediad</string>
+    <string name="brink_apple_access_checking">Wrthi\'n gwirio Brink+…</string>
+    <string name="brink_apple_access_detail">Defnyddiwch yr un Cyfrif Apple a ddefnyddiwch i fewngofnodi i Brink ar iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Heb ddod o hyd i bryniant Brink+ ar gyfer y Cyfrif Apple hwn. Ar eich iPhone, agorwch Brink tra byddwch wedi mewngofnodi gydag ef a thapiwch Restore Purchases yng ngosodiadau Account. Yna gwiriwch eto yma.</string>
+    <string name="brink_apple_access_sign_out">Allgofnodi o Apple yn Brink</string>
+    <string name="brink_apple_access_title">Brink+ o iPhone</string>
+    <string name="brink_apple_access_reason">Wedi defnyddio Brink ar iPhone? Mewngofnodwch gydag Apple i gadw Brink+ a dod â\'ch llyfrgell drosodd.</string>
+    <string name="brink_apple_access_unavailable">Ni allai Brink wirio\'ch pryniant. Ceisiwch eto pan fyddwch ar-lein.</string>
+    <string name="brink_apple_check_sign_in">Gwiriwch mewngofnodi Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Gwiriwch y llyfrgell a Brink+</string>
+    <string name="brink_apple_checking_sign_in">Wrthi\'n gwirio mewngofnodi Apple…</string>
+    <string name="brink_apple_sign_in">Mewngofnodwch gydag Apple</string>
+    <string name="brink_apple_sign_in_expired">Mae eich mewngofnodi Brink wedi dod i ben. Mewngofnodwch gydag Apple eto.</string>
+    <string name="brink_apple_sign_in_retry">Ni ddaeth mewngofnodi Apple i ben. Ceisiwch eto.</string>
+    <string name="brink_apple_sign_in_unavailable">Nid yw mewngofnodi Apple ar gael ar hyn o bryd. Ceisiwch eto.</string>
+    <string name="brink_apple_sign_in_waiting">Gorffennwch mewngofnodi gydag Apple yn eich porwr, yna dychwelwch i Brink.</string>
+    <string name="brink_apple_signed_in">Wedi mewngofnodi gydag Apple</string>
+    <string name="brink_assistant_description">Dewch o hyd i benodau yn Brink, rheoli Up Next, arbed lawrlwythiadau a nodau tudalen, rheoli chwarae, a gosod amserydd cysgu.</string>
+    <string name="brink_assistant_playback_channel">Ceisiadau chwarae</string>
+    <string name="brink_assistant_playback_message">Tapiwch yr hysbysiad Brink i agor y bennod, yna pwyswch Play.</string>
+    <string name="brink_assistant_playback_title">Pennod agored yn Brink</string>
+    <string name="brink_backup_cloud_included">Mae Google Drive yn cadw copïau preifat o sioeau rydych chi\'n eu dilyn, hoff bethau, Up Next, rhestrau chwarae, nodau tudalen, cynnydd gwrando ac ystadegau, eich proffil, a\'ch dewisiadau. Daw nodiadau sioeau penodau yn ôl o borthiant pob podlediad ar ôl adferiad, a gallwch ail-lawrlwytho penodau. Trowch y copïau wrth gefn sain a fewnforiwyd ymlaen i arbed eich ffeiliau eich hun.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Gwneud copi wrth gefn o sain wedi\'i fewnforio</string>
+    <string name="brink_backup_include_audio_detail">Llwythwch i fyny ffeiliau rydych chi\'n eu mewnforio i\'ch storfa breifat Google Drive. Mae fersiynau wrth gefn presennol yn cadw eu copïau os byddwch yn diffodd hwn.</string>
+    <string name="brink_backup_restore_section">Adfer</string>
+    <string name="brink_backup_save_section">Yn ôl i fyny</string>
+    <string name="brink_bedtime_auto_restart">Ailgychwyn pan fyddaf yn ailddechrau</string>
+    <string name="brink_bedtime_auto_restart_help">Ailgychwyn pan fyddwch yn ailddechrau chwarae o fewn un munud ar ôl i Amser Gwely ddod i ben.</string>
+    <string name="brink_bedtime_change_timer">Newid amserydd</string>
+    <string name="brink_bedtime_chapter">Penodau</string>
+    <string name="brink_bedtime_chapter_count">cyfrif pennod</string>
+    <string name="brink_bedtime_custom_duration">Amser personol</string>
+    <string name="brink_bedtime_decrease">Gostyngiad %1$s</string>
+    <string name="brink_bedtime_duration_range">1 i 240 munud</string>
+    <string name="brink_bedtime_enter_chapters">Nifer y penodau (1–240)</string>
+    <string name="brink_bedtime_enter_episodes">Nifer y penodau (1–240)</string>
+    <string name="brink_bedtime_enter_minutes">Cofnodion (1–240)</string>
+    <string name="brink_bedtime_episode">Penodau</string>
+    <string name="brink_bedtime_episode_count">cyfrif episod</string>
+    <string name="brink_bedtime_extend">+%1$d mun</string>
+    <string name="brink_bedtime_increase">Cynnydd %1$s</string>
+    <string name="brink_bedtime_minutes">Munudau</string>
+    <string name="brink_bedtime_no_chapters">Mae amseryddion penodau ar gael pan fydd gan y bennod hon benodau.</string>
+    <string name="brink_bedtime_no_episode">Dewiswch bennod i ddechrau Amser Gwely.</string>
+    <string name="brink_bedtime_options">Opsiynau amserydd</string>
+    <string name="brink_bedtime_pause_after">Oedwch y chwarae ar ôl</string>
+    <string name="brink_bedtime_preset">%1$d mun</string>
+    <string name="brink_bedtime_remaining">%1$s yn weddill</string>
+    <string name="brink_bedtime_restart_current">Ailgychwyn yr amserydd presennol</string>
+    <string name="brink_bedtime_shake">Ysgwyd i ailgychwyn</string>
+    <string name="brink_bedtime_shake_help">Ailosod cyfrif gweithredol i\'w hyd gwreiddiol trwy ysgwyd eich ffôn.</string>
+    <string name="brink_bedtime_shake_unavailable">Nid yw ailgychwyn ysgwyd ar gael ar y ddyfais hon.</string>
+    <string name="brink_bedtime_start">Amserydd cychwyn</string>
+    <string name="brink_bedtime_timer_running">Amserydd yn rhedeg</string>
+    <string name="brink_bedtime_turn_off">Trowch i ffwrdd</string>
+    <string name="brink_bedtime_update">Diweddaru\'r amserydd</string>
+    <string name="brink_bottom_player">Mordwyo Gwaelod</string>
+    <string name="brink_car_download_episode">Lawrlwythwch bennod</string>
+    <string name="brink_car_queue_last">Ychwanegu at ddiwedd Up Next</string>
+    <string name="brink_car_queue_next">Chwarae nesaf</string>
+    <string name="brink_card_cover">Gorchudd</string>
+    <string name="brink_card_editorial">Golygyddol</string>
+    <string name="brink_card_format">Fformat</string>
+    <string name="brink_card_minimal">Lleiaf</string>
+    <string name="brink_card_preparing">Wrthi\'n paratoi rhagolwg…</string>
+    <string name="brink_card_preview">Rhannu rhagolwg cerdyn</string>
+    <string name="brink_card_retry_preview">Rhowch gynnig arall arni</string>
+    <string name="brink_card_split">Hollti</string>
+    <string name="brink_card_style">Arddull</string>
+    <string name="brink_continue_empty">Dim byd hanner gorffen</string>
+    <string name="brink_continue_empty_support">Bydd penodau y byddwch chi\'n eu dechrau yn ymddangos yma unwaith y byddwch chi\'n symud ymlaen at rywbeth arall.</string>
+    <string name="brink_continue_in_progress">Mewn Cynnydd</string>
+    <string name="brink_continue_remove">Dileu o Parhau i Wrando</string>
+    <string name="brink_design_about_show">Am y sioe hon</string>
+    <string name="brink_design_all_categories">Pob categori</string>
+    <string name="brink_design_clear_category">Hidlydd clir: %1$s</string>
+    <string name="brink_design_discover_podcasts">Darganfod podlediadau</string>
+    <string name="brink_design_listening_time">Amser gwrando</string>
+    <string name="brink_design_open_show_details">Agor manylion y sioe</string>
+    <string name="brink_design_retry_artwork">Rhowch gynnig eto ar waith celf</string>
+    <string name="brink_design_search_options">Dewisiadau chwilio</string>
+    <string name="brink_design_search_placeholder">Chwilio podlediadau neu benodau</string>
+    <string name="brink_design_search_shows">Sioeau</string>
+    <string name="brink_design_waiting">Aros</string>
+    <string name="brink_design_welcome">Croeso i Brink</string>
+    <string name="brink_design_welcome_detail">Darganfyddwch bodlediadau y byddwch chi\'n eu caru, cadwch i fyny â\'ch hoff sioeau, a gwnewch i bob un wrando arnoch chi.</string>
+    <string name="brink_empty_archived">Dim penodau wedi\'u harchifo</string>
+    <string name="brink_empty_archived_support">Archifwch bennod o\'i ddewislen i ddod o hyd iddo yma.</string>
+    <string name="brink_empty_bookmarks">Dim nodau tudalen eto</string>
+    <string name="brink_empty_bookmarks_search_support">Rhowch gynnig ar bennod arall, nodyn, dyfyniad, neu hidlydd.</string>
+    <string name="brink_empty_bookmarks_support">Ychwanegwch nod tudalen yn y chwaraewr i ddychwelyd i\'r eiliad honno.</string>
+    <string name="brink_empty_clear_filters">Clirio hidlwyr</string>
+    <string name="brink_empty_completed">Dim penodau wedi\'u cwblhau</string>
+    <string name="brink_empty_completed_support">Mae penodau rydych chi\'n eu gorffen neu\'n eu marcio fel y\'u gwrandewir yn ymddangos yma.</string>
+    <string name="brink_empty_discover">Dim podlediadau i\'w dangos</string>
+    <string name="brink_empty_discover_support">Adnewyddwch i wirio am bodlediadau, neu chwiliwch am sioe yn ôl enw.</string>
+    <string name="brink_empty_downloads">Dim lawrlwythiadau eto</string>
+    <string name="brink_empty_downloads_active">Dim lawrlwythiadau ar y gweill</string>
+    <string name="brink_empty_downloads_all">Dangoswch bob lawrlwythiad</string>
+    <string name="brink_empty_downloads_failed">Dim lawrlwythiadau sydd wedi methu</string>
+    <string name="brink_empty_downloads_offline">Dim penodau wedi\'u cadw all-lein</string>
+    <string name="brink_empty_downloads_search">Dim lawrlwythiadau cyfatebol</string>
+    <string name="brink_empty_downloads_support">Tapiwch Lawrlwytho ar bennod tra ar-lein i\'w gadw ar gyfer gwrando all-lein.</string>
+    <string name="brink_empty_expected_releases">Dim datganiadau i ddod</string>
+    <string name="brink_empty_files">Dim sain wedi\'i fewnforio</string>
+    <string name="brink_empty_files_support">Mewnforio ffeil sain i wrando arni yn Brink.</string>
+    <string name="brink_empty_in_progress">Dim penodau ar y gweill</string>
+    <string name="brink_empty_in_progress_support">Mae penodau rydych chi\'n dechrau gwrando arnyn nhw yn ymddangos yma.</string>
+    <string name="brink_empty_inbox_checking">Wrthi\'n gwirio\'r sioeau rydych chi\'n eu dilyn…</string>
+    <string name="brink_empty_inbox_filters">Nid oes unrhyw benodau yn cyfateb i\'r hidlyddion hyn</string>
+    <string name="brink_empty_inbox_priority">Dim datganiadau o sioeau blaenoriaeth</string>
+    <string name="brink_empty_inbox_priority_support">Marciwch sioe ddilynol fel blaenoriaeth i weld ei phenodau newydd yma.</string>
+    <string name="brink_empty_inbox_today">Dim datganiadau heddiw</string>
+    <string name="brink_empty_inbox_week">Dim datganiadau yr wythnos hon</string>
+    <string name="brink_empty_inbox_window">Dim datganiadau diweddar</string>
+    <string name="brink_empty_inbox_window_support">Mae penodau newydd o bodlediadau rydych chi\'n eu dilyn yn ymddangos yma.</string>
+    <string name="brink_empty_inbox_yesterday">Dim datganiadau ddoe</string>
+    <string name="brink_empty_internet_settings">Gosodiadau rhyngrwyd</string>
+    <string name="brink_empty_liked">Dim penodau hoff</string>
+    <string name="brink_empty_liked_support">Hoffwch bennod i ddod o hyd iddi yma.</string>
+    <string name="brink_empty_offline">Dim cysylltiad rhyngrwyd</string>
+    <string name="brink_empty_offline_chapters">Cysylltwch â\'r rhyngrwyd i lwytho marcwyr penodau ar gyfer y bennod hon.</string>
+    <string name="brink_empty_offline_inbox">Cysylltwch i wirio\'ch podlediadau dilynol ar gyfer penodau newydd.</string>
+    <string name="brink_empty_offline_onboarding">Cysylltwch â\'r rhyngrwyd i chwilio am bodlediadau neu lwytho awgrymiadau.</string>
+    <string name="brink_empty_offline_saved_results">Yn dangos canlyniadau sydd wedi\'u cadw a\'u llwytho o\'r blaen. Cysylltwch am fwy.</string>
+    <string name="brink_empty_offline_search">Cysylltwch â\'r rhyngrwyd i chwilio am fwy o bodlediadau a phenodau. Gallwch barhau i chwilio eich llyfrgell sydd wedi\'i chadw.</string>
+    <string name="brink_empty_offline_show">Cysylltwch â\'r rhyngrwyd i lwytho penodau o\'r podlediad hwn.</string>
+    <string name="brink_empty_offline_show_saved">Cysylltwch i adnewyddu\'r podlediad hwn. Mae penodau sydd wedi\'u cadw ar gael o hyd.</string>
+    <string name="brink_empty_offline_transcript">Cysylltwch â\'r rhyngrwyd i lwytho\'r trawsgrifiad hwn.</string>
+    <string name="brink_empty_offline_youtube">Cysylltwch â\'r rhyngrwyd i lwytho fideos o YouTube.</string>
+    <string name="brink_empty_onboarding_support">Chwiliwch am bodlediad yn ôl enw neu ceisiwch lwytho awgrymiadau eto.</string>
+    <string name="brink_empty_onboarding_unavailable">Dim podlediadau awgrymedig</string>
+    <string name="brink_empty_playlist">Mae\'r rhestr chwarae hon yn wag</string>
+    <string name="brink_empty_playlist_support">Defnyddiwch ddewislen pennod i\'w ychwanegu at y rhestr chwarae hon.</string>
+    <string name="brink_empty_playlists">Dim rhestri chwarae eto</string>
+    <string name="brink_empty_queue">Mae Up Next yn wag</string>
+    <string name="brink_empty_queue_search">Dim penodau cyfatebol yn Up Next</string>
+    <string name="brink_empty_recent_listening">Dim gwrando yn ddiweddar</string>
+    <string name="brink_empty_recent_listening_support">Gwrandewch ar bennod i weld gweithgaredd o\'r 30 diwrnod diwethaf yma.</string>
+    <string name="brink_empty_search_support">Rhowch gynnig ar chwiliad gwahanol neu cliriwch y maes chwilio.</string>
+    <string name="brink_empty_settings">Dim gosodiadau cyfatebol</string>
+    <string name="brink_empty_show_episodes">Dim penodau ar gael</string>
+    <string name="brink_empty_show_load_failed">Methu llwytho penodau</string>
+    <string name="brink_empty_show_refresh_failed">Ni fu modd adnewyddu penodau</string>
+    <string name="brink_empty_smart_playlist">Nid oes unrhyw benodau yn cyd-fynd â\'r rheolau hyn</string>
+    <string name="brink_empty_smart_playlist_support">Golygwch y rheolau neu dilynwch ragor o sioeau. Mae penodau sy\'n cyfateb yn ymddangos yn awtomatig.</string>
+    <string name="brink_empty_youtube_unavailable">Methu llwytho fideos</string>
+    <string name="brink_episode_listening_progress">Cynnydd gwrando penodau</string>
+    <string name="brink_episode_play_from">Chwarae o %1$s</string>
+    <string name="brink_episode_season_number">Tymor %1$d</string>
+    <string name="brink_history_empty_detail">Mae penodau yn ymddangos yma ar ôl i chi ddechrau gwrando.</string>
+    <string name="brink_history_episodes">Penodau mewn hanes</string>
+    <string name="brink_history_more">Llwythwch mwy · %1$d o %2$d</string>
+    <string name="brink_history_no_episodes">Dim hanes gwrando eto</string>
+    <string name="brink_history_search_empty">Rhowch gynnig ar deitl pennod neu enw podlediad.</string>
+    <string name="brink_history_search_failed">Ni fu modd llwytho\'r hanes gwrando.</string>
+    <string name="brink_history_undated">Dyddiad gwrando anhysbys</string>
+    <string name="brink_history_yesterday">Ddoe</string>
+    <string name="brink_home_filter_priority">Blaenoriaeth</string>
+    <string name="brink_home_filter_releases">Hidlo datganiadau</string>
+    <string name="brink_home_filter_this_week">Yr wythnos hon</string>
+    <string name="brink_home_filter_yesterday">Ddoe</string>
+    <string name="brink_inbox_expected_empty">Nid oes disgwyl unrhyw ddatganiadau heddiw nac yfory.</string>
+    <string name="brink_inbox_expected_explanation">Mae amcangyfrifon yn defnyddio hanes rhyddhau diweddar y sioeau rydych chi\'n eu dilyn.</string>
+    <string name="brink_inbox_expected_no_follows">Dilynwch podlediad i weld ei ddatganiadau sydd ar ddod.</string>
+    <string name="brink_inbox_expected_releases">Datganiadau Disgwyliedig</string>
+    <string name="brink_inbox_expected_today">Disgwyliedig heddiw</string>
+    <string name="brink_inbox_expected_tomorrow">Disgwyl yfory</string>
+    <string name="brink_inbox_released_today">Rhyddhawyd heddiw</string>
+    <string name="brink_iphone_backup_confirm">Mewnforio\'r llyfrgell iPhone hon?</string>
+    <string name="brink_iphone_backup_detail">Dewiswch y ffeil .brinkbackup a allforiwyd o Brink ar iPhone.</string>
+    <string name="brink_iphone_backup_import">Mewnforio iPhone copi wrth gefn</string>
+    <string name="brink_iphone_backup_reading">Wrthi\'n darllen iPhone copi wrth gefn…</string>
+    <string name="brink_iphone_backup_summary">Mae\'r copi wrth gefn hwn yn cynnwys %1$d o sioeau, %2$d o benodau, %3$d o restrau chwarae a %4$d o nodau tudalen. Bydd eitemau a fewnforiwyd yn cael eu hychwanegu at eich llyfrgell gyfredol. Gellir lawrlwytho ffeiliau sain eto.</string>
+    <string name="brink_iphone_transfer_check">Gwiriwch am iPhone llyfrgell</string>
+    <string name="brink_iphone_transfer_import">Mewnforio o iPhone</string>
+    <string name="brink_iphone_transfer_missing">Ar eich iPhone, agorwch App Settings → Import &amp; Export → Move to Android i gadw ffeil llyfrgell. Copïwch hi i\'r ffôn hwn, yna dewiswch hi yma.</string>
+    <string name="brink_iphone_transfer_unavailable">Ni allai Brink wirio am eich llyfrgell iPhone. Ceisiwch eto pan fyddwch ar-lein.</string>
+    <string name="brink_label_add_at">Ychwanegu ar %1$s</string>
+    <string name="brink_label_archive_all">Archifo i gyd (%1$d)</string>
+    <string name="brink_label_archive_episodes">Archif %1$d o benodau?</string>
+    <string name="brink_label_archive_these_and_older">Archifwch y rhain a hŷn (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d penodau sydd ar gael</string>
+    <string name="brink_label_brink_action">Brink gweithredu</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">Cedwir tanysgrifiadau gorffenedig. Mewnforio\'r ffeil eto i roi cynnig arall arni; dilynir presennol yn cael eu hepgor.</string>
+    <string name="brink_label_customize_inbox">Addasu Mewnflwch</string>
+    <string name="brink_label_delete">Dileu %1$s?</string>
+    <string name="brink_label_downloaded">%1$d wedi\'i lawrlwytho</string>
+    <string name="brink_label_episode_artwork">Gwaith celf pennod: %1$s</string>
+    <string name="brink_label_episodes">%1$d pennod</string>
+    <string name="brink_label_episodes_2">%1$s pennod</string>
+    <string name="brink_label_filters">Hidlau</string>
+    <string name="brink_label_group">Grwp</string>
+    <string name="brink_label_hide_played">Cuddio chwarae</string>
+    <string name="brink_label_hide_show_from_inbox">Cuddio\'r sioe o\'r Blwch Derbyn</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s heb ei lawrlwytho. Mae ffrydio yn defnyddio data symudol.</string>
+    <string name="brink_label_length_genre_filters">Hidlyddion hyd a genre</string>
+    <string name="brink_label_link_at">Dolen yn %1$s</string>
+    <string name="brink_label_load_more">Llwytho mwy</string>
+    <string name="brink_label_load_more_episodes_of">Llwytho mwy o benodau · %1$d o %2$d</string>
+    <string name="brink_label_load_more_of">Llwythwch mwy · %1$d o %2$d</string>
+    <string name="brink_label_load_more_of_shown">Llwythwch mwy · %1$d o %2$d a ddangosir</string>
+    <string name="brink_label_load_more_releases_of">Llwytho mwy o ddatganiadau · %1$d o %2$s</string>
+    <string name="brink_label_min">%1$s mun</string>
+    <string name="brink_label_move_to_bottom">Symud i\'r gwaelod</string>
+    <string name="brink_label_move_to_top">Symud i\'r brig</string>
+    <string name="brink_label_new">Newydd</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Ni ddarganfuwyd Sonos o siaradwyr. Sicrhewch fod y ffôn hwn ar yr un peth Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d o %2$d wedi\'i wirio · %3$d wedi\'i ddilyn · %4$d ddim ar gael</string>
+    <string name="brink_label_page">Tudalen %1$d</string>
+    <string name="brink_label_played_inactive">Wedi chwarae: %1$s · Anactif: %2$s</string>
+    <string name="brink_label_podcast_import">Mewnforio podlediad</string>
+    <string name="brink_label_preview_of_the_first_episodes">Rhagolwg o\'r penodau cyntaf %1$d</string>
+    <string name="brink_label_releases_from">Rhyddhawyd o</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Tynnwch %1$s a\'i sain o\'r ddyfais hon. Ni ellir dadwneud hyn.</string>
+    <string name="brink_label_remove_from">Dileu o %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Dileu copïau all-lein ar gyfer hyd at %1$d o benodau dethol. Cedwir copïau sy\'n chwarae ar hyn o bryd neu yn Up Next. Mae penodau ac eiliadau a arbedwyd yn aros yn eich llyfrgell.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Dileu %1$d o gyfnodau aros. Mae\'r bennod chwarae yn parhau i chwarae, a gallwch chi adfer y rhestr o hanes y ciw.</string>
+    <string name="brink_label_rows">Rhesi</string>
+    <string name="brink_label_saved_at">Cadwyd ar %1$s</string>
+    <string name="brink_label_saved_moments">%1$d eiliadau arbed</string>
+    <string name="brink_label_search_again">Chwiliwch eto</string>
+    <string name="brink_label_seconds">%1$s – %2$s · %3$s eiliad</string>
+    <string name="brink_label_select_episodes">Dewiswch benodau</string>
+    <string name="brink_label_selected">%1$d dethol</string>
+    <string name="brink_label_share_podcasts">Rhannu %1$d podlediadau</string>
+    <string name="brink_label_show">Sioe</string>
+    <string name="brink_label_shuffle_up_next">Cymysgwch Nesaf</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos yn ffrydio sain y cyhoeddwr yn uniongyrchol. Dim ond ar y ffôn hwn y mae tocio distawrwydd a hwb cyfaint yn berthnasol.</string>
+    <string name="brink_label_sort">Trefnu</string>
+    <string name="brink_label_speaker_controls">Rheolaethau siaradwr</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Siaradwyr ar hyn Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Stopiwch a pharhau ar y ffôn</string>
+    <string name="brink_label_stop_import">Rhoi\'r gorau i fewnforio</string>
+    <string name="brink_label_unhide">Datguddio</string>
+    <string name="brink_label_use_mobile_data">Defnyddio data symudol</string>
+    <string name="brink_library_add_shows">Golygwch y ffolder i ddewis pa bodlediadau sy\'n ymddangos yma.</string>
+    <string name="brink_library_add_suggested">Ychwanegu Ffolderi a Awgrymir</string>
+    <string name="brink_library_badge_latest">Pennod newydd</string>
+    <string name="brink_library_badge_unfinished">Penodau heb eu gorffen: %1$s</string>
+    <string name="brink_library_badge_unplayed">Penodau heb eu chwarae: %1$s</string>
+    <string name="brink_library_caught_up">Pawb wedi dal i fyny</string>
+    <string name="brink_library_caught_up_detail">Daw sioeau yn ôl pan fydd ganddynt bennod newydd.</string>
+    <string name="brink_library_compact_grid">Grid cryno</string>
+    <string name="brink_library_create_all_folders">Creu pob un %1$d</string>
+    <string name="brink_library_create_folder">Creu Ffolder</string>
+    <string name="brink_library_create_group">Grwpiwch eich podlediadau dilynol mewn ffolder.</string>
+    <string name="brink_library_default_view">Golwg ddiofyn</string>
+    <string name="brink_library_delete_named_folder">Dileu “%1$s”?</string>
+    <string name="brink_library_display_options">Cynllun podlediad, didoli, a dewisiadau bathodyn</string>
+    <string name="brink_library_edit_folder">Golygu Ffolder</string>
+    <string name="brink_library_empty_folder">Dim sioeau yn y ffolder hwn</string>
+    <string name="brink_library_find_follows">Dewch o hyd i bodlediadau i ddechrau adeiladu eich Llyfrgell.</string>
+    <string name="brink_library_folder_actions">Gweithredoedd ffolder</string>
+    <string name="brink_library_folder_selected_count">Sioeau · %1$d wedi\'u dewis</string>
+    <string name="brink_library_hide_played">Cuddio Sioeau a Chwaraewyd</string>
+    <string name="brink_library_large_grid">Grid mawr</string>
+    <string name="brink_library_liked">Hoffi</string>
+    <string name="brink_library_move_down">Symud %1$s i lawr</string>
+    <string name="brink_library_move_to_top">Symud %1$s i\'r brig</string>
+    <string name="brink_library_move_up">Symud %1$s i fyny</string>
+    <string name="brink_library_no_folders">Dim ffolderi eto</string>
+    <string name="brink_library_no_follows">Dim sioeau dilynol</string>
+    <string name="brink_library_no_matches">Dim gemau</string>
+    <string name="brink_library_no_suggestions">Dim awgrymiadau ffolder newydd</string>
+    <string name="brink_library_reorder_folders">Ffolderi Ail-archebu</string>
+    <string name="brink_library_reorder_shows">Sioeau Ail-archebu</string>
+    <string name="brink_library_search_empty">Nid oes unrhyw sioe neu ffolder a ddilynwyd yn cyfateb i “%1$s”.</string>
+    <string name="brink_library_selected">Dewiswyd</string>
+    <string name="brink_library_share_shows">Sioeau Rhannu</string>
+    <string name="brink_library_show_played">Dangos Sioeau a Chwaraewyd</string>
+    <string name="brink_library_sort_by">Trefnu Yn ôl</string>
+    <string name="brink_library_suggestions_empty">Mae awgrymiadau\'n ymddangos pan fydd sioeau heb eu ffeilio yn rhannu categori.</string>
+    <string name="brink_library_your_podcasts">Eich podlediadau</string>
+    <string name="brink_link_accounts">Cysylltwch gyfrifon Apple a Google</string>
+    <string name="brink_link_already_linked">Mae gan un o\'r cyfrifon hyn ddolen llyfrgell eisoes. Datgysylltwch y ddolen honno cyn dewis cyfrif arall.</string>
+    <string name="brink_link_apple_account">Cyfrif Apple</string>
+    <string name="brink_link_apple_signed_in">Wedi mewngofnodi gydag Apple</string>
+    <string name="brink_link_checking_apple">Wrthi\'n gwirio mewngofnodi Apple…</string>
+    <string name="brink_link_disconnect">Datgysylltu dolen llyfrgell</string>
+    <string name="brink_link_disconnect_detail">Bydd Android a iPhone yn rhoi\'r gorau i rannu newidiadau. Mae\'ch llyfrgelloedd a\'ch copïau wrth gefn sydd wedi\'u cadw yn aros ar gael.</string>
+    <string name="brink_link_open_iphone">Cyfrifon wedi\'u cysylltu. Ar eich iPhone, agorwch Brink osodiadau cyfrif a dewis Sync with Android.</string>
+    <string name="brink_link_sign_in_both">Mewngofnodwch gyda Google ac Apple i rannu eich Brink llyfrgell gyda iPhone.</string>
+    <string name="brink_link_title">Cysoni â iPhone</string>
+    <string name="brink_link_unavailable">Ni allai Brink wirio dolen eich llyfrgell. Ceisiwch eto pan fyddwch ar-lein.</string>
+    <string name="brink_link_verify_apple">Gwiriwch mewngofnodi Apple</string>
+    <string name="brink_local_network_allow">Caniatáu mynediad rhwydwaith lleol</string>
+    <string name="brink_local_network_description">Cysylltwch â Sonos o siaradwyr a phodlediadau a gynhelir ar eich Wi-Fi.</string>
+    <string name="brink_nav_inbox">Mewnflwch</string>
+    <string name="brink_notification_refresh_channel">Adnewyddu podlediad</string>
+    <string name="brink_notification_refresh_progress">%1$d o %2$d yn dangos</string>
+    <string name="brink_notification_refreshing">Podlediadau adnewyddu</string>
+    <string name="brink_notification_reminder_body">Mae eich podlediadau ac Up Next yn barod pan fyddwch chi.</string>
+    <string name="brink_notification_reminder_channel">Gwrando nodiadau atgoffa</string>
+    <string name="brink_notification_reminder_title">Amser i wrando\'n dda</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Canslo</string>
+    <string name="brink_onboarding_catalog_unavailable">Ni allai Brink ddod o hyd i ddigon o sioeau. Ailgysylltu i geisio eto.</string>
+    <string name="brink_onboarding_choose">Llwytho i fyny OPML ffeil</string>
+    <string name="brink_onboarding_choose_different">Dewiswch ffeil wahanol</string>
+    <string name="brink_onboarding_clear_search">Chwiliad clir</string>
+    <string name="brink_onboarding_continue_empty">Parhewch heb ddilyn</string>
+    <string name="brink_onboarding_continue_library">Parhau gyda\'r llyfrgell bresennol</string>
+    <string name="brink_onboarding_dismiss">Diystyru</string>
+    <string name="brink_onboarding_done">Wedi\'i wneud</string>
+    <string name="brink_onboarding_error">Aeth rhywbeth o\'i le. Ceisiwch eto.</string>
+    <string name="brink_onboarding_following">Yn dilyn</string>
+    <string name="brink_onboarding_google">Parhau gyda Google</string>
+    <string name="brink_onboarding_guest">Parhewch fel gwestai</string>
+    <string name="brink_onboarding_import_action">Mewnforio</string>
+    <string name="brink_onboarding_import_detail">Dewch â\'r podlediadau rydych chi\'n eu dilyn eisoes o Pocket Casts drosodd.</string>
+    <string name="brink_onboarding_import_progress">%1$d o %2$d wedi\'i wirio</string>
+    <string name="brink_onboarding_import_skip">Hepiwch am y tro</string>
+    <string name="brink_onboarding_import_summary">%1$d wedi dilyn · %2$d wedi dilyn yn barod · %3$d ddim ar gael</string>
+    <string name="brink_onboarding_import_title">Dewch â\'ch sioeau i Brink</string>
+    <string name="brink_onboarding_importing">Wrthi\'n mewnforio podlediadau…</string>
+    <string name="brink_onboarding_intro_detail">Brink yn eich helpu i wrando\'n well, arbed eiliadau pwysig gyda nodiadau, a darganfod beth i\'w chwarae nesaf yn seiliedig ar eich diddordebau.</string>
+    <string name="brink_onboarding_intro_title">Podlediadau, i gyd mewn un lle.</string>
+    <string name="brink_onboarding_no_feeds_saved">Nid oedd modd dilyn rhai podlediadau. Ceisiwch eto neu dewiswch sioeau eraill.</string>
+    <string name="brink_onboarding_opml_card_detail">Dewiswch ffeil tanysgrifiadau wedi\'i hallforio o Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Sut mae cael ffeil OPML?</string>
+    <string name="brink_onboarding_opml_help_footnote">Mae ffeil OPML yn dod â\'ch sioeau dilynol drosodd. Nid yw penodau a chwaraeir a safleoedd gwrando yn cario drosodd.</string>
+    <string name="brink_onboarding_opml_help_title">Allforio ffeil OPML</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Tap Mewnforio ac Allforio OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Agor Pocket Casts a thapio Proffil.</string>
+    <string name="brink_onboarding_pocket_return">Dychwelwch i Brink a thapiwch Lanlwytho OPML ffeil.</string>
+    <string name="brink_onboarding_pocket_save">Dewiswch Cadw ffeil a chadwch y ffeil OPML ar eich dyfais.</string>
+    <string name="brink_onboarding_pocket_settings">Tapiwch y gêr Gosodiadau.</string>
+    <string name="brink_onboarding_reading">Darllen tanysgrifiadau…</string>
+    <string name="brink_onboarding_replay_detail">Dewiswch eich diddordebau a dewch o hyd i bodlediadau newydd i\'w dilyn.</string>
+    <string name="brink_onboarding_results">Canlyniadau chwilio</string>
+    <string name="brink_onboarding_retry">Ceisiwch eto</string>
+    <string name="brink_onboarding_return_to_picks">Yn ôl i ddewisiadau podlediadau</string>
+    <string name="brink_onboarding_review">Adolygu tanysgrifiadau</string>
+    <string name="brink_onboarding_saving">Wrthi\'n arbed eich dewisiadau…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Dewch o hyd i sioeau o sgrinluniau o\'ch Pocket Casts llyfrgell.</string>
+    <string name="brink_onboarding_screenshot_choose">Dewiswch sgrinluniau</string>
+    <string name="brink_onboarding_screenshot_choose_again">Dewiswch sgrinluniau gwahanol</string>
+    <string name="brink_onboarding_screenshot_heading">Mewnforio o sgrinluniau</string>
+    <string name="brink_onboarding_screenshot_instructions">Dewiswch sgrinluniau o\'ch Pocket Casts llyfrgell. Brink yn edrych i fyny\'r teitlau sioeau y gall eu darllen.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Dim sioeau wedi\'u cyfateb. Rhowch gynnig ar sgrinluniau gyda\'r enwau sioe lawn yn weladwy.</string>
+    <string name="brink_onboarding_screenshot_read_as">Darllen fel %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Ni allai Brink ddarllen y sgrinluniau hynny. Dewiswch wahanol ddelweddau a cheisiwch eto.</string>
+    <string name="brink_onboarding_screenshot_review">Adolygu gemau</string>
+    <string name="brink_onboarding_screenshot_review_detail">Dewiswch y sioeau rydych chi am eu dilyn.</string>
+    <string name="brink_onboarding_screenshot_scanning">Chwilio am enwau podlediadau…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Yn Pocket Casts, agorwch Podlediadau, tapiwch y ddewislen tri dot, yna dewiswch Rhestr o dan Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Cadw enwau sioeau yn gwbl weladwy. Gallwch ddewis hyd at 10 sgrinlun.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink yn darllen y delweddau ar y ddyfais hon ac yn defnyddio enwau sioeau tebygol ar gyfer y chwiliad cyfeiriadur.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Adolygwch y gemau a dewiswch pa sioeau i ddilyn.</string>
+    <string name="brink_onboarding_screenshot_title">Uwchlwytho sgrinluniau</string>
+    <string name="brink_onboarding_screenshot_unavailable">Nid yw chwiliad podlediad ar gael. Ailgysylltu a cheisio eto.</string>
+    <string name="brink_onboarding_search">Chwilio podlediadau</string>
+    <string name="brink_onboarding_search_empty">Heb ganfod podlediadau. Rhowch gynnig ar chwiliad arall.</string>
+    <string name="brink_onboarding_see_all">Gweld y cyfan</string>
+    <string name="brink_onboarding_setup">Sefydlu eich podlediadau</string>
+    <string name="brink_onboarding_signing_in">Wrthi\'n mewngofnodi…</string>
+    <string name="brink_onboarding_start">Dechrau gwrando</string>
+    <string name="brink_onboarding_suggestions">Dewiswch bodlediadau i ddilyn</string>
+    <string name="brink_onboarding_suggestions_detail">Dilynwch ychydig o sioeau i ddechrau. Mae eich porthiant yn tyfu o\'u cwmpas.</string>
+    <string name="brink_onboarding_tap_to_continue">Tapiwch unrhyw le i barhau</string>
+    <string name="brink_onboarding_top_chart">Ar y brig yn %1$s</string>
+    <string name="brink_onboarding_topics">Dewiswch yr hyn rydych chi\'n ei garu</string>
+    <string name="brink_onboarding_topics_detail">Tapiwch y pynciau sy\'n swnio fel chi. Brink yn dal i ddysgu wrth i chi wrando.</string>
+    <string name="brink_open_show">Sioe agored</string>
+    <string name="brink_playback_audio">Cyflymder a sain</string>
+    <string name="brink_playback_autoplay">Daliwch ati i chwarae ar ôl Up Next</string>
+    <string name="brink_playback_custom_audio">Addasu cyflymder a sain</string>
+    <string name="brink_playback_custom_skip">Addasu botymau sgip</string>
+    <string name="brink_playback_defaults_summary">Defnyddir gan bodlediadau sy\'n dilyn rhagosodiadau\'r ap.</string>
+    <string name="brink_playback_episode_boundaries">O fewn pob pennod</string>
+    <string name="brink_playback_interruptions">Ymyriadau</string>
+    <string name="brink_playback_notifications">Pan fydd hysbysiad yn chwarae</string>
+    <string name="brink_playback_player_display">Arddangosfa chwaraewr</string>
+    <string name="brink_playback_podcast_scope">Mae\'r podlediad hwn</string>
+    <string name="brink_playback_resume">Ailddirwyn ar ôl saib</string>
+    <string name="brink_playback_resume_help">Ailchwaraewch ychydig o sain ar ôl i chi gael eich seibio am 5 munud neu fwy.</string>
+    <string name="brink_playback_resume_rewind">Ailddirwyn wrth ailddechrau</string>
+    <string name="brink_playback_seconds">%1$d eiliad</string>
+    <string name="brink_playback_start_resume">Dechrau ac ailddechrau</string>
+    <string name="brink_playback_using_audio_defaults">Yn defnyddio cyflymder yr ap, tocio distawrwydd a hwb llais.</string>
+    <string name="brink_playback_using_skip_defaults">Rhagosodiadau ap: yn ôl %1$d eiliad, ymlaen %2$d eiliad.</string>
+    <string name="brink_player_classic">Clasurol</string>
+    <string name="brink_player_classic_description">Chwaraewr mini arnofiol uwchben y bar llywio.</string>
+    <string name="brink_player_episode_notes">Nodiadau pennod</string>
+    <string name="brink_player_episode_video">Fideo pennod</string>
+    <string name="brink_player_move_earlier">Symud %1$s yn gynharach</string>
+    <string name="brink_player_move_later">Symud %1$s yn ddiweddarach</string>
+    <string name="brink_player_move_to_top_of_more">Symud %1$s i frig Mwy</string>
+    <string name="brink_player_position">Safle chwarae</string>
+    <string name="brink_player_prioritize_more_actions">Blaenoriaethu Mwy o gamau gweithredu</string>
+    <string name="brink_player_prioritize_more_actions_hint">Dewiswch pa lwybrau byr sy\'n ymddangos gyntaf yn Mwy.</string>
+    <string name="brink_player_speed_description">Cyflymder chwarae, %1$s o weithiau</string>
+    <string name="brink_player_strip">Stribed Chwaraewr</string>
+    <string name="brink_player_strip_description">Wedi\'i docio o dan y bar llywio mewn cynlluniau portread cryno.</string>
+    <string name="brink_podcast_settings_alerts">Rhybuddion penodau newydd</string>
+    <string name="brink_podcast_settings_archive_rules">Pa benodau i\'w harchifo</string>
+    <string name="brink_podcast_settings_archive_summary">Cuddio penodau sy\'n cael eu chwarae neu episodau hŷn</string>
+    <string name="brink_podcast_settings_custom_list">Addasu rhestr episodau</string>
+    <string name="brink_podcast_settings_display_summary">Trefnu a grwpio penodau</string>
+    <string name="brink_podcast_settings_downloads_summary">Lawrlwythiadau awtomatig a therfynau penodau</string>
+    <string name="brink_podcast_settings_episode_list">Rhestr episodau</string>
+    <string name="brink_podcast_settings_list_defaults">Rhagosodiadau ap: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Ychwanegu llwybr byr podlediad</string>
+    <string name="brink_podcast_settings_pin_summary">Agorwch y podlediad hwn o\'ch sgrin gartref</string>
+    <string name="brink_podcast_settings_playback_summary">Cyflymder, sain a sgipio</string>
+    <string name="brink_podcast_settings_playlists_summary">Cynhwyswch y podlediad hwn mewn rhestrau chwarae clyfar</string>
+    <string name="brink_podcast_settings_priority">Blaenoriaethu ar Gartref</string>
+    <string name="brink_podcast_settings_queue_summary">Ychwanegu penodau newydd i Up Next</string>
+    <string name="brink_podcast_settings_sort_group">Trefnu a grwpio</string>
+    <string name="brink_podcast_settings_title">Gosodiadau podlediad</string>
+    <string name="brink_preview_show">Sioe rhagolwg</string>
+    <string name="brink_profile_choose_photo">Dewiswch lun</string>
+    <string name="brink_profile_edit_photo">Golygu llun proffil</string>
+    <string name="brink_profile_listened_for">Rydych chi wedi gwrando am</string>
+    <string name="brink_profile_photo_failed">Ni fu modd cadw eich llun proffil. Ceisiwch eto gyda llun o\'ch llyfrgell.</string>
+    <string name="brink_profile_photo_picker_failed">Ni allai\'r codwr lluniau agor. Ceisiwch eto.</string>
+    <string name="brink_profile_remove_photo">Tynnu llun</string>
+    <string name="brink_profile_system_notifications">Hysbysiadau system</string>
+    <string name="brink_profile_theme">Modd golau a thywyll</string>
+    <string name="brink_profile_view_stats">Gweld ystadegau gwrando</string>
+    <string name="brink_publisher_ad_skip">Hepgor hysbyseb wedi\'i farcio gan y cyhoeddwr</string>
+    <string name="brink_publisher_ad_undo">Dad-wneud sgip hysbysebu</string>
+    <string name="brink_queue_hide_search">Cuddio chwilio</string>
+    <string name="brink_queue_history_add_missing">Ychwanegu penodau coll</string>
+    <string name="brink_queue_history_replace">Amnewid Up Next</string>
+    <string name="brink_queue_history_replace_description">Bydd y penodau sydd wedi\'u cadw yn disodli\'r cyfnodau aros. Mae eich pennod chwarae yn aros lle y mae.</string>
+    <string name="brink_queue_history_replace_title">Amnewid eich ciw Up Next?</string>
+    <string name="brink_queue_open_inbox">Agor Blwch Derbyn</string>
+    <string name="brink_queue_play_time">Chwarae · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s chwith</string>
+    <string name="brink_queue_search">Chwilio Nesaf</string>
+    <string name="brink_queue_search_count">%1$d o %2$d penodau yn cyfateb</string>
+    <string name="brink_queue_search_failed">Ni fu modd chwilio Up Next</string>
+    <string name="brink_queue_search_hint">Dangos, pennod, neu nodyn</string>
+    <string name="brink_queue_searching">Chwilio Nesaf…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s hysbys</string>
+    <string name="brink_queue_time_left">%1$s · %2$s ar ôl</string>
+    <string name="brink_search_bookmarks">Chwilio nodau tudalen</string>
+    <string name="brink_search_collection">Chwilio penodau</string>
+    <string name="brink_search_downloads">Chwilio lawrlwythiadau</string>
+    <string name="brink_search_languages">Chwilio ieithoedd</string>
+    <string name="brink_search_settings">Gosodiadau chwilio</string>
+    <string name="brink_select_shown">Dewiswch a ddangosir</string>
+    <string name="brink_settings_home_sections">Adrannau Cartref</string>
+    <string name="brink_settings_update_preferences">Diweddaru Dewisiadau</string>
+    <string name="brink_show_listened">%1$s o %2$s yn gwrando</string>
+    <string name="brink_show_listened_unknown_duration">%1$s gwrando</string>
+    <string name="brink_sleep_timer_notification">Brink amserydd cwsg</string>
+    <string name="brink_sleep_timer_remaining">Amser yn weddill</string>
+    <string name="brink_stats_all_time">Trwy\'r amser</string>
+    <string name="brink_stats_load_failed">Ni fu modd llwytho ystadegau gwrando.</string>
+    <string name="brink_stats_since">Ers %1$s</string>
+    <string name="brink_stats_this_year">y flwyddyn hon</string>
+    <string name="brink_strip_loading">Wrthi\'n llwytho chwarae yn ôl</string>
+    <string name="brink_strip_more_actions">Mwy o gamau chwarae yn ôl</string>
+    <string name="brink_strip_open_player">Chwaraewr agored ar gyfer %1$s</string>
+    <string name="brink_strip_skip_back">Yn ôl %1$d eiliad</string>
+    <string name="brink_strip_skip_forward">Ymlaen %1$d eiliad</string>
+    <string name="brink_strip_timer_off">Amserydd i ffwrdd</string>
+    <string name="brink_strip_timer_on">Amserydd ymlaen</string>
+    <string name="brink_sync_checking">Wrthi\'n gwirio Google Drive am eich llyfrgell…</string>
+    <string name="brink_sync_continue_offline">Parhewch tra bod cysoni yn yr arfaeth</string>
+    <string name="brink_sync_failed">Ni allai cysoni Google orffen. Mae eich llyfrgell leol yn cael ei chadw ar y ffôn hwn.</string>
+    <string name="brink_sync_no_backup">Nid oes llyfrgell wedi\'i chadw yn y cyfrif Google hwn eto</string>
+    <string name="brink_sync_now">Cysoni nawr</string>
+    <string name="brink_sync_off">Mae cysoni llyfrgell Google wedi\'i ddiffodd</string>
+    <string name="brink_sync_reconnect">Mewngofnodwch eto i ailddechrau cysoni Google</string>
+    <string name="brink_sync_restored">Llyfrgell wedi\'i hadfer o Google Drive</string>
+    <string name="brink_sync_saved">Llyfrgell wedi\'i gysoni</string>
+    <string name="brink_sync_title">Cysoni llyfrgell Google</string>
+    <string name="brink_sync_waiting">Mae newidiadau yn aros i\'w cysoni</string>
+    <string name="brink_sync_wifi">Aros i Wi-Fi gysoni\'ch llyfrgell</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30 diwrnod yn ôl</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Casgliad eich hun</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Hysbysiad tawel tra Brink yn gwirio podlediadau. Mae angen caniatáu hysbysiadau.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Gall sioe fod mewn un ffolder.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Ynghylch</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Rhowch gyfrif am gyflymder chwarae yn yr amser sy\'n weddill gan y chwaraewr</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Gweithredoedd</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Ychwanegu nod tudalen i ddychwelyd i\'w union stamp amser neu gadw nodyn.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Ychwanegu penodau at Up Next o\'u bwydlenni.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Ychwanegu datganiadau yn y dyfodol o bodlediadau dethol. Nid yw penodau presennol yn cael eu hychwanegu pan fyddwch yn galluogi rheol.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Ychwanegu ffeiliau wedi\'u mewnforio i Up Next</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Ychwanegu penodau newydd</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Ychwanegu rheolyddion chwarae a llwybrau uniongyrchol i\'ch llyfrgell.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Ychwanegu sioe i\'r sgrin Cartref</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Ychwanegu at ddiwedd Up Next</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Ychwanegu at y rhestr chwarae</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Ychwanegu at y ciw</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Addaswch yr amser sy\'n weddill</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Uwch</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Ar ôl 24 awr. Yn cadw copïau llaw, hoff bethau, nodau tudalen ac Up Next.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Ar ôl 24 awr. Yn cadw lawrlwythiadau llaw, hoff bethau, nodau tudalen a phenodau yn Up Next.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Pawb</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Pob sioe ddilynol</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Pob podlediad</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Caniatáu i archif awtomatig gynnwys penodau yr oeddech yn eu hoffi</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Caniatáu rheolau lawrlwytho cefndir</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">Defnyddio Brink yn barod? Adfer eich llyfrgell</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Hefyd ailosod gosodiadau rhestr penodau arferol wrth newid rhagosodiad</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Dangoswch Up Next bob amser mewn lliwiau tywyll</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Mae detholiad gwag yn cynnwys yr holl sioeau a ddilynir.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Nodyn atgoffa dewisol ar y ffôn hwn; efallai y bydd Android o reolaethau batri yn oedi cyn cyflwyno.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Unrhyw ffolder</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">Ap</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Eicon ap</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Iaith ap</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Fersiwn ap, dyfais, gosodiadau a log app diweddar. Dim podlediadau na hanes gwrando.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Ymddangosiad</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Wedi\'i gymhwyso i bodlediadau heb osodiadau personol</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Yn berthnasol i lawrlwythiadau awtomatig</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Yn berthnasol i lawrlwythiadau llaw newydd</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Yn berthnasol i\'r hysbysiad cyfryngau, sgrin clo a Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Ymgeisiwch</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Cymhwyso newidiadau i</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Gwnewch gais i bodlediadau presennol</string>
+    <string name="brink_ui_archive_534112" formatted="false">Archif…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Archif</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Archifwch yr holl benodau a chwaraewyd…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Archif a chadw</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Pennod archif?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Mae\'r archif yn cuddio penodau ac yn dileu copïau all-lein. Mae hanes gwrando ac eiliadau a arbedwyd yn aros.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Archifo penodau anactif</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">Penodau chwarae archif</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Mae penodau sydd wedi\'u harchifo wedi\'u cuddio o\'ch porthiant. Mae copïau all-lein a chofnodion ciw arfaethedig yn cael eu dileu; hanes gwrando, hoffterau a nodau tudalen yn parhau i gael eu cadw.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Yn archifo\'r bennod chwarae ac yn chwarae\'r un nesaf</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Trefnwch archeb bersonol…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Rheolaethau gwaith celf a chwarae yn ôl</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Gwaith celf ar sgrin clo</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Gofynnwch cyn chwarae pennod nad yw wedi\'i lawrlwytho</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Gwneir clipiau sain a fideo ar y ffôn hwn a gallant gymryd eiliad ar gyfer penodau wedi\'u ffrydio.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Effeithiau sain</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Mae sain yn pylu\'n ysgafn yn ystod y pum eiliad olaf.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Awto-ychwanegu terfyn</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Archif awtomatig</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Llwytho i lawr yn awtomatig</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Mae archif awtomatig yn cadw\'r bennod gyfredol, Up Next a nodau tudalen. Mae cyfnodau wedi\'u hadfer yn cael eu hamddiffyn rhag y terfyn cyfnodau.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Mae copïau wrth gefn awtomatig yn defnyddio cysylltiad heb fesurydd</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Bydd copïau wrth gefn awtomatig yn dod i ben. Bydd eich copïau wrth gefn cwmwl presennol a\'ch llyfrgell leol yn cael eu cadw.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Terfyn lawrlwytho awtomatig fesul sioe</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Lawrlwythiadau awtomatig</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Lawrlwythiadau awtomatig ar Wi-Fi yn unig</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Bydd copïau wrth gefn Drive awtomatig yn dod i ben ar y ffôn hwn. Mae eich llyfrgell yma a\'ch copïau wrth gefn yn Google Drive yn cael eu cadw.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Lawrlwythiadau rhestr chwarae awtomatig</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Ni allai gosodiadau ciw awtomatig lwytho.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Mae rheolau awtomatig yn cadw\'r bennod gyfredol, Up Next a nodau tudalen. Cedwir penodau hoff oni bai eu bod wedi\'u galluogi uchod. Mae dadarchifo yn adfer gwelededd heb ei lawrlwytho eto.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Awtomatig Up Next</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Podlediadau Awtomatig Up Next</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Mae gwaith awtomatig yn aros am fatri a storfa ddigonol. Android efallai ei ohirio. Mae ffrydio storfa dros dro; defnyddiwch Lawrlwytho i gael copi all-lein wedi\'i gadw.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Dilynwch bodlediad yn awtomatig pan fyddwch chi\'n chwarae un o\'i benodau</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Awtochwarae</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Datganiadau sydd ar gael o sioeau rydych chi\'n eu dilyn.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Yn ol</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Yn ôl i\'r chwaraewr</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Yn ôl i\'r rhestri chwarae</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Yn ôl i hanes y ciw</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Yn ôl i\'r gosodiadau</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Yn ôl i\'r Gosodiadau</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Yn ôl i\'r croeso</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Gwneud copi wrth gefn yn awtomatig</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Yn ôl i fyny nawr</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Bathodynnau</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Amser gwely</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Nid yw rheolyddion amser gwely ar gael tra bod eich llyfrgell yn llwytho neu\'n adfer.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Sain cadarnhau nod tudalen</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Nodyn nod tudalen</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Llyfrnodau</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Mae Brink yn lawrlwytho pob pennod a gadwyd eto i\'r lleoliad newydd ac yn tynnu\'r hen gopi. Mae penodau\'n llifo nes bod eu copi newydd yn dod i ben.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink ar gyfer Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Nid oes gan Brink gyfrifon, hysbysebion, dadansoddeg nac olrhain. Mae eich llyfrgell, hanes gwrando ac ystadegau yn aros ar y ffôn hwn;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink yn aros yn ddu, gwyn a llwyd; gwaith celf sy\'n cyflenwi\'r lliw.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink gwefan</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache pennod gyfan wrth ffrydio</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Canslo</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Canslo\'r bennod</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Capsiwn (dewisol)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Fformat cerdyn a fideo</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Cerdyn, QR neu glip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Newid amserydd</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Mae newidiadau yn berthnasol i\'r podlediad hwn</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Penodau</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Gwiriwch am benodau newydd am rybuddion, Up Next awtomatig a lawrlwythiadau. Mae agor sioe bob amser yn ei adnewyddu.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Dewiswch gopi wrth gefn Brink Android</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Dewiswch gasgliad o\'r Llyfrgell.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Dewiswch hyd neu ddiweddglo newydd</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Dewiswch ragosodiad neu gosodwch gyfrif i lawr wedi\'i deilwra.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Dewiswch ffolder</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Dewiswch sut mae Amser Gwely yn dechrau eto.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Dewiswch pa mor bell y mae\'r chwaraewr yn neidio yn ôl ac ymlaen.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Dewiswch ysbeidiau ar gyfer y podlediad hwn</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Dewiswch OPML ffeil</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Dewiswch bodlediadau</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Dewiswch lwybrau byr a\'u trefn. Mae eraill yn aros o dan Mwy.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Dewiswch sioeau</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Dewiswch sioeau o\'u gosodiadau sioe. Cedwir lawrlwythiadau presennol pan fydd y terfyn hwn yn newid.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Dewiswch y botwm prif res a\'r swipe ciw cyntaf. Mae Chwarae Penodol a gweithredoedd ciw yn aros yn Mwy.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Dewiswch sain a dirgryniad y bennod newydd yn y gosodiadau Android</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Dewiswch bynciau i bersonoli darganfyddiad</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Dewiswch hyd at 100 o bodlediadau. Gall derbynwyr fewngludo\'r ffeil OPML hon; mae\'n cynnwys dolenni porthiant a dim hanes gwrando.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Dewiswch hyd at dri botwm ar hysbysiadau pennod newydd.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Dewiswch ble mae datganiadau o\'r podlediad hwn yn y dyfodol yn ymddangos.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Dewiswch pa restrau chwarae craff sy\'n cynnwys penodau o\'r sioe hon.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Glanhau a chwaraeir lawrlwythiadau awtomatig</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Clir</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Clirio\'r cyfan</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Clirio storfa gwaith celf</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Clirio chwiliad nod tudalen</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Hanes clir</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Clirio hanes y ciw</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Clirio hanes y ciw?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Clirio chwiliadau diweddar?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Chwiliad clir</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Clirio\'r storfa ffrydio</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Chwiliad trawsgrifiad clir</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Clirio Nesaf</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Clirio Nesaf?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Cau nodau tudalen</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Chwaraewr agos</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Chwiliad agos</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Cau\'r dewis</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Cau nodau tudalen y sioe</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Lliw</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Teclyn chwaraewr compact</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Cysylltu Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Parhau</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Parhewch i wrando</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Parhewch â\'ch pennod presennol</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Chwarae parhaus</string>
+    <string name="brink_ui_create_475949" formatted="false">Creu</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Creu ffolder yn y Llyfrgell yn gyntaf.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Creu rhestr chwarae â llaw yn y Llyfrgell yn gyntaf.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Creu ac ychwanegu</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Creu clip</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Pennod gyfredol</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Pennod gyfredol</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Amserydd presennol</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Gweithrediadau cyfryngau personol</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">Gorchymyn personol</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">Chwarae personol</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Cyfnodau sgipio personol</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Nodyn atgoffa gwrando dyddiol</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Tua 15 munud ar ôl newidiadau, a dyddiol, pan fydd Android yn caniatáu gwaith cefndir</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Tywyll i Fyny Nesaf</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Defnydd data</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Dileu lawrlwythiadau yn ôl statws gwrando</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Dileu lawrlwythiadau sydd</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Dileu</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Dileu ffeiliau ar ôl chwarae</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Dileu ffolder</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Dileu\'r ffeil hon?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Iaith ddyfais</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Datgysylltu</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Datgysylltu Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Datgysylltu Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Darganfod a chwilio rhanbarth</string>
+    <string name="brink_ui_display_34e108" formatted="false">Arddangos</string>
+    <string name="brink_ui_done_11a676" formatted="false">Wedi\'i wneud</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Lawrlwythwch y cyfan…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Lawrlwythwch</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Dadlwythwch y bennod ddiweddaraf wrth ddilyn</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Terfyn lawrlwytho</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Lawrlwythwch penodau newydd</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Dadlwythwch nawr · caniatewch ddata symudol</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Dadlwythwch restrau chwarae yn awtomatig</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Lawrlwythwch podlediad a gwaith celf pennod eto</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Dadlwythwch Up Next yn awtomatig</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Lawrlwythwch Up Next</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Lawrlwythwch wrth ddilyn</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Lawrlwythiadau</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Lawrlwythiadau ar ddata symudol</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">Llwybr byr i\'w lawrlwytho</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Hyd</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Mae archebion hyd yn cyfrif am yr amser a wrandawyd eisoes.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Golygu enw</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Gorffen chwarae</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Gweithredoedd pennod</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Penodau a diweddiadau penodau</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Manylion y bennod</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Terfyn pennod</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">Dolen pennod</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Rhestrau penodau</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Nodiadau pennod</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Nid oedd modd llwytho nodiadau episode. Nid yw eich llyfrgell sydd wedi\'i chadw wedi newid.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Botwm rhes episode</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Nid yw\'r bennod ar gael</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Nid yw pennod ar gael yn y llyfrgell hon. Cedwir eich stamp amser a\'ch nodyn.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Penodau</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Penodau o bob podlediad</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Mae penodau\'n diweddaru\'n awtomatig wrth i\'ch llyfrgell newid.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Ehangwch y chwaraewr pan fyddwch chi\'n dewis pennod</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Allforio a gwneud copi wrth gefn</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Allforio ffeil wrth gefn</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Adborth</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Teimlwch ddetholiadau, chwarae yn ôl ac eiliadau wedi\'u harbed</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Gwiriad ffeil</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Dewch o hyd i bodlediad dilynol</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Dewch o hyd i ffeiliau wedi\'u cwblhau ac adfer dolenni all-lein</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Darganfod yn y trawsgrifiad</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Dod o hyd i bodlediadau</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Yn dod o hyd i ffeiliau podlediadau wedi\'u cwblhau ac yn adfer eu dolenni all-lein. Cedwir sain ar y ddyfais hon; dim byd yn cael ei lawrlwytho na\'i ddileu.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Gorffennwch y bennod hon a chwaraewch yr un nesaf yn Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Trwsio lawrlwythiadau</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Enw ffolder</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Ffolderi</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Dilyn</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Dilynwch bodlediad i weld ei ddatganiadau yn eich Mewnflwch.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Dilynwch sioe i\'w ychwanegu at y ffolder hon.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Dilynwch borthiant RSS</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Dilynwch bob podlediad mewn ffeil tanysgrifio wedi\'i hallforio</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Dilynwch chwarae</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Dilynwch sioeau rydych chi\'n eu chwarae</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Sioeau dilynol, hoffterau, Up Next, rhestri chwarae, nodau tudalen, cynnydd gwrando, proffil, a dewisiadau. Mae lawrlwythiadau sain a ffeiliau sain wedi\'u mewnforio yn aros ar eich ffôn. Mae copïau wrth gefn yn ddata ap preifat yn eich Google Drive; nid ydynt yn cysoni â iCloud nac yn uno newidiadau rhwng dyfeisiau.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Yn dilyn</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Mynnwch rybudd pan fydd y sioe hon yn rhyddhau pennod</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Ewch i ddangos</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive copïau wrth gefn a ffeiliau adfer cludadwy</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Penodau grŵp</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Grŵp o sioeau heb eu ffeilio sy\'n rhannu categori. Nid oes dim yn newid nes i chi greu ffolder.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Canllawiau a manylion cyswllt</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Adborth haptig</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Cael trafferth?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Rheolaethau clustffon</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Help</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Help ar y we</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Cuddio hysbysiad pan fydd wedi\'i seibio</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Cuddiwch benodau dethol, tynnwch eu copïau all-lein a\'u tynnu o Up Next. Cedwir y bennod bresennol. Mae hoff bethau, nodau tudalen a hanes gwrando yn cael eu cadw. Nid yw dadarchifo yn lawrlwytho eto.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Cuddio\'r bennod hon a dileu ei lwytho i lawr ac yn aros cofnod Up Next. Mae statws gwrando, hoffterau a nodau tudalen yn parhau i gael eu cadw. Cedwir y bennod bresennol.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Cuddiwch y bennod hon, tynnwch ei gopi all-lein a\'i dynnu o Up Next. Cedwir y bennod bresennol. Mae hoff bethau, nodau tudalen a hanes gwrando yn cael eu cadw.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Hanes</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Cartref</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Sgrin gartref</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Sut Brink yn trin eich gwybodaeth</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Mewnforio</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Mewnforio sain</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Mewnforio o app arall</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Mewnforio OPML ffeil</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Mewnforio OPML o ddolen</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Mewnforio rhestr podlediadau</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Mewnforio podlediadau</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Ar y gweill</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Cynnwys penodau wedi\'u harchifo</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Cynnwys penodau wedi\'u harchifo yn rhestr Penodau pob sioe yn ddiofyn</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Cynnwys penodau hoff</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Cynhwyswch benodau a chwaraewyd wrth bori penodau sioe yn Android Auto neu Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Etifeddwch y drefn didoli a\'r grwpio rhagosodedig</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Ailddechrau chwarae deallus</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Diddordebau</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Intro, outro &amp; ailddechrau</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Cadwch gopi o\'r bennod gyfredol ac Up Next fel rhestr chwarae. Nid yw Up Next ei hun yn newid.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Cadwch gopi ffeil</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Cadwch y penodau diweddaraf</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Cadwch y sgrin yn effro</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Cadwch safle gwrando\'r bennod hon</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Cadwch y foment hon</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Cadwch eich llyfrgell gyda chi</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">30 diwrnod diwethaf</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Copi wrth gefn llwyddiannus diwethaf</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Gosodiad</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Gadael adolygiad ar Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Gadewch i rywun sganio\'r bennod hon</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Wrth Gefn Llyfrgell</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Llyfrgell</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Trwyddedau a hysbysiadau ar gyfer meddalwedd ffynhonnell agored wedi\'u cynnwys yn Brink. Mae ffeiliau ffynhonnell wedi\'u cynnwys ar gael isod.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Trwyddedau a chydnabyddiaethau ffynhonnell</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Fel dethol</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Wedi hoffi penodau yn unig</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Terfyn fesul sioe</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Enw rhestr</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Gwrandewch ar ychydig o benodau a bydd eich prif sioeau yn ymddangos yma.</string>
+    <string name="brink_ui_listened_320591" formatted="false">Wedi gwrando</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Amser atgoffa gwrando</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Mae amser gwrando yn cynnwys hanes gwrando\'r ffôn hwn. Mae amser a arbedir yn cael ei gyfrif o\'r adeg y dechreuodd yr ystadegau. Nid yw ystadegau yn rhan o gopïau wrth gefn.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Mae cyfansymiau gwrando, amser a arbedwyd a\'ch crynodeb blynyddol yn dechrau eto o sero. Cedwir hanes gwrando.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Llwytho mwy o bodlediadau</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Wrthi\'n llwytho penodau…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Wrthi\'n llwytho trawsgrifiad cyhoeddwr…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Gwnewch restr chwarae â llaw, neu defnyddiwch reolau i gadw un yn gyfoes.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Gwneud lleisiau tawel yn haws i\'w clywed</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Gwneud lleisiau tawelach yn haws i\'w clywed</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Rheoli lawrlwythiadau</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Glanhau â llaw</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Mae lawrlwythiadau llaw yn defnyddio\'r gosodiad data symudol uchod</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Mae lawrlwythiadau llaw yn defnyddio\'r gosodiad data symudol yn Storio a defnyddio data</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Marciwch fel y\'i chwaraewyd</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Chwaraeodd Mark</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Marc heb ei chwarae</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Munudau ar y mwyaf</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Gorchymyn gweithredu cyfryngau</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Munudau lleiaf</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Mwy o gamau gweithredu</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Mwy</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Mwy o le i gael gwybodaeth am episodau</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Gall y rhan fwyaf o apiau podlediadau allforio ffeil OPML sy\'n rhestru\'r sioeau rydych chi\'n eu dilyn. Brink yn dilyn pob sioe ynddi.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Symud</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Symud yn gynharach</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Symud lawrlwythiadau presennol</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Symud yn ddiweddarach</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Symud sioeau i fyny neu i lawr. Sioeau newydd yn ymuno â\'r diwedd.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Mae symud sioe yma yn ei dynnu o\'i ffolder blaenorol.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Enw</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Deunydd Brodorol 3 Mynegiannol · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Gweithredoedd pennod newydd</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Penodau newydd</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Ffolder newydd</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Rhestr chwarae newydd</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Datganiadau newydd</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Newyddach</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Mae sain sydd newydd ei fewnforio yn ymuno â diwedd eich ciw</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Newyddion a chymorth</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Botwm nesaf</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Pennod nesaf</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Ni ddarparwyd unrhyw benodau</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Dim penodau yn cyfateb.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Dim nodau tudalen sy\'n cyfateb</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Dim testun cyfatebol</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Dim trawsgrifiad cyhoeddwr</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Dim newidiadau ciw wedi\'u cadw eto</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Dim trawsgrifiad darllenadwy</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Dim canlyniadau</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Dim</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ddim nawr</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Dim byd yma eto</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Hysbysiadau</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Hysbysiadau a rheolaethau cyfryngau</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Nawr yn chwarae</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">o wrando</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Wedi\'i ddiffodd yn cadw lawrlwythiadau o benodau yr oeddech yn eu hoffi</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Gwrando all-lein</string>
+    <string name="brink_ui_older_03281c" formatted="false">Hynach</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Nid yw canlyniadau ar-lein ar gael</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Dim ond ar Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Dim ond yn dileu cipluniau sydd wedi\'u cadw; nid yw eich ciw presennol yn newid.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Dim ond wrth godi tâl</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Penodau agored wedi\'u cadw ar y ddyfais hon</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Llyfrgell Agored</string>
+    <string name="brink_ui_open_player" formatted="false">Chwaraewr agored</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Agorwch y chwaraewr pan fydd y chwarae\'n dechrau</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Trwyddedau ffynhonnell agored</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Agor Nesaf</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Pennod agoriadol…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Yn agor ar hyn o bryd yn Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Dewisol. Nid oes gan Brink weinyddion: mae eich cyfrif yn aros ar y ffôn hwn, ac mae copïau wrth gefn yn mynd i ffolder preifat yn eich Drive yn unig.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Gorchymyn</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Gludwch gyfeiriad gwe sy\'n gwasanaethu ffeil OPML</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Oedwch</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Personoli eto</string>
+    <string name="brink_ui_play_436e61" formatted="false">Chwarae</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Chwarae tôn fer pan fydd nod tudalen clustffon yn cael ei arbed</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Chwarae pennod</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Chwarae olaf</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Chwarae diweddaraf</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Chwarae nesaf</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Chwarae dros hysbysiadau</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Chwarae Up Next ar dap</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Chwarae fideo fel sain</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">Chwarae yn ôl</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">Newid chwarae. Ceisiwch agor y gweithredoedd hyn eto.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Chwarae, lawrlwythiadau a dewisiadau</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Problemau chwarae</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Nid yw gosodiadau chwarae ar gael tra bod eich llyfrgell yn llwytho neu\'n adfer.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Gosodiadau chwarae</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Cyflymder chwarae</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">Mae chwarae\'n stopio\'n awtomatig pan ddaw\'r amserydd hwn i ben.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">Wedi chwarae</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Chwaraewr</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Llwybrau byr chwaraewr</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Enw rhestr chwarae</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Rhestrau chwarae</string>
+    <string name="brink_ui_podcast_show" formatted="false">Sioe bodledu</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Mae\'n well gen i\'r podlediad hwn yn y carwsél Cartref</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Rhagolwg</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Botymau blaenorol ac nesaf ar glustffonau, ceir a dyfeisiau Bluetooth</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Mae gorchmynion blaenorol a nesaf yn berthnasol i bob podlediad, gan gynnwys dyfeisiau Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Botwm blaenorol</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Blaenoriaethu ceisio cywirdeb</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Sioe flaenoriaeth</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Preifatrwydd</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Polisi preifatrwydd</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Proffil</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Dolen cyhoeddwr a dolen Brink</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Rhwydwaith cyhoeddwyr</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR cod</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Hanes ciw</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Ni fu modd llwytho\'r hanes ciw. Nid yw eich ciw presennol wedi newid.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Gorchymyn ciw</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Cyfradd Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Newidiadau diweddar</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Chwiliadau diweddar</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">Argymhellir gan y sioe hon</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Cofnodi ystadegau gwrando manwl</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Recordio</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Adfer y llyfrgell flaenorol</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Adnewyddu</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Adnewyddu\'r holl waith celf</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Adnewyddu nawr</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Adnewyddu podlediadau yn y cefndir</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Sioe adnewyddu</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Sioeau adnewyddu</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Adnewyddwch i wirio\'r cyfrif hwn ar gyfer llyfrgelloedd Brink sydd wedi\'u cadw.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Amser atgoffa</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Dileu lawrlwythiadau</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Dileu lawrlwythiadau…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Dileu pob cyfnod aros. Mae\'r bennod chwarae yn aros, ac mae hanes y ciw yn cadw copi.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Tynnwch o Up Next</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Dileu sain wedi\'i fewnforio unwaith y bydd wedi\'i chwarae hyd y diwedd</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Tynnu lawrlwythiadau a ddewiswyd?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Tynnwch yr hysbysiad cyfryngau tra bod chwarae yn cael ei oedi</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Ail-enwi ffeil</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Ail-enwi rhestr chwarae</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Yn ail-archebu penodau aros tra\'n cadw\'r penodau cyfredol a\'r cyflwr chwarae yn ôl. Mae gwerthoedd cyfartal neu anhysbys yn cadw trefn y ciw.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Ailadroddwch y croeso a\'r gosodiad pwnc</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Amnewid Up Next?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Ailosod</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Ailosod ystadegau gwrando?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Ailosod i ddiofyn</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Opsiynau ailgychwyn</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Ailgychwyn yr amserydd blaenorol</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Adfer copi wrth gefn o\'r llyfrgell</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Adfer ffeil wrth gefn</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Adfer o Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Adfer y llyfrgell</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Adfer ciw</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Adfer eich llyfrgell</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Wrthi\'n adfer eich llyfrgell…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Ailddechrau gwrando</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ailddechrau gwrando llwybr byr</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Ail-ddechrau ailddirwyn</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Cadw</string>
+    <string name="brink_ui_retry_942087" formatted="false">Ceisiwch eto</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Rhowch gynnig arall ar fanylion y bennod</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Ceisiwch lwytho penodau eto</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Ceisiwch chwilio eto ar-lein</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Rhowch gynnig arall ar chwarae</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Ailddirwyn 10 eiliad ar ôl saib 5 munud, 15 ar ôl awr a 30 ar ôl diwrnod</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Ailddirwyn 5 eiliad ar ôl saib am fwy na 30 eiliad</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS ymborth</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Arbed</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Arbed copi</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Cadw fel rhestr chwarae</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Arbedwch lawrlwythiadau newydd i</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Arbed datganiadau newydd yn awtomatig. Mae penodau presennol yn aros fel y maent.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Cadw penodau mewn ciw ar gyfer gwrando all-lein</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Arbedwch y bennod ddiweddaraf pan fyddwch chi\'n dilyn sioe</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Arbedwch y bennod ddiweddaraf pan fyddwch chi\'n dilyn sioe</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Arbedwch weddill pennod wedi\'i ffrydio i storfa dros dro ar gyfer gwrando llyfnach. Yn defnyddio Wi-Fi oni bai bod lawrlwythiadau data symudol ymlaen.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Arbedwch i\'ch Google Drive ac adferwch pan fyddwch yn newid Android ffonau. Brink yn cadw eich tri chopi wrth gefn diweddaraf.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Mae lawrlwythiadau sydd wedi\'u cadw yn aros ar y ddyfais hon. Mae ffrydio storfa dros dro.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Moment a arbedwyd</string>
+    <string name="brink_ui_search_49c266" formatted="false">Chwiliwch</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Chwilio ffolderi</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Chwiliwch am bodlediadau byw a\'ch llyfrgell</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Chwilio nodiadau, dyfyniadau neu benodau</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Dengys chwilio</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Chwiliwch i ddod o hyd i ragor o ffolderi.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Chwiliwch i ddod o hyd i ragor o sioeau.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Chwiliwch eich podlediadau</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Dewiswch</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Dewiswch bennod</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Dewiswch a ddangosir (hyd at 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Gosodiadau</string>
+    <string name="brink_ui_share_29887a" formatted="false">Rhannu</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Rhannu sain</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Rhannu cerdyn</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Rhannu diagnosteg</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Rhannwch bennod</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Rhannu podlediadau ffolder</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Rhannu dolen</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Rhannu rhestr podlediadau</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Rhannu QR cod</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Rhannu fideo</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Byrhau seibiannau a gwneud lleisiau tawelach yn haws i\'w clywed.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Byrhau seibiau tawel wrth wrando</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Dangos gweithredoedd fel cyflymder a Mark fel y\'i chwaraeir wrth ymyl rheolyddion chwarae</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Dangos wedi\'i archifo</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Dangos penodau wedi\'u harchifo</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Dangos gwaith celf pennod yn yr hysbysiad cyfryngau, sgrin clo ac arddangosfa car. Yn berthnasol o\'r bennod nesaf.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Dangos, gwesteiwr, gwestai, neu bwnc</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Dangos mwy o bodlediadau</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Dangoswch ar y chwaraewr</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Dangos penodau a chwaraewyd yn y car</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Dangos cynnydd adnewyddu</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Dangos gosodiadau</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Dangos sgip yn ôl ac ymlaen. Trowch i ffwrdd i ddangos y bennod flaenorol a\'r bennod nesaf yn lle hynny.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Arwyddo allan</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Allgofnodi o Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Wedi mewngofnodi gyda Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Neidio yn ôl</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Sgipio botymau</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Sgip rheolaethau</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Hepgor datgodio fideo mewn podlediadau fideo i arbed data a batri</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Neidio ymlaen</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Hepgor y cyflwyniad</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Hepgor outro</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Hepgor distawrwydd</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">Yn arafach ond yn fanwl gywir mewn rhai MP3 o ffeiliau. Yn berthnasol i\'r bennod nesaf a lwythwyd.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Rhestri chwarae smart</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Cipluniau wedi\'u cadw cyn i\'r ciw newid. Mae adfer yn disodli Up Next tra\'n cadw\'r bennod gyfredol a\'i gyflwr chwarae.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Nid oedd modd gwirio rhai ffeiliau fel rhai cyflawn. Cadwyd hwynt yn ddigyfnewid.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Trefnu penodau</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Sain a dirgryniad</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Cyflymder ac effeithiau sain</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Gellir addasu effeithiau cyflymder ac sain ar gyfer pob podlediad.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Cyflymder ac effeithiau</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Sgwâr, stori neu ddelwedd o dirwedd</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Dechreuwch yn y sefyllfa bresennol</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Dechrau gwrando</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Camau ar gyfer Apple Podcasts, Spotify, Pocket Casts ac eraill</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Stopiwch a chau\'r bennod hon. Up Next yn aros.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Stopiwch ar egwyl naturiol yn lle amser penodol.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Storio</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Ffrwd</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Ffrydio ar ddata symudol?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Ffolderi a awgrymir</string>
+    <string name="brink_ui_support_be9194" formatted="false">Cefnogaeth</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Dyna ni am y tro</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Ni allai\'r bennod lwytho. Nid yw eich llyfrgell wedi newid.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Mae\'r ddau gam gweithredu cyntaf yn ymddangos yn y sgrin hysbysu a chlo. Gall Android Auto ddangos mwy.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Mae\'r bennod chwarae ac Up Next bob amser yn cael eu cadw.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Nid yw\'r cyhoeddwr wedi cynnwys nodiadau penodau.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Nid yw trawsgrifiad y cyhoeddwr yn cynnwys unrhyw destun darllenadwy. Mae nodiadau penodau ar gael o hyd.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Thema</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Nid yw\'r bennod hon ar gael yn eich llyfrgell bellach.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Mae hon yn rhestr fawr. Brink yn mewnforio un podlediad ar y tro. Cedwir tanysgrifiadau gorffenedig os byddwch yn stopio; ailagor y ffeil i roi cynnig arall ar gofnodion anorffenedig.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Nid yw\'r cyhoeddwr hwn yn darparu trawsgrifiad yn ei borthiant. Gallwch chi ddarllen y nodiadau pennod o hyd.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Nid yw\'r cyhoeddwr hwn wedi cynnwys marcwyr penodau ar gyfer y bennod hon.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Mae\'r sioe hon</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">Arbed amser</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Teclynnau sgrin cartref Tint Brink gyda lliwiau eich papur wal</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Teitl</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Heddiw</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Sioeau gorau eleni</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Trac amser a arbedwyd, gwrando dyddiol a sioeau gorau ar y ddyfais hon. Cynnydd wedi\'i gadw ac ystadegau presennol yn cael eu cadw.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Trawsgrifiad</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Nid oedd modd llwytho\'r trawsgrifiad</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Dyfyniad trawsgrifiad</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Trimiwch distawrwydd</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Rhowch gynnig ar sioe, gwestai neu bwnc arall.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Trowch i ffwrdd i agor manylion y bennod. Daliwch res i aildrefnu yn y naill fodd neu\'r llall.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Trowch i ffwrdd i ddangos gwaith celf y podlediad yn lle hynny</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Dadarchifo pob pennod</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Dadarchif</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Heb ei ffeilio</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Yn wahanol i ddethol</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Heb ei chwarae</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">I fyny nesaf</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Up Nesaf</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Gorchymyn nesaf</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">I fyny Nesaf swipe</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Hyd at bum munud fel sain, fideo, cerdyn neu ddolen</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Defnyddiwch ddolen</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Defnyddiwch uchafswm o leiaf cyhyd â\'r lleiafswm.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Defnyddiwch ragosodiadau ap</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Defnyddiwch ragosodiadau ap neu dewiswch reolau ar gyfer y sioe hon.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Defnyddiwch gyflymder ac effeithiau gwahanol ar gyfer y podlediad hwn</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Defnyddiwch archeb llyfrgell</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Defnyddiwch eich amserydd Amser Gwely diwethaf</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Yn defnyddio eich rhwydwaith lawrlwytho awtomatig a gosodiadau batri</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Hwb llais</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Lliwiau papur wal ar gyfer teclynnau</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Rhybuddiwch cyn ffrydio ar ddata symudol</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Gwefan</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Yr hyn sydd gadwedig</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Beth oedd yn sefyll allan?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Pan gyrhaeddir y terfyn</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Pan ddaw Up Next i ben, daliwch ati i chwarae\'r bennod nesaf heb ei chwarae o\'r sioe, rhestr chwarae, Lawrlwythiadau neu restr Wedi\'u Hoffi y gwnaethoch chwarae ohoni ddiwethaf</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Tra bod sain yn chwarae a Brink ar agor</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi yn unig</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Teclyn chwaraewr eang</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Chwaraewr Compact</string>
+    <string name="brink_ui_widget_description" formatted="false">Ail-ddechrau eich podlediad, saib, neu sgipiwch heb agor Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Rheolyddion chwarae</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Gyda nodiadau</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Gan weithio gyda Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Gallwch gau\'r ddalen hon tra bod y siec yn parhau.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">Nid yw eich hanes chwarae cyfredol, Up Next, lawrlwythiadau a gwrando wedi newid.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Mae eich penodau, lawrlwythiadau, nodau tudalen a hanes gwrando yn aros yn y llyfrgell.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Mae eich sioeau, penodau a lawrlwythiadau a ddilynir yn aros yn eich llyfrgell. Rhaid golygu rhestri chwarae clyfar sy\'n defnyddio\'r ffolder hon yn gyntaf.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Eich Mewnflwch</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Ni allai eich llyfrgell lwytho. Mae eich eiliadau arbed yn cael eu cadw.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Mae eich llyfrgell yn cael ei storio ar y ddyfais hon. Arbedwch gopi wrth gefn yn Google Drive i\'w adfer ar ffôn Android arall.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Mae eich llyfrgell yn gweithio all-lein. Cysylltwch Google Drive yn Library Backup i gadw copi adfer ar gyfer ffôn Android arall.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Eich enw</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Mae eich gwrando da nesaf yn dechrau yma</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Mae eich ciw blaenorol yn ymddangos yma ar ôl tynnu, clirio, didoli neu amnewid penodau.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Mae eich ciw yn glir</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Bydd eich penodau sydd wedi\'u cadw yn ymddangos yma.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Bydd eich hanes chwilio ar y ffôn hwn yn cael ei ddileu.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Eich prif sioeau</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Eich pynciau</string>
+    <string name="brink_youtube_empty">Nid oes fideos wedi\'u dilysu ar gael ar gyfer y ffynhonnell hon.</string>
+    <string name="brink_youtube_link_label">YouTube sianel, rhestr chwarae, neu gyswllt fideo</string>
+    <string name="brink_youtube_lookup">Edrych i fyny</string>
+    <string name="brink_youtube_open">Agor yn YouTube</string>
+    <string name="brink_youtube_open_link">Agorwch ddolen YouTube</string>
+    <string name="brink_youtube_podcasts">Podlediadau ar YouTube</string>
+    <string name="brink_youtube_see_all">Gweld y cyfan</string>
+    <string name="brink_youtube_show_less">Dangos llai</string>
+    <string name="brink_youtube_unavailable">Nid yw\'r catalog fideo ar gael ar hyn o bryd.</string>
+</resources>

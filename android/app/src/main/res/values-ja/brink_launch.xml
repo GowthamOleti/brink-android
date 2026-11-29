@@ -1,0 +1,963 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d章</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d話</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">%d分</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d 件のフォローされた番組</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%dつのポッドキャスト</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">さらに %d つのポッドキャストをフォローする</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">%d つのポッドキャストをインポートする</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">さらに %d つのトピックを選択してください</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">このファイルにある %d つのポッドキャストを確認してください。</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">%1$d 枚のスクリーンショットを読み取れませんでした。</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d話</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">シートを閉じる</string>
+    <string name="brink_apple_check_transfer_and_access">ライブラリとBrink+の利用状況を確認</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_restore_section">復元する</string>
+    <string name="brink_backup_save_section">バックアップ</string>
+    <string name="brink_bedtime_auto_restart">再開したら再起動する</string>
+    <string name="brink_bedtime_auto_restart_help">ベッドタイム終了後 1 分以内に再生を再開すると再起動します。</string>
+    <string name="brink_bedtime_change_timer">タイマーを変更する</string>
+    <string name="brink_bedtime_chapter">チャプター</string>
+    <string name="brink_bedtime_chapter_count">章数</string>
+    <string name="brink_bedtime_custom_duration">カスタム時間</string>
+    <string name="brink_bedtime_decrease">減少%1$s</string>
+    <string name="brink_bedtime_duration_range">1～240分</string>
+    <string name="brink_bedtime_enter_chapters">章数 (1 ～ 240)</string>
+    <string name="brink_bedtime_enter_episodes">話数（1～240）</string>
+    <string name="brink_bedtime_enter_minutes">分 (1 ～ 240)</string>
+    <string name="brink_bedtime_episode">エピソード</string>
+    <string name="brink_bedtime_episode_count">話数</string>
+    <string name="brink_bedtime_extend">+%1$d分</string>
+    <string name="brink_bedtime_increase">増加 %1$s</string>
+    <string name="brink_bedtime_minutes">分</string>
+    <string name="brink_bedtime_no_chapters">このエピソードにチャプターがある場合、チャプター タイマーを使用できます。</string>
+    <string name="brink_bedtime_no_episode">就寝時間を開始するにはエピソードを選択してください。</string>
+    <string name="brink_bedtime_options">タイマーオプション</string>
+    <string name="brink_bedtime_pause_after">再生を一時停止してください</string>
+    <string name="brink_bedtime_preset">%1$d分</string>
+    <string name="brink_bedtime_remaining">残り%1$s</string>
+    <string name="brink_bedtime_restart_current">現在のタイマーを再起動します</string>
+    <string name="brink_bedtime_shake">シェイクして再起動します</string>
+    <string name="brink_bedtime_shake_help">携帯電話を振ると、アクティブなカウントダウンが元の期間にリセットされます。</string>
+    <string name="brink_bedtime_shake_unavailable">このデバイスではシェイク リスタートは利用できません。</string>
+    <string name="brink_bedtime_start">タイマーを開始します</string>
+    <string name="brink_bedtime_timer_running">タイマー実行中</string>
+    <string name="brink_bedtime_turn_off">消す</string>
+    <string name="brink_bedtime_update">更新タイマー</string>
+    <string name="brink_bottom_player">下部ナビゲーション</string>
+    <string name="brink_car_download_episode">エピソードをダウンロード</string>
+    <string name="brink_car_queue_last">Up Next の最後に追加</string>
+    <string name="brink_car_queue_next">次に再生</string>
+    <string name="brink_card_cover">カバー</string>
+    <string name="brink_card_editorial">社説</string>
+    <string name="brink_card_format">形式</string>
+    <string name="brink_card_minimal">最小限</string>
+    <string name="brink_card_preparing">プレビューを準備しています…</string>
+    <string name="brink_card_preview">カードのプレビューを共有する</string>
+    <string name="brink_card_retry_preview">プレビューを再試行する</string>
+    <string name="brink_card_split">スプリット</string>
+    <string name="brink_card_style">スタイル</string>
+    <string name="brink_continue_empty">聴きかけのものはありません</string>
+    <string name="brink_continue_empty_support">開始したエピソードは、別のことに移るとここに表示されます。</string>
+    <string name="brink_continue_in_progress">聴きかけ</string>
+    <string name="brink_continue_remove">「続けて聴く」から削除</string>
+    <string name="brink_design_about_show">この番組について</string>
+    <string name="brink_design_all_categories">すべてのカテゴリー</string>
+    <string name="brink_design_clear_category">クリアフィルター：%1$s</string>
+    <string name="brink_design_discover_podcasts">ポッドキャストを発見する</string>
+    <string name="brink_design_listening_time">再生時間</string>
+    <string name="brink_design_open_show_details">番組の詳細を開く</string>
+    <string name="brink_design_retry_artwork">アートワークを再試行します</string>
+    <string name="brink_design_search_options">検索オプション</string>
+    <string name="brink_design_search_placeholder">ポッドキャストまたはエピソードを検索する</string>
+    <string name="brink_design_search_shows">番組</string>
+    <string name="brink_design_waiting">待っている</string>
+    <string name="brink_design_welcome">Brinkへようこそ</string>
+    <string name="brink_design_welcome_detail">お気に入りのポッドキャストを見つけて、お気に入りの番組をチェックし、すべてを自分のものにしましょう。</string>
+    <string name="brink_empty_archived">アーカイブされたエピソードはありません</string>
+    <string name="brink_empty_archived_support">メニューからエピソードをアーカイブして、ここで見つけます。</string>
+    <string name="brink_empty_bookmarks">ブックマークはまだありません</string>
+    <string name="brink_empty_bookmarks_search_support">別のエピソード、メモ、抜粋、またはフィルターを試してください。</string>
+    <string name="brink_empty_bookmarks_support">その瞬間に戻るには、プレーヤーにブックマークを追加します。</string>
+    <string name="brink_empty_clear_filters">フィルターをクリアする</string>
+    <string name="brink_empty_completed">完了したエピソードはありません</string>
+    <string name="brink_empty_completed_support">終了したエピソード、または視聴済みとしてマークしたエピソードがここに表示されます。</string>
+    <string name="brink_empty_discover">表示するポッドキャストがありません</string>
+    <string name="brink_empty_discover_support">更新してポッドキャストを確認するか、番組を名前で検索します。</string>
+    <string name="brink_empty_downloads">まだダウンロードはありません</string>
+    <string name="brink_empty_downloads_active">進行中のダウンロードはありません</string>
+    <string name="brink_empty_downloads_all">すべてのダウンロードを表示</string>
+    <string name="brink_empty_downloads_failed">ダウンロードの失敗なし</string>
+    <string name="brink_empty_downloads_offline">エピソードはオフラインでは保存されません</string>
+    <string name="brink_empty_downloads_search">一致するダウンロードはありません</string>
+    <string name="brink_empty_downloads_support">オンライン中にエピソードの「ダウンロード」をタップして、オフラインで聴くために保存します。</string>
+    <string name="brink_empty_expected_releases">今後のリリースはありません</string>
+    <string name="brink_empty_files">インポートされたオーディオはありません</string>
+    <string name="brink_empty_files_support">Brink で聞くためにオーディオ ファイルをインポートします。</string>
+    <string name="brink_empty_in_progress">進行中のエピソードはありません</string>
+    <string name="brink_empty_in_progress_support">聴き始めたエピソードがここに表示されます。</string>
+    <string name="brink_empty_inbox_checking">フォローしている番組を確認しています…</string>
+    <string name="brink_empty_inbox_filters">これらのフィルターに一致するエピソードはありません</string>
+    <string name="brink_empty_inbox_priority">優先ショーからのリリースはありません</string>
+    <string name="brink_empty_inbox_priority_support">ここで新しいエピソードを視聴するには、フォロー中の番組を優先としてマークします。</string>
+    <string name="brink_empty_inbox_today">今日はリリースはありません</string>
+    <string name="brink_empty_inbox_week">今週はリリースはありません</string>
+    <string name="brink_empty_inbox_window">新着エピソードはありません</string>
+    <string name="brink_empty_inbox_window_support">フォローしているポッドキャストの新しいエピソードがここに表示されます。</string>
+    <string name="brink_empty_inbox_yesterday">昨日はリリースはありませんでした</string>
+    <string name="brink_empty_internet_settings">インターネット設定</string>
+    <string name="brink_empty_liked">お気に入りのエピソードはありません</string>
+    <string name="brink_empty_liked_support">ここで見つけたエピソードのようなもの。</string>
+    <string name="brink_empty_offline">インターネット接続がありません</string>
+    <string name="brink_empty_offline_chapters">このエピソードのチャプター マーカーをロードするには、インターネットに接続します。</string>
+    <string name="brink_empty_offline_inbox">接続して、フォローしているポッドキャストに新しいエピソードがないか確認してください。</string>
+    <string name="brink_empty_offline_onboarding">インターネットに接続してポッドキャストを検索したり、提案を読み込んだりできます。</string>
+    <string name="brink_empty_offline_saved_results">保存され、以前にロードされた結果を表示します。さらに接続してください。</string>
+    <string name="brink_empty_offline_search">インターネットに接続して、さらにポッドキャストやエピソードを検索します。保存したライブラリは引き続き検索できます。</string>
+    <string name="brink_empty_offline_show">このポッドキャストからエピソードをロードするには、インターネットに接続します。</string>
+    <string name="brink_empty_offline_show_saved">接続してこのポッドキャストを更新してください。保存したエピソードは引き続き利用できます。</string>
+    <string name="brink_empty_offline_transcript">このトランスクリプトをロードするには、インターネットに接続してください。</string>
+    <string name="brink_empty_offline_youtube">インターネットに接続して YouTube からビデオを読み込みます。</string>
+    <string name="brink_empty_onboarding_support">ポッドキャストを名前で検索するか、候補を再度読み込んでみてください。</string>
+    <string name="brink_empty_onboarding_unavailable">提案されたポッドキャストはありません</string>
+    <string name="brink_empty_playlist">このプレイリストは空です</string>
+    <string name="brink_empty_playlist_support">エピソードのメニューを使用して、エピソードをこのプレイリストに追加します。</string>
+    <string name="brink_empty_playlists">プレイリストはまだありません</string>
+    <string name="brink_empty_queue">次は空です</string>
+    <string name="brink_empty_queue_search">Up Next に一致するエピソードはありません</string>
+    <string name="brink_empty_recent_listening">最近聞いていない</string>
+    <string name="brink_empty_recent_listening_support">ここでエピソードを聞いて、過去 30 日間のアクティビティを確認してください。</string>
+    <string name="brink_empty_search_support">別の検索を試すか、検索フィールドをクリアしてください。</string>
+    <string name="brink_empty_settings">一致する設定がありません</string>
+    <string name="brink_empty_show_episodes">利用できるエピソードはありません</string>
+    <string name="brink_empty_show_load_failed">エピソードを読み込めませんでした</string>
+    <string name="brink_empty_show_refresh_failed">エピソードを更新できませんでした</string>
+    <string name="brink_empty_smart_playlist">これらのルールに一致するエピソードはありません</string>
+    <string name="brink_empty_smart_playlist_support">ルールを編集するか、さらに番組をフォローしてください。一致するエピソードが自動的に表示されます。</string>
+    <string name="brink_empty_youtube_unavailable">動画を読み込めませんでした</string>
+    <string name="brink_episode_listening_progress">エピソードのリスニングの進行状況</string>
+    <string name="brink_episode_season_number">シーズン %1$d</string>
+    <string name="brink_history_empty_detail">聞き始めるとここにエピソードが表示されます。</string>
+    <string name="brink_history_episodes">歴史上のエピソード</string>
+    <string name="brink_history_more">もっと読み込む · %1$d / %2$d</string>
+    <string name="brink_history_no_episodes">まだ視聴履歴がありません</string>
+    <string name="brink_history_search_empty">エピソードのタイトルまたはポッドキャスト名を試してください。</string>
+    <string name="brink_history_search_failed">視聴履歴を読み込めませんでした。</string>
+    <string name="brink_history_undated">聴取日不明</string>
+    <string name="brink_history_yesterday">昨日</string>
+    <string name="brink_home_filter_priority">優先</string>
+    <string name="brink_home_filter_releases">フィルターリリース</string>
+    <string name="brink_home_filter_this_week">今週</string>
+    <string name="brink_home_filter_yesterday">昨日</string>
+    <string name="brink_inbox_expected_empty">今日も明日もリリースは予定されていません。</string>
+    <string name="brink_inbox_expected_explanation">推定には、フォローしている番組の最近のリリース履歴が使用されます。</string>
+    <string name="brink_inbox_expected_no_follows">ポッドキャストをフォローして、今後のリリースを確認してください。</string>
+    <string name="brink_inbox_expected_releases">リリース予定</string>
+    <string name="brink_inbox_expected_today">今日配信予定</string>
+    <string name="brink_inbox_expected_tomorrow">明日配信予定</string>
+    <string name="brink_inbox_released_today">今日配信</string>
+    <string name="brink_iphone_transfer_check">iPhoneライブラリを確認してください</string>
+    <string name="brink_iphone_transfer_import">iPhoneからインポート</string>
+    <string name="brink_iphone_transfer_missing">iPhoneで「アプリの設定」→「読み込みと書き出し」→「Move to Android」を開いてライブラリファイルを保存し、このスマートフォンにコピーしてから、ここで選択してください。</string>
+    <string name="brink_iphone_transfer_unavailable">Brink はあなたの iPhone ライブラリをチェックできませんでした。オンラインのときにもう一度お試しください。</string>
+    <string name="brink_label_add_at">%1$sに追加</string>
+    <string name="brink_label_archive_all">すべてをアーカイブ (%1$d)</string>
+    <string name="brink_label_archive_episodes">%1$d エピソードをアーカイブしますか?</string>
+    <string name="brink_label_archive_these_and_older">これらおよびそれ以前のアーカイブ (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d の視聴可能なエピソード</string>
+    <string name="brink_label_brink_action">Brink アクション</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">完了したサブスクリプションは保持されます。ファイルを再度インポートして再試行してください。既存のフォローはスキップされます。</string>
+    <string name="brink_label_customize_inbox">受信ボックスをカスタマイズ</string>
+    <string name="brink_label_delete">%1$sを削除しますか?</string>
+    <string name="brink_label_downloaded">%1$d ダウンロードしました</string>
+    <string name="brink_label_episode_artwork">エピソードアートワーク: %1$s</string>
+    <string name="brink_label_episodes">%1$d エピソード</string>
+    <string name="brink_label_episodes_2">%1$s エピソード</string>
+    <string name="brink_label_filters">フィルタ</string>
+    <string name="brink_label_group">グループ</string>
+    <string name="brink_label_hide_played">ヒデが演じた</string>
+    <string name="brink_label_hide_show_from_inbox">受信トレイから番組を非表示にする</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$sはダウンロードされません。ストリーミングではモバイルデータを使用します。</string>
+    <string name="brink_label_length_genre_filters">長さとジャンルのフィルター</string>
+    <string name="brink_label_link_at">%1$s にリンクします</string>
+    <string name="brink_label_load_more">さらにロードする</string>
+    <string name="brink_label_load_more_episodes_of">さらにエピソードをロード · %1$d / %2$d</string>
+    <string name="brink_label_load_more_of">もっと読み込む · %1$d / %2$d</string>
+    <string name="brink_label_load_more_of_shown">さらに読み込む · %1$d/%2$d を表示</string>
+    <string name="brink_label_load_more_releases_of">さらにリリースをロード · %1$d/%2$s</string>
+    <string name="brink_label_min">%1$s分</string>
+    <string name="brink_label_move_to_bottom">一番下に移動</string>
+    <string name="brink_label_move_to_top">先頭に移動</string>
+    <string name="brink_label_new">新着</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Sonos スピーカーが見つかりません。この電話機が同じ Wi-Fi にあることを確認してください。</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d / %2$d がチェック済み · %3$d がフォロー中 · %4$d が利用不可</string>
+    <string name="brink_label_page">ページ %1$d</string>
+    <string name="brink_label_played_inactive">再生済み: %1$s · 非アクティブ: %2$s</string>
+    <string name="brink_label_podcast_import">ポッドキャストのインポート</string>
+    <string name="brink_label_preview_of_the_first_episodes">最初の %1$d エピソードのプレビュー</string>
+    <string name="brink_label_releases_from">からのリリース</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">%1$s とそのオーディオをこのデバイスから削除します。これを元に戻すことはできません。</string>
+    <string name="brink_label_remove_from">%1$s から削除</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">選択した最大 %1$d 個のエピソードのオフライン コピーを削除します。現在再生中のコピーまたは「次へ」のコピーは保持されます。エピソードと保存されたモーメントはライブラリに残ります。</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">%1$d 件の待機中のエピソードを削除します。再生中のエピソードは再生され続け、キュー履歴からリストを復元できます。</string>
+    <string name="brink_label_rows">行</string>
+    <string name="brink_label_saved_at">%1$sに保存されました</string>
+    <string name="brink_label_saved_moments">%1$d 件の保存された瞬間</string>
+    <string name="brink_label_search_again">再検索</string>
+    <string name="brink_label_seconds">%1$s～%2$s・%3$s秒</string>
+    <string name="brink_label_select_episodes">エピソードを選択</string>
+    <string name="brink_label_selected">%1$dを選択しました</string>
+    <string name="brink_label_share_podcasts">%1$d ポッドキャストを共有する</string>
+    <string name="brink_label_show">番組</string>
+    <string name="brink_label_shuffle_up_next">再生キューをシャッフル</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos は、発行者の音声を直接ストリーミングします。サイレント トリミングと音量ブーストはこの電話機にのみ適用されます。</string>
+    <string name="brink_label_sort">並べ替え</string>
+    <string name="brink_label_speaker_controls">スピーカーコントロール</string>
+    <string name="brink_label_speakers_on_this_wi_fi">このWi-Fiのスピーカー</string>
+    <string name="brink_label_stop_and_continue_on_phone">電話で停止して続行する</string>
+    <string name="brink_label_stop_import">輸入を停止する</string>
+    <string name="brink_label_unhide">表示</string>
+    <string name="brink_label_use_mobile_data">モバイルデータを使用する</string>
+    <string name="brink_library_add_shows">フォルダーを編集して、ここに表示するポッドキャストを選択します。</string>
+    <string name="brink_library_add_suggested">おすすめのフォルダを追加</string>
+    <string name="brink_library_badge_latest">新しいエピソード</string>
+    <string name="brink_library_badge_unfinished">未完のエピソード: %1$s</string>
+    <string name="brink_library_badge_unplayed">未再生のエピソード: %1$s</string>
+    <string name="brink_library_caught_up">すべて聴き終わりました</string>
+    <string name="brink_library_caught_up_detail">新しいエピソードがあると番組が再開されます。</string>
+    <string name="brink_library_compact_grid">コンパクトグリッド</string>
+    <string name="brink_library_create_all_folders">%1$dをすべて作成</string>
+    <string name="brink_library_create_folder">フォルダを作成</string>
+    <string name="brink_library_create_group">フォローしているポッドキャストをフォルダーにグループ化します。</string>
+    <string name="brink_library_default_view">デフォルトの表示</string>
+    <string name="brink_library_delete_named_folder">「%1$s」を削除しますか？</string>
+    <string name="brink_library_display_options">ポッドキャストの表示、並び順、バッジのオプション</string>
+    <string name="brink_library_edit_folder">フォルダを編集</string>
+    <string name="brink_library_empty_folder">このフォルダに番組はありません</string>
+    <string name="brink_library_find_follows">ポッドキャストを見つけてライブラリの構築を開始します。</string>
+    <string name="brink_library_folder_actions">フォルダーアクション</string>
+    <string name="brink_library_folder_selected_count">· %1$d が選択されていることを示します</string>
+    <string name="brink_library_hide_played">再生済みの番組を非表示</string>
+    <string name="brink_library_large_grid">大きいグリッド</string>
+    <string name="brink_library_liked">お気に入り</string>
+    <string name="brink_library_move_down">%1$sを下に移動</string>
+    <string name="brink_library_move_to_top">%1$sを先頭に移動</string>
+    <string name="brink_library_move_up">%1$sを上に移動</string>
+    <string name="brink_library_no_folders">フォルダはまだありません</string>
+    <string name="brink_library_no_follows">フォロー中の番組はありません</string>
+    <string name="brink_library_no_matches">一致するものはありません</string>
+    <string name="brink_library_no_suggestions">新しいフォルダーの提案はありません</string>
+    <string name="brink_library_reorder_folders">フォルダを並べ替え</string>
+    <string name="brink_library_reorder_shows">番組を並べ替え</string>
+    <string name="brink_library_search_empty">「%1$s」に一致するフォロー中の番組やフォルダーはありません。</string>
+    <string name="brink_library_selected">選択済み</string>
+    <string name="brink_library_share_shows">番組を共有</string>
+    <string name="brink_library_show_played">再生済みの番組を表示</string>
+    <string name="brink_library_sort_by">並べ替え</string>
+    <string name="brink_library_suggestions_empty">未ファイルの番組がカテゴリを共有している場合、候補が表示されます。</string>
+    <string name="brink_library_your_podcasts">あなたのポッドキャスト</string>
+    <string name="brink_nav_inbox">受信ボックス</string>
+    <string name="brink_notification_refresh_channel">ポッドキャストの更新</string>
+    <string name="brink_notification_refresh_progress">%2$d件のポッドキャストのうち%1$d件を確認</string>
+    <string name="brink_notification_refreshing">ポッドキャストを更新する</string>
+    <string name="brink_notification_reminder_body">ポッドキャストと Up Next はいつでも準備ができています。</string>
+    <string name="brink_notification_reminder_channel">リスニングリマインダー</string>
+    <string name="brink_notification_reminder_title">よく聞く時間です</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">キャンセル</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink 十分な番組が見つかりませんでした。再接続してもう一度試してください。</string>
+    <string name="brink_onboarding_choose">OPMLファイルをアップロード</string>
+    <string name="brink_onboarding_choose_different">別のファイルを選択してください</string>
+    <string name="brink_onboarding_clear_search">検索をクリア</string>
+    <string name="brink_onboarding_continue_empty">フォローせずに続行</string>
+    <string name="brink_onboarding_continue_library">現在のライブラリを続行する</string>
+    <string name="brink_onboarding_dismiss">閉じる</string>
+    <string name="brink_onboarding_done">完了</string>
+    <string name="brink_onboarding_error">何か問題が発生しました。もう一度やり直してください。</string>
+    <string name="brink_onboarding_following">フォロー中</string>
+    <string name="brink_onboarding_google">Google を続ける</string>
+    <string name="brink_onboarding_guest">ゲストとして続ける</string>
+    <string name="brink_onboarding_import_action">読み込む</string>
+    <string name="brink_onboarding_import_detail">すでにフォローしているポッドキャストを Pocket Casts から引き継ぎます。</string>
+    <string name="brink_onboarding_import_progress">%1$d/%2$dがチェック済み</string>
+    <string name="brink_onboarding_import_skip">今のところスキップしてください</string>
+    <string name="brink_onboarding_import_summary">%1$d がフォローしています · %2$d がすでにフォローしています · %3$d は利用できません</string>
+    <string name="brink_onboarding_import_title">お気に入りの番組をBrinkへ</string>
+    <string name="brink_onboarding_importing">ポッドキャストをインポートしています…</string>
+    <string name="brink_onboarding_intro_detail">Brink は、より良く聴き、重要な瞬間をメモに保存し、興味に基づいて次に何を再生するかを見つけるのに役立ちます。</string>
+    <string name="brink_onboarding_intro_title">ポッドキャストをすべて 1 か所に。</string>
+    <string name="brink_onboarding_no_feeds_saved">一部のポッドキャストをフォローできませんでした。もう一度試すか、他の番組を選択してください。</string>
+    <string name="brink_onboarding_opml_card_detail">Pocket Casts からエクスポートされたサブスクリプション ファイルを選択します。</string>
+    <string name="brink_onboarding_opml_help">OPMLファイルはどうやって用意しますか？</string>
+    <string name="brink_onboarding_opml_help_footnote">OPML ファイルは、フォローしている番組を引き継ぎます。再生されたエピソードや視聴位置は引き継がれません。</string>
+    <string name="brink_onboarding_opml_help_title">OPML ファイルをエクスポートする</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">インポートとエクスポート OPML をタップします。</string>
+    <string name="brink_onboarding_pocket_profile">Pocket Casts を開き、「プロフィール」をタップします。</string>
+    <string name="brink_onboarding_pocket_return">Brinkに戻り、OPMLファイルをアップロードをタップします。</string>
+    <string name="brink_onboarding_pocket_save">[ファイルを保存] を選択し、OPML ファイルをデバイスに保存します。</string>
+    <string name="brink_onboarding_pocket_settings">「設定」の歯車をタップします。</string>
+    <string name="brink_onboarding_reading">購読を読んでいます…</string>
+    <string name="brink_onboarding_replay_detail">興味のあるものを選択し、フォローする新しいポッドキャストを見つけてください。</string>
+    <string name="brink_onboarding_results">検索結果</string>
+    <string name="brink_onboarding_retry">もう一度試す</string>
+    <string name="brink_onboarding_return_to_picks">ポッドキャストのおすすめに戻る</string>
+    <string name="brink_onboarding_review">サブスクリプションを確認する</string>
+    <string name="brink_onboarding_saving">選択を保存しています…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Pocket Casts ライブラリのスクリーンショットから番組を検索します。</string>
+    <string name="brink_onboarding_screenshot_choose">スクリーンショットを選択</string>
+    <string name="brink_onboarding_screenshot_choose_again">別のスクリーンショットを選択してください</string>
+    <string name="brink_onboarding_screenshot_heading">スクリーンショットから読み込む</string>
+    <string name="brink_onboarding_screenshot_instructions">Pocket Casts ライブラリのスクリーンショットを選択します。 Brink は読み取れる番組タイトルを検索します。</string>
+    <string name="brink_onboarding_screenshot_no_matches">一致する番組はありませんでした。完全な番組名が表示されたスクリーンショットを試してください。</string>
+    <string name="brink_onboarding_screenshot_read_as">%1$sと読みます</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink はそれらのスクリーンショットを読み取ることができませんでした。別の画像を選択して、もう一度試してください。</string>
+    <string name="brink_onboarding_screenshot_review">マッチを確認する</string>
+    <string name="brink_onboarding_screenshot_review_detail">フォローしたい番組を選択します。</string>
+    <string name="brink_onboarding_screenshot_scanning">番組名を読み取っています…</string>
+    <string name="brink_onboarding_screenshot_tip_library">Pocket Casts で、[Podcasts] を開き、3 点メニューをタップして、[レイアウト] の下の [リスト] を選択します。</string>
+    <string name="brink_onboarding_screenshot_tip_names">番組名が完全に見えるようにしてください。最大 10 枚のスクリーンショットを選択できます。</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink は、このデバイス上の画像を読み取り、ディレクトリ検索に可能性のある番組名を使用します。</string>
+    <string name="brink_onboarding_screenshot_tip_review">試合を確認し、どの番組をフォローするかを選択します。</string>
+    <string name="brink_onboarding_screenshot_title">スクリーンショットをアップロード</string>
+    <string name="brink_onboarding_screenshot_unavailable">ポッドキャスト検索は利用できません。再接続してもう一度お試しください。</string>
+    <string name="brink_onboarding_search">ポッドキャストを検索</string>
+    <string name="brink_onboarding_search_empty">ポッドキャストが見つかりませんでした。別の検索を試してください。</string>
+    <string name="brink_onboarding_see_all">全て見る</string>
+    <string name="brink_onboarding_setup">ポッドキャストを設定する</string>
+    <string name="brink_onboarding_signing_in">サインイン中…</string>
+    <string name="brink_onboarding_start">聞き始める</string>
+    <string name="brink_onboarding_suggestions">フォローするポッドキャストを選ぶ</string>
+    <string name="brink_onboarding_suggestions_detail">まずはいくつかの番組をフォローしてください。あなたのフィードは彼らの周りで成長します。</string>
+    <string name="brink_onboarding_tap_to_continue">どこかをタップして続ける</string>
+    <string name="brink_onboarding_top_chart">%1$s のトップ</string>
+    <string name="brink_onboarding_topics">好きなものを選ぶ</string>
+    <string name="brink_onboarding_topics_detail">自分に合いそうなトピックをタップしてください。Brinkは聴くほど学びます。</string>
+    <string name="brink_open_show">番組を開く</string>
+    <string name="brink_playback_audio">スピードとサウンド</string>
+    <string name="brink_playback_autoplay">「次へ」の後もプレイを続けてください</string>
+    <string name="brink_playback_custom_audio">スピードとサウンドをカスタマイズ</string>
+    <string name="brink_playback_custom_skip">スキップボタンをカスタマイズする</string>
+    <string name="brink_playback_defaults_summary">アプリのデフォルトに従うポッドキャストによって使用されます。</string>
+    <string name="brink_playback_episode_boundaries">各エピソード内で</string>
+    <string name="brink_playback_interruptions">中断</string>
+    <string name="brink_playback_notifications">通知が再生されるとき</string>
+    <string name="brink_playback_player_display">プレーヤーの表示</string>
+    <string name="brink_playback_podcast_scope">このポッドキャスト</string>
+    <string name="brink_playback_resume">一時停止後に巻き戻す</string>
+    <string name="brink_playback_resume_help">5 分以上一時停止した後、音声を少し再生します。</string>
+    <string name="brink_playback_resume_rewind">再開時に巻き戻す</string>
+    <string name="brink_playback_seconds">%1$d秒</string>
+    <string name="brink_playback_start_resume">開始と再開</string>
+    <string name="brink_playback_using_audio_defaults">アプリの速度、無音トリミング、音声ブーストを使用します。</string>
+    <string name="brink_playback_using_skip_defaults">アプリのデフォルト: 戻る %1$d 秒、進む %2$d 秒。</string>
+    <string name="brink_player_classic">クラシック</string>
+    <string name="brink_player_classic_description">ナビゲーション バーの上にあるフローティング ミニ プレーヤー。</string>
+    <string name="brink_player_episode_notes">エピソードのメモ</string>
+    <string name="brink_player_episode_video">エピソードの動画</string>
+    <string name="brink_player_move_earlier">%1$sを前に移動</string>
+    <string name="brink_player_move_later">%1$sを後で移動</string>
+    <string name="brink_player_move_to_top_of_more">%1$sをMoreの先頭に移動</string>
+    <string name="brink_player_position">再生位置</string>
+    <string name="brink_player_prioritize_more_actions">より多くのアクションに優先順位を付ける</string>
+    <string name="brink_player_prioritize_more_actions_hint">[その他] で最初に表示されるショートカットを選択します。</string>
+    <string name="brink_player_speed_description">再生速度%1$s倍</string>
+    <string name="brink_player_strip">バー型プレーヤー</string>
+    <string name="brink_player_strip_description">コンパクトな縦向きレイアウトでナビゲーション バーの下にドッキングされます。</string>
+    <string name="brink_podcast_settings_alerts">新着エピソードのお知らせ</string>
+    <string name="brink_podcast_settings_archive_rules">どのエピソードをアーカイブするか</string>
+    <string name="brink_podcast_settings_archive_summary">再生済みまたは古いエピソードを非表示にする</string>
+    <string name="brink_podcast_settings_custom_list">エピソードリストをカスタマイズする</string>
+    <string name="brink_podcast_settings_display_summary">エピソードを並べ替えてグループ化する</string>
+    <string name="brink_podcast_settings_downloads_summary">自動ダウンロードとエピソード制限</string>
+    <string name="brink_podcast_settings_episode_list">エピソードリスト</string>
+    <string name="brink_podcast_settings_list_defaults">アプリのデフォルト: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">ポッドキャストのショートカットを追加</string>
+    <string name="brink_podcast_settings_pin_summary">ホーム画面からこのポッドキャストを開きます</string>
+    <string name="brink_podcast_settings_playback_summary">スピード、サウンド、スキップ</string>
+    <string name="brink_podcast_settings_playlists_summary">このポッドキャストをスマート プレイリストに含める</string>
+    <string name="brink_podcast_settings_priority">自宅を優先する</string>
+    <string name="brink_podcast_settings_queue_summary">新着エピソードを「次に再生」に追加</string>
+    <string name="brink_podcast_settings_sort_group">並べ替えとグループ化</string>
+    <string name="brink_podcast_settings_title">ポッドキャスト設定</string>
+    <string name="brink_preview_show">プレビューショー</string>
+    <string name="brink_profile_choose_photo">写真を選択してください</string>
+    <string name="brink_profile_edit_photo">プロフィール写真を編集する</string>
+    <string name="brink_profile_listened_for">これまでの再生時間</string>
+    <string name="brink_profile_photo_failed">プロフィール写真を保存できませんでした。ライブラリの写真を使用してもう一度お試しください。</string>
+    <string name="brink_profile_photo_picker_failed">フォトピッカーを開けませんでした。もう一度やり直してください。</string>
+    <string name="brink_profile_remove_photo">写真を削除</string>
+    <string name="brink_profile_system_notifications">システム通知</string>
+    <string name="brink_profile_theme">ライト＆ダークモード</string>
+    <string name="brink_profile_view_stats">再生の統計を見る</string>
+    <string name="brink_publisher_ad_skip">サイト運営者がマークした広告をスキップする</string>
+    <string name="brink_publisher_ad_undo">広告スキップを元に戻す</string>
+    <string name="brink_queue_hide_search">検索を非表示にする</string>
+    <string name="brink_queue_history_add_missing">不足しているエピソードを追加する</string>
+    <string name="brink_queue_history_replace">「次に再生」を置き換える</string>
+    <string name="brink_queue_history_replace_description">保存されたエピソードは待機中のエピソードと置き換わります。あなたのプレイエピソードはそのまま残ります。</string>
+    <string name="brink_queue_history_replace_title">Up Next キューを置き換えますか?</string>
+    <string name="brink_queue_open_inbox">受信ボックスを開く</string>
+    <string name="brink_queue_play_time">プレイ・%1$s</string>
+    <string name="brink_queue_row_time_left">%1$s左</string>
+    <string name="brink_queue_search">「次に再生」を検索</string>
+    <string name="brink_queue_search_count">%2$d 話中 %1$d 話が一致します</string>
+    <string name="brink_queue_search_failed">「次へ」を検索できませんでした</string>
+    <string name="brink_queue_search_hint">番組、エピソード、メモ</string>
+    <string name="brink_queue_searching">次を検索中…</string>
+    <string name="brink_queue_time_known">%1$s・%2$s既知</string>
+    <string name="brink_queue_time_left">%1$s・%2$s左</string>
+    <string name="brink_search_bookmarks">ブックマークを検索</string>
+    <string name="brink_search_collection">エピソードを検索</string>
+    <string name="brink_search_downloads">ダウンロードを検索</string>
+    <string name="brink_search_languages">言語を検索</string>
+    <string name="brink_search_settings">検索設定</string>
+    <string name="brink_select_shown">表示されているものを選択してください</string>
+    <string name="brink_settings_home_sections">ホームのセクション</string>
+    <string name="brink_settings_update_preferences">設定を更新</string>
+    <string name="brink_show_listened">%1$s/%2$s が聞きました</string>
+    <string name="brink_show_listened_unknown_duration">%1$s 聞きました</string>
+    <string name="brink_stats_all_time">すべての期間</string>
+    <string name="brink_stats_load_failed">リスニングの統計を読み込めませんでした。</string>
+    <string name="brink_stats_since">%1$s以降</string>
+    <string name="brink_stats_this_year">今年</string>
+    <string name="brink_strip_loading">再生を準備中</string>
+    <string name="brink_strip_more_actions">その他の再生アクション</string>
+    <string name="brink_strip_open_player">%1$s のプレーヤーを開く</string>
+    <string name="brink_strip_skip_back">%1$d 秒前に戻る</string>
+    <string name="brink_strip_skip_forward">%1$d 秒進む</string>
+    <string name="brink_strip_timer_off">タイマーオフ</string>
+    <string name="brink_strip_timer_on">タイマーオン</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">30日前</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">あなた自身のコレクション</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Brink がポッドキャストをチェックしている間の静かな通知。通知を許可する必要があります。</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">番組は 1 つのフォルダーに含めることができます。</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">プレーヤーの残り時間の中で再生速度を考慮する</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">ブックマークを追加して正確なタイムスタンプに戻るか、メモを保存します。</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">メニューから「次へ」にエピソードを追加します。</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">選択したポッドキャストから将来のリリースを追加します。ルールを有効にしても、既存のエピソードは追加されません。</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">インポートしたファイルを「次へ」に追加</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">新しいエピソードを追加</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">再生コントロールを追加し、ライブラリにルートを直接追加します。</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">番組をホーム画面に追加</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Up Next の最後に追加</string>
+    <string name="brink_ui_add_to_queue_34b25c">キューに追加</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">24時間後。手動のコピー、「いいね」、ブックマーク、「次へ」を保持します。</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">24時間後。手動ダウンロード、いいね、ブックマーク、エピソードを「次へ」に保存します。</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">フォローされているすべての番組</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">気に入ったエピソードを自動アーカイブに含めることを許可する</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">バックグラウンドダウンロードルールを許可する</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">すでに Brink を使用していますか?ライブラリを復元する</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">デフォルトを変更する場合は、カスタム エピソード リストの設定もリセットします</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">「次は必ず暗い色で表示」</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">空の選択には、フォローされているすべての番組が含まれます。</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">この電話のオプションのリマインダー。 Android バッテリー制御により配送が遅れる場合があります。</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">任意のフォルダー</string>
+    <string name="brink_ui_app_0d04bf">アプリ</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">アプリアイコン</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">アプリ言語</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">アプリのバージョン、デバイス、設定、最近のアプリのログ。ポッドキャストや視聴履歴はありません。</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">カスタム設定なしでポッドキャストに適用されます</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">自動ダウンロードに適用されます</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">新しいマニュアルのダウンロードに適用されます</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">メディア通知、ロック画面、Android Autoに適用されます。</string>
+    <string name="brink_ui_apply_31e392" formatted="false">適用する</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">変更を適用する</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">既存のポッドキャストに適用する</string>
+    <string name="brink_ui_archive_534112" formatted="false">アーカイブ…</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">再生されたすべてのエピソードをアーカイブします…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">アーカイブと保存</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">アーカイブではエピソードが非表示になり、オフライン コピーが削除されます。視聴履歴と保存された瞬間は残ります。</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">アーカイブされたエピソードはフィードから非表示になります。オフライン コピーと保留キュー エントリは削除されます。視聴履歴、「いいね！」、ブックマークは保存されたままになります。</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">再生中のエピソードをアーカイブし、次のエピソードを再生します</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">カスタムオーダーを手配…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">アートワークと再生のコントロール</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">ロック画面上のアートワーク</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">ダウンロードされていないエピソードを再生する前に質問する</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">オーディオ クリップとビデオ クリップはこの携帯電話で作成され、ストリーミング エピソードには少し時間がかかる場合があります。</string>
+    <string name="brink_ui_audio_effects_6f8bfb">オーディオ効果</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">音声は最後の 5 秒間でゆっくりとフェードアウトします。</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">自動追加制限</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">自動アーカイブでは、現在のエピソード、次のエピソード、ブックマークが保持されます。復元されたエピソードはエピソード制限から保護されます。</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">自動バックアップは従量制課金接続を使用します</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">自動バックアップは停止します。既存のクラウド バックアップとローカル ライブラリは保持されます。</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">番組ごとの自動ダウンロード制限</string>
+    <string name="brink_ui_automatic_downloads_349326">自動ダウンロード</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Wi-Fi のみの自動ダウンロード</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">このスマートフォンではドライブの自動バックアップが停止されます。ここのライブラリと Google Drive のバックアップは保存されます。</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">プレイリストの自動ダウンロード</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">自動キュー設定を読み込めませんでした。</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">自動ルールにより、現在のエピソード、次のエピソード、ブックマークが保持されます。上で有効にしない限り、気に入ったエピソードは保持されます。アーカイブを解除すると、再度ダウンロードすることなく表示が復元されます。</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">自動で次へ</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">自動次のポッドキャスト</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">自動作業は、十分なバッテリーとストレージを待機します。 Androidは遅れる可能性がございます。ストリーミング キャッシュは一時的なものです。オフライン コピーを保存するには、「ダウンロード」を使用します。</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">ポッドキャストのエピソードの 1 つを再生すると、自動的にポッドキャストをフォローします</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23">フォロー中の番組の、配信済みエピソードです。</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">プレーヤーに戻る</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">プレイリストに戻る</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">キュー履歴に戻る</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">設定に戻る</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">設定に戻る</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">ようこそに戻る</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">自動的にバックアップする</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">今すぐバックアップしてください</string>
+    <string name="brink_ui_bedtime_57f8d3">おやすみ前</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">ライブラリの読み込み中または復元中は、就寝時間コントロールは使用できません。</string>
+    <string name="brink_ui_bookmark_note_cefaf2">ブックマークのメモ</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink は、保存された各エピソードを新しい場所に再度ダウンロードし、古いコピーを削除します。エピソードは、新しいコピーが終了するまでストリーミングされます。</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Androidの場合はBrink</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink にはアカウント、広告、分析、追跡がありません。あなたのライブラリ、視聴履歴、統計情報はこの携帯電話に残ります。</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink は黒、白、グレーのままです。アートワークが色を提供します。</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink ウェブサイト</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">ストリーミング中にエピソード全体をキャッシュする</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">エピソードをキャンセルする</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">キャプション (オプション)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">カードとビデオ形式</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">カード、QR、またはクリップ</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">タイマーを変更する</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">変更はこのポッドキャストに適用されます</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">アラート、自動 Up Next、ダウンロードについては、新しいエピソードを確認してください。ショーを開くと常にリフレッシュされます。</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Brink Android バックアップを選択してください</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">ライブラリからコレクションを選択します。</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">新しい期間または終了を選択してください</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">プリセットを選択するか、カスタムのカウントダウンを設定します。</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">就寝時間をどのように再開するかを選択します。</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">プレーヤーが前後にジャンプする距離を選択します。</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">このポッドキャストの間隔を選択してください</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">OPMLファイルを選択してください</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">ショートカットとその順序を選択します。その他は「More」の下に留まります。</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">番組を選択する</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">番組設定から番組を選択します。この制限が変更されても、既存のダウンロードは保持されます。</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">メイン行ボタンを選択し、最初のキューをスワイプします。明示的な再生とキューのアクションは [その他] に残ります。</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Android設定で新しいエピソードの音と振動を選択してください</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">トピックを選択して発見をパーソナライズする</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">最大 100 個のポッドキャストを選択します。受信者はこの OPML ファイルをインポートできます。フィードリンクは含まれますが、視聴履歴は含まれません。</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">新しいエピソードの通知のボタンを最大 3 つ選択します。</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">このポッドキャストの将来のリリースが表示される場所を選択します。</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">この番組のエピソードを含むスマート プレイリストを選択します。</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">再生された自動ダウンロードをクリーンアップする</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">アートワークのキャッシュをクリアする</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">ブックマーク検索をクリア</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">履歴をクリアする</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">キュー履歴をクリアする</string>
+    <string name="brink_ui_clear_queue_history_dc8880">キューの履歴を消去しますか？</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">最近の検索を消去しますか?</string>
+    <string name="brink_ui_clear_search_3b7ea5">検索をクリア</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">ストリーミングキャッシュをクリアする</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">トランスクリプト検索のクリア</string>
+    <string name="brink_ui_clear_up_next_d4dec0">キューを空にしますか？</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">ブックマークを閉じる</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">選択を閉じる</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">ブックマークの表示を閉じる</string>
+    <string name="brink_ui_colour_3a9dfa">色</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">コンパクトプレーヤーウィジェット</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">コネクト Google Drive</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">現在のエピソードを続ける</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">連続再生</string>
+    <string name="brink_ui_create_475949">作成</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">まずライブラリにフォルダーを作成します。</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">まずライブラリに手動プレイリストを作成します。</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">作成して追加する</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">現在の章</string>
+    <string name="brink_ui_current_episode_5e9ebc">再生中のエピソード</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">現在のタイマー</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">カスタムメディアアクション</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">カスタム再生</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">カスタムスキップ間隔</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">毎日のリスニングリマインダー</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">変更後約 15 分、Android がバックグラウンド作業を許可する場合は毎日</string>
+    <string name="brink_ui_dark_up_next_f0c399">ダークな「次に再生」</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">データ使用量</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">リスニングステータスに応じてダウンロードを削除する</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">次のダウンロードを削除します。</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">再生後にファイルを削除する</string>
+    <string name="brink_ui_delete_this_file_ee4e10">このファイルを削除しますか？</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">デバイス言語</string>
+    <string name="brink_ui_disconnect_acfc5b">連携を解除</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">切断Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Google Drive を切断しますか?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">地域の発見と検索</string>
+    <string name="brink_ui_display_34e108" formatted="false">画面</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">すべてダウンロード…</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">フォローすると最新エピソードをダウンロードできます</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">ダウンロード制限</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">新しいエピソードをダウンロードする</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">今すぐダウンロード · モバイルデータ通信を許可する</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">プレイリストを自動的にダウンロードする</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">ポッドキャストとエピソードのアートワークを再度ダウンロードする</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">「次へ」を自動的にダウンロード</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">次にダウンロード</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">フォロー時にダウンロード</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">モバイルデータでのダウンロード</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">ダウンロードのショートカット</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">継続時間のオーダーでは、すでに聴取されている時間が考慮されます。</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">名前の編集</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">再生を終了する</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">エピソードのアクション</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">エピソードとチャプターのエンディング</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">エピソードリスト</string>
+    <string name="brink_ui_episode_notes_8ef7ac">エピソードのメモ</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">エピソードノートを読み込めませんでした。保存したライブラリは変更されません。</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">エピソード行ボタン</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">このライブラリではエピソードを利用できません。タイムスタンプとメモは保存されます。</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">すべてのポッドキャストのエピソード</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">ライブラリが変更されると、エピソードは自動的に更新されます。</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">エピソードを選択するとプレーヤーを展開します</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">エクスポートとバックアップ</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">バックアップファイルをエクスポートする</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">フィードバック</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">選択、再生、保存された瞬間を感じます</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">ファイルチェック</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">フォローしているポッドキャストを探す</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">完了したファイルを見つけてオフライン リンクを復元する</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">トランスクリプト内で検索</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">ポッドキャストを探す</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">完了したポッドキャスト ファイルを検索し、そのオフライン リンクを復元します。音声はこのデバイスに保存されます。何もダウンロードまたは削除されません。</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">このエピソードを終了して、「次へ」で次のエピソードを再生してください</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">ポッドキャストをフォローすると、受信トレイでリリースが表示されます。</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">番組に従ってこのフォルダーに追加します。</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">RSS フィードをフォローする</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">エクスポートされたサブスクリプション ファイル内のすべてのポッドキャストをフォローする</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">再生をフォローする</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">再生する番組をフォローする</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">フォローした番組、「いいね！」、「次へ」、プレイリスト、ブックマーク、視聴の進行状況、プロフィール、および設定。音声のダウンロードとインポートされた音声ファイルは携帯電話に残ります。バックアップは、Google Drive 内のプライベート アプリ データです。 iCloud と同期したり、デバイス間の変更をマージしたりすることはありません。</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">この番組がエピソードをリリースするとアラートを受け取る</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">ショーに行く</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive バックアップおよびポータブル リカバリ ファイル</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">カテゴリを共有する未ファイルの番組をグループ化します。フォルダーを作成するまでは何も変わりません。</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">ガイドと連絡先の詳細</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">触覚フィードバック</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">お困りですか?</string>
+    <string name="brink_ui_help_b79cac" formatted="false">ヘルプ</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">ウェブ上のヘルプ</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">一時停止時に通知を非表示にする</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">選択したエピソードを非表示にし、オフライン コピーを削除して、「次へ」から削除します。現在のエピソードは保存されます。 「いいね！」、ブックマーク、視聴履歴は保存されたままになります。アーカイブを解除しても、再度ダウンロードされることはありません。</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">このエピソードを非表示にし、ダウンロードと保留中の「次へ」エントリを削除します。視聴ステータス、いいね、ブックマークは保存されます。現在のエピソードは保存されます。</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">このエピソードを非表示にし、オフライン コピーを削除して、「次へ」から削除します。現在のエピソードは保存されます。 「いいね！」、ブックマーク、視聴履歴は保存されたままになります。</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">ホーム画面</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Brink によるあなたの情報の取り扱い方法</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">オーディオをインポートする</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">別のアプリからインポートする</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">OPMLファイルをインポート</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">リンクから OPML をインポートします</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">ポッドキャストリストをインポートする</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">アーカイブされたエピソードを含める</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">アーカイブされたエピソードをデフォルトで各番組のエピソード リストに含めます</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">気に入ったエピソードを含める</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Android Auto または Automotive で番組のエピソードを閲覧するときに、再生されたエピソードを含めます</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">デフォルトの並べ替え順序とグループ化を継承する</string>
+    <string name="brink_ui_interests_756aae" formatted="false">興味のあること</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">イントロ、アウトロ、履歴書</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">現在のエピソードと次のエピソードのコピーをプレイリストとして保存します。 Up Next自体は変わりません。</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">ファイルのコピーを保存しておく</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">最新のエピソードを保存する</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">このエピソードの視聴位置を維持する</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">この瞬間を留めておいて</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">ライブラリを常に持ち歩きましょう</string>
+    <string name="brink_ui_last_30_days_f8f03f">過去30日間</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">最後に成功したバックアップ</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Google Play にレビューを残す</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">誰かにこのエピソードをスキャンしてもらいましょう</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">ライブラリのバックアップ</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Brink に含まれるオープンソース ソフトウェアのライセンスと通知。付属のソース ファイルは以下から入手できます。</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">ライセンスと出典の確認</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">選択済みのように</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">気に入ったエピソードのみ</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">ショーごとの制限</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">リスト名</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">いくつかのエピソードを聞くと、人気の番組がここに表示されます。</string>
+    <string name="brink_ui_listened_320591">再生済み</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">リスニングリマインダー時間</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">リスニング時間には、この電話のリスニング履歴が含まれます。節約された時間は、統計の開始時からカウントされます。統計情報はバックアップの一部ではありません。</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">リスニングの合計、節約された時間、そして年間の総括が再びゼロから始まります。視聴履歴は残ります。</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">さらにポッドキャストをロードする</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">章を読み込んでいます…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">発行者のトランスクリプトを読み込んでいます…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">プレイリストを手動で作成するか、ルールを使用してプレイリストを最新の状態に保ちます。</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">小さな声を聞き取りやすくする</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">小さな声を聞き取りやすくする</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">手動クリーンアップ</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">手動ダウンロードでは上記のモバイルデータ設定を使用します</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">手動ダウンロードでは、ストレージとデータ使用のモバイルデータ設定を使用します</string>
+    <string name="brink_ui_max_minutes_b561b3">最長（分）</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">メディアアクションの順序</string>
+    <string name="brink_ui_min_minutes_e7bfeb">最短（分）</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">エピソード情報の余地がさらに広がる</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">ほとんどのポッドキャスト アプリは、フォローしている番組をリストした OPML ファイルをエクスポートできます。 Brink ではすべてのショーが続きます。</string>
+    <string name="brink_ui_move_earlier_736612">前に移動</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">既存のダウンロードを移動する</string>
+    <string name="brink_ui_move_later_d6e856">後ろに移動</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">移動は上または下を示します。新しい番組が最後に加わります。</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">ショーをここに移動すると、前のフォルダーからそのショーが削除されます。</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">ネイティブ マテリアル 3 表現力豊か · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">新しいエピソードのアクション</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">新しいリリース</string>
+    <string name="brink_ui_newer_718c45" formatted="false">新しい</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">新しくインポートされたオーディオがキューの最後に加わります</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">ニュースとヘルプ</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">次へボタン</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">章は提供されていません</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">一致するエピソードはありません。</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">一致するブックマークはありません</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">一致するテキストがありません</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">発行者のトランスクリプトなし</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">キューの変更はまだ保存されていません</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">判読可能なトランスクリプトはありません</string>
+    <string name="brink_ui_nothing_here_yet_49abaf">まだ何もありません</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">通知とメディア制御</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">プレイ中</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">リスニングの</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">オフにすると、気に入ったエピソードのダウンロードが維持されます</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">オフラインリスニング</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">オンライン結果は利用できません</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">Wi-Fiのみ</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">保存されたスナップショットのみを削除します。現在のキューは変更されません。</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">充電中のみ</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">このデバイスに保存されているエピソードを開く</string>
+    <string name="brink_ui_open_library_11e903">ライブラリを開く</string>
+    <string name="brink_ui_open_player" formatted="false">プレーヤーを開く</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">再生が開始したらプレーヤーを開く</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">オープンソースライセンス</string>
+    <string name="brink_ui_open_up_next_560237">「次に再生」を開く</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">オープニングエピソード…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">現在 Brink でオープンしています</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">オプション。 Brink にはサーバーがありません。アカウントはこの携帯電話上に残り、バックアップはドライブ内のプライベート フォルダーにのみ保存されます。</string>
+    <string name="brink_ui_order_6be090">並び順</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">OPML ファイルを提供する Web アドレスを貼り付けます</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">再度パーソナライズ</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">ヘッドフォンのブックマークが保存されるときに短いトーンを再生します</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">最新のプレイ</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">タップで次を再生</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">ビデオをオーディオとして再生する</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">再生が変更されました。これらのアクションをもう一度開いてみてください。</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">再生、ダウンロード、設定</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">再生の問題</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">ライブラリのロード中または復元中は、再生設定は使用できません。</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">再生設定</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">このタイマーが終了すると、再生は自動的に停止します。</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">プレーヤーのショートカット</string>
+    <string name="brink_ui_podcast_show" formatted="false">ポッドキャスト番組</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">ホーム カルーセルでこのポッドキャストを優先する</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">ヘッドフォン、車、Bluetooth デバイスの前へおよび次へボタン</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">前および次のコマンドは、Bluetooth デバイスを含むすべてのポッドキャストに適用されます。</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">前へボタン</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">シーク精度を優先する</string>
+    <string name="brink_ui_priority_show_cf2e34">優先番組</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">発行者リンクと Brink リンク</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">パブリッシャーネットワーク</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">キュー履歴</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">キュー履歴を読み込めませんでした。現在のキューは変更されません。</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">キューの順序</string>
+    <string name="brink_ui_rate_brink_caf818">Brinkを評価</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">最近の変更点</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">この番組のおすすめ</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">詳細なリスニング統計を記録する</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">録音</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">以前のライブラリを回復する</string>
+    <string name="brink_ui_refresh_0e9161">更新</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">すべてのアートワークを更新する</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">バックグラウンドでポッドキャストを更新する</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">リフレッシュショー</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">番組を更新する</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">更新して、このアカウントに保存されている Brink ライブラリを確認します。</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">リマインダー時間</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">ダウンロードを削除する</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">ダウンロードを削除…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">待機中のエピソードをすべて削除します。再生中のエピソードは残り、キュー履歴にはコピーが保存されます。</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">インポートしたオーディオを最後まで再生したら削除します</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997">選択したダウンロードを削除しますか？</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">再生一時停止中にメディア通知を削除する</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">ファイル名の変更</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">プレイリストの名前を変更する</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">現在のエピソードと再生状態を維持しながら、待機中のエピソードを並べ替えます。等しい値または不明な値はキューの順序を維持します。</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">ようこそとトピックの設定を繰り返します</string>
+    <string name="brink_ui_replace_up_next_59007e">「次に再生」を置き換えますか？</string>
+    <string name="brink_ui_reset_daee76">リセット</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">リスニング統計をリセットしますか?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">デフォルトにリセットする</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">再起動オプション</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">前回のタイマーを再開する</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">ライブラリのバックアップを復元する</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">バックアップファイルを復元する</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">ドライブから復元</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">ライブラリを復元する</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">復元キュー</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">ライブラリを復元する</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">ライブラリを復元しています…</string>
+    <string name="brink_ui_resume_listening" formatted="false">リスニングを再開する</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">リスニングを再開するショートカット</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">巻き戻しを再開する</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">保持</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">リトライエピソードの詳細</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">エピソードの読み込みを再試行します</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">オンライン検索を再試行してください</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">リトライ再生</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">5 分間の一時停止後に 10 秒巻き戻し、1 時間後に 15 秒巻き戻し、1 日後に 30 秒巻き戻し</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">30 秒を超える一時停止の後に 5 秒巻き戻します</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS フィード</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">コピーを保存する</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">プレイリストとして保存</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">新しいダウンロードの保存先</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">新しいリリースを自動的に保存します。既存のエピソードはそのまま残ります。</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">キューに入れられたエピソードをオフラインで聴くために保存する</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">番組をフォローするときに最新のエピソードを保存する</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">番組をフォローするときに最新のエピソードを保存する</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">ストリーミングされたエピソードの残りを一時ストレージに保存すると、スムーズに視聴できるようになります。モバイルデータダウンロードがオンになっていない限り、Wi-Fi を使用します。</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Google Drive に保存し、Android 電話機を変更するときに復元します。 Brink には、最新の 3 つのバックアップが保存されます。</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">保存されたダウンロードはこのデバイスに残ります。ストリーミング キャッシュは一時的なものです。</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">保存された瞬間</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">フォルダーを検索する</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">ライブポッドキャストとライブラリを検索</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">メモ、抜粋、エピソードを検索する</string>
+    <string name="brink_ui_search_shows_b67257">番組を検索</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">検索してさらにフォルダーを見つけます。</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">検索してさらに番組を見つけます。</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">ポッドキャストを検索する</string>
+    <string name="brink_ui_select_episode_1060cc">エピソードを選択</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">表示されているものを選択してください (最大 100 件)</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">オーディオを共有する</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">シェアカード</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">診断を共有する</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">フォルダーのポッドキャストを共有する</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">リンクを共有する</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">ポッドキャストリストを共有する</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">QR コードを共有する</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">ビデオを共有する</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">ポーズを短くし、小さな声を聞き取りやすくします。</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">リスニング中の無音の一時停止を短くする</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">再生コントロールの横に速度や再生済みとしてマークなどのアクションを表示します</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">アーカイブされたエピソードを表示する</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">メディア通知、ロック画面、車のディスプレイにエピソードのアートワークを表示します。次回エピソードから適用されます。</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1">番組、ホスト、ゲスト、トピック</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">もっとポッドキャストを表示する</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">プレーヤーで表示する</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">車の中で再生されたエピソードを表示する</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">更新の進行状況を表示する</string>
+    <string name="brink_ui_show_settings_1be61d">番組の設定</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">前後にスキップして表示します。オフにすると、代わりに前後のエピソードが表示されます。</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Google からサインアウトしますか?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Googleでサインインしました</string>
+    <string name="brink_ui_skip_buttons_28df8f">スキップの秒数</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">スキップコントロール</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">データとバッテリーを節約するためにビデオ ポッドキャスト内のビデオのデコードをスキップします</string>
+    <string name="brink_ui_skip_intro_5ee6bb">イントロをスキップ</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">アウトロをスキップする</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">沈黙をスキップする</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">一部の MP3 ファイルでは、低速ですが正確なシークが行われます。次に読み込まれるエピソードに適用されます。</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">キューが変更される前に保存されたスナップショット。復元すると、現在のエピソードとその再生状態を維持したまま、「次へ」が置き換えられます。</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">一部のファイルは完全であることを確認できませんでした。それらは変更されずに保管されました。</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">音と振動</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">スピードとオーディオエフェクト</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">速度とオーディオ効果はポッドキャストごとにカスタマイズできます。</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">速度と効果</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">正方形、ストーリーまたは風景の画像</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">現在の位置から開始</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">聞き始める</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Apple Podcasts、Spotify、Pocket Castsなどの手順</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">このエピソードを停止して閉じます。 「次へ」はそのままです。</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">決められた時間ではなく、自然な休憩で止まります。</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">モバイルデータでストリーミングしますか?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">推奨されるフォルダー</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">今はここまで</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">エピソードを読み込めませんでした。ライブラリは変更されていません。</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">最初の 2 つのアクションは、通知画面とロック画面に表示されます。 Android Auto ではさらに表示できます。</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">再生中のエピソードと次へは常に保持されます。</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">出版社はエピソードノートを含めていません。</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">出版社のトランスクリプトには判読可能なテキストは含まれていません。エピソードノートはまだ入手可能です。</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">このエピソードはライブラリではもう利用できません。</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">これは大きなリストです。 Brink は一度に 1 つのポッドキャストをインポートします。完了したサブスクリプションは、停止しても保持されます。ファイルを再度開き、未完了のエントリを再試行します。</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">この発行者はフィードでトランスクリプトを提供していません。エピソードノートは今でも読むことができます。</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">この出版社は、このエピソードのチャプター マーカーを含めていません。</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">この番組</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">時間の節約</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Brink のホーム画面ウィジェットを壁紙の色で着色します</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">今年のトップ番組</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">このデバイスで節約された時間、毎日の視聴、人気の番組を追跡します。保存された進行状況と既存の統計は保持されます。</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">トランスクリプトを読み込めませんでした</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">転写の抜粋</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">沈黙を取り除く</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">別の番組、ゲスト、またはトピックを試してください。</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">エピソードの詳細を開くにはオフにします。どちらのモードでも行を長押しして並べ替えます。</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">オフにすると、代わりにポッドキャストのアートワークが表示されます</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">すべてのエピソードのアーカイブを解除する</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">未ファイル</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">選択したものとは異なります</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">次へ</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">次の注文へ</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">音声、ビデオ、カード、またはリンクとして最大 5 分間</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">リンクを使用する</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">少なくとも最小値と同じ長さの最大値を使用します。</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">アプリのデフォルトを使用する</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">アプリのデフォルトを使用するか、この番組のルールを選択してください。</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">このポッドキャストには別の速度と効果を使用してください</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">ライブラリの注文を使用する</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">最後の就寝タイマーを使用する</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">自動ダウンロード ネットワークとバッテリー設定を使用します</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">音声ブースト</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">ウィジェットの壁紙の色</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">モバイルデータでストリーミングする前に警告する</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">保存されるもの</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">何が目立ったのでしょうか？</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">限界に達したとき</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Up Next が終了したら、最後に再生した番組、プレイリスト、ダウンロード、または「いいね」リストから次の未再生のエピソードを再生し続けます。</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">オーディオの再生中、Brink が開いている間</string>
+    <string name="brink_ui_wi_fi_only_ca99bb">Wi-Fiのみ</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">ワイドプレーヤーウィジェット</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink・コンパクトプレーヤー</string>
+    <string name="brink_ui_widget_description" formatted="false">Brink を開かずにポッドキャストを再開、一時停止、またはスキップします。</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink ・再生コントロール</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">メモ付き</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Google Drive の操作…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">チェックを続行している間、このシートを閉じても問題ありません。</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">現在の再生、次へ、ダウンロード、視聴履歴は変更されません。</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">エピソード、ダウンロード、ブックマーク、視聴履歴はライブラリに残ります。</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">フォローした番組、エピソード、ダウンロードはライブラリに残ります。このフォルダーを使用するスマート プレイリストは、最初に編集する必要があります。</string>
+    <string name="brink_ui_your_inbox_a114f6">受信ボックス</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">ライブラリをロードできませんでした。保存された瞬間は保存されます。</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">ライブラリはこのデバイスに保存されています。バックアップを Google Drive に保存して、別の Android 電話機で復元します。</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">ライブラリはオフラインでも動作します。ライブラリ バックアップの Google Drive に接続して、別の Android 電話機のリカバリ コピーを保存します。</string>
+    <string name="brink_ui_your_name_2c6b2e">お名前</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">次の良い聴き方はここから始まります</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">エピソードを削除、クリア、並べ替え、または置換すると、以前のキューがここに表示されます。</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1">キューはすっきり空です</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">保存したエピソードがここに表示されます。</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">この携帯電話の検索履歴は削除されます。</string>
+    <string name="brink_ui_your_top_shows_f81924">よく聴いた番組</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">あなたのトピック</string>
+    <string name="brink_youtube_empty">このソースで利用できる検証済みのビデオはありません。</string>
+    <string name="brink_youtube_link_label">YouTube チャンネル、プレイリスト、またはビデオリンク</string>
+    <string name="brink_youtube_lookup">見上げる</string>
+    <string name="brink_youtube_open">YouTubeで開く</string>
+    <string name="brink_youtube_open_link">YouTube リンクを開く</string>
+    <string name="brink_youtube_podcasts">YouTube のポッドキャスト</string>
+    <string name="brink_youtube_see_all">全て見る</string>
+    <string name="brink_youtube_show_less">表示を少なくする</string>
+    <string name="brink_youtube_unavailable">ビデオカタログは現在利用できません。</string>
+</resources>

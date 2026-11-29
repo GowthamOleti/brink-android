@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">Iniciar sessão com a Apple</string>
     <string name="brink_apple_access_title">Brink+ do iPhone</string>
+    <string name="brink_apple_access_reason">Usava o Brink no iPhone? Entre com a Apple para manter o Brink+ e trazer sua biblioteca.</string>
     <string name="brink_apple_access_detail">Use a mesma Conta Apple que você usa para entrar no Brink no iPhone.</string>
     <string name="brink_apple_access_active">Brink+ restaurado</string>
-    <string name="brink_apple_access_no_purchase">Nenhuma compra do Brink+ vinculada. No iPhone, abra o perfil e selecione “Use Brink+ on Android”. Depois, verifique o acesso aqui.</string>
+    <string name="brink_apple_access_no_purchase">Nenhuma compra do Brink+ foi encontrada para esta Conta Apple. No iPhone, abra o Brink conectado com ela e toque em “Restaurar Compras” nos ajustes da conta. Depois, verifique de novo aqui.</string>
     <string name="brink_apple_access_check">Verificar acesso ao Brink+</string>
     <string name="brink_apple_access_checking">Verificando o Brink+…</string>
     <string name="brink_apple_access_sign_out">Sair da Conta Apple no Brink</string>

@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">Apple로 로그인</string>
     <string name="brink_apple_access_title">iPhone의 Brink+</string>
+    <string name="brink_apple_access_reason">iPhone에서 Brink를 사용했나요? Apple로 로그인하면 Brink+를 유지하고 라이브러리를 가져올 수 있습니다.</string>
     <string name="brink_apple_access_detail">iPhone에서 Brink에 로그인할 때 사용하는 것과 동일한 Apple 계정을 사용하세요.</string>
     <string name="brink_apple_access_active">Brink+가 복원되었습니다</string>
-    <string name="brink_apple_access_no_purchase">연결된 Brink+ 구매가 없습니다. iPhone에서 프로필을 열고 ‘Use Brink+ on Android’를 선택한 다음 여기에서 이용 권한을 확인하세요.</string>
+    <string name="brink_apple_access_no_purchase">이 Apple 계정에서 Brink+ 구입 내역을 찾을 수 없습니다. iPhone에서 이 계정으로 로그인한 상태로 Brink를 열고 계정 설정에서 ‘구입 항목 복원’을 탭한 다음 여기서 다시 확인하세요.</string>
     <string name="brink_apple_access_check">Brink+ 이용 권한 확인</string>
     <string name="brink_apple_access_checking">Brink+ 확인 중…</string>
     <string name="brink_apple_access_sign_out">Brink에서 Apple 계정 로그아웃</string>

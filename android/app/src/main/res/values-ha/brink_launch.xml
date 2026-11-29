@@ -1,0 +1,1153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brink launch UI. Existing native resources take precedence. -->
+    <plurals name="brink_bedtime_chapters">
+        <item quantity="other">%d babi</item>
+        <item quantity="one">Babi na %d</item>
+    </plurals>
+    <plurals name="brink_bedtime_episodes">
+        <item quantity="other">%d episodes</item>
+        <item quantity="one">Kashi na %d</item>
+    </plurals>
+    <plurals name="brink_bedtime_minutes">
+        <item quantity="other">Minti %d</item>
+        <item quantity="one">Minti %d</item>
+    </plurals>
+    <plurals name="brink_library_followed_shows">
+        <item quantity="other">%d ya biyo baya</item>
+        <item quantity="one">%d nunawa mai biyo baya</item>
+    </plurals>
+    <plurals name="brink_library_podcast_count">
+        <item quantity="other">%d podcasts</item>
+        <item quantity="one">%d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_follow_more">
+        <item quantity="other">Bi ƙarin kwasfan fayiloli guda %d</item>
+        <item quantity="one">Bi ƙarin podcast %d</item>
+    </plurals>
+    <plurals name="brink_onboarding_import_count">
+        <item quantity="other">Shigo kwasfan fayiloli %d</item>
+        <item quantity="one">Shigo %d podcast</item>
+    </plurals>
+    <plurals name="brink_onboarding_pick_more">
+        <item quantity="other">Zaɓi ƙarin batutuwa %d</item>
+        <item quantity="one">Zaɓi ƙarin jigo %d</item>
+    </plurals>
+    <plurals name="brink_onboarding_review_count">
+        <item quantity="other">Yi nazarin kwasfan fayiloli guda %d da aka samo a cikin wannan fayil ɗin.</item>
+        <item quantity="one">Bincika kwasfan fayiloli %d da aka samo a cikin wannan fayil ɗin.</item>
+    </plurals>
+    <plurals name="brink_onboarding_screenshot_skipped">
+        <item quantity="other">An kasa karanta hotunan kariyar kwamfuta %1$d.</item>
+        <item quantity="one">An kasa karanta hoton allo %1$d.</item>
+    </plurals>
+    <plurals name="brink_queue_episodes">
+        <item quantity="other">%d episodes</item>
+        <item quantity="one">Kashi na %d</item>
+    </plurals>
+    <string name="brink_adaptive_close_sheet">Rufe takarda</string>
+    <string name="brink_apple_access_active">Brink+ an dawo dasu</string>
+    <string name="brink_apple_access_check">Duba Brink+ damar shiga</string>
+    <string name="brink_apple_access_checking">Dubawa Brink+…</string>
+    <string name="brink_apple_access_detail">Yi amfani da wannan Asusun Apple ɗin da kuke amfani da shi don shiga zuwa Brink akan iPhone.</string>
+    <string name="brink_apple_access_no_purchase">Ba a sami sayan Brink+ don wannan Asusun Apple ba. A iPhone ɗinku, buɗe Brink yayin da kuka shiga da shi, kuma ku taɓa Restore Purchases a saitunan Account. Sannan ku sake dubawa a nan.</string>
+    <string name="brink_apple_access_sign_out">Fita daga Apple a Brink</string>
+    <string name="brink_apple_access_title">Brink+ daga iPhone</string>
+    <string name="brink_apple_access_reason">Kun yi amfani da Brink a iPhone? Shiga da Apple don ci gaba da Brink+ kuma ku kawo laburarenku.</string>
+    <string name="brink_apple_access_unavailable">Brink ya kasa duba siyan ku. Sake gwadawa lokacin da kuke kan layi.</string>
+    <string name="brink_apple_check_sign_in">Duba shiga Apple</string>
+    <string name="brink_apple_check_transfer_and_access">Duba ɗakin karatu da Brink+</string>
+    <string name="brink_apple_checking_sign_in">Ana duba shigar Apple…</string>
+    <string name="brink_apple_sign_in">Shiga tare da Apple</string>
+    <string name="brink_apple_sign_in_expired">Shigar ku Brink ya ƙare. Shiga tare da Apple kuma.</string>
+    <string name="brink_apple_sign_in_retry">Shigar Apple bai ƙare ba. Da fatan za a sake gwadawa.</string>
+    <string name="brink_apple_sign_in_unavailable">Babu shiga Apple a yanzu. Da fatan za a sake gwadawa.</string>
+    <string name="brink_apple_sign_in_waiting">Kammala shiga tare da Apple a cikin burauzarka, sannan komawa zuwa Brink.</string>
+    <string name="brink_apple_signed_in">Shiga tare da Apple</string>
+    <string name="brink_assistant_description">Nemo sassa a cikin Brink, sarrafa Up Na gaba, adana abubuwan zazzagewa da alamun shafi, sarrafa sake kunnawa, da saita lokacin bacci.</string>
+    <string name="brink_assistant_playback_channel">Buƙatun sake kunnawa</string>
+    <string name="brink_assistant_playback_message">Matsa Brink sanarwa don buɗe shirin, sannan danna Play.</string>
+    <string name="brink_assistant_playback_title">Bude episode a Brink</string>
+    <string name="brink_backup_cloud_included">Google Drive yana adana kwafi na sirri na nunin da kuke bi, abubuwan so, Na gaba, lissafin waƙa, alamun shafi, ci gaban sauraro da ƙididdiga, bayanin martabarku, da abubuwan da kuke so. Bayanan nunin jigo suna dawowa daga kowane ciyarwar podcast bayan an dawo da su, kuma kuna iya sake sauke abubuwan. Kunna bayanan ajiyar odiyo da aka shigo da su don adana fayilolinku.</string>
+    <string name="brink_backup_google_drive">Google Drive</string>
+    <string name="brink_backup_include_audio">Ajiye sautin da aka shigo da shi</string>
+    <string name="brink_backup_include_audio_detail">Loda fayilolin da kuke shigo da su zuwa ma\'ajiyar ku na sirri Google Drive. Sigar ajiyar da ke akwai suna adana kwafin su idan kun kashe wannan.</string>
+    <string name="brink_backup_restore_section">Maida</string>
+    <string name="brink_backup_save_section">Ajiye</string>
+    <string name="brink_bedtime_auto_restart">Sake farawa lokacin da na ci gaba</string>
+    <string name="brink_bedtime_auto_restart_help">Sake kunnawa lokacin da kuka ci gaba da sake kunnawa a cikin minti ɗaya bayan ƙarshen lokacin kwanciya barci.</string>
+    <string name="brink_bedtime_change_timer">Canja mai ƙidayar lokaci</string>
+    <string name="brink_bedtime_chapter">Babi</string>
+    <string name="brink_bedtime_chapter_count">ƙidaya babi</string>
+    <string name="brink_bedtime_custom_duration">Lokacin al\'ada</string>
+    <string name="brink_bedtime_decrease">Rage %1$s</string>
+    <string name="brink_bedtime_duration_range">1 zuwa 240 mintuna</string>
+    <string name="brink_bedtime_enter_chapters">Adadin surori (1-240)</string>
+    <string name="brink_bedtime_enter_episodes">Yawan aukuwa (1-240)</string>
+    <string name="brink_bedtime_enter_minutes">Minti (1-240)</string>
+    <string name="brink_bedtime_episode">Fitowa</string>
+    <string name="brink_bedtime_episode_count">ƙidaya episode</string>
+    <string name="brink_bedtime_extend">%1$d min</string>
+    <string name="brink_bedtime_increase">ya karu %1$s</string>
+    <string name="brink_bedtime_minutes">Mintuna</string>
+    <string name="brink_bedtime_no_chapters">Ana samun masu ƙidayar babi lokacin da wannan jigon yana da babi.</string>
+    <string name="brink_bedtime_no_episode">Zaɓi shirin don fara lokacin kwanciya barci.</string>
+    <string name="brink_bedtime_options">Zaɓuɓɓukan ƙidayar lokaci</string>
+    <string name="brink_bedtime_pause_after">Dakatar da sake kunnawa bayan</string>
+    <string name="brink_bedtime_preset">%1$d min</string>
+    <string name="brink_bedtime_remaining">%1$s saura</string>
+    <string name="brink_bedtime_restart_current">Sake kunna mai ƙidayar lokaci na yanzu</string>
+    <string name="brink_bedtime_shake">girgiza don sake farawa</string>
+    <string name="brink_bedtime_shake_help">Sake saita kirgawa mai aiki zuwa ainihin lokacin sa ta girgiza wayarka.</string>
+    <string name="brink_bedtime_shake_unavailable">Babu sake kunnawa girgiza akan wannan na\'urar.</string>
+    <string name="brink_bedtime_start">Fara mai ƙidayar lokaci</string>
+    <string name="brink_bedtime_timer_running">Mai ƙidayar lokaci yana gudana</string>
+    <string name="brink_bedtime_turn_off">Kashe</string>
+    <string name="brink_bedtime_update">Sabunta mai ƙidayar lokaci</string>
+    <string name="brink_bottom_player">Kewayawa Kasa</string>
+    <string name="brink_car_download_episode">Zazzage labarin</string>
+    <string name="brink_car_queue_last">Ƙara zuwa ƙarshen Up Na gaba</string>
+    <string name="brink_car_queue_next">Yi wasa na gaba</string>
+    <string name="brink_card_cover">Rufewa</string>
+    <string name="brink_card_editorial">Edita</string>
+    <string name="brink_card_format">Tsarin</string>
+    <string name="brink_card_minimal">Karamin</string>
+    <string name="brink_card_preparing">Ana shirin samfoti…</string>
+    <string name="brink_card_preview">Raba samfotin katin</string>
+    <string name="brink_card_retry_preview">Sake gwada samfoti</string>
+    <string name="brink_card_split">Raba</string>
+    <string name="brink_card_style">Salo</string>
+    <string name="brink_continue_empty">Babu wani abu da ya ƙare</string>
+    <string name="brink_continue_empty_support">Abubuwan da kuka fara zasu bayyana anan da zarar kun matsa zuwa wani abu daban.</string>
+    <string name="brink_continue_in_progress">Ana kai</string>
+    <string name="brink_continue_remove">Cire daga Ci gaba da Sauraro</string>
+    <string name="brink_design_about_show">Game da wannan nuni</string>
+    <string name="brink_design_all_categories">Duk nau\'ikan</string>
+    <string name="brink_design_clear_category">Shafi tace: %1$s</string>
+    <string name="brink_design_discover_podcasts">Gano kwasfan fayiloli</string>
+    <string name="brink_design_listening_time">Lokacin sauraro</string>
+    <string name="brink_design_open_show_details">Buɗe bayanan nuni</string>
+    <string name="brink_design_retry_artwork">Sake gwada zane-zane</string>
+    <string name="brink_design_search_options">Zaɓuɓɓukan nema</string>
+    <string name="brink_design_search_placeholder">Bincika kwasfan fayiloli ko shirye-shirye</string>
+    <string name="brink_design_search_shows">Nunawa</string>
+    <string name="brink_design_waiting">Jira</string>
+    <string name="brink_design_welcome">Barka da zuwa Brink</string>
+    <string name="brink_design_welcome_detail">Nemo kwasfan fayiloli da za ku so, ci gaba da nuna abubuwan da kuka fi so, kuma ku sa kowane sauraron ku.</string>
+    <string name="brink_empty_archived">Babu shirye-shiryen da aka ajiye</string>
+    <string name="brink_empty_archived_support">Ajiye wani labari daga menu nasa don nemo shi anan.</string>
+    <string name="brink_empty_bookmarks">Babu alamun shafi tukuna</string>
+    <string name="brink_empty_bookmarks_search_support">Gwada wani labari, bayanin kula, yanki, ko tacewa.</string>
+    <string name="brink_empty_bookmarks_support">Ƙara alamar shafi a cikin mai kunnawa don komawa zuwa wannan lokacin.</string>
+    <string name="brink_empty_clear_filters">Share masu tacewa</string>
+    <string name="brink_empty_completed">Babu shirye-shiryen da aka kammala</string>
+    <string name="brink_empty_completed_support">Shirye-shiryen da kuka gama ko alama kamar yadda aka saurare su sun bayyana a nan.</string>
+    <string name="brink_empty_discover">Babu kwasfan fayiloli da za a nuna</string>
+    <string name="brink_empty_discover_support">Sake sabuntawa don bincika kwasfan fayiloli, ko bincika nuni da suna.</string>
+    <string name="brink_empty_downloads">Babu saukewa tukuna</string>
+    <string name="brink_empty_downloads_active">Babu zazzagewa da ke ci gaba</string>
+    <string name="brink_empty_downloads_all">Nuna duk zazzagewa</string>
+    <string name="brink_empty_downloads_failed">Babu zazzagewar da ta gaza</string>
+    <string name="brink_empty_downloads_offline">Babu shirye-shiryen da aka ajiye a layi</string>
+    <string name="brink_empty_downloads_search">Babu abubuwan saukewa masu dacewa</string>
+    <string name="brink_empty_downloads_support">Matsa Zazzagewa akan wani shiri yayin kan layi don adana shi don sauraron layi.</string>
+    <string name="brink_empty_expected_releases">Babu fitowar mai zuwa</string>
+    <string name="brink_empty_files">Babu sautin da aka shigo da shi</string>
+    <string name="brink_empty_files_support">Shigo fayil mai jiwuwa don saurare shi a Brink.</string>
+    <string name="brink_empty_in_progress">Babu shirye-shiryen da ke gudana</string>
+    <string name="brink_empty_in_progress_support">Shirye-shiryen da kuka fara saurare suna bayyana a nan.</string>
+    <string name="brink_empty_inbox_checking">Duba abubuwan nunin da kuke biyo baya…</string>
+    <string name="brink_empty_inbox_filters">Babu wani labari da ya dace da waɗannan matatun</string>
+    <string name="brink_empty_inbox_priority">Babu fitowa daga nunin fifiko</string>
+    <string name="brink_empty_inbox_priority_support">Alama nunin da ke biyo baya a matsayin fifiko don ganin sabbin shirye-shiryen sa anan.</string>
+    <string name="brink_empty_inbox_today">Babu saki a yau</string>
+    <string name="brink_empty_inbox_week">Babu sakewa a wannan makon</string>
+    <string name="brink_empty_inbox_window">Babu fitowar kwanan nan</string>
+    <string name="brink_empty_inbox_window_support">Sabbin shirye-shirye daga kwasfan fayiloli da kuke bi suna bayyana anan.</string>
+    <string name="brink_empty_inbox_yesterday">Babu sakewa jiya</string>
+    <string name="brink_empty_internet_settings">Saitunan Intanet</string>
+    <string name="brink_empty_liked">Babu shirye-shiryen da ake so</string>
+    <string name="brink_empty_liked_support">Kamar shirin don samun shi a nan.</string>
+    <string name="brink_empty_offline">Babu haɗin intanet</string>
+    <string name="brink_empty_offline_chapters">Haɗa zuwa intanit don loda alamomin babi na wannan ɓangaren.</string>
+    <string name="brink_empty_offline_inbox">Haɗa don bincika kwasfan fayiloli da kuke biyo baya don sabbin jigogi.</string>
+    <string name="brink_empty_offline_onboarding">Haɗa zuwa intanit don bincika kwasfan fayiloli ko ɗaukar shawarwari.</string>
+    <string name="brink_empty_offline_saved_results">Nuna ajiyayyun sakamakon da aka ɗora a baya. Haɗa don ƙarin.</string>
+    <string name="brink_empty_offline_search">Haɗa zuwa intanit don bincika ƙarin kwasfan fayiloli da shirye-shirye. Kuna iya bincika ɗakin karatu da aka adana.</string>
+    <string name="brink_empty_offline_show">Haɗa zuwa intanit don loda shirye-shirye daga wannan kwasfan fayiloli.</string>
+    <string name="brink_empty_offline_show_saved">Haɗa don sabunta wannan kwasfan fayiloli. Ana samun shirye-shiryen da aka adana har yanzu.</string>
+    <string name="brink_empty_offline_transcript">Haɗa zuwa intanit don loda wannan kwafin.</string>
+    <string name="brink_empty_offline_youtube">Haɗa zuwa intanit don loda bidiyo daga YouTube.</string>
+    <string name="brink_empty_onboarding_support">Nemo kwasfan fayiloli da suna ko gwada sake loda shawarwari.</string>
+    <string name="brink_empty_onboarding_unavailable">Babu kwasfan fayiloli da aka ba da shawara</string>
+    <string name="brink_empty_playlist">Wannan lissafin waƙa babu komai</string>
+    <string name="brink_empty_playlist_support">Yi amfani da menu na jigo don ƙara shi zuwa wannan lissafin waƙa.</string>
+    <string name="brink_empty_playlists">Babu lissafin waƙa tukuna</string>
+    <string name="brink_empty_queue">Up Next fanko ne</string>
+    <string name="brink_empty_queue_search">Babu wani sashe da suka dace a cikin Up Next</string>
+    <string name="brink_empty_recent_listening">Babu sauraren kwanan nan</string>
+    <string name="brink_empty_recent_listening_support">Saurari wani shiri don ganin ayyuka daga kwanaki 30 da suka gabata a nan.</string>
+    <string name="brink_empty_search_support">Gwada wani bincike na daban ko share filin bincike.</string>
+    <string name="brink_empty_settings">Babu saitunan da suka dace</string>
+    <string name="brink_empty_show_episodes">Babu shirye-shirye samuwa</string>
+    <string name="brink_empty_show_load_failed">An kasa loda shirye-shirye</string>
+    <string name="brink_empty_show_refresh_failed">Ba za a iya sabunta sassan ba</string>
+    <string name="brink_empty_smart_playlist">Babu labarin da ya dace da waɗannan ƙa\'idodin</string>
+    <string name="brink_empty_smart_playlist_support">Shirya dokoki ko bi ƙarin nunin nuni. Abubuwan da suka dace suna bayyana ta atomatik.</string>
+    <string name="brink_empty_youtube_unavailable">An kasa loda bidiyoyi</string>
+    <string name="brink_episode_listening_progress">Ci gaban sauraron shirin</string>
+    <string name="brink_episode_play_from">Wasa daga %1$s</string>
+    <string name="brink_episode_season_number">Lokacin %1$d</string>
+    <string name="brink_history_empty_detail">Shirye-shiryen suna bayyana anan bayan kun fara sauraro.</string>
+    <string name="brink_history_episodes">Abubuwan da ke cikin tarihi</string>
+    <string name="brink_history_more">Ƙara ƙarin · %1$d na %2$d</string>
+    <string name="brink_history_no_episodes">Babu tarihin saurare tukuna</string>
+    <string name="brink_history_search_empty">Gwada taken jigon labari ko sunan podcast.</string>
+    <string name="brink_history_search_failed">Tarihin saurare ya kasa lodawa.</string>
+    <string name="brink_history_undated">Ranar sauraren da ba a sani ba</string>
+    <string name="brink_history_yesterday">Jiya</string>
+    <string name="brink_home_filter_priority">fifiko</string>
+    <string name="brink_home_filter_releases">Tace ta saki</string>
+    <string name="brink_home_filter_this_week">A wannan makon</string>
+    <string name="brink_home_filter_yesterday">Jiya</string>
+    <string name="brink_inbox_expected_empty">Ba a sa ran fitar da yau ko gobe.</string>
+    <string name="brink_inbox_expected_explanation">Ƙididdiga suna amfani da tarihin sakin kwanan nan na nunin da kuke bi.</string>
+    <string name="brink_inbox_expected_no_follows">Bi kwasfan fayiloli don ganin fitowar sa mai zuwa.</string>
+    <string name="brink_inbox_expected_releases">Abubuwan da ake tsammani</string>
+    <string name="brink_inbox_expected_today">Ana tsammanin yau</string>
+    <string name="brink_inbox_expected_tomorrow">Ana sa ran gobe</string>
+    <string name="brink_inbox_released_today">An sake shi yau</string>
+    <string name="brink_iphone_backup_confirm">Shigo da wannan ɗakin karatu iPhone?</string>
+    <string name="brink_iphone_backup_detail">Zaɓi fayil ɗin .brinkbackup da aka fitar daga Brink akan iPhone.</string>
+    <string name="brink_iphone_backup_import">Shigo iPhone madadin</string>
+    <string name="brink_iphone_backup_reading">Karatu iPhone madadin…</string>
+    <string name="brink_iphone_backup_summary">Wannan ajiyar ta ƙunshi nunin %1$d, %2$d episodes, %3$d lissafin waƙa da %4$d alamomi. Za a ƙara abubuwan da aka shigo da su zuwa ɗakin karatu na yanzu. Ana iya sake sauke fayilolin odiyo.</string>
+    <string name="brink_iphone_transfer_check">Duba iPhone laburare</string>
+    <string name="brink_iphone_transfer_import">Shigo da shi daga iPhone</string>
+    <string name="brink_iphone_transfer_missing">A iPhone ɗinku, buɗe App Settings → Import &amp; Export → Move to Android don adana fayil ɗin laburare. Kwafa shi zuwa wannan wayar, sannan ku zaɓe shi a nan.</string>
+    <string name="brink_iphone_transfer_unavailable">Brink ba zai iya bincika ɗakin karatu na iPhone ba. Sake gwadawa lokacin da kuke kan layi.</string>
+    <string name="brink_label_add_at">Ƙara zuwa %1$s</string>
+    <string name="brink_label_archive_all">Ajiye duka (%1$d)</string>
+    <string name="brink_label_archive_episodes">Taskar %1$d aukuwa?</string>
+    <string name="brink_label_archive_these_and_older">Ajiye waɗannan da tsofaffi (%1$s)</string>
+    <string name="brink_label_available_episodes">%1$d abubuwan da ke akwai</string>
+    <string name="brink_label_brink_action">Brink aiki</string>
+    <string name="brink_label_completed_subscriptions_are_kept_import_the_file_again">An cika biyan kuɗi. Shigo da fayil ɗin don sake gwadawa; Ana tsallake abubuwan da ake bi.</string>
+    <string name="brink_label_customize_inbox">Keɓance akwatin saƙon shiga</string>
+    <string name="brink_label_delete">Share %1$s?</string>
+    <string name="brink_label_downloaded">%1$d an sauke</string>
+    <string name="brink_label_episode_artwork">Ayyukan wasan kwaikwayo: %1$s</string>
+    <string name="brink_label_episodes">%1$d aukuwa</string>
+    <string name="brink_label_episodes_2">%1$s aukuwa</string>
+    <string name="brink_label_filters">Tace</string>
+    <string name="brink_label_group">Rukuni</string>
+    <string name="brink_label_hide_played">Ɓoye kunna</string>
+    <string name="brink_label_hide_show_from_inbox">Ɓoye nuni daga akwatin saƙon saƙo</string>
+    <string name="brink_label_isn_t_downloaded_streaming_uses_mobile_data">%1$s ba a sauke shi ba. Yawo yana amfani da bayanan wayar hannu.</string>
+    <string name="brink_label_length_genre_filters">Tsawon &amp; nau\'in tacewa</string>
+    <string name="brink_label_link_at">Hanyar sadarwa a %1$s</string>
+    <string name="brink_label_load_more">Ƙara ƙarin</string>
+    <string name="brink_label_load_more_episodes_of">Loda ƙarin sassa · %1$d na %2$d</string>
+    <string name="brink_label_load_more_of">Ƙara ƙarin · %1$d na %2$d</string>
+    <string name="brink_label_load_more_of_shown">Load ƙarin · %1$d na %2$d da aka nuna</string>
+    <string name="brink_label_load_more_releases_of">Loda ƙarin fitowar · %1$d na %2$s</string>
+    <string name="brink_label_min">%1$s min</string>
+    <string name="brink_label_move_to_bottom">Matsa zuwa kasa</string>
+    <string name="brink_label_move_to_top">Matsa zuwa sama</string>
+    <string name="brink_label_new">Sabo</string>
+    <string name="brink_label_no_sonos_speakers_found_make_sure_this_phone_is_on_the">Babu Sonos masu magana da aka samu. Tabbatar cewa wannan wayar tana kan daya Wi-Fi.</string>
+    <string name="brink_label_of_checked_followed_unavailable">%1$d na %2$d duba · %3$d bi · %4$d babu samuwa</string>
+    <string name="brink_label_page">shafi %1$d</string>
+    <string name="brink_label_played_inactive">An buga: %1$s · Ba aiki: %2$s</string>
+    <string name="brink_label_podcast_import">Shigowar Podcast</string>
+    <string name="brink_label_preview_of_the_first_episodes">Preview of the first %1$d episodes</string>
+    <string name="brink_label_releases_from">Fitowa daga</string>
+    <string name="brink_label_remove_and_its_audio_from_this_device_this_can_t_be_un">Cire %1$s da sautinsa daga wannan na\'urar. Ba za a iya soke wannan ba.</string>
+    <string name="brink_label_remove_from">Cire daga %1$s</string>
+    <string name="brink_label_remove_offline_copies_for_up_to_selected_episodes_copi">Cire kwafin layi na kan layi har zuwa %1$d zaɓaɓɓun sassa. Ana adana kwafi a halin yanzu da ke kunne ko a Sama na gaba. Shirye-shiryen da aka adana suna zama a cikin ɗakin karatu.</string>
+    <string name="brink_label_remove_waiting_episodes_the_playing_episode_keeps_play">Cire %1$d lokutan jira. Shirin wasan yana ci gaba da kunnawa, kuma zaku iya dawo da lissafin daga tarihin jerin gwano.</string>
+    <string name="brink_label_rows">Layuka</string>
+    <string name="brink_label_saved_at">An ajiye shi a %1$s</string>
+    <string name="brink_label_saved_moments">%1$d lokacin da aka ajiye</string>
+    <string name="brink_label_search_again">Bincika kuma</string>
+    <string name="brink_label_seconds">%1$s - %2$s · %3$s seconds</string>
+    <string name="brink_label_select_episodes">Zaɓi sassa</string>
+    <string name="brink_label_selected">%1$d aka zaba</string>
+    <string name="brink_label_share_podcasts">Raba %1$d kwasfan fayiloli</string>
+    <string name="brink_label_show">Nuna</string>
+    <string name="brink_label_shuffle_up_next">Shuffle Up Gaba</string>
+    <string name="brink_label_sonos_streams_the_publisher_s_audio_directly_silence_t">Sonos yana watsa sautin mawallafin kai tsaye. Gyaran shiru da haɓaka ƙara suna aiki ne kawai akan wannan wayar.</string>
+    <string name="brink_label_sort">Tsara</string>
+    <string name="brink_label_speaker_controls">Ikon magana</string>
+    <string name="brink_label_speakers_on_this_wi_fi">Masu magana akan wannan Wi-Fi</string>
+    <string name="brink_label_stop_and_continue_on_phone">Tsaya kuma ci gaba akan waya</string>
+    <string name="brink_label_stop_import">Dakatar da shigo da kaya</string>
+    <string name="brink_label_unhide">Cire ɓoye</string>
+    <string name="brink_label_use_mobile_data">Yi amfani da bayanan wayar hannu</string>
+    <string name="brink_library_add_shows">Shirya babban fayil don zaɓar waɗanne kwasfan fayiloli suka bayyana a nan.</string>
+    <string name="brink_library_add_suggested">Ƙara manyan fayilolin da aka Shawarta</string>
+    <string name="brink_library_badge_latest">Sabon labari</string>
+    <string name="brink_library_badge_unfinished">Abubuwan da ba a gama ba: %1$s</string>
+    <string name="brink_library_badge_unplayed">Abubuwan da ba a buga ba: %1$s</string>
+    <string name="brink_library_caught_up">Duk sun kama</string>
+    <string name="brink_library_caught_up_detail">Nunin suna dawowa lokacin da suke da sabon shiri.</string>
+    <string name="brink_library_compact_grid">Ƙaramin grid</string>
+    <string name="brink_library_create_all_folders">Ƙirƙiri duka %1$d</string>
+    <string name="brink_library_create_folder">Ƙirƙiri Jaka</string>
+    <string name="brink_library_create_group">Ƙirƙiri kwasfan fayiloli na ku a cikin babban fayil.</string>
+    <string name="brink_library_default_view">View Default</string>
+    <string name="brink_library_delete_named_folder">Share \"%1$s\"?</string>
+    <string name="brink_library_display_options">Tsarin Podcast, nau\'i, da zaɓuɓɓukan lamba</string>
+    <string name="brink_library_edit_folder">Shirya Jaka</string>
+    <string name="brink_library_empty_folder">Babu nuni a cikin wannan babban fayil ɗin</string>
+    <string name="brink_library_find_follows">Nemo kwasfan fayiloli don fara gina Laburaren ku.</string>
+    <string name="brink_library_folder_actions">Ayyukan babban fayil</string>
+    <string name="brink_library_folder_selected_count">Nunawa · %1$d da aka zaba</string>
+    <string name="brink_library_hide_played">Ɓoye Nunin Wasa</string>
+    <string name="brink_library_large_grid">Babban grid</string>
+    <string name="brink_library_liked">Ana so</string>
+    <string name="brink_library_move_down">Matsa %1$s ƙasa</string>
+    <string name="brink_library_move_to_top">Matsa %1$s zuwa sama</string>
+    <string name="brink_library_move_up">Matsa %1$s sama</string>
+    <string name="brink_library_no_folders">Babu manyan fayiloli tukuna</string>
+    <string name="brink_library_no_follows">Babu nunawa mai biyo baya</string>
+    <string name="brink_library_no_matches">Babu ashana</string>
+    <string name="brink_library_no_suggestions">Babu sabon shawarwarin babban fayil</string>
+    <string name="brink_library_reorder_folders">Sake yin oda manyan fayiloli</string>
+    <string name="brink_library_reorder_shows">Sake oda Nuni</string>
+    <string name="brink_library_search_empty">Babu nuni ko babban fayil da ya dace da \"%1$s\".</string>
+    <string name="brink_library_selected">zaba</string>
+    <string name="brink_library_share_shows">Raba Nuni</string>
+    <string name="brink_library_show_played">Nuna Nunin Wasa</string>
+    <string name="brink_library_sort_by">Kasa</string>
+    <string name="brink_library_suggestions_empty">Shawarwari suna bayyana lokacin da ba a shigar da su ba yana nuna raba rukuni.</string>
+    <string name="brink_library_your_podcasts">Kwasfan fayiloli</string>
+    <string name="brink_link_accounts">Haɗa asusun Apple da Google</string>
+    <string name="brink_link_already_linked">Ɗaya daga cikin waɗannan asusun tuni yana da hanyar haɗin ɗakin karatu. Cire haɗin haɗin yanar gizon kafin zabar wani asusun.</string>
+    <string name="brink_link_apple_account">Apple Account</string>
+    <string name="brink_link_apple_signed_in">Shiga tare da Apple</string>
+    <string name="brink_link_checking_apple">Ana duba shigar Apple…</string>
+    <string name="brink_link_disconnect">Cire haɗin haɗin ɗakin karatu</string>
+    <string name="brink_link_disconnect_detail">Android da iPhone za su daina raba canje-canje. Ajiyayyun ɗakunan karatu da abubuwan ajiyar ku suna nan.</string>
+    <string name="brink_link_open_iphone">An haɗa asusun. A kan iPhone, buɗe Brink saitunan asusun kuma zaɓi Daidaitawa tare da Android.</string>
+    <string name="brink_link_sign_in_both">Shiga tare da Google da Apple don raba ɗakin karatu na Brink tare da iPhone.</string>
+    <string name="brink_link_title">Yi aiki tare da iPhone</string>
+    <string name="brink_link_unavailable">Brink ba zai iya duba hanyar haɗin ɗakin karatu ba. Sake gwadawa lokacin da kuke kan layi.</string>
+    <string name="brink_link_verify_apple">Duba shiga Apple</string>
+    <string name="brink_local_network_allow">Bada damar hanyar sadarwar gida</string>
+    <string name="brink_local_network_description">Haɗa zuwa Sonos masu magana da kwasfan fayiloli da aka shirya akan Wi-Fi.</string>
+    <string name="brink_nav_inbox">Akwati mai shiga</string>
+    <string name="brink_notification_refresh_channel">Sabunta Podcast</string>
+    <string name="brink_notification_refresh_progress">%1$d na %2$d ya nuna</string>
+    <string name="brink_notification_refreshing">Kwasfan fayiloli masu wartsakewa</string>
+    <string name="brink_notification_reminder_body">Kwasfan fayiloli ɗinku da Sama na gaba suna shirye lokacin da kuke.</string>
+    <string name="brink_notification_reminder_channel">Tunatarwa na sauraro</string>
+    <string name="brink_notification_reminder_title">Lokaci don sauraro mai kyau</string>
+    <string name="brink_onboarding_brand">Brink</string>
+    <string name="brink_onboarding_cancel">Soke</string>
+    <string name="brink_onboarding_catalog_unavailable">Brink ya kasa samun isassun nunin nuni. Sake haɗawa don sake gwadawa.</string>
+    <string name="brink_onboarding_choose">Saukewa OPML.</string>
+    <string name="brink_onboarding_choose_different">Zaɓi fayil daban</string>
+    <string name="brink_onboarding_clear_search">Share bincike</string>
+    <string name="brink_onboarding_continue_empty">Ci gaba ba tare da bin ba</string>
+    <string name="brink_onboarding_continue_library">Ci gaba da ɗakin karatu na yanzu</string>
+    <string name="brink_onboarding_dismiss">Korar</string>
+    <string name="brink_onboarding_done">Anyi</string>
+    <string name="brink_onboarding_error">Wani abu ya faru. Gwada kuma.</string>
+    <string name="brink_onboarding_following">Masu bi</string>
+    <string name="brink_onboarding_google">Ci gaba da Google</string>
+    <string name="brink_onboarding_guest">Ci gaba a matsayin bako</string>
+    <string name="brink_onboarding_import_action">Shigo da</string>
+    <string name="brink_onboarding_import_detail">Kawo fayilolin da kuka riga kuka bi daga Pocket Casts.</string>
+    <string name="brink_onboarding_import_progress">%1$d na %2$d an duba</string>
+    <string name="brink_onboarding_import_skip">Tsallake don yanzu</string>
+    <string name="brink_onboarding_import_summary">%1$d ya biyo baya · %2$d an riga an bi shi · %3$d babu</string>
+    <string name="brink_onboarding_import_title">Ku kawo nunin ku zuwa Brink</string>
+    <string name="brink_onboarding_importing">Ana shigo da kwasfan fayiloli…</string>
+    <string name="brink_onboarding_intro_detail">Brink yana taimaka muku saurare da kyau, adana mahimman lokuta tare da bayanin kula, da gano abin da zaku kunna gaba dangane da abubuwan da kuke so.</string>
+    <string name="brink_onboarding_intro_title">Podcasts, duk a wuri guda.</string>
+    <string name="brink_onboarding_no_feeds_saved">Wasu kwasfan fayiloli ba za a iya bi su ba. Sake gwadawa ko zaɓi wasu nunin nunin.</string>
+    <string name="brink_onboarding_opml_card_detail">Zaɓi fayil ɗin biyan kuɗi da aka fitar daga Pocket Casts.</string>
+    <string name="brink_onboarding_opml_help">Ta yaya zan sami OPML fayil?</string>
+    <string name="brink_onboarding_opml_help_footnote">Fayil OPML yana kawo abubuwan nunin da kuke biyo baya. Shirye-shiryen da aka buga da wuraren sauraro ba sa ci gaba.</string>
+    <string name="brink_onboarding_opml_help_title">Fitar da fayil OPML.</string>
+    <string name="brink_onboarding_pocket_casts">Pocket Casts</string>
+    <string name="brink_onboarding_pocket_opml">Matsa Shigo da Fitarwa OPML.</string>
+    <string name="brink_onboarding_pocket_profile">Bude Pocket Casts kuma danna Profile.</string>
+    <string name="brink_onboarding_pocket_return">Koma zuwa Brink kuma danna fayil Upload OPML.</string>
+    <string name="brink_onboarding_pocket_save">Zaɓi Ajiye fayil kuma ajiye fayil ɗin OPML akan na\'urarka.</string>
+    <string name="brink_onboarding_pocket_settings">Matsa kayan Saituna.</string>
+    <string name="brink_onboarding_reading">Biyan kuɗin karatu…</string>
+    <string name="brink_onboarding_replay_detail">Zaɓi abubuwan da kuke so kuma nemo sabbin kwasfan fayiloli don bi.</string>
+    <string name="brink_onboarding_results">Sakamakon bincike</string>
+    <string name="brink_onboarding_retry">Gwada kuma</string>
+    <string name="brink_onboarding_return_to_picks">Koma zuwa zaɓen podcast</string>
+    <string name="brink_onboarding_review">Yi bitar biyan kuɗi</string>
+    <string name="brink_onboarding_saving">Ana ajiye abubuwan da kuka zaba…</string>
+    <string name="brink_onboarding_screenshot_card_detail">Nemo nuni daga hotunan kariyar kwamfuta na Pocket Casts.</string>
+    <string name="brink_onboarding_screenshot_choose">Zaɓi hotunan kariyar kwamfuta</string>
+    <string name="brink_onboarding_screenshot_choose_again">Zaɓi hotuna daban-daban</string>
+    <string name="brink_onboarding_screenshot_heading">Shigo daga hotunan kariyar kwamfuta</string>
+    <string name="brink_onboarding_screenshot_instructions">Zaɓi hotunan kariyar kwamfuta na ɗakin karatu naku Pocket Casts. Brink yana duba taken nunin da zai iya karantawa.</string>
+    <string name="brink_onboarding_screenshot_no_matches">Babu nunin da ya dace. Gwada hotunan kariyar kwamfuta tare da cikakkun sunayen nunin bayyane.</string>
+    <string name="brink_onboarding_screenshot_read_as">Karanta kamar %1$s</string>
+    <string name="brink_onboarding_screenshot_read_failed">Brink ya kasa karanta waɗannan hotunan kariyar. Zaɓi hotuna daban-daban kuma a sake gwadawa.</string>
+    <string name="brink_onboarding_screenshot_review">Bitar matches</string>
+    <string name="brink_onboarding_screenshot_review_detail">Zaɓi nunin da kuke son bi.</string>
+    <string name="brink_onboarding_screenshot_scanning">Ana neman sunayen podcast…</string>
+    <string name="brink_onboarding_screenshot_tip_library">A Pocket Casts, buɗe Podcasts, matsa menu mai dige uku, sannan zaɓi Lissafi a ƙarƙashin Layout.</string>
+    <string name="brink_onboarding_screenshot_tip_names">Ci gaba da nuna sunaye cikakke ganuwa. Kuna iya zaɓar hotuna har 10.</string>
+    <string name="brink_onboarding_screenshot_tip_privacy">Brink yana karanta hotuna akan wannan na\'urar kuma yana amfani da yiwuwar nunin sunaye don binciken kundin adireshi.</string>
+    <string name="brink_onboarding_screenshot_tip_review">Bincika matches kuma zaɓi nunin da za ku biyo baya.</string>
+    <string name="brink_onboarding_screenshot_title">Loda hotunan kariyar kwamfuta</string>
+    <string name="brink_onboarding_screenshot_unavailable">Babu binciken Podcast. Sake haɗawa kuma a sake gwadawa.</string>
+    <string name="brink_onboarding_search">Bincika kwasfan fayiloli</string>
+    <string name="brink_onboarding_search_empty">Ba a sami kwasfan fayiloli ba. Gwada wani bincike.</string>
+    <string name="brink_onboarding_see_all">Duba duka</string>
+    <string name="brink_onboarding_setup">Saita kwasfan fayiloli</string>
+    <string name="brink_onboarding_signing_in">Ana shiga…</string>
+    <string name="brink_onboarding_start">Fara sauraro</string>
+    <string name="brink_onboarding_suggestions">Zaɓi kwasfan fayiloli don biyowa</string>
+    <string name="brink_onboarding_suggestions_detail">Bi ƴan nuni don farawa. Abincin ku yana girma a kusa da su.</string>
+    <string name="brink_onboarding_tap_to_continue">Matsa ko\'ina don ci gaba</string>
+    <string name="brink_onboarding_top_chart">Mafi girma a cikin %1$s</string>
+    <string name="brink_onboarding_topics">Zaɓi abin da kuke so</string>
+    <string name="brink_onboarding_topics_detail">Matsa batutuwa masu kama da ku. Brink yana ci gaba da koyo yayin da kuke sauraro.</string>
+    <string name="brink_open_show">Bude nuni</string>
+    <string name="brink_playback_audio">Sauri &amp; sauti</string>
+    <string name="brink_playback_autoplay">Ci gaba da wasa bayan Up Na gaba</string>
+    <string name="brink_playback_custom_audio">Keɓance saurin gudu &amp; sauti</string>
+    <string name="brink_playback_custom_skip">Keɓance maɓallin tsalle</string>
+    <string name="brink_playback_defaults_summary">Ana amfani da kwasfan fayiloli waɗanda ke bin ka\'idodin ƙa\'idar.</string>
+    <string name="brink_playback_episode_boundaries">A cikin kowane episode</string>
+    <string name="brink_playback_interruptions">Katsewa</string>
+    <string name="brink_playback_notifications">Lokacin da sanarwa ta kunna</string>
+    <string name="brink_playback_player_display">Nunin mai kunnawa</string>
+    <string name="brink_playback_podcast_scope">Wannan podcast</string>
+    <string name="brink_playback_resume">Komawa bayan an dakata</string>
+    <string name="brink_playback_resume_help">Sake kunna ƙaramin sauti bayan an dakatar da ku na tsawon mintuna 5 ko fiye.</string>
+    <string name="brink_playback_resume_rewind">Komawa lokacin ci gaba</string>
+    <string name="brink_playback_seconds">%1$d dakika</string>
+    <string name="brink_playback_start_resume">Farawa &amp; ci gaba</string>
+    <string name="brink_playback_using_audio_defaults">Yana amfani da saurin ƙa\'idar, datsa shiru da haɓakar murya.</string>
+    <string name="brink_playback_using_skip_defaults">App Predefinicións: baya %1$d dakika, gaba %2$d dakika.</string>
+    <string name="brink_player_classic">Classic</string>
+    <string name="brink_player_classic_description">Karamin-player mai iyo sama da sandar kewayawa.</string>
+    <string name="brink_player_episode_notes">Bayanan kula</string>
+    <string name="brink_player_episode_video">Bidiyon Episode</string>
+    <string name="brink_player_move_earlier">Matsar %1$s a baya</string>
+    <string name="brink_player_move_later">Matsar %1$s daga baya</string>
+    <string name="brink_player_move_to_top_of_more">Matsar %1$s zuwa saman Ƙari</string>
+    <string name="brink_player_position">Matsayin sake kunnawa</string>
+    <string name="brink_player_prioritize_more_actions">Ba da fifiko ga ƙarin ayyuka</string>
+    <string name="brink_player_prioritize_more_actions_hint">Zaɓi waɗanne gajerun hanyoyi ne suka fara bayyana a Ƙari.</string>
+    <string name="brink_player_speed_description">Saurin sake kunnawa, %1$s sau</string>
+    <string name="brink_player_strip">Tushen mai kunnawa</string>
+    <string name="brink_player_strip_description">Doke ƙasa da sandar kewayawa a cikin ƙaramin shimfidar hoto.</string>
+    <string name="brink_podcast_settings_alerts">Sabbin faɗakarwa</string>
+    <string name="brink_podcast_settings_archive_rules">Waɗanne shirye-shirye don adanawa</string>
+    <string name="brink_podcast_settings_archive_summary">Ɓoye abubuwan da aka buga ko tsofaffi</string>
+    <string name="brink_podcast_settings_custom_list">Keɓance jerin abubuwan</string>
+    <string name="brink_podcast_settings_display_summary">Tsare-tsare da rukuni-rukuni</string>
+    <string name="brink_podcast_settings_downloads_summary">Zazzagewar atomatik da iyakoki</string>
+    <string name="brink_podcast_settings_episode_list">Jerin abubuwan</string>
+    <string name="brink_podcast_settings_list_defaults">App Predefinicións: %1$s · %2$s</string>
+    <string name="brink_podcast_settings_pin">Ƙara gajeriyar hanyar podcast</string>
+    <string name="brink_podcast_settings_pin_summary">Bude wannan kwasfan fayiloli daga allon gida</string>
+    <string name="brink_podcast_settings_playback_summary">Gudu, sauti da tsalle</string>
+    <string name="brink_podcast_settings_playlists_summary">Haɗa wannan kwasfan fayiloli a cikin lissafin waƙa masu wayo</string>
+    <string name="brink_podcast_settings_priority">Ba da fifiko akan Gida</string>
+    <string name="brink_podcast_settings_queue_summary">Ƙara sabbin abubuwa zuwa Sama na gaba</string>
+    <string name="brink_podcast_settings_sort_group">Rarraba &amp; haɗawa</string>
+    <string name="brink_podcast_settings_title">Saitunan Podcast</string>
+    <string name="brink_preview_show">Nunin samfoti</string>
+    <string name="brink_profile_choose_photo">Zaɓi hoto</string>
+    <string name="brink_profile_edit_photo">Gyara hoton bayanin martaba</string>
+    <string name="brink_profile_listened_for">Kun saurare</string>
+    <string name="brink_profile_photo_failed">Ba za a iya ajiye hoton bayanin ku ba. Sake gwadawa tare da hoto daga ɗakin karatu.</string>
+    <string name="brink_profile_photo_picker_failed">Mai ɗaukar hoto ya kasa buɗewa. Gwada kuma.</string>
+    <string name="brink_profile_remove_photo">Cire hoto</string>
+    <string name="brink_profile_system_notifications">Sanarwa na tsarin</string>
+    <string name="brink_profile_theme">Yanayin haske &amp; duhu</string>
+    <string name="brink_profile_view_stats">Duba ƙididdigar saurare</string>
+    <string name="brink_publisher_ad_skip">Tsallake talla mai alama</string>
+    <string name="brink_publisher_ad_undo">Gyara tsallake talla</string>
+    <string name="brink_queue_hide_search">Ɓoye bincike</string>
+    <string name="brink_queue_history_add_missing">Ƙara abubuwan da suka ɓace</string>
+    <string name="brink_queue_history_replace">Sauya Sama Na gaba</string>
+    <string name="brink_queue_history_replace_description">Abubuwan da aka ajiye zasu maye gurbin lokutan jira. Shirin wasanku yana tsayawa inda yake.</string>
+    <string name="brink_queue_history_replace_title">Sauya jerin gwanonku na gaba?</string>
+    <string name="brink_queue_open_inbox">Bude akwatin saƙo mai shiga</string>
+    <string name="brink_queue_play_time">Wasa · %1$s</string>
+    <string name="brink_queue_row_time_left">%1$s hagu</string>
+    <string name="brink_queue_search">Nemo Na Gaba</string>
+    <string name="brink_queue_search_count">%1$d na %2$d aukuwa sun daidaita</string>
+    <string name="brink_queue_search_failed">Ba a iya bincika Up Next ba</string>
+    <string name="brink_queue_search_hint">Nuna, jigo, ko bayanin kula</string>
+    <string name="brink_queue_searching">Ana Neman Gaba…</string>
+    <string name="brink_queue_time_known">%1$s · %2$s sani</string>
+    <string name="brink_queue_time_left">%1$s · %2$s hagu</string>
+    <string name="brink_search_bookmarks">Bincika alamun shafi</string>
+    <string name="brink_search_collection">Bincika sassan</string>
+    <string name="brink_search_downloads">Bincika abubuwan zazzagewa</string>
+    <string name="brink_search_languages">Bincika harsuna</string>
+    <string name="brink_search_settings">Bincika saitunan</string>
+    <string name="brink_select_shown">Zaɓi nunawa</string>
+    <string name="brink_settings_home_sections">Sassan Gida</string>
+    <string name="brink_settings_update_preferences">Sabunta Zaɓuɓɓuka</string>
+    <string name="brink_show_listened">%1$s na %2$s sun saurare shi</string>
+    <string name="brink_show_listened_unknown_duration">%1$s an saurare shi</string>
+    <string name="brink_sleep_timer_notification">Brink lokacin barci</string>
+    <string name="brink_sleep_timer_remaining">Lokacin saura</string>
+    <string name="brink_stats_all_time">Duk lokaci</string>
+    <string name="brink_stats_load_failed">Ƙididdiga masu sauraro sun kasa ɗauka.</string>
+    <string name="brink_stats_since">Tun daga %1$s</string>
+    <string name="brink_stats_this_year">Wannan shekara</string>
+    <string name="brink_strip_loading">Ana loda sake kunnawa</string>
+    <string name="brink_strip_more_actions">Ƙarin ayyukan sake kunnawa</string>
+    <string name="brink_strip_open_player">Buɗe ɗan wasa don %1$s</string>
+    <string name="brink_strip_skip_back">Baya %1$d seconds</string>
+    <string name="brink_strip_skip_forward">Gaba %1$d seconds</string>
+    <string name="brink_strip_timer_off">Kashe lokaci</string>
+    <string name="brink_strip_timer_on">Mai ƙidayar lokaci</string>
+    <string name="brink_sync_checking">Ana duba Google Drive don laburarenku…</string>
+    <string name="brink_sync_continue_offline">Ci gaba yayin da aiki tare ke jiran</string>
+    <string name="brink_sync_failed">Google daidaitawa ya kasa ƙarewa. An ajiye ɗakin karatu na gida akan wannan wayar.</string>
+    <string name="brink_sync_no_backup">Babu ajiyar ɗakin karatu a cikin wannan asusun Google tukuna</string>
+    <string name="brink_sync_now">Daidaita yanzu</string>
+    <string name="brink_sync_off">An kashe aiki tare da laburare na Google</string>
+    <string name="brink_sync_reconnect">Sake shiga don ci gaba da daidaitawar Google</string>
+    <string name="brink_sync_restored">An dawo da ɗakin karatu daga Google Drive</string>
+    <string name="brink_sync_saved">An daidaita ɗakin karatu</string>
+    <string name="brink_sync_title">Daidaita laburare na Google</string>
+    <string name="brink_sync_waiting">Akwai canje-canje da ake jira don daidaitawa</string>
+    <string name="brink_sync_wifi">Jiran Wi-Fi don daidaita laburaren ku</string>
+    <string name="brink_ui_0_5_5_31167a" formatted="false">0.5× – 5×</string>
+    <string name="brink_ui_30_days_ago_35197c" formatted="false">Kwanaki 30 da suka gabata</string>
+    <string name="brink_ui_a_collection_of_your_own_c7abc8" formatted="false">Tarin naku</string>
+    <string name="brink_ui_a_quiet_notification_while_brink_checks_podcasts_r_8a996c" formatted="false">Sanarwa shiru yayin da Brink ke duba kwasfan fayiloli. Yana buƙatar sanarwa don a ba da izini.</string>
+    <string name="brink_ui_a_show_can_be_in_one_folder_c7c72c" formatted="false">Nuni na iya kasancewa cikin babban fayil guda.</string>
+    <string name="brink_ui_about_4efca0" formatted="false">Game da</string>
+    <string name="brink_ui_account_for_playback_speed_in_the_player_s_time_re_5b4dd0" formatted="false">Asusu don saurin sake kunnawa a cikin ragowar lokacin mai kunnawa</string>
+    <string name="brink_ui_actions_ff8059" formatted="false">Ayyuka</string>
+    <string name="brink_ui_add_a_bookmark_to_return_to_its_exact_timestamp_or_888ca0" formatted="false">Ƙara alamar shafi don komawa zuwa ainihin tambarin sa ko ajiye bayanin kula.</string>
+    <string name="brink_ui_add_episodes_to_up_next_from_their_menus_2c95cc" formatted="false">Ƙara sassa zuwa Sama na gaba daga menus ɗin su.</string>
+    <string name="brink_ui_add_future_releases_from_selected_podcasts_existin_12b067" formatted="false">Ƙara fitowar gaba daga zaɓaɓɓun kwasfan fayiloli. Ba a ƙara abubuwan da suka wanzu lokacin da kuka kunna doka.</string>
+    <string name="brink_ui_add_imported_files_to_up_next_7c4b98" formatted="false">Ƙara fayilolin da aka shigo da su zuwa Sama na gaba</string>
+    <string name="brink_ui_add_new_episodes_9d7d6f" formatted="false">Ƙara sabbin abubuwa</string>
+    <string name="brink_ui_add_playback_controls_and_direct_routes_to_your_li_38a603" formatted="false">Ƙara sarrafa sake kunnawa da hanyoyi kai tsaye zuwa ɗakin karatu na ku.</string>
+    <string name="brink_ui_add_show_to_home_screen_32f21a" formatted="false">Ƙara nuni zuwa allon gida</string>
+    <string name="brink_ui_add_to_end_of_up_next_3b4447" formatted="false">Ƙara zuwa ƙarshen Up Na gaba</string>
+    <string name="brink_ui_add_to_playlist_5d0200" formatted="false">Ƙara zuwa lissafin waƙa</string>
+    <string name="brink_ui_add_to_queue_34b25c" formatted="false">Ƙara zuwa jerin gwano</string>
+    <string name="brink_ui_adjust_remaining_time_025558" formatted="false">Daidaita sauran lokacin</string>
+    <string name="brink_ui_advanced_9f088d" formatted="false">Na ci gaba</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_copies_likes_bookmarks_39fe92" formatted="false">Bayan 24 hours. Yana adana kwafi na hannu, abubuwan so, alamun shafi da Sama gaba.</string>
+    <string name="brink_ui_after_24_hours_keeps_manual_downloads_likes_bookma_cb6928" formatted="false">Bayan 24 hours. Yana adana abubuwan zazzagewa da hannu, abubuwan so, alamun shafi da shirye-shirye a cikin Gaba gaba.</string>
+    <string name="brink_ui_all_a52ace" formatted="false">Duka</string>
+    <string name="brink_ui_all_followed_shows_de3968" formatted="false">Duk abubuwan da aka biyo baya</string>
+    <string name="brink_ui_all_podcasts_e9ac2c" formatted="false">Duk kwasfan fayiloli</string>
+    <string name="brink_ui_allow_automatic_archive_to_include_episodes_you_li_79c5e1" formatted="false">Bada tarihin atomatik don haɗa abubuwan da kuke so</string>
+    <string name="brink_ui_allow_background_download_rules_27ad66" formatted="false">Bada dokokin zazzage bayanan baya</string>
+    <string name="brink_ui_already_use_brink_restore_your_library_bfdea5" formatted="false">An riga an yi amfani da shi Brink? Maida ɗakin karatu</string>
+    <string name="brink_ui_also_reset_custom_episode_list_settings_when_chang_0f5c93" formatted="false">Hakanan sake saita saitunan jeri na al\'ada lokacin canza tsoho</string>
+    <string name="brink_ui_always_show_up_next_in_dark_colours_71c0c5" formatted="false">Koyaushe nuna Up na gaba a cikin launuka masu duhu</string>
+    <string name="brink_ui_an_empty_selection_includes_all_followed_shows_a78cf0" formatted="false">Zaɓin fanko ya haɗa da duk nunin da ke biyo baya.</string>
+    <string name="brink_ui_an_optional_reminder_on_this_phone_delivery_may_be_66643c" formatted="false">Tunatarwa na zaɓi akan wannan wayar; ana iya jinkirta bayarwa ta Android sarrafa baturi.</string>
+    <string name="brink_ui_any_folder_2d5692" formatted="false">Duk wani babban fayil</string>
+    <string name="brink_ui_app_0d04bf" formatted="false">App</string>
+    <string name="brink_ui_app_icon_56244b" formatted="false">Ikon app</string>
+    <string name="brink_ui_app_language_b8352b" formatted="false">Harshen app</string>
+    <string name="brink_ui_app_version_device_settings_and_recent_app_log_no__9be322" formatted="false">Sigar app, na\'ura, saituna da log ɗin ƙa\'idar kwanan nan. Babu kwasfan fayiloli ko tarihin saurare.</string>
+    <string name="brink_ui_appearance_3907fa" formatted="false">Bayyanar</string>
+    <string name="brink_ui_applied_to_podcasts_without_custom_settings_a9f945" formatted="false">Aiwatar da kwasfan fayiloli ba tare da saitunan al\'ada ba</string>
+    <string name="brink_ui_applies_to_automatic_downloads_0d13d8" formatted="false">Ya shafi zazzagewar atomatik</string>
+    <string name="brink_ui_applies_to_new_manual_downloads_c52c5c" formatted="false">Ya shafi sabbin zazzagewar hannu</string>
+    <string name="brink_ui_applies_to_the_media_notification_lock_screen_and__13b56c" formatted="false">Ya shafi sanarwar mai jarida, allon kulle da Android Auto.</string>
+    <string name="brink_ui_apply_31e392" formatted="false">Aiwatar</string>
+    <string name="brink_ui_apply_changes_to_f76a83" formatted="false">Aiwatar da canje-canje zuwa</string>
+    <string name="brink_ui_apply_to_existing_podcasts_2d6c96" formatted="false">Aiwatar zuwa fayilolin da ke akwai</string>
+    <string name="brink_ui_archive_534112" formatted="false">Ajiye…</string>
+    <string name="brink_ui_archive_66f480" formatted="false">Taskoki</string>
+    <string name="brink_ui_archive_all_played_episodes_133e87" formatted="false">Ajiye duk abubuwan da aka kunna…</string>
+    <string name="brink_ui_archive_and_retention_6dda01" formatted="false">Ajiye da riƙewa</string>
+    <string name="brink_ui_archive_episode_c9b729" formatted="false">Taskar labarin?</string>
+    <string name="brink_ui_archive_hides_episodes_and_removes_offline_copies__77b5d2" formatted="false">Ajiye yana ɓoye ɓangarori kuma yana cire kwafin layi. Tarihin saurare da adana lokutan zama.</string>
+    <string name="brink_ui_archive_inactive_episodes_0140ff" formatted="false">Ajiye abubuwan da ba su aiki ba</string>
+    <string name="brink_ui_archive_played_episodes_1f3ea4" formatted="false">An kunna shirye-shiryen adana kayan tarihi</string>
+    <string name="brink_ui_archived_episodes_are_hidden_from_your_feed_offlin_885886" formatted="false">Abubuwan da aka adana suna ɓoye daga abincinku. Ana cire kwafi na kan layi da shigarwar layin da ke jiran; tarihin saurare, abubuwan so da alamomin sun kasance suna ajiyewa.</string>
+    <string name="brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36" formatted="false">Ajiye shirin wasan da kunna na gaba</string>
+    <string name="brink_ui_arrange_custom_order_33e74c" formatted="false">Shirya oda na al\'ada…</string>
+    <string name="brink_ui_artwork_and_playback_controls_c3c698" formatted="false">Ayyukan zane-zane da sarrafa sake kunnawa</string>
+    <string name="brink_ui_artwork_on_lock_screen_4a1f38" formatted="false">Aikin zane akan allon kulle</string>
+    <string name="brink_ui_ask_before_playing_an_episode_that_isn_t_downloade_905153" formatted="false">Tambayi kafin kunna shirin da ba a sauke shi ba</string>
+    <string name="brink_ui_audio_and_video_clips_are_made_on_this_phone_and_c_afe4e3" formatted="false">Ana yin sauti da shirye-shiryen bidiyo akan wannan wayar kuma suna iya ɗaukar ɗan lokaci don shirye-shiryen yawo.</string>
+    <string name="brink_ui_audio_effects_6f8bfb" formatted="false">Tasirin sauti</string>
+    <string name="brink_ui_audio_fades_gently_during_the_final_five_seconds_95697e" formatted="false">Sautin yana dushewa a hankali a cikin daƙiƙa biyar na ƙarshe.</string>
+    <string name="brink_ui_auto_add_limit_a89df5" formatted="false">Iyakar ƙara ta atomatik</string>
+    <string name="brink_ui_auto_archive_eca6b8" formatted="false">Taskar atomatik</string>
+    <string name="brink_ui_auto_download_7bfee2" formatted="false">Zazzagewar atomatik</string>
+    <string name="brink_ui_automatic_archive_keeps_the_current_episode_up_nex_7d4471" formatted="false">Rumbun adana bayanai ta atomatik yana adana jigon na yanzu, Sama gaba da alamun shafi. Abubuwan da aka dawo ana kiyaye su daga iyakacin aukuwa.</string>
+    <string name="brink_ui_automatic_backups_use_an_unmetered_connection_46cc88" formatted="false">Ajiyayyen atomatik yana amfani da haɗin da ba a miƙewa ba</string>
+    <string name="brink_ui_automatic_backups_will_stop_your_existing_cloud_ba_49c787" formatted="false">Ajiyayyen atomatik zai tsaya. Za a adana ma\'ajin ku na girgije da ɗakin karatu na gida.</string>
+    <string name="brink_ui_automatic_download_limit_per_show_1c884b" formatted="false">Iyakar saukewa ta atomatik kowane nuni</string>
+    <string name="brink_ui_automatic_downloads_349326" formatted="false">Zazzagewa ta atomatik</string>
+    <string name="brink_ui_automatic_downloads_on_wi_fi_only_459215" formatted="false">Zazzagewar atomatik akan Wi-Fi kawai</string>
+    <string name="brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff" formatted="false">Ajiyayyen Driver atomatik zai tsaya akan wannan wayar. Laburaren ku anan da ajiyar ku a Google Drive ana adana su.</string>
+    <string name="brink_ui_automatic_playlist_downloads_104f19" formatted="false">Zazzagewar lissafin waƙa ta atomatik</string>
+    <string name="brink_ui_automatic_queue_settings_could_not_load_ebc001" formatted="false">Saitunan layi na atomatik sun kasa lodawa.</string>
+    <string name="brink_ui_automatic_rules_keep_the_current_episode_up_next_a_87f47b" formatted="false">Dokoki ta atomatik suna kiyaye abin da ke faruwa na yanzu, Na gaba da alamun shafi. Ana adana abubuwan da ake so sai dai idan an kunna su a sama. Cire ajiya yana dawo da gani ba tare da sake saukewa ba.</string>
+    <string name="brink_ui_automatic_up_next_2f8376" formatted="false">Atomatik Up na gaba</string>
+    <string name="brink_ui_automatic_up_next_podcasts_391609" formatted="false">Kwasfan fayiloli ta atomatik Up na gaba</string>
+    <string name="brink_ui_automatic_work_waits_for_adequate_battery_and_stor_8621b0" formatted="false">Aiki na atomatik yana jiran isasshen baturi da ajiya. Android na iya jinkirta shi. Cache mai yawo na ɗan lokaci ne; yi amfani da Zazzagewa don adana kwafin layi.</string>
+    <string name="brink_ui_automatically_follow_a_podcast_when_you_play_one_o_7c2ef5" formatted="false">Bi podcast ta atomatik lokacin da kuke kunna ɗayan shirye-shiryen sa</string>
+    <string name="brink_ui_autoplay_892aea" formatted="false">Yin wasa ta atomatik</string>
+    <string name="brink_ui_available_releases_from_shows_you_follow_b34b23" formatted="false">Akwai fitowar daga nunin da kuke bi.</string>
+    <string name="brink_ui_back_76900f" formatted="false">Baya</string>
+    <string name="brink_ui_back_to_player_190a8a" formatted="false">Komawa mai kunnawa</string>
+    <string name="brink_ui_back_to_playlists_4f2bb4" formatted="false">Komawa ga lissafin waƙa</string>
+    <string name="brink_ui_back_to_queue_history_a5c1dc" formatted="false">Komawa tarihin jerin gwano</string>
+    <string name="brink_ui_back_to_settings_dc9c60" formatted="false">Komawa zuwa saitunan</string>
+    <string name="brink_ui_back_to_settings_ea37ec" formatted="false">Komawa zuwa Saituna</string>
+    <string name="brink_ui_back_to_welcome_69855b" formatted="false">Komawa barka da zuwa</string>
+    <string name="brink_ui_back_up_automatically_83f381" formatted="false">Ajiye ta atomatik</string>
+    <string name="brink_ui_back_up_now_02a284" formatted="false">Ajiye yanzu</string>
+    <string name="brink_ui_badges_185d8e" formatted="false">Baji</string>
+    <string name="brink_ui_bedtime_57f8d3" formatted="false">Lokacin kwanciya barci</string>
+    <string name="brink_ui_bedtime_controls_are_unavailable_while_your_librar_914b0a" formatted="false">Babu ikon sarrafa lokacin kwanciya yayin da ɗakin karatu ke lodawa ko yana dawowa.</string>
+    <string name="brink_ui_bookmark_confirmation_sound_5597fd" formatted="false">Sautin tabbatar da alamar shafi</string>
+    <string name="brink_ui_bookmark_note_cefaf2" formatted="false">Alamar alamar shafi</string>
+    <string name="brink_ui_bookmarks_96316f" formatted="false">Alamomi</string>
+    <string name="brink_ui_brink_downloads_each_saved_episode_again_into_the__737ec5" formatted="false">Brink yana sake zazzage kowane jigon da aka ajiye zuwa sabon wurin kuma yana cire tsohon kwafin. Shirye-shiryen suna gudana har sai sabon kwafin su ya ƙare.</string>
+    <string name="brink_ui_brink_for_android_ea6d21" formatted="false">Brink na Android</string>
+    <string name="brink_ui_brink_has_no_accounts_ads_analytics_or_tracking_yo_1a400a" formatted="false">Brink bashi da asusu, talla, nazari ko bin diddigi. Laburaren ku, tarihin saurare da ƙididdiga sun tsaya akan wannan wayar;</string>
+    <string name="brink_ui_brink_stays_black_white_and_grey_artwork_supplies__fd535f" formatted="false">Brink ya zauna baki, fari da launin toka; zane-zane yana ba da launi.</string>
+    <string name="brink_ui_brink_website_80e4fa" formatted="false">Brink.</string>
+    <string name="brink_ui_cache_whole_episode_while_streaming_83f828" formatted="false">Cache gabaɗayan shirin yayin yawo</string>
+    <string name="brink_ui_cancel_19766e" formatted="false">Soke</string>
+    <string name="brink_ui_cancel_episode_43d785" formatted="false">Soke labarin</string>
+    <string name="brink_ui_caption_optional_a56653" formatted="false">Magana (na zaɓi)</string>
+    <string name="brink_ui_card_and_video_format_a46170" formatted="false">Kati da tsarin bidiyo</string>
+    <string name="brink_ui_card_qr_or_clip_b12b4f" formatted="false">Katin, QR ko clip</string>
+    <string name="brink_ui_change_timer_0a3f68" formatted="false">Canja mai ƙidayar lokaci</string>
+    <string name="brink_ui_changes_apply_to_this_podcast_7930c8" formatted="false">Canje-canje sun shafi wannan kwasfan fayiloli</string>
+    <string name="brink_ui_chapters_983137" formatted="false">Babi</string>
+    <string name="brink_ui_check_for_new_episodes_for_alerts_automatic_up_nex_e14414" formatted="false">Bincika sabbin shirye-shirye don faɗakarwa, Na gaba ta atomatik da zazzagewa. Bude nunin yana sabunta shi koyaushe.</string>
+    <string name="brink_ui_choose_a_brink_android_backup_895a4e" formatted="false">Zaɓi madadin Brink Android.</string>
+    <string name="brink_ui_choose_a_collection_from_library_ff305d" formatted="false">Zaɓi tarin daga Laburare.</string>
+    <string name="brink_ui_choose_a_new_duration_or_ending_5c0d38" formatted="false">Zaɓi sabon tsawon lokaci ko ƙarewa</string>
+    <string name="brink_ui_choose_a_preset_or_set_a_custom_countdown_2cf2b8" formatted="false">Zaɓi saiti ko saita ƙidayar al\'ada.</string>
+    <string name="brink_ui_choose_folder_3db741" formatted="false">Zaɓi babban fayil</string>
+    <string name="brink_ui_choose_how_bedtime_starts_again_5167d2" formatted="false">Zaɓi yadda Lokacin Kwanciya ke farawa kuma.</string>
+    <string name="brink_ui_choose_how_far_the_player_jumps_backward_and_forwa_c468f5" formatted="false">Zaɓi nisan mai kunnawa yana tsalle baya da gaba.</string>
+    <string name="brink_ui_choose_intervals_for_this_podcast_1b5d96" formatted="false">Zaɓi tazara don wannan kwasfan fayiloli</string>
+    <string name="brink_ui_choose_opml_file_086551" formatted="false">Zaɓi fayil OPML.</string>
+    <string name="brink_ui_choose_podcasts_40f9d3" formatted="false">Zaɓi kwasfan fayiloli</string>
+    <string name="brink_ui_choose_shortcuts_and_their_order_others_stay_under_b336ca" formatted="false">Zaɓi gajerun hanyoyi da odar su. Wasu suna zama a ƙarƙashin Ƙari.</string>
+    <string name="brink_ui_choose_shows_0e0376" formatted="false">Zaɓi nuni</string>
+    <string name="brink_ui_choose_shows_from_their_show_settings_existing_dow_988f96" formatted="false">Zaɓi nuni daga saitunan nunin su. Ana adana abubuwan zazzagewa na yanzu lokacin da wannan iyaka ya canza.</string>
+    <string name="brink_ui_choose_the_main_row_button_and_the_first_queue_swi_363b16" formatted="false">Zaɓi babban maɓallin jeri da zazzage layin farko. Bayyanannun Wasa da ayyukan layi suna saura cikin Ƙari.</string>
+    <string name="brink_ui_choose_the_new_episode_sound_and_vibration_in_andr_9e1b5a" formatted="false">Zaɓi sabon sautin sauti da rawar jiki a cikin saitunan Android.</string>
+    <string name="brink_ui_choose_topics_to_personalize_discovery_6393b7" formatted="false">Zaɓi batutuwa don keɓance ganowa</string>
+    <string name="brink_ui_choose_up_to_100_podcasts_recipients_can_import_th_098756" formatted="false">Zaɓi kwasfan fayiloli har 100. Masu karɓa za su iya shigo da wannan fayil OPML; ya ƙunshi hanyoyin ciyarwa kuma babu tarihin saurare.</string>
+    <string name="brink_ui_choose_up_to_three_buttons_on_new_episode_notifica_2bfb0d" formatted="false">Zaɓi maɓallai har zuwa uku akan sabbin sanarwa na labari.</string>
+    <string name="brink_ui_choose_where_future_releases_from_this_podcast_app_12ec2e" formatted="false">Zaɓi inda za a fito daga wannan kwasfan ɗin nan gaba.</string>
+    <string name="brink_ui_choose_which_smart_playlists_include_episodes_from_30722d" formatted="false">Zaɓi waɗanne jerin waƙa masu wayo suka haɗa da sassa daga wannan nunin.</string>
+    <string name="brink_ui_clean_up_played_automatic_downloads_f20b74" formatted="false">Share abubuwan da aka kunna ta atomatik</string>
+    <string name="brink_ui_clear_83b12c" formatted="false">Share</string>
+    <string name="brink_ui_clear_all_29a390" formatted="false">Share duk</string>
+    <string name="brink_ui_clear_artwork_cache_6b5bf3" formatted="false">Share cache na zane-zane</string>
+    <string name="brink_ui_clear_bookmark_search_027deb" formatted="false">Share alamar shafi</string>
+    <string name="brink_ui_clear_history_496121" formatted="false">Share tarihi</string>
+    <string name="brink_ui_clear_queue_history_1702de" formatted="false">Share tarihin jerin gwano</string>
+    <string name="brink_ui_clear_queue_history_dc8880" formatted="false">Share tarihin jerin gwano?</string>
+    <string name="brink_ui_clear_recent_searches_7c4fe3" formatted="false">Share binciken kwanan nan?</string>
+    <string name="brink_ui_clear_search_3b7ea5" formatted="false">Share bincike</string>
+    <string name="brink_ui_clear_streaming_cache_21235b" formatted="false">Share cache mai yawo</string>
+    <string name="brink_ui_clear_transcript_search_7e52f8" formatted="false">Share binciken kwafi</string>
+    <string name="brink_ui_clear_up_next_c7598e" formatted="false">Share Na Gaba</string>
+    <string name="brink_ui_clear_up_next_d4dec0" formatted="false">Share Na Gaba?</string>
+    <string name="brink_ui_close_bookmarks_da0800" formatted="false">Rufe alamomin</string>
+    <string name="brink_ui_close_player_df6a15" formatted="false">Kusa da mai kunnawa</string>
+    <string name="brink_ui_close_search_55656b" formatted="false">Rufe bincike</string>
+    <string name="brink_ui_close_selection_737c4e" formatted="false">Rufe zaɓi</string>
+    <string name="brink_ui_close_show_bookmarks_0b3051" formatted="false">Rufe alamun nuni</string>
+    <string name="brink_ui_colour_3a9dfa" formatted="false">Launi</string>
+    <string name="brink_ui_compact_player_widget_e7253b" formatted="false">Karamin widget din mai kunnawa</string>
+    <string name="brink_ui_connect_google_drive_4406cf" formatted="false">Haɗa Google Drive</string>
+    <string name="brink_ui_continue_31fbef" formatted="false">Ci gaba</string>
+    <string name="brink_ui_continue_listening_7d9d58" formatted="false">Ci gaba da sauraro</string>
+    <string name="brink_ui_continue_your_current_episode_203667" formatted="false">Ci gaba da shirin ku na yanzu</string>
+    <string name="brink_ui_continuous_playback_75efaf" formatted="false">Ci gaba da sake kunnawa</string>
+    <string name="brink_ui_create_475949" formatted="false">Ƙirƙiri</string>
+    <string name="brink_ui_create_a_folder_in_library_first_215743" formatted="false">Ƙirƙiri babban fayil a cikin Laburare da farko.</string>
+    <string name="brink_ui_create_a_manual_playlist_in_library_first_868dda" formatted="false">Ƙirƙiri lissafin waƙa na hannu a cikin Laburare da farko.</string>
+    <string name="brink_ui_create_and_add_1f0cce" formatted="false">Ƙirƙiri kuma ƙara</string>
+    <string name="brink_ui_create_clip_6cc23f" formatted="false">Ƙirƙiri shirin bidiyo</string>
+    <string name="brink_ui_current_chapter_50309f" formatted="false">Babi na yanzu</string>
+    <string name="brink_ui_current_episode_5e9ebc" formatted="false">Labarin na yanzu</string>
+    <string name="brink_ui_current_timer_9f9a34" formatted="false">Mai ƙidayar lokaci na yanzu</string>
+    <string name="brink_ui_custom_media_actions_179a2c" formatted="false">Ayyukan kafofin watsa labarai na al\'ada</string>
+    <string name="brink_ui_custom_order_8c750b" formatted="false">oda na al\'ada</string>
+    <string name="brink_ui_custom_playback_9b4675" formatted="false">sake kunnawa na al\'ada</string>
+    <string name="brink_ui_custom_skip_intervals_4117e2" formatted="false">Tsakanin tsallake-tsallake na al\'ada</string>
+    <string name="brink_ui_daily_listening_reminder_30166c" formatted="false">Tunasarwar sauraren yau da kullun</string>
+    <string name="brink_ui_daily_when_android_allows_background_work_fb0f48" formatted="false">Kimanin mintuna 15 bayan canje-canje, da kullun, lokacin da Android ke ba da damar aikin bango</string>
+    <string name="brink_ui_dark_up_next_f0c399" formatted="false">Dark Up Next</string>
+    <string name="brink_ui_data_usage_437c5e" formatted="false">Amfanin bayanai</string>
+    <string name="brink_ui_delete_downloads_by_listening_status_928d42" formatted="false">Share abubuwan zazzagewa ta halin sauraro</string>
+    <string name="brink_ui_delete_downloads_that_are_96e012" formatted="false">Share abubuwan da aka saukar da su</string>
+    <string name="brink_ui_delete_e2d0a5" formatted="false">Share</string>
+    <string name="brink_ui_delete_files_after_playing_08581d" formatted="false">Share fayiloli bayan kunnawa</string>
+    <string name="brink_ui_delete_folder_39f35f" formatted="false">Share babban fayil</string>
+    <string name="brink_ui_delete_this_file_ee4e10" formatted="false">Share wannan fayil?</string>
+    <string name="brink_ui_device_language_1dd661" formatted="false">Harshen na\'ura</string>
+    <string name="brink_ui_disconnect_acfc5b" formatted="false">Cire haɗin</string>
+    <string name="brink_ui_disconnect_google_drive_23dbd7" formatted="false">Cire haɗin kai Google Drive</string>
+    <string name="brink_ui_disconnect_google_drive_ec2573" formatted="false">Cire haɗin Google Drive?</string>
+    <string name="brink_ui_discover_and_search_region_7c735e" formatted="false">Nemo kuma bincika yanki</string>
+    <string name="brink_ui_display_34e108" formatted="false">Nunawa</string>
+    <string name="brink_ui_done_11a676" formatted="false">Anyi</string>
+    <string name="brink_ui_download_all_0e1635" formatted="false">Zazzage duka…</string>
+    <string name="brink_ui_download_d6eafe" formatted="false">Zazzagewa</string>
+    <string name="brink_ui_download_latest_episode_when_following_d07cf2" formatted="false">Zazzage sabon labari lokacin da kuke bi</string>
+    <string name="brink_ui_download_limit_d9bd35" formatted="false">Iyakar saukewa</string>
+    <string name="brink_ui_download_new_episodes_648c76" formatted="false">Zazzage sabbin abubuwa</string>
+    <string name="brink_ui_download_now_allow_mobile_data_9cfc8a" formatted="false">Zazzagewa yanzu · ba da izinin bayanan wayar hannu</string>
+    <string name="brink_ui_download_playlists_automatically_1f4e1b" formatted="false">Zazzage lissafin waƙa ta atomatik</string>
+    <string name="brink_ui_download_podcast_and_episode_artwork_again_329756" formatted="false">Zazzage kwasfan fayiloli da aikin zane-zane</string>
+    <string name="brink_ui_download_up_next_automatically_dc62a6" formatted="false">Zazzage Up na gaba ta atomatik</string>
+    <string name="brink_ui_download_up_next_ba42ff" formatted="false">Zazzage Sama Na Gaba</string>
+    <string name="brink_ui_download_when_following_89693a" formatted="false">Zazzage lokacin da ake bi</string>
+    <string name="brink_ui_downloads_d5fdc1" formatted="false">Zazzagewa</string>
+    <string name="brink_ui_downloads_on_mobile_data_4fc46f" formatted="false">Zazzagewa akan bayanan wayar hannu</string>
+    <string name="brink_ui_downloads_shortcut_2ad5eb" formatted="false">gajeriyar hanyar saukewa</string>
+    <string name="brink_ui_duration_4fc52a" formatted="false">Tsawon lokaci</string>
+    <string name="brink_ui_duration_orders_account_for_time_already_listened_ba1a95" formatted="false">Tsawon lokacin oda asusun don lokaci an riga an saurare shi.</string>
+    <string name="brink_ui_edit_name_308b88" formatted="false">Gyara suna</string>
+    <string name="brink_ui_end_playback_021b5d" formatted="false">Ƙarshen sake kunnawa</string>
+    <string name="brink_ui_episode_actions_5fdaa4" formatted="false">Ayyukan Episode</string>
+    <string name="brink_ui_episode_chapter_endings_c43780" formatted="false">Episode &amp; karshen babi</string>
+    <string name="brink_ui_episode_details_8476bd" formatted="false">Cikakken bayani</string>
+    <string name="brink_ui_episode_limit_a8e22c" formatted="false">Iyakar Episode</string>
+    <string name="brink_ui_episode_link_e94fca" formatted="false">mahada episode</string>
+    <string name="brink_ui_episode_lists_ebb746" formatted="false">Jerin abubuwan</string>
+    <string name="brink_ui_episode_notes_8ef7ac" formatted="false">Bayanan kula</string>
+    <string name="brink_ui_episode_notes_could_not_load_your_saved_library_is_f8e6d2" formatted="false">Bayanan kula ba zai iya lodawa ba. Laburaren da aka adana ba ya canzawa.</string>
+    <string name="brink_ui_episode_row_button_a28a06" formatted="false">Maɓallin jere na Episode</string>
+    <string name="brink_ui_episode_unavailable_76c9fe" formatted="false">Babu shirin</string>
+    <string name="brink_ui_episode_unavailable_in_this_library_your_timestamp_adbfbf" formatted="false">Babu shirin a cikin wannan ɗakin karatu. Ana adana tambarin lokaci da bayanin kula.</string>
+    <string name="brink_ui_episodes_83f972" formatted="false">Fitowa</string>
+    <string name="brink_ui_episodes_from_all_podcasts_415fef" formatted="false">Fitowa daga duk kwasfan fayiloli</string>
+    <string name="brink_ui_episodes_update_automatically_as_your_library_chan_4a8d2c" formatted="false">Sabuntawa ta atomatik yayin da ɗakin karatu ya canza.</string>
+    <string name="brink_ui_expand_the_player_when_you_choose_an_episode_6c1142" formatted="false">Fadada mai kunnawa lokacin da kuka zaɓi wani shiri</string>
+    <string name="brink_ui_export_and_backup_7979b1" formatted="false">Fitarwa da madadin</string>
+    <string name="brink_ui_export_backup_file_41bb93" formatted="false">Fitar da fayil ɗin madadin</string>
+    <string name="brink_ui_feedback_aac77d" formatted="false">Jawabin</string>
+    <string name="brink_ui_feel_selections_playback_and_saved_moments_d63f74" formatted="false">Jin zaɓuɓɓuka, sake kunnawa da adana lokacin</string>
+    <string name="brink_ui_file_check_78d6ed" formatted="false">Duba fayil</string>
+    <string name="brink_ui_find_a_followed_podcast_43f99d" formatted="false">Nemo podcast mai biyo baya</string>
+    <string name="brink_ui_find_completed_files_and_restore_offline_links_f67e29" formatted="false">Nemo fayilolin da aka kammala kuma dawo da hanyoyin haɗin kan layi</string>
+    <string name="brink_ui_find_in_transcript_8e56ce" formatted="false">Nemo a cikin rubutun</string>
+    <string name="brink_ui_find_podcasts_6701cc" formatted="false">Nemo kwasfan fayiloli</string>
+    <string name="brink_ui_finds_completed_podcast_files_and_restores_their_o_b50647" formatted="false">Nemo fayilolin podcast da aka kammala kuma suna dawo da hanyoyin haɗin yanar gizon su. Ana adana sauti akan wannan na\'urar; babu abin da aka sauke ko share.</string>
+    <string name="brink_ui_finish_this_episode_and_play_the_next_one_in_up_ne_cbb84c" formatted="false">Kammala wannan shirin kuma kunna na gaba a cikin Up Next</string>
+    <string name="brink_ui_fix_downloads_81b6c2" formatted="false">Gyara abubuwan zazzagewa</string>
+    <string name="brink_ui_folder_name_14d34e" formatted="false">Sunan babban fayil</string>
+    <string name="brink_ui_folders_c4d6bb" formatted="false">Jakunkuna</string>
+    <string name="brink_ui_follow_641d1e" formatted="false">Bi</string>
+    <string name="brink_ui_follow_a_podcast_to_see_its_releases_in_your_inbox_db4cec" formatted="false">Bi kwasfan fayiloli don ganin fitowar sa a cikin Akwatin saƙon saƙo naka.</string>
+    <string name="brink_ui_follow_a_show_to_add_it_to_this_folder_9da620" formatted="false">Bi nuni don ƙara shi zuwa wannan babban fayil ɗin.</string>
+    <string name="brink_ui_follow_an_rss_feed_2c49dc" formatted="false">Bi abinci RSS.</string>
+    <string name="brink_ui_follow_every_podcast_in_an_exported_subscription_f_9c4a14" formatted="false">Bi kowane kwasfan fayiloli a cikin fayil ɗin biyan kuɗi da aka fitar</string>
+    <string name="brink_ui_follow_playback_3c732b" formatted="false">Bi sake kunnawa</string>
+    <string name="brink_ui_follow_shows_you_play_9e9079" formatted="false">Bi nunin kuna wasa</string>
+    <string name="brink_ui_followed_shows_likes_up_next_playlists_bookmarks_l_d05fb3" formatted="false">Nunawa masu biyo baya, abubuwan so, Na gaba, lissafin waƙa, alamun shafi, ci gaban sauraro, bayanin martaba, da abubuwan da ake so. Zazzagewar sauti da fayilolin mai jiwuwa da aka shigo da su suna tsayawa akan wayarka. Ajiyayyen bayanan app ne masu zaman kansu a cikin Google Drive; ba sa daidaitawa tare da iCloud ko haɗa canje-canje tsakanin na\'urori.</string>
+    <string name="brink_ui_following_344b42" formatted="false">Masu bi</string>
+    <string name="brink_ui_get_an_alert_when_this_show_releases_an_episode_df6f8d" formatted="false">Samun faɗakarwa lokacin da wannan nunin ya fito da wani shiri</string>
+    <string name="brink_ui_go_to_show_7a36ae" formatted="false">Jeka don nunawa</string>
+    <string name="brink_ui_google_drive_backups_and_portable_recovery_files_58f148" formatted="false">Google Drive wariyar ajiya da fayilolin dawo da šaukuwa</string>
+    <string name="brink_ui_group_episodes_8c107f" formatted="false">Shirye-shiryen rukuni</string>
+    <string name="brink_ui_group_unfiled_shows_that_share_a_category_nothing__cb7fe9" formatted="false">Ƙungiya da ba a shigar da su ba yana nuna wanda ke raba nau\'i. Babu wani abu da zai canza sai kun ƙirƙiri babban fayil.</string>
+    <string name="brink_ui_guides_and_contact_details_4d5b94" formatted="false">Jagora da bayanan tuntuɓar juna</string>
+    <string name="brink_ui_haptic_feedback_153d8b" formatted="false">Ra\'ayin Haptic</string>
+    <string name="brink_ui_having_trouble_446322" formatted="false">Kuna da matsala?</string>
+    <string name="brink_ui_headphone_controls_47293c" formatted="false">Ikon kunnen kunne</string>
+    <string name="brink_ui_help_b79cac" formatted="false">Taimako</string>
+    <string name="brink_ui_help_on_the_web_4b56e1" formatted="false">Taimako akan yanar gizo</string>
+    <string name="brink_ui_hide_notification_when_paused_cd33a3" formatted="false">Ɓoye sanarwar lokacin da aka dakatar</string>
+    <string name="brink_ui_hide_selected_episodes_remove_their_offline_copies_c668e2" formatted="false">Ɓoye zaɓaɓɓun labaran, cire kwafin su na layi sannan a cire su daga Sama na gaba. Ana adana abin da ke faruwa a yanzu. Abubuwan so, alamun shafi da tarihin sauraro suna kasancewa a ajiye su. Cire ajiya ba ya sake saukewa.</string>
+    <string name="brink_ui_hide_this_episode_and_remove_its_download_and_pend_eb1d1d" formatted="false">Ɓoye wannan ɓangaren kuma cire zazzagewar sa da shigarwar Up na gaba. Matsayin sauraro, abubuwan so da alamun shafi suna kasancewa a ajiye su. Ana adana abin da ke faruwa a yanzu.</string>
+    <string name="brink_ui_hide_this_episode_remove_its_offline_copy_and_remo_c9622d" formatted="false">Ɓoye wannan jigon, cire kwafin sa na layi kuma cire shi daga Sama na gaba. Ana adana abin da ke faruwa a yanzu. Abubuwan so, alamun shafi da tarihin sauraro suna kasancewa a ajiye su.</string>
+    <string name="brink_ui_history_0e7696" formatted="false">Tarihi</string>
+    <string name="brink_ui_home_3a7869" formatted="false">Gida</string>
+    <string name="brink_ui_home_screen_fd0aed" formatted="false">Fuskar allo</string>
+    <string name="brink_ui_how_brink_handles_your_information_7727f9" formatted="false">Yadda Brink ke sarrafa bayanan ku</string>
+    <string name="brink_ui_https_ab04e2" formatted="false">https://…</string>
+    <string name="brink_ui_import_2cff9b" formatted="false">Shigo da</string>
+    <string name="brink_ui_import_audio_77fd62" formatted="false">Shigo da sauti</string>
+    <string name="brink_ui_import_from_another_app_1dbbc8" formatted="false">Shigo daga wani app</string>
+    <string name="brink_ui_import_opml_file_379300" formatted="false">Shigo OPML fayil</string>
+    <string name="brink_ui_import_opml_from_a_link_460b05" formatted="false">Shigo OPML daga hanyar haɗi</string>
+    <string name="brink_ui_import_podcast_list_c8ef5c" formatted="false">Shigo da lissafin podcast</string>
+    <string name="brink_ui_import_podcasts_1449e5" formatted="false">Shigo kwasfan fayiloli</string>
+    <string name="brink_ui_in_progress_c1f88e" formatted="false">Ana kai</string>
+    <string name="brink_ui_include_archived_episodes_ae2bfb" formatted="false">Haɗa shirye-shiryen da aka adana</string>
+    <string name="brink_ui_include_archived_episodes_in_each_show_s_episodes__6b8d7b" formatted="false">Haɗa shirye-shiryen da aka adana a cikin kowane jerin abubuwan nunin ta tsohuwa</string>
+    <string name="brink_ui_include_liked_episodes_b4c1bc" formatted="false">Haɗa shirye-shiryen da ake so</string>
+    <string name="brink_ui_include_played_episodes_when_browsing_a_show_s_epi_41ecd9" formatted="false">Haɗa shirye-shiryen da aka buga lokacin yin lilo a cikin shirye-shiryen nuni a cikin Android Auto ko Automotive</string>
+    <string name="brink_ui_inherit_the_default_sort_order_and_grouping_afcf58" formatted="false">Gaji tsarin tsari na tsoho da tarawa</string>
+    <string name="brink_ui_intelligent_playback_resumption_aa6f56" formatted="false">Ci gaba da sake kunnawa na hankali</string>
+    <string name="brink_ui_interests_756aae" formatted="false">Abubuwan sha\'awa</string>
+    <string name="brink_ui_intro_outro_resume_a4226b" formatted="false">Gabatarwa, waje &amp; ci gaba</string>
+    <string name="brink_ui_keep_a_copy_of_the_current_episode_and_up_next_as__bf7090" formatted="false">Ajiye kwafin shirin na yanzu da na gaba a matsayin lissafin waƙa. Up Next kanta baya canzawa.</string>
+    <string name="brink_ui_keep_a_file_copy_8a705d" formatted="false">Ajiye kwafin fayil</string>
+    <string name="brink_ui_keep_latest_episodes_b7ae15" formatted="false">Ci gaba da sabbin shirye-shirye</string>
+    <string name="brink_ui_keep_screen_awake_4a6be3" formatted="false">Ajiye allo a farke</string>
+    <string name="brink_ui_keep_this_episode_s_listening_position_d8fd5c" formatted="false">Ci gaba da sauraron wannan jigon</string>
+    <string name="brink_ui_keep_this_moment_648c95" formatted="false">Rike wannan lokacin</string>
+    <string name="brink_ui_keep_your_library_with_you_ffffe8" formatted="false">Ajiye ɗakin karatu tare da ku</string>
+    <string name="brink_ui_last_30_days_f8f03f" formatted="false">Kwanaki 30 na ƙarshe</string>
+    <string name="brink_ui_last_successful_backup_60d18c" formatted="false">Ajiyayyen nasara na ƙarshe</string>
+    <string name="brink_ui_layout_a51190" formatted="false">Tsarin tsari</string>
+    <string name="brink_ui_leave_a_review_on_google_play_7e8ce4" formatted="false">Bar bita akan Google Play</string>
+    <string name="brink_ui_let_someone_scan_this_episode_6ffb83" formatted="false">Bari wani ya duba wannan labarin</string>
+    <string name="brink_ui_library_backup_3bc589" formatted="false">Ajiyayyen Laburare</string>
+    <string name="brink_ui_library_dc20b3" formatted="false">Laburare</string>
+    <string name="brink_ui_licences_and_notices_for_open_source_software_incl_88d6da" formatted="false">Lasisi da sanarwa don buɗaɗɗen software wanda aka haɗa cikin Brink. Haɗe da fayilolin tushen suna samuwa a ƙasa.</string>
+    <string name="brink_ui_licenses_and_source_acknowledgements_86b787" formatted="false">Lasisi da yarda da tushe</string>
+    <string name="brink_ui_like_selected_2ca063" formatted="false">Kamar zaba</string>
+    <string name="brink_ui_liked_episodes_only_701b01" formatted="false">Abubuwan da ake so kawai</string>
+    <string name="brink_ui_limit_per_show_480ff0" formatted="false">Iyaka kowane nuni</string>
+    <string name="brink_ui_list_name_6c1247" formatted="false">Jerin suna</string>
+    <string name="brink_ui_listen_to_a_few_episodes_and_your_top_shows_will_a_97d1bf" formatted="false">Saurari ƴan shirye-shirye kuma manyan shirye-shiryenku za su bayyana a nan.</string>
+    <string name="brink_ui_listened_320591" formatted="false">An saurare</string>
+    <string name="brink_ui_listening_reminder_time_c8ab44" formatted="false">Lokacin tunatarwa</string>
+    <string name="brink_ui_listening_time_includes_this_phone_s_listening_his_fc4b25" formatted="false">Lokacin saurare ya haɗa da tarihin sauraron wannan wayar. Ana ƙidaya lokacin da aka adana daga lokacin da aka fara ƙididdiga. Ƙididdiga ba ɓangare na madadin ba.</string>
+    <string name="brink_ui_listening_totals_time_saved_and_your_yearly_recap__3854de" formatted="false">Jimlar sauraro, adana lokaci kuma sake maimaita karatun ku na shekara yana farawa daga sifili. Ana adana tarihin saurare.</string>
+    <string name="brink_ui_load_more_podcasts_1e4816" formatted="false">Loda ƙarin kwasfan fayiloli</string>
+    <string name="brink_ui_loading_chapters_487177" formatted="false">Ana loda surori…</string>
+    <string name="brink_ui_loading_publisher_transcript_f82755" formatted="false">Ana loda kwafin mawallafin…</string>
+    <string name="brink_ui_make_a_playlist_by_hand_or_use_rules_to_keep_one_u_f69dc7" formatted="false">Yi lissafin waƙa da hannu, ko amfani da dokoki don ci gaba da zamani.</string>
+    <string name="brink_ui_make_quiet_voices_easier_to_hear_a4672f" formatted="false">Sauƙaƙe sautunan murya don ji</string>
+    <string name="brink_ui_make_quieter_voices_easier_to_hear_8b3569" formatted="false">Sauƙaƙe sautunan murya don ji</string>
+    <string name="brink_ui_manage_downloads_db077d" formatted="false">Sarrafa abubuwan zazzagewa</string>
+    <string name="brink_ui_manual_cleanup_6121ee" formatted="false">Tsaftace da hannu</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_above_e1c00c" formatted="false">Zazzagewar da hannu tana amfani da saitin bayanan wayar hannu da ke sama</string>
+    <string name="brink_ui_manual_downloads_use_the_mobile_data_setting_in_st_c76763" formatted="false">Zazzagewar da hannu tana amfani da saitin bayanan wayar hannu a Ma\'ajiya &amp; amfani da bayanai</string>
+    <string name="brink_ui_mark_as_played_fcbed1" formatted="false">Yi alama kamar an kunna</string>
+    <string name="brink_ui_mark_played_ec3643" formatted="false">Mark ya buga</string>
+    <string name="brink_ui_mark_unplayed_03a2dc" formatted="false">Alama ba a buga ba</string>
+    <string name="brink_ui_max_minutes_b561b3" formatted="false">Matsakaicin mintuna</string>
+    <string name="brink_ui_media_action_order_8d5fb9" formatted="false">Odar aikin jarida</string>
+    <string name="brink_ui_min_minutes_e7bfeb" formatted="false">Mintina</string>
+    <string name="brink_ui_more_actions_f8d46c" formatted="false">Ƙarin ayyuka</string>
+    <string name="brink_ui_more_d47d7c" formatted="false">Kara</string>
+    <string name="brink_ui_more_room_for_episode_information_c51291" formatted="false">Ƙarin ɗaki don bayanin labarin</string>
+    <string name="brink_ui_most_podcast_apps_can_export_an_opml_file_listing__831d76" formatted="false">Yawancin aikace-aikacen podcast na iya fitar da fayil OPML da ke jera abubuwan nunin da kuke bi. Brink yana bin kowane nuni a cikinsa.</string>
+    <string name="brink_ui_move_6ecc3d" formatted="false">Matsar</string>
+    <string name="brink_ui_move_earlier_736612" formatted="false">Matsar da wuri</string>
+    <string name="brink_ui_move_existing_downloads_8db6d3" formatted="false">Matsar da abubuwan da ake zazzagewa</string>
+    <string name="brink_ui_move_later_d6e856" formatted="false">Matsar daga baya</string>
+    <string name="brink_ui_move_shows_up_or_down_new_shows_join_the_end_6917e7" formatted="false">Matsar yana nunawa sama ko ƙasa. Sabbin nunin nuni sun haɗa zuwa ƙarshe.</string>
+    <string name="brink_ui_moving_a_show_here_removes_it_from_its_previous_fo_02a1b7" formatted="false">Matsar da nuni a nan yana cire shi daga babban fayil ɗin da ya gabata.</string>
+    <string name="brink_ui_name_dcd1d5" formatted="false">Suna</string>
+    <string name="brink_ui_native_material_3_expressive_0_1_0_5b60bc" formatted="false">Abu na asali 3 Mai bayyanawa · 0.1.0</string>
+    <string name="brink_ui_new_episode_actions_3444c8" formatted="false">Sabbin ayyukan shirin</string>
+    <string name="brink_ui_new_episodes_de4d2c" formatted="false">Sabbin labarai</string>
+    <string name="brink_ui_new_folder_cf28f4" formatted="false">Sabuwar babban fayil</string>
+    <string name="brink_ui_new_playlist_b5db70" formatted="false">Sabon lissafin waƙa</string>
+    <string name="brink_ui_new_releases_136dfb" formatted="false">Sabbin sakewa</string>
+    <string name="brink_ui_newer_718c45" formatted="false">Sabuwa</string>
+    <string name="brink_ui_newly_imported_audio_joins_the_end_of_your_queue_d1f014" formatted="false">Sabbin sautin sauti da aka shigo da shi ya shiga ƙarshen jerin gwanon ku</string>
+    <string name="brink_ui_news_and_help_3aa1f2" formatted="false">Labarai da taimako</string>
+    <string name="brink_ui_next_button_415c1d" formatted="false">Maɓalli na gaba</string>
+    <string name="brink_ui_next_episode_a38c4e" formatted="false">Kashi na gaba</string>
+    <string name="brink_ui_no_chapters_provided_1d1580" formatted="false">Babu surori da aka bayar</string>
+    <string name="brink_ui_no_episodes_match_0af2cf" formatted="false">Babu shirye-shiryen da suka dace.</string>
+    <string name="brink_ui_no_matching_bookmarks_aaf651" formatted="false">Babu alamomin da suka dace</string>
+    <string name="brink_ui_no_matching_text_37256f" formatted="false">Babu rubutu da ya dace</string>
+    <string name="brink_ui_no_publisher_transcript_652bd2" formatted="false">Babu kwafin mawallafi</string>
+    <string name="brink_ui_no_queue_changes_saved_yet_e2e739" formatted="false">Ba a sami canjin layi da aka ajiye ba tukuna</string>
+    <string name="brink_ui_no_readable_transcript_7a8815" formatted="false">Babu kwafi mai karantawa</string>
+    <string name="brink_ui_no_results_a43619" formatted="false">Babu sakamako</string>
+    <string name="brink_ui_none_dc937b" formatted="false">Babu</string>
+    <string name="brink_ui_not_now_a0e63d" formatted="false">Ba yanzu</string>
+    <string name="brink_ui_nothing_here_yet_49abaf" formatted="false">Babu komai a nan tukuna</string>
+    <string name="brink_ui_notifications_788011" formatted="false">Sanarwa</string>
+    <string name="brink_ui_notifications_and_media_controls_775149" formatted="false">Sanarwa da sarrafa kafofin watsa labarai</string>
+    <string name="brink_ui_now_playing_0906bc" formatted="false">Yanzu wasa</string>
+    <string name="brink_ui_of_listening_a4d615" formatted="false">na sauraro</string>
+    <string name="brink_ui_off_keeps_downloads_of_episodes_you_liked_1068b8" formatted="false">Kashe yana adana abubuwan da kuke so</string>
+    <string name="brink_ui_offline_listening_5f59e9" formatted="false">Sauraron layi</string>
+    <string name="brink_ui_older_03281c" formatted="false">Tsoho</string>
+    <string name="brink_ui_online_results_unavailable_d85aa9" formatted="false">Babu sakamakon kan layi</string>
+    <string name="brink_ui_only_on_wi_fi_60e232" formatted="false">kawai a Wi-Fi</string>
+    <string name="brink_ui_only_removes_saved_snapshots_your_current_queue_st_7f6254" formatted="false">Yana cire hotuna da aka adana kawai; layin ku na yanzu yana tsayawa ba canzawa.</string>
+    <string name="brink_ui_only_while_charging_06587d" formatted="false">Kawai yayin caji</string>
+    <string name="brink_ui_open_episodes_saved_on_this_device_e5438c" formatted="false">Bude abubuwan da aka ajiye akan wannan na\'urar</string>
+    <string name="brink_ui_open_library_11e903" formatted="false">Bude Laburare</string>
+    <string name="brink_ui_open_player" formatted="false">Bude mai kunnawa</string>
+    <string name="brink_ui_open_player_when_playback_starts_ca2fcc" formatted="false">Buɗe mai kunnawa lokacin da aka fara sake kunnawa</string>
+    <string name="brink_ui_open_source_licenses_1a1b83" formatted="false">Bude lasisin tushe</string>
+    <string name="brink_ui_open_up_next_560237" formatted="false">Bude Na Gaba</string>
+    <string name="brink_ui_opening_episode_9aac60" formatted="false">Bude shirin…</string>
+    <string name="brink_ui_opens_at_this_moment_in_brink_2b17ab" formatted="false">Yana buɗewa a wannan lokacin a Brink</string>
+    <string name="brink_ui_optional_brink_has_no_servers_your_account_stays_o_b74825" formatted="false">Na zaɓi. Brink ba shi da sabobin: asusunku yana tsayawa akan wannan wayar, kuma madadin yana zuwa babban fayil na sirri ne kawai a cikin Drive ɗin ku.</string>
+    <string name="brink_ui_order_6be090" formatted="false">Oda</string>
+    <string name="brink_ui_paste_a_web_address_that_serves_an_opml_file_f97d07" formatted="false">Manna adireshin gidan yanar gizon da ke aiki da fayil OPML.</string>
+    <string name="brink_ui_pause_858e4b" formatted="false">Dakata</string>
+    <string name="brink_ui_personalize_again_a06941" formatted="false">Keɓance sake keɓancewa</string>
+    <string name="brink_ui_play_436e61" formatted="false">Wasa</string>
+    <string name="brink_ui_play_a_short_tone_when_a_headphone_bookmark_is_sav_43933f" formatted="false">Kunna ɗan gajeren sauti lokacin da aka ajiye alamar lasifikan kai</string>
+    <string name="brink_ui_play_episode_b717b4" formatted="false">Wasa labari</string>
+    <string name="brink_ui_play_last_2b8d5b" formatted="false">Kunna karshe</string>
+    <string name="brink_ui_play_latest_146143" formatted="false">Kunna sabo</string>
+    <string name="brink_ui_play_next_994ffa" formatted="false">Yi wasa na gaba</string>
+    <string name="brink_ui_play_over_notifications_91001f" formatted="false">Yi wasa akan sanarwa</string>
+    <string name="brink_ui_play_up_next_on_tap_8ffd15" formatted="false">Kunna Gaba a kan famfo</string>
+    <string name="brink_ui_play_video_as_audio_f933ea" formatted="false">Kunna bidiyo azaman sauti</string>
+    <string name="brink_ui_playback_2db1db" formatted="false">sake kunnawa</string>
+    <string name="brink_ui_playback_changed_try_opening_these_actions_again_edebf3" formatted="false">An canza sake kunnawa. A sake gwada buɗe waɗannan ayyukan.</string>
+    <string name="brink_ui_playback_downloads_and_preferences_8bee09" formatted="false">Sake kunnawa, zazzagewa da abubuwan da ake so</string>
+    <string name="brink_ui_playback_problems_6c25a4" formatted="false">Matsalolin sake kunnawa</string>
+    <string name="brink_ui_playback_settings_are_unavailable_while_your_libra_0df0a8" formatted="false">Babu saitunan sake kunnawa yayin da laburaren ku ke lodawa ko tana dawowa.</string>
+    <string name="brink_ui_playback_settings_b62622" formatted="false">Saitunan sake kunnawa</string>
+    <string name="brink_ui_playback_speed_afec2b" formatted="false">Saurin sake kunnawa</string>
+    <string name="brink_ui_playback_stops_automatically_when_this_timer_finis_86567d" formatted="false">sake kunnawa yana tsayawa ta atomatik lokacin da wannan lokacin ya ƙare.</string>
+    <string name="brink_ui_played_900b1e" formatted="false">An buga</string>
+    <string name="brink_ui_player_64aee8" formatted="false">Mai kunnawa</string>
+    <string name="brink_ui_player_shortcuts_f57ad9" formatted="false">Gajerun hanyoyin wasan</string>
+    <string name="brink_ui_playlist_name_159728" formatted="false">Sunan lissafin waƙa</string>
+    <string name="brink_ui_playlists_dcd0a4" formatted="false">Lissafin waƙa</string>
+    <string name="brink_ui_podcast_show" formatted="false">Nunin Podcast</string>
+    <string name="brink_ui_prefer_this_podcast_in_the_home_carousel_a31f5a" formatted="false">Fi son wannan kwasfan fayiloli a cikin carousel na Gida</string>
+    <string name="brink_ui_preview_324b13" formatted="false">Dubawa</string>
+    <string name="brink_ui_previous_and_next_buttons_on_headphones_cars_and_b_5842da" formatted="false">Maɓallai na baya da na gaba akan belun kunne, motoci da na\'urori Bluetooth.</string>
+    <string name="brink_ui_previous_and_next_commands_apply_to_every_podcast__099ede" formatted="false">Dokoki na baya da na gaba sun shafi kowane podcast, gami da na\'urori Bluetooth.</string>
+    <string name="brink_ui_previous_button_45460c" formatted="false">Maɓallin baya</string>
+    <string name="brink_ui_prioritise_seek_accuracy_9c7b07" formatted="false">Ba da fifiko neman daidaito</string>
+    <string name="brink_ui_priority_show_cf2e34" formatted="false">Nunin fifiko</string>
+    <string name="brink_ui_privacy_54a57c" formatted="false">Keɓantawa</string>
+    <string name="brink_ui_privacy_policy_ba445c" formatted="false">Takardar kebantawa</string>
+    <string name="brink_ui_profile_d696a3" formatted="false">Bayanan martaba</string>
+    <string name="brink_ui_publisher_link_and_a_brink_link_9893c8" formatted="false">Mawallafin mahaɗin da mahaɗin Brink.</string>
+    <string name="brink_ui_publisher_network_55541f" formatted="false">Cibiyar sadarwa mai bugawa</string>
+    <string name="brink_ui_qr_code_2c24d3" formatted="false">QR.</string>
+    <string name="brink_ui_queue_history_4a7178" formatted="false">Tarihin jerin gwano</string>
+    <string name="brink_ui_queue_history_could_not_load_your_current_queue_is_0508cf" formatted="false">Tarihin jerin gwano ya kasa lodawa. Layinku na yanzu bai canza ba.</string>
+    <string name="brink_ui_queue_order_9da795" formatted="false">Tsarin layi</string>
+    <string name="brink_ui_rate_brink_caf818" formatted="false">Darajar Brink</string>
+    <string name="brink_ui_recent_changes_f66a12" formatted="false">Canje-canje na baya-bayan nan</string>
+    <string name="brink_ui_recent_searches_228c84" formatted="false">Bincike na baya-bayan nan</string>
+    <string name="brink_ui_recommended_by_this_show_ae1637" formatted="false">An ba da shawarar ta wannan nunin</string>
+    <string name="brink_ui_record_detailed_listening_stats_b548fc" formatted="false">Yi rikodin ƙididdigan saurare daki-daki</string>
+    <string name="brink_ui_recording_80e8dd" formatted="false">Rikodi</string>
+    <string name="brink_ui_recover_previous_library_4e7ca9" formatted="false">Mai da ɗakin karatu na baya</string>
+    <string name="brink_ui_refresh_0e9161" formatted="false">Sake sabuntawa</string>
+    <string name="brink_ui_refresh_all_artwork_d6b982" formatted="false">Sake sabunta duk aikin fasaha</string>
+    <string name="brink_ui_refresh_now_148677" formatted="false">Sake sabuntawa yanzu</string>
+    <string name="brink_ui_refresh_podcasts_in_the_background_c4f150" formatted="false">Sake sabunta kwasfan fayiloli a bango</string>
+    <string name="brink_ui_refresh_show_8afdef" formatted="false">Sake nunawa</string>
+    <string name="brink_ui_refresh_shows_05a228" formatted="false">Nuna sabuntawa</string>
+    <string name="brink_ui_refresh_to_check_this_account_for_saved_brink_libr_2a4420" formatted="false">Sake sabunta don duba wannan asusun don ɗakunan karatu Brink da aka adana.</string>
+    <string name="brink_ui_reminder_time_3e7cfd" formatted="false">Lokacin tunatarwa</string>
+    <string name="brink_ui_remove_downloads_6ea41d" formatted="false">Cire abubuwan zazzagewa</string>
+    <string name="brink_ui_remove_downloads_dd5ac5" formatted="false">Cire abubuwan zazzagewa…</string>
+    <string name="brink_ui_remove_every_waiting_episode_the_playing_episode_s_e800ad" formatted="false">Cire kowane taron jira. Shirin wasan yana tsayawa, kuma tarihin layi yana adana kwafi.</string>
+    <string name="brink_ui_remove_from_up_next_357fcf" formatted="false">Cire daga Sama na gaba</string>
+    <string name="brink_ui_remove_imported_audio_once_it_has_been_played_to_t_0603e7" formatted="false">Cire odiyon da aka shigo da shi da zarar an kunna shi zuwa ƙarshe</string>
+    <string name="brink_ui_remove_selected_downloads_b2c997" formatted="false">Cire zaɓaɓɓun zazzagewa?</string>
+    <string name="brink_ui_remove_the_media_notification_while_playback_is_pa_3e0be2" formatted="false">Cire sanarwar mai jarida yayin da aka dakatar da sake kunnawa</string>
+    <string name="brink_ui_rename_file_e3526a" formatted="false">Sake suna fayil</string>
+    <string name="brink_ui_rename_playlist_b89f2c" formatted="false">Sake suna lissafin waƙa</string>
+    <string name="brink_ui_reorders_waiting_episodes_while_keeping_the_curren_9cdb48" formatted="false">Yana sake yin odar abubuwan jira yayin kiyaye yanayin halin yanzu da yanayin sake kunnawa. Daidaitacce ko ba\'a sani ba dabi\'u suna kiyaye tsarin layinsu.</string>
+    <string name="brink_ui_repeat_the_welcome_and_topic_setup_6ae1b8" formatted="false">Maimaita maraba da saitin jigo</string>
+    <string name="brink_ui_replace_up_next_59007e" formatted="false">Sauya Sama Na gaba?</string>
+    <string name="brink_ui_reset_daee76" formatted="false">Sake saiti</string>
+    <string name="brink_ui_reset_listening_stats_a6dc4f" formatted="false">Sake saita kididdigar saurare?</string>
+    <string name="brink_ui_reset_to_default_bc5b45" formatted="false">Sake saita zuwa tsoho</string>
+    <string name="brink_ui_restart_options_b11f88" formatted="false">Sake kunna zaɓuɓɓuka</string>
+    <string name="brink_ui_restart_previous_timer_b640e5" formatted="false">Sake kunna lokacin da ya gabata</string>
+    <string name="brink_ui_restore_a_library_backup_727877" formatted="false">Maida madadin ɗakin karatu</string>
+    <string name="brink_ui_restore_backup_file_c2b19d" formatted="false">Mayar da madadin fayil</string>
+    <string name="brink_ui_restore_from_drive_8c5ef7" formatted="false">Dawo daga Drive</string>
+    <string name="brink_ui_restore_library_213b17" formatted="false">Maida ɗakin karatu</string>
+    <string name="brink_ui_restore_queue_695e62" formatted="false">Maida jerin gwano</string>
+    <string name="brink_ui_restore_your_library_1e84c7" formatted="false">Maida ɗakin karatu</string>
+    <string name="brink_ui_restoring_your_library_3400af" formatted="false">Ana dawo da ɗakin karatu…</string>
+    <string name="brink_ui_resume_listening" formatted="false">Ci gaba da sauraro</string>
+    <string name="brink_ui_resume_listening_shortcut_b66613" formatted="false">Ci gaba da gajeriyar hanyar sauraro</string>
+    <string name="brink_ui_resume_rewind_9a0b3f" formatted="false">Ci gaba da dawowa</string>
+    <string name="brink_ui_retention_3b1f58" formatted="false">Riƙewa</string>
+    <string name="brink_ui_retry_942087" formatted="false">Sake gwadawa</string>
+    <string name="brink_ui_retry_episode_details_615b04" formatted="false">Sake gwada bayanan labarin</string>
+    <string name="brink_ui_retry_loading_episodes_dd9982" formatted="false">Sake gwada lokutan lodawa</string>
+    <string name="brink_ui_retry_online_search_9ef373" formatted="false">Sake gwada bincike akan layi</string>
+    <string name="brink_ui_retry_playback_090c88" formatted="false">Sake gwada sake kunnawa</string>
+    <string name="brink_ui_rewind_10_seconds_after_a_5_minute_pause_15_after__6d90bb" formatted="false">Komawa dakika 10 bayan tsayawar minti 5, 15 bayan awa daya da 30 bayan kwana guda.</string>
+    <string name="brink_ui_rewind_5_seconds_after_a_pause_longer_than_30_seco_8c8382" formatted="false">Mayar da daƙiƙa 5 bayan an dakata fiye da daƙiƙa 30</string>
+    <string name="brink_ui_rss_feed_8058db" formatted="false">RSS.</string>
+    <string name="brink_ui_save_1509f5" formatted="false">Ajiye</string>
+    <string name="brink_ui_save_a_copy_2c2a76" formatted="false">Ajiye kwafi</string>
+    <string name="brink_ui_save_as_playlist_c9d4c2" formatted="false">Ajiye azaman lissafin waƙa</string>
+    <string name="brink_ui_save_new_downloads_to_44c992" formatted="false">Ajiye sabbin abubuwan zazzagewa zuwa</string>
+    <string name="brink_ui_save_new_releases_automatically_existing_episodes__24cb2f" formatted="false">Ajiye sabbin fitowar ta atomatik. Abubuwan da suka wanzu suna zama kamar yadda suke.</string>
+    <string name="brink_ui_save_queued_episodes_for_offline_listening_a4bf1e" formatted="false">Ajiye jigogi masu layi don sauraron layi</string>
+    <string name="brink_ui_save_the_latest_episode_when_you_follow_a_show_9821b1" formatted="false">Ajiye sabon shirin lokacin da kuke bin nuni</string>
+    <string name="brink_ui_save_the_newest_episode_when_you_follow_a_show_51b8ef" formatted="false">Ajiye sabon shirin lokacin da kuke bin nuni</string>
+    <string name="brink_ui_save_the_rest_of_a_streamed_episode_to_temporary_s_2aa44e" formatted="false">Ajiye sauran labarin da aka watsa zuwa ma\'ajiyar wucin gadi don saurare mai laushi. Yana amfani da Wi-Fi sai dai idan an kunna zazzagewar bayanan wayar hannu.</string>
+    <string name="brink_ui_save_to_your_google_drive_and_restore_when_you_cha_fca909" formatted="false">Ajiye zuwa Google Drive kuma mayar da lokacin da kuka canza Android wayoyin. Brink yana adana sabbin madogaran ku guda uku.</string>
+    <string name="brink_ui_saved_downloads_stay_on_this_device_streaming_cach_05e929" formatted="false">Abubuwan zazzagewa suna tsayawa akan wannan na\'urar. Cache mai yawo na ɗan lokaci ne.</string>
+    <string name="brink_ui_saved_moment_e55f78" formatted="false">Ajiye lokacin</string>
+    <string name="brink_ui_search_49c266" formatted="false">Bincika</string>
+    <string name="brink_ui_search_folders_b2132d" formatted="false">Bincika manyan fayiloli</string>
+    <string name="brink_ui_search_live_podcasts_and_your_library_203e7e" formatted="false">Bincika kwasfan fayiloli kai tsaye da ɗakin karatu</string>
+    <string name="brink_ui_search_notes_excerpts_or_episodes_90deb8" formatted="false">Bincika bayanin kula, yanki ko jigo</string>
+    <string name="brink_ui_search_shows_b67257" formatted="false">Bincike ya nuna</string>
+    <string name="brink_ui_search_to_find_more_folders_82a8d3" formatted="false">Bincika don nemo ƙarin manyan fayiloli.</string>
+    <string name="brink_ui_search_to_find_more_shows_204bde" formatted="false">Bincika don samun ƙarin nunin nuni.</string>
+    <string name="brink_ui_search_your_podcasts_64e224" formatted="false">Bincika kwasfan fayiloli</string>
+    <string name="brink_ui_select_2a7802" formatted="false">Zaɓi</string>
+    <string name="brink_ui_select_episode_1060cc" formatted="false">Zaɓi labarin</string>
+    <string name="brink_ui_select_shown_up_to_100_767dee" formatted="false">Zaɓi wanda aka nuna (har zuwa 100)</string>
+    <string name="brink_ui_settings_74a883" formatted="false">Saituna</string>
+    <string name="brink_ui_share_29887a" formatted="false">Raba</string>
+    <string name="brink_ui_share_audio_f3a243" formatted="false">Raba audio</string>
+    <string name="brink_ui_share_card_61f132" formatted="false">Raba kati</string>
+    <string name="brink_ui_share_diagnostics_f6f1db" formatted="false">Raba bincike</string>
+    <string name="brink_ui_share_episode_5a0321" formatted="false">Raba labari</string>
+    <string name="brink_ui_share_folder_podcasts_6a66a5" formatted="false">Raba kwasfan fayiloli</string>
+    <string name="brink_ui_share_link_712a48" formatted="false">Raba hanyar haɗin gwiwa</string>
+    <string name="brink_ui_share_podcast_list_8c565b" formatted="false">Raba lissafin podcast</string>
+    <string name="brink_ui_share_qr_code_6423eb" formatted="false">Share QR code</string>
+    <string name="brink_ui_share_video_401c5c" formatted="false">Raba bidiyo</string>
+    <string name="brink_ui_shorten_pauses_and_make_quieter_voices_easier_to_h_0460d2" formatted="false">Gajarta tsaiko da sanya sautunan shiru cikin sauƙin ji.</string>
+    <string name="brink_ui_shorten_silent_pauses_while_listening_bf3f6b" formatted="false">Rage tsaikon shiru yayin sauraro</string>
+    <string name="brink_ui_show_actions_such_as_speed_and_mark_as_played_next_053fb6" formatted="false">Nuna ayyuka kamar gudu da Alama kamar yadda aka kunna kusa da sarrafa sake kunnawa</string>
+    <string name="brink_ui_show_archived_e9de9f" formatted="false">Nuna da aka adana</string>
+    <string name="brink_ui_show_archived_episodes_3ddea7" formatted="false">Nuna shirye-shiryen da aka adana</string>
+    <string name="brink_ui_show_episode_artwork_in_the_media_notification_loc_e216dc" formatted="false">Nuna zane-zane a cikin sanarwar watsa labarai, allon kulle da nunin mota. Aiwatar daga kashi na gaba.</string>
+    <string name="brink_ui_show_host_guest_or_topic_a58df1" formatted="false">Nuna, mai masaukin baki, baƙo, ko jigo</string>
+    <string name="brink_ui_show_more_podcasts_ee5d0b" formatted="false">Nuna ƙarin kwasfan fayiloli</string>
+    <string name="brink_ui_show_on_the_player_c54867" formatted="false">Nuna kan mai kunnawa</string>
+    <string name="brink_ui_show_played_episodes_in_the_car_50706b" formatted="false">Nuna abubuwan da aka kunna a cikin motar</string>
+    <string name="brink_ui_show_refresh_progress_f613ac" formatted="false">Nuna sabuntawar ci gaba</string>
+    <string name="brink_ui_show_settings_1be61d" formatted="false">Nuna saituna</string>
+    <string name="brink_ui_show_skip_back_and_forward_turn_off_to_show_previo_24ed74" formatted="false">Nuna tsallake baya da gaba. Kashe don nuna jigon baya da na gaba maimakon.</string>
+    <string name="brink_ui_sign_out_48f0d3" formatted="false">Fita</string>
+    <string name="brink_ui_sign_out_of_google_c2f02a" formatted="false">Fita daga Google?</string>
+    <string name="brink_ui_signed_in_with_google_e324eb" formatted="false">Shiga tare da Google</string>
+    <string name="brink_ui_skip_back_2876c1" formatted="false">Tsallake baya</string>
+    <string name="brink_ui_skip_buttons_28df8f" formatted="false">Tsallake maɓallan</string>
+    <string name="brink_ui_skip_controls_ce3e0c" formatted="false">Tsallake sarrafawa</string>
+    <string name="brink_ui_skip_decoding_video_in_video_podcasts_to_save_data_573eee" formatted="false">Tsallake yanke rikodin bidiyo a cikin kwasfan bidiyo don adana bayanai da baturi</string>
+    <string name="brink_ui_skip_forward_328404" formatted="false">Tsallake gaba</string>
+    <string name="brink_ui_skip_intro_5ee6bb" formatted="false">Tsallake gabatarwa</string>
+    <string name="brink_ui_skip_outro_dda00e" formatted="false">Tsallake waje</string>
+    <string name="brink_ui_skip_silence_cf24c6" formatted="false">Tsalle shiru</string>
+    <string name="brink_ui_slower_but_exact_seeking_in_some_mp3_files_applies_78bb9e" formatted="false">A hankali amma ainihin neman a cikin wasu fayiloli MP3. Ya shafi jigo na gaba da aka ɗora.</string>
+    <string name="brink_ui_smart_playlists_0acc0e" formatted="false">Lissafin waƙa masu wayo</string>
+    <string name="brink_ui_snapshots_saved_before_queue_changes_restoring_rep_cdda12" formatted="false">Hotunan hotuna da aka adana kafin canje-canjen layi. Maidowa yana maye gurbin Sama na gaba yayin da ake kiyaye shirin na yanzu da yanayin sake kunnawa.</string>
+    <string name="brink_ui_some_files_could_not_be_verified_as_complete_they__cc405c" formatted="false">Wasu fayiloli ba za a iya tabbatar da cikakke ba. Ba a canza su ba.</string>
+    <string name="brink_ui_sort_episodes_53f86c" formatted="false">Rarraba shirye-shirye</string>
+    <string name="brink_ui_sound_and_vibration_849ea0" formatted="false">Sauti da rawar jiki</string>
+    <string name="brink_ui_speed_and_audio_effects_bf0598" formatted="false">Sauri da tasirin sauti</string>
+    <string name="brink_ui_speed_and_audio_effects_can_be_customized_for_each_c8a4c1" formatted="false">Ana iya keɓance tasirin saurin gudu da sauti don kowane kwasfan fayiloli.</string>
+    <string name="brink_ui_speed_and_effects_fa1697" formatted="false">Gudu da tasiri</string>
+    <string name="brink_ui_square_story_or_landscape_image_571258" formatted="false">Square, labari ko hoton fili</string>
+    <string name="brink_ui_start_at_current_position_58cf3d" formatted="false">Fara a matsayi na yanzu</string>
+    <string name="brink_ui_start_listening_4c1510" formatted="false">Fara sauraro</string>
+    <string name="brink_ui_steps_for_apple_podcasts_spotify_pocket_casts_and__d81453" formatted="false">Matakai na Apple Podcasts, Spotify, Pocket Casts da sauransu</string>
+    <string name="brink_ui_stop_and_close_this_episode_up_next_stays_adb02b" formatted="false">Tsaya ku rufe wannan labarin. Zama na gaba.</string>
+    <string name="brink_ui_stop_at_a_natural_break_instead_of_a_set_time_0dab1a" formatted="false">Tsaya a hutun yanayi maimakon kayyade lokaci.</string>
+    <string name="brink_ui_storage_a69c4d" formatted="false">Adana</string>
+    <string name="brink_ui_stream_1eec30" formatted="false">Ruwa</string>
+    <string name="brink_ui_stream_on_mobile_data_ffaa83" formatted="false">Yawo akan bayanan wayar hannu?</string>
+    <string name="brink_ui_suggested_folders_557d63" formatted="false">Babban fayilolin da aka ba da shawarar</string>
+    <string name="brink_ui_support_be9194" formatted="false">Taimako</string>
+    <string name="brink_ui_that_s_it_for_now_852ea0" formatted="false">Shi ke nan a yanzu</string>
+    <string name="brink_ui_the_episode_could_not_load_your_library_is_unchang_fdddb2" formatted="false">Lamarin ya kasa lodawa. Laburaren ku ba ya canzawa.</string>
+    <string name="brink_ui_the_first_two_actions_appear_in_the_notification_a_f8df81" formatted="false">Ayyukan biyu na farko suna bayyana a cikin sanarwar da allon kulle. Android Auto na iya nuna ƙarin.</string>
+    <string name="brink_ui_the_playing_episode_and_up_next_are_always_kept_7af25f" formatted="false">Wasan kwaikwayo na wasa da Up Next ana kiyaye su koyaushe.</string>
+    <string name="brink_ui_the_publisher_has_not_included_episode_notes_3c193b" formatted="false">Mawallafin bai haɗa da bayanin kula ba.</string>
+    <string name="brink_ui_the_publisher_s_transcript_contains_no_readable_te_2f97f8" formatted="false">Rubutun mawallafin ya ƙunshi rubutun da za a iya karantawa. Har yanzu ana samun bayanin kula.</string>
+    <string name="brink_ui_theme_efb52e" formatted="false">Jigo</string>
+    <string name="brink_ui_this_episode_is_no_longer_available_in_your_librar_aaee4d" formatted="false">Yanzu babu wannan labarin a cikin ɗakin karatu.</string>
+    <string name="brink_ui_this_list_is_larger_than_the_100_feed_import_limit_3c8ca9" formatted="false">Wannan babban jeri ne. Brink yana shigo da kwasfan fayiloli guda ɗaya a lokaci guda. Ana adana cikakken biyan kuɗi idan kun daina; sake buɗe fayil ɗin don sake gwada shigarwar da ba a gama ba.</string>
+    <string name="brink_ui_this_publisher_does_not_provide_a_transcript_in_it_8f8041" formatted="false">Wannan mawallafin baya bayar da kwafi a cikin abincin sa. Kuna iya har yanzu karanta bayanin kula.</string>
+    <string name="brink_ui_this_publisher_has_not_included_chapter_markers_fo_c1ee9f" formatted="false">Wannan mawallafin bai haɗa alamomin babi na wannan jigon ba.</string>
+    <string name="brink_ui_this_show_f6a43d" formatted="false">Wannan nuni</string>
+    <string name="brink_ui_time_saved_ae8bfe" formatted="false">An ajiye lokaci</string>
+    <string name="brink_ui_tint_brink_s_home_screen_widgets_with_your_wallpap_d96a97" formatted="false">Tint Brink\'s widget din allo na gida tare da launukan fuskar bangon waya</string>
+    <string name="brink_ui_title_7e8cd2" formatted="false">Take</string>
+    <string name="brink_ui_today_2b065c" formatted="false">Yau</string>
+    <string name="brink_ui_top_shows_this_year_400ee3" formatted="false">Top nuni a wannan shekara</string>
+    <string name="brink_ui_track_time_saved_daily_listening_and_top_shows_on__77fd00" formatted="false">Waƙa da adana lokacin, sauraron yau da kullun da manyan nuni akan wannan na\'urar. Ana adana ci gaba da ƙididdiga na yanzu.</string>
+    <string name="brink_ui_transcript_721164" formatted="false">Kwafi</string>
+    <string name="brink_ui_transcript_could_not_load_6e4dc2" formatted="false">Rubutun ya kasa lodawa</string>
+    <string name="brink_ui_transcript_excerpt_2eeff6" formatted="false">Ƙirar rubutu</string>
+    <string name="brink_ui_trim_silence_f521df" formatted="false">Gyara shiru</string>
+    <string name="brink_ui_try_another_show_guest_or_topic_cb57d4" formatted="false">Gwada wani nuni, baƙo, ko batu.</string>
+    <string name="brink_ui_turn_off_to_open_episode_details_hold_a_row_to_reo_a963e2" formatted="false">Kashe don buɗe cikakkun bayanai. Riƙe jere don sake yin oda a kowane yanayi.</string>
+    <string name="brink_ui_turn_off_to_show_the_podcast_s_artwork_instead_838006" formatted="false">Kashe don nuna zane-zane na podcast maimakon</string>
+    <string name="brink_ui_unarchive_all_episodes_6c6b92" formatted="false">Cire duk abubuwan da suka faru</string>
+    <string name="brink_ui_unarchive_f56531" formatted="false">Cire ajiya</string>
+    <string name="brink_ui_unfiled_d64dc9" formatted="false">Ba a shigar da shi ba</string>
+    <string name="brink_ui_unlike_selected_2c9ca8" formatted="false">Ba kamar zaɓaɓɓu ba</string>
+    <string name="brink_ui_unplayed_ee288d" formatted="false">Ba a buga ba</string>
+    <string name="brink_ui_up_next_e31da5" formatted="false">Zuwa gaba</string>
+    <string name="brink_ui_up_next_f9730e" formatted="false">Gaba Gaba</string>
+    <string name="brink_ui_up_next_order_53c42f" formatted="false">Up Next oda</string>
+    <string name="brink_ui_up_next_swipe_4ee858" formatted="false">Dokewa sama na gaba</string>
+    <string name="brink_ui_up_to_five_minutes_as_audio_video_a_card_or_a_link_b7b0f2" formatted="false">Har zuwa mintuna biyar azaman sauti, bidiyo, kati ko hanyar haɗin gwiwa</string>
+    <string name="brink_ui_use_a_link_2775e5" formatted="false">Yi amfani da hanyar haɗi</string>
+    <string name="brink_ui_use_a_maximum_at_least_as_long_as_the_minimum_ffa446" formatted="false">Yi amfani da matsakaicin aƙalla idan dai mafi ƙaranci.</string>
+    <string name="brink_ui_use_app_defaults_0f89d7" formatted="false">Yi amfani da ƙa\'idodin app</string>
+    <string name="brink_ui_use_app_defaults_or_choose_rules_for_this_show_7bd5d7" formatted="false">Yi amfani da ƙa\'idodin ƙa\'ida ko zaɓi dokoki don wannan nunin.</string>
+    <string name="brink_ui_use_different_speed_and_effects_for_this_podcast_e4ccb2" formatted="false">Yi amfani da gudu daban-daban da tasiri don wannan kwasfan fayiloli</string>
+    <string name="brink_ui_use_library_order_3b7603" formatted="false">Yi amfani da odar ɗakin karatu</string>
+    <string name="brink_ui_use_your_last_bedtime_timer_f8b96a" formatted="false">Yi amfani da lokacin bacci na ƙarshe</string>
+    <string name="brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c" formatted="false">Yana amfani da zazzagewar cibiyar sadarwar ku ta atomatik da saitunan baturi</string>
+    <string name="brink_ui_voice_boost_331120" formatted="false">Ƙarfafa murya</string>
+    <string name="brink_ui_wallpaper_colours_for_widgets_585c30" formatted="false">Launukan bangon waya don widgets</string>
+    <string name="brink_ui_warn_before_streaming_on_mobile_data_82cc9c" formatted="false">Gargadi kafin yawo akan bayanan wayar hannu</string>
+    <string name="brink_ui_website_b5a229" formatted="false">Yanar Gizo</string>
+    <string name="brink_ui_what_is_saved_0396e5" formatted="false">Abin da aka ajiye</string>
+    <string name="brink_ui_what_stood_out_5803f2" formatted="false">Menene ya bambanta?</string>
+    <string name="brink_ui_when_the_limit_is_reached_aea57a" formatted="false">Lokacin da iyaka ya kai</string>
+    <string name="brink_ui_when_up_next_ends_keep_playing_the_next_unplayed_e_405cee" formatted="false">Lokacin da Up na gaba ya ƙare, ci gaba da kunna sashe na gaba wanda ba a kunna shi ba daga wasan kwaikwayo, lissafin waƙa, Zazzagewa ko jerin abubuwan da aka so da kuka yi daga ƙarshe.</string>
+    <string name="brink_ui_while_audio_is_playing_and_brink_is_open_10c337" formatted="false">Yayin da ake kunna sauti kuma Brink yana buɗewa</string>
+    <string name="brink_ui_wi_fi_only_ca99bb" formatted="false">Wi-Fi kawai</string>
+    <string name="brink_ui_wide_player_widget_78fe71" formatted="false">Widget mai fa\'ida</string>
+    <string name="brink_ui_widget_compact_label" formatted="false">Brink · Karamin ɗan wasa</string>
+    <string name="brink_ui_widget_description" formatted="false">Ci gaba da podcast ɗinku, dakata, ko tsallakewa ba tare da buɗewa ba Brink.</string>
+    <string name="brink_ui_widget_wide_label" formatted="false">Brink · Ikon sake kunnawa</string>
+    <string name="brink_ui_with_notes_7f1c11" formatted="false">Tare da bayanin kula</string>
+    <string name="brink_ui_working_with_google_drive_1f08b2" formatted="false">Yin aiki tare da Google Drive…</string>
+    <string name="brink_ui_you_can_close_this_sheet_while_the_check_continues_ded04d" formatted="false">Kuna iya rufe wannan takardar yayin da cak ɗin ya ci gaba.</string>
+    <string name="brink_ui_your_current_playback_up_next_downloads_and_listen_acce0c" formatted="false">sake kunnawa na yanzu, Sama na gaba, abubuwan zazzagewa da tarihin saurare ba su canzawa.</string>
+    <string name="brink_ui_your_episodes_downloads_bookmarks_and_listening_hi_ea9393" formatted="false">Shirye-shiryenku, abubuwan zazzagewa, alamun shafi da tarihin saurare suna zama a cikin ɗakin karatu.</string>
+    <string name="brink_ui_your_followed_shows_episodes_and_downloads_stay_in_b60d06" formatted="false">Nunin abubuwan da kuka biyo baya, shirye-shiryen da zazzagewa suna tsayawa a cikin ɗakin karatu. Lissafin waƙa masu wayo ta amfani da wannan babban fayil dole ne a fara gyara su.</string>
+    <string name="brink_ui_your_inbox_a114f6" formatted="false">Akwatin saƙon saƙo naka</string>
+    <string name="brink_ui_your_library_could_not_load_your_saved_moments_are_19d9bb" formatted="false">Laburaren ku ya kasa lodawa. Ana adana lokacinku.</string>
+    <string name="brink_ui_your_library_is_stored_on_this_device_save_a_backu_749956" formatted="false">Ana adana ɗakin karatu naku akan wannan na\'urar. Ajiye wariyar ajiya a Google Drive don dawo da ita a wata wayar Android.</string>
+    <string name="brink_ui_your_library_works_offline_connect_google_drive_in_bdf2a8" formatted="false">Laburaren ku yana aiki a layi. Haɗa Google Drive a cikin Ajiyayyen Laburare don adana kwafin dawo da wata wayar Android.</string>
+    <string name="brink_ui_your_name_2c6b2e" formatted="false">Sunan ku</string>
+    <string name="brink_ui_your_next_good_listen_starts_here_7c52b1" formatted="false">Sauraronku mai kyau na gaba zai fara anan</string>
+    <string name="brink_ui_your_previous_queue_appears_here_after_removing_cl_83eb67" formatted="false">Layinku na baya yana bayyana anan bayan cirewa, sharewa, rarrabuwa ko maye gurbin sassan.</string>
+    <string name="brink_ui_your_queue_is_clear_d574a1" formatted="false">Layinku a bayyane yake</string>
+    <string name="brink_ui_your_saved_episodes_will_appear_here_2493c4" formatted="false">Abubuwan da kuka adana zasu bayyana anan.</string>
+    <string name="brink_ui_your_search_history_on_this_phone_will_be_removed_5c840a" formatted="false">Za a cire tarihin bincikenku akan wannan wayar.</string>
+    <string name="brink_ui_your_top_shows_f81924" formatted="false">Babban nunin ku</string>
+    <string name="brink_ui_your_topics_04f8da" formatted="false">Batutuwan ku</string>
+    <string name="brink_youtube_empty">Babu ingantattun bidiyoyi don wannan tushen.</string>
+    <string name="brink_youtube_link_label">YouTube tashar, lissafin waƙa, ko haɗin bidiyo</string>
+    <string name="brink_youtube_lookup">Duba sama</string>
+    <string name="brink_youtube_open">Bude a YouTube</string>
+    <string name="brink_youtube_open_link">Bude hanyar YouTube.</string>
+    <string name="brink_youtube_podcasts">Podcasts a kan YouTube</string>
+    <string name="brink_youtube_see_all">Duba duka</string>
+    <string name="brink_youtube_show_less">Nuna ƙasa</string>
+    <string name="brink_youtube_unavailable">Babu kundin kundin bidiyo a yanzu.</string>
+</resources>

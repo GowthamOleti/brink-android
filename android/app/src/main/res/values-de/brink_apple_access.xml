@@ -1,9 +1,10 @@
 <resources>
     <string name="brink_apple_sign_in">Mit Apple anmelden</string>
     <string name="brink_apple_access_title">Brink+ vom iPhone</string>
+    <string name="brink_apple_access_reason">Brink auf dem iPhone genutzt? Melde dich mit Apple an, um Brink+ zu behalten und deine Mediathek mitzunehmen.</string>
     <string name="brink_apple_access_detail">Verwende denselben Apple Account, mit dem du dich auf dem iPhone bei Brink anmeldest.</string>
     <string name="brink_apple_access_active">Brink+ wurde wiederhergestellt</string>
-    <string name="brink_apple_access_no_purchase">Kein Brink+-Kauf verknüpft. Öffne auf dem iPhone dein Profil und wähle „Use Brink+ on Android“. Prüfe anschließend hier deinen Zugriff.</string>
+    <string name="brink_apple_access_no_purchase">Für diesen Apple Account wurde kein Brink+-Kauf gefunden. Öffne Brink auf deinem iPhone, während du damit angemeldet bist, und tippe in den Kontoeinstellungen auf „Käufe wiederherstellen“. Prüfe es dann hier erneut.</string>
     <string name="brink_apple_access_check">Brink+-Zugriff prüfen</string>
     <string name="brink_apple_access_checking">Brink+ wird geprüft …</string>
     <string name="brink_apple_access_sign_out">Apple-Anmeldung in Brink abmelden</string>
