@@ -90,6 +90,9 @@ internal object BrinkGoogleSyncClient {
     suspend fun exchangeLibrary(session: BrinkGoogleSyncSession, linkId: String, body: JSONObject): JSONObject =
         request("POST", "/v1/linked-library/sync", session, body, linkId)
 
+    suspend fun exchangeGoogleLibrary(session: BrinkGoogleSyncSession, body: JSONObject): JSONObject =
+        request("POST", "/v1/sync", session, body)
+
     private fun libraryId(document: JSONObject): String? = if (document.isNull("linkID")) null else
         document.getString("linkID").also { require(UUID.fromString(it).toString() == it) }
 
@@ -120,7 +123,7 @@ internal object BrinkGoogleSyncClient {
                 }
                 if (connection.responseCode !in 200..299) throw BrinkGoogleSyncHttp(connection.responseCode)
                 val response = ByteArrayOutputStream()
-                connection.inputStream.use { BrinkBackupJson.copy(it, response, maxBytes = if (path == "/v1/linked-library/sync") 1024 * 1024 else 64 * 1024) }
+                connection.inputStream.use { BrinkBackupJson.copy(it, response, maxBytes = if (path in setOf("/v1/linked-library/sync", "/v1/sync")) 1024 * 1024 else 64 * 1024) }
                 JSONObject(response.toString("UTF-8"))
             } finally { connection.disconnect() }
         }

@@ -46,7 +46,10 @@ internal object BrinkLinkedLibrary {
             val session = withContext(Dispatchers.IO) {
                 BrinkGoogleSyncSessionStore.read(context)?.takeIf { it.email.equals(email, true) && it.expiresAt > Instant.now() }
             } ?: return@withLock
-            val scope = BrinkGoogleSyncClient.linkedLibrary(session) ?: return@withLock
+            // The same guard as Drive sync: a library another Google account owns is never shared into this one.
+            withContext(Dispatchers.IO) { BrinkGoogleSync.checkOwner(context, email, session.userId) }
+            val link = BrinkGoogleSyncClient.linkedLibrary(session)
+            val scope = link ?: "google:${session.userId}"
             checkCurrent()
             withContext(Dispatchers.IO) { BrinkStorage.linkedLibrary(context) { db -> Pass(context, db, scope).capture() } }
             repeat(12) {
@@ -58,7 +61,8 @@ internal object BrinkLinkedLibrary {
                             .put("deviceID", BrinkGoogleSyncSessionStore.deviceId(context)).put("limit", 100)
                     }
                 }
-                val reply = BrinkGoogleSyncClient.exchangeLibrary(session, scope, request)
+                val reply = if (link == null) BrinkGoogleSyncClient.exchangeGoogleLibrary(session, request)
+                    else BrinkGoogleSyncClient.exchangeLibrary(session, link, request)
                 checkCurrent()
                 withContext(Dispatchers.IO) {
                     BrinkStorage.linkedLibrary(context) { db ->
@@ -157,7 +161,8 @@ internal object BrinkLinkedLibrary {
                     .put("followedAt", SEED_TIME)
                 captureItem("follow", key, id, payload)
             }
-            for (id in liked) {
+            val linked = !scope.startsWith("google:")
+            for (id in if (linked) liked else emptySet()) {
                 if (localKey("episode", id) != null) continue
                 val episode = BrinkCatalogStore.preview(context, id) ?: continue
                 val wire = queueEpisode(episode) ?: continue
@@ -171,12 +176,14 @@ internal object BrinkLinkedLibrary {
                 captureItem("episode", "star:" + sha(starID.toByteArray()), id, payload)
             }
             captureRemovals("follow", followed)
-            captureRemovals("episode", liked)
-            captureResumes()
-            captureBookmarks()
-            capturePlaylists()
-            captureFolders()
-            captureQueue()
+            captureResumes(includeCompleted = !linked)
+            if (linked) {
+                captureRemovals("episode", liked)
+                captureBookmarks()
+                capturePlaylists()
+                captureFolders()
+                captureQueue()
+            }
             db.execSQL("INSERT INTO linked_library_state(scope,captured) VALUES(?,?) ON CONFLICT(scope) DO UPDATE SET captured=excluded.captured",
                 arrayOf<Any>(scope, revision))
         }
@@ -207,8 +214,8 @@ internal object BrinkLinkedLibrary {
             }
         }
 
-        private fun captureResumes() {
-            BrinkProgress(context).forEachLinkedResume { resume ->
+        private fun captureResumes(includeCompleted: Boolean) {
+            BrinkProgress(context).forEachLinkedResume(includeCompleted) { resume, completed ->
                 if (resume.lastPlayedAt <= 0) return@forEachLinkedResume
                 val time = timestamp.format(Instant.ofEpochMilli(resume.lastPlayedAt))
                 val previousID = localKey("history", resume.episodeId)
@@ -219,6 +226,7 @@ internal object BrinkLinkedLibrary {
                 val prior = item("history", id)
                 if (prior != null && prior.modified >= time) return@forEachLinkedResume
                 val payload = wire.put("kind", "linked-resume-v1").put("positionMs", resume.positionMs)
+                if (includeCompleted) payload.put("completed", completed)
                 val mutation = UUID.randomUUID().toString()
                 enqueue("history", id, mutation, "upsert", time, payload)
                 put("history", id, Item(resume.episodeId, payload.toString(), time, mutation, ""))
@@ -379,6 +387,7 @@ internal object BrinkLinkedLibrary {
 
         private fun applyChange(change: JSONObject) {
             val kind = change.getString("entityType")
+            if (scope.startsWith("google:") && kind != "follow" && kind != "history") return
             val key = change.getString("entityID")
             val payload = change.optJSONObject("payload") ?: return
             val tag = payload.optString("kind")
@@ -429,7 +438,8 @@ internal object BrinkLinkedLibrary {
                     require(position in 0..31_536_000_000L)
                     if (key != "resume:" + sha(audioKey(audio).toByteArray())) return
                     val local = episodeFor(payload) ?: return
-                    BrinkProgress(context).acceptLinkedResume(local, position, Instant.parse(time).toEpochMilli())
+                    BrinkProgress(context).acceptLinkedResume(local, position, Instant.parse(time).toEpochMilli(),
+                        completed = payload.opt("completed") as? Boolean)
                     put(kind, key, Item(local, payload.toString(), time, revision, device))
                 }
                 kind == "bookmark" && tag == "linked-bookmark-v1" -> {

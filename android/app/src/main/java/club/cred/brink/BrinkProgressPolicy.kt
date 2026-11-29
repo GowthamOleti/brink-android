@@ -43,6 +43,13 @@ internal object BrinkProgressPolicy {
         )
     }
 
+    /** Undo of [forgetPosition]: puts [position] back unless the episode has been played from somewhere since. */
+    fun restorePosition(snapshot: ListeningSnapshot, id: String, position: Long): ListeningSnapshot {
+        val entry = snapshot.resumes[id]?.takeIf { it.positionMs == 0L && position > 0 && id !in snapshot.completed } ?: return snapshot
+        return snapshot.copy(resumes = snapshot.resumes + (id to entry.copy(positionMs = position)),
+            history = snapshot.history.map { if (it.episodeId == id) it.copy(positionMs = position) else it })
+    }
+
     /** Clear only the playhead. History, listened time and played status survive. */
     fun forgetPosition(snapshot: ListeningSnapshot, id: String): ListeningSnapshot {
         val entry = snapshot.resumes[id]?.takeIf { it.positionMs > 0 } ?: return snapshot

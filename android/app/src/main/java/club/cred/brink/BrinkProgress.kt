@@ -70,8 +70,10 @@ class BrinkProgress(context: Context) {
 
     fun markCompleted(id: String, completed: Boolean) {
         if (id.isBlank()) return
+        // Unmarking is a status edit, like the bulk one: it clears played and the playhead without moving the episode to
+        // the top of History as if it had just been played (replay() is for actually starting it again).
         update { if (completed) it.copy(completed = it.completed + id)
-            else BrinkProgressPolicy.replay(it, id, System.currentTimeMillis()) }
+            else BrinkProgressPolicy.markManyCompleted(it, setOf(id), completed = false) }
     }
 
     fun markManyCompleted(ids: Collection<String>, completed: Boolean) {
@@ -97,14 +99,26 @@ class BrinkProgress(context: Context) {
         update { BrinkProgressPolicy.replay(it, id, System.currentTimeMillis()) }
     }
 
+    /** Deleted imported files leave History, resume points and played marks. */
+    internal fun forget(ids: Set<String>) {
+        if (ids.isEmpty()) return
+        update { it.copy(history = it.history.filterNot { entry -> entry.episodeId in ids }, resumes = it.resumes - ids, completed = it.completed - ids) }
+    }
+
+    internal fun restorePosition(id: String, position: Long) = BrinkStorage.transaction(app) {
+        val old = current().snapshot
+        val updated = BrinkProgressPolicy.restorePosition(old, id, position)
+        if (updated !== old) write(updated, checkpoint = true, mirrorDocument = false)
+    }
+
     internal fun forgetPosition(id: String) = BrinkStorage.transaction(app) {
         val old = current().snapshot
         val updated = BrinkProgressPolicy.forgetPosition(old, id)
         if (updated !== old) write(updated, checkpoint = true, mirrorDocument = false)
     }
 
-    /** Clearing the recent-history display must not erase independent saved positions. */
-    fun clearHistory() { update { it.copy(history = emptyList(), totalMs = 0) } }
+    /** Clearing the recent-history display must not erase independent saved positions, or the listening total. */
+    fun clearHistory() { update { it.copy(history = emptyList()) } }
 
     fun export(): JSONObject = BrinkProgressPolicy.encode(snapshot())
 
@@ -135,17 +149,21 @@ class BrinkProgress(context: Context) {
             checkpoint = true, mirrorDocument = false)
     }
 
-    internal fun forEachLinkedResume(action: (ListeningEntry) -> Unit) = BrinkStorage.transaction(app) {
+    internal fun forEachLinkedResume(includeCompleted: Boolean, action: (ListeningEntry, Boolean) -> Unit) = BrinkStorage.transaction(app) {
         currentMeta()
         val completed = completedIds()
         BrinkStorage.progressTables(app, write = false) { db ->
-            BrinkProgressTable.forEachResume(db) { if (it.episodeId !in completed) action(it) }
+            BrinkProgressTable.forEachResume(db) {
+                val played = it.episodeId in completed
+                if (!played || includeCompleted) action(it, played)
+            }
         }
     }
 
-    internal fun acceptLinkedResume(id: String, position: Long, playedAt: Long) = BrinkStorage.transaction(app) {
+    internal fun acceptLinkedResume(id: String, position: Long, playedAt: Long, completed: Boolean? = null) = BrinkStorage.transaction(app) {
         val meta = currentMeta()
-        if (id in completedIds()) return@transaction
+        val before = completedIds()
+        if (id in before && completed == null) return@transaction
         val previous = BrinkStorage.progressTables(app, write = false) { BrinkProgressTable.resume(it, id) }
         if (playedAt <= (previous?.lastPlayedAt ?: -1)) return@transaction
         cached = null
@@ -153,6 +171,9 @@ class BrinkProgress(context: Context) {
             val entry = ListeningEntry(id, position, previous?.listenedMs ?: 0, playedAt)
             BrinkProgressTable.record(db, entry, BrinkProgressTable.historyHead(db) == id)
             BrinkProgressTable.setMeta(db, meta.copy(revision = meta.revision + 1))
+        }
+        if (completed != null && completed != (id in before)) {
+            check(prefs.edit().putStringSet("completed", if (completed) before + id else before - id).commit())
         }
     }
 

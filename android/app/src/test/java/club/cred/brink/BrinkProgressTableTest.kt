@@ -83,6 +83,18 @@ class BrinkProgressTableTest {
         assertEquals(progress.snapshot(), mirror)
     }
 
+    @Test fun markingAnEpisodeUnplayedKeepsItsPlaceInHistory() {
+        val progress = BrinkProgress(context)
+        progress.record("a", 1_000, 1_000, completed = true)
+        progress.markCompleted("a", true)
+        progress.record("b", 2_000, 1_000)
+        progress.markCompleted("a", false)
+        val after = progress.snapshot()
+        assertFalse("a" in after.completed)
+        assertEquals("a status edit is not a new listen", listOf("b", "a"), after.history.map { it.episodeId })
+        assertEquals(0L, after.resumes["a"]?.positionMs ?: 0L)
+    }
+
     @Test fun anOlderBuildEditingTheDocumentIsImportedOnUpgrade() {
         val progress = BrinkProgress(context)
         progress.record("a", 1_000, 1_000)

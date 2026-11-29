@@ -10,6 +10,25 @@ internal object BrinkLocalFileCleanup {
     const val PAGE_SIZE = 32
     private const val CURSOR = "localFileCleanupCursor"
 
+    /** Files deleted after playing leave playlists, likes, bookmarks and History, as a manual delete does. */
+    internal fun forgetReferences(context: Context, ids: Set<String>) = BrinkStorage.transaction(context) {
+        val native = BrinkStorage.preferences(context, "brink-native")
+        val liked = native.getStringSet("liked", emptySet()).orEmpty()
+        val editor = native.edit()
+        var changed = false
+        if (liked.any(ids::contains)) { editor.putStringSet("liked", liked - ids); changed = true }
+        val playlists = org.json.JSONArray(native.getString("playlists", "[]") ?: "[]")
+        for (index in 0 until playlists.length()) {
+            val row = playlists.getJSONObject(index)
+            val episodes = row.optJSONArray("episodes") ?: continue
+            val kept = (0 until episodes.length()).map(episodes::getString).filterNot(ids::contains)
+            if (kept.size != episodes.length()) { row.put("episodes", org.json.JSONArray(kept)); changed = true }
+        }
+        if (changed) check(editor.putString("playlists", playlists.toString()).commit())
+        BrinkBookmarksStore(context).removeEpisodes(ids)
+        BrinkProgress(context).forget(ids)
+    }
+
     internal fun ownedFile(root: File, uri: String): File? = runCatching {
         val source = Uri.parse(uri)
         if (source.scheme != "file" || !source.authority.isNullOrEmpty()) return null
@@ -34,7 +53,10 @@ internal object BrinkLocalFileCleanup {
             removed += episode.id
             ownedFile(artRoot, episode.artworkUrl)?.let { if (it.isFile) it.delete() }
         }
-        if (removed.isNotEmpty()) BrinkCatalogStore.removeLocalEpisodes(context, removed)
+        if (removed.isNotEmpty()) {
+            BrinkCatalogStore.removeLocalEpisodes(context, removed)
+            forgetReferences(context, removed)
+        }
         check(prefs.edit().putInt(CURSOR, if (page.nextOffset >= page.total) 0 else (page.nextOffset - removed.size).coerceAtLeast(0)).commit())
         return page.nextOffset < page.total
     }

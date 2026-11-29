@@ -73,6 +73,26 @@ class BrinkLinkedLibraryTest {
         assertEquals(12000L, progress.position(episode))
     }
 
+    @Test fun theGoogleWatchScopeAppliesFollowsAndCompletedListeningHistory() {
+        val scope = "google:account"
+        val follow = JSONObject().put("kind", "follow").put("feedURL", feed).put("title", "Watch follow")
+        val resume = "resume:" + MessageDigest.getInstance("SHA-256").digest(audio.toByteArray()).joinToString("") { "%02x".format(it) }
+        val payload = JSONObject().put("kind", "linked-resume-v1").put("id", audio).put("audioURL", audio)
+            .put("feedURL", feed).put("title", "Episode").put("positionMs", 0).put("completed", true)
+        pass(scope) { apply(page(2, change("follow", feed, "upsert", "watch-follow", follow),
+            change("history", resume, "upsert", "watch-played", payload)), JSONArray()) }
+        assertEquals(1, BrinkStorage.preferences(context, "brink-native").getStringSet("followed", emptySet()).orEmpty().size)
+        val progress = BrinkProgress(context).snapshot()
+        val id = progress.history.single().episodeId
+        assertTrue(id in progress.completed)
+        val replay = payload.put("positionMs", 2000).put("completed", false)
+        pass(scope) { apply(page(3, change("history", resume, "upsert", "watch-replayed", replay,
+            Instant.parse(time).plusSeconds(10).toString())), JSONArray()) }
+        assertFalse(id in BrinkProgress(context).snapshot().completed)
+        assertEquals(2000L, BrinkProgress(context).position(id))
+        assertEquals(0L, pass { cursor() })
+    }
+
     @Test fun aPlaylistWaitsForItsManifestAndABookmarkEditUsesTheSameMoment() {
         fun digest(value: String) = MessageDigest.getInstance("SHA-256")
             .digest(value.toByteArray()).joinToString("") { "%02x".format(it) }
