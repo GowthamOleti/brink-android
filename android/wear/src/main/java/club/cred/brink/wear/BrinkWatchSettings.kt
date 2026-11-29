@@ -52,12 +52,13 @@ internal fun BrinkWatchSettingsLink(onClick: () -> Unit) {
 }
 
 @Composable
-internal fun BrinkWatchSettingsScreen(remote: BrinkPhoneUi, hasSavedEpisodes: Boolean) {
+internal fun BrinkWatchSettingsScreen(remote: BrinkPhoneUi, hasSavedEpisodes: Boolean, onCloud: () -> Unit) {
     val context = LocalContext.current
     var enabled by remember(context) { mutableStateOf(BrinkWatchSync.enabled(context)) }
     val availability = BrinkWatchSyncAvailability.resolve(remote.link, remote.peerSupported, hasSavedEpisodes)
     ListScreen {
         item { ListHeader { Text(stringResource(R.string.brink_watch_settings)) } }
+        item { WatchCatalogRow(stringResource(R.string.brink_watch_cloud), scope = this, onClick = onCloud) }
         item {
             SwitchButton(checked = enabled, onCheckedChange = { checked ->
                 enabled = checked

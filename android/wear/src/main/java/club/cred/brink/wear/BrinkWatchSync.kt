@@ -58,14 +58,14 @@ class BrinkWatchSyncWorker(context: Context, params: WorkerParameters) : Corouti
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
         if (!BrinkWatchSync.enabled(applicationContext) && !inputData.getBoolean("manual", false)) return@withContext Result.success()
         val library = BrinkWatchApplication.library(applicationContext)
-        if (library.entries.value.isEmpty()) return@withContext Result.success()
+        if (library.entries.value.none { !it.id.startsWith("resume:") }) return@withContext Result.success()
         try {
             val client = BrinkWatchPeerClient(applicationContext)
             val node = client.phone() ?: return@withContext Result.retry()
             var busy = false
             repeat(2) {
                 currentCoroutineContext().ensureActive()
-                val changes = library.syncChanges()
+                val changes = library.syncChanges().filterNot { it.id.startsWith("resume:") }
                 if (changes.isEmpty()) return@withContext Result.success()
                 val reply = client.call(node, BrinkPeerRequest.Sync(changes)) as? BrinkPeerResponse.Sync ?: return@withContext Result.retry()
                 val playing = BrinkWatchPlaybackPresence.value.takeIf { it.playing }?.id
@@ -73,7 +73,9 @@ class BrinkWatchSyncWorker(context: Context, params: WorkerParameters) : Corouti
                     library.applySync(sent, entry, playing)
                     busy = busy || entry.status == BrinkPeerStatus.Busy
                 } }
-                if (library.syncChanges().none { it.dirty } || busy) return@withContext if (busy) Result.retry() else Result.success()
+                if (library.syncChanges().none { it.dirty && !it.id.startsWith("resume:") } || busy) {
+                    return@withContext if (busy) Result.retry() else Result.success()
+                }
             }
             Result.retry()
         } catch (cancelled: CancellationException) { throw cancelled }

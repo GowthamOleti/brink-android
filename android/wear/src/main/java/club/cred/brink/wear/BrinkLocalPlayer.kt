@@ -28,6 +28,8 @@ data class BrinkLocalState(
     val sleepUntil: Long = 0,
     val trimSilence: Boolean = false,
     val volumeBoost: Boolean = false,
+    val seekable: Boolean = false,
+    val playbackError: Boolean = false,
 )
 
 /** Activity-scoped controller for the watch's own playback service; released when the activity stops. */
@@ -69,16 +71,33 @@ class BrinkLocalPlayer(context: Context) {
         future = null; controller = null; pending = null
     }
 
-    fun play(episode: BrinkWatchEpisode) = withController {
-        if (it.currentMediaItem?.mediaId == episode.id && it.currentMediaItem?.mediaMetadata?.extras?.getString("brink.watch.replica") == episode.replica) { it.play(); return@withController }
-        it.setMediaItem(MediaItem.Builder().setMediaId(episode.id).build(), episode.resumeMs)
-        it.prepare()
-        it.play()
+    fun play(episode: BrinkWatchEpisode) = play(episode.id, episode.resumeMs, episode.replica)
+
+    fun play(id: String, positionMs: Long, replica: String? = null) = withController { player ->
+        val current = player.currentMediaItem
+        if (current?.mediaId != id || current.mediaMetadata.extras?.getString("brink.watch.replica") != replica) {
+            player.setMediaItem(MediaItem.Builder().setMediaId(id).build(), positionMs)
+            player.prepare()
+        } else if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+        else if (player.playbackState == Player.STATE_IDLE) player.prepare()
+        player.play()
     }
 
-    fun toggle() = withController { if (it.isPlaying || it.playWhenReady) it.pause() else { if (it.playbackState == Player.STATE_ENDED) it.seekTo(0); it.play() } }
+    fun toggle() = withController {
+        if ((it.isPlaying || it.playWhenReady) && it.playerError == null) it.pause() else {
+            if (it.playbackState == Player.STATE_ENDED) it.seekTo(0)
+            if (it.playbackState == Player.STATE_IDLE) it.prepare()
+            it.play()
+        }
+    }
     fun back() = withController { it.seekBack() }
     fun forward() = withController { it.seekForward() }
+    fun seekTo(id: String, positionMs: Long) {
+        val player = controller ?: return
+        if (player.currentMediaItem?.mediaId == id && player.isCurrentMediaItemSeekable && player.duration > 0) {
+            player.seekTo(positionMs.coerceIn(0, player.duration))
+        }
+    }
     fun pauseIfPlaying(id: String) = withController { if (it.currentMediaItem?.mediaId == id) it.pause() }
     fun speed(value: Float) = withController { if (value.isFinite() && value in .5f..3f) it.setPlaybackSpeed(value) }
     fun effects(trim: Boolean, boost: Boolean) = withController { controller ->
@@ -111,9 +130,9 @@ class BrinkLocalPlayer(context: Context) {
         val item = player.currentMediaItem
         local.value = item?.let {
             BrinkLocalState(it.mediaId, it.mediaMetadata.title?.toString().orEmpty(), it.mediaMetadata.artist?.toString().orEmpty(),
-                player.playWhenReady && player.playbackState != Player.STATE_ENDED, player.currentPosition.coerceAtLeast(0),
+                player.playWhenReady && player.playbackState != Player.STATE_ENDED && player.playerError == null, player.currentPosition.coerceAtLeast(0),
                 player.duration.coerceAtLeast(0), player.playbackParameters.speed, BrinkWatchControls.timer(app),
-                BrinkWatchControls.trim(app), BrinkWatchControls.boost(app))
+                BrinkWatchControls.trim(app), BrinkWatchControls.boost(app), player.isCurrentMediaItemSeekable, player.playerError != null)
         }
     }
 }

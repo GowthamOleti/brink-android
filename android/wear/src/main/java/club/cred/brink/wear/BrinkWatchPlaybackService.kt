@@ -16,12 +16,13 @@ import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
+import com.google.common.util.concurrent.SettableFuture
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collectLatest
 
 /**
- * Plays episodes saved on the watch. Controllers may only name a saved episode ID; the service resolves it
- * to the app-private file, so no controller can make the watch stream an arbitrary URI.
+ * Resolves episode IDs from the watch's catalog and download library. The app can select a
+ * stream, while system controls continue to operate on the active media session.
  */
 @androidx.annotation.OptIn(UnstableApi::class)
 class BrinkWatchPlaybackService : MediaSessionService() {
@@ -30,10 +31,13 @@ class BrinkWatchPlaybackService : MediaSessionService() {
     private var audioSessionId = C.AUDIO_SESSION_ID_UNSET
     private val main = Handler(Looper.getMainLooper())
     private val library by lazy { BrinkWatchApplication.library(this) }
+    private val catalog by lazy { BrinkWatchApplication.catalog(this) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var sampleId: String? = null
     private var sampleReplica: String? = null
     private var sampleWall = 0L
+    private var progressClock = 0L
+    private var mediaSelection = 0L
     private val sleepTick = object : Runnable {
         override fun run() {
             val deadline = BrinkWatchControls.timer(this@BrinkWatchPlaybackService)
@@ -103,10 +107,17 @@ class BrinkWatchPlaybackService : MediaSessionService() {
             override fun onPlaybackParametersChanged(playbackParameters: androidx.media3.common.PlaybackParameters) {
                 BrinkWatchControls.preferences(this@BrinkWatchPlaybackService).edit().putFloat("speed", playbackParameters.speed).apply()
             }
-            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) { save() }
+            override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
+                player.setWakeMode(if (mediaItem?.localConfiguration?.uri?.scheme == "https") C.WAKE_MODE_NETWORK else C.WAKE_MODE_LOCAL)
+                BrinkWatchControls.preferences(this@BrinkWatchPlaybackService).edit().apply {
+                    if (mediaItem == null) remove("currentEpisode") else putString("currentEpisode", mediaItem.mediaId)
+                }.apply()
+                save()
+            }
             override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
                 if (oldPosition.mediaItem?.mediaId != newPosition.mediaItem?.mediaId)
                     oldPosition.mediaItem?.let { record(it, oldPosition.positionMs, continuing = false) }
+                else if (reason == Player.DISCONTINUITY_REASON_SEEK) save()
             }
         })
         val open = PendingIntent.getActivity(this, 0, Intent(this, BrinkWatchActivity::class.java)
@@ -151,20 +162,44 @@ class BrinkWatchPlaybackService : MediaSessionService() {
                     else androidx.media3.session.SessionError.ERROR_BAD_VALUE))
             }
             override fun onAddMediaItems(mediaSession: MediaSession, controller: MediaSession.ControllerInfo,
-                mediaItems: MutableList<MediaItem>): ListenableFuture<MutableList<MediaItem>> =
-                Futures.immediateFuture(mediaItems.mapNotNull { resolve(it.mediaId) }.toMutableList())
+                mediaItems: MutableList<MediaItem>): ListenableFuture<MutableList<MediaItem>> {
+                if (controller.uid != android.os.Process.myUid() || mediaItems.size != 1) {
+                    return Futures.immediateFuture(mutableListOf())
+                }
+                mediaSelection++
+                val id = mediaItems.single().mediaId
+                val result = SettableFuture.create<MutableList<MediaItem>>()
+                val job = scope.launch(Dispatchers.IO) {
+                    try { result.set(listOfNotNull(resolve(id)).toMutableList()) }
+                    catch (cancelled: CancellationException) { result.cancel(false); throw cancelled }
+                    catch (error: Exception) { result.setException(error) }
+                }
+                result.addListener({ if (result.isCancelled) job.cancel() }, { it.run() })
+                return result
+            }
         }).build()
+        val initialSelection = mediaSelection
+        scope.launch {
+            val restore = withContext(Dispatchers.IO) {
+                val id = BrinkWatchControls.preferences(this@BrinkWatchPlaybackService).getString("currentEpisode", null)
+                    ?: return@withContext null
+                val item = resolve(id) ?: return@withContext null
+                val position = if (id.startsWith("resume:")) catalog.position(id).resumeMs else library.find(id)?.resumeMs ?: 0L
+                item to position
+            } ?: return@launch
+            if (mediaSelection == initialSelection && player.currentMediaItem == null) player.setMediaItem(restore.first, restore.second)
+        }
         scope.launch {
             var applied: Pair<String, Long>? = null
             library.entries.collectLatest { entries ->
                 val item = player.currentMediaItem ?: return@collectLatest
-                val replica = item.mediaMetadata.extras?.getString("brink.watch.replica")
+                val replica = item.mediaMetadata.extras?.getString("brink.watch.replica") ?: return@collectLatest
                 val entry = entries.firstOrNull { it.id == item.mediaId && it.replica == replica }
                 if (entry == null) { player.pause(); player.clearMediaItems(); return@collectLatest }
                 val version = entry.replica to entry.appliedVersion
                 if (version != applied) {
                     applied = version
-                    if (!player.playWhenReady) player.seekTo(entry.resumeMs)
+                    if (!player.playWhenReady && !item.mediaId.startsWith("resume:")) player.seekTo(entry.resumeMs)
                 }
             }
         }
@@ -172,11 +207,13 @@ class BrinkWatchPlaybackService : MediaSessionService() {
     }
 
     private fun resolve(id: String): MediaItem? {
-        val episode = library.find(id)?.takeIf { it.state == BrinkWatchDownloadState.Ready } ?: return null
-        val file = library.audioFile(id).takeIf { it.isFile } ?: return null
-        return MediaItem.Builder().setMediaId(id).setUri(Uri.fromFile(file))
-            .setMediaMetadata(MediaMetadata.Builder().setTitle(episode.title).setArtist(episode.showTitle)
-                .setExtras(android.os.Bundle().apply { putString("brink.watch.replica", episode.replica) })
+        val saved = library.find(id)?.takeIf { it.state == BrinkWatchDownloadState.Ready && library.audioFile(id).isFile }
+        val episode = if (saved == null) catalog.episode(id) ?: return null else null
+        val source = if (saved != null) Uri.fromFile(library.audioFile(id)) else Uri.parse(requireNotNull(episode).audio)
+        return MediaItem.Builder().setMediaId(id).setUri(source)
+            .setMimeType(episode?.mimeType?.takeIf { it.isNotBlank() })
+            .setMediaMetadata(MediaMetadata.Builder().setTitle(saved?.title ?: episode?.title).setArtist(saved?.showTitle ?: episode?.podcast?.title)
+                .setExtras(android.os.Bundle().apply { saved?.let { putString("brink.watch.replica", it.replica) } })
                 .setMediaType(MediaMetadata.MEDIA_TYPE_PODCAST_EPISODE).build())
             .build()
     }
@@ -184,12 +221,20 @@ class BrinkWatchPlaybackService : MediaSessionService() {
     private fun save(completing: Boolean = false) {
         val player = session?.player ?: return
         val id = player.currentMediaItem?.mediaId ?: return
-        if (player.playbackState == Player.STATE_ENDED && !completing) return
+        if (!completing && (player.playbackState == Player.STATE_ENDED || player.playbackState == Player.STATE_IDLE)) return
         BrinkWatchPlaybackPolicy.checkpoint(player.currentPosition, player.duration)?.let {
-            player.currentMediaItem?.let { item -> record(item, it, continuing = player.isPlaying && !completing) }
+            player.currentMediaItem?.let { item -> record(item, it, continuing = player.isPlaying && !completing, completed = completing) }
         }
     }
-    private fun record(item: MediaItem, position: Long, continuing: Boolean) {
+    private fun record(item: MediaItem, position: Long, continuing: Boolean, completed: Boolean = false) {
+        if (item.mediaId.startsWith("resume:")) {
+            progressClock = maxOf(System.currentTimeMillis(), progressClock + 1)
+            val changedAt = progressClock
+            (application as BrinkWatchApplication).checkpoints.launch {
+                catalog.record(item.mediaId, position, completed, changedAt)
+                BrinkWatchCloud.changed(this@BrinkWatchPlaybackService)
+            }
+        }
         val entry = library.find(item.mediaId) ?: return
         if (entry.replica != item.mediaMetadata.extras?.getString("brink.watch.replica")) return
         val now = android.os.SystemClock.elapsedRealtime()

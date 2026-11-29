@@ -6,6 +6,7 @@ import java.io.DataInputStream
 import java.io.DataOutputStream
 import java.io.EOFException
 import java.io.IOException
+import java.util.Base64
 
 /**
  * Data Layer contract between the Brink phone app and the Brink watch app.
@@ -28,6 +29,7 @@ object BrinkWearProtocol {
     const val PHONE_CAPABILITY = "brink_phone_remote"
     const val PHONE_ACTIONS_CAPABILITY = "brink_phone_actions_v1"
     const val PHONE_BROWSE_CAPABILITY = "brink_phone_browse_v1"
+    const val PHONE_SEARCH_CAPABILITY = "brink_phone_search_v1"
     const val BROWSE_ROOT = "brink:auto:v1:root"
     const val MAX_BROWSE_NODE = 1024
     const val BROWSE_PAGE_SIZE = 4
@@ -52,6 +54,13 @@ object BrinkWearProtocol {
     internal const val KIND_HANDOFF = 6
     internal const val KIND_BROWSE_REQUEST = 7
     internal const val KIND_BROWSE_PAGE = 8
+
+    /** Search is an opaque node in the existing bounded browse protocol. */
+    fun searchNode(text: String): String? {
+        val query = text.trim().takeIf { it.length in 1..160 && it.none(Char::isISOControl) } ?: return null
+        val encoded = Base64.getUrlEncoder().withoutPadding().encodeToString(query.toByteArray(Charsets.UTF_8))
+        return "brink:auto:v1:search:$encoded:0:0"
+    }
 }
 
 enum class BrinkRemotePhase(internal val wire: Int) {

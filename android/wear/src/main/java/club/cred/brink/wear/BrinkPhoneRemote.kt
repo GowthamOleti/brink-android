@@ -40,6 +40,7 @@ data class BrinkPhoneUi(
     val actionsSupported: Boolean = false,
     val browseSupported: Boolean = false,
     val peerSupported: Boolean = false,
+    val searchSupported: Boolean = false,
 ) {
     fun position(now: Long): Long = state?.projectedPosition(now - receivedAt) ?: 0
     fun stale(now: Long): Boolean = state != null && now - receivedAt > BrinkPhonePollPolicy.STALE_MS
@@ -189,8 +190,10 @@ class BrinkPhoneRemote(context: Context) : MessageClient.OnMessageReceivedListen
         node = chosen?.id
         val actions = chosen != null && all[BrinkWearProtocol.PHONE_ACTIONS_CAPABILITY]?.nodes?.any { it.id == chosen.id } == true
         val browse = chosen != null && all[BrinkWearProtocol.PHONE_BROWSE_CAPABILITY]?.nodes?.any { it.id == chosen.id } == true
+        val search = browse && all[BrinkWearProtocol.PHONE_SEARCH_CAPABILITY]?.nodes?.any { it.id == chosen.id } == true
         val peer = chosen != null && all[club.cred.brink.wear.protocol.BrinkWearPeerProtocol.CAPABILITY]?.nodes?.any { it.id == chosen.id } == true
-        ui.update { it.copy(link = if (chosen == null) BrinkPhoneLink.NoPhone else it.link, actionsSupported = actions, browseSupported = browse, peerSupported = peer) }
+        ui.update { it.copy(link = if (chosen == null) BrinkPhoneLink.NoPhone else it.link, actionsSupported = actions,
+            browseSupported = browse, peerSupported = peer, searchSupported = search) }
         return chosen?.id
     }
 

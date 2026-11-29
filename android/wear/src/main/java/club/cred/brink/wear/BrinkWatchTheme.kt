@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.wear.compose.material3.ColorScheme
 import androidx.wear.compose.material3.MaterialTheme
+import androidx.wear.compose.material3.MotionScheme
 
 /**
  * Monochrome Brink chrome on the watch: black canvas, white primary controls, neutral grey surfaces.
@@ -38,5 +39,5 @@ private val BrinkWatchColors = ColorScheme(
 
 @Composable
 fun BrinkWatchTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = BrinkWatchColors, content = content)
+    MaterialTheme(colorScheme = BrinkWatchColors, motionScheme = MotionScheme.expressive(), content = content)
 }

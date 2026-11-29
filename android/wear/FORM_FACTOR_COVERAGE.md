@@ -1,19 +1,19 @@
-# Wear OS screen coverage, November 26
+# Brink on Wear OS
 
-Wear is a native companion and offline player, not a scaled-down phone layout. The watch's own library and playback work for saved audio after the phone disconnects. It is not a standalone podcast discovery or account client. The phone library is paged over the local paired transport.
+Brink runs over the watch’s own internet connection. The home screen puts Discover, Your podcasts, Listening history and Downloads first. Phone remote and paired library features are still available.
 
-| Surface | Present in this checkout | Still to finish or verify |
-| --- | --- | --- |
-| Home | Phone and watch playback destinations, Up Next, local storage count, conditional phone library, and independent Watch settings. | Round small/large watches, large text, rotary scrolling and TalkBack. |
-| Phone remote | Phone title/status, play/pause, skips, progress, save current episode. | Control after phone process death, stale state and reconnect on actual Data Layer. |
-| Phone library | Paged podcasts, playlists, liked items/collections and save to watch. | Real large library paging, restoration and disconnected/resume behavior. No full independent search or discovery. |
-| Up Next | Bounded preview, copy/download/open on watch, play chosen item on a supported phone. | Test idle phone, active playback and queue changes. No on-watch reorder/removal. |
-| On watch | Offline saved episodes and statuses; Watch settings entry also covers Tile/complication launches. | Real storage pressure, local playback without phone and cancellation after a reboot. |
-| Episode | Resume, download retry/cancel/removal, completion, explicit sync conflict resolution, and handoff to phone. | Transfer interruption and resumption, no duplicate progress on retry, safe playback handoff on a physical paired set. |
-| Watch player and playback options | Local playback, skips, position, speed presets/adjustments, trim silence, volume options, sleep timer and phone handoff. | Bluetooth and speaker/output selector, lock/ambient, timer while backgrounded, reconnect and suspend. No chapter navigation or transcripts. |
-| Watch settings | Automatic phone sync persists independently of playback. Manual sync can be triggered on a compatible reachable phone if the watch has a saved entry, even with automatic sync off. | Actual WorkManager scheduling and state after force-close/reopen, update/missing phone copy. |
-| Tile and watch-face complication | Local saved count and watch library links; media session supplies playback integration. | Freshness, permissions, taps from a warm task, media controls, time-to-resume after restart. |
+| Surface | Supported on the watch |
+| --- | --- |
+| Discover | Browse the local storefront’s podcast chart, search by name or enter a podcast RSS link with the watch’s keyboard or dictation. |
+| Your podcasts | Follow and unfollow, see follows offline, and open paged episode listings. Brink keeps a bounded metadata cache for recently opened feeds. |
+| Playback | Stream directly or play a saved copy. Continue from listening history or reopen the last player. Native Media3 controls include seeking, playback speed, effects, sleep timer and system audio output selection. |
+| Downloads | Download eligible HTTPS audio over Wi-Fi or cellular for offline playback. The watch keeps its existing storage budget. |
+| Library sync | Sign in with Google under Watch settings → Library sync. Brink syncs follows, listening positions and completion with compatible clients signed into the same library. Audio files stay on the device that saved them. |
+| Paired features | Phone remote, paired library search, Up Next, handoff and private phone-file transfer remain available. |
+| Tile and complication | Open downloaded episodes from the watch face or tile. System media controls use the watch’s media session. |
 
-Acceptance order: first install same-signed phone/watch builds on real hardware and verify playback, sync, private transfers, Tile/complication and Bluetooth; then audit round-watch layouts and rotary input. Defer direct account/discovery/transcripts to separate watch-native designs rather than copying desktop and phone flows into the watch UI. The watch is its own Android module and needs separate locale coverage alongside the handheld 40-language work.
+Set `brinkGoogleSyncClientId` or `BRINK_GOOGLE_SYNC_CLIENT_ID` to enable Google sign-in. The OAuth audience must be registered with the Brink sync service. Discovery, follows, streams and downloads also work in guest mode. An older Android installation that saved its library to Drive needs the updated Android app to publish that library to live sync. Drive backup recovery is available on the phone.
 
-Host validation for this pass: offline debug APK, unsigned release AAB, Wear debug lint (zero errors), 40 watch host tests and the unchanged 18-test protocol suite. No watch/emulator UI, Bluetooth, pairing or installation checks were run.
+Feed parsing reads small windows. SQLite stores follows, playback history and pending edits as separate rows. A sync page applies in one transaction with its cursor. An edit made during a sync request stays queued for the next pass.
+
+Manual device checks cover watch-only Wi-Fi or LTE, Google sign-in, cross-device changes while the phone is offline, Bluetooth output, downloads without connectivity, and round-watch navigation at large text sizes.
