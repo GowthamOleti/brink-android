@@ -7,7 +7,7 @@ import org.json.JSONObject
 
 /** Three-way merge of account data. The catalog is read in SQLite row order, one episode at a time. */
 internal object BrinkCloudLibraryMerge {
-    private val keyed = setOf("bookmarks", "playlists", "folders", "smartPlaylists", "liked", "followed",
+    private val keyed = setOf("bookmarks", BrinkBookmarkFolderStore.DOCUMENT_FIELD, "playlists", "folders", "smartPlaylists", "liked", "followed",
         "progress.history", "progress.completed", "progress.resumes", "archive.entries",
         "extras.topics", "extras.publishers", "extras.savedArticles", "listeningStats.playedDays")
     private val stringSets = setOf("liked", "followed", "progress.completed", "extras.topics", "extras.publishers",
@@ -28,6 +28,7 @@ internal object BrinkCloudLibraryMerge {
                 val value = local.metadata.opt(key)
                 if (value == null) fields.remove(key) else fields.put(key, value)
             }
+            normalizeBookmarkFolders(fields)
             val sourceProgress = local.metadata.getJSONObject("progress")
             val mergedProgress = fields.getJSONObject("progress")
             fields.put("progress", JSONObject().apply {
@@ -38,7 +39,8 @@ internal object BrinkCloudLibraryMerge {
             })
         }
         return BrinkPreparedBackup.create(context, checkActive, cloudAudio = true) { output ->
-            JsonWriter(output.writer(Charsets.UTF_8)).use { writer ->
+            // Buffered so each JSON token is not its own native UTF-8 encode call.
+            JsonWriter(output.writer(Charsets.UTF_8).buffered()).use { writer ->
                 writer.beginObject()
                 fields.keys().forEach { key ->
                     writer.name(key)
@@ -57,7 +59,9 @@ internal object BrinkCloudLibraryMerge {
                         val row = if (id == "local-files") {
                             merge("audio", baseline?.episode(episode), local.episode(episode), remote.episode(episode),
                                 initial = baseline == null) as? JSONObject
-                        } else remote.episode(episode) ?: local.episode(episode)
+                        // A feed followed twice keeps one copy of each episode under whichever show last refreshed
+                        // it, so the other phone may file the same ID under the other show. Its row names that show.
+                        } else remote.episode(episode)?.takeIf { it.optString("showId") == id } ?: local.episode(episode)
                         row?.let { BrinkBackupJson.writeValue(writer, it) }
                     }
                     for (episode in remote.episodeIds(id)) {
@@ -78,17 +82,36 @@ internal object BrinkCloudLibraryMerge {
         val result = JSONObject()
         merged.keys().forEach { result.put(it, merged.get(it)) }
         normalizeFolders(result, base, local, remote)
+        normalizeBookmarkFolders(result)
+        // Up Next and the playhead merge separately. Listening here only moves the position, so it must not undo a
+        // queue edit made on another phone, and a queue edit here must not move the other phone's playhead.
         val localQueue = local.optJSONArray("queue")
         val remoteQueue = remote.optJSONArray("queue")
-        val useLocal = base != null && (!same(base.opt("queue"), localQueue) ||
-            !same(base.opt("playback"), local.opt("playback"))) &&
-            (same(base.opt("queue"), remoteQueue) || !same(localQueue, remoteQueue))
-        val playbackSource = if (useLocal || remote.optJSONObject("playback") == null) local else remote
-        result.put("queue", playbackSource.getJSONArray("queue"))
-        if (playbackSource.has("playback")) result.put("playback", playbackSource.getJSONObject("playback"))
-        else result.remove("playback")
+        val baseQueue = base?.opt("queue")
+        val queueFromLocal = base != null && !same(baseQueue, localQueue) && (same(baseQueue, remoteQueue) || !same(localQueue, remoteQueue))
+        val playheadFromLocal = base != null && !same(playhead(base), playhead(local)) &&
+            (same(playhead(base), playhead(remote)) || !same(playhead(local), playhead(remote)))
+        val queueSource = if (queueFromLocal || remoteQueue == null || base == null && remote.optJSONObject("playback") == null) local else remote
+        val playheadSource = if (playheadFromLocal || remote.optJSONObject("playback") == null) local else remote
+        val playback = playheadSource.optJSONObject("playback")
+        val current = playback?.takeUnless { it.isNull("current") }?.optString("current")
+        val queue = queueSource.getJSONArray("queue").let { rows ->
+            JSONArray().apply { for (i in 0 until rows.length()) rows.getString(i).takeIf { it != current }?.let(::put) }
+        }
+        result.put("queue", queue)
+        if (playback != null) {
+            result.put("playback", JSONObject().apply {
+                playback.keys().forEach { key -> put(key, playback.get(key)) }
+                put("queue", queue)
+            })
+        } else result.remove("playback")
         result.put("createdAt", System.currentTimeMillis())
         return result
+    }
+
+    /** The current episode and its position, without the queue the playback snapshot also carries. */
+    private fun playhead(document: JSONObject): JSONObject? = document.optJSONObject("playback")?.let { playback ->
+        JSONObject().put("current", playback.opt("current")).put("position", playback.opt("position"))
     }
 
     /** The same show can be moved to different folders on two phones. Preserve one assignment. */
@@ -161,6 +184,22 @@ internal object BrinkCloudLibraryMerge {
 
     private fun isListeningCounter(path: String): Boolean =
         path in listeningCounters || path.startsWith("listeningStats.daily.") || path.startsWith("listeningStats.yearShows.")
+
+    private fun normalizeBookmarkFolders(result: JSONObject) {
+        val ids = BrinkBookmarkFolderStore.foldersFromDocument(result).mapTo(HashSet()) { it.id }
+        val bookmarks = result.optJSONArray("bookmarks") ?: return
+        var cleaned: JSONArray? = null
+        for (index in 0 until bookmarks.length()) {
+            val row = bookmarks.getJSONObject(index)
+            val updated = if (row.optString(BrinkBookmarkFolderStore.FOLDER_FIELD) !in ids)
+                BrinkBookmarkFolderStore.withoutFolder(row) else row
+            if (cleaned == null && updated !== row) {
+                cleaned = JSONArray().apply { for (previous in 0 until index) put(bookmarks.getJSONObject(previous)) }
+            }
+            cleaned?.put(updated)
+        }
+        cleaned?.let { result.put("bookmarks", it) }
+    }
 
     private fun mergeItems(path: String, base: JSONArray?, local: JSONArray, remote: JSONArray, initial: Boolean): JSONArray {
         fun index(rows: JSONArray?): Map<String, Any> = buildMap {

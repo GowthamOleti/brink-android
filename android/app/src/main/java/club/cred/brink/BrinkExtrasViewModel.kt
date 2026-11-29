@@ -3,6 +3,7 @@ package club.cred.brink
 import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
+import android.net.Uri
 import android.text.Html
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -55,7 +56,7 @@ internal data class BrinkExtrasState(
     val loaded: Boolean = false, val onboardingComplete: Boolean = false, val displayName: String = "", val topics: Set<String> = emptySet(),
     val articles: List<NewsArticle> = emptyList(), val savedArticles: List<NewsArticle> = emptyList(),
     val followedPublishers: Set<String> = emptySet(), val loading: Boolean = false, val error: String? = null,
-    val refreshedAt: Long = 0,
+    val refreshedAt: Long = 0, val photo: String? = null,
 )
 
 class BrinkExtrasViewModel(application: Application) : AndroidViewModel(application) {
@@ -64,6 +65,8 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
     private var preferences: SharedPreferences? = null
     private val mutableState = MutableStateFlow(BrinkExtrasState())
     internal val state = mutableState.asStateFlow()
+    private val importingPhoto = MutableStateFlow(false)
+    internal val photoLoading = importingPhoto.asStateFlow()
     private var reloadJob: Job? = null
     private var reloadRequested = false
     private var cleared = false
@@ -113,12 +116,12 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
-    private fun mutate(optimistic: (BrinkExtrasState) -> BrinkExtrasState = { it }, onCommitted: () -> Unit = {},
+    private fun mutate(optimistic: (BrinkExtrasState) -> BrinkExtrasState = { it }, onCommitted: () -> Unit = {}, onFailure: () -> Unit = {},
+        epoch: Long = BrinkStorage.restoreEpoch(),
         action: (SharedPreferences) -> Unit) {
         val prefs = preferences ?: return
-        if (!mutableState.value.loaded || BrinkStorage.restoring || cleared) return
+        if (!mutableState.value.loaded || BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch() || cleared) return
         val ticket = ++mutationGeneration
-        val epoch = BrinkStorage.restoreEpoch()
         pendingWrites += ticket
         writeError = null
         mutableState.update { optimistic(it).copy(loading = true, error = null) }
@@ -130,7 +133,10 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
             }
             catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
-                if (epoch == BrinkStorage.restoreEpoch()) writeError = "Your profile change could not be saved. Please try again."
+                if (epoch == BrinkStorage.restoreEpoch()) {
+                    writeError = "Your profile change could not be saved. Please try again."
+                    onFailure()
+                }
             } finally {
                 pendingWrites -= ticket
                 if (!cleared && pendingWrites.isEmpty()) {
@@ -152,6 +158,21 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
     fun updateName(name: String) {
         val cleaned = name.trim().take(60)
         mutate(optimistic = { it.copy(displayName = cleaned) }) { it.edit().putString("displayName", cleaned).commit() }
+    }
+    internal fun updatePhoto(uri: Uri?, onFailure: () -> Unit) {
+        if (!state.value.loaded || importingPhoto.value || BrinkStorage.restoring) return
+        val epoch = BrinkStorage.restoreEpoch()
+        importingPhoto.value = true
+        viewModelScope.launch {
+            try {
+                val photo = if (uri == null) null else withContext(Dispatchers.IO) { BrinkProfilePhoto.import(getApplication(), uri) }
+                mutate(optimistic = { it.copy(photo = photo) }, onFailure = onFailure, epoch = epoch) {
+                    check(it.edit().putString(BrinkProfilePhoto.KEY, photo).commit())
+                }
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { if (epoch == BrinkStorage.restoreEpoch()) onFailure() }
+            finally { importingPhoto.value = false }
+        }
     }
     internal fun setTopics(topics: Set<String>) {
         val selected = topics.toSet()
@@ -197,7 +218,8 @@ class BrinkExtrasViewModel(application: Application) : AndroidViewModel(applicat
             return BrinkExtrasState(loaded = true,
                 onboardingComplete = values["onboardingComplete"]?.let { it as Boolean } ?: false,
                 displayName = values["displayName"]?.let { it as String }.orEmpty(), topics = topics,
-                followedPublishers = publishers, refreshedAt = values["refreshedAt"]?.let { it as Long } ?: 0)
+                followedPublishers = publishers, refreshedAt = values["refreshedAt"]?.let { it as Long } ?: 0,
+                photo = values[BrinkProfilePhoto.KEY] as? String)
         }
     }
 }
@@ -293,8 +315,14 @@ object BrinkExtrasBackup {
             .put("publishers", JSONArray(prefs.getStringSet("publishers", emptySet()).orEmpty().toList()))
             .put("savedArticles", JSONArray(prefs.getString("savedArticles", "[]")))
             .put("onboardingComplete", prefs.getBoolean("onboardingComplete", false))
+            .put(BrinkProfilePhoto.KEY, prefs.getString(BrinkProfilePhoto.KEY, null))
     }
     fun validate(data: JSONObject) {
+        BrinkProfilePhoto.fromBackup(data)
+        validateProfile(data)
+    }
+
+    private fun validateProfile(data: JSONObject) {
         require(!data.has("displayName") || data.get("displayName") is String) { "Invalid profile name in backup" }
         for (key in listOf("topics", "publishers")) {
             if (!data.has(key)) continue
@@ -316,13 +344,15 @@ object BrinkExtrasBackup {
         }
     }
     fun restore(context: Context, data: JSONObject) {
-        validate(data)
+        val photo = BrinkProfilePhoto.fromBackup(data)
+        validateProfile(data)
         fun set(key: String): Set<String> = data.optJSONArray(key)?.let { array ->
             (0 until array.length()).map { array.getString(it).take(100) }.toSet()
         }.orEmpty()
         val saved = articlesFrom(data.optJSONArray("savedArticles")?.toString())
         BrinkStorage.preferences(context, "brink-extras").edit()
             .putString("displayName", data.optString("displayName").take(60)).putStringSet("topics", set("topics"))
+            .putString(BrinkProfilePhoto.KEY, photo)
             .putStringSet("publishers", set("publishers")).putString("savedArticles", JSONArray(saved.map { it.json() }).toString())
             .putBoolean("onboardingComplete", data.optBoolean("onboardingComplete", true)).apply()
     }

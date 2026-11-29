@@ -116,6 +116,49 @@ class BrinkBookmarksStoreTest {
         } finally { executor.shutdownNow() }
     }
 
+    @Test fun movingBetweenFoldersPreservesNotesAndEmptyFoldersAndDoesNotRewriteTheBank() {
+        val bank = BrinkBookmarksStore(context)
+        val folders = BrinkBookmarkFolderStore(context)
+        val bookmark = Bookmark("episode/one", 4000L, note = "Original", excerpt = "Excerpt")
+        bank.add(bookmark)
+        val revision = bank.revision()
+        val first = folders.create("  Ideas ")
+        assertEquals(first, folders.create("ideas"))
+        val second = folders.create("Examples")
+        folders.move(bookmark, first.id)
+        folders.move(bookmark, second.id)
+        assertEquals(second.id, folders.folderFor(bookmark.episodeId, bookmark.positionMs))
+        assertEquals(revision, bank.revision())
+        assertEquals(listOf(bookmark), bank.snapshot())
+
+        bank.edit(bookmark, "Edited")
+        val saved = bank.snapshot().single()
+        assertTrue(bank.containsMoment(bookmark))
+        assertEquals(second.id, folders.folderFor(saved.episodeId, saved.positionMs))
+        folders.delete(second.id)
+        assertNull(folders.folderFor(saved.episodeId, saved.positionMs))
+        BrinkStorage.closeForTests()
+        assertEquals(listOf(first), BrinkBookmarkFolderStore(context).folders())
+        assertEquals(listOf(saved), BrinkBookmarksStore(context).snapshot())
+    }
+
+    @Test fun deletingABookmarkClearsItsMembershipWithoutMovingOtherMoments() {
+        val bank = BrinkBookmarksStore(context)
+        val folders = BrinkBookmarkFolderStore(context)
+        val folder = folders.create("Ideas")
+        val first = Bookmark("episode", 0)
+        val later = Bookmark("episode", 1200)
+        bank.add(first)
+        bank.add(later)
+        folders.move(first, folder.id)
+        folders.move(later, folder.id)
+        bank.remove(first)
+        assertNull(folders.folderFor(first.episodeId, first.positionMs))
+        assertEquals(folder.id, folders.folderFor(later.episodeId, later.positionMs))
+        folders.move(later, null)
+        assertNull(folders.folderFor(later.episodeId, later.positionMs))
+    }
+
     @Test fun bookmarksAndRevisionSurviveReopeningTheDatabase() {
         val value = Bookmark("episode", 42_123, "A saved passage")
         BrinkBookmarksStore(context).add(value)

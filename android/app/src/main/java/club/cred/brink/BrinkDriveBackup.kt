@@ -31,6 +31,12 @@ internal object BrinkDriveBackup {
     internal const val REVISION_KEY = "backupRevision"
     /** A change waits this long, so a burst of edits or a listening session's checkpoints becomes one backup. */
     internal const val SOON_DELAY_MINUTES = 15L
+    /** When a library last failed the size limit. Automatic runs skip until a day has passed; a manual backup still tries. */
+    internal const val TOO_LARGE_AT_KEY = "tooLargeAt"
+    internal val TOO_LARGE_BACKOFF_MS = TimeUnit.DAYS.toMillis(1)
+
+    /** Each skipped run costs a preference read, not a snapshot written to cache and thrown away. */
+    internal fun backingOff(tooLargeAt: Long, now: Long): Boolean = tooLargeAt > 0 && now - tooLargeAt in 0 until TOO_LARGE_BACKOFF_MS
     private val scope by lazy { CoroutineScope(SupervisorJob() + Dispatchers.IO) }
 
     /** Off the caller's thread: SharedPreferences may load from disk and WorkManager writes its own database. */
@@ -71,12 +77,12 @@ internal object BrinkDriveBackup {
         // Read before the snapshot: a change racing it is captured but still triggers the next backup.
         val revision = withContext(Dispatchers.IO) { libraryRevision(context) }
         val audio = BrinkCloudAudio.references(context, writer, uploadNew = includeAudio)
-        val prepared = BrinkBackupSnapshot.afterPendingWrites(context, audio)
+        val prepared = BrinkBackupSnapshot.afterPendingWrites(context, audio, trimCatalog = true)
         val saved = try {
             checkOwner()
             writer.upload(prepared)
         } finally { withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) { prepared.close() } }
-        prefs(context).edit().putLong("lastBackup", System.currentTimeMillis()).putLong(REVISION_KEY, revision).remove("problem").apply()
+        prefs(context).edit().putLong("lastBackup", System.currentTimeMillis()).putLong(REVISION_KEY, revision).remove("problem").remove(TOO_LARGE_AT_KEY).apply()
         return saved
     }
 
@@ -105,6 +111,7 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
             // Nothing changed since the last verified backup: no snapshot, no upload.
             if (prefs.getLong(BrinkDriveBackup.REVISION_KEY, Long.MIN_VALUE) ==
                 withContext(Dispatchers.IO) { BrinkDriveBackup.libraryRevision(applicationContext) }) return@withLock Result.success()
+            if (BrinkDriveBackup.backingOff(prefs.getLong(BrinkDriveBackup.TOO_LARGE_AT_KEY, 0), System.currentTimeMillis())) return@withLock Result.success()
             val authorization = Identity.getAuthorizationClient(applicationContext)
                 .authorize(BrinkDriveBackup.authorization(account)).await()
             if (authorization.hasResolution() || authorization.accessToken == null) {
@@ -116,6 +123,11 @@ class BrinkDriveBackupWorker(context: Context, parameters: WorkerParameters) : C
             BrinkDriveBackup.upload(applicationContext, client, prefs.getBoolean("importedAudio", false))
             Result.success()
         } catch (cancel: CancellationException) { throw cancel }
+        catch (tooLarge: BrinkBackupJson.TooLarge) {
+            prefs.edit().putLong(BrinkDriveBackup.TOO_LARGE_AT_KEY, System.currentTimeMillis())
+                .putString("problem", "${tooLarge.message?.take(200).orEmpty()} Automatic backup will try again tomorrow.".trim()).apply()
+            Result.success()
+        }
         catch (error: Exception) {
             prefs.edit().putString("problem", error.message?.take(180) ?: "Automatic backup failed. Open Library Backup to retry.").apply()
             if (error is java.io.IOException || error is DriveFailure && (error.status == 429 || error.status >= 500)) Result.retry() else Result.failure()

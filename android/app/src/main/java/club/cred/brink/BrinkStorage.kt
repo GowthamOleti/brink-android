@@ -117,6 +117,12 @@ internal object BrinkStorage {
             originalPreferenceDocuments[name] = readRecord(db, name)
         }
         transactionDocuments.remove(name)
+        // Writing the value a record already holds is not a change. Marking it written would count as a library edit
+        // (Google sync publishes again) and refresh every reader of that record.
+        val unchanged = db.compileStatement("SELECT count(*) FROM records WHERE name = ? AND value = ?").use {
+            it.bindString(1, name); it.bindString(2, value); it.simpleQueryForLong() > 0
+        }
+        if (unchanged) return
         val values = ContentValues().apply { put("name", name); put("value", value) }
         check(db.insertWithOnConflict("records", null, values, SQLiteDatabase.CONFLICT_REPLACE) != -1L) { "Library could not be saved" }
         writtenRecords.add(name)
@@ -390,6 +396,30 @@ internal object BrinkStorage {
         db.delete("catalog_member_versions", "slot NOT IN (SELECT slot FROM catalog_live_slots)", null)
         db.delete("catalog_live_names", null, null); db.delete("catalog_live_slots", null, null)
     }
+    fun catalogMembershipSealed(context: Context, slot: String, version: String): Boolean =
+        database(context).rawQuery("SELECT 1 FROM catalog_member_versions WHERE slot = ? AND version = ?", arrayOf(slot, version)).use { it.moveToFirst() }
+    /** Before one show's slot is rewritten, sets its current members aside for [collectCatalogSlotGarbage]. */
+    fun beginCatalogSlotUpdate(context: Context, slot: String?) {
+        val db = database(context)
+        db.execSQL("CREATE TEMP TABLE IF NOT EXISTS catalog_previous_members (name TEXT PRIMARY KEY NOT NULL)")
+        db.delete("catalog_previous_members", null, null)
+        if (slot != null) db.execSQL("INSERT INTO catalog_previous_members(name) SELECT name FROM catalog_members WHERE slot = ?", arrayOf(slot))
+    }
+    /**
+     * Deletes the rows one rewritten show no longer uses, reading only that show's membership. Names inside the
+     * slot belong to it alone. An episode index can also be claimed by a second show following the same feed, so
+     * it stays while any other slot lists it.
+     */
+    fun collectCatalogSlotGarbage(context: Context, slot: String) {
+        val db = database(context)
+        db.execSQL("DELETE FROM catalog_previous_members WHERE name IN (SELECT name FROM catalog_members WHERE slot = ?)", arrayOf(slot))
+        val own = "catalog-v3/%/$slot/%"
+        var deleted = db.delete("records", "name IN (SELECT name FROM catalog_previous_members WHERE name LIKE ?)", arrayOf(own))
+        deleted += db.delete("records", "name IN (SELECT p.name FROM catalog_previous_members p WHERE p.name NOT LIKE ? AND " +
+            "NOT EXISTS (SELECT 1 FROM catalog_members m WHERE m.name = p.name))", arrayOf(own))
+        db.delete("catalog_previous_members", null, null)
+        if (deleted > 0) writtenRecords.add("catalog-v3/collected")
+    }
     internal fun catalogRecordCount(context: Context): Long = synchronized(lock) {
         database(context).rawQuery("SELECT count(*) FROM records WHERE name LIKE 'catalog-v3/%'", null).use { it.moveToFirst(); it.getLong(0) }
     }
@@ -401,8 +431,15 @@ internal object BrinkStorage {
         if (database(context).delete("records", "name LIKE ?", arrayOf("archive-v1/%")) > 0) writtenRecords.add("archive-v1/deleted")
     }
     internal fun removeCollectionRecord(context: Context, name: String) = transaction(context) {
-        require(name.startsWith("collections-v1/") || name.startsWith("archive-v1/")) { "Only a collection record may be removed here" }
+        require(name.startsWith("collections-v1/") || name.startsWith("archive-v1/") || name.startsWith(BrinkBookmarkFolderStore.MEMBERS)) { "Only a collection record may be removed here" }
         if (database(context).delete("records", "name = ?", arrayOf(name)) > 0) writtenRecords.add(name)
+    }
+    internal fun removeBookmarkFolderMemberships(context: Context, folderId: String?) = transaction(context) {
+        val prefix = BrinkBookmarkFolderStore.MEMBERS
+        val range = arrayOf(prefix, prefix.dropLast(1) + "0")
+        val deleted = if (folderId == null) database(context).delete("records", "name >= ? AND name < ?", range)
+            else database(context).delete("records", "name >= ? AND name < ? AND value = ?", range + folderId)
+        if (deleted > 0) writtenRecords.add(prefix)
     }
     fun write(context: Context, name: String, value: String) = transaction(context) { put(database(context), name, value) }
     fun <T> transaction(context: Context, action: () -> T): T = synchronized(lock) {
@@ -454,8 +491,14 @@ internal object BrinkStorage {
         BrinkShowPreferencesStore.FAMILY, BrinkAutoQueueStore.RULES_FAMILY, "brink-download-automation")
     private val localOnlyNativeKeys = setOf("lastRefreshAt", "sleepUntil", "sleepTimer")
 
+    /** Automatic-download bookkeeping: per-show clock baselines and completion receipts stay on this phone. */
+    private fun localOnlyDownloadAutomationKey(key: String) =
+        key.startsWith("baseline:") || key.startsWith("completed:") || key == "followEvents"
+
     private fun googleSyncChanges(): Boolean = writtenRecords.any { key ->
-        key in googleSyncRecords || key.startsWith("collections-v1/") || key.startsWith("archive-v1/") ||
+        key in googleSyncRecords && !(key == "brink-download-automation" &&
+            changes[key].orEmpty().let { keys -> keys.isNotEmpty() && keys.all(::localOnlyDownloadAutomationKey) }) ||
+            key.startsWith("collections-v1/") || key.startsWith("archive-v1/") || key.startsWith(BrinkBookmarkFolderStore.PREFIX) ||
             key == BrinkCatalogStore.localFilesRecord
     } || changes["brink-native"].orEmpty().any { it !in localOnlyNativeKeys } ||
         "metered" in changes["brink-downloads"].orEmpty()

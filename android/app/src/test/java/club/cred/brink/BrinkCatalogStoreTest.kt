@@ -285,6 +285,16 @@ class BrinkCatalogStoreTest {
         assertFalse(BrinkCatalogStore.containsEpisode(context, "after"))
     }
 
+    @Test fun resolvingLikedEpisodeOwnersSkipsMissingEpisodesAndKeepsMultipleLikesFromOneShow() {
+        val first = show(listOf(episode("liked-1"), episode("liked-2")))
+        val second = show(listOf(episode("liked-3").copy(showId = "other")))
+            .copy(id = "other", feedUrl = "https://example.com/other")
+        BrinkCatalogStore.save(context, listOf(first, second))
+        val liked = linkedSetOf("liked-1", "missing", "liked-3", "liked-2")
+
+        assertEquals(listOf("show", "other", "show"), BrinkCatalogStore.episodeShowIds(context, liked) {}.toList())
+    }
+
     @Test fun aMissingStructuredManifestNeverSilentlyReloadsTheOlderLegacyInput() {
         BrinkStorage.write(context, "catalog", JSONArray().put(BrinkCatalogCodec.legacyShow(show(listOf(episode("old"))))).toString())
         BrinkCatalogStore.load(context)

@@ -2,6 +2,7 @@ package club.cred.brink
 
 import android.app.Application
 import android.content.Context
+import android.graphics.Bitmap
 import android.util.JsonWriter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
@@ -15,6 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.io.InputStream
@@ -90,20 +92,26 @@ class BrinkStreamingBackupTest {
             assertTrue(backup.containsEpisode("episode-399"))
         }
     }
-    @Test fun oversizedExportFailsWhileWritingAndDeletesOnlyItsTemporaryArtifacts() {
+    @Test fun aFullPhoneFailsWhileWritingAndDeletesOnlyItsTemporaryArtifacts() {
         val before = temporaryCount()
-        val result = runCatching { prepared(3800, "metadata ".repeat(2000)) }
-        assertTrue(result.exceptionOrNull() is IllegalArgumentException)
-        assertTrue(result.exceptionOrNull()!!.message!!.contains("64 MiB"))
+        val result = runCatching { BrinkPreparedBackup.create(context) { output ->
+            output.write("{".toByteArray())
+            // Stands in for the phone filling up part-way through a large backup.
+            BrinkBackupJson.requireSpace(context.cacheDir, Long.MAX_VALUE / 2)
+        } }
+        assertTrue(result.exceptionOrNull() is BrinkBackupJson.OutOfSpace)
+        assertTrue(result.exceptionOrNull() is BrinkBackupJson.TooLarge)
         assertEquals(before, temporaryCount())
     }
 
-    @Test fun libraryOverTwentyMiBStagesAndCompressesUnderTheDriveLimit() {
-        prepared(1500, "metadata ".repeat(2000)).use { backup ->
-            assertTrue(backup.bytes > BrinkBackupJson.MAX_BYTES)
-            assertEquals(1500, backup.preview.episodes)
+    @Test fun aLibraryOverTheOldLimitsStagesAndCompressesWithNoSizeCap() {
+        // About 72 MiB uncompressed: over both the old 64 MiB staging and 20 MiB Drive limits.
+        val count = 4_200
+        prepared(count, "metadata ".repeat(2000)).use { backup ->
+            assertTrue(backup.bytes > 64L * 1024 * 1024)
+            assertEquals(count, backup.preview.episodes)
             val compressed = backup.compressed()
-            assertTrue(compressed.bytes < BrinkBackupJson.MAX_BYTES)
+            assertTrue(compressed.bytes < backup.bytes / 5)
             assertEquals(BrinkBackupJson.md5(compressed.file), compressed.checksum)
             assertSame(compressed, backup.compressed())
         }
@@ -136,6 +144,168 @@ class BrinkStreamingBackupTest {
         assertEquals(listOf("audio", "id", "showId", "showTitle", "title"), slim.keys().asSequence().sorted().toList())
         assertEquals("<p>Notes 0</p>", written("liked").getString("notesHtml"))
         assertEquals("Description", written("started").getString("description"))
+    }
+
+    @Test fun trimmedBackupsKeepEveryEpisodeTheListenersDataPointsAt() {
+        val metadata = metadata().put("liked", JSONArray().put("liked")).put("queue", JSONArray().put("queued"))
+            .put("bookmarks", JSONArray().put(JSONObject().put("episode", "bookmarked").put("position", 1)))
+            .put("playlists", JSONArray().put(JSONObject().put("id", "p").put("name", "P").put("episodes", JSONArray().put("listed"))))
+            .put("progress", JSONObject().put("total", 0).put("completed", JSONArray().put("finished"))
+                .put("history", JSONArray().put(JSONObject().put("id", "heard").put("position", 0).put("listened", 1).put("at", 1)))
+                .put("resumes", JSONArray().put(JSONObject().put("id", "unstarted").put("position", 0))))
+            .put("archive", JSONObject().put("entries", JSONArray().put(JSONObject().put("id", "archived").put("archived", true))))
+            .put("playback", PlaybackSnapshot("playing", listOf("queued"), 5).json())
+        assertEquals(setOf("liked", "queued", "bookmarked", "listed", "finished", "heard", "unstarted", "archived", "playing", "downloaded"),
+            BrinkBackupSnapshot.keptEpisodes(metadata, setOf("downloaded")))
+        assertEquals(emptySet<String>(), BrinkBackupSnapshot.keptEpisodes(metadata().put("playback", PlaybackSnapshot().json())))
+    }
+
+    @Test fun driveAndFileBackupsDropUntouchedEpisodesButSyncKeepsThemAll() = runBlocking {
+        fun row(id: String) = JSONObject().put("id", id).put("showId", "show").put("title", id).put("audio", "https://example.invalid/$id.mp3")
+        val seed = metadata().put("catalog", JSONArray().put(JSONObject().put("id", "show").put("title", "Show")
+            .put("episodes", JSONArray().put(row("liked")).put(row("finished")).put(row("untouched")))))
+        seed.toString().byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }.use { backup ->
+            BrinkStorage.transaction(context) { backup.replaceCatalog(context) }
+        }
+        check(BrinkStorage.preferences(context, "brink-native").edit().putStringSet("liked", setOf("liked")).commit())
+        BrinkProgress(context).restore(JSONObject().put("history", JSONArray()).put("completed", JSONArray().put("finished")).put("total", 0))
+
+        BrinkBackupSnapshot.afterPendingWrites(context, trimCatalog = true).use { trimmed ->
+            assertTrue(trimmed.containsShow("show"))
+            assertTrue(trimmed.containsEpisode("liked") && trimmed.containsEpisode("finished"))
+            assertFalse(trimmed.containsEpisode("untouched"))
+            // The trimmed file passes the same validation a restore runs.
+            val copy = java.io.ByteArrayOutputStream().also(trimmed::copyTo).toByteArray()
+            ByteArrayInputStream(copy).use { BrinkPreparedBackup.fromInput(context, it) }.use { assertEquals(2, it.preview.episodes) }
+        }
+        BrinkBackupSnapshot.afterPendingWrites(context).use { full -> assertTrue(full.containsEpisode("untouched")) }
+    }
+
+    @Test fun applyingASyncDocumentKeepsSavedNotesAndRewritesShowsInPlace() = runBlocking {
+        prepared().use { backup -> BrinkStorage.transaction(context) { backup.replaceCatalog(context) } }
+        val slot = BrinkCatalogStore.savedSlot(context, "show")
+        assertNotNull(slot)
+        // Google sync snapshots every row but leaves out notes for episodes the listener never touched.
+        BrinkBackupSnapshot.afterPendingWrites(context).use { document ->
+            assertFalse(document.episode("episode-1")!!.has("notesHtml"))
+            BrinkStorage.transaction(context) { document.replaceCatalog(context) }
+        }
+        assertEquals(slot, BrinkCatalogStore.savedSlot(context, "show"))
+        assertEquals("<p>Notes 1</p>", BrinkCatalogStore.episode(context, "episode-1")!!.notesHtml)
+        assertEquals("Description", BrinkCatalogStore.episode(context, "episode-0")!!.description)
+
+        // Another phone's edit still lands, with this phone's notes kept beside it.
+        val changed = metadata().put("catalog", JSONArray().put(JSONObject().put("id", "show").put("title", "Show")
+            .put("episodes", JSONArray().put(episode(0).put("title", "Renamed").apply { remove("description"); remove("notesHtml") })
+                .put(JSONObject().put("id", "new").put("showId", "show").put("title", "New").put("audio", "https://example.invalid/new")))))
+        changed.toString().byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }.use { document ->
+            BrinkStorage.transaction(context) { document.replaceCatalog(context) }
+        }
+        val renamed = BrinkCatalogStore.episode(context, "episode-0")!!
+        assertEquals("Renamed", renamed.title)
+        assertEquals("<p>Notes 0</p>", renamed.notesHtml)
+        assertTrue(BrinkCatalogStore.containsEpisode(context, "new"))
+        // Episode rows are feed data: one this phone fetched but the other phone never saw is kept, with its notes.
+        assertEquals("<p>Notes 1</p>", BrinkCatalogStore.episode(context, "episode-1")!!.notesHtml)
+        assertEquals(listOf("episode-0", "new", "episode-1"), BrinkCatalogStore.episodeIds(context, "show").toList())
+    }
+
+    @Test fun aFeedFollowedTwiceKeepsItsEpisodesUnderBothShowsAfterASyncDocument() = runBlocking {
+        fun episode(id: String, show: String) = Episode(id, show, id, show, "Notes $id", "https://example.invalid/$id.mp3", 60, "", 0)
+        fun show(id: String) = Show(id, id, "", "", "", R.drawable.vergecast, listOf(episode("a", id), episode("b", id)))
+        // Followed once from search and once by its URL: the same episode IDs under two shows.
+        BrinkCatalogStore.save(context, listOf(show("itunes-1"), show("feed-1")))
+        val owner = BrinkCatalogStore.indexedShow(context, "a")!!
+        val other = if (owner == "itunes-1") "feed-1" else "itunes-1"
+        // A sync document writes each episode once, under the show its index names.
+        BrinkBackupSnapshot.afterPendingWrites(context).use { document ->
+            assertEquals(0, document.episodeIds(other).count())
+            BrinkStorage.transaction(context) { document.replaceCatalog(context) }
+        }
+        assertEquals(listOf("a", "b"), BrinkCatalogStore.episodeIds(context, other).toList())
+        assertEquals(listOf("a", "b"), BrinkCatalogStore.episodeIds(context, owner).toList())
+        assertEquals(owner, BrinkCatalogStore.indexedShow(context, "a"))
+        assertTrue(BrinkCatalogStore.containsEpisode(context, "a"))
+        // And the next document is the same, so repeated syncs do not flip ownership.
+        BrinkBackupSnapshot.afterPendingWrites(context).use { assertEquals(0, it.episodeIds(other).count()) }
+    }
+
+    @Test fun aSyncDocumentThatChangesNothingRewritesNoRowsAndOneEditRewritesOnlyItsShow() = runBlocking {
+        fun episode(id: String, show: String, title: String = id) =
+            Episode(id, show, title, show, "Description of $id", "https://example.invalid/$id.mp3", 60, "", 0, notesHtml = "<p>Notes $id</p>")
+        fun show(id: String) = Show(id, id, "", "", "", R.drawable.vergecast, List(3) { episode("$id-$it", id) })
+        BrinkCatalogStore.save(context, listOf(show("one"), show("two")))
+        // Routine sync: the document is this phone's own library, with untouched notes left out.
+        BrinkBackupSnapshot.afterPendingWrites(context).use { document ->
+            BrinkStorage.transaction(context) { document.replaceCatalog(context) }
+        }
+        assertEquals(0, BrinkCatalogStore.lastReplaceWrittenRows)
+        assertEquals("<p>Notes one-1</p>", BrinkCatalogStore.episode(context, "one-1")!!.notesHtml)
+        assertEquals(listOf("one-0", "one-1", "one-2"), BrinkCatalogStore.episodeIds(context, "one").toList())
+        // Another phone renamed one episode: that show is rewritten in place with its notes kept, the other is not touched.
+        val changed = BrinkBackupSnapshot.afterPendingWrites(context).use { document ->
+            val text = document.file.readText()
+            text.replace("\"title\":\"two-1\"", "\"title\":\"Renamed\"").also { assertNotEquals(text, it) }
+        }
+        changed.byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }.use { document ->
+            BrinkStorage.transaction(context) { document.replaceCatalog(context) }
+        }
+        assertTrue(BrinkCatalogStore.lastReplaceWrittenRows in 1..4)
+        assertEquals("Renamed", BrinkCatalogStore.episode(context, "two-1")!!.title)
+        assertEquals("<p>Notes two-1</p>", BrinkCatalogStore.episode(context, "two-1")!!.notesHtml)
+        assertEquals("<p>Notes one-0</p>", BrinkCatalogStore.episode(context, "one-0")!!.notesHtml)
+        assertEquals(listOf("two-0", "two-1", "two-2"), BrinkCatalogStore.episodeIds(context, "two").toList())
+    }
+
+    @Test fun aKeptCopyOfAFeedFollowedTwiceTakesOverItsIndexWhenTheOwnerLeaves() = runBlocking {
+        fun episode(id: String, show: String) = Episode(id, show, id, show, "Notes $id", "https://example.invalid/$id.mp3", 60, "", 0)
+        fun show(id: String) = Show(id, id, "", "", "", R.drawable.vergecast, listOf(episode("a", id), episode("b", id)))
+        BrinkCatalogStore.save(context, listOf(show("itunes-1"), show("feed-1")))
+        val owner = BrinkCatalogStore.indexedShow(context, "a")!!
+        val other = if (owner == "itunes-1") "feed-1" else "itunes-1"
+        // The other phone unfollowed the copy that owned the episodes; this phone's document still lists them under it.
+        val text = BrinkBackupSnapshot.afterPendingWrites(context).use { it.file.readText() }
+        val document = JSONObject(text)
+        val catalog = document.getJSONArray("catalog")
+        val kept = JSONArray().apply { for (i in 0 until catalog.length()) catalog.getJSONObject(i).takeIf { it.getString("id") != owner }?.let(::put) }
+        document.put("catalog", kept).put("followed", JSONArray().put(other))
+        document.toString().byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }.use { prepared ->
+            BrinkStorage.transaction(context) { prepared.replaceCatalog(context) }
+        }
+        assertFalse(BrinkCatalogStore.containsShow(context, owner))
+        assertEquals(other, BrinkCatalogStore.indexedShow(context, "a"))
+        assertEquals("Notes a", BrinkCatalogStore.episode(context, "a")!!.description)
+        assertEquals(listOf("a", "b"), BrinkCatalogStore.episodeIds(context, other).toList())
+    }
+
+    @Test fun progressTooLargeForOneRecordIsRefusedWhenWrittenNotWhenRestored() {
+        val resumes = JSONArray()
+        // Restore budgets the whole progress field; each part alone stays under the record limit.
+        val each = BrinkBackupJson.MAX_ENTITY_CHARS / 120 + 1
+        repeat(each) { resumes.put(JSONObject().put("id", "episode-%040d".format(it)).put("position", 1_000).put("listened", 1_000).put("at", 1)) }
+        val completed = JSONArray().apply { repeat(each) { put("completed-%040d".format(it)) } }
+        val heavy = metadata().put("progress", JSONObject().put("history", JSONArray()).put("resumes", resumes).put("completed", completed).put("total", 0))
+        assertTrue(resumes.toString().length < BrinkBackupJson.MAX_ENTITY_CHARS)
+        assertTrue(runCatching { BrinkBackupSnapshot.requireRestorable(heavy) }.exceptionOrNull() is BrinkBackupJson.TooLarge)
+        // A realistic heavy listener: 10,000 started and 10,000 finished episodes both write and restore.
+        val usual = JSONArray().apply { repeat(10_000) { put(JSONObject().put("id", "e-%032d".format(it)).put("position", 1).put("listened", 1).put("at", 1)) } }
+        val listener = metadata().put("progress", JSONObject().put("history", JSONArray()).put("resumes", usual)
+            .put("completed", JSONArray().apply { repeat(10_000) { put("e-%032d".format(it)) } }).put("total", 0))
+        BrinkBackupSnapshot.requireRestorable(listener)
+        val file = metadata().put("progress", listener.getJSONObject("progress")).put("catalog", JSONArray()).toString()
+        file.byteInputStream().use { BrinkPreparedBackup.fromInput(context, it) }.use { assertEquals(0, it.preview.shows) }
+    }
+
+    @Test fun aTooLargeLibraryBacksOffForADayInsteadOfRetryingEveryChange() {
+        val failedAt = 1_000_000L
+        assertFalse(BrinkDriveBackup.backingOff(0, failedAt))
+        assertTrue(BrinkDriveBackup.backingOff(failedAt, failedAt))
+        assertTrue(BrinkDriveBackup.backingOff(failedAt, failedAt + BrinkDriveBackup.TOO_LARGE_BACKOFF_MS - 1))
+        assertFalse(BrinkDriveBackup.backingOff(failedAt, failedAt + BrinkDriveBackup.TOO_LARGE_BACKOFF_MS))
+        // A clock moved backwards does not block backups indefinitely.
+        assertFalse(BrinkDriveBackup.backingOff(failedAt, failedAt - 1))
+        assertTrue(runCatching { BrinkBackupJson.copy(ByteArrayInputStream(ByteArray(10)), java.io.ByteArrayOutputStream(), 5) }
+            .exceptionOrNull() is BrinkBackupJson.TooLarge)
     }
 
     @Test fun backupsLeaveOutLinksRestoreWouldRejectSoTheirOwnValidationPasses() {
@@ -217,6 +387,35 @@ class BrinkStreamingBackupTest {
         assertTrue(runCatching { stream.use { BrinkPreparedBackup.fromInput(context, it) } }.isFailure)
         assertEquals("kept", BrinkStorage.read(context, "sentinel"))
         assertEquals(0, temporaryCount())
+    }
+
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    fun profilePhotoRoundTripsAndAnOlderBackupClearsIt() = runBlocking {
+        val picture = Bitmap.createBitmap(12, 12, Bitmap.Config.ARGB_8888)
+        val output = java.io.ByteArrayOutputStream()
+        assertTrue(picture.compress(Bitmap.CompressFormat.JPEG, 85, output))
+        picture.recycle()
+        val photo = java.util.Base64.getEncoder().encodeToString(output.toByteArray())
+        val prefs = BrinkStorage.preferences(context, "brink-extras")
+        assertTrue(prefs.edit().putString(BrinkProfilePhoto.KEY, photo).commit())
+
+        BrinkBackupSnapshot.afterPendingWrites(context).use { backup ->
+            val extras = backup.metadata.getJSONObject("extras")
+            assertEquals(photo, extras.getString(BrinkProfilePhoto.KEY))
+            assertTrue(prefs.edit().remove(BrinkProfilePhoto.KEY).commit())
+            BrinkExtrasBackup.restore(context, extras)
+            assertEquals(photo, prefs.getString(BrinkProfilePhoto.KEY, null))
+
+            extras.put(BrinkProfilePhoto.KEY, "data:image/jpeg;base64,invalid")
+            val invalid = metadata().put("catalog", JSONArray()).put("extras", extras)
+            assertThrows(IllegalArgumentException::class.java) {
+                invalid.toString().byteInputStream().use { BrinkPreparedBackup.fromInput(context, it).close() }
+            }
+            assertEquals(photo, prefs.getString(BrinkProfilePhoto.KEY, null))
+            extras.remove(BrinkProfilePhoto.KEY)
+            BrinkExtrasBackup.restore(context, extras)
+            assertNull(prefs.getString(BrinkProfilePhoto.KEY, null))
+        }
     }
     @Test fun cancellationAndInvalidReferencesLeaveNoPreparedFilesOrActiveWrites() {
         var checks = 0

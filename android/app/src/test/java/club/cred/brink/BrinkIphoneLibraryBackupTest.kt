@@ -77,7 +77,9 @@ class BrinkIphoneLibraryBackupTest {
         assertEquals(listOf("android-show"), BrinkCollectionsStore(context).snapshot().folders.single().showIds)
         val playlist = JSONArray(prefs.getString("playlists", "[]")).getJSONObject(0)
         assertEquals(imported, playlist.getJSONArray("episodes").getString(0))
-        assertEquals("Published moment\nKeep this", JSONArray(prefs.getString("bookmarks", "[]")).getJSONObject(0).getString("note"))
+        val bookmarks = JSONArray(prefs.getString("bookmarks", "[]"))
+        assertEquals(1, bookmarks.length())
+        assertEquals("Published moment\nKeep this\n\nSecond note at the same timestamp", bookmarks.getJSONObject(0).getString("note"))
     }
 
     @Test fun corruptAndTruncatedFramesNeverPreviewOrChangeTheLibrary() {
@@ -88,6 +90,10 @@ class BrinkIphoneLibraryBackupTest {
                 ByteArrayInputStream(invalid).use { BrinkIphoneLibraryBackup.prepare(context, it) {}.close() }
             }.isFailure)
         }
+        val truncated = runCatching {
+            ByteArrayInputStream(frame.copyOf(frame.size - 48)).use { BrinkIphoneLibraryBackup.prepare(context, it) {}.close() }
+        }.exceptionOrNull()
+        assertTrue(truncated?.message.orEmpty().contains("Export a new copy from Brink on iPhone"))
         assertEquals("kept", BrinkStorage.read(context, "sentinel"))
         assertFalse(context.cacheDir.listFiles().orEmpty().any { it.name.startsWith("brink-iphone-backup-") })
     }
@@ -118,8 +124,11 @@ class BrinkIphoneLibraryBackupTest {
                 .put(JSONObject().put("episode", incoming).put("currentTime", 12).put("lastPlayed", 800_000_000))
                 .put(JSONObject().put("episode", original).put("currentTime", 40).put("lastPlayed", 800_000_000)))
             .put("history", JSONArray().put(JSONObject().put("episode", finished).put("completedAt", 799_999_000)))
-            .put("bookmarks", JSONArray().put(JSONObject().put("episode", original).put("timestampSeconds", 5.5)
-                .put("title", "Published moment").put("note", "Keep this")))
+            .put("bookmarks", JSONArray()
+                .put(JSONObject().put("episode", original).put("timestampSeconds", 5.5)
+                    .put("title", "Published moment").put("note", "Keep this"))
+                .put(JSONObject().put("episode", original).put("timestampSeconds", 5.5)
+                    .put("note", "Second note at the same timestamp")))
             .put("listeningStats", JSONObject().put("totalSeconds", 120))
             .put("preferences", JSONObject().put("playbackRate", 1.5).put("skipBackSeconds", 20))
             .put("podcasts", JSONArray().put(JSONObject().put("name", "From iPhone").put("artistName", "Publisher")

@@ -33,7 +33,7 @@ class BrinkDriveClientTest {
     }
     @Test fun metadataRejectsInvalidPathsDatesSizesAndChecksums() {
         for ((key, value) in listOf("id" to "../other?alt=media", "createdTime" to "tomorrow", "size" to -1,
-            "size" to BrinkDriveClient.MAX_BYTES + 1, "md5Checksum" to "missing")) {
+            "size" to 0, "md5Checksum" to "missing")) {
             assertTrue(key, runCatching { BrinkDriveClient.metadata(metadata().put(key, value)) }.isFailure)
         }
     }
@@ -159,9 +159,9 @@ class BrinkDriveClientTest {
         }
         assertEquals("backup_1", client.upload(JSONObject(bytes.toString(Charsets.UTF_8))).id)
     }
-    @Test fun oversizedBackupIsRejectedBeforeNetworkAccess() = runBlocking {
+    @Test fun largeDocumentsMustUseTheStreamingUploadBeforeNetworkAccess() = runBlocking {
         val client = BrinkDriveClient("test") { _, _, _, _, _ -> error("Must not access Drive") }
-        val result = runCatching { client.upload(JSONObject().put("large", "x".repeat(BrinkDriveClient.MAX_BYTES))) }
+        val result = runCatching { client.upload(JSONObject().put("large", "x".repeat(2 * 1024 * 1024))) }
         assertTrue(result.exceptionOrNull() is IllegalArgumentException)
     }
 

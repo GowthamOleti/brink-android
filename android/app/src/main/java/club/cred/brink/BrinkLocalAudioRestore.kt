@@ -21,7 +21,12 @@ internal class BrinkLocalAudioRestore private constructor(
         val bookmarks = getJSONArray("bookmarks")
         put("bookmarks", JSONArray().apply {
             for (index in 0 until bookmarks.length()) put(bookmarks.getJSONObject(index))
-            extraBookmarks.forEach(::put)
+            val folders = BrinkBookmarkFolderStore.foldersFromDocument(document).mapTo(HashSet()) { it.id }
+            extraBookmarks.forEach { row ->
+                if (row.optString(BrinkBookmarkFolderStore.FOLDER_FIELD) !in folders)
+                    row.remove(BrinkBookmarkFolderStore.FOLDER_FIELD)
+                put(row)
+            }
         })
         val playlists = getJSONArray("playlists")
         put("playlists", JSONArray().apply {
@@ -59,8 +64,10 @@ internal class BrinkLocalAudioRestore private constructor(
             if (ids.isEmpty()) return null
             val prefs = BrinkStorage.preferences(context, "brink-native")
             val rawBookmarks = JSONArray(prefs.getString("bookmarks", "[]"))
-            val bookmarks = (0 until rawBookmarks.length()).map(rawBookmarks::getJSONObject)
-                .filter { it.getString("episode") in ids }
+            val folderStore = BrinkBookmarkFolderStore(context)
+            val folderIds = folderStore.folders().mapTo(HashSet()) { it.id }
+            val bookmarks = (0 until rawBookmarks.length()).asSequence().map(rawBookmarks::getJSONObject)
+                .filter { it.getString("episode") in ids }.map { folderStore.exportMembership(it, folderIds) }.toList()
             val rawPlaylists = JSONArray(prefs.getString("playlists", "[]"))
             val lists = buildMap {
                 for (index in 0 until rawPlaylists.length()) {

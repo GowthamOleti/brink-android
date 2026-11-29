@@ -5,9 +5,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 import kotlinx.coroutines.ensureActive
 
-/** One portable format for file exports and Google Drive recovery. No media or credentials. */
+/** One portable format for file exports and Google Drive recovery. Audio and credentials are excluded. */
 internal object BrinkBackupSnapshot {
-    private data class Snapshot(val metadata: JSONObject, val shows: List<String>, val catalog: Long, val epoch: Long)
+    private data class Snapshot(val metadata: JSONObject, val shows: List<String>, val catalog: Long, val epoch: Long,
+        val downloaded: Set<String> = emptySet())
     private class CatalogChanged : IllegalStateException("The library changed while the backup was being prepared. Try again.")
 
     /**
@@ -16,17 +17,37 @@ internal object BrinkBackupSnapshot {
      */
     internal val refetchableFields = setOf("description", "notesHtml")
 
+    private fun MutableSet<String>.ids(rows: JSONArray?) {
+        if (rows != null) for (i in 0 until rows.length()) rows.optString(i).takeIf { it.isNotEmpty() }?.let(::add)
+    }
+    private fun MutableSet<String>.field(rows: JSONArray?, key: String, keep: (JSONObject) -> Boolean = { true }) {
+        if (rows != null) for (i in 0 until rows.length()) rows.optJSONObject(i)?.takeIf(keep)?.optString(key)?.takeIf { it.isNotEmpty() }?.let(::add)
+    }
+
     /** Episodes the listener acted on keep their notes in a backup, including ones a feed may no longer serve. */
     internal fun keptBodies(metadata: JSONObject): Set<String> = buildSet {
-        fun ids(rows: JSONArray?) { if (rows != null) for (i in 0 until rows.length()) rows.optString(i).takeIf { it.isNotEmpty() }?.let(::add) }
-        fun field(rows: JSONArray?, key: String, keep: (JSONObject) -> Boolean = { true }) {
-            if (rows != null) for (i in 0 until rows.length()) rows.optJSONObject(i)?.takeIf(keep)?.optString(key)?.takeIf { it.isNotEmpty() }?.let(::add)
-        }
         ids(metadata.optJSONArray("liked"))
         ids(metadata.optJSONArray("queue"))
         field(metadata.optJSONArray("bookmarks"), "episode")
         metadata.optJSONArray("playlists")?.let { rows -> for (i in 0 until rows.length()) ids(rows.optJSONObject(i)?.optJSONArray("episodes")) }
         field(metadata.optJSONObject("progress")?.optJSONArray("resumes"), "id") { it.optLong("position") > 0 }
+    }
+
+    /**
+     * Episode rows a trimmed backup keeps: every episode the listener's data points at, so restore validation passes and
+     * played or saved episodes survive a feed that drops them. Every other row comes back from its feed on the refresh
+     * after a restore. Feed back-catalogues are most of a large library, so this keeps backups far below the size limits.
+     */
+    internal fun keptEpisodes(metadata: JSONObject, downloaded: Set<String> = emptySet()): Set<String> = buildSet {
+        addAll(keptBodies(metadata))
+        metadata.optJSONObject("progress")?.let { progress ->
+            field(progress.optJSONArray("history"), "id")
+            field(progress.optJSONArray("resumes"), "id")
+            ids(progress.optJSONArray("completed"))
+        }
+        field(metadata.optJSONObject("archive")?.optJSONArray("entries"), "id")
+        metadata.optJSONObject("playback")?.let { playback -> if (!playback.isNull("current")) playback.optString("current").takeIf { it.isNotEmpty() }?.let(::add) }
+        addAll(downloaded)
     }
 
     /**
@@ -55,15 +76,21 @@ internal object BrinkBackupSnapshot {
         writeObject(writer, episode) { key, item -> (!keepBody && key in refetchableFields) || unloadable(key, item, webOnlyEpisodeFields) }
     }
 
-    /** Snapshot is queued after accepted UI/service mutations; no caller blocks main. */
-    suspend fun afterPendingWrites(context: Context, audio: Map<String, BrinkCloudAudio.Reference> = emptyMap()): BrinkPreparedBackup {
+    /**
+     * Snapshot is queued after accepted UI/service mutations; no caller blocks main.
+     *
+     * [trimCatalog] keeps only [keptEpisodes]. Use it only for copies that leave the phone (Drive backups, file exports):
+     * Google sync applies its merged document back to this library, so it must see every row.
+     */
+    suspend fun afterPendingWrites(context: Context, audio: Map<String, BrinkCloudAudio.Reference> = emptyMap(),
+        trimCatalog: Boolean = false): BrinkPreparedBackup {
         var prepared: BrinkPreparedBackup? = null
         val coroutine = kotlinx.coroutines.currentCoroutineContext()
         try {
             return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 val checkActive = { coroutine.ensureActive() }
-                prepare(context, checkActive, audio) {
-                    BrinkPersistenceExecutor.submit { capture(context, checkActive, audio) }.get()
+                prepare(context, checkActive, audio, trimCatalog) {
+                    BrinkPersistenceExecutor.submit { capture(context, checkActive, audio, trimCatalog) }.get()
                 }.also { prepared = it }
             }
         } catch (failure: Throwable) {
@@ -75,12 +102,13 @@ internal object BrinkBackupSnapshot {
     fun persisted(context: Context, checkActive: () -> Unit = {}): BrinkPreparedBackup =
         prepare(context, checkActive) { capture(context, checkActive) }
 
-    private fun prepare(context: Context, checkActive: () -> Unit, audio: Map<String, BrinkCloudAudio.Reference> = emptyMap(), capture: () -> Snapshot): BrinkPreparedBackup {
+    private fun prepare(context: Context, checkActive: () -> Unit, audio: Map<String, BrinkCloudAudio.Reference> = emptyMap(),
+        trimCatalog: Boolean = false, capture: () -> Snapshot): BrinkPreparedBackup {
         var attemptsLeft = 3
         while (true) {
             try {
                 return BrinkPreparedBackup.create(context, checkActive, cloudAudio = audio.isNotEmpty()) { output ->
-                    writeSnapshot(context, output, capture(), checkActive, audio)
+                    writeSnapshot(context, output, capture(), checkActive, audio, trimCatalog)
                 }
             } catch (changed: CatalogChanged) {
                 if (--attemptsLeft == 0) throw changed
@@ -88,25 +116,32 @@ internal object BrinkBackupSnapshot {
         }
     }
 
-    private fun capture(context: Context, checkActive: () -> Unit, audio: Map<String, BrinkCloudAudio.Reference> = emptyMap()): Snapshot {
+    private fun capture(context: Context, checkActive: () -> Unit, audio: Map<String, BrinkCloudAudio.Reference> = emptyMap(),
+        trimCatalog: Boolean = false): Snapshot {
         checkActive()
         // Ensure migration/initial seeding has completed without rebuilding a full JSON tree.
         BrinkRepository(context).cachedHeaders()
+        // DownloadManager is a system service query: read it before taking the storage lock.
+        val downloaded = if (trimCatalog) BrinkDownloads(context).snapshot().keys else emptySet()
         return BrinkStorage.transaction(context) {
             check(!BrinkStorage.restoring) { "Wait for the library restore to finish" }
             Snapshot(metadata(context, audio.keys), BrinkCatalogStore.showIds(context).filter { it != "local-files" || audio.isNotEmpty() },
-                BrinkStorage.playbackRevision().library, BrinkStorage.restoreEpoch())
+                BrinkStorage.playbackRevision().library, BrinkStorage.restoreEpoch(), downloaded)
         }
     }
 
-    private fun writeSnapshot(context: Context, output: java.io.OutputStream, snapshot: Snapshot, checkActive: () -> Unit, audio: Map<String, BrinkCloudAudio.Reference>) {
+    private fun writeSnapshot(context: Context, output: java.io.OutputStream, snapshot: Snapshot, checkActive: () -> Unit,
+        audio: Map<String, BrinkCloudAudio.Reference>, trimCatalog: Boolean = false) {
         fun checkCurrent() {
             checkActive()
             if (snapshot.catalog != BrinkStorage.playbackRevision().library || snapshot.epoch != BrinkStorage.restoreEpoch()) throw CatalogChanged()
         }
         val fields = snapshot.metadata
         val kept = keptBodies(fields)
-        android.util.JsonWriter(output.writer(Charsets.UTF_8)).use { writer ->
+        val episodes = if (trimCatalog) keptEpisodes(fields, snapshot.downloaded) else null
+        // Buffered: JsonWriter writes token by token, and an unbuffered OutputStreamWriter makes one native UTF-8 encode
+        // call per token, copying its 8 KB buffer each time. That was most of a Google sync's CPU on a large library.
+        android.util.JsonWriter(output.writer(Charsets.UTF_8).buffered()).use { writer ->
             writer.beginObject()
             fields.keys().forEach { key -> writer.name(key); BrinkBackupJson.writeValue(writer, fields.get(key)) }
             writer.name("catalog").beginArray()
@@ -121,9 +156,9 @@ internal object BrinkBackupSnapshot {
                 }
                 writer.name("episodes").beginArray()
                 try {
-                    BrinkCatalogStore.forEachEpisode(context, id) { episode ->
+                    BrinkCatalogStore.forEachOwnedEpisode(context, id) { episode ->
                         checkCurrent()
-                        if (id != "local-files") writeEpisode(writer, episode, kept)
+                        if (id != "local-files") { if (episodes == null || episode.optString("id") in episodes) writeEpisode(writer, episode, kept) }
                         else audio[episode.getString("id")]?.let { reference ->
                             BrinkBackupJson.writeValue(writer, reference.portable(episode))
                         }
@@ -141,10 +176,6 @@ internal object BrinkBackupSnapshot {
         fun portableShow(id: String) = id != "local-files" && BrinkCatalogStore.containsShow(context, id)
         val collections = BrinkCollectionsStore.encode(BrinkCollectionsStore.portable(BrinkCollectionsStore(context).snapshot(), ::portableShow))
         val playbackSettings = BrinkPlaybackSettingsBackupCodec.encode(BrinkPlaybackSettingsStore(context).snapshot())
-        val librarySettings = BrinkLibrarySettingsStore(context).snapshot().let { value ->
-            BrinkLibrarySettingsCodec.encode(value.copy(customOrder = value.customOrder.filter(::portableShow),
-                followedAt = value.followedAt.filterKeys(::portableShow)))
-        }
         val showDisplay = BrinkShowDisplayStore.export(context)
         val autoQueue = BrinkAutoQueueStore.portableRules(context).let { rules ->
             val decoded = BrinkAutoQueueStore.decodeRules(rules)
@@ -157,22 +188,31 @@ internal object BrinkBackupSnapshot {
         val validLists = boundedArray(prefs.getString("playlists", "[]")).let { rows ->
             (0 until rows.length()).map { "manual:${rows.getJSONObject(it).getString("id")}" }.toSet()
         } + (0 until collections.getJSONArray("smartPlaylists").length()).map { "smart:${collections.getJSONArray("smartPlaylists").getJSONObject(it).getString("id")}" }
+        val librarySettings = BrinkLibrarySettingsStore(context).snapshot().let { value ->
+            BrinkLibrarySettingsCodec.encode(value.copy(customOrder = value.customOrder.filter(::portableShow),
+                followedAt = value.followedAt.filterKeys(::portableShow),
+                playlistFolderColors = value.playlistFolderColors.filterKeys { it in validLists }))
+        }
         val automation = BrinkDownloadAutomation.settings(context).let { BrinkDownloadAutomationCodec.encode(it.copy(playlistIds = it.playlistIds.intersect(validLists))) }
         // History and resume points live in progress tables; export them through the store.
         val progress = BrinkProgress(context).export()
         val historyText = progress.getJSONArray("history").toString()
         val resumesText = progress.getJSONArray("resumes").toString()
-        require(historyText.length <= BrinkBackupJson.MAX_ENTITY_CHARS && resumesText.length <= BrinkBackupJson.MAX_ENTITY_CHARS) {
+        BrinkBackupJson.requireFits(historyText.length <= BrinkBackupJson.MAX_ENTITY_CHARS && resumesText.length <= BrinkBackupJson.MAX_ENTITY_CHARS) {
             "Backup preference metadata exceeds the safe record limit" }
         val extrasSize = BrinkStorage.preferences(context, "brink-extras")
         val rawSize = listOf(prefs.getString("bookmarks", "[]"), prefs.getString("playlists", "[]"),
-            historyText, resumesText, extrasSize.getString("savedArticles", "[]"))
+            historyText, resumesText, extrasSize.getString("savedArticles", "[]"), extrasSize.getString(BrinkProfilePhoto.KEY, null))
             .sumOf { it.orEmpty().length.toLong() } + collections.toString().length + playbackSettings.toString().length + archive.toString().length + automation.toString().length + showDisplay.toString().length + autoQueue.toString().length
-        require(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS) { "Backup preference metadata exceeds the safe restoration budget" }
+        BrinkBackupJson.requireFits(rawSize <= BrinkBackupJson.MAX_METADATA_CHARS) { "Backup preference metadata exceeds the safe restoration budget" }
         fun array(key: String): JSONArray = boundedArray(prefs.getString(key, "[]"))
         val queue = BrinkPlaybackStore(context).snapshot().queue.filter(::portable)
+        val folderStore = BrinkBookmarkFolderStore(context)
+        val bookmarkFolders = folderStore.folders()
+        val folderIds = bookmarkFolders.mapTo(HashSet()) { it.id }
         val bookmarks = array("bookmarks").let { rows -> JSONArray().apply {
-            for (index in 0 until rows.length()) rows.getJSONObject(index).takeIf { portable(it.getString("episode")) }?.let(::put)
+            for (index in 0 until rows.length()) rows.getJSONObject(index).takeIf { portable(it.getString("episode")) }
+                ?.let { put(folderStore.exportMembership(it, folderIds)) }
         } }
         val playlists = array("playlists").let { rows -> JSONArray().apply {
             for (index in 0 until rows.length()) {
@@ -183,13 +223,14 @@ internal object BrinkBackupSnapshot {
             }
         } }
         val extraPrefs = BrinkStorage.preferences(context, "brink-extras")
-        require(extraPrefs.getString("savedArticles", "[]").orEmpty().length <= BrinkBackupJson.MAX_ENTITY_CHARS) { "Saved article metadata exceeds the safe backup record limit" }
+        BrinkBackupJson.requireFits(extraPrefs.getString("savedArticles", "[]").orEmpty().length <= BrinkBackupJson.MAX_ENTITY_CHARS) { "Saved article metadata exceeds the safe backup record limit" }
         val saved = BrinkPlaybackStore(context).snapshot()
         val current = saved.currentId?.takeIf(::portable)
         return JSONObject().put("format", "brink-android").put("version", 1).put("createdAt", System.currentTimeMillis())
             .put("liked", JSONArray(prefs.getStringSet("liked", emptySet()).orEmpty().filter(::portable)))
             .put("followed", JSONArray(prefs.getStringSet("followed", emptySet()).orEmpty().filter(::portableShow)))
             .put("queue", JSONArray(queue)).put("bookmarks", bookmarks).put("playlists", playlists).put("progress", progress)
+            .put(BrinkBookmarkFolderStore.DOCUMENT_FIELD, BrinkBookmarkFolderStore.encodeFolders(bookmarkFolders))
             .put("playback", PlaybackSnapshot(current, queue.filter { it != current }, if (current != null) saved.positionMs else 0).json())
             .put("haptics", prefs.getBoolean("haptics", true)).put("dynamicColor", prefs.getBoolean("dynamicColor", false))
             .put("skipSilence", prefs.getBoolean("skipSilence", false)).put("volumeBoost", prefs.getBoolean("volumeBoost", false))
@@ -202,10 +243,34 @@ internal object BrinkBackupSnapshot {
             .put("extras", BrinkExtrasBackup.export(context))
             .put("sleepSettings", BrinkSleepStore.encodeSettings(BrinkSleepStore.settings(context)))
             .put("listeningStats", BrinkListeningStatsCodec.encode(BrinkListeningStatsStore.read(context)))
+            .also(::requireRestorable)
+    }
+
+    /**
+     * Runs restore's per-field and total budgets over the fields about to be written. Before this, a heavy listener's
+     * progress could be written and then refused on restore, because restore budgets the whole field, not its parts.
+     */
+    internal fun requireRestorable(metadata: JSONObject) {
+        var total = BrinkBackupJson.MAX_METADATA_CHARS
+        try {
+            metadata.keys().forEach { key ->
+                total -= key.length
+                require(total >= 0)
+                val budget = BrinkBackupJson.Budget(minOf(BrinkBackupJson.MAX_ENTITY_CHARS, total))
+                val before = budget.remaining
+                BrinkBackupJson.measure(metadata.get(key), budget)
+                total -= before - budget.remaining
+                require(total >= 0)
+            }
+        } catch (failure: IllegalArgumentException) {
+            if (failure is BrinkBackupJson.TooLarge) throw failure
+            throw BrinkBackupJson.TooLarge("Your listening history and saved items are too large for this phone to back up safely. " +
+                "Your saved library has not changed.", failure)
+        }
     }
     private fun boundedArray(raw: String?): JSONArray {
         val value = raw ?: "[]"
-        require(value.length <= BrinkBackupJson.MAX_ENTITY_CHARS) { "Backup preference metadata exceeds the safe record limit" }
+        BrinkBackupJson.requireFits(value.length <= BrinkBackupJson.MAX_ENTITY_CHARS) { "Backup preference metadata exceeds the safe record limit" }
         return JSONArray(value)
     }
 

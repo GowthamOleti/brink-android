@@ -50,7 +50,6 @@ internal class BrinkDriveClient(private val token: String,
         private const val RETAINED_BACKUPS = 3
         /** Besides the newest [RETAINED_BACKUPS], the newest version of each of the last 7 days stays restorable. */
         private const val RETAINED_DAYS = 7
-        const val MAX_BYTES = 20 * 1024 * 1024
         /**
          * Versions to delete from one installation's generations, newest first by creation time. Keeps the [newest]
          * most recent and the newest of each UTC day within [days] days of the latest version.
@@ -76,7 +75,7 @@ internal class BrinkDriveClient(private val token: String,
             val created = json.getString("createdTime")
             Instant.parse(created)
             val size = json.getLong("size")
-            require(size in 1..MAX_BYTES.toLong()) { "Drive backup is empty or too large" }
+            require(size >= 1) { "Drive backup is empty" }
             val checksum = json.getString("md5Checksum")
             require(checksum.matches(Regex("[a-f0-9]{32}"))) { "Invalid Drive checksum" }
             val cohort = if (json.optString("name") in setOf(MANAGED_NAME, SYNC_NAME, AUDIO_BACKUP_NAME)) {
@@ -173,7 +172,6 @@ internal class BrinkDriveClient(private val token: String,
     suspend fun upload(document: JSONObject): DriveBackup {
         require(smallDocument(document) <= 1024 * 1024) { "Use the streaming backup API for large documents" }
         val bytes = document.toString().toByteArray(Charsets.UTF_8)
-        require(bytes.size <= MAX_BYTES) { "Your library exceeds the 20 MB backup limit" }
         val boundary = "brink-${UUID.randomUUID()}"
         val meta = uploadMetadata()
         val body = ByteArrayOutputStream().apply {
@@ -188,7 +186,7 @@ internal class BrinkDriveClient(private val token: String,
     /** Bounded compatibility entry point; production downloads are staged to an owned file. */
     suspend fun download(backup: DriveBackup): JSONObject {
         require(backup.bytes <= 1024 * 1024) { "Use the streaming backup API for large documents" }
-        require(backup.bytes in 1..MAX_BYTES.toLong()) { "Drive backup is empty or too large" }
+        require(backup.bytes >= 1) { "Drive backup is empty" }
         require(backup.id.matches(Regex("[a-zA-Z0-9_-]+")))
         val bytes = request("files/${backup.id}?alt=media")
         check(bytes.size.toLong() == backup.bytes && digest(bytes) == backup.checksum) { "Drive backup is incomplete or changed. Refresh and retry." }
@@ -213,7 +211,7 @@ internal class BrinkDriveClient(private val token: String,
         exchange("files?uploadType=multipart&fields=$BACKUP_FIELDS", "POST",
             prefix.size + payload.bytes + suffix.size, { output ->
                 output.write(prefix)
-                payload.file.inputStream().use { BrinkBackupJson.copy(it, output, MAX_BYTES.toLong(), checkActive = { context.ensureActive() }) }
+                payload.file.inputStream().use { BrinkBackupJson.copy(it, output, payload.bytes, checkActive = { context.ensureActive() }) }
                 output.write(suffix)
             }, "multipart/related; boundary=$boundary", true,
             BrinkBackupJson.ByteLimitOutputStream(response, 512 * 1024))
@@ -226,11 +224,13 @@ internal class BrinkDriveClient(private val token: String,
     suspend fun downloadPrepared(context: Context, backup: DriveBackup): BrinkPreparedBackup {
         var prepared: BrinkPreparedBackup? = null
         try { return withContext(Dispatchers.IO) {
-            require(backup.bytes in 1..MAX_BYTES.toLong() && backup.id.matches(Regex("[a-zA-Z0-9_-]+"))) { "Invalid Drive backup" }
+            require(backup.bytes >= 1 && backup.id.matches(Regex("[a-zA-Z0-9_-]+"))) { "Invalid Drive backup" }
+            // The download, then its uncompressed copy, both land in cache before the old file is deleted.
+            BrinkBackupJson.requireSpace(context.cacheDir, backup.bytes)
             val incoming = File.createTempFile("brink-drive-download-", ".json", context.cacheDir)
             try {
                 incoming.outputStream().use { raw ->
-                    BrinkBackupJson.ByteLimitOutputStream(raw, MAX_BYTES.toLong()).use { output ->
+                    BrinkBackupJson.ByteLimitOutputStream(raw, backup.bytes).use { output ->
                         exchange("files/${backup.id}?alt=media", "GET", null, null, "application/json", false, output)
                     }
                 }

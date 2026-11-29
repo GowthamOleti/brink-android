@@ -5,9 +5,12 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.util.JsonReader
 import android.util.JsonToken
+import android.util.MalformedJsonException
 import java.io.Closeable
+import java.io.EOFException
 import java.io.File
 import java.io.FilterInputStream
+import java.io.IOException
 import java.io.InputStream
 import java.time.Instant
 import java.time.ZoneId
@@ -16,6 +19,7 @@ import java.net.URI
 import java.util.Locale
 import java.util.zip.Inflater
 import java.util.zip.InflaterInputStream
+import java.util.zip.ZipException
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -131,17 +135,31 @@ internal class BrinkIphoneLibraryBackup private constructor(
         val collectionsBudget = BrinkBackupJson.Budget(BrinkBackupJson.MAX_METADATA_CHARS)
         collectionsBudget.take(savedBookmarks.length)
         val bookmarks = JSONArray(savedBookmarks)
-        val positions = (0 until bookmarks.length()).mapTo(HashSet()) {
+        val bookmarksByPosition = (0 until bookmarks.length()).associateTo(HashMap()) {
             val row = bookmarks.getJSONObject(it)
-            row.getString("episode") to row.getLong("position")
+            (row.getString("episode") to row.getLong("position")) to row
         }
         items("bookmarks") { rows ->
             val episode = rows.getString(0)
             val position = rows.getLong(2)
-            if (positions.add(episode to position)) {
-                val note = rows.getString(4)
+            val note = rows.getString(4)
+            val key = episode to position
+            val existing = bookmarksByPosition[key]
+            if (existing == null) {
+                require(note.length <= MAX_BOOKMARK_NOTE_CHARS) { "An iPhone bookmark note is too long. Shorten it on iPhone and export again." }
                 collectionsBudget.take(episode.length + note.length + 60)
-                bookmarks.put(JSONObject().put("episode", episode).put("position", position).put("note", note))
+                val bookmark = JSONObject().put("episode", episode).put("position", position).put("note", note)
+                bookmarks.put(bookmark)
+                bookmarksByPosition[key] = bookmark
+            } else if (note.isNotBlank()) {
+                // Sync uses the episode and position as the bookmark's identity. Keep both notes in that bookmark.
+                val previous = existing.optString("note")
+                if ("\n\n$note\n\n" !in "\n\n$previous\n\n") {
+                    val merged = if (previous.isBlank()) note else "$previous\n\n$note"
+                    require(merged.length <= MAX_BOOKMARK_NOTE_CHARS) { "Notes for an iPhone bookmark are too long to combine. Shorten them on iPhone and export again." }
+                    collectionsBudget.take(merged.length - previous.length)
+                    existing.put("note", merged)
+                }
             }
         }
 
@@ -404,6 +422,7 @@ internal class BrinkIphoneLibraryBackup private constructor(
 
     companion object {
         internal const val MAX_FILE_BYTES = 64L * 1024 * 1024
+        private const val MAX_BOOKMARK_NOTE_CHARS = 20_000
         private const val MAX_EXPANDED_BYTES = 128L * 1024 * 1024
         private val episodeDate = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH)
         private val magic = byteArrayOf(0x42, 0x52, 0x4B, 0x42)
@@ -458,6 +477,11 @@ internal class BrinkIphoneLibraryBackup private constructor(
                     parse(it)
                     require(inflater.finished() && inflater.remaining == 0 && compressed.read() == -1) { "The iPhone backup is incomplete or contains trailing data" }
                 }
+            } catch (failure: IOException) {
+                if (failure is EOFException || failure is ZipException || failure is MalformedJsonException) {
+                    throw IllegalArgumentException("This iPhone backup is damaged or incomplete. Export a new copy from Brink on iPhone and try again.", failure)
+                }
+                throw failure
             } finally {
                 inflater.end()
             }

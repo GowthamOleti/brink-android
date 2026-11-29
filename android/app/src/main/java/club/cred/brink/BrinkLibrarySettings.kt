@@ -63,6 +63,8 @@ data class BrinkLibrarySettings(
     val inbox: BrinkInboxSettings = BrinkInboxSettings(),
     val presentation: BrinkLibraryPresentation = BrinkLibraryPresentation.Folders,
     val bottomPlayerStyle: BrinkBottomPlayerStyle = BrinkBottomPlayerStyle.Strip,
+    /** Palette indices keyed by the manual or smart playlist's grid key. */
+    val playlistFolderColors: Map<String, Int> = emptyMap(),
 ) {
     fun validated(): BrinkLibrarySettings = apply {
         reminder.validated()
@@ -72,13 +74,22 @@ data class BrinkLibrarySettings(
         require(followedAt.size <= MAX_SHOWS && followedAt.keys.all(::validId) && followedAt.values.all { it >= 0 }) { "Invalid follow dates" }
         require(region.isEmpty() || region.matches(Regex("[a-z]{2}"))) { "Invalid region" }
         require(folderColors.size <= MAX_SHOWS && folderColors.all { (id, index) -> validId(id) && index in BrinkFolderColors.palette.indices }) { "Invalid folder colour" }
+        require(playlistFolderColors.size <= MAX_PLAYLIST_COLORS && playlistFolderColors.all { (key, index) ->
+            (key.startsWith("manual:") || key.startsWith("smart:")) &&
+                validId(key.substringAfter(':')) && index in BrinkFolderColors.palette.indices
+        }) { "Invalid playlist folder colour" }
     }
+
+    internal fun withPlaylistFolderColor(key: String, color: Int?): BrinkLibrarySettings =
+        copy(playlistFolderColors = if (color == null) playlistFolderColors - key else playlistFolderColors + (key to color))
+
     /** Directory storefront actually used: chosen region, else the device's, else India (the previous fixed value). */
     fun storefront(locale: Locale = Locale.getDefault()): String = region.ifEmpty {
         locale.country.lowercase(Locale.ROOT).takeIf { it.matches(Regex("[a-z]{2}")) } ?: "in"
     }
     companion object {
         const val MAX_SHOWS = 5_000
+        private const val MAX_PLAYLIST_COLORS = 10_500
         private fun validId(id: String) = id.isNotBlank() && id.length <= 4096
     }
 }
@@ -103,6 +114,7 @@ internal object BrinkLibrarySettingsCodec {
         .put("inbox", BrinkInboxSettingsCodec.encode(value.inbox))
         .put("reminder", JSONObject().put("enabled", value.reminder.enabled).put("hour", value.reminder.hour).put("minute", value.reminder.minute))
         .put("folderColors", JSONObject().apply { value.folderColors.toSortedMap().forEach { (id, index) -> put(id, index) } })
+        .put("playlistFolderColors", JSONObject().apply { value.playlistFolderColors.toSortedMap().forEach { (key, index) -> put(key, index) } })
 
     /** Strict for backups; unknown enum names and malformed rows are rejected rather than guessed. */
     fun decode(json: JSONObject, knownShow: (String) -> Boolean = { true }): BrinkLibrarySettings {
@@ -139,7 +151,11 @@ internal object BrinkLibrarySettingsCodec {
             flag("notifyRefresh", false), reminder, flag("hidePlayedPodcasts", false), flag("addImportedFilesToQueue", false),
             flag("collectDetailedStats", true), flag("carShowPlayed", false), BrinkInboxSettingsCodec.decode(obj("inbox")),
             BrinkLibraryPresentation.valueOf(text("presentation", BrinkLibraryPresentation.Folders.name)),
-            BrinkBottomPlayerStyle.valueOf(text("bottomPlayerStyle", BrinkBottomPlayerStyle.Strip.name))).validated()
+            BrinkBottomPlayerStyle.valueOf(text("bottomPlayerStyle", BrinkBottomPlayerStyle.Strip.name)),
+            obj("playlistFolderColors").let { rows -> rows.keys().asSequence().associateWith { key ->
+                (rows.get(key) as? Number)?.let { index -> index.toInt().takeIf { it.toDouble() == index.toDouble() } }
+                    ?: throw IllegalArgumentException("Invalid playlist folder colour")
+            } }).validated()
     }
 }
 

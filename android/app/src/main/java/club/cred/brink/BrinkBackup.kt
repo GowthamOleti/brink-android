@@ -24,40 +24,84 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
             skeleton.put("progress", JSONObject().put("history", JSONArray()).put("completed", JSONArray()).put("total", 0))
             validateDocument(skeleton, audioDirectory, cloudAudio = cloudAudio)
         }
+        private fun fail(path: String, reason: String): Nothing = throw IllegalArgumentException("Invalid backup: $path $reason")
+        private fun text(obj: JSONObject, key: String, path: String, max: Int = 4096, required: Boolean = true): String {
+            val value = obj.opt(key)
+            if (value == null && !required) return ""
+            if (value !is String || value.length > max || (required && value.isBlank())) fail(path, "must be text within $max characters")
+            return value
+        }
+        private fun number(obj: JSONObject, key: String, path: String, max: Long = Long.MAX_VALUE, required: Boolean = true): Long {
+            val value = obj.opt(key)
+            if (value == null && !required) return 0
+            if (value !is Number || !value.toDouble().isFinite() || value.toDouble() < 0 || value.toDouble() > max.toDouble() || value.toDouble() != value.toLong().toDouble()) fail(path, "must be a nonnegative whole number")
+            return value.toLong()
+        }
+        private fun array(obj: JSONObject, key: String, path: String, max: Int = 100_000, required: Boolean = true): JSONArray {
+            val value = obj.opt(key)
+            if (value == null && !required) return JSONArray()
+            if (value !is JSONArray || value.length() > max) fail(path, "must be a list with at most $max items")
+            return value
+        }
+        private fun obj(rows: JSONArray, index: Int, path: String): JSONObject = rows.opt(index) as? JSONObject ?: fail(path, "must be an object")
+        private fun flag(root: JSONObject, key: String) { if (root.has(key) && root.opt(key) !is Boolean) fail(key, "must be true or false") }
+        private fun remote(value: String, path: String, optional: Boolean = false) {
+            if (value.isBlank() && optional) return
+            val uri = try { URI(value) } catch (_: Exception) { fail(path, "contains an invalid URL") }
+            if (uri.scheme?.lowercase() !in setOf("http", "https") || uri.host.isNullOrBlank() || uri.userInfo != null) fail(path, "must contain an HTTP or HTTPS URL")
+        }
+        private fun strings(rows: JSONArray, path: String, maxLength: Int = 4096): List<String> = (0 until rows.length()).map { index ->
+            val value = rows.opt(index)
+            if (value !is String || value.isBlank() || value.length > maxLength) fail("$path[$index]", "must be nonempty text")
+            value
+        }
+        private fun unique(values: List<String>, path: String) { if (values.distinct().size != values.size) fail(path, "contains duplicate IDs") }
+        /** One catalog episode of show [id]; the caller checks that episode IDs are unique across the document. */
+        internal fun validateEpisode(episode: JSONObject, id: String, audioDirectory: File, cloudAudio: Boolean = false) {
+            text(episode, "id", "episode ID")
+            if (text(episode, "showId", "episode show ID") != id) fail("episode show ID", "does not match its show")
+            text(episode, "title", "episode title", 20_000)
+            for (key in listOf("showTitle", "description", "date", "guid")) text(episode, key, key, if (key == "description") 500_000 else 20_000, false)
+            text(episode, "notesHtml", "episode show notes", 200_000, false)
+            val audio = text(episode, "audio", "episode audio", 20_000)
+            val uri = try { URI(audio) } catch (_: Exception) { fail("episode audio", "contains an invalid URL") }
+            if (episode.has(BrinkCloudAudio.FIELD) && uri.scheme != BrinkCloudAudio.SCHEME)
+                fail("episode audio", "contains an unexpected cloud file reference")
+            if (uri.scheme == BrinkCloudAudio.SCHEME) {
+                if (!cloudAudio || id != "local-files") fail("episode audio", "requires a Google Drive backup")
+                BrinkCloudAudio.reference(episode)
+            } else if (uri.scheme == "file") {
+                val root = audioDirectory.canonicalFile
+                val target = try { File(uri).canonicalFile } catch (_: Exception) { fail("episode audio", "contains an invalid local file") }
+                if (!target.path.startsWith(root.path + File.separator) || !target.isFile) fail("episode audio", "is unavailable; re-import local audio on this device")
+            } else {
+                remote(audio, "episode audio")
+                if (!uri.scheme.equals("https", true)) fail("episode audio", "must use HTTPS for Android playback")
+            }
+            number(episode, "duration", "duration", 31_536_000, false)
+            if (!episode.isNull("seasonNumber") && number(episode, "seasonNumber", "season number", Int.MAX_VALUE.toLong()) <= 0)
+                fail("season number", "must be a positive integer")
+            number(episode, "publishedAt", "publication date", required = false)
+            if (episode.has("artwork")) number(episode, "artwork", "episode artwork", Int.MAX_VALUE.toLong())
+            val mime = text(episode, "mimeType", "media type", 100, false)
+            if (mime.isNotEmpty() && BrinkMediaTypePolicy.normalize(mime) != mime && !BrinkPublisherVideo.isHlsType(mime))
+                fail("mimeType", "must be a supported audio/video media type")
+            val publisherHlsUrl = text(episode, "publisherHlsUrl", "publisher HLS URL", BrinkPublisherVideo.MAX_URL_LENGTH, false)
+            if (publisherHlsUrl.isNotEmpty() && BrinkPublisherVideo.httpsUrl(publisherHlsUrl) != publisherHlsUrl)
+                fail("publisherHlsUrl", "must contain an HTTPS publisher video URL")
+            for (key in listOf("artworkUrl", "feedUrl", "link", "chaptersUrl")) remote(text(episode, key, key, 20_000, false), key, true)
+            strings(array(episode, "transcripts", "transcripts", 100, false), "transcripts", 20_000).forEach { remote(it, "transcript URL") }
+            val chapters = array(episode, "chapters", "chapters", 10_000, false)
+            for (c in 0 until chapters.length()) {
+                val chapter = obj(chapters, c, "chapter")
+                number(chapter, "start", "chapter start")
+                text(chapter, "title", "chapter title", 20_000, false)
+                remote(text(chapter, "url", "chapter URL", 20_000, false), "chapter URL", true)
+                remote(text(chapter, "artworkUrl", "chapter artwork URL", 20_000, false), "chapter artwork URL", true)
+            }
+        }
         internal fun validateDocument(json: JSONObject, audioDirectory: File,
             externalShow: ((String) -> Boolean)? = null, externalEpisode: ((String) -> Boolean)? = null, cloudAudio: Boolean = false) {
-            fun fail(path: String, reason: String): Nothing = throw IllegalArgumentException("Invalid backup: $path $reason")
-            fun text(obj: JSONObject, key: String, path: String, max: Int = 4096, required: Boolean = true): String {
-                val value = obj.opt(key)
-                if (value == null && !required) return ""
-                if (value !is String || value.length > max || (required && value.isBlank())) fail(path, "must be text within $max characters")
-                return value
-            }
-            fun number(obj: JSONObject, key: String, path: String, max: Long = Long.MAX_VALUE, required: Boolean = true): Long {
-                val value = obj.opt(key)
-                if (value == null && !required) return 0
-                if (value !is Number || !value.toDouble().isFinite() || value.toDouble() < 0 || value.toDouble() > max.toDouble() || value.toDouble() != value.toLong().toDouble()) fail(path, "must be a nonnegative whole number")
-                return value.toLong()
-            }
-            fun array(obj: JSONObject, key: String, path: String, max: Int = 100_000, required: Boolean = true): JSONArray {
-                val value = obj.opt(key)
-                if (value == null && !required) return JSONArray()
-                if (value !is JSONArray || value.length() > max) fail(path, "must be a list with at most $max items")
-                return value
-            }
-            fun obj(rows: JSONArray, index: Int, path: String): JSONObject = rows.opt(index) as? JSONObject ?: fail(path, "must be an object")
-            fun flag(root: JSONObject, key: String) { if (root.has(key) && root.opt(key) !is Boolean) fail(key, "must be true or false") }
-            fun remote(value: String, path: String, optional: Boolean = false) {
-                if (value.isBlank() && optional) return
-                val uri = try { URI(value) } catch (_: Exception) { fail(path, "contains an invalid URL") }
-                if (uri.scheme?.lowercase() !in setOf("http", "https") || uri.host.isNullOrBlank() || uri.userInfo != null) fail(path, "must contain an HTTP or HTTPS URL")
-            }
-            fun strings(rows: JSONArray, path: String, maxLength: Int = 4096): List<String> = (0 until rows.length()).map { index ->
-                val value = rows.opt(index)
-                if (value !is String || value.isBlank() || value.length > maxLength) fail("$path[$index]", "must be nonempty text")
-                value
-            }
-            fun unique(values: List<String>, path: String) { if (values.distinct().size != values.size) fail(path, "contains duplicate IDs") }
             if (json.opt("format") != "brink-android" || number(json, "version", "version", 1) != 1L) fail("format/version", "is not a supported Brink backup")
             val catalog = array(json, "catalog", "catalog", 10_000)
             val showIds = mutableSetOf<String>()
@@ -81,46 +125,7 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                     val episode = obj(episodes, j, "episode[$j]")
                     val episodeId = text(episode, "id", "episode ID")
                     if (!episodeIds.add(episodeId)) fail("catalog", "contains duplicate episode IDs")
-                    if (text(episode, "showId", "episode show ID") != id) fail("episode show ID", "does not match its show")
-                    text(episode, "title", "episode title", 20_000)
-                    for (key in listOf("showTitle", "description", "date", "guid")) text(episode, key, key, if (key == "description") 500_000 else 20_000, false)
-                    text(episode, "notesHtml", "episode show notes", 200_000, false)
-                    val audio = text(episode, "audio", "episode audio", 20_000)
-                    val uri = try { URI(audio) } catch (_: Exception) { fail("episode audio", "contains an invalid URL") }
-                    if (episode.has(BrinkCloudAudio.FIELD) && uri.scheme != BrinkCloudAudio.SCHEME)
-                        fail("episode audio", "contains an unexpected cloud file reference")
-                    if (uri.scheme == BrinkCloudAudio.SCHEME) {
-                        if (!cloudAudio || id != "local-files") fail("episode audio", "requires a Google Drive backup")
-                        BrinkCloudAudio.reference(episode)
-                    } else if (uri.scheme == "file") {
-                        val root = audioDirectory.canonicalFile
-                        val target = try { File(uri).canonicalFile } catch (_: Exception) { fail("episode audio", "contains an invalid local file") }
-                        if (!target.path.startsWith(root.path + File.separator) || !target.isFile) fail("episode audio", "is unavailable; re-import local audio on this device")
-                    } else {
-                        remote(audio, "episode audio")
-                        if (!uri.scheme.equals("https", true)) fail("episode audio", "must use HTTPS for Android playback")
-                    }
-                    number(episode, "duration", "duration", 31_536_000, false)
-                    if (!episode.isNull("seasonNumber") && number(episode, "seasonNumber", "season number", Int.MAX_VALUE.toLong()) <= 0)
-                        fail("season number", "must be a positive integer")
-                    number(episode, "publishedAt", "publication date", required = false)
-                    if (episode.has("artwork")) number(episode, "artwork", "episode artwork", Int.MAX_VALUE.toLong())
-                    val mime = text(episode, "mimeType", "media type", 100, false)
-                    if (mime.isNotEmpty() && BrinkMediaTypePolicy.normalize(mime) != mime && !BrinkPublisherVideo.isHlsType(mime))
-                        fail("mimeType", "must be a supported audio/video media type")
-                    val publisherHlsUrl = text(episode, "publisherHlsUrl", "publisher HLS URL", BrinkPublisherVideo.MAX_URL_LENGTH, false)
-                    if (publisherHlsUrl.isNotEmpty() && BrinkPublisherVideo.httpsUrl(publisherHlsUrl) != publisherHlsUrl)
-                        fail("publisherHlsUrl", "must contain an HTTPS publisher video URL")
-                    for (key in listOf("artworkUrl", "feedUrl", "link", "chaptersUrl")) remote(text(episode, key, key, 20_000, false), key, true)
-                    strings(array(episode, "transcripts", "transcripts", 100, false), "transcripts", 20_000).forEach { remote(it, "transcript URL") }
-                    val chapters = array(episode, "chapters", "chapters", 10_000, false)
-                    for (c in 0 until chapters.length()) {
-                        val chapter = obj(chapters, c, "chapter")
-                        number(chapter, "start", "chapter start")
-                        text(chapter, "title", "chapter title", 20_000, false)
-                        remote(text(chapter, "url", "chapter URL", 20_000, false), "chapter URL", true)
-                        remote(text(chapter, "artworkUrl", "chapter artwork URL", 20_000, false), "chapter artwork URL", true)
-                    }
+                    validateEpisode(episode, id, audioDirectory, cloudAudio)
                 }
             }
             fun refs(root: JSONObject, key: String, known: Set<String>, required: Boolean = true, external: ((String) -> Boolean)? = null): List<String> {
@@ -130,6 +135,7 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 return ids
             }
             refs(json, "liked", episodeIds, external = externalEpisode); refs(json, "followed", showIds, external = externalShow); refs(json, "queue", episodeIds, external = externalEpisode)
+            val bookmarkFolders = BrinkBookmarkFolderStore.foldersFromDocument(json).mapTo(HashSet()) { it.id }
             val bookmarks = array(json, "bookmarks", "bookmarks")
             for (i in 0 until bookmarks.length()) {
                 val bookmark = obj(bookmarks, i, "bookmark")
@@ -137,6 +143,9 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
                 number(bookmark, "position", "bookmark position")
                 text(bookmark, "note", "bookmark note", 20_000, false)
                 text(bookmark, "excerpt", "bookmark excerpt", 20_000, false)
+                if (bookmark.has(BrinkBookmarkFolderStore.FOLDER_FIELD) &&
+                    text(bookmark, BrinkBookmarkFolderStore.FOLDER_FIELD, "bookmark folder", 80) !in bookmarkFolders)
+                    fail("bookmark folder", "references a missing folder")
             }
             val playlists = array(json, "playlists", "playlists", 10_000)
             val playlistIds = mutableSetOf<String>()
@@ -214,6 +223,7 @@ class BrinkBackup(context: Context, private val repository: BrinkRepository) {
             if (json.has("extras")) {
                 val extras = json.opt("extras") as? JSONObject ?: fail("extras", "must be an object")
                 text(extras, "displayName", "profile name", 60, false)
+                BrinkProfilePhoto.fromBackup(extras)
                 for (key in listOf("topics", "publishers")) strings(array(extras, key, key, 1000, false), key, 100)
                 flag(extras, "onboardingComplete")
                 val articles = array(extras, "savedArticles", "saved articles", 10_000, false)

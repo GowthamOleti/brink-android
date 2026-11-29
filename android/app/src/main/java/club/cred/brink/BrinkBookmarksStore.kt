@@ -15,10 +15,28 @@ internal class BrinkBookmarksStore(context: Context) {
             Bookmark(it.getString("episode"), it.getLong("position"), it.optString("note"), it.optString("excerpt"))
         } }
     }
+    fun containsMoment(bookmark: Bookmark): Boolean =
+        android.util.JsonReader(prefs.getString("bookmarks", "[]").orEmpty().reader()).use { reader ->
+            reader.beginArray()
+            while (reader.hasNext()) {
+                reader.beginObject()
+                var episode: String? = null
+                var position: Long? = null
+                while (reader.hasNext()) when (reader.nextName()) {
+                    "episode" -> episode = reader.nextString()
+                    "position" -> position = reader.nextLong()
+                    else -> reader.skipValue()
+                }
+                reader.endObject()
+                if (episode == bookmark.episodeId && position == bookmark.positionMs) return@use true
+            }
+            false
+        }
+
     fun add(bookmark: Bookmark): Boolean = BrinkStorage.transaction(app) {
         require(bookmark.episodeId.isNotBlank() && bookmark.positionMs >= 0 && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000)
         val rows = snapshot()
-        if (rows.any { it.episodeId == bookmark.episodeId && kotlin.math.abs(it.positionMs - bookmark.positionMs) < 1000 }) return@transaction false
+        if (rows.any { it.matchesCapture(bookmark) }) return@transaction false
         save(rows + bookmark)
         true
     }
@@ -28,10 +46,24 @@ internal class BrinkBookmarksStore(context: Context) {
         val at = rows.indexOf(original)
         if (at >= 0) save(rows.toMutableList().apply { set(at, original.copy(note = note.trim(), excerpt = excerpt.trim())) })
     }
+    /** Bookmarks on episodes that no longer exist (deleted imported files). */
+    fun removeEpisodes(ids: Set<String>) = BrinkStorage.transaction(app) {
+        val rows = snapshot()
+        val kept = rows.filterNot { it.episodeId in ids }
+        if (kept.size != rows.size) {
+            val folders = BrinkBookmarkFolderStore(app)
+            rows.forEach { if (it.episodeId in ids) folders.removeMembership(it) }
+            save(kept)
+        }
+    }
     fun remove(original: Bookmark) = BrinkStorage.transaction(app) {
         val rows = snapshot()
         val at = rows.indexOf(original)
-        if (at >= 0) save(rows.toMutableList().apply { removeAt(at) })
+        if (at >= 0) {
+            val kept = rows.toMutableList().apply { removeAt(at) }
+            clearFolderIfRemoved(original, kept)
+            save(kept)
+        }
     }
     internal fun applyLinked(bookmark: Bookmark, present: Boolean) = BrinkStorage.transaction(app) {
         require(bookmark.positionMs in 0..31_536_000_000L && bookmark.note.length <= 20_000 && bookmark.excerpt.length <= 20_000)
@@ -39,8 +71,15 @@ internal class BrinkBookmarksStore(context: Context) {
         val index = old.indexOfFirst { it.episodeId == bookmark.episodeId && it.positionMs == bookmark.positionMs }
         if (present && index < 0) save(old + bookmark)
         else if (index >= 0 && (!present || old[index] != bookmark)) {
-            save(old.toMutableList().apply { if (present) set(index, bookmark) else removeAt(index) })
+            val updated = old.toMutableList().apply { if (present) set(index, bookmark) else removeAt(index) }
+            if (!present) clearFolderIfRemoved(bookmark, updated)
+            save(updated)
         }
+    }
+
+    private fun clearFolderIfRemoved(bookmark: Bookmark, remaining: List<Bookmark>) {
+        if (remaining.none { it.episodeId == bookmark.episodeId && it.positionMs == bookmark.positionMs })
+            BrinkBookmarkFolderStore(app).removeMembership(bookmark)
     }
 
     private fun save(rows: List<Bookmark>) {
@@ -49,3 +88,6 @@ internal class BrinkBookmarksStore(context: Context) {
         check(prefs.edit().putString("bookmarks", json.toString()).putLong("bookmarksRevision", revision() + 1).commit())
     }
 }
+
+internal fun Bookmark.matchesCapture(capture: Bookmark): Boolean =
+    episodeId == capture.episodeId && kotlin.math.abs(positionMs - capture.positionMs) < 1000

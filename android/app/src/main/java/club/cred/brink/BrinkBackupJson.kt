@@ -9,20 +9,41 @@ import java.io.*
 import java.math.BigDecimal
 import java.security.MessageDigest
 
-/** Streaming v1 JSON with explicit heap-safe entity and lexical bounds. Limits reject, never prune. */
+/**
+ * Streaming v1 JSON. A backup file has no size limit of its own: files are streamed to and from disk and parsed record
+ * by record into SQLite, bounded only by free storage ([RESERVED_FREE_BYTES]). Single records are parsed in memory,
+ * so their bounds scale with this phone's app heap. Limits reject, never prune.
+ */
 internal object BrinkBackupJson {
-    /** Largest file Brink transfers to or from Google Drive. Drive copies are gzip-compressed. */
-    const val MAX_BYTES = 20 * 1024 * 1024
+    /** Storage a backup always leaves free for the rest of the phone while it is staged, compressed or downloaded. */
+    const val RESERVED_FREE_BYTES = 256L * 1024 * 1024
+    /** How often a growing backup file re-checks free storage. */
+    private const val SPACE_CHECK_BYTES = 4L * 1024 * 1024
+    private val heap = Runtime.getRuntime().maxMemory().coerceAtLeast(64L shl 20)
     /**
-     * Largest uncompressed backup Brink stages on the phone. Files are streamed and parsed record by record into SQLite,
-     * so this bounds cache storage, not memory.
+     * Largest single record (one episode, or one metadata field such as listening progress). About 4 MiB on a 256 MiB
+     * app heap: tens of thousands of resume points. Older builds accepted 2 MiB.
      */
-    const val MAX_PREPARED_BYTES = 64 * 1024 * 1024
-    const val MAX_ENTITY_CHARS = 2 * 1024 * 1024
-    const val MAX_METADATA_CHARS = 4 * 1024 * 1024
-    private const val MAX_NODES = 100_000
+    val MAX_ENTITY_CHARS: Int = (heap / 64).coerceIn(2L shl 20, 16L shl 20).toInt()
+    val MAX_METADATA_CHARS: Int = MAX_ENTITY_CHARS * 2
+    private val MAX_NODES: Int = (heap / 1024).coerceIn(100_000L, 1_000_000L).toInt()
     class Budget(var remaining: Int = MAX_ENTITY_CHARS, var nodes: Int = MAX_NODES) {
         fun take(count: Int) { remaining -= count; nodes--; require(remaining >= 0 && nodes >= 0) { "A backup record is too large to restore safely. Your current library has not changed." } }
+    }
+
+    /**
+     * The same accounting [readValue] applies, run before a backup is written, so a backup this phone writes is one it
+     * can restore. Numbers count a little extra: their written form can differ slightly from [Any.toString].
+     */
+    fun measure(value: Any?, budget: Budget, depth: Int = 0) {
+        if (depth > 32) throw TooLarge("Backup data is nested too deeply")
+        budget.take(1)
+        when (value) {
+            is JSONObject -> value.keys().forEach { key -> budget.take(key.length); measure(value.get(key), budget, depth + 1) }
+            is JSONArray -> for (index in 0 until value.length()) measure(value.get(index), budget, depth + 1)
+            is String -> budget.take(value.length)
+            is Number -> budget.take(value.toString().length + 4)
+        }
     }
     fun reader(input: InputStream): JsonReader = JsonReader(TokenGuardReader(InputStreamReader(input, Charsets.UTF_8))).apply { isLenient = false }
     fun readValue(reader: JsonReader, budget: Budget = Budget(), depth: Int = 0): Any {
@@ -60,12 +81,39 @@ internal object BrinkBackupJson {
         }
     }
     fun record(value: Any): String {
-        val text = StringWriter()
-        JsonWriter(CharLimitWriter(text, MAX_ENTITY_CHARS)).use { writeValue(it, value) }
+        val text = CharLimitWriter(MAX_ENTITY_CHARS)
+        JsonWriter(text).use { writeValue(it, value) }
         return text.toString()
     }
     internal fun tooLarge(maximum: Long) =
-        "Your library exceeds the ${maximum / (1024 * 1024)} MiB backup limit. Your saved library has not changed."
+        "This transfer exceeds its ${maximum / (1024 * 1024)} MiB limit. Your saved library has not changed."
+
+    /** A size limit, not a fault: retrying the same library soon cannot succeed, so automatic backup backs off. */
+    open class TooLarge(message: String, cause: Throwable? = null) : IllegalArgumentException(message, cause) {
+        constructor(maximum: Long) : this(tooLarge(maximum))
+    }
+    class OutOfSpace : TooLarge("Not enough free storage on this phone to prepare the backup. Free up some space and try again. " +
+        "Your saved library has not changed.")
+
+    /** A writer-side size check: the library is fine, it is only too large to back up here. */
+    inline fun requireFits(fits: Boolean, message: () -> String) { if (!fits) throw TooLarge(message()) }
+
+    /** Fails before a write would leave less than [RESERVED_FREE_BYTES] free on [directory]'s volume. */
+    fun requireSpace(directory: File, incoming: Long = 0) {
+        if (directory.usableSpace - incoming.coerceAtLeast(0) < RESERVED_FREE_BYTES) throw OutOfSpace()
+    }
+
+    /** Lets a file grow as large as the phone allows, re-checking free storage every [SPACE_CHECK_BYTES]. */
+    class SpaceGuardOutputStream(out: OutputStream, private val directory: File) : FilterOutputStream(out) {
+        private var sinceCheck = 0L
+        init { requireSpace(directory) }
+        override fun write(value: Int) { reserve(1); out.write(value) }
+        override fun write(bytes: ByteArray, offset: Int, length: Int) { reserve(length); out.write(bytes, offset, length) }
+        private fun reserve(bytes: Int) {
+            sinceCheck += bytes
+            if (sinceCheck >= SPACE_CHECK_BYTES) { sinceCheck = 0; requireSpace(directory) }
+        }
+    }
 
     private val GZIP_MAGIC = byteArrayOf(0x1f, 0x8b.toByte())
 
@@ -81,22 +129,22 @@ internal object BrinkBackupJson {
     }
 
     /** Writes a gzip copy of [source] into [target]; returns its length. */
-    fun gzip(source: File, target: File, maxBytes: Long = MAX_BYTES.toLong(), checkActive: () -> Unit = {}): Long {
+    fun gzip(source: File, target: File, checkActive: () -> Unit = {}): Long {
         source.inputStream().use { input ->
-            ByteLimitOutputStream(target.outputStream(), maxBytes).use { raw ->
-                java.util.zip.GZIPOutputStream(raw, 8192).use { copy(input, it, MAX_PREPARED_BYTES.toLong(), checkActive) }
+            SpaceGuardOutputStream(target.outputStream(), checkNotNull(target.absoluteFile.parentFile)).use { raw ->
+                java.util.zip.GZIPOutputStream(raw, 8192).use { copy(input, it, checkActive = checkActive) }
             }
         }
         return target.length()
     }
 
-    fun copy(input: InputStream, output: OutputStream, maxBytes: Long = MAX_PREPARED_BYTES.toLong(), checkActive: () -> Unit = {}): Long {
+    fun copy(input: InputStream, output: OutputStream, maxBytes: Long = Long.MAX_VALUE, checkActive: () -> Unit = {}): Long {
         val buffer = ByteArray(8192); var bytes = 0L
         while (true) {
             checkActive()
             val count = input.read(buffer); if (count < 0) break
             bytes += count
-            require(bytes <= maxBytes) { tooLarge(maxBytes) }
+            if (bytes > maxBytes) throw TooLarge(maxBytes)
             output.write(buffer, 0, count)
         }
         return bytes
@@ -115,17 +163,26 @@ internal object BrinkBackupJson {
         }
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
-    class ByteLimitOutputStream(out: OutputStream, private val maximum: Long = MAX_PREPARED_BYTES.toLong()) : FilterOutputStream(out) {
+    /** An exact or protocol bound, such as a Drive response or a file of known length. */
+    class ByteLimitOutputStream(out: OutputStream, private val maximum: Long) : FilterOutputStream(out) {
         private var count = 0L
         override fun write(value: Int) { reserve(1); out.write(value) }
         override fun write(bytes: ByteArray, offset: Int, length: Int) { reserve(length); out.write(bytes, offset, length) }
-        private fun reserve(bytes: Int) { count += bytes; require(count <= maximum) { tooLarge(maximum) } }
+        private fun reserve(bytes: Int) { count += bytes; if (count > maximum) throw TooLarge(maximum) }
     }
-    private class CharLimitWriter(private val target: Writer, private val maximum: Int) : Writer() {
-        private var count = 0
-        override fun write(buffer: CharArray, offset: Int, length: Int) { count += length; require(count <= maximum) { "A backup record is too large to restore safely" }; target.write(buffer, offset, length) }
-        override fun flush() = target.flush()
-        override fun close() = target.close()
+    /**
+     * Collects one record's JSON in a plain StringBuilder. StringWriter's StringBuffer takes a lock per token, and
+     * Writer's default String path copies each token into a char array first; a sync writes every episode this way.
+     */
+    private class CharLimitWriter(private val maximum: Int) : Writer() {
+        private val text = StringBuilder()
+        private fun take(count: Int) { require(text.length + count <= maximum) { "A backup record is too large to restore safely" } }
+        override fun write(buffer: CharArray, offset: Int, length: Int) { take(length); text.appendRange(buffer, offset, offset + length) }
+        override fun write(value: String, offset: Int, length: Int) { take(length); text.append(value, offset, offset + length) }
+        override fun write(value: Int) { take(1); text.append(value.toChar()) }
+        override fun flush() = Unit
+        override fun close() = Unit
+        override fun toString(): String = text.toString()
     }
     /** JsonReader.nextString otherwise accumulates an unbounded malformed token before validation. */
     private class TokenGuardReader(private val source: Reader) : Reader() {

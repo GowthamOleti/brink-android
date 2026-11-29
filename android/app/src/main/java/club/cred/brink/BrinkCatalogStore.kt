@@ -85,6 +85,75 @@ internal object BrinkCatalogStore {
         return id in requireNotNull(cachedIds).members
     }
     internal fun isPresent(context: Context): Boolean = BrinkStorage.hasRecord(context, ROOT)
+
+    /** Where a saved show's rows live, so a replacement can rewrite it in place and skip rows that did not change. */
+    internal fun savedSlot(context: Context, showId: String): String? =
+        BrinkStorage.read(context, showKey(showId))?.let { JSONObject(it).optString("slot").ifEmpty { null } }
+
+    /**
+     * Portable library rows leave out publisher text a feed can supply again ([BrinkBackupSnapshot.refetchableFields]).
+     * When this phone already saved the same episode in [slot], keep that text instead of blanking the notes until a full
+     * feed refresh, and keep the saved key order so an unchanged row compares equal and is not rewritten. Call it before
+     * the replacement writes this episode's row.
+     */
+    internal fun withSavedText(context: Context, slot: String, row: JSONObject): JSONObject {
+        val fields = BrinkBackupSnapshot.refetchableFields
+        if (fields.all(row::has)) return row
+        val saved = BrinkStorage.read(context, episodeKey(slot, row.getString("id")))?.let(::JSONObject) ?: return row
+        if (fields.none(saved::has)) return row
+        val merged = JSONObject()
+        saved.keys().forEach { key ->
+            when {
+                row.has(key) -> merged.put(key, row.get(key))
+                key in fields -> merged.put(key, saved.get(key))
+            }
+        }
+        row.keys().forEach { key -> if (!merged.has(key)) merged.put(key, row.get(key)) }
+        return merged
+    }
+
+    /**
+     * True when [withSavedText] and a rewrite would leave this episode's saved row in [slot] as it is, so a replacement
+     * can keep the row instead of re-encoding, re-compressing and comparing it on disk.
+     */
+    internal fun matchesSaved(context: Context, slot: String, row: JSONObject): Boolean {
+        val saved = BrinkStorage.read(context, episodeKey(slot, row.getString("id")))?.let(::JSONObject) ?: return false
+        val fields = BrinkBackupSnapshot.refetchableFields
+        if (fields.all(row::has) || fields.none(saved::has)) {
+            if (saved.length() != row.length()) return false
+        } else {
+            // Left-out publisher text comes from the saved row; every other saved field must still be in the row.
+            for (key in saved.keys()) if (!row.has(key) && key !in fields) return false
+        }
+        for (key in row.keys()) {
+            if (!saved.has(key)) return false
+            val a = row.get(key); val b = saved.get(key)
+            // Compared as a rewrite would store them: the same JSON type and the same text.
+            val same = when {
+                a is Number || b is Number -> a is Number && b is Number && a.toString() == b.toString()
+                a is JSONObject || b is JSONObject -> a is JSONObject && b is JSONObject && a.toString() == b.toString()
+                a is JSONArray || b is JSONArray -> a is JSONArray && b is JSONArray && a.toString() == b.toString()
+                else -> a == b
+            }
+            if (!same) return false
+        }
+        return true
+    }
+
+    /** True when the episode's index already names [showId] at [slot] and [version], as a rewrite of that show would. */
+    internal fun indexMatches(context: Context, id: String, showId: String, slot: String, version: String): Boolean =
+        BrinkStorage.read(context, indexKey(id))?.let(::JSONObject)?.let {
+            it.optString("id") == id && it.optString("showId") == showId && it.optString("slot") == slot && it.optString("idVersion") == version
+        } == true
+
+    /** A saved show's ID version, which changes whenever its episode list does. */
+    internal fun savedIdVersion(context: Context, showId: String): String? =
+        BrinkStorage.read(context, showKey(showId))?.let { JSONObject(it).optString("idVersion").ifEmpty { null } }
+
+    /** The show an episode's index names, without checking that the index is current. */
+    internal fun indexedShow(context: Context, id: String): String? =
+        BrinkStorage.read(context, indexKey(id))?.let(::JSONObject)?.takeIf { it.optString("id") == id }?.optString("showId")?.ifEmpty { null }
+
     fun header(context: Context, showId: String): JSONObject = document(context, showKey(showId)).getJSONObject("header")
     fun browseKeys(context: Context, showId: String, checkCurrent: () -> Unit = {}): Sequence<BrinkEpisodeBrowseKey> = sequence {
         checkCurrent()
@@ -249,6 +318,24 @@ internal object BrinkCatalogStore {
         val slot = document(context, showKey(showId)).getString("slot")
         episodeIds(context, showId).forEach { id -> action(document(context, episodeKey(slot, id))) }
     }
+
+    /**
+     * [forEachEpisode] without the episodes another show owns. A feed followed twice (once from search, once by its
+     * URL) stores the same episode IDs under both shows, but each ID resolves to the show its index names. Backups
+     * write only that copy, so the restore's one-show-per-episode check passes.
+     */
+    fun forEachOwnedEpisode(context: Context, showId: String, action: (JSONObject) -> Unit) {
+        val slot = document(context, showKey(showId)).getString("slot")
+        val owners = HashMap<String, JSONObject?>()
+        episodeIds(context, showId).forEach { id ->
+            val index = BrinkStorage.read(context, indexKey(id))?.let(::JSONObject)
+            val owner = index?.optString("showId")?.takeIf { index.optString("id") == id && it.isNotEmpty() && it != showId }
+            val elsewhere = owner != null && owners.getOrPut(owner) {
+                if (containsShow(context, owner)) document(context, showKey(owner)) else null
+            }?.let { it.getString("slot") == index.optString("slot") && it.getString("idVersion") == index.optString("idVersion") } == true
+            if (!elsewhere) action(document(context, episodeKey(slot, id)))
+        }
+    }
     private fun reference(context: Context, id: String): JSONObject? {
         val raw = BrinkStorage.read(context, indexKey(id)) ?: return null
         val index = JSONObject(raw)
@@ -258,6 +345,14 @@ internal object BrinkCatalogStore {
     }
     fun containsEpisode(context: Context, id: String, excludeLocalFiles: Boolean = true): Boolean =
         reference(context, id)?.let { !excludeLocalFiles || it.getString("showId") != "local-files" } ?: false
+
+    /** Resolve one owner per requested episode without decoding previews or episode bodies. */
+    fun episodeShowIds(context: Context, ids: Set<String>, checkCurrent: () -> Unit): Sequence<String> =
+        ids.asSequence().mapNotNull { id ->
+            checkCurrent()
+            reference(context, id)?.getString("showId")
+        }
+
     fun preview(context: Context, id: String): Episode? = BrinkStorage.transaction(context) {
         val index = reference(context, id) ?: return@transaction null
         BrinkCatalogCodec.episode(document(context, previewKey(index.getString("slot"), id)), detailsLoaded = false)
@@ -416,6 +511,7 @@ internal object BrinkCatalogStore {
         write: (ReplacementWriter, String?) -> Unit) = BrinkStorage.transaction(context) {
         check(ensureCatalog(context))
         val ids = showIds(context)
+        if (retainOlder && singleShowUpdates && updateOneShow(context, show, ids, hasEpisodes, write)) return@transaction
         replace(context) { writer ->
             for (id in ids) {
                 if (id != show.id) writer.keepShow(id)
@@ -424,6 +520,40 @@ internal object BrinkCatalogStore {
             }
             if (show.id !in ids && (retainOlder || hasEpisodes)) write(writer, null)
         }
+    }
+
+    /** Off only in tests that compare this path with the full [replace]. */
+    @Volatile internal var singleShowUpdates = true
+    /** Full catalogue passes since process start; tests use it to prove a one-show write stayed on its show. */
+    @Volatile internal var fullReplacements = 0
+        private set
+
+    /**
+     * Writes one show and nothing else. The full [replace] re-marked every row of every other show and then swept the
+     * whole table, so following or refreshing one show cost the size of the library: importing 500 feeds on a 4 GB
+     * emulator spent ~0.7 s of CPU per show at first and ~1.7 s by the 120th, and a refresh of every show in a large
+     * library paid it once per show. Older episodes are retained on this path, so only the show's own rows can fall out
+     * of use. Returns false (nothing written) when the saved catalogue is not in a state this path can trust.
+     */
+    private fun updateOneShow(context: Context, show: Show, ids: List<String>, hasEpisodes: Boolean,
+        write: (ReplacementWriter, String?) -> Unit): Boolean {
+        val manifest = JSONObject(BrinkStorage.read(context, ROOT) ?: return false)
+        if (manifest.optInt("retentionVersion") != 1 || manifest.optInt("showCount", -1) != ids.size) return false
+        val known = show.id in ids
+        val stored = if (known) document(context, showKey(show.id)) else null
+        val slot = stored?.getString("slot")
+        if (stored != null && !BrinkStorage.catalogMembershipSealed(context, stored.getString("slot"), stored.getString("idVersion"))) return false
+        val writer = ReplacementWriter(context)
+        BrinkStorage.beginCatalogSlotUpdate(context, slot)
+        when {
+            known && hasEpisodes -> write(writer, slot)
+            known -> writer.keepShow(show.id, BrinkCatalogCodec.header(show))
+            else -> write(writer, null)
+        }
+        writer.finishOne(manifest, if (known) ids else ids + show.id)
+        if (slot != null) BrinkStorage.collectCatalogSlotGarbage(context, slot)
+        cached = null
+        return true
     }
 
     private fun writeShow(writer: ReplacementWriter, show: Show, slot: String?, retainOlder: Boolean, context: Context) {
@@ -500,11 +630,15 @@ internal object BrinkCatalogStore {
 
     /** Streaming import/copy API. The whole replacement rolls back with its outer transaction. */
     fun replace(context: Context, action: (ReplacementWriter) -> Unit) = BrinkStorage.transaction(context) {
+        fullReplacements++
         val writer = ReplacementWriter(context)
         action(writer)
         writer.finish()
+        lastReplaceWrittenRows = writer.writtenRows
         cached = null
     }
+    /** Rows the last [replace] actually rewrote; a sync that changed nothing writes none. */
+    @Volatile internal var lastReplaceWrittenRows = 0
     class ReplacementWriter internal constructor(private val context: Context) {
         init { BrinkStorage.beginCatalogReachability(context) }
         private val shows = ArrayList<String>()
@@ -573,6 +707,16 @@ internal object BrinkCatalogStore {
             BrinkStorage.collectCatalogGarbage(context)
             return old
         }
+        /** [finish] for one show: rewrites the show list only when it grew and leaves the sweep to that show's slot. */
+        internal fun finishOne(old: JSONObject, ids: List<String>) {
+            check(openShows == 0 && shows.size == 1) { "An imported catalog show was not completed" }
+            val grew = ids.size != old.getInt("showCount")
+            if (grew) ids.chunked(PAGE_SIZE).forEachIndexed { page, rows -> write(PREFIX + "shows/" + page, JSONArray(rows).toString()) }
+            if (!changed) return
+            val manifest = JSONObject().put("version", 3).put("showPages", (ids.size + PAGE_SIZE - 1) / PAGE_SIZE)
+                .put("showCount", ids.size).put("retentionVersion", 1).put("generation", UUID.randomUUID().toString()).toString()
+            if (BrinkStorage.writeCatalogRecord(context, ROOT, manifest)) writtenRows++
+        }
     }
     class ShowWriter internal constructor(private val owner: ReplacementWriter, private val context: Context, internal val slot: String) {
         private val pendingIds = ArrayList<String>(PAGE_SIZE)
@@ -581,6 +725,8 @@ internal object BrinkCatalogStore {
         private var page = 0
         private var count = 0
         private var finished = false
+        /** Kept rows whose index another show in the same replacement owns (a feed followed twice). */
+        private val foreignIndex = HashSet<String>()
         private fun add(id: String) {
             check(!finished)
             require(seen.add(id)) { "Duplicate saved episode ID" }
@@ -608,6 +754,11 @@ internal object BrinkCatalogStore {
             BrinkStorage.markCatalogMember(context, slot, episodeKey(slot, id))
             BrinkStorage.markCatalogMember(context, slot, previewKey(slot, id))
         }
+        /** [keepEpisode] for a row this slot already stores; [ownsIndex] false leaves its index to the show that owns it. */
+        internal fun keepSavedEpisode(id: String, ownsIndex: Boolean) {
+            keepEpisode(id)
+            if (!ownsIndex) foreignIndex += id
+        }
         fun finish(header: JSONObject) {
             flush(); check(!finished); finished = true
             val showId = header.getString("id")
@@ -619,7 +770,8 @@ internal object BrinkCatalogStore {
                 val ids = JSONArray(BrinkStorage.read(context, idsKey(slot, index)) ?: error("Episode ID page is missing"))
                 repeat(ids.length()) { at ->
                     val id = ids.getString(at)
-                    owner.write(indexKey(id), JSONObject().put("id", id).put("showId", showId).put("slot", slot).put("idVersion", version).toString(), slot)
+                    if (id in foreignIndex) BrinkStorage.markCatalogMember(context, slot, indexKey(id))
+                    else owner.write(indexKey(id), JSONObject().put("id", id).put("showId", showId).put("slot", slot).put("idVersion", version).toString(), slot)
                 }
             }
             BrinkStorage.sealCatalogMembership(context, slot, version)
