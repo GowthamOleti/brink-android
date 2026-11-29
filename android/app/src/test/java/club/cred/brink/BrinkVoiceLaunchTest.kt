@@ -25,8 +25,8 @@ class BrinkVoiceLaunchTest {
         assertEquals(BrinkShortcutTarget.Resume, request.target)
         assertEquals("தமிழில் technology 🎧", request.voiceQuery)
         assertTrue(request.token.isNotBlank())
-        val explicit = Intent(implicit).setComponent(ComponentName("club.cred.brink", "club.cred.brink.MainActivity"))
-            .setPackage("club.cred.brink")
+        val explicit = Intent(implicit).setComponent(ComponentName(BuildConfig.APPLICATION_ID, "club.cred.brink.MainActivity"))
+            .setPackage(BuildConfig.APPLICATION_ID)
         assertEquals(request.voiceQuery, requireNotNull(parse(explicit)).voiceQuery)
         assertNotEquals(request.token, requireNotNull(parse(explicit)).token)
     }
@@ -46,7 +46,7 @@ class BrinkVoiceLaunchTest {
         val invalid = listOf(Intent(Intent.ACTION_VIEW), Intent(Intent.ACTION_SEARCH),
             voice().setData(Uri.parse("https://example.com/audio.mp3")),
             voice().setComponent(ComponentName("foreign", "foreign.MainActivity")),
-            voice().setComponent(ComponentName("club.cred.brink", "club.cred.brink.BrinkPlaybackService")),
+            voice().setComponent(ComponentName(BuildConfig.APPLICATION_ID, "club.cred.brink.BrinkPlaybackService")),
             voice().setPackage("foreign"))
         invalid.forEach { assertNull(parse(it)) }
     }
@@ -76,7 +76,7 @@ class BrinkVoiceLaunchTest {
         listOf(BrinkShortcutTarget.Player, BrinkShortcutTarget.Resume, BrinkShortcutTarget.UpNext,
             BrinkShortcutTarget.Search, BrinkShortcutTarget.Downloads, BrinkShortcutTarget.Show("show:42")).forEach { target ->
             val intent = BrinkLauncherShortcuts.intent(context, target)
-                .setComponent(ComponentName("club.cred.brink", "club.cred.brink.MainActivity")).setPackage("club.cred.brink")
+                .setComponent(ComponentName(BuildConfig.APPLICATION_ID, "club.cred.brink.MainActivity")).setPackage(BuildConfig.APPLICATION_ID)
                 .putExtra(SearchManager.QUERY, "Should not override shortcut")
             val request = requireNotNull(parse(intent))
             assertEquals(target, request.target)

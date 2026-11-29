@@ -15,7 +15,11 @@ android {
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "club.cred.brink"
+        // Play Console already owns com.brinkpod.app. Keep the existing dev install separate.
+        val playPackage = providers.gradleProperty("brink.playPackage").orNull == "true" ||
+            providers.gradleProperty("brink.requireReleaseSigning").orNull == "true"
+        applicationId = if (playPackage) "com.brinkpod.app" else "club.cred.brink"
+        resValue("string", "brink_android_application_id", checkNotNull(applicationId))
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -75,7 +79,7 @@ android {
         }
     }
 
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true; buildConfig = true; resValues = true }
     // KSP emits the AppFunctions index as a Java resource. Play needs it in the bundle's assets.
     packaging.resources.excludes += "assets/brink_app_functions.xml"
     // The 3.9 MB variable Google Sans Flex font was deflated in the APK, so the first text draw

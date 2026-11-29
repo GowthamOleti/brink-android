@@ -17,7 +17,7 @@ import org.xmlpull.v1.XmlPullParser
 class BrinkLauncherShortcutsTest {
     private val context: Context get() = RuntimeEnvironment.getApplication()
     private fun intent(target: BrinkShortcutTarget) = BrinkLauncherShortcuts.intent(context, target)
-        .setComponent(ComponentName("club.cred.brink", "club.cred.brink.MainActivity")).setPackage("club.cred.brink")
+        .setComponent(ComponentName(BuildConfig.APPLICATION_ID, "club.cred.brink.MainActivity")).setPackage(BuildConfig.APPLICATION_ID)
 
     @Test fun explicitTargetsRoundTripWithoutAutoplayForPlayerAndShow() {
         listOf(BrinkShortcutTarget.Resume, BrinkShortcutTarget.Player, BrinkShortcutTarget.UpNext,

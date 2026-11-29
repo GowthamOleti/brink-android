@@ -20,7 +20,7 @@ import org.robolectric.annotation.Config
 class BrinkEpisodeLaunchIntentsTest {
     private val context: Context get() = RuntimeEnvironment.getApplication()
     private fun intent(id: String = "episode:தமிழ்/🎧") = BrinkEpisodeLaunchIntents.intent(context, id)
-        .setComponent(ComponentName("club.cred.brink", "club.cred.brink.MainActivity")).setPackage("club.cred.brink")
+        .setComponent(ComponentName(BuildConfig.APPLICATION_ID, "club.cred.brink.MainActivity")).setPackage(BuildConfig.APPLICATION_ID)
     @Test fun opaqueUnicodeIdsRoundtripWithoutVoiceOrAutoplay() {
         val intent = intent()
         val request = requireNotNull(BrinkExternalLaunchIntents.parse(intent))
@@ -46,7 +46,7 @@ class BrinkEpisodeLaunchIntentsTest {
     @Test fun wrongComponentsActionsAndAdditionalPayloadsNeverBecomeEpisodeRequests() {
         val base = intent()
         listOf(Intent(base).setComponent(null), Intent(base).setPackage(null), Intent(base).setPackage("foreign"),
-            Intent(base).setComponent(ComponentName("club.cred.brink", "club.cred.brink.BrinkPlaybackService")),
+            Intent(base).setComponent(ComponentName(BuildConfig.APPLICATION_ID, "club.cred.brink.BrinkPlaybackService")),
             Intent(base).setAction(Intent.ACTION_VIEW), Intent(base).putExtra("autoplay", true),
             Intent(base).putExtra("url", "https://example.com/audio.mp3"),
             Intent(base).apply { clipData = ClipData.newPlainText("payload", "other") }).forEach {

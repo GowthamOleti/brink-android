@@ -16,7 +16,7 @@ internal object BrinkExternalLaunchIntents {
         }
         return runCatching {
             if (intent.action != MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH || intent.data != null) return null
-            val component = ComponentName("club.cred.brink", "club.cred.brink.MainActivity")
+            val component = ComponentName(BuildConfig.APPLICATION_ID, MainActivity::class.java.name)
             if (intent.component != null && intent.component != component) return null
             if (intent.`package` != null && intent.`package` != component.packageName) return null
             val raw = intent.extras?.get(SearchManager.QUERY) ?: intent.extras?.get(MediaStore.EXTRA_MEDIA_TITLE)

@@ -34,7 +34,7 @@ internal object BrinkLauncherShortcuts {
     const val TARGET = "brink.shortcut.target"
     const val SHOW = "brink.shortcut.show"
     const val RESUME_ID = "brink-resume"
-    private const val PACKAGE = "club.cred.brink"
+    private const val PACKAGE = BuildConfig.APPLICATION_ID
     private val queued = AtomicBoolean()
     private val dirty = AtomicBoolean()
     private var lastSignature: String? = null
@@ -70,7 +70,7 @@ internal object BrinkLauncherShortcuts {
         }).apply { if (target is BrinkShortcutTarget.Show) putExtra(SHOW, target.showId) }
 
     fun parse(intent: Intent): BrinkShortcutRequest? = try {
-        if (intent.action != ACTION || intent.data != null || intent.component != ComponentName(PACKAGE, "$PACKAGE.MainActivity") ||
+        if (intent.action != ACTION || intent.data != null || intent.component != ComponentName(PACKAGE, MainActivity::class.java.name) ||
             (intent.`package` != null && intent.`package` != PACKAGE)) null
         else {
             val show = intent.extras?.get(SHOW)

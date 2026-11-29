@@ -25,7 +25,11 @@ android {
 
     defaultConfig {
         // Automotive OS builds ship in the phone app's Play listing on the Automotive OS track.
-        applicationId = "club.cred.brink"
+        // Play Console already owns com.brinkpod.app. Keep the existing dev install separate.
+        val playPackage = providers.gradleProperty("brink.playPackage").orNull == "true" ||
+            providers.gradleProperty("brink.requireReleaseSigning").orNull == "true"
+        applicationId = if (playPackage) "com.brinkpod.app" else "club.cred.brink"
+        resValue("string", "brink_android_application_id", checkNotNull(applicationId))
         // Automotive OS media apps need API 28+ (Android 9 is the first Automotive OS release).
         minSdk = 28
         targetSdk = 37
@@ -63,7 +67,7 @@ android {
         }
     }
 
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true; buildConfig = true; resValues = true }
 
     lint {
         // Shared phone sources are linted by :app. Here, focus on car manifest/quality checks.

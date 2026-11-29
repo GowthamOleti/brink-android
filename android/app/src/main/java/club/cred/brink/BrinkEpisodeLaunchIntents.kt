@@ -12,7 +12,7 @@ import java.util.UUID
 internal object BrinkEpisodeLaunchIntents {
     const val ACTION = "club.cred.brink.action.OPEN_EPISODE"
     const val EPISODE = "brink.episode.id"
-    private const val PACKAGE = "club.cred.brink"
+    private const val PACKAGE = BuildConfig.APPLICATION_ID
     fun validId(id: String): Boolean {
         if (id.isBlank() || id.length > 4096 || id.any(Char::isISOControl)) return false
         var index = 0
@@ -34,7 +34,7 @@ internal object BrinkEpisodeLaunchIntents {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
     fun parse(intent: Intent): BrinkShortcutRequest? = runCatching {
-        if (intent.action != ACTION || intent.component != ComponentName(PACKAGE, "$PACKAGE.MainActivity") ||
+        if (intent.action != ACTION || intent.component != ComponentName(PACKAGE, MainActivity::class.java.name) ||
             intent.`package` != PACKAGE || intent.selector != null || intent.clipData != null) return null
         // Reject additional caller payloads rather than accepting URLs, playback flags or rich bodies.
         val extras = intent.extras ?: return null

@@ -11,7 +11,10 @@ android {
 
     defaultConfig {
         // The Data Layer only pairs apps with the same package name and signing certificate as the phone.
-        applicationId = "club.cred.brink"
+        // Play Console already owns com.brinkpod.app. Keep the existing dev install separate.
+        val playPackage = providers.gradleProperty("brink.playPackage").orNull == "true" ||
+            providers.gradleProperty("brink.requireReleaseSigning").orNull == "true"
+        applicationId = if (playPackage) "com.brinkpod.app" else "club.cred.brink"
         minSdk = 30 // Wear OS 3+
         targetSdk = 37
         // Watch and phone builds share one Play listing, so version codes must never collide.
