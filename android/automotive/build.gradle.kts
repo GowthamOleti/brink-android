@@ -35,8 +35,12 @@ android {
         targetSdk = 37
         versionCode = 10_000_000 + phoneVersionCode
         versionName = "$phoneVersionName-automotive"
-        buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"\"")
-
+        val googleSyncClient = providers.gradleProperty("brinkGoogleSyncClientId")
+            .orElse(providers.environmentVariable("BRINK_GOOGLE_SYNC_CLIENT_ID")).orElse("").get().trim()
+        require(googleSyncClient.isEmpty() || googleSyncClient.matches(Regex("[A-Za-z0-9-]+\\.apps\\.googleusercontent\\.com"))) {
+            "Invalid Brink Google sync OAuth Web client ID"
+        }
+        buildConfigField("String", "GOOGLE_SYNC_CLIENT_ID", "\"$googleSyncClient\"")
     }
 
     sourceSets {

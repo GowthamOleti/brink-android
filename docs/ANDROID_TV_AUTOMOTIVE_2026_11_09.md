@@ -29,12 +29,13 @@ Manifest (`automotive/src/main/AndroidManifest.xml`):
 - `BrinkCarSettingsActivity` is exported for `android.intent.action.APPLICATION_PREFERENCES`, which the media center opens from its settings button. It is deliberately not distraction optimized, so the car blocks it while driving.
 - minSdk is 28, the first Automotive OS release. At minSdk 28 AGP stores dex files uncompressed in the APK, so the debug APK is ~88 MB versus ~32 MB for TV. The classes are identical, and Play's delivery compression applies to the AAB.
 
-Sign-in-free startup: there is no Brink account. The browse root (Up Next, Podcasts, Playlists, Library) is served by the existing callback as soon as the service starts. The controller policy already trusts the system media center (`isTrusted`) and `com.google.android.carassistant` (release key).
+The shared media service serves Up Next, Podcasts, Playlists and Library to the car media center. Listeners can use the whole car library as a guest. The controller policy checks the identity of the system media center and `com.google.android.carassistant`.
 
-Parked settings (`BrinkCarSettingsActivity`, Compose M3, monochrome, 88 dp rows / ≥76 dp targets, two-pane landscape, safe-drawing insets) reuses `BrinkViewModel`:
-- **Add podcasts:** online search plus Discover. Follow saves the show into the shared catalogue (`openShow`), follows it, and runs an independent feed refresh so the car browse tree fills in.
+Parked settings reuse `BrinkViewModel` and Brink’s Material 3 Expressive styling. Settings use a scrollable rail on wide screens and a single navigation pane on compact screens.
+- **Add podcasts** includes search, Discover and import from an HTTPS OPML link. Follow saves the show and refreshes its feed for the car browse tree.
 - **Your podcasts:** unfollow, and refresh all.
-- **Playback:** skip back/forward intervals, speed, trim silence, volume boost.
+- **Library sync** connects the existing Google identity and Drive authorization flows. Configure the Automotive build with `brinkGoogleSyncClientId` or `BRINK_GOOGLE_SYNC_CLIENT_ID` and the same release signing identity as the phone. This flow requires a head unit with Google Play services and a working credential provider.
+- **Playback** includes skip intervals, speed, trim silence, volume boost and played-episode visibility.
 - **Downloads:** mobile-data toggle.
 - **About:** version and read-only licence and adapted-source viewer. There is no "Save a copy", because cars have no document picker; the phone screen's export would throw `ActivityNotFoundException` there.
 
