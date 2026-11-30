@@ -457,7 +457,7 @@ internal fun BrinkPlaybackModalSheet(title: String, onDismiss: () -> Unit,
                 Row(Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large), verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                     Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-                    FilledTonalIconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, "Close $title") }
+                    FilledTonalIconButton(onClick = dismiss, shapes = IconButtonDefaults.shapes()) { Icon(Icons.Default.Close, stringResource(R.string.brink_close_named, title)) }
                 }
             }
             val density = LocalDensity.current

@@ -259,10 +259,10 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                 val timedStart = passage?.phrases?.firstNotNullOfOrNull { it.startMs }
                                 fun passageStart() = timedStart ?: livePosition.value
                                 BrinkIconActionGroup(listOf(
-                                    BrinkIconAction(Icons.Default.BookmarkAdd, "Bookmark this passage", passageText.isNotBlank()) {
+                                    BrinkIconAction(Icons.Default.BookmarkAdd, stringResource(R.string.brink_transcript_bookmark_passage), passageText.isNotBlank()) {
                                         feedback(BrinkHaptic.Confirm); model.bookmarkPassage(episode.id, passageStart(), passageText)
                                     },
-                                    BrinkIconAction(Icons.Default.Share, "Share this passage", passageText.isNotBlank()) {
+                                    BrinkIconAction(Icons.Default.Share, stringResource(R.string.brink_transcript_share_passage), passageText.isNotBlank()) {
                                         feedback(BrinkHaptic.Press); model.shareEpisode(episode, passageStart(), quote = passageText)
                                     },
                                 ), Modifier.padding(end = 8.dp))
@@ -272,7 +272,7 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                     if (!searchOpen) searchQuery = ""
                                 }, shapes = IconButtonDefaults.shapes()) {
                                     Icon(if (searchOpen) Icons.Default.Close else Icons.Default.Search,
-                                        if (searchOpen) "Close transcript search" else "Search transcript")
+                                        stringResource(if (searchOpen) R.string.brink_transcript_close_search else R.string.brink_transcript_search))
                                 }
                             }
                             if (searchOpen) {
@@ -284,17 +284,19 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                     val count = found?.matches?.size ?: 0
                                     Text(when {
-                                        normalizedQuery.isEmpty() -> if (onDevice) "Search this transcript" else "Search this publisher transcript"
-                                        found == null -> "Searching…"
-                                        count == 0 -> "No matches"
-                                        else -> "${matchIndex + 1} of $count${if (found.hasMore) "+" else ""}"
+                                        normalizedQuery.isEmpty() -> stringResource(if (onDevice) R.string.brink_transcript_search_hint
+                                            else R.string.brink_transcript_search_publisher_hint)
+                                        found == null -> stringResource(R.string.brink_transcript_searching)
+                                        count == 0 -> stringResource(R.string.brink_library_no_matches)
+                                        found.hasMore -> stringResource(R.string.brink_transcript_match_position_more, matchIndex + 1, count)
+                                        else -> stringResource(R.string.brink_transcript_match_position, matchIndex + 1, count)
                                     }, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
                                     BrinkIconActionGroup(listOf(
-                                        BrinkIconAction(Icons.Default.KeyboardArrowUp, "Previous transcript match", count > 0) {
+                                        BrinkIconAction(Icons.Default.KeyboardArrowUp, stringResource(R.string.brink_transcript_previous_match), count > 0) {
                                             feedback(BrinkHaptic.Selection); following = false
                                             matchIndex = BrinkTranscriptSearch.next(matchIndex, count, -1)
                                         },
-                                        BrinkIconAction(Icons.Default.KeyboardArrowDown, "Next transcript match", count > 0) {
+                                        BrinkIconAction(Icons.Default.KeyboardArrowDown, stringResource(R.string.brink_transcript_next_match), count > 0) {
                                             feedback(BrinkHaptic.Selection); following = false
                                             matchIndex = BrinkTranscriptSearch.next(matchIndex, count, 1)
                                         },
@@ -303,8 +305,8 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
                             }
                             Text(when {
                                     onDevice -> stringResource(R.string.brink_ui_on_device_transcript_label)
-                                    ready.timed -> "Publisher timing · Tap a passage to seek"
-                                    else -> "Publisher text · This transcript has no timing information"
+                                    ready.timed -> stringResource(R.string.brink_transcript_publisher_timed)
+                                    else -> stringResource(R.string.brink_transcript_publisher_untimed)
                                 }, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (onDevice && deviceRunning) DeviceTranscriptProgress(deviceJob.phase, deviceStatus(deviceJob.phase)) {
                                 BrinkDeviceTranscriber.cancel(episode.id)

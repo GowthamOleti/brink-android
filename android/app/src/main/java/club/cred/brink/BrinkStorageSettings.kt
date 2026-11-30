@@ -138,7 +138,8 @@ private fun BrinkCleanupSheet(state: BrinkState, model: BrinkViewModel, enabled:
             FilledTonalButton(onClick = { model.manageDownloads(actions, keepLiked = !includeLiked); dismiss() },
                 enabled = enabled && actions.isNotEmpty() && matching.isNotEmpty() && !state.bulkWorking, shapes = ButtonDefaults.shapes(),
                 modifier = Modifier.fillMaxWidth()) {
-                Text("Delete ${matching.size} downloads · ${Formatter.formatShortFileSize(context, matching.sumOf { it.bytes.coerceAtLeast(0) })}")
+                Text(pluralStringResource(R.plurals.brink_storage_delete_downloads, matching.size, matching.size,
+                    Formatter.formatShortFileSize(context, matching.sumOf { it.bytes.coerceAtLeast(0) })))
             }
         }
     }

@@ -374,8 +374,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                 if (loading) {
                     if (selection.active && !isRoot) BrinkRowSkeletons(count = 1, episode = true)
                     else BrinkFeedSkeleton(compact = !isRoot, count = 1, horizontal = if (isRoot) 0.dp else pageGutter)
-                } else ListItem(content = { Text("Episode unavailable") },
-                    supportingContent = { Text(if (readyMetadata?.failed == true) "Details could not load. Try again." else "This saved queue entry is no longer in your library.") },
+                } else ListItem(content = { Text(stringResource(R.string.brink_ui_episode_unavailable_76c9fe)) },
+                    supportingContent = { Text(stringResource(if (readyMetadata?.failed == true) R.string.brink_queue_entry_failed else R.string.brink_queue_entry_missing)) },
                     leadingContent = { Icon(Icons.Default.Podcasts, null) },
                     trailingContent = {
                         FilledTonalIconButton(onClick = { if (readyMetadata?.failed == true) metadataAttempt++ else model.removeQueued(id) },
@@ -499,7 +499,7 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
                                     shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp),
                                     colors = IconButtonDefaults.filledTonalIconButtonColors(
                                         containerColor = colors.primaryContainer, contentColor = colors.onPrimaryContainer)) {
-                                    Icon(Icons.Default.MoreVert, "More options for ${episode.title}")
+                                    Icon(Icons.Default.MoreVert, stringResource(R.string.brink_episode_options_for, episode.title))
                                 }
                                 menuContent()
                             }

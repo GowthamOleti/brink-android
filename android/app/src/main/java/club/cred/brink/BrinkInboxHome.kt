@@ -136,6 +136,7 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
     val zone = ZoneId.systemDefault()
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
     val context = androidx.compose.ui.platform.LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     LaunchedEffect(context) { BrinkInboxMemory.install(context) }
     var releaseSnapshot by remember(state.followed) { mutableStateOf(BrinkInboxMemory.releasesNear(state.followed)) }
     LaunchedEffect(state.shows, state.catalogVersion, state.restoring, state.followed, today, zone) {
@@ -291,8 +292,8 @@ internal fun BrinkInboxHome(state: BrinkState, model: BrinkViewModel, play: (Epi
         }
         updateSettings { it.copy(hiddenShows = it.hiddenShows + episode.showId) }
         uiScope.launch {
-            val result = snackbar.showSnackbar("Hidden from Inbox: ${episode.showTitle}",
-                actionLabel = "Undo", withDismissAction = true)
+            val result = snackbar.showSnackbar(resources.getString(R.string.brink_inbox_hidden_show, episode.showTitle),
+                actionLabel = resources.getString(R.string.brink_action_undo), withDismissAction = true)
             if (result == SnackbarResult.ActionPerformed) {
                 updateSettings { it.copy(hiddenShows = it.hiddenShows - episode.showId) }
             }
@@ -682,7 +683,7 @@ private fun BrinkInboxHeroActions(episode: Episode, state: BrinkState, model: Br
             FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); menu = true },
                 modifier = Modifier.size(InboxHeroActionHeight), shapes = IconButtonDefaults.shapes(
                     shape = ButtonGroupDefaults.connectedTrailingButtonShape, pressedShape = ButtonGroupDefaults.connectedTrailingButtonPressShape)) {
-                Icon(Icons.Default.MoreHoriz, "Options for ${episode.title}")
+                Icon(Icons.Default.MoreHoriz, stringResource(R.string.brink_episode_options_for, episode.title))
             }
             DropdownMenu(menu, onDismissRequest = { menu = false }) {
                 DropdownMenuItem(text = { Text(if (queued) stringResource(R.string.brink_ui_remove_from_up_next_357fcf)
@@ -741,7 +742,7 @@ private fun InboxEpisodeCard(episode: Episode, state: BrinkState, model: BrinkVi
                         shapes = IconButtonDefaults.shapes(), modifier = Modifier.size(48.dp),
                         colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = actionColors.primaryContainer,
                             contentColor = actionColors.onPrimaryContainer)) {
-                        Icon(Icons.Default.MoreVert, "Options for ${episode.title}")
+                        Icon(Icons.Default.MoreVert, stringResource(R.string.brink_episode_options_for, episode.title))
                     }
                     DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
                         if (!current) DropdownMenuItem(text = { Text(stringResource(R.string.brink_ui_play_next_994ffa)) }, onClick = { haptic(false); menu = false; model.enqueue(episode, true) })

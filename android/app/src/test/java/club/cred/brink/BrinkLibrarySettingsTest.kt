@@ -171,6 +171,27 @@ class BrinkLibrarySettingsTest {
         assertFalse(BrinkCatalogCodec.header(original.copy(link = "", fundingUrl = "", podroll = emptyList())).has("podroll"))
     }
 
+    @Test fun untitledRecommendationsAreNamedFromTheLibraryOrTellTheirHostsApart() {
+        // Buzzcast's podroll: six feed-URL-only entries, five on feeds.buzzsprout.com.
+        val picks = listOf(BrinkPodrollItem("https://feeds.buzzsprout.com/2208836.rss"), BrinkPodrollItem("https://feeds.buzzsprout.com/2366845.rss"),
+            BrinkPodrollItem("https://mp3s.nashownotes.com/pc20rss.xml"), BrinkPodrollItem("https://feeds.buzzsprout.com/1.rss", "Named by feed"),
+            BrinkPodrollItem("https://www.example.org/solo.xml"))
+        val known = listOf(Show("pc20", "Podcasting 2.0", "", "", "", 0, emptyList(), "https://mp3s.nashownotes.com/pc20rss.xml/"))
+        assertEquals(mapOf(
+            "https://feeds.buzzsprout.com/2208836.rss" to "buzzsprout.com 1",
+            "https://feeds.buzzsprout.com/2366845.rss" to "buzzsprout.com 2",
+            "https://mp3s.nashownotes.com/pc20rss.xml" to "Podcasting 2.0",
+            "https://feeds.buzzsprout.com/1.rss" to "Named by feed",
+            "https://www.example.org/solo.xml" to "example.org",
+        ), BrinkShowLinksPolicy.labels(picks, known))
+    }
+
+    @Test fun recommendationsWithoutAHostUseTheTranslatedNumberedName() {
+        val picks = listOf(BrinkPodrollItem("https:///first.xml"), BrinkPodrollItem("https:///second.xml"))
+        assertEquals(mapOf("https:///first.xml" to "Podcast-1", "https:///second.xml" to "Podcast-2"),
+            BrinkShowLinksPolicy.labels(picks, emptyList()) { "Podcast-$it" })
+    }
+
     @Test fun feedParserReadsWebsiteFundingAndPodroll() {
         val xml = """<rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>Show</title><link>https://example.com/site</link>
             <podcast:funding url="https://example.com/support">Support</podcast:funding>

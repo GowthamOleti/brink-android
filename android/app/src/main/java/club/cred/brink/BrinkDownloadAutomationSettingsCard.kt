@@ -58,9 +58,10 @@ internal fun BrinkDownloadAutomationSettingsCard(settings: BrinkDownloadAutomati
         }
     }
     if (playlists.isNotEmpty()) TextButton(onClick = { feedback(BrinkHaptic.Press); choosingPlaylists = true }) {
-        Text("Download playlists automatically · ${playlists.count { it.first in settings.playlistIds }} selected")
+        Text(stringResource(R.string.brink_ui_download_playlists_automatically_1f4e1b) + " · " +
+            stringResource(R.string.brink_label_selected, playlists.count { it.first in settings.playlistIds }))
     }
-    if (choosingPlaylists) BrinkBottomSheet("Automatic playlist downloads", { choosingPlaylists = false }) {
+    if (choosingPlaylists) BrinkBottomSheet(stringResource(R.string.brink_ui_automatic_playlist_downloads_104f19), { choosingPlaylists = false }) {
         LazyColumn(Modifier.fillMaxWidth().heightIn(max = 360.dp)) {
             items(playlists, key = { it.first }) { (id, name) ->
                 ListItem(headlineContent = { Text(name) }, trailingContent = {

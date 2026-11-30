@@ -38,7 +38,7 @@ internal fun BrinkInboxFilterBar(settings: BrinkInboxSettings, scope: BrinkInbox
         var menu by remember { mutableStateOf(false) }
         Box {
             FilledTonalIconButton(onClick = { feedback(BrinkHaptic.Press); menu = true }, shapes = IconButtonDefaults.shapes()) {
-                Icon(Icons.Default.FilterList, "Sort and refine Inbox")
+                Icon(Icons.Default.FilterList, stringResource(R.string.brink_inbox_sort_refine))
             }
             DropdownMenu(menu, onDismissRequest = { menu = false }) {
                 Text(stringResource(R.string.brink_label_sort), Modifier.padding(horizontal = 16.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge)
@@ -181,7 +181,7 @@ internal fun BrinkInboxGroupHeading(label: String, count: Int, olderCount: Int, 
         Text("${brinkUiLabel(label)} · $count", Modifier.weight(1f).semantics { heading() },
             style = MaterialTheme.typography.titleLargeEmphasized)
         Box {
-            ActionIcon(Icons.Default.MoreVert, "Actions for $label", enabled = enabled) { menu = true }
+            ActionIcon(Icons.Default.MoreVert, stringResource(R.string.brink_inbox_actions_for, brinkUiLabel(label)), enabled = enabled) { menu = true }
             DropdownMenu(menu, onDismissRequest = { menu = false }) {
                 // The playing episode stays listed but can't be archived, so it isn't counted here.
                 if (archivable > 0) DropdownMenuItem(text = { Text(stringResource(R.string.brink_label_archive_all, archivable)) }, onClick = { menu = false; archiveGroup() })

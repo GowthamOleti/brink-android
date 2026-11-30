@@ -111,7 +111,7 @@ private fun BrinkContinueCard(episode: Episode, cover: androidx.graphics.shapes.
                         trackColor = track, strokeWidth = 3.dp)
                     FilledIconButton(onClick = resume, enabled = canResume, shapes = IconButtonDefaults.shapes(),
                         modifier = Modifier.size(40.dp)) {
-                        Icon(Icons.Default.PlayArrow, "Resume ${episode.title}", Modifier.size(22.dp))
+                        Icon(Icons.Default.PlayArrow, stringResource(R.string.brink_episode_resume_named, episode.title), Modifier.size(22.dp))
                     }
                     menu()
                 }
@@ -153,7 +153,7 @@ internal fun BrinkContinueListeningScreen(state: BrinkState, model: BrinkViewMod
                 trailing = {
                     Box {
                         FilledTonalIconButton(onClick = { menu = true }, shapes = IconButtonDefaults.shapes()) {
-                            Icon(Icons.Default.MoreHoriz, "Options for ${episode.title}")
+                            Icon(Icons.Default.MoreHoriz, stringResource(R.string.brink_episode_options_for, episode.title))
                         }
                         BrinkContinueEpisodeMenu(menu, { menu = false }, episode, state, model, open, show)
                     }

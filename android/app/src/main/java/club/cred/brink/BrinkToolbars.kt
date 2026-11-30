@@ -201,9 +201,10 @@ private fun BrinkEpisodeButtonsContent(episode: Episode, active: Boolean, curren
                 // Only a running transfer animates. Queued and paused-for-Wi-Fi downloads can wait for hours,
                 // and an endless spinner on every visible row keeps a weak GPU redrawing at 60 fps.
                 if (transferring) BrinkDownloadRing(model, episode.id, download?.progress ?: 0f)
-                else if (downloading) Icon(Icons.Default.Schedule, "Download queued. Cancel download")
+                else if (downloading) Icon(Icons.Default.Schedule, stringResource(R.string.brink_download_queued_cancel))
                 else Icon(if (downloaded) Icons.Default.Check else Icons.Default.Download,
-                    if (keptForPlayback) "Downloaded" else if (downloaded) "Downloaded. Remove download" else "Download episode")
+                    stringResource(if (keptForPlayback) R.string.brink_download_downloaded else if (downloaded) R.string.brink_download_downloaded_remove
+                        else R.string.brink_car_download_episode))
             }
         }, menuContent = { menu -> DropdownMenuItem(text = { Text(when {
             downloading -> "Cancel download"

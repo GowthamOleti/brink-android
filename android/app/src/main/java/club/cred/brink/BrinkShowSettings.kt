@@ -38,13 +38,14 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun BrinkUnfollowDialog(show: Show, model: BrinkViewModel, dismiss: () -> Unit) {
     val feedback = LocalBrinkFeedback.current
+    val unfollowed = stringResource(R.string.brink_show_unfollowed, show.title)
     BrinkAlertDialog(onDismissRequest = dismiss,
-        title = { Text("Unfollow ${show.title}?") },
-        text = { Text("It leaves your Library and Inbox. Episodes in Up Next, downloads, likes and listening history stay.") },
+        title = { Text(stringResource(R.string.brink_show_unfollow_title, show.title)) },
+        text = { Text(stringResource(R.string.brink_show_unfollow_message)) },
         confirmButton = { TextButton(onClick = {
             dismiss(); feedback(BrinkHaptic.Confirm)
-            if (show.id in model.state.value.followed) { model.follow(show.id); model.message("Unfollowed ${show.title}") }
-        }) { Text("Unfollow") } },
+            if (show.id in model.state.value.followed) { model.follow(show.id); model.message(unfollowed) }
+        }) { Text(stringResource(R.string.brink_show_unfollow)) } },
         dismissButton = { TextButton(onClick = dismiss) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
 }
 
@@ -53,6 +54,7 @@ internal fun BrinkUnfollowDialog(show: Show, model: BrinkViewModel, dismiss: () 
 internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkViewModel) {
     if (show.id == "local-files") return
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val feedback = LocalBrinkFeedback.current
     val preferences = state.showPreferences[show.id] ?: BrinkShowPreferences()
     val followed = show.id in state.followed
@@ -62,7 +64,7 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted && show.id in model.state.value.followed) model.updateShowPreferences(show.id) { it.copy(notifications = true) }
         else if (!granted) {
-            val message = "Allow notifications in Android settings to receive new episodes."
+            val message = resources.getString(R.string.brink_show_notifications_denied)
             if (sheetSnackbar != null && sheetScope != null) sheetScope.launch { sheetSnackbar.showSnackbar(message) }
             else model.message(message)
         }
@@ -87,10 +89,10 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
     val composeFollowed = transition.currentState || transition.targetState
     val followedActions = listOf(
         BrinkIconAction(if (preferences.notifications) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone,
-            if (preferences.notifications) "Turn off episode alerts" else "Turn on episode alerts") { feedback(BrinkHaptic.Selection); notifications(!preferences.notifications) },
+            stringResource(if (preferences.notifications) R.string.brink_show_alerts_off else R.string.brink_show_alerts_on)) { feedback(BrinkHaptic.Selection); notifications(!preferences.notifications) },
         BrinkIconAction(Icons.Default.Settings, stringResource(R.string.brink_podcast_settings_title)) { feedback(BrinkHaptic.Press); settings = true },
         BrinkIconAction(if (preferences.priority) Icons.Default.Star else Icons.Default.StarBorder,
-            if (preferences.priority) "Remove priority" else "Make this a priority show") { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) })
+            stringResource(if (preferences.priority) R.string.brink_show_priority_remove else R.string.brink_show_priority_add)) { feedback(BrinkHaptic.Selection); model.toggleShowPriority(show.id) })
     // A plain Row with connected shapes: ButtonGroup's overflow measuring rejects slots whose widths animate.
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -99,9 +101,10 @@ internal fun BrinkShowHeaderActions(show: Show, state: BrinkState, model: BrinkV
                 contentPadding = PaddingValues(horizontal = 12.dp),
                 shapes = if (composeFollowed) ButtonDefaults.shapes(shape = ButtonGroupDefaults.connectedLeadingButtonShape,
                     pressedShape = ButtonGroupDefaults.connectedLeadingButtonPressShape) else ButtonDefaults.shapes()) {
+                val unfollowLabel = stringResource(R.string.brink_show_following_unfollow, show.title)
                 Crossfade(followed, animationSpec = effects, label = "Follow icon") { isFollowed ->
                     Icon(if (isFollowed) Icons.Default.Check else Icons.Default.Add,
-                        if (isFollowed) "Following. Unfollow ${show.title}" else null)
+                        if (isFollowed) unfollowLabel else null)
                 }
                 AnimatedVisibility(!followed, enter = fadeIn(effects) + expandHorizontally(spatial, Alignment.Start),
                     exit = fadeOut(effects) + shrinkHorizontally(spatial, Alignment.Start)) {
@@ -169,6 +172,9 @@ private fun BrinkShowSettingsSheet(
 ) {
     val feedback = LocalBrinkFeedback.current
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
+    val appDefault = stringResource(R.string.brink_settings_use_app_default)
+    val noLimit = stringResource(R.string.brink_settings_no_limit)
     val pinScope = rememberCoroutineScope()
     var pinning by remember { mutableStateOf(false) }
     var page by rememberSaveable(show.id) { mutableStateOf<PodcastSettingsPage?>(null) }
@@ -253,8 +259,8 @@ private fun BrinkShowSettingsSheet(
                                     pinScope.launch {
                                         val accepted = BrinkLauncherShortcuts.requestShowPin(context, show)
                                         pinning = false
-                                        val message = if (accepted) "Confirm the podcast shortcut on your Home screen."
-                                        else "Your launcher couldn't add this shortcut."
+                                        val message = resources.getString(if (accepted) R.string.brink_show_pin_confirm
+                                        else R.string.brink_show_pin_failed)
                                         snackbar.showSnackbar(message)
                                     }
                                 }
@@ -272,13 +278,13 @@ private fun BrinkShowSettingsSheet(
                             BrinkSettingsSwitch(
                                 stringResource(R.string.brink_ui_download_new_episodes_648c76),
                                 if (automaticDownloads) stringResource(R.string.brink_ui_uses_your_automatic_download_network_and_battery_s_97f06c)
-                                else "Automatic downloads are off in Settings → Downloads; turn them on for this to work.",
+                                else stringResource(R.string.brink_show_auto_download_off),
                                 preferences.autoDownload, enabled,
                             ) { download -> update { it.copy(autoDownload = download) } }
                             BrinkSettingsChoice(
                                 stringResource(R.string.brink_ui_episode_limit_a8e22c), preferences.autoDownloadLimit,
                                 listOf<Int?>(null, 1, 2, 3, 5, 10),
-                                { if (it == null) "Use app default" else brinkCount(it, "episode") }, enabled,
+                                { if (it == null) appDefault else resources.getQuantityString(R.plurals.brink_queue_episodes, it, it) }, enabled,
                             ) { limit -> update { it.copy(autoDownloadLimit = limit) } }
                         }
                     }
@@ -291,17 +297,17 @@ private fun BrinkShowSettingsSheet(
                             BrinkSettingsChoice(
                                 stringResource(R.string.brink_ui_archive_played_episodes_1f3ea4), retention.played,
                                 listOf<BrinkArchivePlayed?>(null) + BrinkArchivePlayed.entries,
-                                { it?.let(::brinkPlayedRetentionLabel) ?: "Use app default" }, enabled,
+                                { it?.let(::brinkPlayedRetentionLabel) ?: appDefault }, enabled,
                             ) { played -> model.updateShowRetention(show.id) { it.copy(played = played) } }
                             BrinkSettingsChoice(
                                 stringResource(R.string.brink_ui_archive_inactive_episodes_0140ff), retention.inactive,
                                 listOf<BrinkArchiveInactive?>(null) + BrinkArchiveInactive.entries,
-                                { it?.let(::brinkInactiveRetentionLabel) ?: "Use app default" }, enabled,
+                                { it?.let(::brinkInactiveRetentionLabel) ?: appDefault }, enabled,
                             ) { inactive -> model.updateShowRetention(show.id) { it.copy(inactive = inactive) } }
                             BrinkSettingsChoice(
                                 stringResource(R.string.brink_ui_keep_latest_episodes_b7ae15), retention.episodeLimit,
                                 listOf(0, 1, 2, 5, 10),
-                                { if (it == 0) "No limit" else "$it episodes" }, enabled,
+                                { if (it == 0) noLimit else resources.getQuantityString(R.plurals.brink_queue_episodes, it, it) }, enabled,
                             ) { limit -> model.updateShowRetention(show.id) { it.copy(episodeLimit = limit) } }
                         }
                         Text(
@@ -322,8 +328,8 @@ private fun BrinkShowSettingsSheet(
                             BrinkSettingsSwitch(
                                 playlist.name,
                                 when (membership) {
-                                    BrinkSmartPlaylistMembership.Folder -> "Uses a folder. Edit the playlist to change its shows."
-                                    BrinkSmartPlaylistMembership.AllShows -> "Includes all followed shows"
+                                    BrinkSmartPlaylistMembership.Folder -> stringResource(R.string.brink_show_playlist_folder)
+                                    BrinkSmartPlaylistMembership.AllShows -> stringResource(R.string.brink_show_playlist_all_shows)
                                     else -> ""
                                 },
                                 membership.included, enabled && membership != BrinkSmartPlaylistMembership.Folder,

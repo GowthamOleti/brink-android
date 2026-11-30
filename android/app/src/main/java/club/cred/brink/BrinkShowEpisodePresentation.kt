@@ -22,29 +22,30 @@ internal data class BrinkShowEpisodePresentation(
 
 /** The list keeps its stable keys while only nearby pages hold decoded previews. */
 @Composable
-internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkState, model: BrinkViewModel,
+internal fun rememberBrinkShowEpisodes(show: Show, filter: BrinkShowFilter, state: BrinkState, model: BrinkViewModel,
     listState: LazyListState, firstEpisodeRow: Int, includeArchived: Boolean = false, includeGroupHeaders: Boolean = true): BrinkShowEpisodePresentation {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val legacyOrder = state.showPreferences[show.id]?.sortOrder ?: BrinkShowSortOrder.Newest
     val epoch = BrinkStorage.restoreEpoch()
     var refresh by remember(show.id) { mutableIntStateOf(0) }
     var settingsError by remember(show.id, epoch) { mutableStateOf<String?>(null) }
-    val memoryKey = remember(show.id, epoch, filter, includeArchived) { BrinkPageMemory.key("show:${show.id}:$filter:$includeArchived") }
+    val memoryKey = remember(show.id, epoch, filter, includeArchived) { BrinkPageMemory.key("show:${show.id}:${filter.key}:$includeArchived") }
     val memory = remember(memoryKey) { BrinkShowPageMemory.get(memoryKey) }
     val display by key(show.id, epoch) { produceState(memory?.display, legacyOrder, state.showDisplayVersion, refresh) {
         settingsError = null
         try {
             value = withContext(Dispatchers.IO) { BrinkShowDisplayStore.effective(context, show.id, legacyOrder).settings }
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { settingsError = "Episode display settings could not load." }
+        catch (_: Exception) { settingsError = resources.getString(R.string.brink_show_display_settings_failed) }
     } }
     val grouping = display?.grouping
-    val archived = if (filter == "Completed" || includeArchived && filter == "Episodes") emptySet() else state.archived
-    val completed = if (filter == "Episodes" || filter == "Completed" || filter == "In progress" ||
+    val archived = if (filter == BrinkShowFilter.Completed || includeArchived && filter == BrinkShowFilter.Episodes) emptySet() else state.archived
+    val completed = if (filter == BrinkShowFilter.Episodes || filter == BrinkShowFilter.Completed || filter == BrinkShowFilter.InProgress ||
         grouping == BrinkShowEpisodeGrouping.Unplayed) state.completed else emptySet()
-    val liked = if (filter == "Liked" || grouping == BrinkShowEpisodeGrouping.Liked) state.liked else emptySet()
+    val liked = if (filter == BrinkShowFilter.Liked || grouping == BrinkShowEpisodeGrouping.Liked) state.liked else emptySet()
     val downloads = if (grouping == BrinkShowEpisodeGrouping.Downloaded) state.downloads else emptyMap()
-    val resumes = if (filter == "In progress") state.resumes else emptyMap()
+    val resumes = if (filter == BrinkShowFilter.InProgress) state.resumes else emptyMap()
     val downloaded by key(grouping) { produceState<Set<String>?>(null, downloads) {
         value = if (downloads.isEmpty()) emptySet() else withContext(Dispatchers.Default) {
             downloads.asSequence().filter { it.value.status == DownloadManager.STATUS_SUCCESSFUL }.map { it.key }.toSet()
@@ -56,7 +57,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
         }
     } }
     val membershipReady = (grouping != BrinkShowEpisodeGrouping.Downloaded || downloaded != null) &&
-        (filter != "In progress" || inProgress != null)
+        (filter != BrinkShowFilter.InProgress || inProgress != null)
     val membership = remember(completed, archived, liked, downloaded, inProgress, membershipReady) {
         if (membershipReady) BrinkShowEpisodeQueryContext(completed, archived, liked, inProgress.orEmpty(), downloaded.orEmpty()) else null
     }
@@ -74,10 +75,10 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
         val members = membership ?: return@LaunchedEffect
         error = null
         try {
-            val query = BrinkShowEpisodeQuery(filter, settings, UUID.randomUUID().toString())
+            val query = BrinkShowEpisodeQuery(filter.key, settings, UUID.randomUUID().toString())
             index = model.indexShowEpisodes(show.id, query, members)
         } catch (cancelled: CancellationException) { throw cancelled }
-        catch (_: Exception) { error = "Episodes could not load. Try again." }
+        catch (_: Exception) { error = resources.getString(R.string.brink_show_episodes_failed) }
     }
     val total = index?.count ?: 0
     val visible = minOf(visibleLimit, total)
@@ -135,7 +136,7 @@ internal fun rememberBrinkShowEpisodes(show: Show, filter: String, state: BrinkS
                 }
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (_: Exception) {
-                if (active.generation == BrinkStorage.playbackRevision().library) pageError = "Episodes could not load. Try again."
+                if (active.generation == BrinkStorage.playbackRevision().library) pageError = resources.getString(R.string.brink_show_episodes_failed)
             }
         }
     }

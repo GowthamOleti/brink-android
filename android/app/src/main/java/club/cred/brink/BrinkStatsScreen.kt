@@ -82,7 +82,7 @@ internal fun BrinkStatsScreen(state: BrinkState, model: BrinkViewModel, onBack: 
                     top = LocalBrinkPageTopInset.current, bottom = LocalBrinkPageBottomInset.current + BrinkSpacing.gutter),
                 verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
                 item(key = "stats-toolbar") {
-                    BrinkPageHeader(if (showingRecap) "Your $year in podcasts" else brinkUiLabel("Listening stats"),
+                    BrinkPageHeader(if (showingRecap) stringResource(R.string.brink_stats_recap_title, year.toString()) else brinkUiLabel("Listening stats"),
                         onBack = if (showingRecap) ({ recap = false }) else onBack)
                 }
                 if (!showingRecap) item(key = "stats-range") { BrinkStatsRange(thisYear) { thisYear = it } }
@@ -325,7 +325,8 @@ private fun BrinkStatsLastDays(stats: BrinkListeningStats, year: Int?) {
             val quiet = lerp(brinkPastelPair(2).first, scheme.onSurface, .35f)
             val empty = scheme.surfaceContainerHighest
             // One canvas for all 30 pills: empty days are dots, the best day is full strength. Growth reads only in draw.
-            Canvas(Modifier.fillMaxWidth().height(112.dp).semantics { contentDescription = "Daily listening for the last 30 days" }) {
+            val chartDescription = stringResource(R.string.brink_stats_daily_chart)
+            Canvas(Modifier.fillMaxWidth().height(112.dp).semantics { contentDescription = chartDescription }) {
                 val stride = size.width / days.size
                 val width = minOf(12.dp.toPx(), stride * .68f, size.height)
                 days.forEachIndexed { index, (_, ms) ->

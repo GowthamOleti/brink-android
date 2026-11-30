@@ -256,7 +256,7 @@ internal fun SectionHeading(title: String, subtitle: String? = null, action: (()
                 style = MaterialTheme.typography.titleLargeEmphasized)
             if (!subtitle.isNullOrBlank()) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (action != null) ActionIcon(Icons.AutoMirrored.Filled.ArrowForward, "See all $title", onClick = action)
+        if (action != null) ActionIcon(Icons.AutoMirrored.Filled.ArrowForward, stringResource(R.string.brink_see_all_named, title), onClick = action)
     }
 }
 
@@ -421,13 +421,13 @@ private fun EpisodeRow(episode: Episode, ui: BrinkEpisodeRowUi, onPlay: () -> Un
                     val keptForPlayback = download == DownloadManager.STATUS_SUCCESSFUL && (ui.active || ui.queued)
                     if (showDownloadMenuAction && episode.audio.startsWith("https://") && BrinkPublisherVideo.canDownload(episode) &&
                         !(keptForPlayback && ui.active)) DropdownMenuItem(text = {
-                        val label = when (download) {
-                            DownloadManager.STATUS_SUCCESSFUL -> "Remove download"
-                            DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED -> "Cancel download"
-                            DownloadManager.STATUS_FAILED -> "Retry download"
-                            else -> "Download episode"
-                        }
-                        if (keptForPlayback) Column { Text(label); Text("Kept while it's in Up Next", style = MaterialTheme.typography.labelSmall) }
+                        val label = stringResource(when (download) {
+                            DownloadManager.STATUS_SUCCESSFUL -> R.string.brink_download_remove
+                            DownloadManager.STATUS_RUNNING, DownloadManager.STATUS_PENDING, DownloadManager.STATUS_PAUSED -> R.string.brink_download_cancel
+                            DownloadManager.STATUS_FAILED -> R.string.brink_download_retry
+                            else -> R.string.brink_car_download_episode
+                        })
+                        if (keptForPlayback) Column { Text(label); Text(stringResource(R.string.brink_download_kept_for_up_next), style = MaterialTheme.typography.labelSmall) }
                         else Text(label)
                     }, enabled = selectionEnabled && !keptForPlayback, onClick = {
                         haptic(true); menu = false

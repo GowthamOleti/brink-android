@@ -42,6 +42,7 @@ import club.cred.brink.thirdparty.PocketMiniPlayer
 @Composable
 internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest? = null, pictureInPicture: Boolean = false,
     onLaunchConsumed: (String) -> Unit = {}) {
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val liveState by model.state.collectAsStateWithLifecycle()
     // Bulk work (archiving even one episode) disables row actions everywhere. A short one dimmed every visible
     // button and undimmed it a moment later; the UI shows it only once it has run for a beat. Model actions still
@@ -191,7 +192,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                 is BrinkShortcutTarget.Show -> {
                     tab = 2
                     if (state.shows.any { it.id == target.showId }) openShow(target.showId)
-                    else snackbar.showSnackbar("This show is no longer in your library.")
+                    else snackbar.showSnackbar(resources.getString(R.string.brink_app_show_missing))
                 }
             }
             onLaunchConsumed(request.token)
@@ -235,14 +236,15 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         val undoItem by model.undo.collectAsStateWithLifecycle()
         LaunchedEffect(undoItem) {
             val item = undoItem ?: return@LaunchedEffect
-            val result = snackbar.showSnackbar(item.message, actionLabel = "Undo", duration = SnackbarDuration.Long)
+            val result = snackbar.showSnackbar(item.message, actionLabel = resources.getString(R.string.brink_action_undo), duration = SnackbarDuration.Long)
             model.finishUndo(item, result == SnackbarResult.ActionPerformed)
         }
         val inboxArchive by model.inboxArchive.collectAsStateWithLifecycle()
         LaunchedEffect(inboxArchive) {
             val receipt = inboxArchive ?: return@LaunchedEffect
-            val message = if (receipt.ids.size == 1) "Episode archived" else "${receipt.ids.size} episodes archived"
-            val result = snackbar.showSnackbar(message, actionLabel = "Undo", duration = SnackbarDuration.Long)
+            val message = if (receipt.ids.size == 1) resources.getString(R.string.brink_inbox_archived_one)
+                else resources.getQuantityString(R.plurals.brink_inbox_archived_count, receipt.ids.size, receipt.ids.size)
+            val result = snackbar.showSnackbar(message, actionLabel = resources.getString(R.string.brink_action_undo), duration = SnackbarDuration.Long)
             model.finishInboxArchive(receipt, result == SnackbarResult.ActionPerformed)
         }
         var miniMenu by rememberSaveable { mutableStateOf(false) }

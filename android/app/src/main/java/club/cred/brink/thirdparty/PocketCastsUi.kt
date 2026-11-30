@@ -104,9 +104,9 @@ internal fun PocketEpisodeRow(title: String, header: String, status: String,
             overlineContent = { Text(header, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             supportingContent = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (inQueue) Icon(Icons.AutoMirrored.Filled.QueueMusic, "In Up Next", Modifier.size(16.dp))
-                    if (downloaded) Icon(Icons.Default.Check, "Downloaded", Modifier.size(16.dp))
-                    if (completed) Icon(Icons.Default.CheckCircle, "Played", Modifier.size(16.dp))
+                    if (inQueue) Icon(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.brink_episode_in_up_next), Modifier.size(16.dp))
+                    if (downloaded) Icon(Icons.Default.Check, stringResource(R.string.brink_download_downloaded), Modifier.size(16.dp))
+                    if (completed) Icon(Icons.Default.CheckCircle, stringResource(R.string.brink_ui_played_900b1e), Modifier.size(16.dp))
                     Text(status, maxLines = statusLines, overflow = TextOverflow.Ellipsis)
                 }
             },

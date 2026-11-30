@@ -99,12 +99,12 @@ internal fun BrinkHistoryScreen(state: BrinkState, model: BrinkViewModel, play: 
                     val actions: (@Composable () -> Unit)? = if (episodes.isNotEmpty()) ({
                         BrinkIconActionGroup(listOf(BrinkIconAction(Icons.Default.Checklist,
                             stringResource(R.string.brink_ui_select_2a7802), !state.bulkWorking) { selection.start() },
-                            BrinkIconAction(Icons.Default.DeleteSweep, "Clear history", !state.bulkWorking && !state.restoring) { confirmClear = true }))
+                            BrinkIconAction(Icons.Default.DeleteSweep, stringResource(R.string.brink_history_clear_action), !state.bulkWorking && !state.restoring) { confirmClear = true }))
                     }) else null
                     if (confirmClear) BrinkAlertDialog(onDismissRequest = { confirmClear = false },
-                        title = { Text("Clear listening history?") },
-                        text = { Text("Removes the list of episodes you've played. Saved places, played marks and listening stats stay.") },
-                        confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text("Clear") } },
+                        title = { Text(stringResource(R.string.brink_history_clear_title)) },
+                        text = { Text(stringResource(R.string.brink_history_clear_message)) },
+                        confirmButton = { TextButton(onClick = { confirmClear = false; model.clearHistory() }) { Text(stringResource(R.string.brink_ui_clear_83b12c)) } },
                         dismissButton = { TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
                     BrinkPageHeader(brinkUiLabel("Listening history"), Modifier.padding(bottom = BrinkSpacing.large), onBack = onBack, actions = actions)
                 }

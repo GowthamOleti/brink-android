@@ -343,7 +343,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
                 }
             }
             if (!loading && total > BrinkSmartPlaylistEngine.MAX_RESULTS && visibleCount >= BrinkSmartPlaylistEngine.MAX_RESULTS) item {
-                Text("Showing the first ${BrinkSmartPlaylistEngine.MAX_RESULTS} of $total episodes${if (smart != null) ". Narrow the rules to find other matches." else "."}",
+                Text(stringResource(if (smart != null) R.string.brink_playlist_first_results_smart else R.string.brink_playlist_first_results,
+                    BrinkSmartPlaylistEngine.MAX_RESULTS, total),
                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(BrinkSpacing.large))
             }
         }
@@ -389,8 +390,8 @@ internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Ep
         BrinkAlertDialog(onDismissRequest = { pendingPlayback = null }, title = { Text(stringResource(R.string.brink_ui_replace_up_next_59007e)) },
             text = {
                 val count = pluralStringResource(R.plurals.brink_queue_episodes, request.ids.size, request.ids.size)
-                val matches = if (request.matchingCount > request.ids.size) " from its ${request.matchingCount} matches" else ""
-                Text("Start ${request.name} with $count$matches and replace the current queue?")
+                Text(if (request.matchingCount > request.ids.size) stringResource(R.string.brink_playlist_replace_queue_matches, request.name, count, request.matchingCount)
+                    else stringResource(R.string.brink_playlist_replace_queue, request.name, count))
             },
             confirmButton = { TextButton(onClick = { feedback(BrinkHaptic.Confirm); model.playEpisodeBatch(request.ids, request.source); pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_play_436e61)) } },
             dismissButton = { TextButton(onClick = { pendingPlayback = null }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })

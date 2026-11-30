@@ -74,18 +74,20 @@ internal fun BrinkNotificationSettingsSection(state: BrinkState, model: BrinkVie
             val all = order + BrinkMediaAction.entries.filterNot { it in order }
             all.forEach { action ->
                 val included = action in order
-                ListItem(headlineContent = { Text(brinkUiLabel(action.label)) },
+                val actionLabel = brinkUiLabel(action.label)
+                val showAction = stringResource(R.string.brink_media_action_show, actionLabel)
+                ListItem(headlineContent = { Text(actionLabel) },
                     supportingContent = if (action == BrinkMediaAction.Archive) ({ Text(stringResource(R.string.brink_ui_archives_the_playing_episode_and_plays_the_next_on_d7ac36)) }) else null,
                     trailingContent = { Row(verticalAlignment = Alignment.CenterVertically) {
                         if (included) {
                             IconButton(onClick = { model.updatePlaybackSettings { it.copy(mediaActions = BrinkOrderedChoices.move(it.mediaActions, action, -1)) } },
-                                enabled = enabled && order.indexOf(action) > 0) { Icon(Icons.Default.KeyboardArrowUp, "Move ${action.label} earlier") }
+                                enabled = enabled && order.indexOf(action) > 0) { Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.brink_media_action_earlier, actionLabel)) }
                             IconButton(onClick = { model.updatePlaybackSettings { it.copy(mediaActions = BrinkOrderedChoices.move(it.mediaActions, action, 1)) } },
-                                enabled = enabled && order.indexOf(action) < order.lastIndex) { Icon(Icons.Default.KeyboardArrowDown, "Move ${action.label} later") }
+                                enabled = enabled && order.indexOf(action) < order.lastIndex) { Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.brink_media_action_later, actionLabel)) }
                         }
                         Switch(checked = included, enabled = enabled, onCheckedChange = { on ->
                             model.updatePlaybackSettings { it.copy(mediaActions = if (on) (it.mediaActions - action) + action else it.mediaActions - action) }
-                        }, modifier = Modifier.semantics { contentDescription = "Show ${action.label}" })
+                        }, modifier = Modifier.semantics { contentDescription = showAction })
                     } },
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh))
             }

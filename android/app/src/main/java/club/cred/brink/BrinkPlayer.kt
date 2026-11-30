@@ -489,7 +489,7 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                     if (transcriptVisible) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
-                            PlayerDockIcon(Icons.AutoMirrored.Filled.ArrowBack, "Hide transcript", topPalette) {
+                            PlayerDockIcon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.brink_player_hide_transcript), topPalette) {
                                 haptic(false); transcriptVisible = false
                             }
                             Row(Modifier.weight(1f, fill = false).clickable(role = Role.Button) { haptic(false); onShow(episode.showId) },
