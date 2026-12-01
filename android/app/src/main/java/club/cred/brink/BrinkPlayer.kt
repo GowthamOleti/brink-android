@@ -326,26 +326,35 @@ private fun PlayerContent(episode: Episode, state: BrinkState, model: BrinkViewM
                                 }, enabled = state.durationMs > 0,
                                 colors = SliderDefaults.colors(thumbColor = controlColors.progress),
                                 track = { slider ->
-                                    LinearWavyProgressIndicator(progress = { slider.value.coerceIn(0f, 1f) },
-                                        modifier = Modifier.fillMaxWidth().height(12.dp).clearAndSetSemantics { }
-                                            .drawWithCache {
-                                                val gap = 3.dp.toPx()
-                                                val positions = ArrayList<Float>()
-                                                var previous = Float.NEGATIVE_INFINITY
-                                                chapterBreaks.forEach { fraction ->
-                                                    val x = fraction * size.width
-                                                    if (x - previous >= gap * 2) { positions.add(x); previous = x }
+                                    val waveActive = rememberBrinkPlayerWaveActive(
+                                        playing = state.playing && !state.buffering && state.playbackError == null &&
+                                            state.durationMs > 0,
+                                        scrubbing = slider.isDragging || seekPosition != null,
+                                    )
+                                    val trackModifier = Modifier.fillMaxWidth().height(12.dp).clearAndSetSemantics { }
+                                        .drawWithCache {
+                                            val gap = 3.dp.toPx()
+                                            val positions = ArrayList<Float>()
+                                            var previous = Float.NEGATIVE_INFINITY
+                                            chapterBreaks.forEach { fraction ->
+                                                val x = fraction * size.width
+                                                if (x - previous >= gap * 2) { positions.add(x); previous = x }
+                                            }
+                                            onDrawWithContent {
+                                                drawContent()
+                                                positions.forEach { position ->
+                                                    val x = if (layoutDirection == LayoutDirection.Rtl) size.width - position else position
+                                                    drawRect(progressGapColor, Offset(x - gap / 2, 0f), Size(gap, size.height))
                                                 }
-                                                onDrawWithContent {
-                                                    drawContent()
-                                                    positions.forEach { position ->
-                                                        val x = if (layoutDirection == LayoutDirection.Rtl) size.width - position else position
-                                                        drawRect(progressGapColor, Offset(x - gap / 2, 0f), Size(gap, size.height))
-                                                    }
-                                                }
-                                            },
-                                        color = controlColors.progress, trackColor = controlColors.track,
-                                        gapSize = 0.dp, stopSize = 0.dp, amplitude = { 1f }, waveSpeed = 0.dp)
+                                            }
+                                        }
+                                    // Reset only the drawing node so a quick play/pause or drag can't leave an old wave behind.
+                                    key(waveActive) {
+                                        LinearWavyProgressIndicator(progress = { slider.value.coerceIn(0f, 1f) },
+                                            modifier = trackModifier, color = controlColors.progress, trackColor = controlColors.track,
+                                            gapSize = 0.dp, stopSize = 0.dp, amplitude = { if (waveActive) 1f else 0f },
+                                            waveSpeed = if (waveActive) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp)
+                                    }
                                 }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = playbackPositionLabel })
                             PlayerTimeLabels(seekPosition?.toLong(), state.durationMs, state.speed, state.playbackSettings.adjustRemainingTime)
                         }

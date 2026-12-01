@@ -221,8 +221,7 @@ private fun BrinkStripTransport(playing: Boolean, buffering: Boolean, durationMs
                                 progress = { (elapsed.value.toFloat() / durationMs).coerceIn(0f, 1f) },
                                 modifier = Modifier.fillMaxSize(), color = ink, trackColor = ink.copy(alpha = .3f),
                                 strokeWidth = 2.dp, gapSize = 0.dp)
-                            if (buffering) BrinkControlLoadingIndicator(ink, size = 22.dp)
-                            else BrinkPlaybackGlyph(playing)
+                            BrinkTransportGlyph(playing, buffering, size = 24.dp, loadingSize = 22.dp)
                         }
                     }
                 } else {

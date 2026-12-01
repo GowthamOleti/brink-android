@@ -4,10 +4,15 @@ package club.cred.brink
 import androidx.compose.ui.res.stringResource
 
 import android.app.DownloadManager
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,13 +27,13 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
@@ -67,37 +72,54 @@ internal fun BrinkSideNavigation(navigation: BrinkNavigation, selected: Int, onS
 
 @Composable
 internal fun BrinkNavigationToolbar(selected: Int, onSelect: (Int) -> Unit, enabled: Boolean = true) {
-    HorizontalFloatingToolbar(expanded = true,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium)
-            .shadow(BrinkElevation.level3, FloatingToolbarDefaults.ContainerShape, clip = false)
-            .brinkFrostedSurface(FloatingToolbarDefaults.ContainerShape, MaterialTheme.colorScheme.surfaceContainer),
-        colors = FloatingToolbarDefaults.standardFloatingToolbarColors(toolbarContainerColor = brinkFloatingContainerColor(MaterialTheme.colorScheme.surfaceContainer)),
-        expandedShadowElevation = 0.dp,
-        contentPadding = PaddingValues(BrinkSpacing.small)) {
-        brinkNavigationDestinations.take(BRINK_PROFILE_TAB).forEachIndexed { index, (label, icon) ->
-            val displayLabel = brinkNavigationLabel(label)
-            val capsule = RoundedCornerShape(percent = 50)
-            IconToggleButton(checked = selected == index, onCheckedChange = { onSelect(index) }, enabled = enabled,
-                shapes = IconButtonDefaults.toggleableShapes(shape = capsule, pressedShape = MaterialTheme.shapes.large, checkedShape = capsule),
-                modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics { role = Role.Tab; contentDescription = displayLabel },
-                colors = IconButtonDefaults.iconToggleButtonColors(
-                    checkedContainerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    checkedContentColor = MaterialTheme.colorScheme.onSurface,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant)) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    val iconSize = Modifier.size(22.dp)
-                    val selectedMotion = if (rememberBrinkDeviceProfile().decorativeEffects) {
-                        val lift by animateFloatAsState(if (selected == index) 1f else 0f,
-                            MaterialTheme.motionScheme.fastSpatialSpec(), label = "Tab selection")
-                        Modifier.graphicsLayer {
-                            scaleX = 1f + .08f * lift
-                            scaleY = scaleX
-                            translationY = -1.5.dp.toPx() * lift
-                        }
-                    } else Modifier
-                    Icon(icon, null, iconSize.then(selectedMotion))
-                    Text(displayLabel, style = if (selected == index) MaterialTheme.typography.labelSmallEmphasized else MaterialTheme.typography.labelSmall,
-                        maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+    val colors = monochromeColors(LocalBrinkDarkTheme.current)
+    val motion = MaterialTheme.motionScheme
+    val animateColor = rememberBrinkDeviceProfile().decorativeEffects
+    val destinations = brinkNavigationDestinations.take(BRINK_PROFILE_TAB)
+    BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val margin = if (maxWidth < 320.dp) BrinkSpacing.medium else BrinkSpacing.large
+        val barWidth = (maxWidth - margin * 2).coerceIn(0.dp, 320.dp)
+        val padding = BrinkSpacing.medium
+        val gap = if (barWidth < 256.dp) BrinkSpacing.small else BrinkSpacing.medium
+        val buttonSpace = barWidth - padding * 2 - gap * (destinations.size - 1)
+        if (buttonSpace <= 0.dp) return@BoxWithConstraints
+        // Give the selected tab about two slots. Use some of that width for 48dp targets on narrow screens.
+        val buttonSize = (buttonSpace / (destinations.size + 1)).coerceAtLeast(48.dp)
+            .coerceAtMost(buttonSpace / destinations.size)
+        val extraWidth = buttonSpace - buttonSize * destinations.size
+        val buttonHeight = buttonSize.coerceAtLeast(48.dp)
+        Surface(
+            modifier = Modifier.width(barWidth).padding(vertical = BrinkSpacing.medium)
+                .shadow(BrinkElevation.level3, CircleShape, clip = false)
+                .brinkFrostedSurface(CircleShape, colors.surfaceContainerLow),
+            shape = CircleShape, color = Color.Transparent, contentColor = colors.onSurface,
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().selectableGroup().padding(padding),
+                horizontalArrangement = Arrangement.spacedBy(gap),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                destinations.forEachIndexed { index, (label, icon) ->
+                    val active = selected == index
+                    val target = if (active) 1f else 0f
+                    val expansion by animateFloatAsState(target, motion.fastSpatialSpec(), label = "$label tab width")
+                    val interactions = remember { MutableInteractionSource() }
+                    val pressed by interactions.collectIsPressedAsState()
+                    val radius by animateDpAsState(if (pressed) 16.dp else buttonHeight / 2,
+                        motion.fastSpatialSpec(), label = "$label tab corners")
+                    val targetFill = if (active) colors.inverseSurface else colors.surfaceContainerHigh
+                    val fill = if (animateColor) animateColorAsState(targetFill, motion.fastEffectsSpec(),
+                        label = "$label tab color").value else targetFill
+                    val ink = BrinkArtworkTones.ink(fill)
+                    Box(
+                        modifier = Modifier.weight((buttonSize + extraWidth * expansion.coerceIn(0f, 1f)).value)
+                            .height(buttonHeight).clip(RoundedCornerShape(radius.coerceIn(0.dp, buttonHeight / 2))).background(fill)
+                            .selectable(active, enabled = enabled, role = Role.Tab, interactionSource = interactions,
+                                indication = ripple(color = ink), onClick = { onSelect(index) }),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(icon, brinkNavigationLabel(label), Modifier.size(24.dp), tint = ink)
+                    }
                 }
             }
         }

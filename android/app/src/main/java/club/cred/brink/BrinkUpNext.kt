@@ -219,7 +219,9 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
     val feedback = LocalBrinkFeedback.current
     val list = rememberLazyListState()
     val density = LocalDensity.current.density
-    val placement = MaterialTheme.motionScheme.fastSpatialSpec<IntOffset>()
+    val motion = MaterialTheme.motionScheme
+    val placement = motion.fastSpatialSpec<IntOffset>()
+    val fade = if (rememberBrinkDeviceProfile().decorativeEffects) motion.fastEffectsSpec<Float>() else null
     LaunchedEffect(state.queue, dragged) {
         val moving = dragged
         if (moving != null && state.queue != dragQueue) {
@@ -391,7 +393,8 @@ internal fun BrinkUpNext(state: BrinkState, model: BrinkViewModel, play: (Episod
             Surface(shape = MaterialTheme.shapes.extraLarge,
                 color = if (lifted) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surface,
                 shadowElevation = if (lifted) BrinkElevation.level3 else BrinkElevation.level0,
-                modifier = Modifier.animateItem(placementSpec = placement).zIndex(if (lifted) 1f else 0f)
+                modifier = Modifier.animateItem(fadeInSpec = fade, placementSpec = placement, fadeOutSpec = fade)
+                    .zIndex(if (lifted) 1f else 0f)
                     .graphicsLayer {
                         if (dragged == episode.id) {
                             val current = list.layoutInfo.visibleItemsInfo.firstOrNull { it.key == "queue:${episode.id}" }

@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
+
 package club.cred.brink
 
 import androidx.compose.foundation.background
@@ -58,6 +60,7 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
     val active = enabled && (leading.isNotEmpty() || trailing.isNotEmpty())
     key(episodeId, epoch) {
         val feedback = LocalBrinkFeedback.current
+        val settle = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
         val density = LocalDensity.current
         val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         val latestLeading by rememberUpdatedState(leading)
@@ -83,17 +86,19 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
             if (!dismissing) return@LaunchedEffect
             kotlinx.coroutines.delay(4_000)
             dismissing = false
-            state.animateTo(BrinkSwipeTray.Closed)
+            state.animateTo(BrinkSwipeTray.Closed, settle)
         }
-        LaunchedEffect(active) { if (!active && !dismissing && state.currentValue != BrinkSwipeTray.Closed) state.animateTo(BrinkSwipeTray.Closed) }
-        fun close() { scope.launch { state.animateTo(BrinkSwipeTray.Closed) } }
+        LaunchedEffect(active) {
+            if (!active && !dismissing && state.currentValue != BrinkSwipeTray.Closed) state.animateTo(BrinkSwipeTray.Closed, settle)
+        }
+        fun close() { scope.launch { state.animateTo(BrinkSwipeTray.Closed, settle) } }
         fun run(action: BrinkSwipeAction) {
             if (BrinkStorage.restoring || epoch != BrinkStorage.restoreEpoch()) { close(); return }
             feedback(BrinkHaptic.Confirm); action.run()
             if (!action.dismisses) { close(); return }
             dismissing = true
             val out = if (action in latestLeading) BrinkSwipeTray.StartCommit else BrinkSwipeTray.EndCommit
-            if (state.currentValue != out) scope.launch { state.animateTo(out) }
+            if (state.currentValue != out) scope.launch { state.animateTo(out, settle) }
         }
         LaunchedEffect(state.settledValue) {
             if (dismissing) return@LaunchedEffect
@@ -142,7 +147,8 @@ internal fun BrinkEpisodeSwipe(enabled: Boolean, episodeId: String, epoch: Long,
                     IntOffset((if (rtl) -offset else offset).roundToInt(), 0)
                 }
                 .anchoredDraggable(state = state, reverseDirection = rtl, orientation = Orientation.Horizontal, enabled = active,
-                    flingBehavior = AnchoredDraggableDefaults.flingBehavior(state, positionalThreshold = { distance -> distance * .5f }))
+                    flingBehavior = AnchoredDraggableDefaults.flingBehavior(state,
+                        positionalThreshold = { distance -> distance * .5f }, animationSpec = settle))
                 .then(if (active) Modifier.background(containerColor, shape) else Modifier)) { content() }
         }
     }

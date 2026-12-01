@@ -3,6 +3,7 @@
 package club.cred.brink
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
@@ -12,6 +13,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -24,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
@@ -96,4 +99,20 @@ internal fun BrinkPlaybackGlyph(playing: Boolean, size: Dp = 24.dp) {
             drawPath(path, ink)
         }
     }
+}
+
+
+/** Crossfade the two tiny control visuals without shifting the button or touching its input semantics. */
+@Composable
+internal fun BrinkTransportGlyph(playing: Boolean, buffering: Boolean, size: Dp, loadingSize: Dp) {
+    val ink = LocalContentColor.current
+    val glyph: @Composable (Boolean) -> Unit = { waiting ->
+        Box(Modifier.size(maxOf(size, loadingSize)).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+            if (waiting) BrinkControlLoadingIndicator(ink, size = loadingSize)
+            else BrinkPlaybackGlyph(playing, size)
+        }
+    }
+    if (rememberBrinkDeviceProfile().constrained) glyph(buffering)
+    else Crossfade(buffering, animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "Playback loading", content = glyph)
 }

@@ -229,7 +229,9 @@ internal fun BrinkPlayerChapterSheet(episode: Episode, state: BrinkState, model:
                                 if (index == progress.index) Icon(Icons.Default.Check, stringResource(R.string.brink_ui_current_chapter_50309f))
                                 Checkbox(checked = included, enabled = state.chaptersEpisodeId == episode.id && !loading,
                                     onCheckedChange = { value -> feedback(BrinkHaptic.Selection); model.setChapterIncluded(episode.id, chapter.startMs, value) },
-                                    modifier = Modifier.semantics { contentDescription = if (included) "Skip ${chapter.title.ifBlank { "chapter ${index + 1}" }}" else "Play ${chapter.title.ifBlank { "chapter ${index + 1}" }}" })
+                                    // Checked means the chapter plays. The label used to name the action instead, so
+                                    // TalkBack read "Skip <chapter>, checked" for a chapter that will play.
+                                    modifier = Modifier.semantics { contentDescription = "Play ${chapter.title.ifBlank { "chapter ${index + 1}" }}" })
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {

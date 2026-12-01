@@ -2,6 +2,7 @@
 
 package club.cred.brink
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.*
@@ -137,8 +138,7 @@ internal fun LazyListScope.brinkSearchCharts(
             else R.string.brink_empty_offline_search), hasContent = hasCharts)
     }
     if (trending?.rows?.isNotEmpty() == true || !offline && trending == null) item(key = "trending:$region") {
-        if (trending == null) BrinkChartShelfSkeleton(ranked = true)
-        else BrinkChartShelf(trending.rows, ranked = true, openShow = openShow)
+        BrinkChartShelfHandoff(trending, ranked = true, openShow = openShow)
     }
     if (!offline && trending != null && (trending.failed || trending.rows.isEmpty())) item(key = "chart-unavailable") {
         BrinkChartStatus(if (trending.failed) R.string.brink_ui_online_results_unavailable_d85aa9 else R.string.brink_empty_discover, retry)
@@ -148,8 +148,7 @@ internal fun LazyListScope.brinkSearchCharts(
         if (shelf?.rows?.isNotEmpty() != true && (offline || shelf != null)) continue
         item(key = "chart:$region:${category.genre}") {
             SectionHeading(stringResource(R.string.brink_onboarding_top_chart, brinkUiLabel(category.name)))
-            if (shelf == null) BrinkChartShelfSkeleton(ranked = false)
-            else BrinkChartShelf(shelf.rows.take(12), ranked = false, openShow = openShow)
+            BrinkChartShelfHandoff(shelf, ranked = false, openShow = openShow)
         }
     }
     if (!offline && categoriesFailed) item(key = "category-charts-unavailable") {
@@ -204,6 +203,21 @@ private fun BrinkChartStatus(message: Int, retry: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = retry) { Text(stringResource(R.string.brink_ui_retry_942087)) }
     }
+}
+
+/** Animate only the initial loading handoff, not refetches, row updates, or search typing. */
+@Composable
+private fun BrinkChartShelfHandoff(shelf: BrinkChartShelf?, ranked: Boolean, openShow: (Show) -> Unit) {
+    val rows = remember(shelf, ranked) { if (ranked) shelf?.rows.orEmpty() else shelf?.rows.orEmpty().take(12) }
+    val loading = shelf == null
+    val shelfContent: @Composable (Boolean) -> Unit = { placeholder ->
+        if (placeholder) {
+            Box(Modifier.semantics { if (!loading) hideFromAccessibility() }) { BrinkChartShelfSkeleton(ranked) }
+        } else BrinkChartShelf(rows, ranked, openShow)
+    }
+    if (rememberBrinkDeviceProfile().constrained) shelfContent(loading)
+    else Crossfade(loading, animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
+        label = "Discover chart loading", content = shelfContent)
 }
 
 @Composable

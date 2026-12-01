@@ -57,6 +57,7 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     val systemDark = isSystemInDarkTheme()
     val dark = when (state.librarySettings.theme) { BrinkThemeMode.System -> systemDark; BrinkThemeMode.Light -> false; BrinkThemeMode.Dark -> true }
     val colors = remember(dark) { monochromeColors(dark) }
+    val motion = if (rememberBrinkDeviceProfile().constrained) BrinkStandardMotion else BrinkExpressiveMotion
     val surfaces = state.librarySettings.episodeArtwork
     // A library refresh replaces every Show instance but rarely changes artwork. Keep the previous map (and so
     // the resolver lambda below) when its content is equal: a new lambda invalidates every artwork reader.
@@ -83,9 +84,12 @@ internal fun BrinkTheme(state: BrinkState, playbackPosition: State<Long>, conten
     CompositionLocalProvider(LocalHapticFeedback provides materialFeedback, LocalBrinkFeedback provides feedback,
         LocalBrinkDarkTheme provides dark, LocalBrinkEpisodeArtwork provides artwork, LocalBrinkArtworkGeneration provides state.artworkGeneration,
         LocalBrinkHaptic provides confirmFeedback, LocalBrinkPlaybackPosition provides playbackPosition) {
-        MaterialExpressiveTheme(colorScheme = colors, typography = BrinkAppTypography, shapes = BrinkAppShapes, content = content)
+        MaterialExpressiveTheme(colorScheme = colors, motionScheme = motion, typography = BrinkAppTypography,
+            shapes = BrinkAppShapes, content = content)
     }
 }
 
 private val BrinkAppTypography = brinkTypography()
 private val BrinkAppShapes = Shapes(small = RoundedCornerShape(8.dp), medium = RoundedCornerShape(12.dp), large = RoundedCornerShape(16.dp))
+private val BrinkExpressiveMotion = MotionScheme.expressive()
+private val BrinkStandardMotion = MotionScheme.standard()

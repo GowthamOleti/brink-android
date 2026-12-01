@@ -69,12 +69,14 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, modifier: Modifi
             val heldEffects = BrinkHeldSpec(effects, PAGE_BUILD_HOLD_MS)
             val enter = when {
                 showTransition -> slideInHorizontally(heldSpatial) { (it * .20f * direction).roundToInt() } + fadeIn(heldEffects)
-                tabSwitch -> slideInHorizontally(motion.fastSpatialSpec()) { tabOffset * direction } + fadeIn(motion.fastEffectsSpec())
+                tabSwitch -> slideInHorizontally(BrinkHeldSpec(motion.fastSpatialSpec(), PAGE_BUILD_HOLD_MS)) { tabOffset * direction } +
+                    fadeIn(BrinkHeldSpec(motion.fastEffectsSpec(), PAGE_BUILD_HOLD_MS))
                 else -> slideInHorizontally(heldSpatial) { it * direction }
             }
             val exit = when {
                 showTransition -> slideOutHorizontally(heldSpatial) { (-it * .12f * direction).roundToInt() } + fadeOut(heldEffects)
-                tabSwitch -> slideOutHorizontally(motion.fastSpatialSpec()) { -tabOffset * direction / 2 } + fadeOut(motion.fastEffectsSpec())
+                tabSwitch -> slideOutHorizontally(BrinkHeldSpec(motion.fastSpatialSpec(), PAGE_BUILD_HOLD_MS)) { -tabOffset * direction / 2 } +
+                    fadeOut(BrinkHeldSpec(motion.fastEffectsSpec(), PAGE_BUILD_HOLD_MS))
                 else -> slideOutHorizontally(heldSpatial) { -it * direction }
             }
             (enter togetherWith exit)
@@ -92,7 +94,7 @@ private fun BrinkAnimatedPage(destination: BrinkNavDestination, modifier: Modifi
  * A pushed page (Downloads, Bookmarks, Playlists, settings, a show) holds still this long before it slides. The page
  * is built in the transition's first frame (20–60 ms on a Pixel 7), so the spring measured from that frame jumped:
  * every open had 1–2 moving frames of 28–60 ms. Held, the build happens before any motion and the slide had no slow
- * frames. Tab switches keep moving at once: their offset is small and their pages are cheap to show.
+ * frames. Tab switches hold too: each rebuilds its tab page, and held they lost their 37–62 ms moving frames.
  */
 internal const val PAGE_BUILD_HOLD_MS = 50
 

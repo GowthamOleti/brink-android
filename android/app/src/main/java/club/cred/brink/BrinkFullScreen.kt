@@ -15,6 +15,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.Color
@@ -94,11 +95,20 @@ internal fun BrinkFullScreen(onDismiss: () -> Unit, spanFold: Boolean = false,
             onDispose { }
         }
     }
+    val playerLiftPx = with(LocalDensity.current) { 24.dp.roundToPx() }
     val body: @Composable () -> Unit = {
         val background = MaterialTheme.colorScheme.background
         AnimatedVisibility(visibleState = visibility, modifier = Modifier.fillMaxSize(),
-            enter = if (openingBounds != null) EnterTransition.None else slideInHorizontally(animationSpec = spatial) { it * forwardSign },
-            exit = if (openingBounds != null) ExitTransition.None else slideOutHorizontally(animationSpec = spatial) { it * forwardSign }) {
+            enter = when {
+                openingBounds != null -> EnterTransition.None
+                zoomFrom != null -> slideInVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeIn(motion.fastEffectsSpec())
+                else -> slideInHorizontally(animationSpec = spatial) { it * forwardSign }
+            },
+            exit = when {
+                openingBounds != null -> ExitTransition.None
+                zoomFrom != null -> slideOutVertically(motion.fastSpatialSpec()) { playerLiftPx } + fadeOut(motion.fastEffectsSpec())
+                else -> slideOutHorizontally(animationSpec = spatial) { it * forwardSign }
+            }) {
             val page: @Composable (Modifier) -> Unit = { modifier ->
                 Surface(modifier, color = background) {
                     if (spanFold) content(dismiss)

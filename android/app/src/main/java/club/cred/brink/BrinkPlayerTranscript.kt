@@ -4,6 +4,10 @@ package club.cred.brink
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.*
@@ -331,8 +335,12 @@ private fun PlayerTranscriptReading(episode: Episode, state: BrinkState, model: 
             .background(Brush.verticalGradient(listOf(background, background.copy(alpha = 0f)))))
         if (list.canScrollForward) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(40.dp)
             .background(Brush.verticalGradient(listOf(background.copy(alpha = 0f), background))))
+        val motion = MaterialTheme.motionScheme
         AnimatedVisibility(visible = !following && ready?.timed == true && activeCue >= 0,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = contentInsets.calculateBottomPadding() + 16.dp)) {
+            modifier = Modifier.align(Alignment.BottomCenter).padding(start = 16.dp, end = 16.dp, bottom = contentInsets.calculateBottomPadding() + 16.dp),
+            enter = slideInVertically(motion.fastSpatialSpec()) { it / 2 } + fadeIn(motion.fastEffectsSpec()),
+            exit = slideOutVertically(motion.fastSpatialSpec()) { it / 2 } + fadeOut(motion.fastEffectsSpec()),
+        ) {
             FilledTonalButton(onClick = { feedback(BrinkHaptic.Selection); searchOpen = false; searchQuery = ""; following = true }) {
                 Icon(Icons.Default.MyLocation, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.brink_ui_follow_playback_3c732b))
             }

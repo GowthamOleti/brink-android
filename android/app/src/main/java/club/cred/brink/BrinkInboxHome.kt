@@ -820,7 +820,10 @@ internal fun BrinkFeedEpisodeCard(
     val outer = MaterialTheme.colorScheme
     // Light mode tints the card with the cover's pastel; dark mode keeps the neutral container.
     val tinted = artworkColors?.takeUnless { LocalBrinkDarkTheme.current }
-    val container by animateColorAsState(tinted?.background ?: outer.surfaceContainerLow, label = "feedCardTint")
+    val target = tinted?.background ?: outer.surfaceContainerLow
+    val container = if (rememberBrinkDeviceProfile().decorativeEffects) {
+        animateColorAsState(target, MaterialTheme.motionScheme.fastEffectsSpec(), label = "Feed card tint").value
+    } else target
     Card(onClick = onOpen, enabled = enabled, shape = MaterialTheme.shapes.extraLarge,
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = container,

@@ -3,8 +3,6 @@
 package club.cred.brink
 
 import androidx.annotation.DrawableRes
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
@@ -19,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
+import androidx.compose.foundation.pager.PagerDefaults
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
@@ -95,7 +94,9 @@ internal fun brinkWelcomeBackdrop(pager: PagerState, interpolate: Boolean = fals
 internal fun BrinkWelcomeCarousel(pager: PagerState, maxCoverSize: Dp, animate: Boolean, autoAdvance: Boolean) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val dragging by pager.interactionSource.collectIsDraggedAsState()
-    LaunchedEffect(pager, lifecycle, animate, autoAdvance, dragging) {
+    val motion = MaterialTheme.motionScheme
+    val autoAdvanceSpring = motion.slowSpatialSpec<Float>()
+    LaunchedEffect(pager, lifecycle, animate, autoAdvance, dragging, autoAdvanceSpring) {
         if (!animate || !autoAdvance || dragging) return@LaunchedEffect
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             var direction = 1
@@ -106,7 +107,7 @@ internal fun BrinkWelcomeCarousel(pager: PagerState, maxCoverSize: Dp, animate: 
                 if (page == 0) direction = 1
                 if (page == welcomeCovers.lastIndex) direction = -1
                 launch {
-                    pager.animateScrollToPage(page + direction, animationSpec = tween(640, easing = FastOutSlowInEasing))
+                    pager.animateScrollToPage(page + direction, animationSpec = autoAdvanceSpring)
                 }.join()
             }
         }
@@ -117,6 +118,7 @@ internal fun BrinkWelcomeCarousel(pager: PagerState, maxCoverSize: Dp, animate: 
             val tileSize = (maxWidth * .70f).coerceAtMost(maxCoverSize)
             HorizontalPager(
                 state = pager,
+                flingBehavior = PagerDefaults.flingBehavior(pager, snapAnimationSpec = motion.defaultSpatialSpec()),
                 contentPadding = PaddingValues(horizontal = (maxWidth - tileSize) / 2, vertical = 8.dp),
                 pageSize = PageSize.Fixed(tileSize),
                 pageSpacing = 12.dp,

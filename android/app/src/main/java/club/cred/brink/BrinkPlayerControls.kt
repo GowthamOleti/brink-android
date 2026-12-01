@@ -242,8 +242,8 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
                         if (playingButton) FilledIconButton(onClick = { perform(button) }, enabled = state.connected,
                             modifier = buttonModifier, interactionSource = interaction, shapes = shapes,
                             colors = IconButtonDefaults.filledIconButtonColors(containerColor = playFill, contentColor = playInk)) {
-                            if (state.buffering) BrinkControlLoadingIndicator(playInk, size = if (compact) 28.dp else 36.dp)
-                            else BrinkPlaybackGlyph(state.playing, size = sizing.playGlyphDp.dp)
+                            BrinkTransportGlyph(state.playing, state.buffering, sizing.playGlyphDp.dp,
+                                loadingSize = if (compact) 28.dp else 36.dp)
                         } else {
                             val forward = button == BrinkPlayerButton.Forward
                             val seconds = if (forward) state.skipForwardSeconds else state.skipBackSeconds
