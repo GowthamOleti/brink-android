@@ -1,6 +1,6 @@
 # Brink on Google Play: draft handoff
 
-Nothing in this packet is submitted, published, or approved. Use the approved developer account Gowtham reported and open Brink's dashboard. Confirm the app record before creating a duplicate.
+The store listing and app-content answers below are drafts. The Brink+ catalog and owner-only Internal testing release are configured as recorded in the payments and release sections.
 
 ## Store presence
 
@@ -42,15 +42,15 @@ On the exact launch candidate, capture at least four native 1080 × 1920 or high
 
 ## Brink+ and payments
 
-On November 29, 2026, the owner linked the merchant payments profile for **Brink: Podcast Player** (`com.brinkpod.app`). Play Console showed BillDesk merchant verification initiated and directed the primary payments contact to finish it. The subscriptions and one-time products pages both asked for a billing-enabled Android upload. The signed 0.1.0 bundle (version code 1) includes the billing permission and Brink’s public licensing key. The **Brink Internal** list contains only the owner and is saved for both Internal testing and License testing. The internal release name and notes are saved as a draft. Bundle upload, private rollout, product creation, prices, and activation are pending. [Google’s India merchant verification guidance](https://support.google.com/paymentscenter/answer/7421525)
+On November 29, 2026, the owner linked the merchant payments profile for **Brink: Podcast Player** (`com.brinkpod.app`). Play Console showed BillDesk verification initiated for cross-border sales. Play accepted signed version 0.1.0 (1) with the Brink logo, updated paywall copy, billing permission, and public licensing key. The Internal testing release shows **Available to internal testers**. The **Brink Internal** list contains only the owner and is selected for both Internal testing and License testing. [Google’s India merchant verification guidance](https://support.google.com/paymentscenter/answer/7421525)
 
-The English-language Android pilot reads regional prices and eligible offers from Play Billing Library 9.1.0. The initial catalog uses the same three plan types as the iPhone paywall, with Android-specific IDs. Leave introductory offers and rental options out of this first catalog. Confirm the paid benefits, regional availability and prices before activating anything. Recurring plans need sustained value for subscribers. The Android paywall currently presents optional support for Brink, and existing app features stay available. Before expanding beyond the English pilot, translate and review the disclosures and enable the corresponding app languages.
+The English-language Android pilot reads regional prices and eligible offers from Play Billing Library 9.1.0. All three options are active in India for the Internal testing release. Play rounded the monthly and yearly reference amounts to ₹150 and ₹700. Before widening distribution, confirm paid benefits, prices and regions, and review translations for the intended markets. The internal pilot presents Brink+ as optional support for continued development. Device checkout and restore still need license testing. [India App Store reference pricing](https://apps.apple.com/in/app/brink-podcast-player/id6760338948)
 
-| Plan | Play product ID | Base plan or purchase option | Type |
-|---|---|---|---|
-| Monthly | `brink_plus` | `monthly` | Auto-renewing, one month |
-| Yearly | `brink_plus` | `yearly` | Auto-renewing, one year |
-| Lifetime | `brink_plus_lifetime` | `buy` | One-time buy, non-consumable |
+| Plan | Play product ID | Base plan or purchase option | Type | Active India price |
+|---|---|---|---|---:|
+| Monthly | `brink_plus` | `monthly` | Auto-renewing, one month | ₹150 |
+| Yearly | `brink_plus` | `yearly` | Auto-renewing, one year | ₹700 |
+| Lifetime | `brink_plus_lifetime` | `buy` | One-time buy, non-consumable | ₹6,900 |
 
 1. Link and verify the merchant payments profile in **Manage account → Play apps settings → Monetization settings**. Use the existing Android app record.
 2. Build the Play package and verify the merged `com.android.vending.BILLING` permission. Upload a signed billing-enabled bundle to the approved testing track. Google requires a build with the Billing Library on a track before enabling product configuration. Use a fresh version code if Play already accepted the current one.
@@ -59,12 +59,31 @@ The English-language Android pilot reads regional prices and eligible offers fro
 5. Add approved license testers before activating testable offers. Verify purchase, cancellation, pending payment approval and decline, restore after reinstall, account change, refund and revocation, and subscription grace period, suspension and recovery. License testing on the exact Play distribution path is separate from host checks and physical low-end-device validation. Google Play handles subscription management. Android uses Play's owned purchases and verifies their signatures on-device. The Brink Worker currently handles App Store access, including existing linked iPhone purchases. Play purchases do not sync to the Worker or iPhone.
 6. Verify existing iPhone access, no entitlement, unlinking and revoked or expired entitlements against the production Worker. Update privacy and Data safety for the final Play purchase behavior and check the public listing against the products and benefits actually shipped.
 
+## RevenueCat for Android
+
+RevenueCat accepted the Google Play service credentials for `com.brinkpod.app` (`app2650fc72cd`) in the existing Brink Podcast Player project. The dedicated service account has app-scoped access in Play Console. Authenticated Play Developer API requests verified that the monthly and yearly base plans and the lifetime `buy` option are active. [Google Play credentials setup](https://www.revenuecat.com/docs/service-credentials/creating-play-service-credentials)
+
+Google Play real-time developer notifications use `projects/trans-aurora-476703-a4/topics/brink-play-rtdn` for subscriptions, voided purchases, and all one-time products. Google Play has Publisher access to this topic, and the Brink RevenueCat service account has Pub/Sub Editor and Monitoring Viewer in the Cloud project. RevenueCat created `RevenueCat-Subscriber-app2650fc72cd` and showed **Connected to Google** after a Play Console test notification. Its **Last received** timestamp was November 30, 2026 at 2:31 p.m. IST (09:01 UTC). [Brink Android app in RevenueCat](https://app.revenuecat.com/projects/a7b41efb/apps/app2650fc72cd)
+
+`brink_plus:monthly`, `brink_plus:yearly`, and `brink_plus_lifetime` are attached to the existing `brink_plus` entitlement and the corresponding monthly, annual, and lifetime packages in the default offering. Lifetime is non-consumable. [Google Play product setup](https://www.revenuecat.com/docs/getting-started/entitlements/android-products)
+
+The signed 0.1.1 (2) build includes the Google Play SDK key for the Android app record. Play Console published it on November 29, 2026 and shows **Available to internal testers**. The selected Brink Internal list contains only the Play account owner. The same list is selected for License testing. Play reported a non-blocking warning about missing native debug symbols. [Internal release](https://play.google.com/console/u/0/developers/7304997611286835222/app/4972503664641143397/tracks/4701246447913705558/releases/2/details)
+
+Set `BRINK_REVENUECAT_GOOGLE_PUBLIC_SDK_KEY` in the Play build environment or `brinkRevenueCatGooglePublicKey` in Gradle properties. The app reports purchases through RevenueCat after verifying active Play ownership. Brink handles checkout, acknowledgement, restore, and access through Play Billing. RevenueCat uses an anonymous app user ID. Purchase, restore, and reporting on the Play-distributed 0.1.1 build still need device verification with the license tester. [RevenueCat observer mode](https://www.revenuecat.com/docs/migrating-to-revenuecat/sdk-or-not/finishing-transactions)
+
+### Purchase and restore on 0.1.1
+
+1. Open the Internal testing opt-in on an Android phone with the owner’s Google account, then install or update from Play and confirm version 0.1.1. The plans are configured for the India Play catalog. Use the same Google account in the checkout sheet and proceed only when it shows a test purchase and **Test card, always approves**. [Internal opt-in](https://play.google.com/apps/internaltest/4701246447913705558) · [Play Billing testing](https://developer.android.com/google/play/billing/test)
+2. In **Profile → Brink+**, test **Monthly** first. Select it, tap **Continue with Google Play**, and verify that the paywall shows **Your Brink+ access is active**. Reopen Brink+ and tap **Restore from Play**. Expect **Your Google Play purchase was restored** without a second checkout. For a clean restore test, use a fresh Play install on a spare device signed in to the same Google account. The paywall can detect ownership automatically before the restore button is tapped.
+3. Cancel the monthly sandbox subscription in **Play Store → Payments & subscriptions → Subscriptions** after verifying restore. Wait for its current test period to end and for the plans to reappear in Brink+. Repeat purchase and restore for **Yearly**, then cancel it and wait for expiry. The default sandbox renewal periods are about five minutes for monthly and 30 minutes for yearly. Test **Lifetime** last because active Brink+ ownership hides the purchase choices and the lifetime test purchase has no expiry. [Subscription testing](https://developer.android.com/google/play/billing/test#test-subscriptions)
+4. In RevenueCat, enable **Sandbox data** and check for a Google Play purchase for each matching product. The restore rechecks ownership, so it should not create another charge or purchase event. Once real-time notifications are connected, close Brink after the first monthly receipt appears and check for its next sandbox renewal in RevenueCat. [Brink RevenueCat overview](https://app.revenuecat.com/projects/a7b41efb/overview) · [RevenueCat sandbox testing](https://www.revenuecat.com/docs/test-and-launch/sandbox)
+
 ## Release setup
 
-Internal testing can begin before all public listing and app-content fields are complete. A build distributed exclusively on the Internal testing track is exempt from the Data safety form; complete the disclosures before closed, open, or production distribution. For a Play-signed OAuth smoke test use the **Internal testing track**, not **Internal app sharing** (which re-signs with a separate test certificate). Managed publishing does not hold an internal rollout. Stop at the draft, verify the package and intended private testers, and do not roll out without authorization.
+Internal testing can begin before all public listing and app-content fields are complete. A build distributed exclusively on the Internal testing track is exempt from the Data safety form; complete the disclosures before closed, open, or production distribution. For a Play-signed OAuth smoke test use the **Internal testing track**, not **Internal app sharing** (which re-signs with a separate test certificate). Managed publishing does not hold an internal rollout. Verify the package and the intended private testers before publishing a release.
 
 1. In Play Console, confirm the existing app/package and check **Testing → Internal testing**, app content requirements, and whether the production track is locked.
-2. Configure the private upload key on the build machine; use the app's signing gate. The current local bundle is unsigned and is not an upload-ready artifact. Do not include private keys, browser credentials or token material in a handoff.
+2. Use the app's signing gate and the private upload key on the build machine. Keep private keys, browser credentials, and token material out of handoffs.
 3. For Google OAuth, capture Play's **app signing certificate SHA-1**, not the upload or debug SHA-1. Set matching Android credentials for `club.cred.brink` and the Web client ID/Worker audience. Deploy and verify both provider routes prior to promising login on a signed build.
 4. The owner is the sole selected internal tester. Distribute only through that private track and verify guest playback, both sign-ins, opt-in Drive, unlinking/deletion and restore.
 5. If Google's new personal-account rule applies, maintain at least 12 closed-test opt-ins continuously for 14 days before requesting production. Internal testing doesn't count. Verify what the app dashboard requires.
@@ -98,7 +117,7 @@ Keep a single Brink app record for `club.cred.brink`. In PR source `1c2cf09`, th
 
 ## November 29 release verification
 - The signed-in Play Console already has **Brink: Podcast Player** as `com.brinkpod.app`. Use that listing; do not create a duplicate. The old `club.cred.brink` ID above is the local development install, not the store package.
-- The first private phone release is version 0.1.0 (1), targeting SDK 37. Play's Internal testing track and bundle library showed no prior releases or artifacts during verification. Recheck version-code availability before each future upload.
+- The first private phone release is version 0.1.0 (1), targeting SDK 37. Play shows it as available on Internal testing. Version code 1 is used. Play also reported missing native debug symbols as a non-blocking warning. [Internal opt-in](https://play.google.com/apps/internaltest/4701246447913705558)
 - `-Pbrink.playPackage=true` produces the Play identifier for local QA; `-Pbrink.requireReleaseSigning=true` also selects it and requires the separate upload key. Play re-signs APKs for distribution. Register the Play app signing fingerprint(s), not the debug or upload certificate, for the Play installation's Google OAuth client.
 - Run distribution builds and tests from an isolated source snapshot when another local task is building the development package. This prevents clean/test artifacts from being evaluated with stale generated package configuration.
-- The owner authorized uploading version 1 to the internal draft and rolling it out to their own internal test account if needed for the billing catalog. Recheck declarations and restricted access before any wider beta.
+- The owner authorized and the Console confirmed the version 1 rollout to their sole internal test account. Recheck declarations and restricted access before any wider beta.

@@ -95,7 +95,7 @@ internal class BrinkPlayBillingViewModel(application: Application) : AndroidView
                         message = R.string.brink_plus_play_unavailable)
                     return@withLock
                 }
-                val checked = refreshOwnership(billing)
+                val checked = refreshOwnership(billing, afterRestore = restore)
                 val offers = brinkPlusProductTypes.flatMap { fetchOffers(billing, it) }
                 val status = mutableState.value
                 mutableState.value = status.copy(
@@ -199,7 +199,7 @@ internal class BrinkPlayBillingViewModel(application: Application) : AndroidView
         }
     }
 
-    private suspend fun refreshOwnership(billing: BillingClient): Boolean {
+    private suspend fun refreshOwnership(billing: BillingClient, afterRestore: Boolean = false): Boolean {
         var checked = true
         val verified = mutableListOf<BrinkPlayPurchase>()
         for (type in brinkPlusProductTypes) {
@@ -218,6 +218,7 @@ internal class BrinkPlayBillingViewModel(application: Application) : AndroidView
         }
         publishOwnership(checked)
         acknowledge(billing, verified)
+        if (checked) reportPurchases(verified, afterRestore)
         return checked
     }
 
@@ -238,6 +239,7 @@ internal class BrinkPlayBillingViewModel(application: Application) : AndroidView
                     }
                     publishOwnership(mutableState.value.ownershipChecked)
                     acknowledge(billing, verified)
+                    reportPurchases(ownership.values.flatten())
                     null
                 }
             }
@@ -277,6 +279,15 @@ internal class BrinkPlayBillingViewModel(application: Application) : AndroidView
                     billing.acknowledgePurchase(params)
                 }
             }
+        }
+    }
+
+    private fun reportPurchases(purchases: List<BrinkPlayPurchase>, afterRestore: Boolean = false) {
+        if (BuildConfig.REVENUECAT_GOOGLE_PUBLIC_SDK_KEY.isEmpty()) return
+        val tokens = purchases.asSequence().filter { it.active }.map { it.receipt.purchaseToken }.toSet()
+        if (tokens.isEmpty()) return
+        viewModelScope.launch(Dispatchers.Main) {
+            BrinkRevenueCatObserver.sync(getApplication(), tokens, afterRestore)
         }
     }
 

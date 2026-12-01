@@ -25,8 +25,8 @@ android {
         resValue("string", "brink_android_application_id", checkNotNull(applicationId))
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         val castReceiver = providers.gradleProperty("brinkCastReceiverId").orElse("").get().trim()
         require(castReceiver.isEmpty() || castReceiver.matches(Regex("[0-9A-Fa-f]{8}"))) { "Invalid Brink Cast receiver ID" }
         manifestPlaceholders["brinkCastReceiverId"] = "receiver:$castReceiver"
@@ -53,6 +53,18 @@ android {
             }.isSuccess) { "Use the Base64 RSA licensing public key from Brink’s Play Console monetization setup." }
         }
         buildConfigField("String", "PLAY_BILLING_PUBLIC_KEY", "\"${playBillingKey.takeIf { playPackage }.orEmpty()}\"")
+        val revenueCatKey = providers.gradleProperty("brinkRevenueCatGooglePublicKey")
+            .orElse(providers.environmentVariable("BRINK_REVENUECAT_GOOGLE_PUBLIC_SDK_KEY")).orElse("").get().trim()
+        if (providers.gradleProperty("brink.requireRevenueCat").orNull == "true") {
+            require(playPackage && revenueCatKey.isNotEmpty()) {
+                "A RevenueCat release requires the Play package and its Google Play public SDK key."
+            }
+        }
+        if (playPackage && revenueCatKey.isNotEmpty()) {
+            require(revenueCatKey.matches(Regex("goog_[A-Za-z0-9]+"))) { "Use Brink's Google Play public SDK key from RevenueCat." }
+            require(playBillingKey.isNotEmpty()) { "RevenueCat reporting needs Brink's Play Billing licensing public key." }
+        }
+        buildConfigField("String", "REVENUECAT_GOOGLE_PUBLIC_SDK_KEY", "\"${revenueCatKey.takeIf { playPackage }.orEmpty()}\"")
     }
 
     buildTypes {
@@ -156,6 +168,7 @@ dependencies {
     implementation(project(":wear:protocol"))
     implementation(libs.play.services.wearable)
     implementation(libs.play.billing.ktx)
+    implementation(libs.revenuecat.purchases)
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.17")
     testImplementation("org.json:json:20240303")
