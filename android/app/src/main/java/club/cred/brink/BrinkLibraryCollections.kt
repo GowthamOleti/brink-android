@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -127,13 +128,16 @@ internal fun BrinkCollectionHero(
     onPlay: (() -> Unit)?,
     onPlayLater: (() -> Unit)?,
     queueIsLimited: Boolean = false,
+    backdrop: RoundedPolygon = MaterialShapes.SoftBurst,
+    backdropColor: Color? = null,
+    coverSide: Dp = 160.dp,
 ) {
     Column(
         Modifier.fillMaxWidth().padding(horizontal = BrinkSpacing.large, vertical = BrinkSpacing.medium),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(BrinkSpacing.medium),
     ) {
-        BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = 160.dp)
+        BrinkCollectionArtworkFan(artwork, icon, Modifier.fillMaxWidth().height(240.dp), side = coverSide, backdrop = backdrop, backdropColor = backdropColor)
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(category, style = MaterialTheme.typography.labelMediumEmphasized,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
@@ -202,7 +206,8 @@ internal fun BrinkCollectionHero(
 }
 
 @Composable
-internal fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVector, modifier: Modifier, side: Dp) {
+internal fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVector, modifier: Modifier, side: Dp,
+    backdrop: RoundedPolygon = MaterialShapes.SoftBurst, backdropColor: Color? = null) {
     val decorative = rememberBrinkDeviceProfile().decorativeEffects
     val artworkFor = LocalBrinkEpisodeArtwork.current
     val artwork = remember(episodes, decorative, artworkFor) {
@@ -216,8 +221,9 @@ internal fun BrinkCollectionArtworkFan(episodes: List<Episode>, icon: ImageVecto
             BrinkShapedIcon(icon, MaterialShapes.Cookie4Sided, MaterialTheme.colorScheme.surfaceContainer,
                 MaterialTheme.colorScheme.onSurfaceVariant, size = tile.coerceAtMost(96.dp))
         } else {
-            if (decorative) BrinkShapedBadge(MaterialShapes.SoftBurst, MaterialTheme.colorScheme.surfaceContainer,
-                size = minOf(tile * 1.4f, maxWidth, maxHeight)) {}
+            // A coloured backdrop frames the stack, as on the Library cards, so it fills the fan's height.
+            if (decorative) BrinkShapedBadge(backdrop, backdropColor ?: MaterialTheme.colorScheme.surfaceContainer,
+                size = if (backdropColor != null) minOf(maxWidth, maxHeight) else minOf(tile * 1.4f, maxWidth, maxHeight)) {}
             val slots = if (decorative) List(3) { artwork.getOrElse(it) { artwork.first() } } else artwork
             val decodeSize = with(LocalDensity.current) { tile.roundToPx().coerceIn(1, if (decorative) 384 else 224) }
             slots.forEachIndexed { index, (drawable, url) ->

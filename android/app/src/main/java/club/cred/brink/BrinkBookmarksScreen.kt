@@ -23,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,6 +49,45 @@ private class BrinkBookmarkPreviewPages(
     val catalog: Long,
     val pages: Map<Int, Map<String, Episode?>>,
 )
+
+/** Rows of about one screen, plus the half page the row loader reads ahead. */
+private const val FIRST_SCREEN_ROWS = 10
+
+/**
+ * Reads the previews of the rows [order] shows first, reusing any [shown] already holds, and leaves them where the
+ * page looks when it applies [order]. A failed read is left to the row loader, which offers Retry.
+ */
+private suspend fun seedBookmarkPreviews(
+    model: BrinkViewModel,
+    bookmarks: List<Bookmark>,
+    order: IntArray,
+    catalog: Long,
+    firstVisibleItem: Int,
+    pageSize: Int,
+    shown: Map<Int, Map<String, Episode?>>,
+    memoryKey: String,
+) {
+    if (order.isEmpty()) return
+    // The first lazy item is the page's header and search controls.
+    val first = (firstVisibleItem - 1).coerceIn(0, order.lastIndex)
+    val through = (first + FIRST_SCREEN_ROWS + pageSize / 2).coerceAtMost(order.lastIndex)
+    // Page 0 too: the header's artwork comes from it, so scrolling back up never grows the header.
+    val wanted = (listOf(0) + (first / pageSize..through / pageSize)).distinct().associateWith { page ->
+        (page * pageSize until minOf(page * pageSize + pageSize, order.size)).map { bookmarks[order[it]].episodeId }.distinct()
+    }
+    val known = HashMap<String, Episode?>()
+    shown.values.forEach(known::putAll)
+    val missing = wanted.values.flatten().filterNot(known::containsKey).distinct()
+    try {
+        if (missing.isNotEmpty()) known.putAll(model.bookmarkPreviews(missing))
+    } catch (cancelled: CancellationException) {
+        throw cancelled
+    } catch (_: Exception) {
+        return
+    }
+    BrinkPageMemory.remember(memoryKey, BrinkBookmarkPreviewPages(WeakReference(bookmarks), order, catalog,
+        wanted.mapValues { (_, ids) -> ids.associateWith { known[it] } }))
+}
 
 @Composable
 internal fun BrinkShowBookmarksPage(
@@ -112,6 +152,24 @@ internal fun BrinkBookmarksScreen(
     }
     var indexError by remember { mutableStateOf(false) }
     var previousRequest by remember { mutableStateOf(request) }
+    val previewMemory = BrinkPageMemory.key("bookmark-previews:$showId")
+    val pageSize = BrinkEpisodePaging.PAGE_SIZE
+    val bookmarks = index?.first.orEmpty()
+    val order = index?.second
+    val pages = remember(order, catalogRevision, cacheKey) {
+        mutableStateMapOf<Int, Map<String, Episode?>>().apply {
+            val saved = BrinkPageMemory.get<BrinkBookmarkPreviewPages>(previewMemory)
+            if (order != null && saved != null && saved.catalog == catalogRevision && saved.bookmarks.get() === bookmarks &&
+                saved.order.contentEquals(order)) putAll(saved.pages)
+        }
+    }
+    var previewError by remember(order, catalogRevision) { mutableStateOf(false) }
+    val firstPreviews = pages[0]
+    val heroArtwork = remember(order, firstPreviews) {
+        if (order == null || firstPreviews == null) emptyList()
+        else order.asSequence().take(pageSize).mapNotNull { firstPreviews[bookmarks[it].episodeId] }
+            .distinctBy { it.id }.take(8).toList()
+    }
     LaunchedEffect(request, sourceBookmarks, catalogRevision, writable, retry, cacheKey, folderVersion) {
         if (previousRequest != request) {
             previousRequest = request
@@ -125,7 +183,14 @@ internal fun BrinkBookmarksScreen(
             // An unchanged order keeps its array: a new one restarted the row previews, so every open drew the
             // rows as skeletons, then again with the same episodes.
             val shown = index
-            if (shown == null || shown.first !== sourceBookmarks || !shown.second.contentEquals(result)) index = sourceBookmarks to result
+            if (shown == null || shown.first !== sourceBookmarks || !shown.second.contentEquals(result)) {
+                // A new order comes with the previews of the rows it shows first. Without them an open after the
+                // app had been in the background went loading rows, skeleton rows, then bookmarks, and each step
+                // rebuilt every visible row while the page was sliding in. Edits reuse the previews on screen.
+                seedBookmarkPreviews(model, sourceBookmarks, result, catalogRevision, listState.firstVisibleItemIndex,
+                    pageSize, pages, previewMemory)
+                index = sourceBookmarks to result
+            }
             // Cache compact sort results without keeping another snapshot of the saved notes alive.
             if (result.size <= 10_000) BrinkPageMemory.remember(cacheKey,
                 BrinkBookmarkScrollIndex(request, WeakReference(sourceBookmarks), result, folderVersion))
@@ -135,19 +200,6 @@ internal fun BrinkBookmarksScreen(
             indexError = true
         }
     }
-
-    val bookmarks = index?.first.orEmpty()
-    val order = index?.second
-    val previewMemory = BrinkPageMemory.key("bookmark-previews:$showId")
-    val pages = remember(order, catalogRevision, cacheKey) {
-        mutableStateMapOf<Int, Map<String, Episode?>>().apply {
-            val saved = BrinkPageMemory.get<BrinkBookmarkPreviewPages>(previewMemory)
-            if (order != null && saved != null && saved.catalog == catalogRevision && saved.bookmarks.get() === bookmarks &&
-                saved.order.contentEquals(order)) putAll(saved.pages)
-        }
-    }
-    var previewError by remember(order, catalogRevision) { mutableStateOf(false) }
-    val pageSize = BrinkEpisodePaging.PAGE_SIZE
     LaunchedEffect(bookmarks, order, catalogRevision, cacheKey, retry, writable) {
         if (order == null || order.isEmpty() || !writable) return@LaunchedEffect
         snapshotFlow {
@@ -159,7 +211,8 @@ internal fun BrinkBookmarksScreen(
             (first / pageSize)..(through / pageSize)
         }.collectLatest { visible ->
             val retained = (visible.first - 1)..visible.last
-            pages.keys.toList().filterNot { it in retained }.forEach(pages::remove)
+            // Page 0 stays: it holds the header's artwork (a page of previews, no rich bodies).
+            pages.keys.toList().filterNot { it in retained || it == 0 }.forEach(pages::remove)
             previewError = false
             try {
                 for (page in visible) if (page !in pages) {
@@ -238,6 +291,26 @@ internal fun BrinkBookmarksScreen(
                     if (writable && (show == null || searchOpen)) {
                         BrinkCollectionSearch(query, stringResource(R.string.brink_search_bookmarks), focusSearch,
                             { focusSearch = false }) { query = it.take(500) }
+                    }
+                    // The same expressive header as Liked and Downloads, on the Bookmarks card's own cookie shape.
+                    // It waits for its artwork so it arrives with the rows instead of jumping in after them.
+                    if (show == null && writable && query.isBlank() && heroArtwork.isNotEmpty()) {
+                        val count = state.bookmarks.size
+                        BrinkCollectionHero(
+                            title = title,
+                            category = stringResource(R.string.brink_collection_saved_moments),
+                            summary = pluralStringResource(R.plurals.brink_shortcut_moments, count, count),
+                            artwork = heroArtwork,
+                            icon = BrinkLibraryCollection.Bookmarks.icon,
+                            playLabel = "",
+                            enabled = false,
+                            onPlay = null,
+                            onPlayLater = null,
+                            backdrop = BrinkLibraryCollection.Bookmarks.shape,
+                            // The lavender of the Bookmarks card in Library, so the shape reads behind the covers.
+                            backdropColor = brinkPastelPair(BrinkLibraryCollection.Bookmarks.accent).first,
+                            coverSide = 116.dp,
+                        )
                     }
                     if (show == null && writable) {
                         Row(verticalAlignment = Alignment.CenterVertically,
@@ -394,13 +467,32 @@ internal fun BrinkBookmarksScreen(
     )
     editing?.let { entry ->
         val bookmark = entry.bookmark
-        BrinkBookmarkNoteDialog(bookmark, entry.episode?.title, writable && bookmark in state.bookmarks,
-            onDismiss = { editing = null },
-            onSave = { note, excerpt -> model.editBookmark(bookmark, note, excerpt); editing = null })
+        val episode = entry.episode
+        val position = bookmarkPlaybackTimeMs(bookmark.positionMs)
+        BrinkBookmarkNotePage(bookmark, episode, writable && bookmark in state.bookmarks,
+            playbackAvailable = state.connected && writable && episode != null,
+            onSave = { note, excerpt -> model.editBookmark(bookmark, note, excerpt) },
+            onPlayClip = { if (episode != null) model.previewClip(episode, position, position + BRINK_BOOKMARK_CLIP_MS) },
+            onPlayInEpisode = {
+                if (episode != null) {
+                    activeBookmark = bookmark
+                    model.play(episode, position, source = BrinkAutoPlaySource.None)
+                    onPlay()
+                }
+            },
+            onShare = if (episode != null && BrinkBookmarkSharing.canShare(episode)) ({ model.shareBookmark(episode, bookmark) }) else null,
+            onMove = { moving = bookmark },
+            onDelete = { deleting = bookmark },
+            onDismiss = { editing = null })
     }
     deleting?.let { bookmark ->
         BrinkBookmarkDeleteDialog(bookmark, writable && bookmark in state.bookmarks,
-            onDismiss = { deleting = null }, onDelete = { model.removeBookmark(bookmark); deleting = null })
+            onDismiss = { deleting = null }, onDelete = {
+                model.removeBookmark(bookmark)
+                deleting = null
+                // Deleted from its own page: the page has nothing left to show.
+                if (editing?.bookmark == bookmark) editing = null
+            })
     }
 }
 
@@ -431,7 +523,8 @@ private fun BrinkLibraryBookmarkRow(
     val deleteLabel = stringResource(R.string.brink_ui_delete_e2d0a5)
     val moveLabel = stringResource(R.string.brink_bookmark_move_to_folder)
     val artworkUrl = episode?.let { brinkEpisodeArtwork(it, BrinkArtworkSurface.Lists) }.orEmpty()
-    val playFill = episode?.let { rememberEpisodePlayTint(it.artwork, artworkUrl, MaterialTheme.colorScheme.surface) }
+    val card = MaterialTheme.colorScheme.surfaceContainerLow
+    val playFill = episode?.let { rememberEpisodePlayTint(it.artwork, artworkUrl, card) }
         ?: MaterialTheme.colorScheme.primary
     val details: @Composable (Modifier) -> Unit = { width ->
         Row(
@@ -480,7 +573,8 @@ private fun BrinkLibraryBookmarkRow(
             }
         } else Text(time, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-    Box(modifier) {
+    // A card per moment, as Liked and Downloads show their episodes; the swipe actions stay inside its shape.
+    Surface(modifier, shape = MaterialTheme.shapes.extraLarge, color = card) { Box {
         BrinkEpisodeSwipe(
             enabled = writable,
             episodeId = bookmark.episodeId,
@@ -488,12 +582,13 @@ private fun BrinkLibraryBookmarkRow(
             leading = if (shareAvailable) listOf(BrinkSwipeAction(shareLabel, Icons.Default.Share, run = onShare)) else emptyList(),
             trailing = listOf(BrinkSwipeAction(deleteLabel, Icons.Default.DeleteOutline, run = onDelete),
                 BrinkSwipeAction(moveLabel, Icons.Default.Folder, run = onMove)),
+            containerColor = card,
         ) {
-            if (stackActions) Column(Modifier.padding(vertical = 6.dp)) {
+            if (stackActions) Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                 details(Modifier.fillMaxWidth())
                 Box(Modifier.align(Alignment.End)) { playback() }
-            } else Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
+            } else Row(Modifier.padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.small)) {
                 details(Modifier.weight(1f))
                 playback()
             }
@@ -509,6 +604,5 @@ private fun BrinkLibraryBookmarkRow(
                 onClick = { menu = false; onMove() })
             DropdownMenuItem(text = { Text(deleteLabel) }, onClick = { menu = false; onDelete() })
         }
-    }
-    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .35f))
+    } }
 }

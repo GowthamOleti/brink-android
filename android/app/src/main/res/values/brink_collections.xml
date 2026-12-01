@@ -31,6 +31,13 @@
     <string translatable="false" name="brink_search_liked">Search liked episodes</string>
     <string translatable="false" name="brink_collection_liked_episodes">Liked Episodes</string>
     <string translatable="false" name="brink_collection_favourites">YOUR FAVOURITES</string>
+    <string translatable="false" name="brink_collection_saved_moments">SAVED MOMENTS</string>
+    <string translatable="false" name="brink_bookmark_note_close">Close bookmark note</string>
+    <string translatable="false" name="brink_bookmark_note_unsaved">Save your changes?</string>
+    <string translatable="false" name="brink_bookmark_note_keep_editing">Keep editing</string>
+    <string translatable="false" name="brink_bookmark_note_discard">Discard</string>
+    <string translatable="false" name="brink_bookmark_note_play_clip">Play clip</string>
+    <string translatable="false" name="brink_bookmark_note_play_in_episode">Play in episode</string>
     <string translatable="false" name="brink_collection_offline">SAVED FOR OFFLINE</string>
     <string translatable="false" name="brink_collection_cleanup">Clean Up</string>
     <string translatable="false" name="brink_collection_ready_offline">Ready offline</string>
