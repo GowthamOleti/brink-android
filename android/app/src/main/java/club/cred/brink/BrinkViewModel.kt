@@ -131,6 +131,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     private var pendingBackup: BrinkPreparedBackup? = null
     private var pendingBackupOwner: (() -> Unit)? = null
     private var pendingIphoneBackup: BrinkIphoneLibraryBackup? = null
+    private var pendingIphoneImportReceipt: (() -> Unit)? = null
     private var iphonePreviewJob: Job? = null
     private var backupPreviewGeneration = 0L
     private val libraryJobs = mutableSetOf<Job>()
@@ -3109,6 +3110,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         pendingBackup = null
         pendingBackupOwner = null
         pendingIphoneBackup = null
+        pendingIphoneImportReceipt = null
         for (file in files) BrinkPersistenceExecutor.submit { file.close() }
     }
 
@@ -3121,12 +3123,12 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
     /**
      * [automatic]: an Apple sign-in asked for this library, so it is merged without the confirmation dialog. It
      * still asks while something plays (importing pauses playback) or while another restore is waiting to be
-     * confirmed. [onImported] runs once the library is merged or offered. A null from [prepare] skips quietly.
+     * confirmed. [recordImport] runs in the library transaction. A null from [prepare] skips quietly.
      */
     internal fun prepareIphoneBackup(
         checkOwner: (() -> Unit)? = null,
         automatic: Boolean = false,
-        onImported: () -> Unit = {},
+        recordImport: (() -> Unit)? = null,
         prepare: (Context, () -> Unit) -> BrinkIphoneLibraryBackup?,
     ) {
         if (iphonePreviewJob?.isCompleted == false || mutableState.value.restoring) return
@@ -3150,19 +3152,18 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                 if (BrinkAppleImportPolicy.withoutAsking(automatic, controller?.isPlaying, mutableState.value.pendingRestore != null)) {
                     prepared = null
                     try {
-                        restoreBackup(null, recovery = false, iphone = ready, checkOwner = checkOwner)
+                        restoreBackup(null, recovery = false, iphone = ready, checkOwner = checkOwner, recordImport = recordImport)
                     } finally {
                         withContext(Dispatchers.IO + NonCancellable) { ready.close() }
                     }
-                    onImported()
                     return@work
                 }
                 releaseBackupPreviews()
                 pendingIphoneBackup = ready
+                pendingIphoneImportReceipt = recordImport
                 pendingBackupOwner = checkOwner
                 mutableState.update { it.copy(pendingRestore = ready.preview) }
                 prepared = null
-                onImported()
             } finally {
                 withContext(Dispatchers.IO + NonCancellable) { prepared?.close() }
                 mutableState.update { it.copy(iphoneBackupPreparing = false) }
@@ -3219,14 +3220,16 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val document = pendingBackup
         val checkOwner = pendingBackupOwner
         val iphone = pendingIphoneBackup
+        val recordImport = pendingIphoneImportReceipt
         pendingBackup = null
         pendingBackupOwner = null
         pendingIphoneBackup = null
+        pendingIphoneImportReceipt = null
         ++backupPreviewGeneration
         mutableState.update { it.copy(pendingRestore = null) }
         work {
             try {
-                restoreBackup(document, recovery = preview.recovery, iphone = iphone, checkOwner = checkOwner)
+                restoreBackup(document, recovery = preview.recovery, iphone = iphone, checkOwner = checkOwner, recordImport = recordImport)
             } finally {
                 withContext(Dispatchers.IO + NonCancellable) {
                     document?.close()
@@ -3320,9 +3323,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         recovery: Boolean,
         iphone: BrinkIphoneLibraryBackup?,
         checkOwner: (() -> Unit)? = null,
+        recordImport: (() -> Unit)? = null,
     ) = BrinkDriveBackup.mutex.withLock {
         checkOwner?.invoke()
-        restoreBackupLocked(prepared, recovery, iphone, checkIphoneOwner = checkOwner)
+        restoreBackupLocked(prepared, recovery, iphone, checkIphoneOwner = checkOwner, recordIphoneImport = recordImport)
     }
 
     private suspend fun restoreBackupLocked(
@@ -3332,6 +3336,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         expectedRevision: Long? = null,
         onCommit: (() -> Unit)? = null,
         checkIphoneOwner: (() -> Unit)? = null,
+        recordIphoneImport: (() -> Unit)? = null,
         saveRecovery: Boolean = true,
     ) {
         bulkJob?.cancel()
@@ -3375,6 +3380,7 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
                             checkIphoneOwner?.invoke()
                             currentPosition?.let { (id, position) -> playbackStore.savePosition(id, position) }
                             iphone.merge(getApplication())
+                            recordIphoneImport?.invoke()
                             checkIphoneOwner?.invoke()
                         } else if (recovery) {
                             // recoverPreviousLibrary owns its transaction; the outer gate remains active.

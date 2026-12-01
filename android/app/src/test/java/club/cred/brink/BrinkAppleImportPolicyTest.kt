@@ -16,14 +16,6 @@ class BrinkAppleImportPolicyTest {
         }
     }
 
-    @Test fun eachLibraryIsImportedAutomaticallyOnce() {
-        val sha = "a".repeat(64)
-        assertTrue(BrinkAppleImportPolicy.skip(automatic = true, sha256 = sha) { sha })
-        assertFalse("a newer library from the iPhone", BrinkAppleImportPolicy.skip(true, sha) { "b".repeat(64) })
-        assertFalse("never imported here", BrinkAppleImportPolicy.skip(true, sha) { null })
-        assertFalse("Import from iPhone always reads it", BrinkAppleImportPolicy.skip(false, sha) { error("not read") })
-    }
-
     @Test fun theDialogStaysWhenImportingWouldInterruptSomething() {
         assertTrue(BrinkAppleImportPolicy.withoutAsking(automatic = true, playing = false, restoreWaiting = false))
         assertFalse("playing", BrinkAppleImportPolicy.withoutAsking(true, playing = true, restoreWaiting = false))

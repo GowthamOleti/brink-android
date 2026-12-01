@@ -47,11 +47,18 @@ internal data class BrinkAppleAccessState(
     val iphoneTransferAvailable: Boolean? = null,
     /** A sign-in just finished and the iPhone has sent a library: BrinkAppleImportAfterSignIn brings it in. */
     val importAfterSignIn: Boolean = false,
-)
+) {
+    val allowsPlayPurchase: Boolean
+        get() = !busy && !waitingForBrowser && active != true && (!signedIn || active == false)
+}
 
-internal class BrinkAppleAccessViewModel(application: Application) : AndroidViewModel(application) {
-    private val api = BrinkAppleAccessApi()
-    private val vault = BrinkAppleAccessVault(application)
+internal class BrinkAppleAccessViewModel(
+    application: Application,
+    private val api: BrinkAppleAccessApi,
+    private val vault: BrinkAppleAccessVault,
+) : AndroidViewModel(application) {
+    constructor(application: Application) : this(application, BrinkAppleAccessApi(), BrinkAppleAccessVault(application))
+
     private val mutableState = MutableStateFlow(BrinkAppleAccessState())
     val state = mutableState.asStateFlow()
     private var session: BrinkAppleSession? = null
@@ -121,6 +128,7 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
             expireSession()
             return@runRequest
         }
+        refreshAccess(current)
         val transfer = withContext(Dispatchers.IO) {
             try { api.hasIphoneTransfer(current) }
             catch (_: IOException) { null }
@@ -129,8 +137,19 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
         signedInJustNow = keepWaiting
         mutableState.value = mutableState.value.copy(iphoneTransferAvailable = transfer,
             importAfterSignIn = mutableState.value.importAfterSignIn || importNow)
-        val active = withContext(Dispatchers.IO) { api.access(current) }
-        mutableState.value = mutableState.value.copy(active = active, message = null)
+    }
+
+    private suspend fun refreshAccess(current: BrinkAppleSession) {
+        try {
+            val active = withContext(Dispatchers.IO) { api.access(current) }
+            mutableState.value = mutableState.value.copy(active = active, message = null)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            if (failure is BrinkAppleAccessFailure && failure.status == 401) throw failure
+            val confirmedActive = mutableState.value.active?.takeIf { it }
+            mutableState.value = mutableState.value.copy(active = confirmedActive, message = R.string.brink_apple_access_unavailable)
+        }
     }
 
     fun previewIphoneTransfer(model: BrinkViewModel) = readIphoneTransfer(model, automatic = false)
@@ -148,17 +167,22 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     private fun readIphoneTransfer(model: BrinkViewModel, automatic: Boolean) {
         val current = session ?: return
         val generation = sessionGeneration.get()
-        val sessionChanged = getApplication<Application>().getString(R.string.brink_apple_sign_in_expired)
+        val context = getApplication<Application>()
+        val sessionChanged = context.getString(R.string.brink_apple_sign_in_expired)
         val checkOwner = {
             check(generation == sessionGeneration.get() && current.expiresAt > Instant.now()) { sessionChanged }
         }
         var digest: String? = null
-        val markImported = { digest?.let { sha -> viewModelScope.launch(Dispatchers.IO) { runCatching { vault.saveImportedTransfer(sha) } } } }
-        model.prepareIphoneBackup(checkOwner, automatic, onImported = { markImported() }) { context, checkActive ->
+        model.prepareIphoneBackup(checkOwner, automatic, recordImport = {
+            digest?.let { BrinkAppleImportPolicy.recordImport(context, it) }
+        }) { context, checkActive ->
             api.readIphoneTransfer(current,
                 context.getString(R.string.brink_iphone_transfer_missing),
                 context.getString(R.string.brink_iphone_transfer_unavailable),
-                skip = { sha -> digest = sha; BrinkAppleImportPolicy.skip(automatic, sha) { vault.importedTransfer() } }) { input ->
+                skip = { sha ->
+                    digest = sha
+                    vault.shouldSkipTransfer(automatic, sha)
+                }) { input ->
                 BrinkIphoneLibraryBackup.prepare(context, input, checkActive)
             }
         }
@@ -176,9 +200,10 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     }
 
     private suspend fun expireSession() {
+        if (pending != null) clearAttempt()
         clearSession()
-        mutableState.value = mutableState.value.copy(signedIn = false, active = null,
-            iphoneTransferAvailable = null, message = R.string.brink_apple_sign_in_expired)
+        mutableState.value = mutableState.value.copy(signedIn = false, active = null, waitingForBrowser = false,
+            iphoneTransferAvailable = null, importAfterSignIn = false, message = R.string.brink_apple_sign_in_expired)
     }
 
     private suspend fun googleSession(): BrinkGoogleSyncSession? = withContext(Dispatchers.IO) {
@@ -311,7 +336,7 @@ internal class BrinkAppleAccessViewModel(application: Application) : AndroidView
     }
 }
 
-private data class BrinkAppleSignIn(val id: String, val verifier: String, val expiresAt: Long) {
+internal data class BrinkAppleSignIn(val id: String, val verifier: String, val expiresAt: Long) {
     fun encode() = JSONObject().put("id", id).put("verifier", verifier).put("expiresAt", expiresAt)
 
     companion object {
@@ -319,7 +344,7 @@ private data class BrinkAppleSignIn(val id: String, val verifier: String, val ex
             value.getString("verifier"), value.getLong("expiresAt"))
     }
 }
-private data class BrinkAppleSession(val accessToken: String, val expiresAt: Instant) {
+internal data class BrinkAppleSession(val accessToken: String, val expiresAt: Instant) {
     fun encode() = JSONObject().put("accessToken", accessToken).put("expiresAt", expiresAt.toString())
 
     companion object {
@@ -331,10 +356,9 @@ private data class BrinkAppleSession(val accessToken: String, val expiresAt: Ins
     }
 }
 
-private class BrinkAppleAccessFailure(val status: Int) : Exception()
+internal class BrinkAppleAccessFailure(val status: Int) : Exception()
 
-private class BrinkAppleAccessApi {
-    private val origin = "https://brink-sync.oletigowtham8803.workers.dev"
+internal class BrinkAppleAccessApi(private val origin: String = "https://brink-sync.oletigowtham8803.workers.dev") {
     private val transferPath = "/v1/apple-library/transfer"
 
     fun hasIphoneTransfer(session: BrinkAppleSession): Boolean? {
@@ -444,12 +468,11 @@ private class BrinkAppleAccessApi {
     }
 }
 
-private class BrinkAppleAccessVault(context: Context) {
+internal class BrinkAppleAccessVault(private val context: Context, private val key: () -> SecretKey = ::brinkAppleVaultKey) {
     private val session = AtomicFile(File(context.noBackupFilesDir, "brink-apple-session"))
     private val attempt = AtomicFile(File(context.noBackupFilesDir, "brink-apple-sign-in"))
-    /** SHA-256 of the last iPhone library brought in here. Not a secret, and kept when signing out. */
+    /** Older installs stored the last imported SHA-256 here. */
     private val importedTransfer = AtomicFile(File(context.noBackupFilesDir, "brink-iphone-transfer-imported"))
-    private val alias = "brink-apple-session"
 
     fun read() = read(session, BrinkAppleSession::decode)
     fun readAttempt() = read(attempt, BrinkAppleSignIn::decode)
@@ -457,18 +480,10 @@ private class BrinkAppleAccessVault(context: Context) {
     fun saveAttempt(value: BrinkAppleSignIn) = save(attempt, value.encode())
     fun clear() = session.delete()
     fun clearAttempt() = attempt.delete()
-    fun importedTransfer(): String? = runCatching { String(importedTransfer.readFully(), Charsets.UTF_8) }.getOrNull()
-    fun saveImportedTransfer(sha256: String) {
-        val stream = importedTransfer.startWrite()
-        try {
-            stream.write(sha256.toByteArray(Charsets.UTF_8))
-            importedTransfer.finishWrite(stream)
-        } catch (failure: Exception) {
-            importedTransfer.failWrite(stream)
-            throw failure
-        }
-    }
+    fun shouldSkipTransfer(automatic: Boolean, sha256: String): Boolean = automatic &&
+        (BrinkAppleImportPolicy.wasImported(context, sha256) || sha256 == legacyImportedTransfer())
 
+    private fun legacyImportedTransfer(): String? = runCatching { String(importedTransfer.readFully(), Charsets.UTF_8) }.getOrNull()
     private fun <T> read(file: AtomicFile, decode: (JSONObject) -> T): T? {
         if (!file.baseFile.exists()) return null
         return try {
@@ -496,17 +511,18 @@ private class BrinkAppleAccessVault(context: Context) {
             throw failure
         }
     }
+}
 
-    private fun key(): SecretKey {
-        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
-        (store.getKey(alias, null) as? SecretKey)?.let { return it }
-        return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").run {
-            init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
-                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                .build())
-            generateKey()
-        }
+private fun brinkAppleVaultKey(): SecretKey {
+    val alias = "brink-apple-session"
+    val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+    (store.getKey(alias, null) as? SecretKey)?.let { return it }
+    return KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore").run {
+        init(KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+            .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+            .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+            .build())
+        generateKey()
     }
 }
 
@@ -516,8 +532,10 @@ internal object BrinkAppleImportPolicy {
     fun afterTransferCheck(signedInJustNow: Boolean, transfer: Boolean?): Pair<Boolean, Boolean> =
         (signedInJustNow && transfer == true) to (signedInJustNow && transfer == null)
 
-    /** A library is brought in automatically once; Import from iPhone always reads it again. */
-    fun skip(automatic: Boolean, sha256: String, imported: () -> String?): Boolean = automatic && sha256 == imported()
+    fun wasImported(context: Context, sha256: String): Boolean = BrinkStorage.read(context, "apple-transfer-import/$sha256") != null
+
+    /** Called within the same transaction as the library merge. */
+    fun recordImport(context: Context, sha256: String) = BrinkStorage.write(context, "apple-transfer-import/$sha256", "1")
 
     /** Merged without the dialog only while nothing plays (importing pauses it) and no other restore waits. */
     fun withoutAsking(automatic: Boolean, playing: Boolean?, restoreWaiting: Boolean): Boolean =

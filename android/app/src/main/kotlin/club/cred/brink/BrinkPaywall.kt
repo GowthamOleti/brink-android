@@ -63,11 +63,10 @@ private fun BrinkPaywall(onClose: () -> Unit, openAppleAccess: () -> Unit) {
             BrinkPaywallCheckout(
                 disclosure = stringResource(selected.disclosure, price),
                 busy = play.checkout,
-                enabled = play.canPurchase && !appleAccess.busy && !appleAccess.waitingForBrowser &&
-                    (!appleAccess.signedIn || appleAccess.active != null),
+                enabled = play.canPurchase && appleAccess.allowsPlayPurchase,
                 onClick = {
                     feedback(BrinkHaptic.Press)
-                    billing.purchase(activity, selected) { visible && apple.state.value.active != true }
+                    billing.purchase(activity, selected) { visible && apple.state.value.allowsPlayPurchase }
                 }
             )
         }

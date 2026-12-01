@@ -12,6 +12,7 @@ import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -31,6 +32,7 @@ class BrinkIphoneLibraryBackupTest {
         context = RuntimeEnvironment.getApplication()
         BrinkStorage.closeForTests()
         context.deleteDatabase("brink-library.db")
+        BrinkCatalogStore.save(context, emptyList())
     }
 
     @After fun tearDown() { BrinkStorage.closeForTests() }
@@ -111,6 +113,61 @@ class BrinkIphoneLibraryBackupTest {
         }
     }
 
+    @Test fun importReceiptsCommitWithLibraryAndSurviveLaterTransfers() {
+        val first = "a".repeat(64)
+        val second = "b".repeat(64)
+        BrinkIphoneLibraryBackup.prepare(context, backup().inputStream()) {}.use { staged ->
+            assertFalse(BrinkAppleImportPolicy.wasImported(context, first))
+            assertThrows(IllegalStateException::class.java) {
+                BrinkStorage.transaction(context) {
+                    staged.merge(context)
+                    BrinkAppleImportPolicy.recordImport(context, first)
+                    error("Apple account changed before commit")
+                }
+            }
+        }
+        assertTrue(BrinkCatalogStore.showIds(context).isEmpty())
+        assertFalse(BrinkAppleImportPolicy.wasImported(context, first))
+        for (digest in listOf(first, second)) {
+            BrinkIphoneLibraryBackup.prepare(context, backup().inputStream()) {}.use { staged ->
+                BrinkStorage.transaction(context) {
+                    staged.merge(context)
+                    BrinkAppleImportPolicy.recordImport(context, digest)
+                }
+            }
+        }
+        BrinkStorage.closeForTests()
+        assertTrue(BrinkAppleImportPolicy.wasImported(context, first))
+        assertTrue(BrinkAppleImportPolicy.wasImported(context, second))
+        assertFalse(BrinkAppleImportPolicy.wasImported(context, "c".repeat(64)))
+        assertEquals(1, BrinkCatalogStore.showIds(context).size)
+    }
+
+    @Test fun importsThousandsOfEpisodeReferencesIncrementallyAndStopsWhenCancelled() {
+        val count = 4_096
+        val library = JSONObject().put("schemaVersion", 1).put("podcasts", JSONArray()).put("upNext", JSONArray().apply {
+            repeat(count) { i -> put(episode("Episode $i", "https://example.invalid/$i.mp3")) }
+        })
+        val bytes = iphoneBackupFixture(library)
+        var checks = 0
+        assertThrows(IllegalStateException::class.java) {
+            BrinkIphoneLibraryBackup.prepare(context, bytes.inputStream()) {
+                if (++checks == 300) error("Transfer cancelled")
+            }
+        }
+        assertFalse(context.cacheDir.listFiles().orEmpty().any { it.name.startsWith("brink-iphone-backup-") })
+        assertTrue(BrinkCatalogStore.showIds(context).isEmpty())
+        BrinkIphoneLibraryBackup.prepare(context, bytes.inputStream()) {}.use { staged ->
+            assertEquals(count, staged.preview.episodes)
+            BrinkStorage.transaction(context) { staged.merge(context) }
+        }
+        val queue = BrinkPlaybackStore(context).snapshot().queue
+        assertEquals(count, queue.size)
+        assertEquals(count, queue.toSet().size)
+        assertEquals("Episode 0", BrinkCatalogStore.episode(context, queue.first())?.title)
+        assertEquals("Episode ${count - 1}", BrinkCatalogStore.episode(context, queue.last())?.title)
+    }
+
     private fun backup(): ByteArray {
         val original = episode("Original", audio.replaceFirst("https://", "http://"))
         val incoming = episode("New episode", "https://example.invalid/new.mp3")
@@ -133,16 +190,20 @@ class BrinkIphoneLibraryBackupTest {
             .put("preferences", JSONObject().put("playbackRate", 1.5).put("skipBackSeconds", 20))
             .put("podcasts", JSONArray().put(JSONObject().put("name", "From iPhone").put("artistName", "Publisher")
                 .put("feedURL", feed).put("artworkURL", "").put("genres", JSONArray().put("News"))))
-        val raw = JSONObject().put("schemaVersion", 1).put("generatedAt", 800_000_000).put("library", library)
-        val output = ByteArrayOutputStream().apply { write("BRKB".toByteArray()) }
-        val deflater = Deflater(Deflater.DEFAULT_COMPRESSION, true)
-        try {
-            DeflaterOutputStream(output, deflater).use { it.write(raw.toString().toByteArray()) }
-        } finally { deflater.end() }
-        return output.toByteArray()
+        return iphoneBackupFixture(library)
     }
 
     private fun episode(title: String, url: String): JSONObject = JSONObject()
         .put("title", title).put("audioURL", url).put("feedURL", feed).put("duration", 120)
         .put("podcastTitle", "From iPhone").put("episodeDescription", "Description")
+}
+
+internal fun iphoneBackupFixture(library: JSONObject): ByteArray {
+    val raw = JSONObject().put("schemaVersion", 1).put("generatedAt", 800_000_000).put("library", library)
+    val output = ByteArrayOutputStream().apply { write("BRKB".toByteArray()) }
+    val deflater = Deflater(Deflater.DEFAULT_COMPRESSION, true)
+    try {
+        DeflaterOutputStream(output, deflater).use { it.write(raw.toString().toByteArray()) }
+    } finally { deflater.end() }
+    return output.toByteArray()
 }

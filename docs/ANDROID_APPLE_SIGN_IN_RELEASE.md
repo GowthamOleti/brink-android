@@ -1,8 +1,10 @@
 # Android Sign in with Apple: release acceptance
 
-On iPhone, **Profile → Move to Android** prepares a seven-day library copy and
-checks the current App Store purchase. On Android, the same Apple Account
-checks Brink+ access and opens an additive library preview. This one-time
+On iPhone, open **Profile → App Settings → Import & Export → Move to Android**,
+choose **Send to Android**, and continue with Apple. Brink prepares a seven-day
+library copy and checks for an eligible App Store purchase. On Android, the same Apple Account
+checks Brink+ access and merges an available library additively after sign-in.
+When playback is active, Brink asks before applying the import. This one-time
 handoff uses only the Apple account. The optional two-way linked library uses
 the existing Google and Apple account link.
 
@@ -16,8 +18,36 @@ readiness checks passed. A real Apple sign-in returned to Brink, issued a
 session accepted by `/v1/session`, rejected a second redemption of the same
 attempt, and rejected the test session after revocation. Release-signed Android
 device acceptance remains pending.
-The App Store lookup key is needed for purchases that were never linked to
-Brink.
+The App Store lookup credentials are used on iPhone to link a purchase that
+has never been associated with the Brink account.
+
+## November 29 verification
+
+- All 24 targeted Android host tests passed. They covered browser sign-in
+  across restart, sign-out and account switching, cancellation during sign-in,
+  expired sessions, library import independent of entitlement lookup, and Play
+  checkout gating. They exercised checksum failure, truncation, a 4,096-episode
+  import, transaction rollback and retry, and compatibility with existing
+  import receipts.
+- All 111 Sync Worker tests passed. They exercised the native and Android
+  sign-in routes with fixture identities, delivered the iPhone library only to
+  the matching Apple account, and checked App Store lifetime, subscription,
+  grace period, expiry, refund, sandbox, and cross-account ownership cases.
+  App Store API responses in these host tests were fixtures.
+- Production `/health` and `/ready` returned 200. The entitlement and library
+  endpoints both returned 401 without a session. The private transfer bucket
+  has seven-day expiry for `apple-library/`. The required D1 tables and the App
+  Store lookup secret bindings are present. A real App Store lookup and
+  notification delivery remain to be verified.
+- The `com.brinkpod.app` 0.1.1 (2) bundle passed R8 and release lint using a
+  one-off 5 GiB Gradle heap. Its upload certificate matches the version 1 internal
+  bundle. Simulator, UI, and physical-device checks remain pending.
+- The Worker deployed with a dedicated `ANDROID_SIGN_IN_LIMITER` namespace.
+  Production readiness, authenticated-route protection, Apple authorization
+  URL creation, and pending completion passed after deployment. Android uses
+  the legacy browser callback. Requiring a browser completion code needs the
+  Android App Link client and verification on the Play-signed build.
+  [Cloudflare rate-limit namespace settings](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/).
 
 ## Release checklist
 
@@ -42,14 +72,14 @@ Brink.
    flow, return, see the signed-in state, restart and see it restored. Verify
    cancellation, offline recovery, expiry, background/foreground return,
    local sign-out, and no token or verifier in browser URLs or app logs.
-4. With the same test identity on iPhone and Android, prove Apple returns the
-   same account to the Brink backend without using email as identity. Test the
-   private-relay path, a user without a purchase, and a verified production
-   purchase. Include an older unlinked purchase, an already-linked purchase and
-   an expired or refunded purchase. Confirm the same Apple credentials can
-   preview and import a prepared library without Google, and test import
-   cancellation, re-import, expiry, account switching, and a large library on
-   an entry-level Android phone. Verify the optional two-way link separately.
+4. On a physical iPhone and a Play-signed internal Android install, test the
+   same Apple Account with Hide My Email and a second Apple Account without a
+   purchase. Verify a real already-linked production purchase and a legacy
+   purchase first restored and linked from iPhone. Check expiry or refund
+   propagation, and verify that the entitled user cannot start Play checkout.
+   Confirm the transfer imports without Google. Cover existing Android data,
+   cancel and retry, sign-out and account switch, and a large transfer on an
+   entry-level phone. Verify the optional two-way link separately.
 5. Finish the in-app and public account-deletion paths and verify that data
    deletion, sign-out, and unlinking are clearly distinct. Do not publish a
    build marketing working Apple sign-in until the tests above pass.
