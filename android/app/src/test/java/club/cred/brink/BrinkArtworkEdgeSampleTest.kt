@@ -1,6 +1,7 @@
 package club.cred.brink
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -22,7 +23,8 @@ class BrinkArtworkEdgeSampleTest {
         val edges = BrinkArtworkEdgeSample.sample(source, width, height, percent = 5)
         assertEquals(Color(red), edges.top)
         assertEquals(Color(blue), edges.bottom)
-        assertNotEquals(edges.bottom, BrinkArtworkEdgeSample.playerAmbient(source))
+        val swatch = requireNotNull(BrinkArtworkTones.sample(source, width, height, width.toFloat() / height))
+        assertEquals(green, swatch.playerAmbient?.toArgb())
     }
 
     @Test fun playerKeepsLongerLowerBandAndIgnoresBlankMarginsForAmbient() {
@@ -39,10 +41,8 @@ class BrinkArtworkEdgeSampleTest {
         }
         assertEquals(Color(blue), BrinkArtworkEdgeSample.sample(pixels, width, height, 5).bottom)
         assertEquals(Color(green), BrinkArtworkEdgeSample.sample(pixels, width, height, 10).bottom)
-        val ambient = requireNotNull(BrinkArtworkEdgeSample.playerAmbient(pixels))
-        assertTrue(ambient.red > ambient.green && ambient.red > ambient.blue)
-        assertTrue(ambient.red > Color(red).red)
-        assertNull(BrinkArtworkEdgeSample.playerAmbient(intArrayOf(0, 0xFFFFFFFF.toInt(), 0xFF101010.toInt())))
+        val swatch = requireNotNull(BrinkArtworkTones.sample(pixels, width, height, width.toFloat() / height))
+        assertEquals(red, swatch.playerAmbient?.toArgb())
     }
 
     @Test fun darkTitleShadowOnlyYieldsToMatchingVividCorners() {

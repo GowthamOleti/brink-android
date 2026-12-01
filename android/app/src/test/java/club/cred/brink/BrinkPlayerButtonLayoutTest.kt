@@ -78,7 +78,7 @@ class BrinkPlayerButtonLayoutTest {
         assertEquals(Color.Black, pills.ink)
     }
 
-    @Test fun playerCanvasFollowsTheBottomEdgeAndKeepsThePreviousPlayColor() {
+    @Test fun playerCanvasFollowsTheBottomEdgeAndPlayUsesTheArtworkAccent() {
         val darkBlue = Color(0xFF02172B)
         val lightBlue = Color(0xFFBAD8F1)
         val ambient = Color(0xFF72A44F)
@@ -86,9 +86,13 @@ class BrinkPlayerButtonLayoutTest {
             dominant = Color.Yellow, playerEdges = BrinkArtworkEdgeSample.Edges(lightBlue, darkBlue), playerAmbient = ambient)
         assertEquals(darkBlue, brinkPlayerBottomColor(swatch))
         assertEquals(Color.Yellow, brinkPlayerBottomColor(swatch.copy(playerEdges = null)))
-        assertEquals(ambient, brinkPlayerPlayColor(swatch))
-        assertEquals(BrinkArtworkTones.actionFill(ambient, ambient), brinkPlayerPlayColor(swatch.copy(playerEdges = null)))
-        assertEquals(Color.White, brinkPlayerPlayColor(BrinkArtworkTones.neutral))
+        val playFill = brinkPlayerPlayColor(swatch)
+        assertTrue(playFill.green > playFill.red && playFill.green > playFill.blue)
+        assertTrue(BrinkArtworkTones.contrast(darkBlue, playFill) >= 3f)
+        assertTrue(BrinkArtworkTones.contrast(Color.Yellow, brinkPlayerPlayColor(swatch.copy(playerEdges = null))) >= 3f)
+        val neutralFill = brinkPlayerPlayColor(BrinkArtworkTones.neutral)
+        assertEquals(neutralFill.red, neutralFill.blue, .001f)
+        assertTrue(BrinkArtworkTones.contrast(BrinkArtworkTones.neutral.background, neutralFill) >= 3f)
         val secondary = brinkPlayerButtonPalette(darkBlue)
         assertTrue(secondary.fill.blue > secondary.fill.red)
         assertTrue(secondary.fill.luminance() in .07f.. .18f)

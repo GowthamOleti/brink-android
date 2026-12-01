@@ -264,11 +264,7 @@ private fun BrinkChartArtwork(
 @Composable
 private fun BrinkChartRank(row: BrinkRankedShow, rank: String, modifier: Modifier) {
     val swatch = rememberCoverSwatch(row.show.artwork, row.show.artworkUrl)
-    val pastel = remember(swatch) {
-        swatch?.let {
-            BrinkArtworkTones.swatch(BrinkArtworkTones.dominantBackground(it), listOf(it.background)).background
-        }?.takeUnless { it == BrinkArtworkTones.neutral.background }
-    }
+    val pastel = swatch?.background?.takeUnless { it == BrinkArtworkTones.neutral.background }
     val fill = pastel ?: MaterialTheme.colorScheme.surfaceContainerHigh
     val polygon = remember(row.rank) { chartRankShape(row.rank) }
     val density = LocalDensity.current

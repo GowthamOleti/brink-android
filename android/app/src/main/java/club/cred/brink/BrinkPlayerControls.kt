@@ -60,7 +60,7 @@ internal fun brinkPlayerTransportFill(picked: Color): Color {
         val lift = lifted - value
         return Color(picked.red + lift, picked.green + lift, picked.blue + lift, picked.alpha)
     }
-    val saturation = (chroma / value + .06f).coerceAtMost(1f)
+    val saturation = chroma / value
     return Color.hsv(BrinkArtworkTones.hue(picked), saturation, lifted, picked.alpha)
 }
 
@@ -72,8 +72,8 @@ internal fun brinkPlayerButtonPalette(surface: Color): BrinkPlayerButtonPalette 
     val brightest = maxOf(surface.red, surface.green, surface.blue)
     val darkest = minOf(surface.red, surface.green, surface.blue)
     val chroma = brightest - darkest
-    val saturation = if (chroma < .04f) 0f
-        else (chroma / (1f - abs(brightest + darkest - 1f)) * 1.12f).coerceAtMost(.88f)
+    val saturation = if (chroma < .07f) 0f
+        else minOf(chroma / (1f - abs(brightest + darkest - 1f)) * 1.12f, chroma * 3f, .88f)
     val hue = BrinkArtworkTones.hue(surface)
     val luminance = surface.luminance()
     if (luminance < .12f) {
@@ -201,7 +201,7 @@ internal fun BrinkPlayerControls(state: BrinkState, model: BrinkViewModel, tones
     var effectsShowId by rememberSaveable { mutableStateOf<String?>(null) }
     var effectsShowTitle by rememberSaveable { mutableStateOf<String?>(null) }
     val secondaryColors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = tones.fill, contentColor = tones.ink)
-    val playFill = brinkPlayerTransportFill(playColor)
+    val playFill = playColor
     val playInk = brinkPlayerPlayInk(playFill)
     val sizing = brinkTransportSizing(compact)
     val labelFor: (BrinkPlayerButton) -> String = { button ->

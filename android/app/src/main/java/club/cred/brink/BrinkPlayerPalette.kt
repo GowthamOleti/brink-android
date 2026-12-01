@@ -34,11 +34,8 @@ internal fun rememberEdgeArtworkTheme(resource: Int, artworkUrl: String, fallbac
     val held = remember(holdKey) { arrayOfNulls<BrinkArtworkSwatch>(1) }
     if (holdKey != null && fresh != null) held[0] = fresh
     val sample = fresh ?: held[0]?.takeIf { holdKey != null }
-    val ambient = if (player && fallbackUrl.isNotBlank() && artworkUrl != fallbackUrl) key(resource, fallbackUrl) {
-        rememberArtworkSample(resource, fallbackUrl, "", cacheOnly = true)?.playerAmbient
-    } else sample?.playerAmbient
-    return remember(sample, player, ambient) {
-        val swatch = (sample ?: BrinkArtworkTones.neutral).copy(playerAmbient = ambient)
+    return remember(sample, player) {
+        val swatch = sample ?: BrinkArtworkTones.neutral
         val colors = artworkColorScheme(swatch, if (player) ArtworkSurface.Player else ArtworkSurface.ShowEdges)
         val edges = if (player) swatch.playerEdges else swatch.showEdges
         val top = edges?.top ?: colors.background
@@ -213,45 +210,12 @@ private fun sampleArtworkBitmap(bitmap: Bitmap): BrinkArtworkSwatch? {
     val pixels = IntArray(width * height)
     val thumbnail = Bitmap.createScaledBitmap(bitmap, width, height, false)
     thumbnail.getPixels(pixels, 0, width, 0, 0, width, height)
-    val buckets = mutableMapOf<Int, Int>()
-    val allBuckets = mutableMapOf<Int, Int>()
-    fun bucket(red: Int, green: Int, blue: Int) = ((red shr 4) shl 8) or ((green shr 4) shl 4) or (blue shr 4)
-    for (pixel in pixels) {
-        if (android.graphics.Color.alpha(pixel) < 200) continue
-        val red = android.graphics.Color.red(pixel)
-        val green = android.graphics.Color.green(pixel)
-        val blue = android.graphics.Color.blue(pixel)
-        val key = bucket(red, green, blue)
-        allBuckets[key] = (allBuckets[key] ?: 0) + 1
-        // Prefer actual cover color over white margins and black typography.
-        val brightness = maxOf(red, green, blue)
-        if (brightness < 30 || minOf(red, green, blue) > 235) continue
-        buckets[key] = (buckets[key] ?: 0) + 1
-    }
-    fun swatchColor(key: Int) = Color(((key shr 8) and 15) * 17, ((key shr 4) and 15) * 17, (key and 15) * 17)
-    val minimumCount = maxOf(4, allBuckets.values.sum() / 512)
-    val candidates = buckets.filterValues { it >= minimumCount }.ifEmpty { buckets }.ifEmpty { allBuckets }
-    val ranked = candidates.entries.sortedByDescending { it.value }.map { swatchColor(it.key) }
-    // Keep the most common cover color alongside the swatch's color family.
-    val dominantKey = allBuckets.maxByOrNull { it.value }?.key ?: return null
-    val dominantPixel = pixels.firstOrNull { pixel -> android.graphics.Color.alpha(pixel) >= 200 &&
-        bucket(android.graphics.Color.red(pixel), android.graphics.Color.green(pixel), android.graphics.Color.blue(pixel)) == dominantKey }
-    val dominantColor = dominantPixel?.let { Color(it).copy(alpha = 1f) }
-    val base = (ranked.firstOrNull()?.let { background -> BrinkArtworkTones.swatch(background, ranked.drop(1)) }
-        ?: BrinkArtworkTones.neutral).copy(
-            dominant = dominantColor,
-            aspectRatio = bitmap.width.toFloat() / bitmap.height,
-        )
-    return base.copy(showEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 5),
-        playerEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 10),
-        playerAmbient = BrinkArtworkEdgeSample.playerAmbient(pixels))
+    return BrinkArtworkTones.sample(pixels, width, height, bitmap.width.toFloat() / bitmap.height)
 }
 
-/** Match the original Play/Pause palette, including the artwork-edge contrast adjustment. */
 internal fun brinkPlayerPlayColor(swatch: BrinkArtworkSwatch): Color {
-    val ambient = swatch.playerAmbient
-    val originalSurface = swatch.playerEdges?.bottom ?: ambient ?: Color.Black
-    return BrinkArtworkTones.actionFill(originalSurface, ambient ?: Color.White)
+    val fill = swatch.playerAmbient?.let(::brinkPlayerTransportFill) ?: Color.White
+    return BrinkArtworkTones.actionFill(brinkPlayerBottomColor(swatch), fill)
 }
 
 internal fun brinkPlayerBottomColor(swatch: BrinkArtworkSwatch): Color =
@@ -273,7 +237,7 @@ private fun artworkColorScheme(swatch: BrinkArtworkSwatch, surface: ArtworkSurfa
         val accent = if (isPlayer) brinkPlayerContrastAccent(swatch.accent, swatch.background, swatch.playerEdges?.bottom ?: swatch.playerAmbient)
             else BrinkArtworkTones.actionFill(background, swatch.accent)
         val container = if (isPlayer) brinkPlayerButtonPalette(background).fill
-            else BrinkArtworkTones.controlContainer(swatch.background, accent)
+            else BrinkArtworkTones.controlContainer(swatch.background)
         val controlInk = BrinkArtworkTones.ink(container)
         val ink = BrinkArtworkTones.ink(background)
         val stroke = if (surface == ArtworkSurface.Pastel) swatch.stroke else ink

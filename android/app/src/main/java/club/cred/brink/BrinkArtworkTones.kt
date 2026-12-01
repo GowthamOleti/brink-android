@@ -10,6 +10,7 @@ internal data class BrinkArtworkSwatch(val background: Color, val accent: Color,
 
 /** Resolve one artwork family once at image sampling time, not on animation frames. */
 internal object BrinkArtworkTones {
+    private const val HUE_BUCKETS = 24
     val neutral = BrinkArtworkSwatch(Color(0xFFF1F1F1), Color(0xFF7B7B7B), Color(0xFF4A4A4A))
     /** Loading cards on a dark canvas. */
     val neutralDark = BrinkArtworkSwatch(Color(0xFF262626), Color(0xFFBDBDBD), Color(0xFF8A8A8A))
@@ -34,30 +35,81 @@ internal object BrinkArtworkTones {
         return ((sector * 60f) + 360f) % 360f
     }
 
-    fun swatch(background: Color, secondary: List<Color>): BrinkArtworkSwatch {
-        // Preserve a real dominant hue, but don't let neutral typography suppress a coloured cover.
-        val familyColor = if (chroma(background) >= .04f) background
-            else secondary.firstOrNull { chroma(it) >= .08f } ?: return neutral.copy(source = background)
+    fun sample(pixels: IntArray, width: Int, height: Int, aspectRatio: Float): BrinkArtworkSwatch? {
+        val colors = mutableMapOf<Int, Int>()
+        val hues = IntArray(HUE_BUCKETS * 4)
+        var visible = 0
+        for (pixel in pixels) {
+            if (pixel ushr 24 < 200) continue
+            visible++
+            val key = colorBucket(pixel)
+            colors[key] = (colors[key] ?: 0) + 1
+            val red = pixel ushr 16 and 255
+            val green = pixel ushr 8 and 255
+            val blue = pixel and 255
+            val highest = maxOf(red, green, blue)
+            if (highest < 30 || highest - minOf(red, green, blue) < 18) continue
+            val bin = (hue(Color(pixel)) * (HUE_BUCKETS / 360f)).toInt().coerceAtMost(HUE_BUCKETS - 1) * 4
+            hues[bin]++
+            hues[bin + 1] += red
+            hues[bin + 2] += green
+            hues[bin + 3] += blue
+        }
+        val dominantKey = colors.maxByOrNull { it.value }?.key ?: return null
+        val dominant = Color(pixels.first { it ushr 24 >= 200 && colorBucket(it) == dominantKey }).copy(alpha = 1f)
+        return swatch(dominant, accentFamily(hues, visible)).copy(
+            showEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 5),
+            playerEdges = BrinkArtworkEdgeSample.sample(pixels, width, height, percent = 10),
+            dominant = dominant,
+            aspectRatio = aspectRatio,
+        )
+    }
+
+    private fun colorBucket(pixel: Int): Int =
+        ((pixel ushr 12) and 0xf00) or ((pixel ushr 8) and 0xf0) or ((pixel ushr 4) and 0xf)
+
+    private fun accentFamily(hues: IntArray, visible: Int): Color? {
+        // Nearby shades vote together. A hue needs at least a tenth of the visible cover.
+        var bestBin = 0
+        var bestCount = 0
+        for (bin in hues.indices step 4) {
+            val left = (bin - 4).mod(hues.size)
+            val right = (bin + 4).mod(hues.size)
+            val count = hues[left] + hues[bin] + hues[right]
+            if (count > bestCount) {
+                bestBin = bin
+                bestCount = count
+            }
+        }
+        if (bestCount * 10 < visible) return null
+        val left = (bestBin - 4).mod(hues.size)
+        val right = (bestBin + 4).mod(hues.size)
+        fun average(channel: Int) = (hues[left + channel] + hues[bestBin + channel] + hues[right + channel]) / (255f * bestCount)
+        return Color(average(1), average(2), average(3))
+    }
+
+    private fun swatch(background: Color, familyColor: Color?): BrinkArtworkSwatch {
+        if (familyColor == null) return neutral.copy(source = background)
         val family = hue(familyColor)
-        val pastel = Color.hsv(family, .32f, .98f)
-        var value = maxOf(familyColor.red, familyColor.green, familyColor.blue).coerceIn(.55f, .95f)
-        val saturation = .70f
-        var accent = Color.hsv(family, saturation, value)
+        val brightness = maxOf(familyColor.red, familyColor.green, familyColor.blue)
+        val saturation = chroma(familyColor) / brightness
+        val pastel = Color.hsv(family, saturation.coerceAtMost(.32f), .98f)
+        var value = brightness.coerceIn(.55f, .95f)
+        val accentSaturation = saturation.coerceAtMost(.70f)
+        var accent = Color.hsv(family, accentSaturation, value)
         while (contrast(pastel, accent) < 3f && value > .2f) {
             value -= .02f
-            accent = Color.hsv(family, saturation, value)
+            accent = Color.hsv(family, accentSaturation, value)
         }
         val stroke = Color.hsv(family, .45f, .30f)
-        return BrinkArtworkSwatch(pastel, accent, stroke, background)
+        return BrinkArtworkSwatch(pastel, accent, stroke, background, playerAmbient = familyColor)
     }
-    // Bright chromatic controls, never the dark accent used by primary playback.
-    fun controlContainer(background: Color, accent: Color): Color {
-        val chroma = maxOf(background.red, background.green, background.blue) - minOf(background.red, background.green, background.blue)
-        if (chroma < .04f) return lerp(background, Color.White, .65f)
-        val family = hue(background)
-        var result = Color.hsv(family, .52f, .99f)
-        while (result.luminance() < .28f) result = lerp(result, Color.White, .08f)
-        return result
+
+    fun controlContainer(background: Color): Color {
+        val spread = chroma(background)
+        if (spread < .04f) return lerp(background, Color.White, .65f)
+        val brightness = maxOf(background.red, background.green, background.blue)
+        return Color.hsv(hue(background), (spread / brightness).coerceAtMost(.28f), .99f)
     }
     fun showBackground(swatch: BrinkArtworkSwatch): Color = swatch.source ?: swatch.background
     fun dominantBackground(swatch: BrinkArtworkSwatch): Color = swatch.dominant ?: showBackground(swatch)
@@ -67,11 +119,8 @@ internal object BrinkArtworkTones {
         return if (chroma(dominant) < .04f && minOf(dominant.red, dominant.green, dominant.blue) >= .92f)
             swatch.background else dominant
     }
-    fun episodePlayFill(swatch: BrinkArtworkSwatch, surface: Color): Color {
-        val dominant = dominantBackground(swatch)
-        val candidate = if (chroma(dominant) >= .08f) dominant else swatch.accent
-        return actionFill(surface, candidate)
-    }
+    fun episodePlayFill(swatch: BrinkArtworkSwatch, surface: Color): Color =
+        actionFill(surface, swatch.playerAmbient ?: swatch.accent)
 
     fun actionFill(surface: Color, candidate: Color, minimumContrast: Float = 3f): Color {
         if (contrast(surface, candidate) >= minimumContrast) return candidate

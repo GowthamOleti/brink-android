@@ -14,7 +14,7 @@ import java.util.concurrent.TimeUnit
  * file is bounded and is rewritten off the main thread a moment after the last change.
  */
 internal object BrinkArtworkSwatchStore {
-    private const val FILE = "artwork-swatches-v1"
+    private const val FILE = "artwork-swatches-v2"
     private const val WRITE_DELAY_MS = 2_000L
     private val lock = Any()
     private var file: File? = null
