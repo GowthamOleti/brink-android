@@ -26,6 +26,8 @@ class BrinkPlaybackContinuityTest {
         assertEquals(90_000, BrinkIntelligentResumption.resumePosition(record, "a", 120_000, day))
         assertEquals(120_000, BrinkIntelligentResumption.resumePosition(record, "b", 120_000, day))
         assertEquals(60_000, BrinkIntelligentResumption.resumePosition(record, "a", 60_000, day)) // seeked after pause
+        assertEquals(120_500, BrinkIntelligentResumption.resumePosition(record, "a", 120_500, day, soughtSincePause = true))
+        assertEquals(120_000, BrinkIntelligentResumption.resumePosition(record, "a", 120_000, day, soughtSincePause = true))
         assertEquals(120_000, BrinkIntelligentResumption.resumePosition(record, "a", 120_000, 500)) // clock went backwards
         assertEquals(0, BrinkIntelligentResumption.resumePosition(BrinkPauseRecord("a", 5_000, 0), "a", 5_000, day))
         assertEquals(120_000, BrinkIntelligentResumption.resumePosition(null, "a", 120_000, day))

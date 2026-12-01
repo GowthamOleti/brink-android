@@ -1269,7 +1269,8 @@ class BrinkPlaybackService : MediaLibraryService() {
         playIntentSerial++
         if (BrinkStorage.restoring || (!explicitStart && deferArchivedPlay(player))) return
         sleepTimer?.onPlay()
-        if (!explicitStart) {
+        // Retrying a failed source is not replay or resume rewind. Media3 retains the current item and seek.
+        if (BrinkPlaybackActionPolicy.shouldApplyResumePolicy(explicitStart, failed = player.playerError != null)) {
             // The last episode ended, and an episode is now waiting after it (added by hand, or by Automatic Up Next
             // overnight). Play continues with it, as a natural end does; it used to restart the finished episode and
             // clear its played mark while the new one waited behind it.
@@ -1291,7 +1292,8 @@ class BrinkPlaybackService : MediaLibraryService() {
             }
             if (pauseRecord != null && playbackSettings.snapshot().intelligentResumption && player.playbackState != Player.STATE_ENDED) {
                 resumeAt = minOf(resumeAt, BrinkIntelligentResumption.resumePosition(pauseRecord,
-                    player.currentMediaItem?.mediaId, player.currentPosition, System.currentTimeMillis()))
+                    player.currentMediaItem?.mediaId, player.currentPosition, System.currentTimeMillis(),
+                    soughtSincePause = pausedId == player.currentMediaItem?.mediaId && pauseSeekSerial != seekIntentSerial))
             }
             if (resumeAt != player.currentPosition) seekCurrent(player, resumeAt)
         }

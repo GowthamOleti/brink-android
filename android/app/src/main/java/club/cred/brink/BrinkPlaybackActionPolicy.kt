@@ -8,6 +8,9 @@ internal object BrinkPlaybackActionPolicy {
     fun shouldPause(playing: Boolean, playWhenReady: Boolean, failed: Boolean, ended: Boolean = false): Boolean =
         !failed && !ended && (playing || playWhenReady)
 
+    /** A failed source or an explicit start should keep its playhead, not replay or rewind. */
+    fun shouldApplyResumePolicy(explicitStart: Boolean, failed: Boolean): Boolean = !explicitStart && !failed
+
     fun requestedPosition(explicitMs: Long?, replaying: Boolean): Long? =
         explicitMs?.coerceAtLeast(0) ?: if (replaying) 0L else null
 

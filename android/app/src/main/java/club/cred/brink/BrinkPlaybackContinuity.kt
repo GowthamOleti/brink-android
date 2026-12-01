@@ -25,8 +25,10 @@ internal object BrinkIntelligentResumption {
         else -> 0
     }
     /** Applies only while playback still sits where it was paused; a seek after the pause opts out. */
-    fun resumePosition(record: BrinkPauseRecord?, currentId: String?, positionMs: Long, nowMs: Long): Long {
-        if (record == null || currentId == null || record.episodeId != currentId) return positionMs
+    fun resumePosition(
+        record: BrinkPauseRecord?, currentId: String?, positionMs: Long, nowMs: Long, soughtSincePause: Boolean = false,
+    ): Long {
+        if (soughtSincePause || record == null || currentId == null || record.episodeId != currentId) return positionMs
         if (kotlin.math.abs(record.positionMs - positionMs) > 1_500 || nowMs < record.pausedAtMs) return positionMs
         return (positionMs - rewindMs(nowMs - record.pausedAtMs)).coerceAtLeast(0)
     }

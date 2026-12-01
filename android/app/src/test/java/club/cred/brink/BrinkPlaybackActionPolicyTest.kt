@@ -18,6 +18,11 @@ class BrinkPlaybackActionPolicyTest {
         assertEquals(0L, BrinkPlaybackActionPolicy.retryPosition(0L, 280_000L))
         assertEquals(280_000L, BrinkPlaybackActionPolicy.retryPosition(-1L, 280_000L))
     }
+    @Test fun failedPlaybackAndExplicitStartDoNotTriggerReplayOrResumeRewind() {
+        assertTrue(BrinkPlaybackActionPolicy.shouldApplyResumePolicy(explicitStart = false, failed = false))
+        assertFalse(BrinkPlaybackActionPolicy.shouldApplyResumePolicy(explicitStart = false, failed = true))
+        assertFalse(BrinkPlaybackActionPolicy.shouldApplyResumePolicy(explicitStart = true, failed = false))
+    }
     @Test fun playbackErrorsDescribeRecoverableSourceFailuresWithoutExposingRawProviderErrors() {
         val network = BrinkPlaybackActionPolicy.errorMessage(PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT)
         val missing = BrinkPlaybackActionPolicy.errorMessage(PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND)
