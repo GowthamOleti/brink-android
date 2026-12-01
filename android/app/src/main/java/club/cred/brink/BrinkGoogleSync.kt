@@ -148,15 +148,22 @@ internal object BrinkGoogleSync {
         WorkManager.getInstance(context).enqueueUniqueWork(SOON, ExistingWorkPolicy.KEEP, task)
     }
 
+    internal fun deltaAllowed(wifiOnly: Boolean, metered: Boolean, explicitlyRequested: Boolean): Boolean =
+        !wifiOnly || !metered || explicitlyRequested
+
     suspend fun observe(context: Context, model: BrinkViewModel) {
         val ready = model.state.map { it.loaded && !it.loadFailed && !it.playing }.distinctUntilChanged()
         combine(changed, ready) { _, canCheck -> canCheck }.collectLatest { canCheck ->
             if (!canCheck) return@collectLatest
             while (currentCoroutineContext().isActive) {
+                val explicit = requested.get()
+                val metered = context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true
+                val wifiOnly = BrinkDriveBackup.prefs(context).getBoolean("wifiOnly", true)
+                // Delta exchange is independent of snapshot freshness, Drive permission and the backup quiet timer.
+                if (deltaAllowed(wifiOnly, metered, explicit)) BrinkLinkedLibrary.synchronize(context, model)
                 val settle = settleDelay(android.os.SystemClock.elapsedRealtime(), lastLibraryChange, requested.get())
                 if (settle > 0) { delay(settle); continue }
                 attempt(context, model)
-                BrinkLinkedLibrary.synchronize(context, model)
                 delay(if (mutable.value == BrinkGoogleSyncPhase.Waiting) 15_000 else 120_000)
             }
         }
@@ -415,8 +422,8 @@ internal object BrinkGoogleSync {
 
 class BrinkGoogleSyncWorker(context: Context, parameters: WorkerParameters) : CoroutineWorker(context, parameters) {
     override suspend fun doWork(): Result {
-        val retry = BrinkGoogleSync.attempt(applicationContext)
+        // WorkManager enforces the configured network constraint; don't make a failed Drive snapshot block deltas.
         BrinkLinkedLibrary.synchronize(applicationContext)
-        return if (retry) Result.retry() else Result.success()
+        return if (BrinkGoogleSync.attempt(applicationContext)) Result.retry() else Result.success()
     }
 }

@@ -3268,8 +3268,10 @@ class BrinkViewModel(application: Application) : AndroidViewModel(application) {
         val epoch = BrinkStorage.restoreEpoch()
         val intent = playIntentGeneration
         val before = BrinkPersistenceExecutor.submit { playbackStore.snapshot() }.awaitDurably()
-        val localFiles = before.queue.filter { it.startsWith("file-") }
-        val target = (shared + localFiles).distinct().filterNot { it == before.currentId }
+        val deviceOnly = withContext(Dispatchers.IO) {
+            before.queue.filter { BrinkLinkedLibrary.localOnlyEpisode(getApplication(), it) }
+        }
+        val target = (shared + deviceOnly).distinct().filterNot { it == before.currentId }
         if (before.queue == target || before.queue != expected) return true
         val episodes = readEpisodePreviews(target)
         if (episodes.map(Episode::id) != target) return false

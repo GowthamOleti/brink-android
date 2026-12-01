@@ -51,7 +51,13 @@ internal object BrinkLinkedLibrary {
             val link = BrinkGoogleSyncClient.linkedLibrary(session)
             val scope = link ?: "google:${session.userId}"
             checkCurrent()
-            withContext(Dispatchers.IO) { BrinkStorage.linkedLibrary(context) { db -> Pass(context, db, scope).capture() } }
+            withContext(Dispatchers.IO) {
+                BrinkStorage.linkedLibrary(context) { db ->
+                    checkCurrent()
+                    requireLocalOwner(context, session.userId)
+                    Pass(context, db, scope).capture()
+                }
+            }
             repeat(12) {
                 checkCurrent()
                 val request = withContext(Dispatchers.IO) {
@@ -83,6 +89,16 @@ internal object BrinkLinkedLibrary {
         } catch (_: Exception) {
             // Cursor and outstanding mutations are durable; a later foreground pass retries.
         }
+    }
+
+    // A Drive-free linked profile still needs an ownership fence. Account signing out is not a
+    // request to upload that same device library into a different person's cloud partition.
+    internal fun requireLocalOwner(context: Context, userId: String) {
+        require(userId.isNotBlank() && userId.length <= 128)
+        val prefs = BrinkStorage.preferences(context, "brink-linked-sync-owner")
+        val stored = prefs.getString("account", null)
+        check(stored == null || stored == userId) { "A different Brink account owns this local library" }
+        if (stored == null) check(prefs.edit().putString("account", userId).commit())
     }
 
     private suspend fun applyPendingQueue(context: Context, model: BrinkViewModel, scope: String, checkCurrent: () -> Unit) {
@@ -156,7 +172,7 @@ internal object BrinkLinkedLibrary {
                 val key = feedKey(feed)?.takeIf { it.length <= 512 } ?: continue
                 val payload = JSONObject().put("kind", "follow").put("feedURL", feed)
                     .put("title", show.optString("title").take(1000)).put("artistName", show.optString("publisher").take(1000))
-                    .put("artworkURL", show.optString("artworkUrl").take(4096))
+                    .put("artworkURL", publicMedia(show.optString("artworkUrl")).orEmpty())
                     .put("genres", show.optJSONArray("genres") ?: JSONArray()).put("itunesID", 0)
                     .put("followedAt", SEED_TIME)
                 captureItem("follow", key, id, payload)
@@ -206,6 +222,8 @@ internal object BrinkLinkedLibrary {
                     val revision = UUID.randomUUID().toString()
                     val time = timestamp.format(Instant.now())
                     val old = JSONObject(value)
+                    if (kind == "follow" && feedKey(old.optString("feedURL")) == null ||
+                        kind != "follow" && !publicEpisode(old)) continue
                     val payload = if (kind == "follow") JSONObject().put("kind", "follow").put("feedURL", old.getString("feedURL"))
                         else JSONObject().put("kind", "star").put("starID", old.getString("starID"))
                     enqueue(kind, id, revision, "delete", time, payload)
@@ -261,7 +279,7 @@ internal object BrinkLinkedLibrary {
             for ((key, local, value) in deleted) {
                 val old = JSONObject(value)
                 // An unreadable catalog row is not evidence that a bookmark was deleted.
-                if ((local to old.getLong("positionMs")) in localKeys) continue
+                if ((local to old.getLong("positionMs")) in localKeys || !publicEpisode(old.getJSONObject("episode"))) continue
                 val mutation = UUID.randomUUID().toString()
                 val time = timestamp.format(Instant.now())
                 enqueue("bookmark", key, mutation, "delete", time,
@@ -464,7 +482,7 @@ internal object BrinkLinkedLibrary {
                         val ids = List(wire.length()) { index -> episodeFor(wire.getJSONObject(index)) }.filterNotNull()
                         val oldEpisodes = existing?.optJSONArray("episodes")
                         val localFiles = if (oldEpisodes == null) emptyList() else List(oldEpisodes.length(), oldEpisodes::getString)
-                            .filter { it.startsWith("file-") }
+                            .filter { localOnlyEpisode(context, it) }
                         val name = payload.getString("name").take(1000)
                         put(kind, key, Item(id, playlistIdentity(name, wire), time, revision, device))
                         JSONObject().put("id", id).put("name", name).put("episodes", JSONArray((ids + localFiles).distinct()))
@@ -519,14 +537,14 @@ internal object BrinkLinkedLibrary {
             val id = "feed-" + BrinkFeedParser.stableId(key)
             if (!BrinkCatalogStore.containsShow(context, id)) BrinkCatalogStore.upsertShow(context,
                 Show(id, name.take(1000).ifBlank { URI(url).host }, artist.take(1000), "Podcasts", "",
-                    R.drawable.brink_podcast_placeholder, emptyList(), feedUrl = url, artworkUrl = web(art).orEmpty()))
+                    R.drawable.brink_podcast_placeholder, emptyList(), feedUrl = url, artworkUrl = publicMedia(art).orEmpty()))
             showIdsByFeed[key] = id
             return id
         }
 
         private fun episodeFor(payload: JSONObject): String? {
             val rawAudio = payload.optString("audioURL")
-            val audio = web(rawAudio) ?: return null
+            val audio = publicMedia(rawAudio) ?: return null
             val feed = payload.optString("feedURL")
             val name = payload.optString("podcastTitle")
             val showId = showFor(feed, name, "", "") ?: return null
@@ -546,7 +564,7 @@ internal object BrinkLinkedLibrary {
             }
             val episode = Episode(id, showId, payload.optString("title", payload.optString("episodeTitle")).take(1000).ifBlank { "Episode" },
                 show.title, "", audio, payload.optLong("duration", payload.optLong("durationSeconds")).coerceIn(0, 31_536_000), "",
-                R.drawable.brink_podcast_placeholder, artworkUrl = web(payload.optString("artworkURL")).orEmpty(),
+                R.drawable.brink_podcast_placeholder, artworkUrl = publicMedia(payload.optString("artworkURL")).orEmpty(),
                 feedUrl = web(feed).orEmpty(), guid = payload.optString("guid", payload.optString("episodeID")).take(2048),
                 publishedAt = date, mimeType = BrinkMediaTypePolicy.normalize(payload.optString("enclosureType")))
             BrinkCatalogStore.upsertShow(context, show.copy(episodes = listOf(episode)))
@@ -596,7 +614,19 @@ internal object BrinkLinkedLibrary {
         else -> left == right
     }
 
-    internal fun feedKey(raw: String): String? = web(raw)?.trimEnd('/')?.lowercase(Locale.ROOT)
+    internal fun feedKey(raw: String): String? =
+        web(raw)?.takeIf(BrinkLinkedPrivacy::canShareFeed)?.trimEnd('/')?.lowercase(Locale.ROOT)
+
+    private fun publicMedia(raw: String): String? = web(raw)?.takeIf(BrinkLinkedPrivacy::canShareMedia)
+
+    private fun publicEpisode(wire: JSONObject): Boolean =
+        feedKey(wire.optString("feedURL")) != null && publicMedia(wire.optString("audioURL")) != null
+
+    /** A remote edit can reorder the shared queue but cannot remove identifiable device-only audio. */
+    internal fun localOnlyEpisode(context: Context, id: String): Boolean =
+        id.startsWith("file-") || BrinkCatalogStore.preview(context, id)?.let {
+            !BrinkLinkedPrivacy.canShareFeed(it.feedUrl) || !BrinkLinkedPrivacy.canShareMedia(it.audio)
+        } == true
 
     private fun web(value: String): String? = runCatching {
         val raw = value.trim()
@@ -617,12 +647,12 @@ internal object BrinkLinkedLibrary {
 
     private fun queueEpisode(episode: Episode): JSONObject? {
         if (episode.showId == "local-files") return null
-        val audio = web(episode.audio) ?: return null
-        val feed = web(episode.feedUrl) ?: return null
+        val audio = publicMedia(episode.audio) ?: return null
+        val feed = web(episode.feedUrl)?.takeIf(BrinkLinkedPrivacy::canShareFeed) ?: return null
         val id = episode.guid.ifBlank { audioKey(audio) }.take(2048)
         return JSONObject().put("id", id).put("guid", episode.guid.take(2048)).put("title", episode.title.take(1000))
             .put("audioURL", audio).put("podcastTitle", episode.showTitle.take(1000)).put("feedURL", feed)
-            .put("artworkURL", web(episode.artworkUrl)).put("duration", episode.durationSeconds.coerceIn(0, 2_678_400))
+            .put("artworkURL", publicMedia(episode.artworkUrl)).put("duration", episode.durationSeconds.coerceIn(0, 2_678_400))
             .put("publishedAt", episode.publishedAt / 1000.0 - 978307200.0)
             .put("enclosureType", episode.mimeType.take(100))
     }

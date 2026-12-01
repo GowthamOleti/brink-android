@@ -59,6 +59,36 @@ class BrinkLinkedLibraryTest {
         pass { apply(page(2), JSONArray().put(deletion)); assertEquals(0, pending().length()) }
     }
 
+    @Test fun driveFreeOwnershipRejectsAnotherAccountEvenAfterRestart() {
+        pass { BrinkLinkedLibrary.requireLocalOwner(context, "google-owner") }
+        BrinkStorage.closeForTests()
+        pass { BrinkLinkedLibrary.requireLocalOwner(context, "google-owner") }
+        assertTrue(runCatching { pass { BrinkLinkedLibrary.requireLocalOwner(context, "other-owner") } }.isFailure)
+    }
+
+    @Test fun syncExcludesLocalMemberFeedsAndIgnoresLegacyRemoteMemberRows() {
+        val privateFeed = "$feed?token=member-fixture"
+        val privateAudio = "$audio?subscriber=member-fixture"
+        val localId = "private-follow"
+        val episode = Episode("private-item", localId, "Member episode", "Member show", "", privateAudio, 100,
+            "", R.drawable.brink_podcast_placeholder, feedUrl = privateFeed)
+        BrinkCatalogStore.upsertShow(context, Show(localId, "Member show", "", "Podcasts", "",
+            R.drawable.brink_podcast_placeholder, listOf(episode), feedUrl = privateFeed))
+        val prefs = BrinkStorage.preferences(context, "brink-native")
+        prefs.edit().putStringSet("followed", setOf(localId)).commit()
+        BrinkProgress(context).record(episode.id, 10_000, 0)
+        pass {
+            capture()
+            assertEquals(0, pending().length())
+        }
+        assertTrue(BrinkLinkedLibrary.localOnlyEpisode(context, episode.id))
+        val privateFollow = JSONObject().put("kind", "follow").put("feedURL", privateFeed).put("title", "Should stay local")
+        pass { apply(page(1, change("follow", privateFeed, "delete", "old-private-follow", privateFollow)), JSONArray()) }
+        assertEquals(setOf(localId), prefs.getStringSet("followed", emptySet()))
+        assertEquals(10_000L, BrinkProgress(context).position(episode.id))
+        assertEquals(1L, pass { cursor() })
+    }
+
     @Test fun progressKeepsNewerRewindAndDoesNotInventListeningTime() {
         val id = "resume:" + MessageDigest.getInstance("SHA-256").digest(audio.toByteArray()).joinToString("") { "%02x".format(it) }
         val payload = JSONObject().put("kind", "linked-resume-v1").put("id", audio).put("feedURL", feed)

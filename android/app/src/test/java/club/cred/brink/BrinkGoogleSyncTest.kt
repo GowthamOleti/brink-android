@@ -34,6 +34,13 @@ class BrinkGoogleSyncTest {
 
     @After fun tearDown() { BrinkStorage.closeForTests() }
 
+    @Test fun linkedDeltaRespectsWifiOnlyUnlessListenerRequestsIt() {
+        assertFalse(BrinkGoogleSync.deltaAllowed(wifiOnly = true, metered = true, explicitlyRequested = false))
+        assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = true, metered = true, explicitlyRequested = true))
+        assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = true, metered = false, explicitlyRequested = false))
+        assertTrue(BrinkGoogleSync.deltaAllowed(wifiOnly = false, metered = true, explicitlyRequested = false))
+    }
+
     @Test fun syncReceiptTracksDurableEditsAndRollsBackWithLibrary() {
         val owner = "usr_example"
         val email = "listener@example.invalid"
