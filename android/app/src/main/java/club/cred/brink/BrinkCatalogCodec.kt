@@ -101,4 +101,29 @@ internal object BrinkShowLinksPolicy {
             web(url).takeIf { it.isNotEmpty() }?.let { BrinkPodrollItem(it, row.optString("title").trim().take(200)) }
         }.distinctBy { it.feedUrl }
     }
+
+    /**
+     * Chip labels for [picks]. Podroll entries usually carry only a feed URL, and these links are never fetched
+     * until tapped, so a missing title falls back to a show already in the library at that feed, then to the
+     * feed's host, numbered when several picks share it (otherwise six chips all read "feeds.buzzsprout.com").
+     */
+    fun labels(picks: List<BrinkPodrollItem>, known: List<Show>): Map<String, String> {
+        fun key(url: String) = url.trim().trimEnd('/').lowercase(java.util.Locale.ROOT).removePrefix("http://").removePrefix("https://")
+        val titles = known.asSequence().filter { it.feedUrl.isNotBlank() && it.title.isNotBlank() }.associate { key(it.feedUrl) to it.title }
+        val named = picks.associate { it.feedUrl to it.title.ifBlank { titles[key(it.feedUrl)].orEmpty() } }
+        fun host(url: String) = runCatching { java.net.URI(url).host }.getOrNull().orEmpty().lowercase(java.util.Locale.ROOT)
+            .let { host -> listOf("www.", "feeds.", "feed.", "rss.").fold(host) { name, prefix -> name.removePrefix(prefix) } }
+        val unnamed = picks.filter { named.getValue(it.feedUrl).isBlank() }.groupBy { host(it.feedUrl) }
+        return picks.associate { pick ->
+            pick.feedUrl to named.getValue(pick.feedUrl).ifBlank {
+                val host = host(pick.feedUrl)
+                val same = unnamed.getValue(host)
+                when {
+                    host.isBlank() -> "Podcast ${same.indexOf(pick) + 1}"
+                    same.size == 1 -> host
+                    else -> "$host ${same.indexOf(pick) + 1}"
+                }
+            }
+        }
+    }
 }

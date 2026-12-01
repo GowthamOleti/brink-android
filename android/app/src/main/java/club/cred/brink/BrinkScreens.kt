@@ -500,21 +500,23 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
                         leadingIcon = { Icon(Icons.Default.VolunteerActivism, null, Modifier.size(18.dp)) })
                 }
                 if (show.publisherFeeds.isNotEmpty()) {
+                    val publisherLabels = remember(show.publisherFeeds, state.shows) { BrinkShowLinksPolicy.labels(show.publisherFeeds, state.shows) }
                     Text(stringResource(R.string.brink_ui_publisher_network_55541f), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleSmall)
                     LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(show.publisherFeeds, key = { it.feedUrl }) { publisher ->
                             BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); model.openFeed(publisher.feedUrl, openShow) },
-                                label = { Text(publisher.title.ifBlank { "Publisher network" }, maxLines = 1) },
+                                label = { Text(publisherLabels[publisher.feedUrl].orEmpty(), maxLines = 1) },
                                 leadingIcon = { Icon(Icons.Default.Hub, null, Modifier.size(18.dp)) })
                         }
                     }
                 }
                 if (show.podroll.isNotEmpty()) {
+                    val podrollLabels = remember(show.podroll, state.shows) { BrinkShowLinksPolicy.labels(show.podroll, state.shows) }
                     Text(stringResource(R.string.brink_ui_recommended_by_this_show_ae1637), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.titleSmall)
                     LazyRow(contentPadding = PaddingValues(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         items(show.podroll, key = { it.feedUrl }) { pick ->
                             BrinkActionPill(onClick = { feedback(BrinkHaptic.Press); model.openFeed(pick.feedUrl, openShow) },
-                                label = { Text(pick.title.ifBlank { android.net.Uri.parse(pick.feedUrl).host ?: "Podcast" }, maxLines = 1) },
+                                label = { Text(podrollLabels[pick.feedUrl].orEmpty(), maxLines = 1) },
                                 leadingIcon = { Icon(Icons.Default.Podcasts, null, Modifier.size(18.dp)) })
                         }
                     }
