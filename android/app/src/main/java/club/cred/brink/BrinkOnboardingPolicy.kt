@@ -42,6 +42,9 @@ internal object BrinkOnboardingPolicy {
             catalog.filterNot { it.name in featured }.sortedBy(BrinkOnboardingTopic::name)
     }
 
+    // First-run personalization is optional; replay can be dismissed without saving changes.
+    fun offersTopicSkip(replay: Boolean) = !replay
+
     fun firstPage(replay: Boolean) = if (replay) BrinkOnboardingPage.Topics else BrinkOnboardingPage.Welcome
 
     fun back(page: BrinkOnboardingPage, replay: Boolean): BrinkOnboardingPage? = when (page) {

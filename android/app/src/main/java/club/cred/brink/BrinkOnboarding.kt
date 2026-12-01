@@ -14,7 +14,6 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -54,10 +53,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -66,7 +62,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -132,11 +127,12 @@ internal fun OnboardingScreen(
         page = next
     }
 
-    fun finish() {
+    fun finish(saveTopicChoices: Boolean = true) {
         if (finishing || !ready) return
         finishing = true
         haptic(true)
-        extras.completeOnboarding(name, flow.mergeTopics(profile.topics, topics, replay), onComplete)
+        val savedTopics = if (saveTopicChoices) flow.mergeTopics(profile.topics, topics, replay) else profile.topics
+        extras.completeOnboarding(name, savedTopics, onComplete)
     }
 
     fun back() {
@@ -245,7 +241,7 @@ internal fun OnboardingScreen(
                                     }
                                 }
                             }
-                            BrinkOnboardingPage.Intro -> OnboardingIntro(decorative) { go(BrinkOnboardingPage.Import) }
+                            BrinkOnboardingPage.Intro -> OnboardingIntro { go(BrinkOnboardingPage.Import) }
                             BrinkOnboardingPage.Import -> BrinkOnboardingImportScreen(
                                 stage = stage,
                                 progress = library.subscriptionImport,
@@ -271,10 +267,19 @@ internal fun OnboardingScreen(
                                 },
                                 returning = importFromSuggestions,
                             )
-                            BrinkOnboardingPage.Topics -> OnboardingTopics(model, topics, decorative, onToggle = { topic ->
-                                haptic(false)
-                                topics = ArrayList(if (topic in topics) topics - topic else topics + topic)
-                            }) { go(BrinkOnboardingPage.Suggestions) }
+                            BrinkOnboardingPage.Topics -> OnboardingTopics(
+                                model = model,
+                                topics = topics,
+                                decorative = decorative,
+                                onToggle = { topic ->
+                                    haptic(false)
+                                    topics = ArrayList(if (topic in topics) topics - topic else topics + topic)
+                                },
+                                canSkip = flow.offersTopicSkip(replay),
+                                skipEnabled = ready && !busy,
+                                onSkip = { finish(saveTopicChoices = false) },
+                                onContinue = { go(BrinkOnboardingPage.Suggestions) },
+                            )
                             BrinkOnboardingPage.Suggestions -> OnboardingSuggestions(
                                 model = model,
                                 topics = topics,
@@ -306,7 +311,7 @@ internal fun OnboardingScreen(
                                 },
                                 onCancel = model::cancelOnboardingImport,
                             )
-                            BrinkOnboardingPage.Setup -> OnboardingSetup(library, decorative, ::finish)
+                            BrinkOnboardingPage.Setup -> OnboardingSetup(library, decorative) { finish() }
                         }
                     }
                     val stageError = stage as? BrinkOnboardingImport.Failed
@@ -455,41 +460,22 @@ private fun OnboardingWelcome(
 }
 
 @Composable
-private fun OnboardingIntro(decorative: Boolean, onContinue: () -> Unit) {
-    val title = stringResource(R.string.brink_onboarding_intro_title)
-    val detail = stringResource(R.string.brink_onboarding_intro_detail)
-    val script = "$title\n\n$detail"
-    val tapToContinue = stringResource(R.string.brink_onboarding_tap_to_continue)
-    var typed by rememberSaveable(script) { mutableIntStateOf(if (decorative) 0 else script.length) }
-    LaunchedEffect(script, decorative) {
-        if (!decorative || (coroutineContext[MotionDurationScale]?.scaleFactor ?: 1f) == 0f) typed = script.length
-        while (typed < script.length) {
-            delay(16)
-            typed = (typed + 2).coerceAtMost(script.length)
-        }
-    }
-    val typingComplete = typed == script.length
-    val introStyle = MaterialTheme.typography.displaySmallEmphasized.copy(fontSize = 42.sp, lineHeight = 46.sp)
+private fun OnboardingIntro(onContinue: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
-        Column(Modifier.weight(1f).fillMaxWidth().clickable(enabled = typingComplete, role = Role.Button,
-            onClickLabel = tapToContinue, onClick = onContinue).verticalScroll(rememberScrollState()).padding(BrinkSpacing.gutter),
-            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter)) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(BrinkSpacing.gutter),
+            verticalArrangement = Arrangement.spacedBy(BrinkSpacing.gutter),
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(BrinkSpacing.medium)) {
                 BrinkAppMark(28.dp)
                 Text(stringResource(R.string.brink_onboarding_brand), style = MaterialTheme.typography.titleSmall)
             }
-            Column(Modifier.clearAndSetSemantics { contentDescription = script; heading() },
-                verticalArrangement = Arrangement.spacedBy(BrinkSpacing.large)) {
-                Text(title.take(typed.coerceAtMost(title.length)), style = introStyle)
-                Text(detail.take((typed - title.length - 2).coerceIn(0, detail.length)), style = introStyle)
-            }
+            Text(stringResource(R.string.brink_onboarding_intro_title),
+                Modifier.semantics { heading() }, style = MaterialTheme.typography.displaySmallEmphasized)
+            Text(stringResource(R.string.brink_onboarding_intro_detail),
+                style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (typingComplete) TextButton(onClick = onContinue, shapes = ButtonDefaults.shapes(),
-            modifier = Modifier.padding(start = BrinkSpacing.large, bottom = BrinkSpacing.medium)) {
-            Text(tapToContinue)
-            Spacer(Modifier.width(BrinkSpacing.medium))
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, null, Modifier.size(16.dp))
-        }
+        OnboardingActions { OnboardingContinue(onClick = onContinue) }
     }
 }
 
@@ -513,7 +499,16 @@ internal fun OnboardingImportProgress(title: String, progress: BrinkSubscription
 }
 
 @Composable
-private fun OnboardingTopics(model: BrinkViewModel, topics: List<String>, decorative: Boolean, onToggle: (String) -> Unit, onContinue: () -> Unit) {
+private fun OnboardingTopics(
+    model: BrinkViewModel,
+    topics: List<String>,
+    decorative: Boolean,
+    onToggle: (String) -> Unit,
+    canSkip: Boolean,
+    skipEnabled: Boolean,
+    onSkip: () -> Unit,
+    onContinue: () -> Unit,
+) {
     val permits = remember { Semaphore(2) }
     Column(Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
@@ -556,6 +551,9 @@ private fun OnboardingTopics(model: BrinkViewModel, topics: List<String>, decora
                 label = if (remaining != 0) pluralStringResource(R.plurals.brink_onboarding_pick_more, remaining, remaining)
                     else stringResource(R.string.brink_ui_continue_31fbef),
                 enabled = remaining == 0, onClick = onContinue)
+            if (canSkip) TextButton(onClick = onSkip, enabled = skipEnabled, shapes = ButtonDefaults.shapes()) {
+                Text(stringResource(R.string.brink_onboarding_import_skip), textAlign = TextAlign.Center)
+            }
         }
     }
 }

@@ -17,6 +17,13 @@ class BrinkOnboardingPolicyTest {
         assertEquals(BrinkOnboardingPage.Topics, policy.back(BrinkOnboardingPage.Suggestions, replay = true))
     }
 
+    @Test fun newListenersCanSkipPersonalizationWithoutClearingRestoredTopics() {
+        assertTrue(policy.offersTopicSkip(replay = false))
+        assertFalse(policy.offersTopicSkip(replay = true))
+        val restored = setOf("True Crime", "History")
+        assertEquals(restored, policy.mergeTopics(restored, emptyList(), replay = false))
+    }
+
     @Test fun catalogUsesFeaturedOrderAndCuratedNicheCharts() {
         assertEquals(listOf("Tech", "Design", "Product", "True Crime"), policy.topics.take(4).map { it.name })
         assertEquals(19, policy.topics.map { it.name }.toSet().size)
