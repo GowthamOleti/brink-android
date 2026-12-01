@@ -111,11 +111,15 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
         var episodeVisit by rememberSaveable { mutableStateOf("") }
         var episodeHandoffPosition by rememberSaveable { mutableStateOf<Long?>(null) }
         var collection by rememberSaveable { mutableStateOf<String?>(null) }
+        // Bumped by each fresh open of a collection, so it starts at its list instead of the playlist last left open.
+        var collectionOpening by rememberSaveable { mutableIntStateOf(0) }
+        fun enterCollection(name: String) { if (collection != name) collectionOpening++; collection = name }
         var collectionFromProfile by rememberSaveable { mutableStateOf(false) }
         var settingsCategory by rememberSaveable { mutableStateOf<String?>(null) }
         var settings by rememberSaveable { mutableStateOf(false) }
         var expectedReleases by rememberSaveable { mutableStateOf(false) }
         var profile by rememberSaveable { mutableStateOf(false) }
+        var profileOpening by rememberSaveable { mutableIntStateOf(0) }
         var player by rememberSaveable { mutableStateOf(false) }
         val playerZoomAnchor = remember { BrinkPlayerZoomAnchor() }
         var zoomFromMiniPlayer by remember { mutableStateOf(false) }
@@ -181,13 +185,13 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
             else when (val target = request.target) {
                 BrinkShortcutTarget.UpNext -> tab = 1
                 BrinkShortcutTarget.Search -> { searchReturnTab = 0; tab = 3 }
-                BrinkShortcutTarget.Downloads -> { tab = 2; collection = "Downloads" }
+                BrinkShortcutTarget.Downloads -> { tab = 2; enterCollection("Downloads") }
                 BrinkShortcutTarget.Player -> { tab = 0; player = true }
                 BrinkShortcutTarget.Resume -> { tab = 0; player = model.resumeFromShortcut() && state.playbackSettings.autoOpenPlayer }
                 is BrinkShortcutTarget.Episode -> { tab = 2; showEpisode(target.episodeId, request.token, request.handoffPositionMs) }
                 is BrinkShortcutTarget.Link -> { tab = 2; val visit = request.token
                     model.resolveLink(target.request) { id -> showEpisode(id, visit) } }
-                BrinkShortcutTarget.Bookmarks -> { tab = 2; collection = "Bookmarks" }
+                BrinkShortcutTarget.Bookmarks -> { tab = 2; enterCollection("Bookmarks") }
                 is BrinkShortcutTarget.Show -> {
                     tab = 2
                     if (state.shows.any { it.id == target.showId }) openShow(target.showId)
@@ -483,7 +487,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                         activeHomeBackdrop?.statusColor ?: pageColor } else Modifier
                 Box(Modifier.fillMaxSize().then(topFade), contentAlignment = Alignment.TopCenter) { Box(Modifier.brinkReadableWidth(maxWidth)) {
                 val openProfile: (() -> Unit)? = if (layout.navigation == BrinkNavigation.Bottom) {
-                    { model.cancelEpisodeResolution(); haptic(false); profile = true }
+                    { model.cancelEpisodeResolution(); haptic(false); if (!profile) profileOpening++; profile = true }
                 } else null
                 when {
                     !state.loaded -> CompositionLocalProvider(
@@ -501,7 +505,8 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     destination == "profile" -> ProfileScreen(state, model,
                         onBack = ::back,
                         onSettings = { category -> settingsCategory = category?.name; settings = true },
-                        onCollection = { name -> profile = false; showId = null; collection = name; collectionFromProfile = true })
+                        onCollection = { name -> profile = false; showId = null; enterCollection(name); collectionFromProfile = true },
+                        opening = profileOpening)
                     destination.startsWith("show:") -> state.shows.find { it.id == destination.removePrefix("show:") }?.let { destinationShow ->
                         // The page keeps its own theme. Back clears the open show first, and rebuilding the
                         // theme for the page on its way out (a new colour scheme, then the confirmed swatch)
@@ -527,7 +532,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     }
                     destination.startsWith("collection:") -> destination.removePrefix("collection:").let { name ->
                         CollectionScreen(name, state, model, { playFrom(it, BrinkAutoPlaySource.forCollection(name)) }, ::openShow,
-                            ::openEpisode, ::back, playFrom, openInbox = { onSelectTab(0) }, openDownloadSettings = {
+                            ::openEpisode, ::back, playFrom, opening = collectionOpening, openInbox = { onSelectTab(0) }, openDownloadSettings = {
                                 settingsCategory = BrinkSettingsCategory.AutoDownload.name
                                 settings = true
                             }) }
@@ -536,7 +541,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                     destination == "tab:2" -> LibraryScreen(state, model, {
                         model.cancelEpisodeResolution()
                         collectionFromProfile = false
-                        collection = it
+                        enterCollection(it)
                     }, ::openShow, discover = { onSelectTab(3) }, profile = openProfile)
                     destination == "tab:3" -> SearchScreen(state, model, play, ::openShow,
                         interests = extraState.topics, openChartShow = { openDirectoryShow(it.id, it) },
@@ -552,7 +557,7 @@ internal fun BrinkApp(model: BrinkViewModel, launchRequest: BrinkShortcutRequest
                             model.cancelEpisodeResolution(); haptic(false); expectedReleases = true
                         }, openContinueListening = {
                             model.cancelEpisodeResolution(); haptic(false)
-                            collectionFromProfile = false; collection = "Continue Listening"
+                            collectionFromProfile = false; enterCollection("Continue Listening")
                         })
                 }
                 } }

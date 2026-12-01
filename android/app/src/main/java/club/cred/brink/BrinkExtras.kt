@@ -59,11 +59,17 @@ internal typealias BrinkPaywallContent = @Composable (onClose: () -> Unit, openA
 
 @Composable
 internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () -> Unit, onSettings: (BrinkSettingsCategory?) -> Unit,
-    onCollection: (String) -> Unit) {
+    onCollection: (String) -> Unit, opening: Int = 0) {
     var statsOpen by rememberSaveable { mutableStateOf(false) }
     var accountOpen by rememberSaveable { mutableStateOf(false) }
     var paywallOpen by rememberSaveable { mutableStateOf(false) }
     var personalizing by rememberSaveable { mutableStateOf(false) }
+    // Pages keep their state while you visit Settings or a collection and come back. A fresh tap on the Profile
+    // button (a new [opening]) starts at Profile itself: it used to reopen Account or Stats, wherever you last were.
+    var seenOpening by rememberSaveable { mutableIntStateOf(opening) }
+    if (seenOpening != opening) {
+        seenOpening = opening; statsOpen = false; accountOpen = false; paywallOpen = false; personalizing = false
+    }
     val profileList = rememberLazyListState()
     val accountList = rememberLazyListState()
     // The first billing pilot uses English storefront and purchase disclosures.

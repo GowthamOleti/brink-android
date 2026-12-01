@@ -45,7 +45,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.yield
 import java.text.Collator
 
 private const val PLAYLIST_DRAG_TYPE = "application/vnd.brink.playlist"
@@ -138,6 +142,11 @@ internal fun BrinkPlaylistGrid(
         SmartPlaylistTemplate.entries.filterNot { it.rules in existing }
     }
     val feedback = LocalBrinkFeedback.current
+    val constrained = rememberBrinkDeviceProfile().constrained
+    val motion = MaterialTheme.motionScheme
+    val fade = if (constrained) null else motion.defaultEffectsSpec<Float>()
+    val coverScope = rememberCoroutineScope()
+    val coverReader = remember(model, coverScope) { BrinkPlaylistCoverReader(model, coverScope) }
     val gridState = rememberLazyGridState()
     var previousQuery by remember { mutableStateOf(query) }
     LaunchedEffect(query) {
@@ -345,13 +354,13 @@ internal fun BrinkPlaylistGrid(
                             )
                         }
                     }
-                val tileModifier = Modifier.animateItem()
+                val tileModifier = Modifier.animateItem(fadeInSpec = fade, placementSpec = motion.fastSpatialSpec(), fadeOutSpec = fade)
                     .onGloballyPositioned { cardBounds[folder.key] = it.boundsInRoot() }
                     .then(if (targeted == folder.key) Modifier.background(
                         MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge) else Modifier)
                     .then(moveModifier)
                 val rules = folder.smartRules
-                val previewLimit = if (rememberBrinkDeviceProfile().constrained) 1 else 3
+                val previewLimit = if (constrained) 1 else 3
                 val smartCovers = remember(rules, followedArtwork, showFolders, previewLimit) {
                     if (rules == null) emptyList() else {
                         val candidates = when {
@@ -363,7 +372,7 @@ internal fun BrinkPlaylistGrid(
                     }
                 }
                 val accent = state.librarySettings.playlistFolderColors[folder.key]?.let { Color(BrinkFolderColors.palette[it]) }
-                BrinkPlaylistFolderCard(folder, state.catalogVersion, model, smartCovers, tileModifier, accent) {
+                BrinkPlaylistFolderCard(folder, state.catalogVersion, coverReader, smartCovers, tileModifier, accent) {
                     feedback(BrinkHaptic.Press)
                     onOpen(folder.key)
                 }
@@ -383,6 +392,34 @@ private class BrinkPlaylistCoverMemory(val catalogVersion: Long) {
     }
 }
 
+/**
+ * The cards composed in one frame read their covers in one catalog read. Each card used to read its own, so on an
+ * open after the app had been in the background the covers arrived over several frames and the grid was rebuilt
+ * once per card while the page slid in.
+ */
+private class BrinkPlaylistCoverReader(private val model: BrinkViewModel, private val scope: CoroutineScope) {
+    private var pending: LinkedHashMap<List<String>, CompletableDeferred<List<Episode>>>? = null
+
+    suspend fun read(ids: List<String>): List<Episode> {
+        val batch = pending ?: LinkedHashMap<List<String>, CompletableDeferred<List<Episode>>>().also { created ->
+            pending = created
+            // In the grid's scope, so a card that scrolls away does not cancel the others' read.
+            scope.launch {
+                try {
+                    yield() // Let the other cards composed in this frame join.
+                    pending = null
+                    val covers = model.readCatalog { app, check -> created.keys.map { batchedPreviews(app, it, check).toList() } }
+                    created.values.zip(covers).forEach { (request, read) -> request.complete(read) }
+                } catch (failure: Throwable) {
+                    created.values.forEach { it.completeExceptionally(failure) }
+                    if (failure is CancellationException) throw failure
+                }
+            }
+        }
+        return batch.getOrPut(ids) { CompletableDeferred() }.await()
+    }
+}
+
 private fun playlistCoverMemory(catalogVersion: Long): BrinkPlaylistCoverMemory {
     val key = BrinkPageMemory.key("playlist-covers")
     return BrinkPageMemory.get<BrinkPlaylistCoverMemory>(key)?.takeIf { it.catalogVersion == catalogVersion }
@@ -390,7 +427,7 @@ private fun playlistCoverMemory(catalogVersion: Long): BrinkPlaylistCoverMemory 
 }
 
 @Composable
-private fun BrinkPlaylistFolderCard(folder: PlaylistFolder, catalogVersion: Long, model: BrinkViewModel,
+private fun BrinkPlaylistFolderCard(folder: PlaylistFolder, catalogVersion: Long, coverReader: BrinkPlaylistCoverReader,
     smartCovers: List<BrinkFolderCover>, modifier: Modifier, accent: Color?, onOpen: () -> Unit) {
     val device = rememberBrinkDeviceProfile()
     val ids = remember(folder.episodeIds, device.constrained) { folder.episodeIds.orEmpty().take(if (device.constrained) 1 else 8) }
@@ -404,7 +441,7 @@ private fun BrinkPlaylistFolderCard(folder: PlaylistFolder, catalogVersion: Long
         }
         if (remembered != null) return@produceState
         try {
-            value = model.readCatalog { app, check -> batchedPreviews(app, ids, check).toList() }
+            value = coverReader.read(ids)
             playlistCoverMemory(catalogVersion).covers[folder.key] = ids to value
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { /* Keep the existing preview during a catalog change. */ }

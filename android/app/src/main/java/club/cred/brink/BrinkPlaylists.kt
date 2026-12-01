@@ -87,15 +87,22 @@ private data class PlaylistPlaybackRequest(val ids: List<String>, val name: Stri
 
 @Composable
 internal fun PlaylistsScreen(state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit,
-    onBack: (() -> Unit)?, openEpisode: (String) -> Unit, playFrom: ((Episode, BrinkAutoPlaySource) -> Unit)? = null) {
+    onBack: (() -> Unit)?, openEpisode: (String) -> Unit, playFrom: ((Episode, BrinkAutoPlaySource) -> Unit)? = null,
+    opening: Int = 0) {
     var creating by rememberSaveable { mutableStateOf(false) }
     var editingSmart by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    // A fresh open from Library or Profile ([opening]) shows the playlists, not the one left open on an
+    // earlier visit; coming back from a show or episode page keeps it.
+    var seenOpening by rememberSaveable { mutableIntStateOf(opening) }
     var detailMenu by remember(selected) { mutableStateOf(false) }
     var choosingFolderColor by rememberSaveable(selected) { mutableStateOf(false) }
     var renaming by rememberSaveable { mutableStateOf(false) }
     var rename by rememberSaveable { mutableStateOf("") }
     var deleting by rememberSaveable { mutableStateOf(false) }
+    if (seenOpening != opening) {
+        seenOpening = opening; selected = null; creating = false; editingSmart = false; renaming = false; deleting = false
+    }
     var detailSearch by rememberSaveable(selected) { mutableStateOf("") }
     val detailQuery = detailSearch.trim()
     var visibleCount by rememberSaveable(selected, detailQuery) { mutableIntStateOf(BrinkSmartPlaylistEngine.PAGE_SIZE) }

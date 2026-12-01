@@ -624,7 +624,7 @@ internal fun ShowScreen(show: Show, state: BrinkState, model: BrinkViewModel, op
 
 @Composable
 internal fun CollectionScreen(title: String, state: BrinkState, model: BrinkViewModel, play: (Episode) -> Unit, show: (String) -> Unit, openEpisode: (String) -> Unit,
-    onBack: (() -> Unit)? = null, playFrom: ((Episode, BrinkAutoPlaySource) -> Unit)? = null,
+    onBack: (() -> Unit)? = null, playFrom: ((Episode, BrinkAutoPlaySource) -> Unit)? = null, opening: Int = 0,
     openInbox: (() -> Unit)? = null, openDownloadSettings: (() -> Unit)? = null) {
     when (title) {
         "Continue Listening" -> BrinkContinueListeningScreen(state, model, { onBack?.invoke() }, openEpisode, show, play)
@@ -632,7 +632,7 @@ internal fun CollectionScreen(title: String, state: BrinkState, model: BrinkView
         "History" -> BrinkHistoryScreen(state, model, play, show, onBack)
         "Bookmarks" -> BrinkBookmarksScreen(state, model, openEpisode, show, onClose = onBack)
         "Up Next" -> BrinkUpNext(state, model, play, show, openEpisode, openInbox = openInbox, onBack = onBack)
-        "Playlists" -> PlaylistsScreen(state, model, play, show, onBack, openEpisode, playFrom)
+        "Playlists" -> PlaylistsScreen(state, model, play, show, onBack, openEpisode, playFrom, opening)
         else -> BrinkSavedEpisodeCollection(title, state, model, play, show, openEpisode, onBack)
     }
 }

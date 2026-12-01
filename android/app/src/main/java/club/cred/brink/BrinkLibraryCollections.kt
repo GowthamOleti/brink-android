@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -31,6 +32,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.offset
+import kotlin.math.roundToInt
 import androidx.graphics.shapes.RoundedPolygon
 
 @Composable
@@ -76,13 +79,27 @@ internal fun BrinkCollectionSearch(query: String, placeholder: String, requestFo
     }
 }
 
+/**
+ * [textInset] is how far, as a share of the tile's width, each side of the text stays from the tile edge. The soft
+ * burst's inner points reach about a third of the way in, so a full-width line ("Nothing kept close yet") was cut
+ * off at both ends; the cookies and the clover keep the plain padding.
+ */
 internal enum class BrinkLibraryCollection(
-    val title: String, val icon: ImageVector, val shape: RoundedPolygon, val accent: Int,
+    val title: String, val icon: ImageVector, val shape: RoundedPolygon, val accent: Int, val textInset: Float = 0f,
 ) {
     Downloads("Downloads", Icons.Default.Download, MaterialShapes.Cookie4Sided, 2),
-    Liked("Liked", Icons.Default.Favorite, MaterialShapes.SoftBurst, 3),
+    Liked("Liked", Icons.Default.Favorite, MaterialShapes.SoftBurst, 3, textInset = .2f),
     Bookmarks("Bookmarks", Icons.Default.BookmarkBorder, MaterialShapes.Cookie9Sided, 0),
     Playlists("Playlists", Icons.AutoMirrored.Filled.QueueMusic, MaterialShapes.Clover4Leaf, 4),
+}
+
+/** Insets the content horizontally by [fraction] of the available width on each side, never below [minimum]. */
+internal fun Modifier.brinkFractionalInset(fraction: Float, minimum: Dp): Modifier = layout { measurable, constraints ->
+    val inset = maxOf((constraints.maxWidth * fraction).roundToInt(), minimum.roundToPx())
+    val placeable = measurable.measure(constraints.offset(horizontal = -2 * inset))
+    layout((placeable.width + 2 * inset).coerceIn(constraints.minWidth, constraints.maxWidth), placeable.height) {
+        placeable.place(inset, 0)
+    }
 }
 
 @Composable

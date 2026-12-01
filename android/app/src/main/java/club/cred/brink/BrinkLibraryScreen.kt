@@ -501,10 +501,9 @@ private fun BrinkLibraryShortcuts(state: BrinkState, open: (String) -> Unit) {
                         Surface(onClick = { open(collection.title) }, shape = shape, color = panel, contentColor = ink,
                             modifier = tileModifier) {
                             Column(
-                                Modifier.padding(
-                                    horizontal = if (shaped) (if (compact) 20.dp else 24.dp) else 16.dp,
-                                    vertical = if (shaped) 8.dp else 16.dp,
-                                ),
+                                if (shaped) Modifier.brinkFractionalInset(collection.textInset, if (compact) 20.dp else 24.dp)
+                                    .padding(vertical = 8.dp)
+                                else Modifier.padding(16.dp),
                                 verticalArrangement = if (shaped) Arrangement.Center else Arrangement.SpaceBetween,
                                 horizontalAlignment = if (shaped) Alignment.CenterHorizontally else Alignment.Start,
                             ) {
