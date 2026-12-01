@@ -171,6 +171,7 @@ object BrinkFeedParser {
         var image = ""
         var chaptersUrl = ""
         val transcripts = arrayListOf<String>()
+        val transcriptTypes = arrayListOf<String>()
         val chapters = arrayListOf<Chapter>()
     }
     private data class Existing(val index: Int, val episode: Episode)
@@ -275,6 +276,7 @@ object BrinkFeedParser {
                     "transcript" -> if (current != null && attrs.attr("url").isNotBlank()) {
                         require(current.transcripts.size < 100) { "Publisher metadata has too many entries" }
                         current.transcripts += attrs.attr("url")
+                        current.transcriptTypes += attrs.attr("type")
                     }
                     "funding" -> if (current == null && fundingUrl.isBlank()) fundingUrl = attrs.attr("url")
                     "podroll" -> if (current == null) podrollDepth = depth
@@ -345,7 +347,7 @@ object BrinkFeedParser {
                 timeMs(item.values["duration"].orEmpty()) / 1000,
                 if (published > 0) dateLabel.format(Instant.ofEpochMilli(published)) else rawDate, BrinkArtworkFallback.forShow(original.id),
                 artworkUrl = ownArtwork, feedUrl = original.feedUrl, guid = guid, publishedAt = published,
-                transcriptUrls = item.transcripts, chapters = item.chapters,
+                transcriptUrls = BrinkTranscriptSources.ordered(item.transcripts, item.transcriptTypes), chapters = item.chapters,
                 link = item.values["link"].orEmpty().ifBlank { item.link }, chaptersUrl = item.chaptersUrl,
                 notesHtml = body.take(200_000).dropLastWhile { Character.isHighSurrogate(it) },
                 seasonNumber = item.values["season"]?.takeIf { it.isNotEmpty() && it.all { char -> char in '0'..'9' } }

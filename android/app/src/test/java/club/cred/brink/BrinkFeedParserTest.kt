@@ -10,6 +10,19 @@ class BrinkFeedParserTest {
         assertEquals("https://example.com/images/opening.jpg", BrinkFeedParser.parse(xml, original).episodes.single().chapters.single().artworkUrl)
     }
     private fun show(episodes: List<Episode> = emptyList()) = Show("fixture", "Old title", "", "", "", 0, episodes, "https://example.com/feed")
+
+    @Test fun timedTranscriptFormatsComeBeforeTheHtmlPageTheFeedListsFirst() {
+        // Buzzsprout's order: HTML, JSON, SRT, VTT. Brink keeps the first link that parses.
+        val links = """<podcast:transcript url="https://b.example/t" type="text/html"/><podcast:transcript url="https://b.example/t.json" type="application/json"/><podcast:transcript url="https://b.example/t.srt" type="application/x-subrip"/><podcast:transcript url="https://b.example/captions" type="text/vtt"/>"""
+        val xml = """<rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel><title>Show</title><item><title>Episode</title><enclosure url="https://example.com/audio.mp3"/>$links</item></channel></rss>"""
+        assertEquals(listOf("https://b.example/t.json", "https://b.example/captions", "https://b.example/t.srt", "https://b.example/t"),
+            BrinkFeedParser.parse(xml, show()).episodes.single().transcriptUrls)
+        // Catalogs saved in feed order carry no types; extensions rank them, and links without one keep their place.
+        assertEquals(listOf("https://b.example/t.json", "https://b.example/t.vtt?v=2", "https://b.example/t.srt", "https://b.example/t", "https://b.example/page.html"),
+            BrinkTranscriptSources.ordered(listOf("https://b.example/t", "https://b.example/page.html", "https://b.example/t.srt", "https://b.example/t.vtt?v=2", "https://b.example/t.json")))
+        assertTrue(BrinkTranscriptSources.untimed(listOf(TranscriptCue(0, 0, "Kevin 0:00 Hey Jordan."))))
+        assertFalse(BrinkTranscriptSources.untimed(listOf(TranscriptCue(0, 0, "Title"), TranscriptCue(80, 800, "Hey Jordan."))))
+    }
     private val rss = """<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:psc="http://podlove.org/simple-chapters"><channel><title>Live &amp; well</title><itunes:author>Publisher</itunes:author><itunes:image href="https://example.com/art.jpg"/><item><title><![CDATA[<b>Episode</b>]]></title><guid>stable-guid</guid><pubDate>Wed, 21 Oct 2026 10:00:00 +0000</pubDate><enclosure url="https://example.com/audio.mp3"/><itunes:duration>1:02:03</itunes:duration><podcast:transcript url="https://example.com/transcript.vtt" type="text/vtt"/><psc:chapters><psc:chapter start="00:01:20" title="Intro"/></psc:chapters></item></channel></rss>"""
     @Test fun rssPreservesPublisherMetadataAndStableIdentity() {
         val result = BrinkFeedParser.parse(rss, show())

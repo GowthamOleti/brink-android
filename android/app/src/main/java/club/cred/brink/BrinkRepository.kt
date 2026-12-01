@@ -465,19 +465,27 @@ class BrinkRepository(context: Context) {
         val file = File(app.cacheDir, "transcript-v2-$identity.json")
         val legacy = File(app.cacheDir, "transcript-$identity.json")
         var lastFailure: Exception? = null
+        // Playback can still hold an older preview when a feed refresh has added a link.
+        // Catalogs saved before links were ranked keep feed order, so rank them here as well.
+        val sources = BrinkTranscriptSources.ordered(episode.transcriptUrls.filter(String::isNotBlank).ifEmpty {
+            BrinkCatalogStore.preview(app, episode.id)?.transcriptUrls.orEmpty().filter(String::isNotBlank)
+        })
+        var untimedCache: List<TranscriptCue>? = null
         if (file.exists()) {
             val cached = try { parseTranscript(BrinkTranscriptCache.read(file)) }
                 catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
                 catch (failure: Exception) { lastFailure = failure; null }
-            if (!cached.isNullOrEmpty()) return@cancellablePublisherRequest cached
+            if (!cached.isNullOrEmpty()) {
+                // An untimed copy saved from an HTML link while a timed link was listed: try the timed links, and
+                // keep the saved copy (offline too) unless one of them gives a transcript that follows playback.
+                if (!BrinkTranscriptSources.untimed(cached) || sources.none(BrinkTranscriptSources::timed)) return@cancellablePublisherRequest cached
+                untimedCache = cached
+            }
         }
-        // Playback can still hold an older preview when a feed refresh has added a link.
-        val sources = episode.transcriptUrls.filter(String::isNotBlank).ifEmpty {
-            BrinkCatalogStore.preview(app, episode.id)?.transcriptUrls.orEmpty().filter(String::isNotBlank)
-        }
-        for (source in sources) {
+        for (source in if (untimedCache != null) sources.filter(BrinkTranscriptSources::timed) else sources) {
             try {
                 val cues = parseTranscript(fetch(source, register))
+                if (untimedCache != null && BrinkTranscriptSources.untimed(cues)) continue
                 if (cues.isNotEmpty()) {
                     BrinkTranscriptCache.write(file, cues)
                     legacy.delete()
@@ -486,6 +494,7 @@ class BrinkRepository(context: Context) {
             } catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (failure: Exception) { lastFailure = failure }
         }
+        untimedCache?.let { return@cancellablePublisherRequest it }
         // Old caches lost nested word clocks. Refresh them once, but retain offline reading
         // if the publisher is unavailable rather than destroying an existing transcript.
         if (legacy.exists()) {
