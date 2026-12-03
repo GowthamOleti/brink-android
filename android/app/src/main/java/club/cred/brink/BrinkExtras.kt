@@ -95,6 +95,7 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
         val appleState by apple.state.collectAsStateWithLifecycle()
         val applePending = appleState.busy || appleState.waitingForBrowser
         var signOut by rememberSaveable { mutableStateOf(false) }
+        var deleting by rememberSaveable { mutableStateOf(false) }
         val recovery by BrinkGoogleSync.signInRecovery.collectAsStateWithLifecycle()
         var saveGoogleName by rememberSaveable { mutableStateOf(false) }
         val signIn = rememberBrinkGoogleSignIn("profile") { saveGoogleName = true }
@@ -160,6 +161,11 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
                                     BrinkSettingsAction(stringResource(R.string.brink_sync_recovery_retry), "", BrinkSymbols.Restore,
                                         enabled && !account.busy && !applePending) { accounts.retryBackupCheck("profile") }
                                 }
+                            }
+                            // Play requires deleting the account from the app. Only accounts signed in here can be deleted.
+                            if (google != null || appleState.signedIn) {
+                                BrinkSettingsAction(stringResource(R.string.brink_account_delete), stringResource(R.string.brink_account_delete_detail),
+                                    BrinkSymbols.DeleteOutline, enabled && !account.busy && !applePending) { deleting = true }
                             }
                             account.message?.let {
                                 Text(it, Modifier.padding(16.dp), style = MaterialTheme.typography.bodyMedium,
@@ -295,6 +301,13 @@ internal fun ProfileScreen(state: BrinkState, model: BrinkViewModel, onBack: () 
             text = { Text(stringResource(R.string.brink_ui_automatic_drive_backups_will_stop_on_this_phone_yo_94eaff)) },
             confirmButton = { TextButton(onClick = { haptic(true); signOut = false; accounts.signOut() }) { Text(stringResource(R.string.brink_ui_sign_out_48f0d3)) } },
             dismissButton = { TextButton(onClick = { signOut = false }) { Text(stringResource(R.string.brink_ui_cancel_19766e)) } })
+        if (deleting) BrinkAccountDeletionDialog(google?.email, appleState.signedIn, account.busy || applePending,
+            onDismiss = { deleting = false }) { deleteGoogle, deleteApple ->
+            deleting = false
+            haptic(true)
+            if (deleteGoogle) accounts.deleteAccount()
+            if (deleteApple) apple.deleteAccount()
+        }
         if (editing) BrinkAlertDialog(onDismissRequest = { editing = false }, title = { Text(stringResource(R.string.brink_ui_your_name_2c6b2e)) },
             text = { OutlinedTextField(name, { name = it.take(60) }, singleLine = true, label = { Text(stringResource(R.string.brink_ui_name_dcd1d5)) }) },
             confirmButton = { TextButton(enabled = enabled, onClick = { haptic(true); extras.updateName(name); editing = false }) { Text(stringResource(R.string.brink_ui_save_1509f5)) } },

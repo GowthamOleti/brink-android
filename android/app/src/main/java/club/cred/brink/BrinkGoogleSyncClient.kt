@@ -97,6 +97,10 @@ internal object BrinkGoogleSyncClient {
 
     suspend fun revoke(session: BrinkGoogleSyncSession) { request("POST", "/v1/auth/revoke", session) }
 
+    /** Deletes this Brink account and revokes all its sessions. True while the server is still removing its data. */
+    suspend fun deleteAccount(session: BrinkGoogleSyncSession): Boolean =
+        request("DELETE", "/v1/account", session).optBoolean("deletionPending", false)
+
     private fun parseHead(row: JSONObject): DriveBackup = BrinkDriveClient.metadata(JSONObject().put("name", BrinkDriveClient.SYNC_NAME)
         .put("id", row.getString("id")).put("createdTime", row.getString("createdAt"))
         .put("size", row.getLong("bytes")).put("md5Checksum", row.getString("checksum")))

@@ -283,6 +283,30 @@ internal class BrinkAppleAccessViewModel(
         pending = null
     }
 
+    /**
+     * Deletes the Brink account behind this Sign in with Apple session: the same account Brink on iPhone uses. The
+     * server revokes its sessions everywhere, so this phone only forgets its copy afterwards.
+     */
+    fun deleteAccount() = runRequest {
+        val current = session
+        if (current == null || current.expiresAt <= Instant.now()) {
+            if (current != null) expireSession()
+            mutableState.value = mutableState.value.copy(message = BrinkAccountDeletionOutcome.SignInAgain.message)
+            return@runRequest
+        }
+        val outcome = try {
+            BrinkAccountDeletionPolicy.completed(withContext(Dispatchers.IO) { api.deleteAccount(current) })
+        } catch (refused: BrinkAppleAccessFailure) { BrinkAccountDeletionPolicy.failed(refused.status) }
+        catch (_: IOException) { BrinkAccountDeletionPolicy.failed(null) }
+        if (!BrinkAccountDeletionPolicy.signsOut(outcome)) {
+            mutableState.value = mutableState.value.copy(message = outcome.message)
+            return@runRequest
+        }
+        clearAttempt()
+        clearSession()
+        mutableState.value = BrinkAppleAccessState(busy = true, message = outcome.message)
+    }
+
     fun signOut() = runRequest {
         val previous = session
         clearAttempt()
@@ -432,12 +456,18 @@ internal class BrinkAppleAccessApi(private val origin: String = "https://brink-s
         request("/v1/auth/revoke", body = JSONObject(), session = session)
     }
 
-    private fun request(path: String, body: JSONObject? = null, session: BrinkAppleSession? = null): Pair<Int, JSONObject> {
+    /** Deletes this Brink account and revokes all its sessions. True while the server is still removing its data. */
+    fun deleteAccount(session: BrinkAppleSession): Boolean =
+        request("/v1/account", session = session, method = "DELETE").second.optBoolean("deletionPending", false)
+
+    private fun request(path: String, body: JSONObject? = null, session: BrinkAppleSession? = null,
+        method: String? = null): Pair<Int, JSONObject> {
         val connection = (URL(origin + path).openConnection() as HttpURLConnection).apply {
             connectTimeout = 10_000
             readTimeout = 10_000
             instanceFollowRedirects = false
             useCaches = false
+            if (method != null) requestMethod = method
             setRequestProperty("Accept", "application/json")
             if (session != null) setRequestProperty("Authorization", "Bearer ${session.accessToken}")
             if (body != null) {

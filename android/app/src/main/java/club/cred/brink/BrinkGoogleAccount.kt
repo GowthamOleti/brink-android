@@ -237,7 +237,7 @@ internal object BrinkGoogleAccounts {
      * Forgets the account on this phone, stops automatic backups and revokes Brink's Google grant.
      * The local library and the snapshots already in Drive are kept.
      */
-    suspend fun signOut(context: Context) {
+    suspend fun signOut(context: Context, revoke: Boolean = true) {
         val email = email(context)
         val driveEmail = BrinkDriveBackup.prefs(context).getString("account", null)
         var sync: BrinkGoogleSyncSession? = null
@@ -255,7 +255,7 @@ internal object BrinkGoogleAccounts {
             BrinkDriveBackup.schedule(context)
             BrinkGoogleSync.schedule(context)
         }
-        sync?.let { session ->
+        if (revoke) sync?.let { session ->
             try { BrinkGoogleSyncClient.revoke(session) }
             catch (cancel: CancellationException) { throw cancel }
             catch (_: Exception) { /* The local session has already been cleared. */ }
@@ -272,6 +272,29 @@ internal object BrinkGoogleAccounts {
             } catch (cancel: CancellationException) { throw cancel }
             catch (_: Exception) { /* Offline: the local sign-out already happened; the grant expires or is revoked next time. */ }
         }
+    }
+
+    /**
+     * Deletes the Brink account this Google sign-in created, then signs out here. The server revokes every session
+     * for the account, so nothing is revoked twice. The library on this phone and the user's own Drive backups stay.
+     */
+    suspend fun deleteAccount(context: Context): BrinkAccountDeletionOutcome {
+        // Builds without a Web client ID sign in on this phone only: Brink's servers hold nothing for the account.
+        if (!BrinkGoogleSyncClient.available) {
+            signOut(context)
+            return BrinkAccountDeletionOutcome.Deleted
+        }
+        val email = email(context)
+        val session = withContext(Dispatchers.IO) { runCatching { BrinkGoogleSyncSessionStore.read(context) }.getOrNull() }
+            ?.takeIf { email != null && it.email.equals(email, ignoreCase = true) && it.expiresAt > java.time.Instant.now() }
+        val outcome = if (session == null) BrinkAccountDeletionOutcome.SignInAgain else try {
+            BrinkAccountDeletionPolicy.completed(BrinkGoogleSyncClient.deleteAccount(session))
+        } catch (cancel: CancellationException) { throw cancel }
+        catch (refused: BrinkGoogleSyncHttp) { BrinkAccountDeletionPolicy.failed(refused.status) }
+        catch (_: Exception) { BrinkAccountDeletionPolicy.failed(null) }
+        // A refused or missing session can't delete anything: signing out lets the next sign-in bring a fresh one.
+        if (BrinkAccountDeletionPolicy.signsOut(outcome)) signOut(context, revoke = false)
+        return outcome
     }
 
     private fun unregistered(context: Context, signingSha1: String?) =
@@ -496,6 +519,23 @@ internal class BrinkAccountViewModel(application: Application) : AndroidViewMode
     fun consumeCompleted() { mutable.update { it.copy(completed = null) } }
 
     fun dismissMessage() { mutable.update { it.copy(message = null) } }
+
+    fun deleteAccount() {
+        if (mutable.value.busy || mutable.value.account == null) return
+        mutable.update { it.copy(busy = true, message = null) }
+        viewModelScope.launch {
+            val app = getApplication<Application>()
+            try {
+                val outcome = BrinkGoogleAccounts.deleteAccount(app)
+                mutable.update {
+                    it.copy(account = if (BrinkAccountDeletionPolicy.signsOut(outcome)) null else it.account,
+                        message = app.getString(outcome.message))
+                }
+            } catch (cancel: CancellationException) { throw cancel }
+            catch (_: Exception) { mutable.update { it.copy(message = app.getString(BrinkAccountDeletionOutcome.Failed.message)) } }
+            finally { mutable.update { it.copy(busy = false) } }
+        }
+    }
 
     fun signOut() {
         if (mutable.value.busy || mutable.value.account == null) return
